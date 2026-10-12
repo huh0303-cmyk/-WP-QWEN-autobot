@@ -11,16 +11,13 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/blogger-visitor-counter-backfill.json"
-BADGE_MARK = "visitor-badge.laobi.icu"
+BADGE_MARK = "kh-visit-counter-"
 
 
-def visitor_counter_html(page_id: str) -> str:
-    safe_id = re.sub(r"[^a-zA-Z0-9_-]", "-", page_id)
-    return (
-        '<p style="text-align:center;margin-top:24px;">'
-        f'<img src="https://visitor-badge.laobi.icu/badge?page_id={safe_id}" '
-        'alt="visitor count" loading="lazy" /></p>'
-    )
+def visitor_counter_html(site_key: str, language: str = "ko") -> str:
+    # Keep the historical-post widget identical to the future-post widget.
+    from automation_hub.blog_visitor_widget import visitor_counter_html as render
+    return render(site_key, language=language)
 
 
 def access_token():
@@ -67,8 +64,7 @@ def main():
         if not blog.get("ready_for_automation"):
             continue
         site_key = p["site_key"]
-        page_id = f"blogger_{site_key}"
-        badge = visitor_counter_html(page_id)
+        badge = visitor_counter_html(site_key, language=p.get("language", "en"))
         blog_id = str(blog["destination_id"])
         endpoint = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts"
         try:
@@ -76,7 +72,7 @@ def main():
                 content = post.get("content", "")
                 row = {"site": site_key, "blog_id": blog_id, "post_id": str(post["id"]),
                        "url": post.get("url", ""), "status": "skipped_already_has_badge"}
-                if BADGE_MARK not in content:
+                if f"{BADGE_MARK}{site_key}" not in content:
                     new_content = content + badge
                     for attempt in range(4):
                         patch = requests.patch(
