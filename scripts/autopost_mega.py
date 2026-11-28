@@ -3234,10 +3234,28 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
         if "outside its 168-hour lock window" in str(exc):
             print(f"Expired affiliate weekly catalog for {url}: omit commercial footer; refresh catalog separately")
         else:
-            raise    # Append the SeoulMall store CTA once, after editorial and affiliate sections.
-    if url.rstrip("/").lower() == "https://k-visa365.com":
-        from automation_hub.seoulmall_widget import append_widget
-        final = append_widget(final)
+            raise
+
+    # YouTube video embed support (responsive 16:9 iframe player)
+    embed_yt = os.getenv("WP_EMBED_YOUTUBE_ID", "").strip()
+    if embed_yt:
+        yt_container = f'<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:28px 0;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);"><iframe src="https://www.youtube.com/embed/{embed_yt}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="{title}"></iframe></div>'
+        if "</p>" in final:
+            p_pos = final.find("</p>") + 4
+            final = final[:p_pos] + "\n\n" + yt_container + "\n\n" + final[p_pos:]
+        else:
+            final = yt_container + "\n\n" + final
+
+    # Append the SeoulMall store CTA card
+    if url.rstrip("/").lower() in ("https://k-visa365.com", "https://k-health365.com"):
+        from automation_hub.seoulmall_widget import append_card_safe
+        final = append_card_safe(
+            final,
+            url,
+            vertical="health" if "k-health365" in url else "general",
+            sub_id="wp_khealth_seoulmall" if "k-health365" in url else "wp_kvisa_seoulmall",
+            force=True
+        )
 
 
     # Hard reader-visible provenance gate. Stock provider/license details belong

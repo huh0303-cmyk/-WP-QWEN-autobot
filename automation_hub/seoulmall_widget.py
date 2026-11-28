@@ -238,3 +238,9 @@ def append_card_safe(
 
     card_html = render_card(vertical=vertical, sub_id=sub_id)
     return content.rstrip() + "\n\n" + card_html + "\n"
+
+
+def append_widget(content: str, domain: str = "", vertical: str = "general", sub_id: str = "", force: bool = True) -> str:
+    """Alias for backwards-compatibility."""
+    return append_card_safe(content, domain or "k-health365.com", vertical=vertical, sub_id=sub_id, force=force)
+
