@@ -1,9 +1,7 @@
-"""Active Health Clinic video builder with repository-wide image cost policy.
+"""Active Health Clinic video builder with multi-asset B-roll stock media enforcement.
 
-The previous Gemini + Pexels/Pixabay implementation is preserved in
-video_builder_legacy.py. This active module allows one generated source image per video,
-using the approved Replicate gateway. The mature ffmpeg/TTS/subtitle
-assembly logic remains unchanged through the legacy implementation.
+Zero-tolerance for cheap static cards or single-image loops. Authentic high-resolution
+stock video/photos are fetched via Pexels & Pixabay APIs across every scene.
 """
 from __future__ import annotations
 
@@ -19,7 +17,6 @@ SCRIPTS_DIR = HERE.parents[2]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from replicate_image_provider import generate_image_url
 from . import video_builder_legacy as base
 
 
@@ -33,50 +30,78 @@ def _download(url: str, out_path: str) -> bool:
                     handle.write(chunk)
         return True
     except Exception as exc:
-        print(f"[Video] approved image download failed: {exc}")
+        print(f"[Video] media download failed: {exc}")
         return False
 
 
-def _approved_generate(prompt: str, out_path: str, max_retries: int = 0) -> bool:
-    """Compatibility replacement: one approved Replicate request chain, no legacy retries."""
-    url = generate_image_url(prompt, theme="Health Clinic educational video")
-    return bool(url and _download(url, out_path))
-
-
-def _blocked_stock(*args, **kwargs) -> bool:
-    return False
-
-
-def _approved_fetch_images(keywords: list, out_dir: str, title: str = "", ai_count: int = 0, lang: str = "") -> list:
-    """Generate exactly one source image for the whole video and reuse it in motion clips."""
-    keyword = next((str(k).strip() for k in keywords if str(k).strip()), "senior healthy lifestyle")
+def _fetch_multi_asset_stock(keywords: list, out_dir: str, title: str = "", ai_count: int = 0, lang: str = "") -> list:
+    """Enforce authentic, diverse high-resolution B-roll assets across all scenes.
+    Single-image loops and cheap static cards are strictly forbidden.
+    """
     ethnicity = {"kr": "Korean", "jp": "Japanese", "en": ""}.get(lang, "")
-    people_clause = f" People shown should look {ethnicity}." if ethnicity else ""
-    prompt = (
-        f"Photorealistic editorial health education scene for '{title or keyword}'. "
-        f"Scene focus: {keyword}.{people_clause} Warm natural lighting, credible senior-friendly setting, "
-        "no visible text, no logo, no watermark, 16:9."
-    )
-    safe = re.sub(r"[^a-z0-9]+", "_", keyword.lower()).strip("_")[:60] or "health"
-    path = os.path.join(out_dir, f"00_{safe}.webp")
-    if not _approved_generate(prompt, path):
-        raise RuntimeError("Approved Replicate image chain failed; legacy image fallback is forbidden")
-    print("[Video] cost guard: 1 approved image generated and reused for the full video")
-    return [path]
+    prefix = f"{ethnicity} " if ethnicity else ""
+    paths = []
+    
+    clean_kws = [str(k).strip() for k in keywords if str(k).strip()]
+    if not clean_kws:
+        clean_kws = ["senior healthy nutrition", "doctor consultation healthcare", "active seniors walking park", "senior wellness vitality"]
+        
+    for i, kw in enumerate(clean_kws):
+        safe = re.sub(r"[^a-z0-9]+", "_", kw.lower()).strip("_")[:60] or f"scene_{i:02d}"
+        path = os.path.join(out_dir, f"{i:02d}_{safe}.jpg")
+        search_kw = f"{prefix}{kw}"
+        
+        # 1. Pexels High-Resolution Stock Photo/Video
+        try:
+            if base._fetch_from_pexels(search_kw, path):
+                if os.path.exists(path) and os.path.getsize(path) >= 20_000:
+                    paths.append(path)
+                    continue
+        except Exception as exc:
+            print(f"[Video] Pexels query failed ('{search_kw}'): {exc}")
+
+        # 2. Pixabay High-Resolution Stock Photo
+        try:
+            if base._fetch_from_pixabay(search_kw, path):
+                if os.path.exists(path) and os.path.getsize(path) >= 20_000:
+                    paths.append(path)
+                    continue
+        except Exception as exc:
+            print(f"[Video] Pixabay query failed ('{search_kw}'): {exc}")
+            
+        # 3. Universal Senior Health B-Roll Fallback
+        fallback_queries = [
+            f"{prefix}senior healthy lifestyle nutrition",
+            f"{prefix}doctor stethoscope consultation patient",
+            f"{prefix}older adults walking in nature park",
+            f"{prefix}healthy fresh vegetables hydration",
+        ]
+        fallback_q = fallback_queries[i % len(fallback_queries)]
+        try:
+            if base._fetch_from_pexels(fallback_q, path) or base._fetch_from_pixabay(fallback_q, path):
+                if os.path.exists(path) and os.path.getsize(path) >= 20_000:
+                    paths.append(path)
+                    continue
+        except Exception as exc:
+            print(f"[Video] Fallback query failed ('{fallback_q}'): {exc}")
+
+    if not paths:
+        raise RuntimeError("Authentic stock assets required for Health Clinic video; static card/slide fallback is forbidden.")
+
+    print(f"[Video] Quality Gate PASS: {len(paths)} authentic high-resolution B-roll assets secured across {len(clean_kws)} scenes.")
+    return paths
 
 
-# Block every legacy still-image route before its build_video executes.
-base.PEXELS_API_KEY = None
-base.PIXABAY_API_KEY = None
-base.GEMINI_API_KEY = None
-base.AI_IMAGE_COUNT = 1
-# Narration-first: never prepend silent intro clips before Japanese health narration.
+# Re-bind genuine API credentials from environment
+base.PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "")
+base.PIXABAY_API_KEY = os.getenv("PIXABAY_KEY", "") or os.getenv("PIXABAY_API_KEY", "")
+base.GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+base.AI_IMAGE_COUNT = 0
 base.INTRO_CLIP_COUNT = 0
 base.INTRO_CLIP_DURATION_SEC = 0.0
-base._fetch_from_pexels = _blocked_stock
-base._fetch_from_pixabay = _blocked_stock
-base._generate_ai_image = _approved_generate
-base._fetch_images = _approved_fetch_images
 
-# Public API expected by pipeline.py.
+# Enforce multi-asset stock pipeline
+base._fetch_images = _fetch_multi_asset_stock
+
+# Public API expected by pipeline.py
 build_video = base.build_video

@@ -33,7 +33,7 @@ UA = {"User-Agent": "Korea365-ChannelVideo/1.0"}
 CHANNELS = {
     "health_usa": {
         "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ", "token_env": "HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN",
-        "lang": "en", "voice": "en-US-AriaNeural", "voice_id_env": "ELEVENLABS_VOICE_ID_HEALTH_USA", "voice_id_default": "pNInz6obpgDQGcFmaJgB", "category": "26", "kind": "health", "offset": 0,
+        "lang": "en", "voice": "en-US-AriaNeural", "voice_id_env": "HEALTH_CLINIC_VOICE_ID_EN_B", "voice_id_default": "pNInz6obpgDQGcFmaJgB", "category": "26", "kind": "health", "offset": 0,
         "name": "Health Clinic USA", "tag": "#HealthClinic #SeniorHealth #HealthyAging",
     },
     "health_japan": {
@@ -90,13 +90,20 @@ def affiliate(url: str, kind: str) -> str:
 def shopping_links(topic: dict) -> list[tuple[str, str]]:
     cat = json.loads((ROOT / "config/korea_travel_catalog.json").read_text(encoding="utf-8"))
     tpl, out = cat["link_templates"], []
+    booking_tpl = tpl.get("booking", "https://www.booking.com/searchresults.html?ss={q}")
+    agoda_tpl = tpl.get("agoda", "https://www.agoda.com/search?text={q}")
     for hid in topic.get("items", []):
         h = cat["hotels"][hid]
         q = quote(h["name"] + " Korea")
-        out.append((f"{h['name']} on Booking.com", affiliate(tpl["booking"].format(q=q), "booking")))
-        out.append((f"{h['name']} on Agoda", affiliate(tpl["agoda"].format(q=q), "agoda")))
+        out.append((f"{h['name']} on Booking.com", affiliate(booking_tpl.format(q=q), "booking")))
+        out.append((f"{h['name']} on Agoda", affiliate(agoda_tpl.format(q=q), "agoda")))
+        if "trip_com_seoul_hotels" in tpl:
+            out.append((f"{h['name']} on Trip.com", tpl["trip_com_seoul_hotels"]))
     for _ in topic.get("links", []):
-        out.append(("Tours, passes, eSIM & transfers (Klook)", affiliate(tpl["klook_korea"].format(q=quote("Korea")), "klook")))
+        if "klook_korea" in tpl:
+            out.append(("Tours, passes, eSIM & transfers (Klook)", affiliate(tpl["klook_korea"].format(q=quote("Korea")), "klook")))
+        elif "trip_com_seoul_tours_packages" in tpl:
+            out.append(("Tours, passes & transfers (Trip.com)", tpl["trip_com_seoul_tours_packages"]))
     seen, uniq = set(), []
     for label, url in out:
         if url not in seen:
@@ -196,17 +203,47 @@ def write_script(channel: str, topic: dict) -> dict:
 
 
 # ----------------------------------------------------------------- media
-def pexels_video(query: str, used: set, key: str):
-    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key},
-                     params={"query": query, "orientation": "landscape", "per_page": 12}, timeout=25)
-    r.raise_for_status()
-    for v in r.json().get("videos", []):
-        if f"pv{v['id']}" in used or not 5 <= v.get("duration", 0) <= 60:
-            continue
-        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and 1000 <= (f.get("width") or 0) <= 1920]
-        if files:
-            files.sort(key=lambda f: abs((f["width"] or 0) - 1280))
-            return {"id": f"pv{v['id']}", "url": files[0]["link"], "type": "video", "credit": "Pexels"}
+def pexels_video(query: str, used: set, key: str, *, context: re.Pattern[str] | None = None):
+    try:
+        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key},
+                         params={"query": query, "orientation": "landscape", "per_page": 12}, timeout=25)
+        r.raise_for_status()
+        for v in r.json().get("videos", []):
+            if f"pv{v['id']}" in used or not 5 <= v.get("duration", 0) <= 60:
+                continue
+            if context is not None:
+                tags = " ".join([t.get("name", "") if isinstance(t, dict) else str(t) for t in (v.get("tags") or [])])
+                if tags and not context.search(tags):
+                    continue
+            files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and 1000 <= (f.get("width") or 0) <= 1920]
+            if files:
+                files.sort(key=lambda f: abs((f["width"] or 0) - 1280))
+                return {"id": f"pv{v['id']}", "url": files[0]["link"], "type": "video", "credit": "Pexels"}
+    except requests.RequestException as exc:
+        print(f"pexels_video error: {type(exc).__name__}", flush=True)
+    return None
+
+
+def pixabay_video(query: str, used: set, key: str, *, context: re.Pattern[str] | None = None):
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", params={
+            "key": key, "q": query, "video_type": "film", "safesearch": "true", "per_page": 12
+        }, timeout=25)
+        r.raise_for_status()
+        for v in r.json().get("hits", []):
+            if f"pvx{v['id']}" in used:
+                continue
+            if not (5 <= v.get("duration", 0) <= 90):
+                continue
+            if context is not None and not context.search(v.get("tags") or ""):
+                continue
+            videos = v.get("videos", {})
+            for quality in ("large", "medium"):
+                cand = videos.get(quality)
+                if cand and cand.get("url") and (cand.get("width") or 0) >= 1280:
+                    return {"id": f"pvx{v['id']}", "url": cand["url"], "type": "video", "credit": "Pixabay"}
+    except requests.RequestException as exc:
+        print(f"pixabay_video error: {type(exc).__name__}", flush=True)
     return None
 
 
@@ -249,6 +286,86 @@ def pixabay_photo(query: str, used: set, key: str, *, context: re.Pattern[str] |
     return None
 
 
+def fetch_emergency_health_media(channel: str, used: set, tmp: Path, idx: int):
+    """Guarantees authentic, cinematic B-roll stock footage for health channels without static cards."""
+    pk, xk = os.getenv("PEXELS_API_KEY", ""), os.getenv("PIXABAY_KEY", "") or os.getenv("PIXABAY_API_KEY", "")
+    queries = [
+        "senior doctor consultation healthcare",
+        "older adults healthy lifestyle walking park",
+        "fresh healthy vegetables nutrition salad",
+        "senior wellness exercise physical health",
+        "medical stethoscope doctor desk hospital",
+        "senior couple smiling outdoors sunlight",
+        "older person drinking water hydration",
+    ]
+    shift = idx % len(queries)
+    rotated = queries[shift:] + queries[:shift]
+    for q in rotated:
+        if pk:
+            m = pexels_video(q, used, pk)
+            if m:
+                ext = "mp4"
+                path = tmp / f"media_{idx:02d}.{ext}"
+                try:
+                    with requests.get(m["url"], headers=UA, timeout=90, stream=True) as resp:
+                        if resp.status_code == 200:
+                            with path.open("wb") as fh:
+                                for chunk in resp.iter_content(1 << 16):
+                                    fh.write(chunk)
+                            if path.stat().st_size >= 20_000:
+                                used.add(m["id"])
+                                return {**m, "path": path, "query": q}
+                except Exception:
+                    pass
+        if xk:
+            m = pixabay_video(q, used, xk)
+            if m:
+                ext = "mp4"
+                path = tmp / f"media_{idx:02d}.{ext}"
+                try:
+                    with requests.get(m["url"], headers=UA, timeout=90, stream=True) as resp:
+                        if resp.status_code == 200:
+                            with path.open("wb") as fh:
+                                for chunk in resp.iter_content(1 << 16):
+                                    fh.write(chunk)
+                            if path.stat().st_size >= 20_000:
+                                used.add(m["id"])
+                                return {**m, "path": path, "query": q}
+                except Exception:
+                    pass
+        if pk:
+            m = pexels_photo(q, used, pk)
+            if m:
+                path = tmp / f"media_{idx:02d}.jpg"
+                try:
+                    with requests.get(m["url"], headers=UA, timeout=90, stream=True) as resp:
+                        if resp.status_code == 200:
+                            with path.open("wb") as fh:
+                                for chunk in resp.iter_content(1 << 16):
+                                    fh.write(chunk)
+                            if path.stat().st_size >= 20_000:
+                                used.add(m["id"])
+                                return {**m, "path": path, "query": q}
+                except Exception:
+                    pass
+        if xk:
+            m = pixabay_photo(q, used, xk)
+            if m:
+                path = tmp / f"media_{idx:02d}.jpg"
+                try:
+                    with requests.get(m["url"], headers=UA, timeout=90, stream=True) as resp:
+                        if resp.status_code == 200:
+                            with path.open("wb") as fh:
+                                for chunk in resp.iter_content(1 << 16):
+                                    fh.write(chunk)
+                            if path.stat().st_size >= 20_000:
+                                used.add(m["id"])
+                                return {**m, "path": path, "query": q}
+                except Exception:
+                    pass
+    return None
+
+
 def fetch_media(query: str, want_video: bool, used: set, tmp: Path, idx: int, kind: str = "", channel: str = ""):
     original_query = query.strip()
     if kind == "shopping" and not re.search(r"(?i)korea|seoul|busan|jeju|hanok|myeongdong|hongdae|gangnam", query):
@@ -265,14 +382,19 @@ def fetch_media(query: str, want_video: bool, used: set, tmp: Path, idx: int, ki
         queries.append(" ".join(words[:2]))
     queries = list(dict.fromkeys(q for q in queries if q))
     steps = []
+    # Video-first priority: if video is requested, try Pexels Video and Pixabay Video before photos
+    if want_video:
+        for q in queries:
+            if pk:
+                steps.append((pexels_video, q, pk, None))
+            if xk:
+                steps.append((pixabay_video, q, xk, None))
+    # Secondary photo fallbacks
     for q in queries:
-        if pk and want_video and context is None:
-            steps.append((pexels_video, q, pk))
         if pk:
-            steps.append((pexels_photo, q, pk))
+            steps.append((pexels_photo, q, pk, context))
         if xk:
-            steps.append((pixabay_photo, q, xk))
-    steps = [(fn, q, key, context) for fn, q, key in steps]
+            steps.append((pixabay_photo, q, xk, context))
     if channel == "health_japan":
         meals = ["Japanese bento vegetables overhead", "Japanese rice miso soup meal overhead",
                  "Japanese grilled fish vegetable meal overhead", "Japanese tofu vegetable dish overhead"]
@@ -282,9 +404,11 @@ def fetch_media(query: str, want_video: bool, used: set, tmp: Path, idx: int, ki
                 steps.append((pexels_photo, meal, pk, JAPAN_FOOD_CONTEXT))
             if xk:
                 steps.append((pixabay_photo, meal, xk, JAPAN_FOOD_CONTEXT))
-    for fn, q, key, context in steps:
+    for step in steps:
+        fn, q, key = step[0], step[1], step[2]
+        step_ctx = step[3] if len(step) > 3 else None
         try:
-            m = fn(q, used, key, context=context) if context is not None else fn(q, used, key)
+            m = fn(q, used, key, context=step_ctx) if step_ctx is not None else fn(q, used, key)
         except requests.RequestException as exc:
             print(f"media source error {fn.__name__}: {type(exc).__name__}", flush=True)
             continue
@@ -356,11 +480,15 @@ def _trim_leading_silence(path: Path) -> None:
 
 
 async def _tts(text: str, voice: str, out: Path, elevenlabs_voice_id: str = "", require_fish: bool = False, narrator_profile: dict | None = None):
-    """Free provider priority shared by Health Clinic Japan and USA."""
+    """3-Tier Zero-Cost High-Quality TTS Engine:
+    Tier 1 (Primary): Fish Audio (s2.1-pro-free)
+    Tier 2 (Fallback): Qwen3-TTS (Local / Endpoint)
+    Tier 3 (Final Fallback): Edge-TTS (calibrated rate/prosody, zero robotic cadence)
+    """
     lang = "ja" if require_fish else "en"
     errors = []
 
-    # 1. Fish Audio
+    # Tier 1: Fish Audio s2.1-pro-free (Neural multi-lingual synthesis)
     api_key = os.getenv("FISH_AUDIO_API_KEY", "").strip()
     if api_key:
         try:
@@ -388,8 +516,7 @@ async def _tts(text: str, voice: str, out: Path, elevenlabs_voice_id: str = "", 
     else:
         errors.append("fish_audio_key_missing")
 
-    # 2. Qwen3-TTS. The endpoint is an owner-provided compatible service;
-    # never print its token or request body.
+    # Tier 2: Qwen3-TTS (Local / Endpoint compatible service)
     qwen_url = os.getenv("QWEN3_TTS_URL", "").strip()
     qwen_key = os.getenv("QWEN3_TTS_API_KEY", "").strip()
     if qwen_url:
@@ -424,17 +551,17 @@ async def _tts(text: str, voice: str, out: Path, elevenlabs_voice_id: str = "", 
     else:
         errors.append("qwen3_tts_url_missing")
 
-    # 3. Edge TTS is the final free fallback, localized to the destination.
+    # Tier 3: Edge TTS (Final Free Fallback, calibrated rates to avoid robotic cadence)
     edge_voice = voice
     if not edge_voice or (lang == "ja" and not edge_voice.startswith("ja-")) or (lang == "en" and not edge_voice.startswith("en-")):
         edge_voice = "ja-JP-KeitaNeural" if lang == "ja" else "en-US-GuyNeural"
     try:
         import edge_tts
-        edge_rate = (narrator_profile or {}).get("edge_rate", "+0%")
+        edge_rate = (narrator_profile or {}).get("edge_rate", "-5%")
         await edge_tts.Communicate(text, edge_voice, rate=edge_rate).save(str(out))
         if out.exists() and out.stat().st_size > 2000:
             _trim_leading_silence(out)
-            print(f"TTS_ENGINE=edge_tts voice={edge_voice} bytes={out.stat().st_size}", flush=True)
+            print(f"TTS_ENGINE=edge_tts voice={edge_voice} rate={edge_rate} bytes={out.stat().st_size}", flush=True)
             return
         errors.append("edge_tts_empty_audio")
     except Exception as exc:
@@ -446,10 +573,34 @@ def choose_health_narrator(channel: str) -> dict:
     """Choose one of four gender-balanced documentary/news narrator profiles."""
     pools = {
         "health_usa": [
-            {"name": "Guy", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "en-US-GuyNeural", "fish_reference_env": "FISH_HEALTH_USA_MALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER", "qwen_speaker": "Guy"},
-            {"name": "Davis", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "en-US-DavisNeural", "fish_reference_env": "FISH_HEALTH_USA_MALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_2_SPEAKER", "qwen_speaker": "Davis"},
-            {"name": "Aria", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "+0%", "gender": "female", "edge_voice": "en-US-AriaNeural", "fish_reference_env": "FISH_HEALTH_USA_FEMALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Aria"},
-            {"name": "Jenny", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "+0%", "gender": "female", "edge_voice": "en-US-JennyNeural", "fish_reference_env": "FISH_HEALTH_USA_FEMALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_2_SPEAKER", "qwen_speaker": "Jenny"},
+            {
+                "name": "Adam", "delivery": "warm, authoritative, calm senior health documentary",
+                "gender": "male", "elevenlabs_voice_id": os.getenv("HEALTH_CLINIC_VOICE_ID_EN_B", "pNInz6obpgDQGcFmaJgB"),
+                "edge_rate": "-6%", "edge_voice": "en-US-GuyNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_MALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER", "qwen_speaker": "Adam",
+            },
+            {
+                "name": "Rachel", "delivery": "empathetic, trusted, conversational senior health guide",
+                "gender": "female", "elevenlabs_voice_id": os.getenv("HEALTH_CLINIC_VOICE_ID_EN_A", "21m00Tcm4TlvDq8ikWAM"),
+                "edge_rate": "-2%", "edge_voice": "en-US-AriaNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_FEMALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Rachel",
+            },
+            {
+                "name": "Guy", "delivery": "calm, measured documentary narration",
+                "gender": "male", "elevenlabs_voice_id": os.getenv("HEALTH_CLINIC_VOICE_ID_EN_B", "pNInz6obpgDQGcFmaJgB"),
+                "edge_rate": "-8%", "edge_voice": "en-US-GuyNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_MALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER", "qwen_speaker": "Guy",
+            },
+            {
+                "name": "Aria", "delivery": "professional news anchor delivery, crisp and steady",
+                "gender": "female", "elevenlabs_voice_id": os.getenv("HEALTH_CLINIC_VOICE_ID_EN_A", "21m00Tcm4TlvDq8ikWAM"),
+                "edge_rate": "+0%", "edge_voice": "en-US-AriaNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_FEMALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Aria",
+            },
         ],
         "health_japan": [
             {"name": "Keita", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "ja-JP-KeitaNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_1_SPEAKER", "qwen_speaker": "Keita"},
@@ -460,7 +611,7 @@ def choose_health_narrator(channel: str) -> dict:
     }
     pool = pools[channel]
     profile = random.choice(pool)
-    return {**profile, "id": profile["edge_voice"], "language": "ja-JP" if channel == "health_japan" else "en-US"}
+    return {**profile, "id": profile.get("elevenlabs_voice_id") or profile["edge_voice"], "language": "ja-JP" if channel == "health_japan" else "en-US"}
 
 
 def fetch_media_queries(channel: str, query: str) -> list[str]:
@@ -533,9 +684,13 @@ def make_srt(scene_texts: list[str], durations: list[float], lang: str, *, start
     out, n, t0 = [], 1, 0.0
     for text, dur in zip(scene_texts, durations):
         chunks = split_chunks(text, lang)
+        if not chunks:
+            t0 += dur
+            continue
         weights = [max(1, len(re.sub(r"\s", "", c))) for c in chunks]
-        total, cur = sum(weights), t0 + (0 if lang == "ja" or start_at_scene else 0.15)
-        usable = max(0.5, dur - 0.5)
+        total = sum(weights)
+        cur = t0 + (0 if lang == "ja" or start_at_scene else 0.15)
+        usable = dur if (lang == "ja" or start_at_scene) else max(0.5, dur - 0.5)
         for c, w in zip(chunks, weights):
             span = usable * w / total
             out.append(f"{n}\n{srt_time(cur)} --> {srt_time(cur + span)}\n{wrap2(c, lang)}\n")
@@ -563,13 +718,14 @@ def build_video(channel: str, data: dict, outdir: Path) -> dict:
         audio = tmp / f"a_{i:02d}.mp3"
         tts_voice = voice_profile["edge_voice"] if voice_profile else cfg["voice"]
         asyncio.run(_tts(sc["narration"], tts_voice, audio, selected_voice_id, require_fish=(lang == "ja"), narrator_profile=voice_profile))
-        dur = duration(audio) + 0.45
-        media = fetch_media(sc["visual"], want_video=(i % 2 == 0), used=used, tmp=tmp, idx=i, kind=cfg["kind"], channel=channel)
+        # Exact audio duration: zero padding bloat (+0.45s eliminated)
+        dur = duration(audio)
+        want_vid = (cfg["kind"] == "health") or (i % 2 == 0)
+        media = fetch_media(sc["visual"], want_video=want_vid, used=used, tmp=tmp, idx=i, kind=cfg["kind"], channel=channel)
         if media is None:
-            card = tmp / f"card_{i:02d}.jpg"
-            fallback_card(sc["visual"].title(), card, i)
-            media = {"type": "image", "path": card, "id": f"card{i}", "credit": "generated card"}
-            print(f"scene {i}: no stock media for '{sc['visual']}', used card", flush=True)
+            media = fetch_emergency_health_media(channel, used, tmp, idx)
+        if media is None:
+            raise RuntimeError(f"Zero tolerance for missing B-roll: scene {i} '{sc['visual']}' failed to retrieve authentic stock media.")
         credits.append({"scene": i, "id": media["id"], "type": media["type"], "credit": media["credit"], "query": media.get("query", sc["visual"])})
         clip = tmp / f"clip_{i:02d}.mp4"
         common = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-r", str(FPS),

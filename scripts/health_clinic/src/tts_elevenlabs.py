@@ -98,6 +98,35 @@ def _tts_single(text: str, voice_id: str, lang: str, speaker: str) -> str:
             "Generation stopped before using another TTS provider."
         )
 
+    # Tier 2: Qwen3-TTS Endpoint Fallback
+    qwen_url = os.getenv("QWEN3_TTS_URL", "").strip()
+    qwen_key = os.getenv("QWEN3_TTS_API_KEY", "").strip()
+    if qwen_url:
+        qwen_hash = hashlib.sha256(("qwen3-tts|" + lang + "|" + speaker + "|" + text).encode("utf-8")).hexdigest()[:20]
+        qwen_path = os.path.join(CACHE_DIR, f"{qwen_hash}.mp3")
+        if os.path.exists(qwen_path) and os.path.getsize(qwen_path) > 1000:
+            return qwen_path
+        try:
+            headers = {"Content-Type": "application/json"}
+            if qwen_key:
+                headers["Authorization"] = f"Bearer {qwen_key}"
+            payload = {
+                "text": text,
+                "language": "Japanese" if is_japanese else ("Korean" if normalized_lang == "ko" else "English"),
+                "speaker": "Rachel" if speaker == "A" else "Adam",
+                "instruct": "Calm, empathetic, professional senior health documentary narration, clear diction.",
+                "response_format": "mp3",
+            }
+            resp = requests.post(qwen_url, headers=headers, json=payload, timeout=120)
+            if resp.ok and len(resp.content) > 1000 and not resp.content.lstrip().startswith(b"{"):
+                with open(qwen_path, "wb") as f:
+                    f.write(resp.content)
+                print(f"[TTS_ENGINE] qwen3_tts lang={lang} speaker={speaker} bytes={len(resp.content)}")
+                return qwen_path
+        except Exception:
+            pass
+
+    # Tier 3: Edge-TTS (Calibrated rate to avoid flat, robotic cadence)
     edge_hash = hashlib.sha256(
         ("edge-tts-v2|" + lang + "|" + speaker + "|" + text).encode("utf-8")
     ).hexdigest()[:20]
@@ -121,9 +150,10 @@ def _tts_single(text: str, voice_id: str, lang: str, speaker: str) -> str:
     if not pair:
         raise RuntimeError(f"No configured free Edge TTS voice for language={lang}.")
     voice = pair[0] if speaker == "A" else pair[1]
+    rate = "-2%" if speaker == "A" else "-6%"
     import asyncio
     import edge_tts
-    asyncio.run(edge_tts.Communicate(text, voice).save(edge_path))
+    asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(edge_path))
     if not os.path.exists(edge_path) or os.path.getsize(edge_path) <= 1000:
         raise RuntimeError(f"Edge TTS failed for {lang}/{speaker}.")
     print(f"[TTS_ENGINE] edge_tts voice={voice} lang={lang} speaker={speaker} bytes={os.path.getsize(edge_path)}")

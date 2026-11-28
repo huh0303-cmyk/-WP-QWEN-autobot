@@ -230,11 +230,19 @@ def _timeline_to_srt(timeline: list, srt_path: str, max_words_per_cue: int = 8):
     idx = 1
     for seg in timeline:
         chunks = chunk_words(seg["text"], max_words_per_cue)
+        if not chunks:
+            continue
         total_chars = sum(len(c) for c in chunks) or 1
-        t = seg["start_ms"]
-        for c in chunks:
-            dur = max(int(seg["duration_ms"] * (len(c) / total_chars)), 800)
-            start, end = t, t + dur
+        seg_dur = int(seg["duration_ms"])
+        t = int(seg["start_ms"])
+        for i, c in enumerate(chunks):
+            # Proportional allocation of exact segment duration without drift
+            if i == len(chunks) - 1:
+                end = int(seg["start_ms"]) + seg_dur
+            else:
+                chunk_dur = int(round(seg_dur * (len(c) / total_chars)))
+                end = t + max(chunk_dur, 200)
+            start = t
             lines.append(f"{idx}\n{ms_to_srt_time(start)} --> {ms_to_srt_time(end)}\n{c}\n")
             idx += 1
             t = end

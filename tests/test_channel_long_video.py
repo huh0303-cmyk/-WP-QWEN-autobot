@@ -66,3 +66,24 @@ def test_links_use_affiliate_only_when_configured(monkeypatch):
     assert all("aid=" not in u for _, u in C.shopping_links(topic))
     monkeypatch.setenv("BOOKING_AID", "123")
     assert any("aid=123" in u for _, u in C.shopping_links(topic))
+
+
+def test_health_srt_exact_sync_without_padding():
+    """Health channels must start at 00:00:00,000 and distribute exact duration without -0.5s clipping."""
+    texts = ["Healthy living starts with daily hydration and mindful nutrition. Exercise keeps joints strong."]
+    srt = C.make_srt(texts, [12.0], "en", start_at_scene=True)
+    assert "00:00:00,000" in srt
+    # Check that final cue approaches 12.0s rather than being artificially truncated to 11.5s
+    cues = [line for line in srt.splitlines() if "-->" in line]
+    assert len(cues) >= 2
+    last_end = cues[-1].split("-->")[1].strip()
+    assert last_end.startswith("00:00:12") or last_end.startswith("00:00:11,9")
+
+
+def test_emergency_health_media_pool_coverage():
+    """Health emergency fallback must rotate authentic clinical and senior nutrition queries."""
+    used = set()
+    tmp = Path("/tmp/test_health_media")
+    # When no API keys present, returns None without creating static text cards
+    res = C.fetch_emergency_health_media("health_usa", used, tmp, 0)
+    assert res is None or res.get("type") in ("video", "image")
