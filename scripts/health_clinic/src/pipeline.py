@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from config import DRIVE_FOLDER_ID, DRIVE_SUBFOLDERS
 from src import script_generator, script_queue, thumbnail_generator, video_builder, youtube_uploader, notifier
 from src.drive_utils import get_drive_service, get_or_create_folder, upload_file
-from src.tts_elevenlabs import synthesize_dialogue_with_timeline
+from src.tts_free import synthesize_dialogue_with_timeline
 
 
 def run_pipeline(topic: str, lang: str, steps: list[str], publish_delay_hours: int = 3):

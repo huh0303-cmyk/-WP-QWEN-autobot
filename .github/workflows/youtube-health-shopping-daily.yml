@@ -1,13 +1,14 @@
 name: Daily long videos - Health Clinic USA / Japan + Seoul_Jisoo1 shopping
 
-# One narrated 3-5 minute video per channel per KST day. Scheduled uploads are PRIVATE only per owner instruction (2026-10-24).
-# Health TTS policy: both locales use Fish Audio -> Qwen3-TTS -> Edge TTS; no paid TTS fallback.
-# Upload happens only after the authenticated channel ID equals the locked UC ID; the job fails
-# visibly (and publishes nothing) while a channel's OAuth token is not yet re-authorised.
+# One narrated 3-5 minute video per channel per KST day.
+# Health Clinic USA (health_usa) scheduled daily cron publishes PUBLIC; Health_Clinic_Japan remains PRIVATE.
+# Health TTS policy: Fish Audio -> Qwen3-TTS -> Edge TTS; free-only TTS providers.
+# Build runs in environment FISH_AUDIO_API_KEY (for FISH_AUDIO_API_KEY), while upload runs without
+# environment override for health channels (repo-level OAuth) and in youtube-channels for shopping.
 on:
   schedule:
-    - cron: "37 3 * * *"   # 12:37 KST  Health Clinic USA (English)
-    - cron: "23 5 * * *"   # 14:23 KST  Health_Clinic_Japan (Japanese)
+    - cron: "37 3 * * *"   # 12:37 KST  Health Clinic USA (English, public)
+    - cron: "23 5 * * *"   # 14:23 KST  Health_Clinic_Japan (Japanese, private)
   workflow_dispatch:
     inputs:
       channel:
@@ -26,11 +27,11 @@ on:
         default: false
         type: boolean
       privacy:
-        description: Private only; public/unlisted release is disabled by owner instruction
+        description: YouTube video privacy status
         required: true
         default: private
         type: choice
-        options: [private]
+        options: [private, public]
       preflight_only:
         description: Only verify the exact channel / write access (no script, no render, no upload)
         required: true
@@ -50,18 +51,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  produce:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    environment: FISH_AUDIO_API_KEY
+    outputs:
+      channel: ${{ steps.pick.outputs.channel }}
+      privacy: ${{ steps.pick.outputs.privacy }}
+      should_upload: ${{ steps.pick.outputs.should_upload }}
+      preflight_only: ${{ steps.pick.outputs.preflight_only }}
+      force: ${{ steps.pick.outputs.force }}
+      bundle_dir: ${{ steps.pick.outputs.bundle_dir }}
     env:
       PYTHONUTF8: "1"
       LOCAL_TEXT_FALLBACK_ENABLED: "false"
       RUNNER_OLLAMA_BOOTSTRAP: "false"
-      YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-      YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-      HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN }}
-      HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP }}
-      YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1 }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
@@ -97,7 +101,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve channel and options
+        id: pick
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          INPUT_UPLOAD: ${{ inputs.upload }}
+          INPUT_PRIVACY: ${{ inputs.privacy }}
+          INPUT_PREFLIGHT: ${{ inputs.preflight_only }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            case "$SCHEDULE" in
+              "37 3 * * *") CH=health_usa; PRIV=public ;;
+              "23 5 * * *") CH=health_japan; PRIV=private ;;
+              *) echo "unknown schedule $SCHEDULE"; exit 1 ;;
+            esac
+            SHOULD_UPLOAD=true
+            PREFLIGHT=false
+            FORCE=false
+          else
+            CH="$INPUT_CHANNEL"
+            PRIV="${INPUT_PRIVACY:-private}"
+            SHOULD_UPLOAD="${INPUT_UPLOAD:-false}"
+            PREFLIGHT="${INPUT_PREFLIGHT:-false}"
+            FORCE="${INPUT_FORCE:-false}"
+          fi
+          BUNDLE_DIR="artifacts/long-video/${CH}/bundle"
+          echo "channel=$CH" >> "$GITHUB_OUTPUT"
+          echo "privacy=$PRIV" >> "$GITHUB_OUTPUT"
+          echo "should_upload=$SHOULD_UPLOAD" >> "$GITHUB_OUTPUT"
+          echo "preflight_only=$PREFLIGHT" >> "$GITHUB_OUTPUT"
+          echo "force=$FORCE" >> "$GITHUB_OUTPUT"
+          echo "bundle_dir=$BUNDLE_DIR" >> "$GITHUB_OUTPUT"
       - name: Install free production runtime
+        if: ${{ steps.pick.outputs.preflight_only != 'true' }}
         run: |
           set -e
           sudo apt-get update -qq
@@ -107,64 +147,166 @@ jobs:
           if [ ! -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ]; then
             sudo apt-get install -y -qq fonts-noto-cjk
           fi
-          python -m pip install --disable-pip-version-check requests pillow google-api-python-client google-auth edge-tts
-      - name: Resolve channel
-        id: pick
-        shell: bash
-        env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
-          INPUT_CHANNEL: ${{ inputs.channel }}
-        run: |
-          if [ "$EVENT" = "schedule" ]; then
-            case "$SCHEDULE" in
-              "37 3 * * *") CH=health_usa ;;
-              "23 5 * * *") CH=health_japan ;;
-              *) echo "unknown schedule $SCHEDULE"; exit 1 ;;
-            esac
-            echo "args=--channel $CH --upload --privacy private" >> "$GITHUB_OUTPUT"
-          else
-            ARGS="--channel $INPUT_CHANNEL"
-            [ "${{ inputs.upload }}" = "true" ] && ARGS="$ARGS --upload --privacy private"
-            [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
-            [ "${{ inputs.preflight_only }}" = "true" ] && ARGS="$ARGS --preflight-only"
-            [ -n "${{ inputs.topic }}" ] && ARGS="$ARGS --topic ${{ inputs.topic }}"
-            echo "args=$ARGS" >> "$GITHUB_OUTPUT"
-            CH="$INPUT_CHANNEL"
-          fi
-          echo "channel=$CH" >> "$GITHUB_OUTPUT"
+          python -m pip install --disable-pip-version-check requests pillow edge-tts
       - name: Report health TTS fallback readiness
-        if: ${{ startsWith(steps.pick.outputs.channel, 'health_') }}
-        env:
-          FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
-          QWEN3_TTS_URL: ${{ vars.QWEN3_TTS_URL }}
-          QWEN3_TTS_API_KEY: ${{ secrets.QWEN3_TTS_API_KEY }}
+        if: ${{ startsWith(steps.pick.outputs.channel, 'health_') && steps.pick.outputs.preflight_only != 'true' }}
         run: |
-          if [ -z "${FISH_AUDIO_API_KEY:-}" ]; then echo "Fish Audio unavailable; Qwen3-TTS/Edge TTS fallback may continue."; fi
-          if [ -z "${QWEN3_TTS_URL:-}" ]; then echo "::warning title=Qwen3-TTS endpoint missing::Set Actions variable QWEN3_TTS_URL; the chain will fall through to Edge TTS."; fi
+          if [ -z "${FISH_AUDIO_API_KEY:-}" ]; then echo "::warning title=Fish Audio key missing::Fish Audio unavailable; Qwen3-TTS/Edge TTS fallback will be used."; else echo "Fish Audio key is available to the build job."; fi
+          if [ -z "${QWEN3_TTS_URL:-}" ]; then echo "QWEN3_TTS_URL unset; fallback after Fish Audio goes to Edge TTS."; fi
           echo "Credential values are never printed."
-      - name: Write script, narrate, render, verify channel, upload
-        run: python -u scripts/channel_long_video.py ${{ steps.pick.outputs.args }}
-      - name: Keep manifest, subtitles and receipt (video only for build-only runs)
-        if: always()
+      - name: Write script, narrate, render bundle
+        if: ${{ steps.pick.outputs.preflight_only != 'true' }}
+        env:
+          INPUT_TOPIC: ${{ inputs.topic }}
+        run: |
+          ARGS=(--channel "${{ steps.pick.outputs.channel }}" --outdir "${{ steps.pick.outputs.bundle_dir }}" --privacy "${{ steps.pick.outputs.privacy }}")
+          [ -n "${INPUT_TOPIC:-}" ] && ARGS+=(--topic "$INPUT_TOPIC")
+          python -u scripts/channel_long_video.py "${ARGS[@]}"
+      - name: Upload built video bundle artifact
+        if: ${{ always() && steps.pick.outputs.preflight_only != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: long-video-${{ steps.pick.outputs.channel }}-${{ github.run_id }}
           path: |
-            artifacts/long-video/${{ steps.pick.outputs.channel }}/**/manifest.json
-            artifacts/long-video/${{ steps.pick.outputs.channel }}/**/subtitles.srt
-            artifacts/long-video/${{ steps.pick.outputs.channel }}/**/publication_receipt.json
-            artifacts/long-video/${{ steps.pick.outputs.channel }}/**/thumbnail.jpg
-            artifacts/long-video/${{ steps.pick.outputs.channel }}/**/video.mp4
+            ${{ steps.pick.outputs.bundle_dir }}/manifest.json
+            ${{ steps.pick.outputs.bundle_dir }}/subtitles.srt
+            ${{ steps.pick.outputs.bundle_dir }}/thumbnail.jpg
+            ${{ steps.pick.outputs.bundle_dir }}/video.mp4
           retention-days: 14
           if-no-files-found: warn
-      - name: Send KakaoTalk upload report (Public / Private status)
-        if: always() && steps.produce.outcome == 'success'
-        env:
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+
+  upload_health:
+    needs: build
+    if: ${{ needs.build.outputs.channel != 'shopping' && (needs.build.outputs.should_upload == 'true' || needs.build.outputs.preflight_only == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+      YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN }}
+      HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP }}
+      KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+      KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install upload runtime
+        run: python -m pip install --disable-pip-version-check requests google-api-python-client google-auth
+      - name: Exact-channel preflight check
+        if: ${{ needs.build.outputs.preflight_only == 'true' }}
+        run: python -u scripts/channel_long_video.py --channel "${{ needs.build.outputs.channel }}" --preflight-only
+      - name: Download built video bundle
+        if: ${{ needs.build.outputs.preflight_only != 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: long-video-${{ needs.build.outputs.channel }}-${{ github.run_id }}
+          path: ${{ needs.build.outputs.bundle_dir }}
+      - name: Verify exact channel and upload bundle
+        if: ${{ needs.build.outputs.preflight_only != 'true' }}
         run: |
-          python scripts/youtube_notify_kakao.py \
-            --channel "${{ steps.pick.outputs.channel || inputs.channel }}" \
-            --title "Daily Health/Shopping Video" \
-            --privacy "${{ inputs.privacy || 'private' }}"
+          ARGS=(--channel "${{ needs.build.outputs.channel }}" --upload-bundle "${{ needs.build.outputs.bundle_dir }}" --privacy "${{ needs.build.outputs.privacy }}" --upload)
+          [ "${{ needs.build.outputs.force }}" = "true" ] && ARGS+=(--force)
+          python -u scripts/channel_long_video.py "${ARGS[@]}"
+      - name: Upload publication receipt
+        if: ${{ always() && needs.build.outputs.preflight_only != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-video-receipt-${{ needs.build.outputs.channel }}-${{ github.run_id }}
+          path: |
+            ${{ needs.build.outputs.bundle_dir }}/manifest.json
+            ${{ needs.build.outputs.bundle_dir }}/publication_receipt.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Send KakaoTalk upload report (Public / Private status)
+        if: ${{ success() && needs.build.outputs.preflight_only != 'true' }}
+        run: |
+          RECEIPT="${{ needs.build.outputs.bundle_dir }}/publication_receipt.json"
+          if [ ! -f "$RECEIPT" ]; then
+            echo "No publication_receipt.json (upload skipped); skipping Kakao alert."
+            exit 0
+          fi
+          BUNDLE_DIR="${{ needs.build.outputs.bundle_dir }}" python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          b = Path(os.environ["BUNDLE_DIR"])
+          receipt = json.loads((b / "publication_receipt.json").read_text(encoding="utf-8"))
+          manifest = json.loads((b / "manifest.json").read_text(encoding="utf-8"))
+          subprocess.run([
+              "python", "scripts/youtube_notify_kakao.py",
+              "--channel", manifest.get("channel", "health"),
+              "--title", receipt.get("title") or manifest.get("title", "Daily Health Video"),
+              "--video-id", receipt.get("video_id", ""),
+              "--privacy", receipt.get("privacy_status", "private"),
+          ], check=False)
+          PY
+
+  upload_shopping:
+    needs: build
+    if: ${{ needs.build.outputs.channel == 'shopping' && (needs.build.outputs.should_upload == 'true' || needs.build.outputs.preflight_only == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: youtube-channels
+    env:
+      PYTHONUTF8: "1"
+      YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1 }}
+      KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+      KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install upload runtime
+        run: python -m pip install --disable-pip-version-check requests google-api-python-client google-auth
+      - name: Exact-channel preflight check
+        if: ${{ needs.build.outputs.preflight_only == 'true' }}
+        run: python -u scripts/channel_long_video.py --channel shopping --preflight-only
+      - name: Download built video bundle
+        if: ${{ needs.build.outputs.preflight_only != 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: long-video-shopping-${{ github.run_id }}
+          path: ${{ needs.build.outputs.bundle_dir }}
+      - name: Verify exact channel and upload bundle
+        if: ${{ needs.build.outputs.preflight_only != 'true' }}
+        run: |
+          ARGS=(--channel shopping --upload-bundle "${{ needs.build.outputs.bundle_dir }}" --privacy "${{ needs.build.outputs.privacy }}" --upload)
+          [ "${{ needs.build.outputs.force }}" = "true" ] && ARGS+=(--force)
+          python -u scripts/channel_long_video.py "${ARGS[@]}"
+      - name: Upload publication receipt
+        if: ${{ always() && needs.build.outputs.preflight_only != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-video-receipt-shopping-${{ github.run_id }}
+          path: |
+            ${{ needs.build.outputs.bundle_dir }}/manifest.json
+            ${{ needs.build.outputs.bundle_dir }}/publication_receipt.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Send KakaoTalk upload report (Public / Private status)
+        if: ${{ success() && needs.build.outputs.preflight_only != 'true' }}
+        run: |
+          RECEIPT="${{ needs.build.outputs.bundle_dir }}/publication_receipt.json"
+          if [ ! -f "$RECEIPT" ]; then
+            echo "No publication_receipt.json (upload skipped); skipping Kakao alert."
+            exit 0
+          fi
+          BUNDLE_DIR="${{ needs.build.outputs.bundle_dir }}" python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          b = Path(os.environ["BUNDLE_DIR"])
+          receipt = json.loads((b / "publication_receipt.json").read_text(encoding="utf-8"))
+          manifest = json.loads((b / "manifest.json").read_text(encoding="utf-8"))
+          subprocess.run([
+              "python", "scripts/youtube_notify_kakao.py",
+              "--channel", manifest.get("channel", "shopping"),
+              "--title", receipt.get("title") or manifest.get("title", "Daily Shopping Video"),
+              "--video-id", receipt.get("video_id", ""),
+              "--privacy", receipt.get("privacy_status", "private"),
+          ], check=False)
+          PY

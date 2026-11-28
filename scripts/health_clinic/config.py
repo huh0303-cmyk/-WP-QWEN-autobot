@@ -16,8 +16,6 @@ LANGUAGES = {
     "kr": {
         "code": "ko",
         "label": "한국어",
-        "voice_id_a_env": "ELEVENLABS_VOICE_ID_KR_A",
-        "voice_id_b_env": "ELEVENLABS_VOICE_ID_KR_B",
         "channel_id_env": "YOUTUBE_CHANNEL_ID_KR",
         "youtube_category_id": "27",  # Education
         "default_locale": "ko-KR",
@@ -25,8 +23,6 @@ LANGUAGES = {
     "en": {
         "code": "en",
         "label": "English",
-        "voice_id_a_env": "ELEVENLABS_VOICE_ID_EN_A",   # Rachel
-        "voice_id_b_env": "ELEVENLABS_VOICE_ID_EN_B",   # Bella
         "channel_id_env": "YOUTUBE_CHANNEL_ID_EN",
         "youtube_category_id": "27",
         "default_locale": "en-US",
@@ -34,8 +30,6 @@ LANGUAGES = {
     "jp": {
         "code": "ja",
         "label": "日本語",
-        "voice_id_a_env": "ELEVENLABS_VOICE_ID_JP_A",
-        "voice_id_b_env": "ELEVENLABS_VOICE_ID_JP_B",
         "channel_id_env": "YOUTUBE_CHANNEL_ID_JP",
         "youtube_category_id": "27",
         "default_locale": "ja-JP",

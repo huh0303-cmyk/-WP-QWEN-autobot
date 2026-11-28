@@ -16,7 +16,7 @@ on:
       - 'scripts/survival_adjective_short.py'
       - 'scripts/topik_quiz_shorts.py'
       - 'scripts/topik_quiz_longform.py'
-      - 'scripts/health_clinic/src/tts_elevenlabs.py'
+      - 'scripts/health_clinic/src/tts_free.py'
       - 'scripts/youtube_video_pipeline_legacy.py'
       - 'scripts/youtube_github_worker.py'
       - '.github/workflows/youtube-language-adjectives-daily.yml'
@@ -47,7 +47,7 @@ jobs:
         run: python -m py_compile scripts/classic_reads_longform.py scripts/archive_footage_longform.py scripts/nasa_archive_longform.py
       - name: Compile all migrated production TTS paths
         run: |
-          python -m py_compile scripts/survival_adjective_short.py scripts/topik_quiz_shorts.py scripts/topik_quiz_longform.py scripts/health_clinic/src/tts_elevenlabs.py scripts/youtube_video_pipeline_legacy.py scripts/youtube_github_worker.py scripts/elevenlabs_voice_audit.py multilang_quiz/scripts/make_quiz_short_multi.py
+          python -m py_compile scripts/survival_adjective_short.py scripts/topik_quiz_shorts.py scripts/topik_quiz_longform.py scripts/health_clinic/src/tts_free.py scripts/youtube_video_pipeline_legacy.py scripts/youtube_github_worker.py scripts/elevenlabs_voice_audit.py multilang_quiz/scripts/make_quiz_short_multi.py
       - name: Verify all migrated TTS paths prefer Fish Audio and avoid paid endpoints
         run: |
           python - <<'PY'
@@ -56,7 +56,7 @@ jobs:
               'scripts/survival_adjective_short.py',
               'scripts/topik_quiz_shorts.py',
               'scripts/topik_quiz_longform.py',
-              'scripts/health_clinic/src/tts_elevenlabs.py',
+              'scripts/health_clinic/src/tts_free.py',
               'scripts/youtube_video_pipeline_legacy.py',
               'scripts/elevenlabs_voice_audit.py',
               'multilang_quiz/scripts/make_quiz_short_multi.py',
