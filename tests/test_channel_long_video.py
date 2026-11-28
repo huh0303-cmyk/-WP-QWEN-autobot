@@ -206,8 +206,76 @@ def test_r2_choose_health_narrator_four_distinct_profiles():
         seen_fish.add(p["fish_reference_env"])
         seen_qwen.add(p["qwen_speaker_env"])
         assert "elevenlabs_voice_id" not in p
-    assert seen_voices == {"en-US-GuyNeural", "en-US-AriaNeural", "en-US-DavisNeural", "en-US-JennyNeural"}
+    assert seen_voices == {"en-US-GuyNeural", "en-US-AriaNeural", "en-US-AndrewNeural", "en-US-JennyNeural"}
     assert len(seen_fish) == 4 and len(seen_qwen) == 4
+
+    jp_voices, jp_fish, jp_qwen = set(), set(), set()
+    for _ in range(80):
+        p = C.choose_health_narrator("health_japan")
+        jp_voices.add(p["edge_voice"])
+        jp_fish.add(p["fish_reference_env"])
+        jp_qwen.add(p["qwen_speaker_env"])
+        assert "elevenlabs_voice_id" not in p
+    assert jp_voices == {"ja-JP-KeitaNeural", "ja-JP-NanamiNeural"}
+    assert len(jp_fish) == 4 and len(jp_qwen) == 4
+
+    src = (ROOT / "scripts/channel_long_video.py").read_text(encoding="utf-8")
+    for dead in ("DavisNeural", "DaichiNeural", "AoiNeural"):
+        assert dead not in src
+
+
+def test_r2_edge_tts_fallback_retries_on_no_audio_received(monkeypatch, tmp_path):
+    sample_mp3 = tmp_path / "tone.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.8", "-c:a", "libmp3lame", str(sample_mp3)],
+        check=True, capture_output=True,
+    )
+    valid_bytes = sample_mp3.read_bytes()
+    monkeypatch.setattr(C, "_trim_silence", lambda p: 0.0)
+    monkeypatch.delenv("FISH_AUDIO_API_KEY", raising=False)
+    monkeypatch.delenv("QWEN3_TTS_URL", raising=False)
+    monkeypatch.delenv("QWEN3_TTS_COMMAND", raising=False)
+
+    import edge_tts
+    from edge_tts.exceptions import NoAudioReceived
+
+    tried_en = []
+
+    class FakeEnComm:
+        def __init__(self, text, voice, **kwargs):
+            self.voice = voice
+            tried_en.append(voice)
+
+        async def stream(self):
+            if self.voice == "en-US-GuyNeural":
+                raise NoAudioReceived("No audio was received.")
+            yield {"type": "audio", "data": valid_bytes}
+            yield {"type": "WordBoundary", "text": "Fallback", "offset": 500_000, "duration": 2_000_000}
+
+    monkeypatch.setattr(edge_tts, "Communicate", FakeEnComm)
+    eng, timings = asyncio.run(C._tts("Fallback test", "en-US-GuyNeural", tmp_path / "en_fb.mp3"))
+    assert eng == "edge_tts"
+    assert tried_en == ["en-US-GuyNeural", "en-US-AriaNeural"]
+    assert timings == [{"text": "Fallback", "start": 0.05, "end": 0.25}]
+
+    tried_ja = []
+
+    class FakeJaComm:
+        def __init__(self, text, voice, **kwargs):
+            self.voice = voice
+            tried_ja.append(voice)
+
+        async def stream(self):
+            if self.voice == "ja-JP-NanamiNeural":
+                raise NoAudioReceived("No audio was received.")
+            yield {"type": "audio", "data": valid_bytes}
+            yield {"type": "WordBoundary", "text": "テスト", "offset": 0, "duration": 2_000_000}
+
+    monkeypatch.setattr(edge_tts, "Communicate", FakeJaComm)
+    eng_ja, timings_ja = asyncio.run(C._tts("テスト", "ja-JP-NanamiNeural", tmp_path / "ja_fb.mp3", require_fish=True))
+    assert eng_ja == "edge_tts"
+    assert tried_ja == ["ja-JP-NanamiNeural", "ja-JP-KeitaNeural"]
+    assert timings_ja == [{"text": "テスト", "start": 0.0, "end": 0.2}]
 
 
 def test_r2_tts_strict_priority_order_and_fallbacks(monkeypatch, tmp_path):

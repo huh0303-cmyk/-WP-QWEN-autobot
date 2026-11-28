@@ -623,42 +623,56 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
         errors.append("qwen3_tts_not_configured")
 
     # 3. Edge TTS
-    edge_voice = voice
-    if not edge_voice or (lang == "ja" and not edge_voice.startswith("ja-")) or (lang == "en" and not edge_voice.startswith("en-")):
-        edge_voice = "ja-JP-KeitaNeural" if lang == "ja" else "en-US-GuyNeural"
+    primary_voice = voice
+    if not primary_voice or (lang == "ja" and not primary_voice.startswith("ja-")) or (lang == "en" and not primary_voice.startswith("en-")):
+        primary_voice = "ja-JP-KeitaNeural" if lang == "ja" else "en-US-GuyNeural"
+    fallback_voices = (
+        ("ja-JP-NanamiNeural", "ja-JP-KeitaNeural")
+        if lang == "ja"
+        else ("en-US-AriaNeural", "en-US-GuyNeural", "en-US-JennyNeural", "en-US-AndrewNeural")
+    )
+    edge_candidates = list(dict.fromkeys([primary_voice, *fallback_voices]))
     try:
         import edge_tts
-        edge_rate = (narrator_profile or {}).get("edge_rate", "-5%")
-        word_timings: list[dict] = []
-        try:
-            comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, boundary="WordBoundary")
-        except TypeError:
-            comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate)
-        if hasattr(comm, "stream"):
-            with out.open("wb") as fh:
-                async for chunk in comm.stream():
-                    ctype = chunk.get("type")
-                    if ctype == "audio" and chunk.get("data"):
-                        fh.write(chunk["data"])
-                    elif ctype == "WordBoundary":
-                        start_s = chunk.get("offset", 0) / 10_000_000.0
-                        dur_s = chunk.get("duration", 0) / 10_000_000.0
-                        word_timings.append({"text": chunk.get("text", ""), "start": start_s, "end": start_s + dur_s})
-        else:
-            await comm.save(str(out))
-        if out.exists() and out.stat().st_size > 2000:
-            lead_removed = _trim_silence(out)
-            shifted_timings = []
-            for wt in word_timings:
-                st = max(0.0, wt["start"] - lead_removed)
-                en = max(st + 0.02, wt["end"] - lead_removed)
-                if wt["end"] > lead_removed:
-                    shifted_timings.append({"text": wt["text"], "start": st, "end": en})
-            print(f"TTS_ENGINE=edge_tts voice={edge_voice} rate={edge_rate} bytes={out.stat().st_size}", flush=True)
-            return "edge_tts", (shifted_timings or None)
-        errors.append("edge_tts_empty_audio")
     except Exception as exc:
         errors.append(f"edge_tts_{type(exc).__name__}")
+        edge_candidates = []
+    edge_rate = (narrator_profile or {}).get("edge_rate", "-5%")
+    for edge_voice in edge_candidates:
+        out.unlink(missing_ok=True)
+        word_timings: list[dict] = []
+        try:
+            try:
+                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, boundary="WordBoundary")
+            except TypeError:
+                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate)
+            if hasattr(comm, "stream"):
+                with out.open("wb") as fh:
+                    async for chunk in comm.stream():
+                        ctype = chunk.get("type")
+                        if ctype == "audio" and chunk.get("data"):
+                            fh.write(chunk["data"])
+                        elif ctype == "WordBoundary":
+                            start_s = chunk.get("offset", 0) / 10_000_000.0
+                            dur_s = chunk.get("duration", 0) / 10_000_000.0
+                            word_timings.append({"text": chunk.get("text", ""), "start": start_s, "end": start_s + dur_s})
+            else:
+                await comm.save(str(out))
+            if out.exists() and out.stat().st_size > 2000:
+                lead_removed = _trim_silence(out)
+                shifted_timings = []
+                for wt in word_timings:
+                    st = max(0.0, wt["start"] - lead_removed)
+                    en = max(st + 0.02, wt["end"] - lead_removed)
+                    if wt["end"] > lead_removed:
+                        shifted_timings.append({"text": wt["text"], "start": st, "end": en})
+                print(f"TTS_ENGINE=edge_tts voice={edge_voice} rate={edge_rate} bytes={out.stat().st_size}", flush=True)
+                return "edge_tts", (shifted_timings or None)
+            out.unlink(missing_ok=True)
+            errors.append(f"edge_tts_empty_audio({edge_voice})")
+        except Exception as exc:
+            out.unlink(missing_ok=True)
+            errors.append(f"edge_tts_{type(exc).__name__}({edge_voice})")
     raise RuntimeError("TTS providers exhausted in required order Fish Audio -> Qwen3-TTS -> Edge TTS: " + ", ".join(errors))
 
 
@@ -679,10 +693,10 @@ def choose_health_narrator(channel: str) -> dict:
                 "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Rachel",
             },
             {
-                "name": "Davis", "delivery": "calm, measured documentary narration",
-                "gender": "male", "edge_rate": "-8%", "edge_voice": "en-US-DavisNeural",
+                "name": "Andrew", "delivery": "calm, measured documentary narration",
+                "gender": "male", "edge_rate": "-4%", "edge_voice": "en-US-AndrewNeural",
                 "fish_reference_env": "FISH_HEALTH_USA_MALE_2_REFERENCE_ID",
-                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_2_SPEAKER", "qwen_speaker": "Davis",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_2_SPEAKER", "qwen_speaker": "Andrew",
             },
             {
                 "name": "Jenny", "delivery": "professional news anchor delivery, crisp and steady",
@@ -693,9 +707,9 @@ def choose_health_narrator(channel: str) -> dict:
         ],
         "health_japan": [
             {"name": "Keita", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "ja-JP-KeitaNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_1_SPEAKER", "qwen_speaker": "Keita"},
-            {"name": "Daichi", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "ja-JP-DaichiNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_2_SPEAKER", "qwen_speaker": "Daichi"},
+            {"name": "Daichi", "delivery": "calm, measured documentary narration", "edge_rate": "-6%", "gender": "male", "edge_voice": "ja-JP-KeitaNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_2_SPEAKER", "qwen_speaker": "Daichi"},
             {"name": "Nanami", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "+0%", "gender": "female", "edge_voice": "ja-JP-NanamiNeural", "fish_reference_env": "FISH_HEALTH_JP_FEMALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_1_SPEAKER", "qwen_speaker": "Nanami"},
-            {"name": "Aoi", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "+0%", "gender": "female", "edge_voice": "ja-JP-AoiNeural", "fish_reference_env": "FISH_HEALTH_JP_FEMALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_2_SPEAKER", "qwen_speaker": "Aoi"},
+            {"name": "Aoi", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "-2%", "gender": "female", "edge_voice": "ja-JP-NanamiNeural", "fish_reference_env": "FISH_HEALTH_JP_FEMALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_2_SPEAKER", "qwen_speaker": "Aoi"},
         ],
     }
     pool = pools[channel]
