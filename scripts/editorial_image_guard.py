@@ -91,9 +91,20 @@ def historical_photo_urls(posts):
 def filter_wp_images(site, images, auth=None):
     if not images: return []
     try:
-        urls=historical_photo_urls(recent_posts(site,auth))
+        posts = recent_posts(site, auth)
+        urls = historical_photo_urls(posts)
+        if posts and not urls:
+            raise AssertionError(
+                f"IMAGE_GUARD_DIAGNOSTIC_FAILURE: {len(posts)} recent posts found on {site}, "
+                f"but 0 historical photo URLs extracted. Radar uncalibrated."
+            )
         with ThreadPoolExecutor(max_workers=6) as pool:
             known=list(pool.map(image_fingerprint,urls))
+        if posts and not known:
+            raise AssertionError(
+                f"IMAGE_GUARD_DIAGNOSTIC_FAILURE: {len(posts)} recent posts found on {site}, "
+                f"but known fingerprint cache is 0. Radar uncalibrated."
+            )
         accepted=[]
         for url in images:
             candidate=image_fingerprint(url)
@@ -102,9 +113,50 @@ def filter_wp_images(site, images, auth=None):
                 continue
             accepted.append(url);known.append(candidate)
         return accepted
+    except AssertionError:
+        raise
     except Exception as exc:
         print(f"IMAGE_CHECK_UNAVAILABLE: {type(exc).__name__}; no unchecked image attached")
         return []
+
+
+def guard_media_upload(site, image_data, auth=None):
+    """Hard gate: verify image bytes or URL against 15-day historical photos.
+
+    Enforces dHash (distance <= 6) and aHash (distance <= 6) check.
+    Raises ValueError on duplicate match to completely block REST media upload.
+    """
+    if isinstance(image_data, (bytes, bytearray)):
+        candidate = fingerprint(bytes(image_data))
+    elif isinstance(image_data, str) and image_data.startswith(("http://", "https://")):
+        candidate = image_fingerprint(image_data)
+    else:
+        raise ValueError("Invalid image_data: expected bytes or HTTP(S) URL")
+
+    posts = recent_posts(site, auth)
+    urls = historical_photo_urls(posts)
+    if posts and not urls:
+        raise AssertionError(
+            f"IMAGE_GUARD_DIAGNOSTIC_FAILURE: {len(posts)} recent posts found on {site}, "
+            f"but 0 historical photo URLs extracted. Pre-upload radar uncalibrated."
+        )
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        known = list(pool.map(image_fingerprint, urls))
+
+    if posts and not known:
+        raise AssertionError(
+            f"IMAGE_GUARD_DIAGNOSTIC_FAILURE: {len(posts)} recent posts found on {site}, "
+            f"but known fingerprint cache is 0. Pre-upload radar uncalibrated."
+        )
+
+    for old in known:
+        if same_photo(candidate, old):
+            raise ValueError(
+                f"IMAGE_DUPLICATE_VIOLATION: candidate matches recent photo ({old.get('sha', '')[:12]}) "
+                f"within 15-day window on {site} (dHash <= 6, aHash <= 6)"
+            )
+    return True
+
 
 
 
