@@ -44,10 +44,11 @@ def recent_posts(site, auth=None):
     cutoff = datetime.now(timezone.utc) - timedelta(days=15)
     posts = []
     for page in range(1, 101):
+        # NOTE: Do NOT pass _fields when requesting _embed: in WordPress Core REST API,
+        # specifying _fields strips _embedded sub-resources, making wp:featuredmedia empty!
         r = requests.get(site.rstrip('/') + '/wp-json/wp/v2/posts', auth=auth,
             params={"per_page": 100, "page": page, "status": "publish",
-                    "after": cutoff.isoformat(), "_embed": "wp:featuredmedia",
-                    "_fields": "id,date,content,featured_media,_embedded"}, timeout=30)
+                    "after": cutoff.isoformat(), "_embed": "true"}, timeout=30)
         if r.status_code == 400 and page > 1:
             break
         r.raise_for_status()
