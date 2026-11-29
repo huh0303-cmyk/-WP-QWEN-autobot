@@ -638,14 +638,18 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
         errors.append(f"edge_tts_{type(exc).__name__}")
         edge_candidates = []
     edge_rate = (narrator_profile or {}).get("edge_rate", "-5%")
+    edge_pitch = (narrator_profile or {}).get("edge_pitch", "+0Hz")
     for edge_voice in edge_candidates:
         out.unlink(missing_ok=True)
         word_timings: list[dict] = []
         try:
             try:
-                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, boundary="WordBoundary")
+                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, pitch=edge_pitch, boundary="WordBoundary")
             except TypeError:
-                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate)
+                try:
+                    comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, pitch=edge_pitch)
+                except TypeError:
+                    comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate)
             if hasattr(comm, "stream"):
                 with out.open("wb") as fh:
                     async for chunk in comm.stream():
@@ -677,39 +681,87 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
 
 
 def choose_health_narrator(channel: str) -> dict:
-    """Choose one of four gender-balanced documentary/news narrator profiles."""
+    """Choose one of six (3 male + 3 female) news/documentary narrator profiles with random rotation."""
     pools = {
         "health_usa": [
+            # Male 3
             {
-                "name": "Adam", "delivery": "warm, authoritative, calm senior health documentary",
-                "gender": "male", "edge_rate": "-6%", "edge_voice": "en-US-GuyNeural",
+                "name": "Christopher", "delivery": "authoritative, deep-toned news anchor and investigative documentary narrator",
+                "gender": "male", "edge_rate": "-4%", "edge_pitch": "+0Hz", "edge_voice": "en-US-ChristopherNeural",
                 "fish_reference_env": "FISH_HEALTH_USA_MALE_1_REFERENCE_ID",
-                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER", "qwen_speaker": "Adam",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER", "qwen_speaker": "Christopher",
             },
             {
-                "name": "Rachel", "delivery": "empathetic, trusted, conversational senior health guide",
-                "gender": "female", "edge_rate": "-2%", "edge_voice": "en-US-AriaNeural",
-                "fish_reference_env": "FISH_HEALTH_USA_FEMALE_1_REFERENCE_ID",
-                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Rachel",
-            },
-            {
-                "name": "Andrew", "delivery": "calm, measured documentary narration",
-                "gender": "male", "edge_rate": "-4%", "edge_voice": "en-US-AndrewNeural",
+                "name": "Guy", "delivery": "warm, calm, measured documentary storyteller",
+                "gender": "male", "edge_rate": "-6%", "edge_pitch": "-2Hz", "edge_voice": "en-US-GuyNeural",
                 "fish_reference_env": "FISH_HEALTH_USA_MALE_2_REFERENCE_ID",
-                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_2_SPEAKER", "qwen_speaker": "Andrew",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_2_SPEAKER", "qwen_speaker": "Guy",
             },
             {
-                "name": "Jenny", "delivery": "professional news anchor delivery, crisp and steady",
-                "gender": "female", "edge_rate": "+0%", "edge_voice": "en-US-JennyNeural",
+                "name": "Eric", "delivery": "deep, rational, steady clinical documentary narrator",
+                "gender": "male", "edge_rate": "-5%", "edge_pitch": "+0Hz", "edge_voice": "en-US-EricNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_MALE_3_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_3_SPEAKER", "qwen_speaker": "Eric",
+            },
+            # Female 3
+            {
+                "name": "Jenny", "delivery": "professional, crisp, prime-time news anchor delivery",
+                "gender": "female", "edge_rate": "+0%", "edge_pitch": "+0Hz", "edge_voice": "en-US-JennyNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_FEMALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_1_SPEAKER", "qwen_speaker": "Jenny",
+            },
+            {
+                "name": "Aria", "delivery": "empathetic, trusted, measured documentary health guide",
+                "gender": "female", "edge_rate": "-2%", "edge_pitch": "-1Hz", "edge_voice": "en-US-AriaNeural",
                 "fish_reference_env": "FISH_HEALTH_USA_FEMALE_2_REFERENCE_ID",
-                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_2_SPEAKER", "qwen_speaker": "Jenny",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_2_SPEAKER", "qwen_speaker": "Aria",
+            },
+            {
+                "name": "Michelle", "delivery": "serious, intelligent, deep-toned documentary narrator",
+                "gender": "female", "edge_rate": "-3%", "edge_pitch": "-2Hz", "edge_voice": "en-US-MichelleNeural",
+                "fish_reference_env": "FISH_HEALTH_USA_FEMALE_3_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_USA_FEMALE_3_SPEAKER", "qwen_speaker": "Michelle",
             },
         ],
         "health_japan": [
-            {"name": "Keita", "delivery": "calm, measured documentary narration", "edge_rate": "-8%", "gender": "male", "edge_voice": "ja-JP-KeitaNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_1_SPEAKER", "qwen_speaker": "Keita"},
-            {"name": "Daichi", "delivery": "calm, measured documentary narration", "edge_rate": "-6%", "gender": "male", "edge_voice": "ja-JP-KeitaNeural", "fish_reference_env": "FISH_HEALTH_JP_MALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_2_SPEAKER", "qwen_speaker": "Daichi"},
-            {"name": "Nanami", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "+0%", "gender": "female", "edge_voice": "ja-JP-NanamiNeural", "fish_reference_env": "FISH_HEALTH_JP_FEMALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_1_SPEAKER", "qwen_speaker": "Nanami"},
-            {"name": "Aoi", "delivery": "professional news anchor delivery, crisp and steady", "edge_rate": "-2%", "gender": "female", "edge_voice": "ja-JP-NanamiNeural", "fish_reference_env": "FISH_HEALTH_JP_FEMALE_2_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_2_SPEAKER", "qwen_speaker": "Aoi"},
+            # Male 3
+            {
+                "name": "Keita", "delivery": "calm, measured documentary narration, authoritative mid-low tone",
+                "gender": "male", "edge_rate": "-6%", "edge_pitch": "-3Hz", "edge_voice": "ja-JP-KeitaNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_MALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_1_SPEAKER", "qwen_speaker": "Keita",
+            },
+            {
+                "name": "Naoki", "delivery": "deep, trustworthy, clinical documentary anchor",
+                "gender": "male", "edge_rate": "-8%", "edge_pitch": "-5Hz", "edge_voice": "ja-JP-KeitaNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_MALE_2_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_2_SPEAKER", "qwen_speaker": "Naoki",
+            },
+            {
+                "name": "Daichi", "delivery": "precise, authoritative public broadcast news anchor tone",
+                "gender": "male", "edge_rate": "-3%", "edge_pitch": "-1Hz", "edge_voice": "ja-JP-KeitaNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_MALE_3_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_MALE_3_SPEAKER", "qwen_speaker": "Daichi",
+            },
+            # Female 3
+            {
+                "name": "Nanami", "delivery": "dignified, crisp, prime-time news anchor delivery",
+                "gender": "female", "edge_rate": "+0%", "edge_pitch": "+0Hz", "edge_voice": "ja-JP-NanamiNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_FEMALE_1_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_1_SPEAKER", "qwen_speaker": "Nanami",
+            },
+            {
+                "name": "Shiori", "delivery": "calm, intelligent, measured medical documentary narration",
+                "gender": "female", "edge_rate": "-3%", "edge_pitch": "-2Hz", "edge_voice": "ja-JP-NanamiNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_FEMALE_2_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_2_SPEAKER", "qwen_speaker": "Shiori",
+            },
+            {
+                "name": "Aoi", "delivery": "composed, warm senior health investigative reporter tone",
+                "gender": "female", "edge_rate": "-5%", "edge_pitch": "-3Hz", "edge_voice": "ja-JP-NanamiNeural",
+                "fish_reference_env": "FISH_HEALTH_JP_FEMALE_3_REFERENCE_ID",
+                "qwen_speaker_env": "QWEN_HEALTH_JP_FEMALE_3_SPEAKER", "qwen_speaker": "Aoi",
+            },
         ],
     }
     pool = pools[channel]
@@ -721,9 +773,22 @@ def fetch_media_queries(channel: str, query: str) -> list[str]:
     """Build local, varied stock-search queries for each health audience."""
     base = query.strip()
     if channel == "health_japan":
-        prefixes = ["Japanese older adult Japan", "Japanese senior couple", "older Japanese woman", "older Japanese man"]
+        prefixes = [
+            "Japanese senior citizen Japan",
+            "Japanese elderly healthy lifestyle Tokyo",
+            "Japanese doctor clinic consultation Japan",
+            "Asian senior couple Tokyo Japan",
+            "older Japanese woman health Japan",
+            "older Japanese man walking Japan",
+        ]
     elif channel == "health_usa":
-        prefixes = ["Asian American senior", "diverse American older adults", "Asian American older woman", "Asian American older man"]
+        prefixes = [
+            "Asian American senior",
+            "diverse American older adults",
+            "senior doctor consultation clinic",
+            "Asian American older woman healthy",
+            "Asian American older man walking park",
+        ]
     else:
         return [base]
     return [f"{prefix} {base}" for prefix in prefixes]

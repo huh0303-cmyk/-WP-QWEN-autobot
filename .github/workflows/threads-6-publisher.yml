@@ -32,6 +32,8 @@ jobs:
         env:
           FORCE_NOW: ${{ inputs.force_now || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           META_GEMINI_FREE_MODEL: ${{ vars.META_GEMINI_FREE_MODEL }}
           META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN || secrets.META_THREADS_ENGLISH_PICK1_ACCESS_TOKEN }}
           META_THREADS_ENGLISH_SOS1_USER_ID: ${{ vars.META_THREADS_ENGLISH_SOS1_USER_ID }}

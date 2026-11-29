@@ -26,6 +26,8 @@ jobs:
       - name: Publish only due, exact-identity verified, pre-tested destinations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           META_GEMINI_FREE_MODEL: ${{ vars.META_GEMINI_FREE_MODEL }}
           META_LIVE_PUBLISH: ${{ vars.META_LIVE_PUBLISH }}
           META_12_TARGETS_READY: ${{ vars.META_12_TARGETS_READY }}

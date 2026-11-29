@@ -41,8 +41,10 @@ def source_for(slot):
     return item
 
 def generate(account,platform,slot,source):
-    key=os.environ.get('GEMINI_API_KEY','').strip()
-    if not key:raise RuntimeError('content-generation secret missing')
+    keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
+                      os.environ.get('GEMINI_API_KEY_2','').strip(),
+                      os.environ.get('GEMINI_API_KEY_3','').strip()] if k]
+    if not keys:raise RuntimeError('content-generation secret missing')
     if source:
         brief='Verified source URL: '+source['source_url']+'\nVerified facts: '+json.dumps(source['verified_facts'],ensure_ascii=False)
         content_rule='Use only the listed verified facts. Include the source URL. Do not add claims.'
@@ -58,19 +60,31 @@ def generate(account,platform,slot,source):
     limit=460 if platform=='threads' else 1700
     prompt=(f"Return strict JSON with keys caption, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
       f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title and image_subtitle must be ASCII Latin text, each <= 70 chars. Original, useful, no markdown fences.")
-    model=os.environ.get('META_GEMINI_FREE_MODEL','gemini-2.5-flash-lite');url=f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-    req=urllib.request.Request(url+'?key='+urllib.parse.quote(key),data=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':0.6,'responseMimeType':'application/json'}}).encode(),headers={'Content-Type':'application/json','User-Agent':'LondonProject-Meta12-Content/1.0'},method='POST')
-    try:
-        with urllib.request.urlopen(req,timeout=50) as r:payload=json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:raise RuntimeError('content API HTTP '+str(e.code)) from None
-    except Exception as e:raise RuntimeError('content generation failed: '+type(e).__name__) from None
-    raw=''.join(part.get('text','') for c in payload.get('candidates',[]) for part in c.get('content',{}).get('parts',[]))
-    try:post=json.loads(raw)
-    except Exception:raise RuntimeError('content response was not valid JSON') from None
-    caption=str(post.get('caption','')).strip();title=str(post.get('image_title','')).strip();subtitle=str(post.get('image_subtitle','')).strip()
-    if not caption or len(caption)>limit:raise RuntimeError('caption empty or exceeds platform limit')
-    if platform=='threads' and len(caption)>500:raise RuntimeError('Threads character limit exceeded')
-    return {'caption':caption,'image_title':title[:70],'image_subtitle':subtitle[:70]}
+    models=[os.environ.get('META_GEMINI_FREE_MODEL','gemini-2.5-flash-lite'),'gemini-2.5-flash','gemini-1.5-flash']
+    last_err=None
+    for k in keys:
+        for m in models:
+            for attempt in range(2):
+                url=f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+                req=urllib.request.Request(url+'?key='+urllib.parse.quote(k),data=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':0.6,'responseMimeType':'application/json'}}).encode(),headers={'Content-Type':'application/json','User-Agent':'LondonProject-Meta12-Content/1.0'},method='POST')
+                try:
+                    with urllib.request.urlopen(req,timeout=40) as r:payload=json.loads(r.read().decode())
+                    raw=''.join(part.get('text','') for c in payload.get('candidates',[]) for part in c.get('content',{}).get('parts',[]))
+                    post=json.loads(raw)
+                    caption=str(post.get('caption','')).strip();title=str(post.get('image_title','')).strip();subtitle=str(post.get('image_subtitle','')).strip()
+                    if caption and len(caption)<=limit and not (platform=='threads' and len(caption)>500):
+                        return {'caption':caption,'image_title':title[:70],'image_subtitle':subtitle[:70]}
+                except urllib.error.HTTPError as e:
+                    last_err='content API HTTP '+str(e.code)
+                    if e.code==429:
+                        time.sleep(2)
+                        continue
+                    break
+                except Exception as e:
+                    last_err='content generation failed: '+type(e).__name__
+                    time.sleep(1)
+                    continue
+    raise RuntimeError(last_err or 'content generation exhausted all keys and models')
 
 def make_image(path,account,slot,post):
     w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
