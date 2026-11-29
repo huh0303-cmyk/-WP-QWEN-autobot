@@ -1,44 +1,12 @@
 {
-  "generated_at": "2026-11-28T03:31:02.462334+00:00",
+  "generated_at": "2026-11-29T02:37:22.311648+00:00",
   "method": "public_wordpress_rest_read_only",
   "sample": "latest_50_public_posts",
   "warning": "Editorial/technical heuristic, NOT Rank Math score or Site Kit analytics; unknown is never green",
   "sites": {
     "korea365.org": {
       "site": "korea365.org",
-      "checked_at": "2026-11-28T03:30:14.387781+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreawedding365.com": {
-      "site": "koreawedding365.com",
-      "checked_at": "2026-11-28T03:30:16.529862+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "oliveyoungkorea.com": {
-      "site": "oliveyoungkorea.com",
-      "checked_at": "2026-11-28T03:30:18.701557+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "jobkoreaglobal.com": {
-      "site": "jobkoreaglobal.com",
-      "checked_at": "2026-11-28T03:30:21.872960+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreainsurance365.com": {
-      "site": "koreainsurance365.com",
-      "checked_at": "2026-11-28T03:30:23.825682+00:00",
+      "checked_at": "2026-11-29T02:36:16.678443+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -46,15 +14,39 @@
     },
     "kieca-korea.org": {
       "site": "kieca-korea.org",
-      "checked_at": "2026-11-28T03:30:26.847493+00:00",
+      "checked_at": "2026-11-29T02:36:19.286393+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
       "error": "error: unterminated character set at position 2"
     },
-    "ktech365.com": {
-      "site": "ktech365.com",
-      "checked_at": "2026-11-28T03:30:28.849417+00:00",
+    "oliveyoungkorea.com": {
+      "site": "oliveyoungkorea.com",
+      "checked_at": "2026-11-29T02:36:22.122533+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreainsurance365.com": {
+      "site": "koreainsurance365.com",
+      "checked_at": "2026-11-29T02:36:24.733114+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreawedding365.com": {
+      "site": "koreawedding365.com",
+      "checked_at": "2026-11-29T02:36:27.344706+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "jobkoreaglobal.com": {
+      "site": "jobkoreaglobal.com",
+      "checked_at": "2026-11-29T02:36:30.135635+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -62,86 +54,15 @@
     },
     "jobinkorea365.com": {
       "site": "jobinkorea365.com",
-      "checked_at": "2026-11-28T03:30:30.831524+00:00",
+      "checked_at": "2026-11-29T02:36:32.802841+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
       "error": "error: unterminated character set at position 2"
-    },
-    "k-trip365.com": {
-      "site": "k-trip365.com",
-      "checked_at": "2026-11-28T03:30:32.942876+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "k-visa365.com": {
-      "site": "k-visa365.com",
-      "checked_at": "2026-11-28T03:30:35.216965+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreacrypto365.com": {
-      "site": "koreacrypto365.com",
-      "checked_at": "2026-11-28T03:30:36.556586+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "krealestate365.com": {
-      "site": "krealestate365.com",
-      "checked_at": "2026-11-28T03:30:39.391050+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "jobkorea365.com": {
-      "site": "jobkorea365.com",
-      "checked_at": "2026-11-28T03:30:41.410261+00:00",
-      "status": "unknown",
-      "posts_checked": 0,
-      "error": "SSLError: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFI"
     },
     "k-health365.com": {
       "site": "k-health365.com",
-      "checked_at": "2026-11-28T03:30:42.006325+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "kfinance365.com": {
-      "site": "kfinance365.com",
-      "checked_at": "2026-11-28T03:30:44.114672+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreainvest365.com": {
-      "site": "koreainvest365.com",
-      "checked_at": "2026-11-28T03:30:47.159598+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreamedicaltour.com": {
-      "site": "koreamedicaltour.com",
-      "checked_at": "2026-11-28T03:30:48.948105+00:00",
-      "status": "unknown",
-      "posts_checked": 50,
-      "http_status": 200,
-      "error": "error: unterminated character set at position 2"
-    },
-    "koreanews365.com": {
-      "site": "koreanews365.com",
-      "checked_at": "2026-11-28T03:30:50.940360+00:00",
+      "checked_at": "2026-11-29T02:36:35.546570+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -149,7 +70,86 @@
     },
     "koreataxnlaw.com": {
       "site": "koreataxnlaw.com",
-      "checked_at": "2026-11-28T03:30:54.441918+00:00",
+      "checked_at": "2026-11-29T02:36:38.264243+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreamedicaltour.com": {
+      "site": "koreamedicaltour.com",
+      "checked_at": "2026-11-29T02:36:41.837677+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "kworld365.com": {
+      "site": "kworld365.com",
+      "checked_at": "2026-11-29T02:36:44.227449+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "jobkorea365.com": {
+      "site": "jobkorea365.com",
+      "checked_at": "2026-11-29T02:36:45.738126+00:00",
+      "status": "unknown",
+      "posts_checked": 0,
+      "error": "SSLError: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFI"
+    },
+    "k-trip365.com": {
+      "site": "k-trip365.com",
+      "checked_at": "2026-11-29T02:36:47.209044+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "k-visa365.com": {
+      "site": "k-visa365.com",
+      "checked_at": "2026-11-29T02:36:50.223359+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "kfinance365.com": {
+      "site": "kfinance365.com",
+      "checked_at": "2026-11-29T02:36:53.177783+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreacrypto365.com": {
+      "site": "koreacrypto365.com",
+      "checked_at": "2026-11-29T02:36:57.328701+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreainvest365.com": {
+      "site": "koreainvest365.com",
+      "checked_at": "2026-11-29T02:36:59.932134+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "koreanews365.com": {
+      "site": "koreanews365.com",
+      "checked_at": "2026-11-29T02:37:02.461235+00:00",
+      "status": "unknown",
+      "posts_checked": 50,
+      "http_status": 200,
+      "error": "error: unterminated character set at position 2"
+    },
+    "krealestate365.com": {
+      "site": "krealestate365.com",
+      "checked_at": "2026-11-29T02:37:08.010691+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -157,7 +157,7 @@
     },
     "kskin365.com": {
       "site": "kskin365.com",
-      "checked_at": "2026-11-28T03:30:56.474808+00:00",
+      "checked_at": "2026-11-29T02:37:12.011576+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -165,14 +165,14 @@
     },
     "kstudy365.com": {
       "site": "kstudy365.com",
-      "checked_at": "2026-11-28T03:30:58.576312+00:00",
+      "checked_at": "2026-11-29T02:37:15.019581+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "SSLError: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICA"
     },
-    "kworld365.com": {
-      "site": "kworld365.com",
-      "checked_at": "2026-11-28T03:30:59.196246+00:00",
+    "ktech365.com": {
+      "site": "ktech365.com",
+      "checked_at": "2026-11-29T02:37:16.117772+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
@@ -180,7 +180,7 @@
     },
     "studyinkorea365.com": {
       "site": "studyinkorea365.com",
-      "checked_at": "2026-11-28T03:31:00.530683+00:00",
+      "checked_at": "2026-11-29T02:37:18.683809+00:00",
       "status": "unknown",
       "posts_checked": 50,
       "http_status": 200,
