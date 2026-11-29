@@ -35,6 +35,31 @@ def history_today(now: dt.datetime) -> str:
     return f"{now.strftime('%B %d')} — Today in World History: " + " | ".join(f"{e['year']}: {e['text']}" for e in history_events(now))
 
 
+INVENTIONS = [
+    "The Printing Press: The Machine That Ignited the Modern Mind",
+    "The Steam Engine: Powering the Industrial Revolution",
+    "Penicillin: The Accidental Mold That Saved 200 Million Lives",
+    "The Electric Light Bulb: Edison, Swan, and the Race to End Darkness",
+    "The Radio: How Marconi and Tesla Harnessed Invisible Waves",
+    "The Airplane: How the Wright Brothers Conquered Gravity",
+    "The Telephone: Bell, Gray, and the Dawn of Instant Speech",
+    "The Transistor: The Microscopic Miracle Behind the Digital Age",
+    "The Compass: The Lodestone Needle That Mapped the Oceans",
+    "The Microscope: Van Leeuwenhoek and the Hidden Universe of Microbes",
+    "The Television: Farnsworth, Baird, and the Electric Eye",
+    "The Computer: From Babbage's Gears to Silicon Logic",
+    "Refrigeration: How Controlling Cold Transformed Human Nutrition",
+    "Photography: Capturing Fleeting Light into Permanent History",
+    "The Automobile: Benz, Ford, and the Liberation of Distance",
+]
+
+
+def invention_today(now: dt.datetime) -> str:
+    seed = now.date().isoformat()
+    rng = random.Random(seed)
+    return rng.choice(INVENTIONS)
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -42,6 +67,9 @@ def main() -> None:
     now = dt.datetime.now(KST)
     if channel == "history":
         print(history_today(now))
+        return
+    if channel == "invention":
+        print(invention_today(now))
         return
     raise SystemExit(f"unsupported channel: {channel}")
 

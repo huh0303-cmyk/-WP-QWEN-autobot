@@ -71,6 +71,27 @@ def _prepare_history_today(service, spreadsheet_id, now) -> None:
     ).execute()
 
 
+def _prepare_invention_today(service, spreadsheet_id, now) -> None:
+    from pick_knowledge_topic import invention_today
+
+    topic = invention_today(now)
+    cells = [""] * 15
+    cells[0] = f"INVENTION-{now:%Y%m%d}"
+    cells[1] = now.strftime("%Y-%m-%d %H:%M KST")
+    cells[2:4] = ["YouTube Knowledge", "invention"]
+    cells[5] = "en"
+    cells[7] = topic
+    cells[12] = READY
+    try:
+        service.spreadsheets().values().append(
+            spreadsheetId=spreadsheet_id, range=f"'{TAB}'!A:O",
+            valueInputOption="RAW", insertDataOption="INSERT_ROWS",
+            body={"values": [cells]},
+        ).execute()
+    except Exception as exc:
+        print(f"Warning: append invention row to Sheet failed: {exc}", flush=True)
+
+
 def _claim(job: dict) -> tuple[object, str]:
     sid = os.environ["SHEET_ID"]
     service = get_sheets_service()
@@ -103,12 +124,32 @@ def _claim(job: dict) -> tuple[object, str]:
                 )
                 update_row(service, sid, previous, READY, "", retained_notes)
                 rows = read_calendar(service, sid)
+    elif requested == "invention":
+        if not any(row["key"] == "invention" and row.get("status") == READY for row in rows):
+            _prepare_invention_today(service, sid, now)
+            rows = read_calendar(service, sid)
     rows = [
         row for row in rows
         if row["key"] != "history" or row["when"].date() == now.date()
     ]
     selected, _ = selector(rows, now, enabled, 1)
     if not selected:
+        if requested == "invention":
+            from pick_knowledge_topic import invention_today
+            inv_topic = invention_today(now)
+            row = {
+                "id": f"INVENTION-{now:%Y%m%d}",
+                "when": now,
+                "type": "YouTube Knowledge",
+                "key": "invention",
+                "language": "en",
+                "topic": inv_topic,
+                "status": READY,
+                "url": "",
+                "notes": "Operator GitHub Actions instant production fallback",
+            }
+            token = uuid.uuid4().hex
+            return row, token
         raise RuntimeError(
             f"CALENDAR_NOT_READY: No eligible calendar row for {requested or 'current due channels'}. "
             "Create/enable a channel calendar entry with a unique topic, valid date, "

@@ -60,7 +60,7 @@ def generate(account,platform,slot,source):
     limit=460 if platform=='threads' else 1700
     prompt=(f"Return strict JSON with keys caption, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
       f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title and image_subtitle must be ASCII Latin text, each <= 70 chars. Original, useful, no markdown fences.")
-    models=[os.environ.get('META_GEMINI_FREE_MODEL','gemini-2.5-flash-lite'),'gemini-2.5-flash','gemini-1.5-flash']
+    models=['gemini-2.0-flash','gemini-1.5-flash','gemini-1.5-flash-8b']
     last_err=None
     for k in keys:
         for m in models:
@@ -107,9 +107,11 @@ def make_image(path,account,slot,post):
 
 def commit(paths,message):
     if not paths:return
+    subprocess.run(['git','config','user.name','london-meta-bot'],cwd=ROOT,check=False)
+    subprocess.run(['git','config','user.email','actions@users.noreply.github.com'],cwd=ROOT,check=False)
     subprocess.run(['git','add',*paths],cwd=ROOT,check=True,capture_output=True)
     if subprocess.run(['git','diff','--cached','--quiet'],cwd=ROOT).returncode==0:return
-    subprocess.run(['git','-c','user.name=london-meta-bot','-c','user.email=actions@users.noreply.github.com','commit','-m',message],cwd=ROOT,check=True,capture_output=True)
+    subprocess.run(['git','commit','-m',message],cwd=ROOT,check=True,capture_output=True)
     # Another workflow or operator may update main after checkout. Rebase this
     # isolated receipt commit once before retrying; never force-push.
     push=subprocess.run(['git','push','origin','HEAD:main'],cwd=ROOT,text=True,capture_output=True)
