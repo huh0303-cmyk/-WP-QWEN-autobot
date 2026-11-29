@@ -1,1 +1,1 @@
-{"day": "2026-11-28", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/korea-nhis-co-payments-foreigner-obligations-for-medical-expenses/", "published_at": "2026-11-28T12:20:34Z"}
+{"day": "2026-11-29", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-11-29-wp_kinsurance365-bf541c7a", "claimed_at": "2026-11-29T10:58:41.070843+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
