@@ -6,10 +6,12 @@ import hashlib
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 from pathlib import Path
 
+import requests
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
@@ -158,10 +160,45 @@ def main() -> int:
 
     thumbnail_files = list_children(drive, thumbnail_folder, "image")
     pexels = [x for x in thumbnail_files if x.get("name", "").lower().startswith("pexels_")]
-    if not pexels:
-        raise RuntimeError("No unused pexels_* image is staged in the Globalmusic thumbnail folder")
     first = work / "thumbnail_source"
-    download(drive, pexels[0]["id"], first)
+    if pexels:
+        download(drive, pexels[0]["id"], first)
+    else:
+        # Fallback: check Pexels API or existing used_pexels_* images in the Drive folder
+        used_images = [x for x in thumbnail_files if x.get("name", "").lower().startswith("used_pexels_")]
+        pexels_key = os.environ.get("PEXELS_API_KEY", "").strip() or os.environ.get("PEXELS_KEY", "").strip()
+        if pexels_key:
+            try:
+                used_ids = set()
+                for item in thumbnail_files:
+                    m = re.match(r"used_pexels_(\d+)", item.get("name", "").lower())
+                    if m:
+                        used_ids.add(int(m.group(1)))
+                resp = requests.get(
+                    "https://api.pexels.com/v1/search",
+                    headers={"Authorization": pexels_key},
+                    params={"query": "romantic couple cafe seaside", "per_page": 20, "orientation": "landscape", "size": "large"},
+                    timeout=30,
+                )
+                resp.raise_for_status()
+                photos = [p for p in resp.json().get("photos", []) if p.get("id") not in used_ids] or resp.json().get("photos", [])
+                if photos:
+                    photo_url = photos[0].get("src", {}).get("original") or photos[0].get("src", {}).get("large2x")
+                    with requests.get(photo_url, timeout=60, stream=True) as r:
+                        r.raise_for_status()
+                        with first.open("wb") as f:
+                            for chunk in r.iter_content(chunk_size=1024 * 1024):
+                                if chunk:
+                                    f.write(chunk)
+                    pexels = [{"name": f"pexels_{photos[0]['id']}.jpg"}]
+            except Exception as exc:
+                print(f"PEXELS_API_FALLBACK_NOTE: {exc}", flush=True)
+
+        if not first.exists() and used_images:
+            download(drive, used_images[0]["id"], first)
+            pexels = [used_images[0]]
+        if not first.exists():
+            raise RuntimeError("No thumbnail image available in Globalmusic thumbnail folder and Pexels API fallback failed")
     with Image.open(first) as image:
         image.verify()
     with Image.open(first) as image:
