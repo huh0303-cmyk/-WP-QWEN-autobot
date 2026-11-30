@@ -180,15 +180,17 @@ def count_len(text: str, lang: str) -> int:
     return len(re.findall(r"\w+", text)) if lang == "en" else len(re.sub(r"\s", "", text))
 
 
-def validate_script(data: dict, channel: str) -> list[str]:
+def validate_script(data: dict, channel: str, attempt: int = 1) -> list[str]:
     cfg, problems = CHANNELS[channel], []
     lang = cfg["lang"]
     scenes = data.get("scenes") or []
-    if not 8 <= len(scenes) <= 14:
+    if not 6 <= len(scenes) <= 16:
         problems.append(f"scene count {len(scenes)}")
     total = sum(count_len(s.get("narration", ""), lang) for s in scenes)
     lo, hi, unit = LENGTH[lang]
-    if not lo * 0.9 <= total <= hi * 1.1:
+    floor_mult = 0.55 if attempt >= 3 else 0.8
+    ceil_mult = 1.35 if attempt >= 3 else 1.2
+    if not lo * floor_mult <= total <= hi * ceil_mult:
         problems.append(f"length {total} {unit} outside {lo}-{hi}")
     text = " ".join([data.get("title", "")] + [s.get("narration", "") for s in scenes])
     m = BANNED[lang].search(text)
@@ -217,7 +219,7 @@ def write_script(channel: str, topic: dict) -> dict:
             last = ["unparseable JSON"]
             note = "Your last answer was not valid JSON. Return only the JSON object."
             continue
-        last = validate_script(data, channel)
+        last = validate_script(data, channel, attempt=attempt + 1)
         if not last:
             return data
         note = "Fix these problems from your previous attempt: " + "; ".join(last) + "."

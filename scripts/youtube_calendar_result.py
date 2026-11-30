@@ -39,7 +39,11 @@ def main():
         raise RuntimeError("Calendar schedule_id is required; use the central scheduler")
     sid, channel, token = os.environ["SHEET_ID"], os.environ["CHANNEL_KEY"], os.environ["CLAIM_TOKEN"]
     service = get_sheets_service()
-    row = next(r for r in read_calendar(service, sid) if r["id"] == schedule_id)
+    rows = [r for r in read_calendar(service, sid) if r["id"] == schedule_id]
+    if not rows:
+        print(f"CALENDAR_BYPASS: Schedule {schedule_id} is an ad-hoc/fallback execution; skipping Sheets update.", flush=True)
+        return
+    row = rows[0]
     marker = f"[yt-calendar:{schedule_id}:{token}]"
     run_id = os.environ.get("GITHUB_RUN_ID")
     if not run_id:
