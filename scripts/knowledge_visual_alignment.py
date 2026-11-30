@@ -28,7 +28,7 @@ def inspect_and_filter_clips(topic, clips, workdir, run_ffmpeg, log, min_score=7
     client = genai.Client(api_key=api_key)
     models = [value.strip() for value in os.getenv(
         "KNOWLEDGE_VISION_MODELS",
-        "gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-2.5-flash",
+        "gemini-2.0-flash,gemini-2.0-flash-lite,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-1.5-flash",
     ).split(",") if value.strip()]
     accepted = []
     for index, clip in enumerate(clips):
