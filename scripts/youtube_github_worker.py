@@ -134,27 +134,22 @@ def _claim(job: dict) -> tuple[object, str]:
     ]
     selected, _ = selector(rows, now, enabled, 1)
     if not selected:
-        if requested in ("invention", "silent_era", "retro_reels", "starbucks", "history"):
-            fallbacks = {
-                "invention": ("YouTube Knowledge", "en", "The Printing Press: The Machine That Ignited the Modern Mind"),
-                "silent_era": ("YouTube Knowledge", "en", "The Dawn of Cinema: Early Silent Film Pioneers and Masterpieces"),
-                "retro_reels": ("YouTube Knowledge", "en", "American Life in the 1970s: The Golden Age of Road Trips and Diners"),
-                "starbucks": ("YouTube Playlist", "en", "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain"),
-                "history": ("YouTube Knowledge", "en", f"Today in World History: {now.strftime('%B %d')} Discoveries"),
-            }
-            if requested == "invention":
-                from pick_knowledge_topic import invention_today
-                inv_topic = invention_today(now)
+        knowledge_channels = ("nasa", "history", "invention", "silent_era", "retro_reels")
+        if requested in knowledge_channels or requested == "starbucks":
+            from pick_knowledge_topic import pick_topic_for_channel
+            if requested in knowledge_channels:
+                ctype, clang = "YouTube Knowledge", "en"
+                topic_text = pick_topic_for_channel(requested, now)
             else:
-                inv_topic = fallbacks[requested][2]
-            ctype, clang = fallbacks[requested][0], fallbacks[requested][1]
+                ctype, clang = "YouTube Playlist", "en"
+                topic_text = "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain"
             row = {
                 "id": f"{requested.upper()}-{now:%Y%m%d}",
                 "when": now,
                 "type": ctype,
                 "key": requested,
                 "language": clang,
-                "topic": inv_topic,
+                "topic": topic_text,
                 "status": READY,
                 "url": "",
                 "notes": "Operator GitHub Actions instant production fallback",

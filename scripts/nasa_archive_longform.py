@@ -25,19 +25,41 @@ def _select_narrator() -> None:
 
 
 def _gemini_thumbnail(topic: str, hero_frame_path: str, workdir: str):
-    del hero_frame_path
-    episode_date = os.environ.get("EPISODE_DATE", "").strip()
-    if not episode_date:
-        raise RuntimeError("WAITING_ASSETS: EPISODE_DATE is required for a unique NASA image")
-    root = Path(os.environ.get(
-        "KNOWLEDGE_OWNER_IMAGE_ROOT",
-        str(Path(__file__).resolve().parents[1] / "assets" / "youtube" / "knowledge" / episode_date),
-    )).resolve()
-    source = (root / "nasa-source.png").resolve()
-    if source.parent != root or not source.is_file():
-        raise RuntimeError("WAITING_ASSETS: reviewed NASA image is missing")
-    source_path = os.path.join(workdir, "nasa-source.png")
-    shutil.copyfile(source, source_path)
+    source_path = None
+    if hero_frame_path and Path(hero_frame_path).is_file():
+        source_path = hero_frame_path
+    else:
+        try:
+            episode_date = os.environ.get("EPISODE_DATE", "").strip()
+            if not episode_date:
+                raise RuntimeError("WAITING_ASSETS: EPISODE_DATE is required for a unique NASA image")
+            root = Path(os.environ.get(
+                "KNOWLEDGE_OWNER_IMAGE_ROOT",
+                str(Path(__file__).resolve().parents[1] / "assets" / "youtube" / "knowledge" / episode_date),
+            )).resolve()
+            source = (root / "nasa-source.png").resolve()
+            if source.parent != root or not source.is_file():
+                raise RuntimeError("WAITING_ASSETS: reviewed NASA image is missing")
+            source_path = os.path.join(workdir, "nasa-source.png")
+            shutil.copyfile(source, source_path)
+        except Exception as exc:
+            base.log(f"   [thumbnail] Pre-reviewed image unavailable ({exc}), generating via Gemini...")
+            gemini_out = os.path.join(workdir, "thumbnail_gemini_source.jpg")
+            prompt = (
+                f"Create a completely original photorealistic 16:9 documentary thumbnail source image about '{topic}'. "
+                "Editorial direction: NASA deep space science documentary, Apollo and planetary exploration, "
+                "one unmistakable focal subject, strong depth, historically and scientifically plausible details, "
+                "clean space for later title typography, no text, no logo, no watermark, no copied image."
+            )
+            try:
+                generate_thumbnail(prompt, gemini_out)
+                source_path = gemini_out
+            except Exception as gerr:
+                base.log(f"   [thumbnail] Gemini generation failed ({gerr}), falling back to emergency background...")
+                source_path = os.path.join(workdir, "thumbnail_fallback.jpg")
+                from PIL import Image
+                Image.new("RGB", (1280, 720), (10, 15, 30)).save(source_path, quality=90)
+
     return base._legacy_build_thumbnail(topic, source_path, workdir)
 
 

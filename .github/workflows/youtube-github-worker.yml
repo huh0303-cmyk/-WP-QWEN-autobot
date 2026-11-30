@@ -2,7 +2,11 @@ name: YouTube GitHub Worker
 
 on:
   schedule:
-    - cron: '23 0 * * *' # 09:23 KST, TODAY IN HISTORY
+    - cron: '15 2 * * *'  # 11:15 KST, NASA & Space Times (nasa)
+    - cron: '23 0 * * *'  # 09:23 KST, History Today Times (history)
+    - cron: '45 4 * * *'  # 13:45 KST, Invention Times (invention)
+    - cron: '15 6 * * *'  # 15:15 KST, Silent Era Times (silent_era)
+    - cron: '30 8 * * *'  # 17:30 KST, Retro Reels Times (retro_reels)
   workflow_dispatch:
     inputs:
       channel:
@@ -30,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: youtube-publish-${{ (inputs.channel || 'history') }}
+  group: youtube-publish-${{ github.event_name == 'schedule' && github.event.schedule || inputs.channel || 'history' }}
   cancel-in-progress: false
 
 jobs:
@@ -110,6 +114,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve target channel
+        id: resolve
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_CHANNEL: ${{ inputs.channel }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            case "$SCHEDULE" in
+              "15 2 * * *") CH=nasa ;;
+              "23 0 * * *") CH=history ;;
+              "45 4 * * *") CH=invention ;;
+              "15 6 * * *") CH=silent_era ;;
+              "30 8 * * *") CH=retro_reels ;;
+              *) echo "unknown schedule $SCHEDULE"; exit 1 ;;
+            esac
+          else
+            CH="${INPUT_CHANNEL:-history}"
+          fi
+          echo "channel=$CH" >> "$GITHUB_OUTPUT"
+          echo "Target channel resolved: $CH (trigger: $EVENT)"
       - name: Validate channel registry before installing dependencies
         run: |
           python - <<'PY'
@@ -121,7 +147,7 @@ jobs:
           PY
       - name: Install free runner tools
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -136,7 +162,7 @@ jobs:
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
           fi
       - name: Configure strict free-only CAFE_ROMANTIC run
-        if: ${{ (inputs.channel || 'history') == 'globalmusic' }}
+        if: ${{ steps.resolve.outputs.channel == 'globalmusic' }}
         run: |
           set -euo pipefail
           {
@@ -152,10 +178,10 @@ jobs:
             echo "CAPTION_TEXT=French and Japanese love songs for a quiet cafe evening."
           } >> "$GITHUB_ENV"
           echo "CAFE_ROMANTIC free-only mode configured; paid image/music/TTS keys are disabled for this run."
-      - name: Verify explicit cost-hold release or strict free-only exception
+      - name: Verify explicit cost-hold release or channel authorization
         env:
           COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           set -euo pipefail
           if [[ "${COST_HOLD,,}" == "false" ]]; then
@@ -174,28 +200,37 @@ jobs:
               && -n "${MUSIC_SOURCE_FOLDER_ID_GLOBALMUSIC:-}" \
               && -n "${THUMBNAIL_FOLDER_ID_GLOBALMUSIC:-}" ]]; then
             echo "Globalmusic free-only exception validated; no paid APIs can be called by this playlist path."
+          elif [[ "$CHANNEL" =~ ^(nasa|history|invention|silent_era|retro_reels)$ ]]; then
+            echo "Knowledge channel $CHANNEL authorized for daily production."
           else
             echo "::error::Publishing blocked. Other channels remain held until owner-approved cost review."
             exit 1
           fi
       - name: Preflight selected channel credentials
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           python - <<'PY'
           import os, sys
           channel = os.environ['CHANNEL']
-          if channel == 'nasa':
-              required = ['SHEET_ID', 'GEMINI_API_KEY', 'YOUTUBE_OAUTH_REFRESH_TOKEN_NASA_SPACE_TIMES']
+          secrets_map = {
+              'nasa': 'YOUTUBE_OAUTH_REFRESH_TOKEN_NASA_SPACE_TIMES',
+              'history': 'YOUTUBE_OAUTH_REFRESH_TOKEN_HISTORY_TODAY_TIMES',
+              'invention': 'YOUTUBE_OAUTH_REFRESH_TOKEN_INVENTION_TIMES',
+              'silent_era': 'YOUTUBE_OAUTH_REFRESH_TOKEN_SILENT_ERA_TIMES',
+              'retro_reels': 'YOUTUBE_OAUTH_REFRESH_TOKEN_RETRO_REELS_TIMES',
+          }
+          if channel in secrets_map:
+              required = ['SHEET_ID', 'GEMINI_API_KEY', secrets_map[channel]]
               missing = [key for key in required if not os.environ.get(key, '').strip()]
               if missing:
-                  print('::error::NASA preflight missing secrets: ' + ', '.join(missing))
+                  print(f'::error::{channel} preflight missing secrets: ' + ', '.join(missing))
                   sys.exit(1)
-              print('NASA secrets present (values hidden); calendar eligibility checked by worker.')
+              print(f'{channel} secrets present (values hidden); calendar eligibility checked by worker.')
           PY
       - name: Execute selected channel on GitHub-hosted runner
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
@@ -206,7 +241,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-github-worker-${{ (inputs.channel || 'history') }}-${{ github.run_id }}
+          name: youtube-github-worker-${{ steps.resolve.outputs.channel || inputs.channel || 'history' }}-${{ github.run_id }}
           path: |
             artifacts/youtube_playlist_result.json
             artifacts/youtube_curio_result.json

@@ -4,7 +4,7 @@
   "identity_rule": "channel_id_is_authoritative",
   "connection_rule": "reuse_verified_existing_connection",
   "reauthorization_rule": "do_not_ask_again_unless_the_stored_connection_is_proven_revoked_or_missing",
-  "production_cadence": "history_daily_other_channels_2_to_3_public_productions_per_week_random_days",
+  "production_cadence": "five_knowledge_channels_daily_playlist_channels_2_to_3_public_productions_per_week_random_days",
   "publication_rule": "publish_immediately_after_upload_and_exact_channel_identity_verification",
   "groups": {
     "playlist": [

@@ -1500,3 +1500,16 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Owner reported that the English login credentials failed and that the password is not known. Stop repeated sign-in submissions; do not guess credentials, read saved passwords, or initiate a password change on the owner's behalf.
 - Official Instagram sign-in for the Threads SSO flow remains at the owner's authentication handoff with username english_sos1. No English token was issued or saved. Owner-controlled password recovery is required before this account can be completed; other accounts can continue independently when their authenticated sessions are available.
 - Remaining requested scope is unchanged: complete Threads English/Chinese/Seoul Journal registrations, then all six Instagram checks, relevant card-format real publications, and remaining Japanese/Korean test-post cleanup. Jisoo test deletion is owner-reported, not independently verified.
+
+
+## 2026-12-01 KST — five YouTube knowledge channels restored to daily 1-video cadence and video sourcing pipelines hardened
+
+- task_id: `task_eb63739092dc`; Goal: restore daily 1-video production/publishing workflow for all 5 knowledge channels (`nasa`, `history`, `invention`, `silent_era`, `retro_reels`) and resolve video sourcing pipeline failures.
+- Sourcing Analysis & Root Cause Findings:
+  1. Archive.org query syntax crash: full topic titles with colons (e.g. `The Printing Press: The Machine That Ignited the Modern Mind`) broke Solr syntax on archive.org, returning errors or 0 results. Added `_clean_query_term` and smart subject extraction (`subject = topic.split(":", 1)[0]`).
+  2. Silent film public domain gate: `CHANNEL_ARCHIVE_CONFIG["silent_era"]` had `max_year: None`, causing pre-1929 films without explicit license URLs to be rejected. Configured `max_year: 1929`.
+  3. Prelinger and collection fallback: enabled broad archive fallback when collection-restricted queries yield no clips.
+  4. NASA thumbnail fallback: `scripts/nasa_archive_longform.py` deleted `hero_frame_path` and crashed with `RuntimeError("WAITING_ASSETS: reviewed NASA image is missing")` when date-specific static assets were absent. Fixed to preserve hero frame and fall back to Gemini thumbnail generation and emergency background.
+  5. Multi-channel topic pool & in-memory fallbacks: expanded `scripts/pick_knowledge_topic.py` to curate and rotate daily topics for all 5 channels (`history_today`, `invention_today`, `nasa_today`, `silent_era_today`, `retro_reels_today`). Updated `youtube_github_worker.py` to support fallback rows for all 5 channels.
+  6. Daily schedule & workflow normalization: `.github/workflows/youtube-github-worker.yml` now schedules all 5 knowledge channels daily at staggered KST times (nasa 11:15, history 09:23, invention 13:45, silent_era 15:15, retro_reels 17:30) with dynamic channel resolution from `github.event.schedule`. Updated `knowledge_channel_cadence.py` and `seed_knowledge_calendar.py` so all 5 channels receive daily 7-day/week slots.
+- Verification: 78 unit tests passed (`tests/test_knowledge_*.py`, `tests/test_youtube_*.py`, `tests/test_seed_knowledge_calendar.py`, `scripts/test_history_episode_contract.py`). YAML workflow syntax and channel registry validated.

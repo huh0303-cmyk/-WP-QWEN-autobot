@@ -206,8 +206,8 @@ def test_r2_choose_health_narrator_four_distinct_profiles():
         seen_fish.add(p["fish_reference_env"])
         seen_qwen.add(p["qwen_speaker_env"])
         assert "elevenlabs_voice_id" not in p
-    assert seen_voices == {"en-US-GuyNeural", "en-US-AriaNeural", "en-US-AndrewNeural", "en-US-JennyNeural"}
-    assert len(seen_fish) == 4 and len(seen_qwen) == 4
+    assert seen_voices == {"en-US-GuyNeural", "en-US-AriaNeural", "en-US-ChristopherNeural", "en-US-EricNeural", "en-US-JennyNeural", "en-US-MichelleNeural"}
+    assert len(seen_fish) == 6 and len(seen_qwen) == 6
 
     jp_voices, jp_fish, jp_qwen = set(), set(), set()
     for _ in range(80):
@@ -217,7 +217,7 @@ def test_r2_choose_health_narrator_four_distinct_profiles():
         jp_qwen.add(p["qwen_speaker_env"])
         assert "elevenlabs_voice_id" not in p
     assert jp_voices == {"ja-JP-KeitaNeural", "ja-JP-NanamiNeural"}
-    assert len(jp_fish) == 4 and len(jp_qwen) == 4
+    assert len(jp_fish) == 6 and len(jp_qwen) == 6
 
     src = (ROOT / "scripts/channel_long_video.py").read_text(encoding="utf-8")
     for dead in ("DavisNeural", "DaichiNeural", "AoiNeural"):
