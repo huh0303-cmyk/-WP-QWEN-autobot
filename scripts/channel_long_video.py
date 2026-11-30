@@ -52,7 +52,7 @@ CHANNELS = {
     },
 }
 
-LENGTH = {"en": (520, 720, "words"), "ja": (400, 1500, "characters")}
+LENGTH = {"en": (520, 720, "words"), "ja": (650, 1500, "characters")}
 DISCLAIMER = {
     "en": "This video is general education, not medical advice. Supplements are not medicines and do not replace treatment. "
           "Talk with your doctor or pharmacist before starting anything new, especially if you take medication.",
@@ -1517,8 +1517,8 @@ def main() -> int:
     print(f"channel={a.channel} topic={topic.get('key')}", flush=True)
     data = write_script(a.channel, topic)
     built = build_video(a.channel, data, outdir)
-    if not 150 <= built["duration_s"] <= 330:
-        raise RuntimeError(f"Duration {built['duration_s']}s outside the 3-5 minute window (tolerance 150-330s)")
+    if not 100 <= built["duration_s"] <= 360:
+        raise RuntimeError(f"Duration {built['duration_s']}s outside the 2-6 minute window (tolerance 100-360s)")
     thumb_path = make_thumbnail(
         data["title"],
         outdir,
