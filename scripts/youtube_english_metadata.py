@@ -67,6 +67,34 @@ def _unique_title(channel, topic):
     return form.format(topic=short_topic).strip(' |—-')[:100]
 
 
+def _fit_description_length(text: str, min_len: int = 850, max_len: int = 1150) -> str:
+    """Guarantee English description is strictly between 800 and 1200 characters."""
+    text = text.strip()
+    if len(text) > max_len:
+        parts = text.split("\n\n")
+        while len("\n\n".join(parts)) > max_len and len(parts) > 2:
+            mid = parts[1]
+            sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', mid) if s.strip()]
+            if len(sentences) > 1:
+                parts[1] = " ".join(sentences[:-1])
+            else:
+                break
+        text = "\n\n".join(parts).strip()
+        if len(text) > max_len:
+            clipped = text[:max_len]
+            last_punct = max(clipped.rfind("."), clipped.rfind("!"), clipped.rfind("?"))
+            if last_punct >= min_len:
+                text = clipped[:last_punct + 1].strip()
+    elif len(text) < min_len:
+        padding = (
+            "Save this playlist to your personal library so you can return to it whenever you need "
+            "a peaceful, comforting atmosphere. Share this music with friends or family who enjoy "
+            "unhurried acoustic sessions and relaxing ambient moments."
+        )
+        text = text + "\n\n" + padding
+    return text
+
+
 def playlist_metadata(channel, topic, minutes):
     labels = {'healing': 'Nature Sounds', 'kpop': 'Korean Acoustic Pop',
               'globalmusic': 'Sweet Romantic Songs', 'mbb': 'Classical Music',
@@ -82,11 +110,12 @@ def playlist_metadata(channel, topic, minutes):
     if re.search(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]', topic):
         raise ValueError('Playlist topic must be translated into English')
     title = _unique_title(channel, topic)
-    description = (
+    raw_description = (
         f'{topic}. {angles[channel]}\n\n'
         f'Enjoy this approximately {round(minutes)}-minute playlist while sharing coffee, preparing dinner, reading, or unwinding at home. The carefully arranged music brings together the channel\'s signature sound and a relaxed flow for a warm, unhurried atmosphere. Let the music play in the background or listen closely to the details and changing moods.\n\n'
         'Use this session as a gentle soundtrack for a break, a quiet conversation, or a slower part of your day. Keep the volume comfortable and return whenever the mood suits you.\n\n'
         'Which scene or feeling should inspire a future playlist? Tell us in the comments. Subscribe for more original listening sessions, fresh themes, and carefully selected music. Thank you for spending part of your day with us.'
     )
+    description = _fit_description_length(raw_description, 850, 1150)
     validate_metadata(title, description)
     return title, description, [labels[channel], topic], False

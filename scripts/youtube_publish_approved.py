@@ -25,8 +25,8 @@ for _stream in (sys.stdout, sys.stderr):
 GOOGLE_OAUTH_CLIENT_ID = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "")
 GOOGLE_OAUTH_CLIENT_SECRET = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "")
 GOOGLE_OAUTH_REFRESH_TOKEN = os.environ.get("GOOGLE_OAUTH_REFRESH_TOKEN", "")
-YOUTUBE_OAUTH_CLIENT_ID = os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", "")
-YOUTUBE_OAUTH_CLIENT_SECRET = os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", "")
+YOUTUBE_OAUTH_CLIENT_ID = os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", "") or GOOGLE_OAUTH_CLIENT_ID
+YOUTUBE_OAUTH_CLIENT_SECRET = os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", "") or GOOGLE_OAUTH_CLIENT_SECRET
 YOUTUBE_OAUTH_REFRESH_TOKEN = os.environ.get("YOUTUBE_OAUTH_REFRESH_TOKEN", "")
 GMAIL_USER = "huh0303@gmail.com"
 GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
@@ -79,9 +79,11 @@ def download_drive_file(service, file_id, out_path):
 def get_youtube_service():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
+    client_id = YOUTUBE_OAUTH_CLIENT_ID or GOOGLE_OAUTH_CLIENT_ID
+    client_secret = YOUTUBE_OAUTH_CLIENT_SECRET or GOOGLE_OAUTH_CLIENT_SECRET
     creds = Credentials(token=None, refresh_token=YOUTUBE_OAUTH_REFRESH_TOKEN,
-        token_uri="https://oauth2.googleapis.com/token", client_id=YOUTUBE_OAUTH_CLIENT_ID,
-        client_secret=YOUTUBE_OAUTH_CLIENT_SECRET, scopes=None)
+        token_uri="https://oauth2.googleapis.com/token", client_id=client_id,
+        client_secret=client_secret, scopes=None)
     return build("youtube", "v3", credentials=creds)
 
 

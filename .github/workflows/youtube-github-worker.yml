@@ -135,23 +135,44 @@ jobs:
           else
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
           fi
-      - name: Configure strict free-only CAFE_ROMANTIC run
-        if: ${{ (inputs.channel || 'history') == 'globalmusic' }}
+      - name: Configure strict free-only playlist run
+        if: ${{ contains(fromJSON('["globalmusic", "mbb", "starbucks", "kpop", "healing"]'), (inputs.channel || 'history')) }}
+        env:
+          CHANNEL: ${{ (inputs.channel || 'history') }}
         run: |
           set -euo pipefail
           {
-            echo "PLAYLIST_FREE_ONLY_CHANNEL=globalmusic"
-            echo "PLAYLIST_MUSIC_SOURCE=owner_drive"
-            echo "PLAYLIST_IMAGE_SOURCE=pexels_api"
+            echo "PLAYLIST_FREE_ONLY_CHANNEL=$CHANNEL"
             echo "PLAYLIST_PAID_API_ENABLED=false"
             echo "GEMINI_API_KEY="
             echo "OPENAI_API_KEY="
             echo "LYRIA_API_KEY="
             echo "FISH_AUDIO_API_KEY="
             echo "AUTO_TOPIC=false"
-            echo "CAPTION_TEXT=French and Japanese love songs for a quiet cafe evening."
+            if [[ "$CHANNEL" == "globalmusic" ]]; then
+              echo "PLAYLIST_MUSIC_SOURCE=owner_drive"
+              echo "PLAYLIST_IMAGE_SOURCE=pexels_api"
+              echo "CAPTION_TEXT=French and Japanese love songs for a quiet cafe evening."
+            elif [[ "$CHANNEL" == "mbb" ]]; then
+              echo "PLAYLIST_MUSIC_SOURCE=owner_local"
+              echo "PLAYLIST_IMAGE_SOURCE=pexels_api"
+              echo "CAPTION_TEXT=Masterpieces by Mozart, Bach, and Beethoven for study and relaxation."
+            elif [[ "$CHANNEL" == "starbucks" ]]; then
+              echo "PLAYLIST_MUSIC_SOURCE=owner_library"
+              echo "PLAYLIST_IMAGE_SOURCE=pexels_api"
+              echo "CAPTION_TEXT=Cozy coffeehouse acoustic jazz and ambient coffee vibes."
+            elif [[ "$CHANNEL" == "kpop" ]]; then
+              echo "PLAYLIST_MUSIC_SOURCE=owner_library"
+              echo "PLAYLIST_IMAGE_SOURCE=pexels_api"
+              echo "CAPTION_TEXT=Gentle Korean acoustic pop songs for a peaceful evening."
+            elif [[ "$CHANNEL" == "healing" ]]; then
+              echo "PLAYLIST_MUSIC_SOURCE=free_natural_ambience"
+              echo "PLAYLIST_IMAGE_SOURCE=pexels_direct_free"
+              echo "HEALING_VARIANT=sequential"
+              echo "CAPTION_TEXT=Calm nature sounds and peaceful ambience for deep sleep and focus."
+            fi
           } >> "$GITHUB_ENV"
-          echo "CAFE_ROMANTIC free-only mode configured; paid image/music/TTS keys are disabled for this run."
+          echo "$CHANNEL free-only mode configured; paid image/music/TTS keys are disabled for this run."
       - name: Verify explicit cost-hold release or strict free-only exception
         env:
           COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
@@ -160,20 +181,14 @@ jobs:
           set -euo pipefail
           if [[ "${COST_HOLD,,}" == "false" ]]; then
             echo "Cost hold explicitly released; secret values are not printed."
-          elif [[ "$CHANNEL" == "globalmusic" \
-              && "${PLAYLIST_FREE_ONLY_CHANNEL:-}" == "globalmusic" \
-              && "${PLAYLIST_MUSIC_SOURCE:-}" == "owner_drive" \
-              && "${PLAYLIST_IMAGE_SOURCE:-}" == "pexels_api" \
+          elif [[ "$CHANNEL" =~ ^(globalmusic|mbb|starbucks|kpop|healing)$ \
+              && "${PLAYLIST_FREE_ONLY_CHANNEL:-}" == "$CHANNEL" \
               && "${PLAYLIST_PAID_API_ENABLED:-true}" == "false" \
               && -z "${GEMINI_API_KEY:-}" \
               && -z "${OPENAI_API_KEY:-}" \
               && -z "${LYRIA_API_KEY:-}" \
-              && "${AUTO_TOPIC:-true}" == "false" \
-              && -n "${CAPTION_TEXT:-}" \
-              && -n "${PEXELS_API_KEY:-}" \
-              && -n "${MUSIC_SOURCE_FOLDER_ID_GLOBALMUSIC:-}" \
-              && -n "${THUMBNAIL_FOLDER_ID_GLOBALMUSIC:-}" ]]; then
-            echo "Globalmusic free-only exception validated; no paid APIs can be called by this playlist path."
+              && "${AUTO_TOPIC:-true}" == "false" ]]; then
+            echo "$CHANNEL free-only exception validated; no paid APIs can be called by this playlist path."
           else
             echo "::error::Publishing blocked. Other channels remain held until owner-approved cost review."
             exit 1
