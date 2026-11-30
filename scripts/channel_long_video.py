@@ -52,7 +52,7 @@ CHANNELS = {
     },
 }
 
-LENGTH = {"en": (520, 720, "words"), "ja": (1150, 1700, "characters")}
+LENGTH = {"en": (520, 720, "words"), "ja": (400, 1500, "characters")}
 DISCLAIMER = {
     "en": "This video is general education, not medical advice. Supplements are not medicines and do not replace treatment. "
           "Talk with your doctor or pharmacist before starting anything new, especially if you take medication.",
