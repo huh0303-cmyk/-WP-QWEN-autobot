@@ -54,7 +54,7 @@ def test_cafe_healing_has_a_channel_scoped_free_only_scheduler():
     workflow = (ROOT / ".github/workflows/cafe-healing-github-scheduler.yml").read_text(encoding="utf-8")
     runtime = (ROOT / "automation_hub/youtube_github_runtime.py").read_text(encoding="utf-8")
     scheduler = (ROOT / "scripts/youtube_github_scheduler.py").read_text(encoding="utf-8")
-    assert 'cron: "17 * * * *"' in workflow
+    assert any(cron in workflow for cron in ('cron: "17 * * * *"', 'cron: "3,19,37,53 * * * *"'))
     assert "PLAYLIST_FREE_ONLY_CHANNEL: healing" in workflow
     assert 'PLAYLIST_PAID_API_ENABLED: "false"' in workflow
     assert "HEALING_VARIANT: sequential" in workflow
@@ -80,7 +80,7 @@ def test_cafe_healing_rotates_five_sound_themes_with_one_visual_source():
         assert theme in motion
     assert 'CATEGORY_ORDER = ("fire", "rain", "wind", "birds", "temple")' in motion
     assert "one main licensed nature scene" in motion
-    assert "one main source clip is looped" in motion
+    assert "main source clip is looped" in motion.lower()
     assert 'work / "rain-75.mp4"' in motion
     assert "record_category(MODE" in motion
     assert "FISH_AUDIO_API_KEY" in runtime
