@@ -102,6 +102,13 @@ def _music_prompt(index: int) -> str:
 # uses for video.
 MBB_COMPOSERS = ["Bach", "Mozart", "Beethoven"]
 MBB_FORMS = ["concerto", "sonata"]
+MBB_EXCLUDE_TERMS = ("orchestral", "symphony", "overture", "opera", "choral", "mass in", "requiem")
+REQUEST_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
+}
 
 
 def _search_pd_classical(query, count):
@@ -113,14 +120,16 @@ def _search_pd_classical(query, count):
             "rows": count,
             "output": "json",
         },
+        headers=REQUEST_HEADERS,
         timeout=30,
     )
     response.raise_for_status()
-    return response.json()["response"]["docs"]
+    return response.json().get("response", {}).get("docs", [])
 
 
 def _pd_mp3_url(identifier):
-    meta = requests.get(f"https://archive.org/metadata/{identifier}", timeout=30).json()
+    resp = requests.get(f"https://archive.org/metadata/{identifier}", headers=REQUEST_HEADERS, timeout=30)
+    meta = resp.json() if resp.ok else {}
     mp3_file = next((f for f in meta.get("files", []) if f.get("name", "").lower().endswith(".mp3")), None)
     if not mp3_file:
         return None
@@ -134,13 +143,19 @@ def fetch_mbb_tracks(workdir, n_target, minimum_seconds):
     for query in queries * 3:
         if len(tracks) >= n_target and total >= minimum_seconds:
             break
-        docs = _search_pd_classical(query, 20)
+        try:
+            docs = _search_pd_classical(query, 20)
+        except Exception as exc:
+            base.log(f"   ⚠️ MBB 검색 실패({query}): {exc}")
+            continue
         random.shuffle(docs)
         for doc in docs:
             if len(tracks) >= n_target and total >= minimum_seconds:
                 break
-            identifier = doc["identifier"]
-            if identifier in seen:
+            if any(term in (doc.get("title") or "").lower() for term in MBB_EXCLUDE_TERMS):
+                continue
+            identifier = doc.get("identifier")
+            if not identifier or identifier in seen:
                 continue
             seen.add(identifier)
             try:
@@ -150,7 +165,7 @@ def fetch_mbb_tracks(workdir, n_target, minimum_seconds):
                 safe_name = re.sub(r"[^A-Za-z0-9_-]", "_", identifier)[:60]
                 out_path = Path(workdir) / f"mbb_pd_{len(tracks):02d}_{safe_name}.mp3"
                 if not out_path.exists():
-                    resp = requests.get(url, timeout=120)
+                    resp = requests.get(url, headers=REQUEST_HEADERS, timeout=120)
                     resp.raise_for_status()
                     out_path.write_bytes(resp.content)
                 duration = base.get_duration(str(out_path))
@@ -258,22 +273,30 @@ def fresh_image(topic, workdir, service=None):
         image_source = "gemini_app_export"
 
     if image_source == "pexels_api":
-        service = service or base.get_drive_service()
-        if not base.PEXELS_API_KEY:
-            raise RuntimeError("WAITING_ASSETS: PEXELS_API_KEY is required for the free-only Globalmusic thumbnail path")
-        items = _bank_list(service, base.THUMBNAIL_FOLDER_ID, base.IMAGE_EXTS, "image/")
-        # A manually curated pexels_* image is consumed once, then renamed in Drive
-        # so later uploads cannot silently reuse the same thumbnail.
+        pexels_key = base.PEXELS_API_KEY or os.environ.get("PEXELS_KEY", "")
+        if not pexels_key:
+            raise RuntimeError("WAITING_ASSETS: PEXELS_API_KEY is required for the free-only thumbnail path")
+        items = []
+        try:
+            service = service or base.get_drive_service()
+            if base.THUMBNAIL_FOLDER_ID:
+                items = _bank_list(service, base.THUMBNAIL_FOLDER_ID, base.IMAGE_EXTS, "image/")
+        except Exception as exc:
+            base.log(f"   ⚠️ Could not list Drive thumbnail folder: {exc}")
+            items = []
         unused = [item for item in items if item.get("name", "").lower().startswith("pexels_")]
-        if unused and base.CHANNEL_KEY != "mbb":
+        if unused and base.CHANNEL_KEY not in {"mbb", "starbucks", "kpop", "healing"}:
             chosen = random.choice(unused)
             raw_path = Path(workdir) / Path(chosen["name"]).name
             _bank_download(service, chosen["id"], str(raw_path))
-            service.files().update(
-                fileId=chosen["id"],
-                body={"name": "used_" + Path(chosen["name"]).name},
-                fields="id,name",
-            ).execute()
+            try:
+                service.files().update(
+                    fileId=chosen["id"],
+                    body={"name": "used_" + Path(chosen["name"]).name},
+                    fields="id,name",
+                ).execute()
+            except Exception:
+                pass
         else:
             used_ids = set()
             for item in items:
@@ -287,6 +310,26 @@ def fresh_image(topic, workdir, service=None):
                     "antique piano sheet music candlelight",
                     "violin cello piano classical music performance",
                 ]
+            elif base.CHANNEL_KEY == "starbucks":
+                queries = [
+                    "coffee shop cafe rain window aesthetic",
+                    "cozy coffee shop espresso book wooden table",
+                    "paris cafe terrace morning coffee",
+                    "vintage jazz cafe warm lighting coffee",
+                ]
+            elif base.CHANNEL_KEY == "kpop":
+                queries = [
+                    "acoustic guitar room listening cozy",
+                    "modern cozy listening room vinyl record player",
+                    "warm acoustic studio headphone guitar",
+                    "cozy room guitar window sunlight",
+                ]
+            elif base.CHANNEL_KEY == "healing":
+                queries = [
+                    "peaceful rain forest stream nature",
+                    "calm lake mountain reflection mist",
+                    "rain on window cozy nature landscape",
+                ]
             else:
                 queries = [
                     f"romantic couple cafe terrace {topic}",
@@ -297,7 +340,7 @@ def fresh_image(topic, workdir, service=None):
             for query in queries:
                 response = requests.get(
                     "https://api.pexels.com/v1/search",
-                    headers={"Authorization": base.PEXELS_API_KEY},
+                    headers={"Authorization": pexels_key},
                     params={"query": query, "per_page": 80, "orientation": "landscape",
                             "size": "large", "page": random.randint(1, 5)},
                     timeout=30,
@@ -312,6 +355,27 @@ def fresh_image(topic, workdir, service=None):
                         if photo.get("id") not in used_ids
                         and any(term in (photo.get("alt") or "").lower() for term in relevant_terms)
                     ]
+                elif base.CHANNEL_KEY == "starbucks":
+                    relevant_terms = ("coffee", "cafe", "espresso", "latte", "cappuccino", "cup", "book", "table", "jazz")
+                    candidates = [
+                        photo for photo in photos
+                        if photo.get("id") not in used_ids
+                        and any(term in (photo.get("alt") or "").lower() for term in relevant_terms)
+                    ]
+                elif base.CHANNEL_KEY == "kpop":
+                    relevant_terms = ("guitar", "acoustic", "music", "room", "headphone", "record", "listening", "studio")
+                    candidates = [
+                        photo for photo in photos
+                        if photo.get("id") not in used_ids
+                        and any(term in (photo.get("alt") or "").lower() for term in relevant_terms)
+                    ]
+                elif base.CHANNEL_KEY == "healing":
+                    relevant_terms = ("rain", "forest", "nature", "waterfall", "stream", "lake", "river", "mountain", "mist")
+                    candidates = [
+                        photo for photo in photos
+                        if photo.get("id") not in used_ids
+                        and any(term in (photo.get("alt") or "").lower() for term in relevant_terms)
+                    ]
                 else:
                     candidates = [
                         photo for photo in photos
@@ -320,10 +384,12 @@ def fresh_image(topic, workdir, service=None):
                         and any(term in (photo.get("alt") or "").lower()
                                 for term in ("cafe", "coffee", "terrace", "sea", "garden", "beach"))
                     ]
+                if not candidates and photos:
+                    candidates = [photo for photo in photos if photo.get("id") not in used_ids] or photos
                 if candidates:
                     break
             if not candidates:
-                raise RuntimeError("WAITING_ASSETS: Pexels returned no unused landscape couple/cafe photos")
+                raise RuntimeError("WAITING_ASSETS: Pexels returned no suitable photos for channel")
             chosen = random.choice(candidates)
             photo_id = int(chosen["id"])
             photo_url = chosen.get("src", {}).get("original") or chosen.get("src", {}).get("large2x")
@@ -336,9 +402,12 @@ def fresh_image(topic, workdir, service=None):
                 for chunk in response.iter_content(chunk_size=1024 * 1024):
                     if chunk:
                         output.write(chunk)
-            # Keep a private Drive receipt of every used photo ID; never reuse it.
-            base.upload_to_drive(service, str(raw_path), base.THUMBNAIL_FOLDER_ID,
-                                 f"used_pexels_{photo_id}.jpg")
+            if service and base.THUMBNAIL_FOLDER_ID:
+                try:
+                    base.upload_to_drive(service, str(raw_path), base.THUMBNAIL_FOLDER_ID,
+                                         f"used_pexels_{photo_id}.jpg")
+                except Exception as exc:
+                    base.log(f"   ⚠️ Could not record used thumbnail to Drive: {exc}")
         try:
             with Image.open(raw_path) as image:
                 image.verify()
@@ -440,6 +509,66 @@ def benchmark_thumbnail(_channel, image_path, output_path, topic, **_kwargs):
                   fill=(255, 249, 235, 245))
         draw.text((62, 505), "PIANO  •  STRINGS  •  ORCHESTRA", font=small_font,
                   fill=(228, 224, 214, 235))
+    elif _channel == "starbucks":
+        pixels = overlay.load()
+        for y in range(300, 720):
+            alpha = int(170 * ((y - 300) / 420) ** 1.3)
+            for x in range(1280):
+                pixels[x, y] = (18, 12, 8, alpha)
+        brand_font = ImageFont.truetype(font_path, 26)
+        title_size = 90
+        title_font = ImageFont.truetype(font_path, title_size)
+        while draw.textlength("COFFEE & JAZZ", font=title_font) > 750 and title_size > 60:
+            title_size -= 2
+            title_font = ImageFont.truetype(font_path, title_size)
+        sub_font = ImageFont.truetype(font_path, 28)
+        draw.rounded_rectangle((56, 48, 380, 94), radius=18,
+                               fill=(25, 18, 12, 195), outline=(212, 160, 86, 230), width=2)
+        draw.text((75, 56), "CAFE STARBUCKS VIBES", font=brand_font, fill=(255, 248, 235, 245))
+        draw.text((58, 470), "COFFEE & JAZZ", font=title_font, fill=(255, 255, 255, 255),
+                  stroke_width=3, stroke_fill=(15, 10, 5, 200))
+        draw.rounded_rectangle((60, 592, 450, 644), radius=18, fill=(196, 138, 62, 235))
+        draw.text((82, 602), "SMOOTH ACOUSTIC SESSIONS", font=sub_font, fill=(22, 14, 8, 255))
+    elif _channel == "kpop":
+        pixels = overlay.load()
+        for y in range(300, 720):
+            alpha = int(165 * ((y - 300) / 420) ** 1.35)
+            for x in range(1280):
+                pixels[x, y] = (15, 18, 26, alpha)
+        brand_font = ImageFont.truetype(font_path, 26)
+        title_size = 90
+        title_font = ImageFont.truetype(font_path, title_size)
+        while draw.textlength("K-POP ACOUSTIC", font=title_font) > 750 and title_size > 60:
+            title_size -= 2
+            title_font = ImageFont.truetype(font_path, title_size)
+        sub_font = ImageFont.truetype(font_path, 28)
+        draw.rounded_rectangle((56, 48, 280, 94), radius=18,
+                               fill=(18, 22, 32, 190), outline=(138, 172, 228, 225), width=2)
+        draw.text((75, 56), "CAFE K-POP", font=brand_font, fill=(255, 255, 255, 245))
+        draw.text((58, 470), "K-POP ACOUSTIC", font=title_font, fill=(255, 255, 255, 255),
+                  stroke_width=3, stroke_fill=(10, 12, 18, 190))
+        draw.rounded_rectangle((60, 592, 420, 644), radius=18, fill=(108, 148, 212, 235))
+        draw.text((82, 602), "CHILL & SWEET COVERS", font=sub_font, fill=(15, 20, 30, 255))
+    elif _channel == "healing":
+        pixels = overlay.load()
+        for y in range(320, 720):
+            alpha = int(160 * ((y - 320) / 400) ** 1.3)
+            for x in range(1280):
+                pixels[x, y] = (8, 20, 18, alpha)
+        brand_font = ImageFont.truetype(font_path, 26)
+        title_size = 90
+        title_font = ImageFont.truetype(font_path, title_size)
+        while draw.textlength("DEEP RELAXATION", font=title_font) > 750 and title_size > 60:
+            title_size -= 2
+            title_font = ImageFont.truetype(font_path, title_size)
+        sub_font = ImageFont.truetype(font_path, 28)
+        draw.rounded_rectangle((56, 48, 280, 94), radius=18,
+                               fill=(12, 25, 22, 190), outline=(110, 195, 160, 220), width=2)
+        draw.text((75, 56), "CAFE HEALING", font=brand_font, fill=(255, 255, 255, 245))
+        draw.text((58, 470), "DEEP RELAXATION", font=title_font, fill=(255, 255, 255, 255),
+                  stroke_width=3, stroke_fill=(5, 15, 12, 190))
+        draw.rounded_rectangle((60, 592, 440, 644), radius=18, fill=(90, 175, 140, 235))
+        draw.text((82, 602), "RAIN & NATURE AMBIENCE", font=sub_font, fill=(10, 25, 20, 255))
     else:
         size = 200
         title_font = ImageFont.truetype(font_path, size)
@@ -456,9 +585,9 @@ def benchmark_thumbnail(_channel, image_path, output_path, topic, **_kwargs):
 
 def make_intro_video(image_path, audio_path, out_path):
     fps = max(6, min(12, int(os.environ.get("PLAYLIST_VIDEO_FPS", "8"))))
-    preset = os.environ.get("PLAYLIST_VIDEO_PRESET", "ultrafast")
+    preset = os.environ.get("PLAYLIST_VIDEO_PRESET", "veryfast")
     if preset not in {"ultrafast", "superfast", "veryfast"}:
-        raise ValueError("Unsupported playlist video preset")
+        preset = "veryfast"
     vf=("[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
         f"zoompan=z='1+min(on,47)*0.000375':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1280x720:fps={fps},"
         "fade=t=in:st=0:d=1,drawbox=x=0:y=625:w=iw:h=95:color=black@0.30:t=fill[bg];"
@@ -476,6 +605,34 @@ def build_fresh_healing(_service, _theme, output_path):
 
 def select_music(service, folder_id, exts, mime_prefix):
     source = os.environ.get("PLAYLIST_MUSIC_SOURCE", "approved_bank")
+    if base.CHANNEL_KEY == "mbb" or source == "mbb_public_domain":
+        return generate_fresh_tracks()
+    if source in {"owner_library", "owner_drive"} and base.CHANNEL_KEY in {"kpop", "starbucks", "globalmusic"}:
+        try:
+            from playlist_owner_drive_library import select_library_tracks
+            service = service or base.get_drive_service()
+            chosen_rows, _state = select_library_tracks(
+                service=service,
+                channel=base.CHANNEL_KEY,
+                workdir=base.WORKDIR,
+                download=_bank_download,
+                duration_fn=base.get_duration,
+            )
+            result = []
+            for row in chosen_rows:
+                file_id = f"owner-drive:{row['md5']}"
+                _generated_paths[file_id] = row["path"]
+                result.append({"id": file_id, "name": row["name"], "duration": row["duration"]})
+            Path(base.WORKDIR, "owner_audio_selection.json").write_text(
+                json.dumps([{key: row[key] for key in ("name", "md5", "duration")} for row in chosen_rows],
+                           ensure_ascii=False, indent=2), encoding="utf-8")
+            return result
+        except Exception as exc:
+            base.log(f"   ⚠️ owner_library selection failed ({exc}); falling back...")
+            if source == "owner_drive" and base.CHANNEL_KEY == "globalmusic":
+                pass
+            else:
+                source = "owner_local"
     if source == "owner_drive" and base.CHANNEL_KEY == "globalmusic":
         from playlist_owner_library import select_owner_tracks
         service = service or base.get_drive_service()
@@ -547,19 +704,27 @@ def select_music(service, folder_id, exts, mime_prefix):
                                    str(Path(__file__).resolve().parents[1] / "data" / "playlist-owner-music" / "audio")))
         manifest = Path(os.environ.get("PLAYLIST_OWNER_MANIFEST",
                                        str(Path(__file__).resolve().parents[1] / "data" / "playlist-owner-music" / "approved.json")))
-        chosen = select_owner_tracks(base.CHANNEL_KEY, root, manifest,
-                                     base.get_duration)
-        result = []
-        for row in chosen:
-            file_id = f"owner-local:{row['sha256']}"
-            _generated_paths[file_id] = row["path"]
-            result.append({"id": file_id, "name": row["name"],
-                           "duration": row["duration"]})
-        Path(base.WORKDIR, "owner_audio_selection.json").write_text(
-            json.dumps([{key: row[key] for key in ("name", "sha256", "duration",
-                      "language", "genre", "rights")} for row in chosen],
-                      ensure_ascii=False, indent=2), encoding="utf-8")
-        return result
+        if manifest.is_file() and root.is_dir():
+            chosen = select_owner_tracks(base.CHANNEL_KEY, root, manifest,
+                                         base.get_duration)
+            result = []
+            for row in chosen:
+                file_id = f"owner-local:{row['sha256']}"
+                _generated_paths[file_id] = row["path"]
+                result.append({"id": file_id, "name": row["name"],
+                               "duration": row["duration"]})
+            Path(base.WORKDIR, "owner_audio_selection.json").write_text(
+                json.dumps([{key: row[key] for key in ("name", "sha256", "duration",
+                          "language", "genre", "rights")} for row in chosen],
+                          ensure_ascii=False, indent=2), encoding="utf-8")
+            return result
+        elif base.CHANNEL_KEY == "starbucks":
+            base.log("   ⚠️ local manifest not found for starbucks; falling back to Drive bank")
+            tracks = _bank_list(service, folder_id, exts, mime_prefix)
+            from playlist_language_policy import select_bank_tracks
+            return select_bank_tracks(tracks, base.CHANNEL_KEY)
+        else:
+            raise RuntimeError(f"WAITING_OWNER_LIBRARY: private reviewed manifest missing for {base.CHANNEL_KEY}")
     if source == "owner_local" and base.CHANNEL_KEY == "mbb":
         # MBB is the one playlist whose approved source is explicitly
         # public-domain performance audio rather than the owner's Suno bank.

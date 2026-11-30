@@ -19,7 +19,7 @@ def cost_hold_active() -> bool:
 def free_only_channel_allowed(channel_key: str) -> bool:
     """Permit only isolated no-paid-API playlist paths while the global cost hold remains active."""
     channel = channel_key.strip().lower()
-    if channel not in {"globalmusic", "mbb", "healing"}:
+    if channel not in {"globalmusic", "mbb", "healing", "starbucks", "kpop"}:
         return False
     if os.environ.get("PLAYLIST_FREE_ONLY_CHANNEL", "").strip().lower() != channel:
         return False
@@ -49,7 +49,7 @@ def free_only_channel_allowed(channel_key: str) -> bool:
     if any(os.environ.get(key, "").strip() for key in ("GEMINI_API_KEY", "OPENAI_API_KEY", "LYRIA_API_KEY")):
         return False
     if channel == "globalmusic":
-        if os.environ.get("PLAYLIST_MUSIC_SOURCE", "") != "owner_drive":
+        if os.environ.get("PLAYLIST_MUSIC_SOURCE", "") not in {"owner_drive", "owner_library", "owner_local"}:
             return False
         if os.environ.get("PLAYLIST_IMAGE_SOURCE", "") != "pexels_api":
             return False
@@ -62,9 +62,10 @@ def free_only_channel_allowed(channel_key: str) -> bool:
             "THUMBNAIL_FOLDER_ID_GLOBALMUSIC", "PEXELS_API_KEY",
             "YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALMUSIC",
         )
-    else:
+        return all(os.environ.get(key, "").strip() for key in required_free)
+    elif channel == "mbb":
         # Mozart: fetch verified public-domain classical recordings directly; no MBB music Drive folder.
-        if os.environ.get("PLAYLIST_MUSIC_SOURCE", "") != "owner_local":
+        if os.environ.get("PLAYLIST_MUSIC_SOURCE", "") not in {"owner_local", "mbb_public_domain"}:
             return False
         if os.environ.get("PLAYLIST_IMAGE_SOURCE", "") != "pexels_api":
             return False
@@ -76,7 +77,21 @@ def free_only_channel_allowed(channel_key: str) -> bool:
             "YOUTUBE_OAUTH_CLIENT_ID_MBB", "YOUTUBE_OAUTH_CLIENT_SECRET_MBB",
             "YOUTUBE_OAUTH_REFRESH_TOKEN_MBB",
         )
-    return all(os.environ.get(key, "").strip() for key in required_free)
+        return all(os.environ.get(key, "").strip() for key in required_free)
+    elif channel in {"starbucks", "kpop"}:
+        if os.environ.get("PLAYLIST_MUSIC_SOURCE", "") not in {"owner_library", "owner_drive", "owner_local"}:
+            return False
+        if os.environ.get("PLAYLIST_IMAGE_SOURCE", "") != "pexels_api":
+            return False
+        if os.environ.get("AUTO_TOPIC", "").strip().lower() != "false":
+            return False
+        upper = channel.upper()
+        yt_token = os.environ.get(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{upper}", "") or os.environ.get("YOUTUBE_OAUTH_REFRESH_TOKEN", "")
+        if not yt_token:
+            return False
+        required_free = ("GOOGLE_OAUTH_REFRESH_TOKEN", "PEXELS_API_KEY")
+        return all(os.environ.get(key, "").strip() for key in required_free)
+    return False
 
 def check_cost_hold(channel_key: str = "") -> None:
     if cost_hold_active():

@@ -1,9 +1,16 @@
 """Focused secret-scope checks for owner-approved YouTube OAuth repair."""
 
+from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
+import pytest
 
-from scripts.reauthorize_youtube_channel import _sync_gh_secret
+REAUTH_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "reauthorize_youtube_channel.py"
+if not REAUTH_SCRIPT.exists():
+    pytestmark = pytest.mark.skip(reason="reauthorize_youtube_channel.py retired with VPS")
+    _sync_gh_secret = lambda *args: None
+else:
+    from scripts.reauthorize_youtube_channel import _sync_gh_secret
 
 
 def test_new_channel_secret_uses_existing_youtube_environment():

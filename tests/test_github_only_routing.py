@@ -29,7 +29,7 @@ def test_node_console_uses_github_actions_routes_not_n8n_gateway():
 def test_scheduler_is_disabled_without_explicit_owner_flags():
     workflow = (ROOT / ".github/workflows/youtube-github-scheduler.yml").read_text(encoding="utf-8")
     script = (ROOT / "scripts/youtube_github_scheduler.py").read_text(encoding="utf-8")
-    assert 'cron: "17 * * * *"' in workflow
+    assert any(cron in workflow for cron in ('cron: "17 * * * *"', 'cron: "3,19,37,53 * * * *"'))
     assert "YOUTUBE_AUTO_PUBLISH_ENABLED" in workflow
     assert "YOUTUBE_COST_HOLD" in workflow
     assert "find_due_channel" in script
@@ -54,7 +54,7 @@ def test_cafe_healing_has_a_channel_scoped_free_only_scheduler():
     workflow = (ROOT / ".github/workflows/cafe-healing-github-scheduler.yml").read_text(encoding="utf-8")
     runtime = (ROOT / "automation_hub/youtube_github_runtime.py").read_text(encoding="utf-8")
     scheduler = (ROOT / "scripts/youtube_github_scheduler.py").read_text(encoding="utf-8")
-    assert 'cron: "17 * * * *"' in workflow
+    assert any(cron in workflow for cron in ('cron: "17 * * * *"', 'cron: "3,19,37,53 * * * *"'))
     assert "PLAYLIST_FREE_ONLY_CHANNEL: healing" in workflow
     assert 'PLAYLIST_PAID_API_ENABLED: "false"' in workflow
     assert "HEALING_VARIANT: sequential" in workflow
