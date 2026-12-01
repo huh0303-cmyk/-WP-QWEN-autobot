@@ -129,7 +129,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T13:42:34.070940+00:00",
+  "updated_at": "2026-12-01T13:42:35.391083+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -147,6 +147,17 @@
       "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
       "display_name": "Chinese_SOS",
       "checked_at": "2026-12-01T13:42:33.744522+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46659140823",
+      "error_code": "unauthorized_client"
+    },
+    "language_vi": {
+      "channel_key": "language_vi",
+      "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
+      "display_name": "Vietnamese_SOS",
+      "checked_at": "2026-12-01T13:42:35.039388+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
