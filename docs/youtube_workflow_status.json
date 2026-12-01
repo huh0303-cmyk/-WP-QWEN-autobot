@@ -41,12 +41,13 @@
       "channel_key": "mbb",
       "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
       "display_name": "CAFE_CLASSIC1",
-      "checked_at": "2026-12-01T15:03:30.048798+00:00",
+      "checked_at": "2026-12-01T15:09:20.844456+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674458139",
-      "handle": "@cafe_classic1"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674788591",
+      "handle": "@cafe_classic1",
+      "publication_key": "2026-12-02:mbb"
     },
     "kpop": {
       "channel_key": "kpop",
@@ -256,7 +257,7 @@
       "studio_url": "https://studio.youtube.com/video/SRaBjDAn-Hs/edit"
     }
   },
-  "updated_at": "2026-12-01T15:09:05.744495+00:00",
+  "updated_at": "2026-12-01T15:09:21.830033+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
