@@ -1529,3 +1529,16 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — Stored alternative language credentials also rejected
 
 - Read-only alternative-triplet preflight 46659361871 failed for all ten language channels: seven newer SOS/SEOUL_TOPIK triplets invalid_grant; English/Vietnamese legacy unauthorized_client, Japanese invalid_grant. Corrects the unverified readiness assumption in unmerged PR #311. Overall 4/23 pass, 19 blocked; no new authorization or secret change. PR #313 completes read-only coverage/status display; History browser consent remains pending.
+
+## 2026-12-01 KST — Live YouTube dashboard verified; History permission decision required
+
+- PRs #312/#313 deployed (latest c760bb47); Pages built, HTTP 200, 23 checked identities/one private diagnostic/24 rows and desktop-mobile layout verified. CI 46659544100: 76 passed. Overall 4/23 authenticated, 19 blocked.
+- Owner saw Seoul Journal rather than History; API returned UChRUdHZlXSjftAqBtdDNEWA and no secret was saved. History brand exists (106734459301129845742); locked UC ID opens Studio with live display name HISTORY._TV2. Studio permission model has owner plus two managers. No permission change occurred. Owner approval requested for History-only opt-out to legacy Brand Account permissions due possible manager-access effects; exact screen retained. Callback URL now cleans one-time query after receipt. See audit for official sources and remaining steps.
+
+## 2026-12-01 KST — Correction: preserve Studio permissions first
+
+- Owner asked for a long-term comparison, not permission-change approval. Further Google guidance recommends Studio permissions; API delegation limitations alone do not establish that the actual primary owner needs an opt-out. Corrected earlier recommendation: preserve current roles and verify owner-account/channel-selection OAuth first. No opt-out, reinvite or role change authorized/performed. Added existing owner login hint without scope expansion; exact-channel verification remains required.
+
+## 2026-12-01 KST — History chooser found; app name caused confusion
+
+- Owner chose the recommendation to keep Studio permissions and requested the auth screen. Signed-in Chrome OAuth chooser contains HISTORY_TV_TODAY; SEOUL JOURNAL at the top is the application name. Selected the exact History brand 106734459301129845742; Google unverified-app warning is now displayed. No warning bypass, final consent, role change or secret write. This disproves the earlier missing-brand/permission-model inference for the observed flow. Preparing owner takeover; after consent verify exact UC ID before saving credentials and rerun audit.
