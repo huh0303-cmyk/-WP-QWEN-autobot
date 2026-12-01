@@ -64,8 +64,19 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
       "error_code": "invalid_grant"
+    },
+    "history": {
+      "channel_key": "history",
+      "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+      "display_name": "HISTORY_TV_TODAY",
+      "checked_at": "2026-12-01T13:22:20.781699+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "error_code": "invalid_grant"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:19.850429+00:00"
+  "updated_at": "2026-12-01T13:22:21.689777+00:00"
 }
