@@ -114,21 +114,41 @@ def _search(provider, query, key):
         pass
     if provider == "Pexels":
         response = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
-            params={"query": query, "per_page": 30}, timeout=12)
+            params={"query": query, "orientation": "landscape", "size": "large", "per_page": 30}, timeout=12)
         response.raise_for_status()
-        items = [{"id": str(p["id"]), "description": p.get("alt", ""),
-                  "url": p.get("src", {}).get("large2x", ""), "source": p.get("url", ""),
-                  "author": p.get("photographer", ""), "width": p.get("width", 0),
-                  "height": p.get("height", 0)} for p in response.json().get("photos", [])]
+        items = []
+        for p in response.json().get("photos", []):
+            w, h = p.get("width", 0), p.get("height", 0)
+            if h <= 0 or w < 1000:
+                continue
+            ratio = w / h
+            if ratio < 1.35 or ratio > 2.2:
+                continue  # Reject vertical, square, or extreme panorama images
+            items.append({
+                "id": str(p["id"]), "description": p.get("alt", ""),
+                "url": p.get("src", {}).get("large2x") or p.get("src", {}).get("large", ""),
+                "source": p.get("url", ""), "author": p.get("photographer", ""),
+                "width": w, "height": h
+            })
     elif provider == "Pixabay":
-        response = requests.get("https://pixabay.com/api/", params={"key": key, "q": query,
-            "image_type": "photo", "safesearch": "true",
-            "min_width": 800, "min_height": 800, "per_page": 40}, timeout=12)
+        response = requests.get("https://pixabay.com/api/", params={
+            "key": key, "q": query, "image_type": "photo", "orientation": "horizontal",
+            "safesearch": "true", "min_width": 1000, "min_height": 550, "per_page": 40
+        }, timeout=12)
         response.raise_for_status()
-        items = [{"id": str(p["id"]), "description": p.get("tags", ""),
-                  "url": p.get("largeImageURL", ""), "source": p.get("pageURL", ""),
-                  "author": p.get("user", ""), "width": p.get("imageWidth", 0),
-                  "height": p.get("imageHeight", 0)} for p in response.json().get("hits", [])]
+        items = []
+        for p in response.json().get("hits", []):
+            w, h = p.get("imageWidth", 0), p.get("imageHeight", 0)
+            if h <= 0 or w < 1000:
+                continue
+            ratio = w / h
+            if ratio < 1.35 or ratio > 2.2:
+                continue  # Reject square or vertical images
+            items.append({
+                "id": str(p["id"]), "description": p.get("tags", ""),
+                "url": p.get("largeImageURL", ""), "source": p.get("pageURL", ""),
+                "author": p.get("user", ""), "width": w, "height": h
+            })
     else:
         response = requests.get("https://commons.wikimedia.org/w/api.php", params={
             "action": "query", "format": "json", "generator": "search",

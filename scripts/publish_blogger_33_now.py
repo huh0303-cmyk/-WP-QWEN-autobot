@@ -66,9 +66,172 @@ def strip_hangul_parentheticals(text: str) -> str:
     return text
 
 
+def validate_non_empty_title(title: str) -> str:
+    """Block empty, whitespace-only, or tag-only titles before publish."""
+    cleaned = str(title or "").strip()
+    visible = html.unescape(re.sub(r"<[^>]*>", " ", cleaned)).strip()
+    if not cleaned or not visible:
+        raise RuntimeError("title quality gate: empty title blocked")
+    return cleaned
+
+
+def _strip_affiliate_blocks(content_html: str) -> str:
+    """Remove affiliate/commerce blocks so image verification inspects editorial images only."""
+    cleaned = str(content_html or "")
+    for start_m, end_m in (
+        ("<!-- LONDON-COUPANG-PARTNERS-START -->", "<!-- LONDON-COUPANG-PARTNERS-END -->"),
+        ("<!-- LONDON-AFFILIATE-HEADER-START -->", "<!-- LONDON-AFFILIATE-HEADER-END -->"),
+        ("<!-- KHEALTH365-COUPANG-START -->", "<!-- KHEALTH365-COUPANG-END -->"),
+        ("<!-- LONDON-SEOULMALL-WIDGET-START -->", "<!-- LONDON-SEOULMALL-WIDGET-END -->"),
+    ):
+        cleaned = re.sub(re.escape(start_m) + r".*?" + re.escape(end_m), "", cleaned, flags=re.S)
+    cleaned = re.sub(r'<section\b[^>]*class=["\'][^"\']*london-coupang-wrap[^"\']*["\'][^>]*>[\s\S]*?</section>', "", cleaned, flags=re.I)
+    cleaned = re.sub(r'<div\b[^>]*class=["\'][^"\']*london-affiliate-partner-strip[^"\']*["\'][^>]*>[\s\S]*?</div>', "", cleaned, flags=re.I)
+    return cleaned
+
+
+def extract_editorial_images(content_html: str) -> list[dict[str, str]]:
+    """Return editorial <img> tags (src, alt) outside affiliate blocks."""
+    cleaned = _strip_affiliate_blocks(content_html)
+    images: list[dict[str, str]] = []
+    for tag in re.findall(r"<img\b[^>]*>", cleaned, flags=re.I):
+        src_m = re.search(r'\bsrc\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', tag, flags=re.I)
+        alt_m = re.search(r'\balt\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', tag, flags=re.I)
+        src = html.unescape((src_m.group(1) or src_m.group(2) or "").strip()) if src_m else ""
+        alt = html.unescape((alt_m.group(1) or alt_m.group(2) or "").strip()) if alt_m else ""
+        if src:
+            images.append({"src": src, "alt": alt})
+    return images
+
+
+def validate_editorial_images(content_html: str, *, require_image: bool = True, expected_image_url: str = "") -> list[str]:
+    """Check editorial image presence and non-empty ALT attributes."""
+    images = extract_editorial_images(content_html)
+    issues: list[str] = []
+    if require_image and not images:
+        issues.append("missing_editorial_image")
+        return issues
+    if expected_image_url:
+        matched = [img for img in images if img["src"] == expected_image_url]
+        if not matched:
+            issues.append("expected_image_url_missing")
+        elif not any(img["alt"].strip() for img in matched):
+            issues.append("missing_image_alt")
+    if any(not img["alt"].strip() for img in images) and "missing_image_alt" not in issues:
+        issues.append("missing_image_alt")
+    return issues
+
+
+def verify_blogger_publication(
+    post: dict,
+    *,
+    endpoint: str,
+    headers: dict,
+    title: str,
+    marker: str,
+    require_image: bool = True,
+    expected_image_url: str = "",
+    sleep_fn=None,
+) -> tuple[bool, dict]:
+    """Verify published Blogger URL, post ID, LIVE status, non-empty title, image, and ALT."""
+    _sleep = sleep_fn or time.sleep
+    issues: list[str] = []
+    post_id = str(post.get("id") or "").strip()
+    url = str(post.get("url") or "").strip()
+    title_clean = str(title or "").strip()
+    api_status = str(post.get("status") or "").strip().upper()
+    api_title = str(post.get("title") or "").strip()
+    api_content = str(post.get("content") or "")
+
+    if not post_id:
+        issues.append("missing_post_id")
+    if not re.match(r"^https?://[^\s/]+", url, re.I):
+        issues.append("missing_or_invalid_url")
+    if not title_clean:
+        issues.append("empty_title")
+    elif "title" in post and not api_title:
+        issues.append("empty_api_title")
+
+    http_status = 0
+    public_html = ""
+    public_ok = False
+    if re.match(r"^https?://[^\s/]+", url, re.I):
+        try:
+            check = requests.get(url, timeout=30)
+            for _n in range(3):  # Blogger throttles shared runner IPs (429) and lags briefly (404)
+                if check.status_code == 200:
+                    break
+                _sleep(8 * (_n + 1))
+                check = requests.get(url, timeout=30)
+            http_status = int(check.status_code)
+            public_html = str(check.text or "")
+            title_found = bool(title_clean) and (
+                title_clean in public_html
+                or html.escape(title_clean, quote=True) in public_html
+                or title_clean in html.unescape(public_html)
+            )
+            public_ok = http_status == 200 and marker in public_html and title_found
+        except requests.RequestException as exc:
+            issues.append(f"public_fetch_error:{type(exc).__name__}")
+
+    need_api_lookup = bool(post_id) and (
+        not api_status
+        or not api_content
+        or (not public_ok and http_status in (404, 429))
+    )
+    if need_api_lookup:
+        try:
+            api_resp = requests.get(f"{endpoint}/{post_id}", headers=headers, timeout=30)
+            if api_resp.ok:
+                api_data = api_resp.json() or {}
+                api_status = str(api_data.get("status") or api_status).strip().upper()
+                api_title = str(api_data.get("title") or api_title).strip()
+                api_content = str(api_data.get("content") or api_content)
+                url = str(api_data.get("url") or url).strip()
+        except (requests.RequestException, ValueError):
+            pass
+
+    if api_status != "LIVE":
+        issues.append(f"post_status_not_live:{api_status or 'unknown'}")
+    if api_title == "" and post_id:
+        if "empty_api_title" not in issues:
+            issues.append("empty_api_title")
+
+    if not public_ok:
+        if http_status in (404, 429) and api_status == "LIVE" and bool(post_id) and bool(api_title):
+            print(f"verify fallback: public HTTP {http_status}, api status {api_status}")
+        else:
+            issues.append(f"public_page_verification_failed:http_{http_status}")
+
+    content_for_images = api_content or public_html
+    img_issues = validate_editorial_images(
+        content_for_images,
+        require_image=require_image,
+        expected_image_url=expected_image_url,
+    )
+    issues.extend(img_issues)
+
+    image_verified = (not require_image) or ("missing_editorial_image" not in img_issues and "expected_image_url_missing" not in img_issues)
+    alt_verified = "missing_image_alt" not in img_issues and image_verified
+    ok = len(issues) == 0
+    return ok, {
+        "url": url,
+        "post_id": post_id,
+        "http": http_status,
+        "api_status": api_status,
+        "image_verified": image_verified,
+        "alt_verified": alt_verified,
+        "issues": issues,
+    }
+
+
 def blogger_seo_score(site: dict, title: str, body: str, labels: list[str], description: str) -> tuple[int, list[str]]:
     """Deterministic pre-publication SEO readiness score (not a Google metric)."""
     score, failures = 0, []
+    title = str(title or "").strip()
+    if not title:
+        failures.append("empty title blocked")
+        return 0, failures
     theme_terms = set(re.findall(r"[A-Za-z0-9가-힣]{3,}", str(site.get("theme", "")).casefold()))
     title_terms = set(re.findall(r"[A-Za-z0-9가-힣]{3,}", title.casefold()))
     if theme_terms & title_terms:
@@ -154,7 +317,7 @@ def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None)
                      "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~4500자(목표 3200~4000자)를 안정적으로 생성하세요. 2500자 미만이나 6000자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
                      "image_subject 만 영어 단어 2~5개로 씁니다.")
     else:
-        lang_rule = ("English: write an in-depth, high-value guide. Aim for 850-1100 words (approx. 3500-5500 visible characters excluding spaces and HTML tags, count them carefully). Under 800 words, under 2500 characters, or over 6000 characters is rejected. For English articles use Latin script only: "
+        lang_rule = ("English: write an in-depth, high-value guide. Aim for 850-1100 words (approx. 3500-5500 visible characters excluding spaces and HTML tags, count them carefully); under 2500 or over 6000 visible characters is rejected. Keep every required H2 section, including the three-question FAQ, key takeaways and verification sources, concise and complete. For English articles use Latin script only: "
                      "write Korean names and terms in romanization (e.g. Gyeongbokgung), with no Hangul characters anywhere in title, body or labels.")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
     topic = requested_topic or site["theme"]
@@ -185,8 +348,9 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
         # Models occasionally return a literal backslash in otherwise valid JSON.
         # Preserve the character instead of losing the whole site's draft.
         data = json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', raw))
-    title, body = str(data.get("title") or "").strip(), str(data.get("content_html") or "").strip()
-    if not title or not body:
+    title = validate_non_empty_title(data.get("title") or "")
+    body = str(data.get("content_html") or "").strip()
+    if not body:
         raise RuntimeError("quality gate: model JSON must include non-empty title and content_html")
     if site["key"] == "kinvest365":
         prefix_issues = kinvest_title_issues(title)
@@ -197,8 +361,9 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
         raw_labels = [site["theme"]]
     labels = [str(x).strip()[:80] for x in raw_labels if str(x).strip()][:3]
     if str(site["language"]).lower().startswith("en"):
-        title, body = strip_hangul_parentheticals(title), strip_hangul_parentheticals(body)
-        labels = [strip_hangul_parentheticals(x) for x in labels]
+        title = validate_non_empty_title(strip_hangul_parentheticals(title))
+        body = strip_hangul_parentheticals(body)
+        labels = [strip_hangul_parentheticals(x).strip() for x in labels if strip_hangul_parentheticals(x).strip()]
     if str(site["language"]).lower().startswith("ko"):
         import re as _r2
         _t = _r2.sub(r"<[^>]+>", "", body)
@@ -282,9 +447,11 @@ def main() -> int:
     for site_no, site in enumerate(sites):
         if pace and site_no:
             time.sleep(pace)  # keeps free-tier writers under their per-minute token limits
-        marker = f"blogger33-{'review' if draft_mode else 'public'}:{run_key}:{site['key']}"
-        endpoint = f"https://www.googleapis.com/blogger/v3/blogs/{site['id']}/posts"
+        site_key = str((site or {}).get("key") or f"site_{site_no}")
+        found = None
         try:
+            marker = f"blogger33-{'review' if draft_mode else 'public'}:{run_key}:{site['key']}"
+            endpoint = f"https://www.googleapis.com/blogger/v3/blogs/{site['id']}/posts"
             existing = requests.get(endpoint, params={"status": ["draft", "live", "scheduled"], "view": "ADMIN", "fetchBodies": "true", "maxResults": 100}, headers=headers, timeout=30)
             existing.raise_for_status()
             existing_items = existing.json().get("items", [])
@@ -313,6 +480,7 @@ def main() -> int:
             for attempt in range(4):
                 try:
                     title, body, labels, description, image_subject, seo_score, seo_failures = generate(site, hint, recent_titles)
+                    title = validate_non_empty_title(title)
                     validate_article_length(body, min_chars=2500, max_chars=6000)
                     if normalize_title(title) in recent_title_keys:
                         raise RuntimeError("duplicate title gate: exact or normalized duplicate title")
@@ -333,30 +501,43 @@ def main() -> int:
                     elif ("ARTICLE_LENGTH_BLOCKED" in _msg or "length quality gate" in _msg) and _n > 6000:
                         hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, exceeding the 6000 character limit. Rewrite it TIGHTER at "
                                 "850-1100 English words (3500-5000 visible characters excluding spaces and HTML): fewer sections, no repetition, no filler. "
-                                "Never exceed 6000 characters.")
+                                "Keep the required FAQ and all required headings concise, not omitted. Preserve required sources and practical details. Never exceed 6000 characters.")
                     elif "adsense structure gate" in _msg and "too short" in _msg:
-                        _w = _re.search(r"too short \((\d+)\)", _msg)
+                        _w = _re.search(r"too short \((\d+)", _msg)
                         w_cnt = _w.group(1) if _w else "too few"
-                        hint = (f"\nIMPORTANT: your previous draft had only {w_cnt} words/characters. English articles require at least 800 words (target 850-1100 words, 3500-5500 visible characters). Add 2-3 substantive, detailed paragraphs with concrete facts, named institutions, and data.")
+                        hint = (f"\nIMPORTANT: your previous draft had only {w_cnt} visible characters/words. Write at least 2500 visible characters (target 850-1100 English words, 3500-5500 visible characters). Keep the required FAQ, key takeaways, and official sources complete with concrete facts.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
-            try:  # free image chain; failure must never block publication
-                image_policy = os.environ.get("BLOGGER_IMAGE_POLICY", "auto_free").strip().lower()
-                found = None if image_policy == "none" else pick_image(
+            image_policy = os.environ.get("BLOGGER_IMAGE_POLICY", "auto_free").strip().lower()
+            require_image = image_policy != "none"
+            try:
+                used_images = recent_image_urls | run_image_urls
+                found = None if not require_image else pick_image(
                     image_subject or site['theme'],
                     alternates=[site['theme']],
                     site_key=site['key'],
                     destination_id=site['id'],
-                    used_urls=recent_image_urls,
+                    used_urls=used_images,
                 )
-                # Free-only rule: relevant free stock/AI image or no image; never a generic topic card.
-                if found and found.get("url") in recent_image_urls:
-                    print(f"duplicate image blocked for {site['key']}; publishing without reused image")
+                # Free-only rule: relevant free stock/AI image or approved internal stock; never a generic topic card.
+                if found and found.get("url") in used_images:
+                    print(f"duplicate image blocked for {site['key']}; retrying image selection without reused URL")
                     found = None
                 if found and found.get("url"):
                     body = insert_image(body, found, title)
             except Exception as exc:
                 print(f"image step error for {site['key']}: {type(exc).__name__}: {exc}")
+            # Final pre-publish quality gates: never publish blank titles or missing editorial image/ALT
+            title = validate_non_empty_title(title)
+            pre_img_issues = validate_editorial_images(
+                body,
+                require_image=require_image,
+                expected_image_url=(found or {}).get("url", "") if require_image else "",
+            )
+            if pre_img_issues:
+                raise RuntimeError("image quality gate: " + "; ".join(pre_img_issues))
+            if found and found.get("url"):
+                run_image_urls.add(found["url"])
             body = format_article(body, site["url"])
             body = f"<!-- {marker} -->\n{body}"
             schedule_at_raw = os.environ.get("BLOGGER_SCHEDULE_AT", "").strip()
@@ -390,10 +571,23 @@ def main() -> int:
                 scheduled = requests.post(publish_endpoint, params={"publishDate": publish_date}, headers=headers, timeout=30)
                 scheduled.raise_for_status()
                 post = scheduled.json()
-                ok = bool(post.get("id")) and str(post.get("status", "")).upper() == "SCHEDULED"
+                sched_img_issues = validate_editorial_images(
+                    str(post.get("content") or body),
+                    require_image=require_image,
+                    expected_image_url=(found or {}).get("url", "") if require_image else "",
+                )
+                ok = (
+                    bool(str(post.get("id") or "").strip())
+                    and str(post.get("status", "")).upper() == "SCHEDULED"
+                    and bool(str(post.get("title") or title).strip())
+                    and not sched_img_issues
+                )
                 results.append({"site": site["key"], "status": "scheduled" if ok else "verification_failed",
                                 "url": post.get("url", url), "post_id": post.get("id", ""),
                                 "scheduled_at": scheduled_kst.strftime("%Y-%m-%dT%H:%M"),
+                                "image_verified": (not require_image) or ("missing_editorial_image" not in sched_img_issues and "expected_image_url_missing" not in sched_img_issues),
+                                "alt_verified": "missing_image_alt" not in sched_img_issues,
+                                "verification_issues": sched_img_issues,
                                 "seo_readiness_score": seo_score, "seo_check_failures": seo_failures})
             elif draft_mode:
                 review_url = f"https://www.blogger.com/blog/post/edit/{site['id']}/{post.get('id', '')}"
@@ -412,30 +606,33 @@ def main() -> int:
                                 "search_description_status": "required_in_blogger_editor",
                                 "seo_readiness_score": seo_score, "seo_check_failures": seo_failures})
             else:
-                import time as _t
-                check = requests.get(url, timeout=30)
-                for _n in range(3):  # Blogger throttles shared runner IPs (429) and lags briefly (404)
-                    if check.status_code == 200:
-                        break
-                    _t.sleep(8 * (_n + 1))
-                    check = requests.get(url, timeout=30)
-                ok = check.status_code == 200 and marker in check.text and title in check.text
-                if not ok and check.status_code in (404, 429):
-                    # public page unreachable from this IP: confirm through the authenticated API instead
-                    api_status = str(post.get("status", ""))  # insert response already reports LIVE
-                    try:
-                        api_post = requests.get(f"{endpoint}/{post.get('id', '')}", headers=headers, timeout=30)
-                        if api_post.ok:
-                            api_status = str(api_post.json().get("status", api_status))
-                    except requests.RequestException:
-                        pass
-                    ok = api_status == "LIVE" and bool(post.get("id"))
-                    print(f"verify {site['key']}: public HTTP {check.status_code}, api status {api_status}")
-                results.append({"site": site["key"], "status": "published" if ok else "verification_failed", "image_engine": (found or {}).get("provider", "none") if "found" in locals() else "none", "url": url, "post_id": post.get("id", ""), "http": check.status_code, "seo_readiness_score": seo_score, "seo_check_failures": seo_failures})
+                ok, verification = verify_blogger_publication(
+                    post,
+                    endpoint=endpoint,
+                    headers=headers,
+                    title=title,
+                    marker=marker,
+                    require_image=require_image,
+                    expected_image_url=(found or {}).get("url", "") if require_image else "",
+                )
+                results.append({
+                    "site": site["key"],
+                    "status": "published" if ok else "verification_failed",
+                    "image_engine": (found or {}).get("provider", "none"),
+                    "url": verification["url"] or url,
+                    "post_id": verification["post_id"] or post.get("id", ""),
+                    "post_status": verification["api_status"],
+                    "http": verification["http"],
+                    "image_verified": verification["image_verified"],
+                    "alt_verified": verification["alt_verified"],
+                    "verification_issues": verification["issues"],
+                    "seo_readiness_score": seo_score,
+                    "seo_check_failures": seo_failures,
+                })
             failed = failed or not ok
         except Exception as exc:
             failed = True
-            results.append({"site": site["key"], "status": "failed", "error": str(exc)[:500]})
+            results.append({"site": site_key, "status": "failed", "error": str(exc)[:500]})
         RESULT.write_text(json.dumps({"run_key": run_key, "updated_at": datetime.now(timezone.utc).isoformat(), "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     expected = {"drafted", "drafted_existing"} if draft_mode else ({"scheduled"} if os.environ.get("BLOGGER_SCHEDULE_AT", "").strip() else {"published", "existing"})
     exact_complete = len(results) == expected_count and len({r.get("site") for r in results}) == expected_count and all(r.get("status") in expected for r in results)

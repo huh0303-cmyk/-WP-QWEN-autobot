@@ -2695,47 +2695,29 @@ def ensure_featured_media(site_url, pw, image_url, title):
             print(f"  ⚠️ 대표이미지 업로드 실패: {e}")
             media_id = 0
 
-    # ★ Fallback: If no image_url or download failed, generate a clean branded editorial card!
+    # ★ Fallback: If no image_url or download failed, retry with the site's authentic photography query
     if not media_id:
         try:
-            from PIL import Image, ImageDraw, ImageFont
-            import io
-            w, h = 1200, 630
-            accent_map = {
-                "health": (15, 118, 110), "medical": (15, 118, 110), "skin": (15, 118, 110),
-                "insurance": (37, 99, 235), "finance": (29, 78, 216), "invest": (29, 78, 216),
-                "trip": (217, 119, 6), "world": (217, 119, 6), "visa": (124, 58, 237),
-                "study": (124, 58, 237), "job": (124, 58, 237), "tech": (30, 41, 59),
-            }
-            bg_color = (30, 41, 59)
-            for k, col in accent_map.items():
-                if k in site_url.lower():
-                    bg_color = col
-                    break
-            img = Image.new("RGB", (w, h), bg_color)
-            draw = ImageDraw.Draw(img)
-            draw.rounded_rectangle((40, 40, w - 40, h - 40), radius=24, outline=(255, 255, 255), width=3)
-            brand = site_url.replace("https://", "").replace("http://", "").rstrip("/").upper()
-            draw.text((70, 70), f"LONDON PROJECT · {brand}", fill=(203, 213, 225))
-            clean_title = re.sub(r"[^\w\s\-\,\.\?\!\(\)]", "", str(title or ""))
-            draw.text((70, 260), clean_title[:45], fill=(255, 255, 255))
-            draw.text((70, 520), "OFFICIAL EDITORIAL DISPATCH", fill=(148, 163, 184))
-
-            buf = io.BytesIO()
-            img.save(buf, format="JPEG", quality=90)
-            buf.seek(0)
-
-            fname = "card-" + hashlib.md5((title or site_url).encode()).hexdigest()[:12] + ".jpg"
-            uploaded = requests.post(
-                f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
-                headers={"Content-Disposition": f'attachment; filename="{fname}"', "Content-Type": "image/jpeg"},
-                data=buf.getvalue(), timeout=35,
-            )
-            uploaded.raise_for_status()
-            media_id = uploaded.json().get("id", 0)
-            print(f"  🎨 생성형 대표이미지 카드 대체 생성 성공: media_id={media_id}")
+            from editorial_topic_scope import stock_query
+            from stock_image_provider import find_stock_image
+            fallback_query = stock_query(site_url, title)
+            fallback_url = find_stock_image(fallback_query, site_url, force=True)
+            if fallback_url:
+                resp = requests.get(fallback_url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+                if resp.status_code == 200:
+                    mime = resp.headers.get("Content-Type", "image/jpeg").split(";", 1)[0]
+                    ext = ".jpg" if "jpeg" in mime or "jpg" in mime else ".webp" if "webp" in mime else ".png"
+                    fname = "news-" + hashlib.md5(fallback_url.encode()).hexdigest()[:12] + ext
+                    uploaded = requests.post(
+                        f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
+                        headers={"Content-Disposition": f'attachment; filename="{fname}"', "Content-Type": mime},
+                        data=resp.content, timeout=35,
+                    )
+                    if uploaded.status_code in (200, 201):
+                        media_id = uploaded.json().get("id", 0)
+                        print(f"  🖼️ 실사 스톡 대표이미지 fallback 성공: media_id={media_id}")
         except Exception as exc:
-            print(f"  ⚠️ 생성형 대표이미지 카드 생성 실패: {exc}")
+            print(f"  ⚠️ 실사 스톡 fallback 시도 실패: {exc}")
 
     if media_id:
         try:
