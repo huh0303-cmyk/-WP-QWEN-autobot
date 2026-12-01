@@ -440,18 +440,20 @@
       "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
       "display_name": "서울국제대학-TOPIK센터",
       "checked_at": "2026-12-01T15:22:30.172325+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@seoul_topik1",
       "publication_key": "2026-12-02:ko",
       "upload_attempted": true,
       "video_id": "TT2VF3Z3nhg",
-      "studio_url": "https://studio.youtube.com/video/TT2VF3Z3nhg/edit"
+      "studio_url": "https://studio.youtube.com/video/TT2VF3Z3nhg/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:22:38.916923+00:00",
+  "updated_at": "2026-12-01T15:22:56.148018+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
