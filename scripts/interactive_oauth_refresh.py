@@ -58,7 +58,7 @@ def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
             self.send_response(200 if valid else 400)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(b"<h1>Korea365: authorization received. Exact channel verification is running.</h1>" if valid else b"Invalid authorization state.")
+            self.wfile.write(b'<script>history.replaceState(null,"","/oauth-received");</script><h1>Korea365: authorization received. Exact channel verification is running.</h1>' if valid else b"Invalid authorization state.")
             if valid:
                 captured.update(code=query.get("code", [None])[0], error=query.get("error", [None])[0])
         def log_message(self, *_):
