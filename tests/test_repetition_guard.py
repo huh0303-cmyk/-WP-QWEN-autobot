@@ -29,6 +29,7 @@ def test_same_site_template_is_blocked():
 
 def test_history_errors_fail_closed():
     class Response:
+        status_code = 503
         def raise_for_status(self): raise RuntimeError('unavailable')
     class Session:
         def get(self, *a, **k): return Response()
