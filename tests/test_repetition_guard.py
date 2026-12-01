@@ -40,3 +40,22 @@ def test_different_how_words_still_rejected():
     assert repetition_issues("How Goldman Sachs affects Korea", "<p>Specific body.</p>", [])
     assert repetition_issues("How Korean regulators treat gifts", "<p>Specific body.</p>", [])
     assert not repetition_issues("Crypto gifts: transfer records and recipient checks", "<p>Specific body.</p>", [])
+
+
+def test_wordpress_health_regex_regressions(monkeypatch):
+    from scripts import wp_health_audit as audit
+    assert audit.plain("<p>One\n   two &amp; three</p>") == "One two & three"
+    posts = [
+        {"title": {"rendered": "New workforce rules"}, "content": {"rendered": "Detailed reporting. " * 40}, "featured_media": 1, "date": "2026-12-01"},
+        {"title": {"rendered": "Lower wage costs"}, "content": {"rendered": "Detailed reporting. " * 40 + " [Image Prompt: draft]"}, "featured_media": 2, "date": "2026-12-01"},
+    ]
+    class Response:
+        status_code = 200
+        def json(self): return posts
+    monkeypatch.setattr(audit, "fetch", lambda *args, **kwargs: Response())
+    result = audit.inspect({"site": "example.test", "url": "https://example.test"})
+    assert "error" not in result
+    assert result["posts_checked"] == 2
+    assert result["exact_duplicate_titles"] == 0
+    assert result["content_flags"] == 1
+    assert result["status"] == "red"
