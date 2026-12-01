@@ -118,11 +118,12 @@
       "display_name": "Cafe healing",
       "checked_at": "2026-12-01T13:23:04.563119+00:00",
       "stage": "render",
-      "status": "running",
+      "status": "blocked",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655689708",
-      "publication_key": "2026-12-01:healing"
+      "publication_key": "2026-12-01:healing",
+      "error_code": "render_failed"
     }
   },
-  "updated_at": "2026-12-01T13:23:07.288217+00:00"
+  "updated_at": "2026-12-01T13:23:09.372769+00:00"
 }
