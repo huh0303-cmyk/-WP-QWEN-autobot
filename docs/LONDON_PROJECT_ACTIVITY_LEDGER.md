@@ -1521,3 +1521,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — YouTube verification and deployment readiness
 
 - PR #312: 74 GitHub CI tests plus metadata, free-TTS and owner-music/thumbnail preflights pass. Duplicate canary 46658072966 correctly blocked without changing verified video mTre0-Twe38. Extra read-only checks: Health JP/USA pass; TOPIK/Japanese SOS/Seoul Jisoo auth failures. Overall 4/15 checked identities pass, 11 fail, 8 language destinations untested. Supplemental dashboard manifest IDs match locked registry. Desktop/mobile preview passed. Full longform production and exact History OAuth repair remain pending. See audit document for run IDs and next actions; no public release performed.
+
+## 2026-12-01 KST — All 23 current credential paths audited
+
+- PR #312 merged at c45e0567. Read-only language audit 46659140823 returned unauthorized_client for all eight remaining language channels; combined 23 locked destinations now have 4 passes/19 current-runtime credential failures. Existing unmerged PR #311 identifies alternative per-language triplets; run 46659361871 checks these alternatives before requiring reauthorization. Added separate language audit/status coverage and exact-set regression check; no upload or secret mutation. Live Pages verification and exact-channel owner authentication remain pending.
