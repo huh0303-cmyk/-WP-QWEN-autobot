@@ -34,7 +34,7 @@ for kid, key in keys:
         except requests.RequestException as ex:
             add("gemini", f"{kid}/{model}", False, type(ex).__name__)
 
-for spec in e.OPENAI_COMPAT:
+for spec in (e.GROQ_SPEC, e.OPENROUTER_SPEC, e.CEREBRAS_SPEC):
     provider, key_env, url, _env, _d = spec
     key = os.getenv(key_env, "").strip()
     if not key:
@@ -52,7 +52,7 @@ for spec in e.OPENAI_COMPAT:
             add(provider, model, False, type(ex).__name__)
 
 for q in ("Seoul palace autumn", "Korean skincare routine", "jeju island coast"):
-    for fn in (img._pexels, img._pixabay, img._wikimedia):
+    for fn in (img._pexels, img._pixabay):
         try:
             f = fn(q)
             add("image", f"{fn.__name__} '{q}'", f, "no match" if not f else "")
