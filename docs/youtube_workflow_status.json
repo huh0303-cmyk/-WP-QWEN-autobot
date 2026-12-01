@@ -434,9 +434,21 @@
       "studio_url": "https://studio.youtube.com/video/fc7D8E0q_V8/edit",
       "privacy_status": "private",
       "processing_status": "succeeded"
+    },
+    "ko": {
+      "channel_key": "ko",
+      "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
+      "display_name": "서울국제대학-TOPIK센터",
+      "checked_at": "2026-12-01T15:22:30.172325+00:00",
+      "stage": "render",
+      "status": "running",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@seoul_topik1",
+      "publication_key": "2026-12-02:ko"
     }
   },
-  "updated_at": "2026-12-01T15:22:31.530166+00:00",
+  "updated_at": "2026-12-01T15:22:33.327219+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
