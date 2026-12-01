@@ -36,12 +36,11 @@
       "channel_key": "mbb",
       "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
       "display_name": "Cafe Mozart",
-      "checked_at": "2026-12-01T13:55:43.471744+00:00",
-      "stage": "oauth",
-      "status": "blocked",
+      "checked_at": "2026-12-01T14:15:11.977149+00:00",
+      "stage": "identity_verified",
+      "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46661538809",
-      "error_code": "invalid_grant"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46665165790"
     },
     "kpop": {
       "channel_key": "kpop",
@@ -127,7 +126,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:15:10.821954+00:00",
+  "updated_at": "2026-12-01T14:15:12.907691+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
