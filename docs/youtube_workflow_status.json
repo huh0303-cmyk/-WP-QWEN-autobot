@@ -192,15 +192,17 @@
       "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
       "display_name": "CAFE_STARBUCKSVIBES",
       "checked_at": "2026-12-01T15:06:28.171378+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674769418",
       "handle": "@Starbucksvibes",
       "publication_key": "2026-12-02:starbucks",
       "upload_attempted": true,
       "video_id": "DUFIo8zSud8",
-      "studio_url": "https://studio.youtube.com/video/DUFIo8zSud8/edit"
+      "studio_url": "https://studio.youtube.com/video/DUFIo8zSud8/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     },
     "invention": {
       "channel_key": "invention",
@@ -218,7 +220,7 @@
       "studio_url": "https://studio.youtube.com/video/pQBfPRiDXVc/edit"
     }
   },
-  "updated_at": "2026-12-01T15:06:48.632784+00:00",
+  "updated_at": "2026-12-01T15:06:54.037302+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
