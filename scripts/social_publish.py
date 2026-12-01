@@ -37,7 +37,7 @@ FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "")
 GMAIL_USER = "huh0303@gmail.com"
 GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
 
-GRAPH_VERSION = "v21.0"
+GRAPH_VERSION = os.environ.get("META_GRAPH_API_VERSION", "v25.0").strip() or "v25.0"
 SEOULMALL_STORE_URL = "https://influencers.coupang.com/s/seoulshop"
 
 
@@ -53,13 +53,18 @@ def sanitize_error(error):
         YOUTUBE_OAUTH_CLIENT_SECRET,
         YOUTUBE_OAUTH_REFRESH_TOKEN,
         TIKTOK_ACCESS_TOKEN,
+        os.environ.get("TIKTOK_ACCESS_TOKEN", ""),
+        os.environ.get("TIKTOK_ACCESS_TOKEN_TOPIK", ""),
+        os.environ.get("TIKTOK_ACCESS_TOKEN_ENGLISH", ""),
+        os.environ.get("TIKTOK_ACCESS_TOKEN_LANGUAGE", ""),
         FB_PAGE_ACCESS_TOKEN,
+        os.environ.get("FB_PAGE_ACCESS_TOKEN", ""),
         os.environ.get("FB_PAGE_ACCESS_TOKEN_ENGLISH", ""),
         os.environ.get("FB_PAGE_ACCESS_TOKEN_LANGUAGE", ""),
     ):
         if secret:
             message = message.replace(secret, "[REDACTED]")
-    return re.sub(r"(?i)(access_token=)[^&\\s'\"]+", r"\1[REDACTED]", message)
+    return re.sub(r"(?i)(access_token=)[^&\s'\"]+", r"\1[REDACTED]", message)
 
 
 def send_email(subject, body):
@@ -215,14 +220,30 @@ def publish_youtube(video_path, meta):
 # ════════════════════════════════════════════════════════════
 # TikTok — Content Posting API v2
 # ════════════════════════════════════════════════════════════
+def tiktok_credentials():
+    """Brand-scoped TikTok OAuth token lookup without cross-account fallback."""
+    brand = os.environ.get("SOCIAL_BRAND", "TOPIK").upper()
+    if brand not in {"TOPIK", "ENGLISH", "LANGUAGE"}:
+        raise ValueError("Unknown SOCIAL_BRAND")
+    if brand == "TOPIK":
+        return (
+            os.environ.get("TIKTOK_ACCESS_TOKEN_TOPIK", "").strip()
+            or os.environ.get("TIKTOK_ACCESS_TOKEN", "").strip()
+            or TIKTOK_ACCESS_TOKEN.strip()
+        )
+    return os.environ.get(f"TIKTOK_ACCESS_TOKEN_{brand}", "").strip()
+
+
 def publish_tiktok(video_path, meta):
-    if not TIKTOK_ACCESS_TOKEN:
+    token = tiktok_credentials()
+    if not token:
         return {"ok": False, "skipped": True, "reason": "TIKTOK_ACCESS_TOKEN 없음"}
 
     size = os.path.getsize(video_path)
+    copy = platform_copy(meta, "tiktok")
     init_body = {
         "post_info": {
-            "title": (platform_copy(meta, "tiktok")["title"] or platform_copy(meta, "tiktok")["caption"])[:150],
+            "title": (copy["title"] or copy["caption"])[:150],
             "privacy_level": TIKTOK_PRIVACY_LEVEL,
             "disable_duet": False,
             "disable_comment": False,
@@ -236,15 +257,19 @@ def publish_tiktok(video_path, meta):
             "total_chunk_count": 1,
         },
     }
-    headers = {"Authorization": f"Bearer {TIKTOK_ACCESS_TOKEN}", "Content-Type": "application/json"}
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     r = requests.post("https://open.tiktokapis.com/v2/post/publish/video/init/",
                        headers=headers, json=init_body, timeout=30)
     r.raise_for_status()
-    data = r.json().get("data", {})
+    payload = r.json()
+    api_err = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(api_err, dict) and str(api_err.get("code") or "ok").lower() not in {"ok", "0", "none", ""}:
+        raise RuntimeError(f"틱톡 init 오류: {api_err.get('code')}: {str(api_err.get('message') or '')[:200]}")
+    data = payload.get("data", {}) if isinstance(payload, dict) else {}
     upload_url = data.get("upload_url")
     publish_id = data.get("publish_id")
-    if not upload_url:
-        raise RuntimeError(f"틱톡 init 실패: {r.text[:500]}")
+    if not upload_url or not publish_id:
+        raise RuntimeError(f"틱톡 init 실패: upload_url/publish_id 누락 ({r.text[:300]})")
 
     with open(video_path, "rb") as f:
         video_bytes = f.read()
@@ -256,8 +281,30 @@ def publish_tiktok(video_path, meta):
     )
     up.raise_for_status()
 
+    publish_status = None
+    try:
+        status_resp = requests.post(
+            "https://open.tiktokapis.com/v2/post/publish/status/fetch/",
+            headers=headers,
+            json={"publish_id": publish_id},
+            timeout=20,
+        )
+        if status_resp.ok:
+            status_data = status_resp.json().get("data", {})
+            publish_status = status_data.get("status")
+            if str(publish_status or "").upper() == "FAILED":
+                fail_reason = status_data.get("fail_reason") or "unknown"
+                raise RuntimeError(f"틱톡 게시 검증 실패: {fail_reason}")
+    except RuntimeError:
+        raise
+    except Exception:
+        pass
+
     note = "" if TIKTOK_PRIVACY_LEVEL == "PUBLIC_TO_EVERYONE" else " (앱 미감사 상태 — 본인 계정 비공개 초안으로만 올라감)"
-    return {"ok": True, "publish_id": publish_id, "note": note.strip()}
+    result = {"ok": True, "publish_id": publish_id, "note": note.strip()}
+    if publish_status:
+        result["publish_status"] = publish_status
+    return result
 
 
 # ════════════════════════════════════════════════════════════
@@ -317,9 +364,14 @@ def publish_facebook(video_path, meta):
         "access_token": fb_token,
     }, timeout=30)
     finish.raise_for_status()
+    finish_payload = finish.json() if finish.content else {}
+    if isinstance(finish_payload, dict) and finish_payload.get("error"):
+        err = finish_payload["error"]
+        raise RuntimeError(f"Facebook Reels finish 오류: {err.get('code')}: {str(err.get('message', ''))[:180]}")
 
     return {"ok": True, "note": "초안(DRAFT) 업로드 완료 — Meta Business Suite에서 직접 게시 필요",
-            "video_id": video_id}
+            "video_id": video_id, "draft_state": "DRAFT",
+            "verified": bool(finish_payload.get("success", True))}
 
 
 # ════════════════════════════════════════════════════════════
