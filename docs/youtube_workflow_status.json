@@ -46,12 +46,11 @@
       "channel_key": "kpop",
       "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
       "display_name": "kpop KOREA",
-      "checked_at": "2026-12-01T13:55:45.199171+00:00",
-      "stage": "oauth",
-      "status": "blocked",
+      "checked_at": "2026-12-01T14:15:14.037494+00:00",
+      "stage": "identity_verified",
+      "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46661538809",
-      "error_code": "invalid_grant"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46665165790"
     },
     "nasa": {
       "channel_key": "nasa",
@@ -126,7 +125,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:15:12.907691+00:00",
+  "updated_at": "2026-12-01T14:15:14.973177+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
