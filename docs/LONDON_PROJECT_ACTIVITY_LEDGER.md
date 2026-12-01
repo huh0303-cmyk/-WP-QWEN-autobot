@@ -1517,3 +1517,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — Healing private diagnostic upload verified
 
 - Run 46656443185 succeeded: mTre0-Twe38 belongs to UC7yEsLM-HoXudngrD-4FIqg, privacy private, processing succeeded; GitHub status fetched back. No public release. Diagnostic is four-second original color bars/silence, not a full editorial video. History OAuth consent returned the wrong channel and stored no secrets; exact-target reauthorization remains pending. Production unverified receipts and dashboard sync repairs are recorded in docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md.
+
+## 2026-12-01 KST — YouTube verification and deployment readiness
+
+- PR #312: 74 GitHub CI tests plus metadata, free-TTS and owner-music/thumbnail preflights pass. Duplicate canary 46658072966 correctly blocked without changing verified video mTre0-Twe38. Extra read-only checks: Health JP/USA pass; TOPIK/Japanese SOS/Seoul Jisoo auth failures. Overall 4/15 checked identities pass, 11 fail, 8 language destinations untested. Supplemental dashboard manifest IDs match locked registry. Desktop/mobile preview passed. Full longform production and exact History OAuth repair remain pending. See audit document for run IDs and next actions; no public release performed.

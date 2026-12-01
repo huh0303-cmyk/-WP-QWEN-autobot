@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T13:37:30+00:00",
+  "scope": "Read-only checks of five separately managed channels; remaining eight language channels not tested in this session",
+  "channels": [
+    {"channel_key":"health_japan","display_name":"Health Clinic Japan","channel_id":"UCC_PcHMv-Uxpr00Pjw_J2Wg","checked_at":"2026-12-01T13:37:30+00:00","stage":"identity_verified","status":"verified","run_url":"https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46658183921"},
+    {"channel_key":"health_usa","display_name":"Health Clinic USA","channel_id":"UC91BpNSb4nUwD6jrpthK7FQ","checked_at":"2026-12-01T13:37:30+00:00","stage":"identity_verified","status":"verified","run_url":"https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46658183921"},
+    {"channel_key":"ko","display_name":"TOPIK","channel_id":"UCdA24IuR-JE7qButWv5jLqA","checked_at":"2026-12-01T13:37:12+00:00","stage":"oauth","status":"blocked","error_code":"unauthorized_client","run_url":"https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46658178377"},
+    {"channel_key":"ja","display_name":"Japanese SOS","channel_id":"UCOWoNH_d6p45ywQ6W0Z1Jng","checked_at":"2026-12-01T13:37:04+00:00","stage":"oauth","status":"blocked","error_code":"invalid_grant","run_url":"https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46658178377"},
+    {"channel_key":"shopping","display_name":"Seoul Jisoo","channel_id":"UCAizx0tPkRSol8sIhanN_QQ","checked_at":"2026-12-01T13:37:20+00:00","stage":"oauth","status":"blocked","error_code":"unauthorized_client","run_url":"https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46658189419"}
+  ]
+}

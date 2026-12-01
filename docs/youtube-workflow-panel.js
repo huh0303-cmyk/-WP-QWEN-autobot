@@ -9,7 +9,7 @@
   title.textContent = '유튜브 인증·비공개 업로드 점검';
   panel.append(title);
   const note = document.createElement('p');
-  note.textContent = '핵심 10채널 점검 기록입니다. 나머지 13채널은 별도 확인이 필요합니다. 비공개 시험은 원본 색상표·무음 4초 영상이며, 실제 콘텐츠 제작 검증과 구분합니다.';
+  note.textContent = '핵심 10채널과 별도 실행 경로의 인증 결과를 표시합니다. 아직 점검하지 않은 채널은 성공으로 계산하지 않습니다. 비공개 시험은 원본 색상표·무음 4초 영상이며, 실제 콘텐츠 제작 검증과 구분합니다.';
   panel.append(note);
   const base = 'https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/workflows/';
   for (const [text, file] of [['인증 점검·비공개 시험 열기 ↗', 'youtube-ten-auth-preflight.yml'], ['실제 콘텐츠 제작·비공개 업로드 열기 ↗', 'youtube-github-worker.yml']]) {
@@ -46,11 +46,17 @@
       const response = await fetch('youtube_workflow_status.json?' + Date.now(), {cache: 'no-store'});
       if (!response.ok) throw new Error('unavailable');
       const data = await response.json();
+      let additional = [];
+      try {
+        const extra = await fetch('youtube_additional_auth_status.json?' + Date.now(), {cache: 'no-store'});
+        if (extra.ok) additional = (await extra.json()).channels || [];
+      } catch (_) { /* Missing supplementary evidence never implies success. */ }
       const channels = Object.values(data.channels || {}), checks = Object.values(data.private_checks || {});
       list.replaceChildren();
-      summary.textContent = '인증 검증 ' + channels.filter(r => r.status === 'verified').length + '/' + channels.length + '채널 · 비공개 시험 검증 ' + checks.filter(r => r.status === 'verified' && r.privacy_status === 'private').length + '건 · 기록 갱신 ' + new Date(data.updated_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
+      summary.textContent = '핵심 인증 ' + channels.filter(r => r.status === 'verified').length + '/' + channels.length + '채널 · 추가 인증 ' + additional.filter(r => r.status === 'verified').length + '/' + additional.length + '채널 · 미점검 ' + Math.max(0, 23 - channels.length - additional.length) + '채널 · 비공개 시험 검증 ' + checks.filter(r => r.status === 'verified' && r.privacy_status === 'private').length + '건 · 기록 갱신 ' + new Date(data.updated_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
       channels.forEach(r => add(r, '인증')); checks.forEach(r => add(r, '비공개 시험'));
-      Object.values(data.production || {}).forEach(r => add(r, r.privacy_status === 'public' ? '공개 콘텐츠' : '비공개 콘텐츠'));
+      additional.forEach(r => add(r, '별도 인증'));
+      Object.values(data.production || {}).forEach(r => add(r, r.privacy_status === 'public' ? '공개 콘텐츠' : (r.privacy_status === 'private' ? '비공개 콘텐츠' : '콘텐츠 제작')));
     } catch (_) { summary.textContent = '점검 기록을 읽지 못했습니다. GitHub 실행 증거를 확인하세요. 인증·업로드 성공으로 간주하지 않습니다.'; }
   }
   refresh(); setInterval(refresh, 60000);
