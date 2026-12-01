@@ -1,0 +1,36 @@
+﻿{
+    "created":  "2026-12-01T16:18:07.5973334+09:00",
+    "backend":  "Antigravity agentapi",
+    "requestedModel":  "flash",
+    "status":  "sessions_created_not_swarm_verified",
+    "members":  [
+                    {
+                        "role":  "Coordinator",
+                        "id":  "198801f0-c936-44f6-9f35-f43a57ff3911"
+                    },
+                    {
+                        "role":  "AdSense quality",
+                        "id":  "caa00e9f-5f12-4642-8ad8-75b5cd505338"
+                    },
+                    {
+                        "role":  "Keyword research",
+                        "id":  "7abd9ed6-79ed-4400-9f08-1130f4f44c1b"
+                    },
+                    {
+                        "role":  "WordPress",
+                        "id":  "dec7719f-299a-4b5d-baef-de8e665f69af"
+                    },
+                    {
+                        "role":  "Blogger and Tistory",
+                        "id":  "a09a6816-0300-42d3-bd9d-49467a71bb60"
+                    },
+                    {
+                        "role":  "SNS Instagram Threads Facebook",
+                        "id":  "391744d0-ca3e-421e-9f0d-1fc9b198ac4b"
+                    },
+                    {
+                        "role":  "Video YouTube and TikTok",
+                        "id":  "240baccc-8386-42db-b032-3460f92a1539"
+                    }
+                ]
+}
