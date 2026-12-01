@@ -129,5 +129,18 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T13:28:34.494774+00:00"
+  "updated_at": "2026-12-01T13:42:32.700164+00:00",
+  "language_channels": {
+    "language_en": {
+      "channel_key": "language_en",
+      "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
+      "display_name": "English_SOS",
+      "checked_at": "2026-12-01T13:42:32.428322+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46659140823",
+      "error_code": "unauthorized_client"
+    }
+  }
 }
