@@ -160,6 +160,7 @@ jobs:
           retention-days: 30
   journal:
     runs-on: ubuntu-latest
+    environment: youtube-channels
     timeout-minutes: 10
     env:
       PYTHONPATH: ${{ github.workspace }}
@@ -167,8 +168,8 @@ jobs:
       TARGET_GROUP: journal
       MODE: ${{ inputs.mode || 'audit' }}
       CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
-      YOUTUBE_OAUTH_CLIENT_ID_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-      YOUTUBE_OAUTH_CLIENT_SECRET_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_CLIENT_ID_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SEOUL_TOPIK }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SEOUL_TOPIK }}
       YOUTUBE_OAUTH_REFRESH_TOKEN_SEOUL_JOURNAL: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
