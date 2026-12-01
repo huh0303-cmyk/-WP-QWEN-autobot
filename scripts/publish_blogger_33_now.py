@@ -117,7 +117,7 @@ def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None)
                      "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~3500자를 목표로 하고, 2500자 미만이나 4500자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
                      "image_subject 만 영어 단어 2~5개로 씁니다.")
     else:
-        lang_rule = ("English: write 580-640 words TOTAL across headings and body, aiming for 3000-3500 visible characters excluding spaces and HTML tags; under 2500 or over 4500 is rejected. Keep to 4 concise H2 sections and short practical paragraphs. The word budget includes lists and conclusions; do not add FAQ or extra recap sections. Count words before returning JSON. For English articles use Latin script only: "
+        lang_rule = ("English: write 580-640 words TOTAL across headings and body, aiming for 3000-3500 visible characters excluding spaces and HTML tags; under 2500 or over 4500 is rejected. Keep every required H2 section, including the three-question FAQ, key takeaways and verification sources, concise. The word budget includes ALL sections, lists and the closing note. Count words before returning JSON. For English articles use Latin script only: "
                      "write Korean names and terms in romanization (e.g. Gyeongbokgung), with no Hangul characters anywhere in title, body or labels.")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
     topic = requested_topic or site["theme"]
@@ -296,7 +296,7 @@ def main() -> int:
                         hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, far too long. Rewrite it TIGHTER at "
                                 "3000-3500 visible characters (excluding spaces and HTML): fewer sections, no repetition, no filler. "
                                 "Never exceed 4500. For English, use only 520-580 words TOTAL including headings and lists; "
-                                "do not append FAQ, summaries, or extra sections. Preserve required sources and practical details.")
+                                "Keep the required FAQ and all required headings concise, not omitted. Preserve required sources and practical details.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
             try:  # free image chain; failure must never block publication
