@@ -1275,8 +1275,18 @@ def youtube_service(channel: str):
     token = os.environ.get(cfg["token_env"], "")
     if not token:
         raise RuntimeError(f"Missing secret {cfg['token_env']}")
+    client_id, client_secret = os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", ''), os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", '')
+    if channel == 'shopping':
+        pair = [os.environ.get('YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1', ''),
+                os.environ.get('YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1', '')]
+        if any(pair) and not all(pair):
+            raise RuntimeError('Incomplete shopping OAuth client pair')
+        if all(pair):
+            client_id, client_secret = pair
+    if not client_id or not client_secret:
+        raise RuntimeError('Missing YouTube OAuth client pair')
     creds = Credentials(token=None, refresh_token=token, token_uri="https://oauth2.googleapis.com/token",
-                        client_id=os.environ["YOUTUBE_OAUTH_CLIENT_ID"], client_secret=os.environ["YOUTUBE_OAUTH_CLIENT_SECRET"], scopes=None)
+                        client_id=client_id, client_secret=client_secret, scopes=None)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 

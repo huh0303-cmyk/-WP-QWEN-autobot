@@ -157,9 +157,12 @@ def affiliate_urls():
 def youtube_service():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    required=("YOUTUBE_OAUTH_CLIENT_ID","YOUTUBE_OAUTH_CLIENT_SECRET","YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1")
-    if any(not os.getenv(k) for k in required): raise RuntimeError("YouTube OAuth environment variables unavailable; refusing upload")
-    creds=Credentials(token=None,refresh_token=os.environ[required[2]],token_uri="https://oauth2.googleapis.com/token",client_id=os.environ[required[0]],client_secret=os.environ[required[1]],scopes=None)
+    token=os.getenv('YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1','')
+    pair=[os.getenv('YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1',''),os.getenv('YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1','')]
+    if any(pair) and not all(pair): raise RuntimeError('Incomplete shopping OAuth client pair')
+    if not all(pair): pair=[os.getenv('YOUTUBE_OAUTH_CLIENT_ID',''),os.getenv('YOUTUBE_OAUTH_CLIENT_SECRET','')]
+    if not token or not all(pair): raise RuntimeError('YouTube OAuth environment variables unavailable; refusing upload')
+    creds=Credentials(token=None,refresh_token=token,token_uri='https://oauth2.googleapis.com/token',client_id=pair[0],client_secret=pair[1],scopes=None)
     svc=build("youtube","v3",credentials=creds,cache_discovery=False); channels=svc.channels().list(part="id,contentDetails",mine=True).execute().get("items",[])
     if len(channels)!=1 or channels[0].get("id")!=CHANNEL_ID: raise RuntimeError("Authenticated YouTube channel does not match locked Seoul_Jisoo1 ID")
     return svc,channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]

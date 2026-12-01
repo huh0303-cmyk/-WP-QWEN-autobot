@@ -143,13 +143,16 @@ def publish_youtube(video_path, meta):
     identity = language_channel_identity(meta)
     if identity:
         lang, expected_channel, refresh_token = identity
-        if not all([YOUTUBE_OAUTH_CLIENT_ID, YOUTUBE_OAUTH_CLIENT_SECRET]):
+        client_id = os.environ.get(f'YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_{lang.upper()}') or YOUTUBE_OAUTH_CLIENT_ID
+        client_secret = os.environ.get(f'YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_{lang.upper()}') or YOUTUBE_OAUTH_CLIENT_SECRET
+        if not all([client_id, client_secret]):
             return {"ok": False, "skipped": True, "reason": "YouTube OAuth client credentials missing"}
     else:
         if not all([YOUTUBE_OAUTH_CLIENT_ID, YOUTUBE_OAUTH_CLIENT_SECRET, YOUTUBE_OAUTH_REFRESH_TOKEN]):
             return {"ok": False, "skipped": True, "reason": "YOUTUBE_OAUTH_* 시크릿 없음"}
         refresh_token = YOUTUBE_OAUTH_REFRESH_TOKEN
         expected_channel = None
+        client_id, client_secret = YOUTUBE_OAUTH_CLIENT_ID, YOUTUBE_OAUTH_CLIENT_SECRET
 
     from google.oauth2.credentials import Credentials
 
@@ -160,9 +163,9 @@ def publish_youtube(video_path, meta):
         token=None,
         refresh_token=refresh_token,
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=YOUTUBE_OAUTH_CLIENT_ID,
-        client_secret=YOUTUBE_OAUTH_CLIENT_SECRET,
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=None,
     )
     service = build("youtube", "v3", credentials=creds)
     if expected_channel:

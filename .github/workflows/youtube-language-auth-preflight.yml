@@ -21,8 +21,8 @@ jobs:
         env:
           PROFILE: ko
           EXPECTED_CHANNEL_ID: UCdA24IuR-JE7qButWv5jLqA
-          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO || secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO || secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
         run: python scripts/youtube_auth_preflight.py
   japanese:
@@ -39,7 +39,7 @@ jobs:
         env:
           PROFILE: ja
           EXPECTED_CHANNEL_ID: UCOWoNH_d6p45ywQ6W0Z1Jng
-          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_JA || secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_JA || secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA }}
         run: python scripts/youtube_auth_preflight.py
