@@ -1,5 +1,15 @@
 name: YouTube calendar row forensic read-only
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Exact registered channel key to inspect, no mutations
+        type: string
+        default: history
+      date:
+        description: KST date YYYY-MM-DD, blank means today
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -17,4 +27,6 @@ jobs:
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
-        run: python scripts/youtube_calendar_diagnose.py
+          CHANNEL: ${{ inputs.channel || 'history' }}
+          TARGET_DATE: ${{ inputs.date }}
+        run: python scripts/youtube_calendar_diagnose.py --channel "$CHANNEL" --date "$TARGET_DATE"
