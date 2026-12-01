@@ -499,7 +499,7 @@ updateControlClock();setInterval(updateControlClock,1000);
 function clean(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var stages=['주제어','글쓰기','이미지','플랫폼 API 업로드','게시 결과 검증'];
 var fields=[];
-function panel(site){var d=Object.assign({},(window.WP_PUBLISH_EVIDENCE||{})[site]||{},(window.WP_LIVE_RUNS||{})[site]||{});if((window.WP_LIVE_RUNS||{})[site]&&((window.WP_LIVE_RUNS||{})[site].run_status==='in_progress'||(window.WP_LIVE_RUNS||{})[site].run_status==='queued')){d.groups=(window.WP_LIVE_RUNS||{})[site].groups;d.run_status=(window.WP_LIVE_RUNS||{})[site].run_status;d.run_id=(window.WP_LIVE_RUNS||{})[site].run_id;}return '<div class="wp-ops-panel"><strong>'+clean(site)+' · 발행 '+stages.length+'단계 추적</strong><div class="wp-ops-grid">'+stages.map(function(s,i){var raw=d.groups||[];var state=raw.length===5?(raw[i]||'unknown'):'unknown';var color={success:'#16a34a',running:'#2563eb',failed:'#dc2626'}[state]||'#94a3b8';return '<div class="wp-ops-stage"><span style="color:'+color+'">●</span> 0'+(i+1)+' '+s+'<small>'+({success:'완료',running:'진행 중',failed:'실패'}[state]||'확인 필요')+'</small></div>'}).join('')+'</div>'+lastPostQuality('WordPress',site)+'</div>'}
+function panel(site){var proof=(window.WP_PUBLISH_EVIDENCE||{})[site]||{},live=(window.WP_LIVE_RUNS||{})[site]||{},d=Object.assign({},proof);if(live.run_id&&(!proof.run_id||Number(live.run_id)>Number(proof.run_id))){d.groups=live.groups;d.run_status=live.run_status;d.run_id=live.run_id;}return '<div class="wp-ops-panel"><strong>'+clean(site)+' · 발행 '+stages.length+'단계 추적</strong><div class="wp-ops-grid">'+stages.map(function(s,i){var raw=d.groups||[];var state=raw.length===5?(raw[i]||'unknown'):'unknown';var color={success:'#16a34a',running:'#2563eb',failed:'#dc2626'}[state]||'#94a3b8';return '<div class="wp-ops-stage"><span style="color:'+color+'">●</span> 0'+(i+1)+' '+s+'<small>'+({success:'완료',running:'진행 중',failed:'실패'}[state]||'확인 필요')+'</small></div>'}).join('')+'</div>'+lastPostQuality('WordPress',site)+'</div>'}
 function loadLatestPublicPost(platform,site,id){
  var host=String(site||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
  var endpoint=platform==='Blogspot'?'https://'+host+'/feeds/posts/default?alt=json&max-results=1':'https://'+host+'/wp-json/wp/v2/posts?per_page=1&_fields=date,link,title,content';
@@ -602,10 +602,11 @@ function refreshWpRuns(){
   var match=String(run.display_title||run.name||'').match(/(?:https?:\/\/)?([a-z0-9-]+\.(?:com|org|net))/i);
   if(!match)return;var site=match[1].toLowerCase();if(sites[site])return;
   var status=run.status,conclusion=run.conclusion;
-  var groups=status==='completed'?(conclusion==='success'?['success','success','success','unknown']:['failed','unknown','unknown','unknown']):['running','unknown','unknown','unknown'];
+  // Workflow success alone does not verify any individual publication stage.
+  var groups=['unknown','unknown','unknown','unknown','unknown'];
   sites[site]={groups:groups,run_url:run.html_url,run_status:conclusion||status,run_id:run.id};
  });
- window.WP_LIVE_RUNS=sites;window.WP_VERIFIED_PUBLISH_DATES=window.WP_VERIFIED_PUBLISH_DATES||{};runs.forEach(function(run){var m=String(run.display_title||'').match(/(?:https?:\/\/)?([a-z0-9-]+\.(?:com|org|net))/i);if(!m||run.status!=='completed'||run.conclusion!=='success')return;var site=m[1].toLowerCase(),at=run.updated_at||run.created_at;if(!at)return;var old=window.WP_VERIFIED_PUBLISH_DATES[site];if(!old||Date.parse(at)>Date.parse(old))window.WP_VERIFIED_PUBLISH_DATES[site]=at;});if(typeof draw==='function')draw();
+ window.WP_LIVE_RUNS=sites;window.WP_VERIFIED_PUBLISH_DATES={};if(typeof draw==='function')draw();
  document.querySelectorAll('.wp-ops-detail').forEach(function(row){var btn=row.previousElementSibling&&row.previousElementSibling.querySelector('.wp-ops-expand');if(btn){var c=row.querySelector('td');if(c){var pk=String(btn.dataset.platform||'').toLowerCase();c.innerHTML=pk==='wordpress'?panel(btn.dataset.site):pk==='blogspot'?socialPanel('Blogspot',btn.dataset.account||btn.dataset.site,btn.dataset.site):socialPanel(btn.dataset.platform,btn.dataset.account||btn.dataset.site,btn.dataset.site)}}});
  }).catch(function(e){window.WP_LIVE_ERROR=e.message});
 }
