@@ -18,7 +18,7 @@ SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
 def plain(s):
-    return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))).strip()
 
 def fetch(url, params=None):
     response = SESSION.get(url, params=params, timeout=16)
@@ -44,7 +44,7 @@ def inspect(row):
         issues = []
         for p in posts:
             title = plain(p.get("title", {}).get("rendered", ""))
-            key = re.sub(r"[^\\w]+", "", title.casefold())
+            key = re.sub(r"[^\w]+", "", title.casefold())
             if key: title_seen[key] += 1
             first = " ".join(title.casefold().split()[:2])
             if first: prefix_seen[first] += 1
@@ -53,7 +53,7 @@ def inspect(row):
             else: no_image += 1
             body = plain(p.get("content", {}).get("rendered", ""))
             if len(body) < 450: issues.append("short_article")
-            if re.search(r"\\[Image Prompt:|<3-6 word|as an ai language model", body, re.I): issues.append("template_leak")
+            if re.search(r"\[Image Prompt:|<3-6 word|as an ai language model", body, re.I): issues.append("template_leak")
         result["exact_duplicate_titles"] = sum(v - 1 for v in title_seen.values() if v > 1)
         result["reused_featured_media"] = sum(v - 1 for v in image_seen.values() if v > 1)
         result["missing_featured_media"] = no_image
