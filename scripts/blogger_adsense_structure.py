@@ -2,6 +2,7 @@
 Rules are about structure and honesty only; they never ask the model to invent facts, sources or credentials."""
 from __future__ import annotations
 import re
+import html
 
 # Official institutions whose HOMEPAGE (only) may be linked. Homepages are stable, so no invented/dead deep links.
 _OFFICIAL = {
@@ -145,9 +146,12 @@ def structure_issues(body: str, theme: str, language: str) -> list[str]:
     if YMYL.search(theme) and not re.search(r"<em>[^<]{20,}</em>", body):
         issues.append("YMYL topic missing disclaimer note")
     issues += source_link_issues(body, theme)
-    words = len(re.sub(r"<[^>]+>", " ", body).split()) if not ko else len(re.sub(r"<[^>]+>|\s", "", body))
-    if (not ko and words < 800) or (ko and words < 1600):
-        issues.append(f"too short ({words})")
+    # Match the publisher's shared 2500-4500 visible-character contract.
+    # An independent 800-word English minimum conflicts with that contract.
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    visible_chars = len(re.sub(r"\s+", "", visible))
+    if visible_chars < 2500:
+        issues.append(f"too short ({visible_chars} visible characters; minimum 2500)")
     return issues
 
 
