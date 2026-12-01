@@ -42,8 +42,19 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
       "error_code": "invalid_grant"
+    },
+    "kpop": {
+      "channel_key": "kpop",
+      "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
+      "display_name": "kpop KOREA",
+      "checked_at": "2026-12-01T13:22:16.540830+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "error_code": "invalid_grant"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:15.496014+00:00"
+  "updated_at": "2026-12-01T13:22:17.711295+00:00"
 }
