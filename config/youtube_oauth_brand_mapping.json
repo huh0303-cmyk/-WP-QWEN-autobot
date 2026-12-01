@@ -149,7 +149,10 @@
       "live_studio_display_name_checked_at_kst": "2026-12-01",
       "live_permission_model": "youtube_studio_channel_permissions",
       "live_brand_account_name": "HISTORY_TV_TODAY",
-      "live_brand_account_id_verified": "106734459301129845742"
+      "live_brand_account_id_verified": "106734459301129845742",
+      "oauth_application_display_name": "SEOUL JOURNAL",
+      "oauth_chooser_brand_verified_20261201": true,
+      "oauth_selection_note": "SEOUL JOURNAL is the application name, not the destination channel. Select HISTORY_TV_TODAY in the account/brand list; verify locked UC ID after consent."
     },
     "nasa": {
       "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",

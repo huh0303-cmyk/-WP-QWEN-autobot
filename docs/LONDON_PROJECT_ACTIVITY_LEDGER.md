@@ -1538,3 +1538,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — Correction: preserve Studio permissions first
 
 - Owner asked for a long-term comparison, not permission-change approval. Further Google guidance recommends Studio permissions; API delegation limitations alone do not establish that the actual primary owner needs an opt-out. Corrected earlier recommendation: preserve current roles and verify owner-account/channel-selection OAuth first. No opt-out, reinvite or role change authorized/performed. Added existing owner login hint without scope expansion; exact-channel verification remains required.
+
+## 2026-12-01 KST — History chooser found; app name caused confusion
+
+- Owner chose the recommendation to keep Studio permissions and requested the auth screen. Signed-in Chrome OAuth chooser contains HISTORY_TV_TODAY; SEOUL JOURNAL at the top is the application name. Selected the exact History brand 106734459301129845742; Google unverified-app warning is now displayed. No warning bypass, final consent, role change or secret write. This disproves the earlier missing-brand/permission-model inference for the observed flow. Preparing owner takeover; after consent verify exact UC ID before saving credentials and rerun audit.
