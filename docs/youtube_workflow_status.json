@@ -372,16 +372,18 @@
       "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
       "display_name": "French_SOS",
       "checked_at": "2026-12-01T15:20:22.776273+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@french_sos",
       "publication_key": "2026-12-02:language_fr",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "QOYAFVaANgI",
+      "studio_url": "https://studio.youtube.com/video/QOYAFVaANgI/edit"
     }
   },
-  "updated_at": "2026-12-01T15:20:28.099826+00:00",
+  "updated_at": "2026-12-01T15:20:31.151851+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
