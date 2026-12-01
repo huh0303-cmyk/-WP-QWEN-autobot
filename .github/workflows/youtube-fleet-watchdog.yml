@@ -1,0 +1,231 @@
+name: YouTube fleet OAuth watchdog and private validation
+on:
+  schedule:
+    - cron: '43 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Audit only or private diagnostics on all exact channel IDs
+        type: choice
+        default: audit
+        options: [audit, private_batch]
+      confirm_private_upload:
+        description: Authorize PRIVATE four-second diagnostic uploads only
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: youtube-fleet-watchdog
+  cancel-in-progress: false
+jobs:
+  fleet:
+    runs-on: ubuntu-latest
+    environment: youtube-channels
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_EN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_EN }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_EN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_EN }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_JA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_JA }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_JA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_JA }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_ZH: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_ZH }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_ZH: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_ZH }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_VI: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_VI }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_VI: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_VI }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_ES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_ES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_ES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_ES }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_FR: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_FR }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_FR: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_FR }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_DE: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_DE }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_DE: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_DE }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_IT: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_IT }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_IT: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_IT }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_PT: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_PT }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_PT: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_PT }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_EN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_EN }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA }}
+      YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ZH: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ZH }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_VI: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_VI }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_FR: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_FR }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_DE: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_DE }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_IT: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_IT }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_PT: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_PT }}
+      YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+      YOUTUBE_OAUTH_CLIENT_ID_GLOBALMUSIC: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_GLOBALMUSIC }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_GLOBALMUSIC: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_GLOBALMUSIC }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALMUSIC: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALMUSIC }}
+      YOUTUBE_OAUTH_CLIENT_ID_HEALING: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_HEALING }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HEALING: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_HEALING }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALING: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_HEALING }}
+      YOUTUBE_OAUTH_CLIENT_ID_STARBUCKS: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_STARBUCKS }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_STARBUCKS: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_STARBUCKS }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_STARBUCKS: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_STARBUCKS }}
+      YOUTUBE_OAUTH_CLIENT_ID_MBB: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_MBB }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_MBB: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_MBB }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_MBB: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_MBB }}
+      YOUTUBE_OAUTH_CLIENT_ID_KPOP: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KPOP }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KPOP: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KPOP }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KPOP: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KPOP }}
+      YOUTUBE_OAUTH_CLIENT_ID_NASA_SPACE_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_NASA_SPACE_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_NASA_SPACE_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_NASA_SPACE_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_NASA_SPACE_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_NASA_SPACE_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_ID_HISTORY_TODAY_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_HISTORY_TODAY_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HISTORY_TODAY_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_HISTORY_TODAY_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HISTORY_TODAY_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_HISTORY_TODAY_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_ID_INVENTION_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_INVENTION_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_INVENTION_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_INVENTION_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_INVENTION_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_INVENTION_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_ID_SILENT_ERA_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SILENT_ERA_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SILENT_ERA_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SILENT_ERA_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SILENT_ERA_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SILENT_ERA_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_ID_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_RETRO_REELS_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_RETRO_REELS_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_RETRO_REELS_TIMES }}
+      TARGET_GROUP: fleet
+      MODE: ${{ inputs.mode || 'audit' }}
+      CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
+      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_JAPAN: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP }}
+      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_USA: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Install free renderer only for authorized private tests
+        if: ${{ inputs.mode == 'private_batch' }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Refresh access tokens and verify exact channels
+        shell: python
+        run: |
+          import datetime as dt, json, os
+          from pathlib import Path
+          from types import SimpleNamespace
+          from automation_hub.youtube_private_check import (StatusStore, check_channel, load_channels, language_audit_channels, supplementary_audit_channels)
+          store = StatusStore()
+          canary = os.environ.get('MODE', 'audit') == 'private_batch'
+          if canary and (os.environ.get('CONFIRM_PRIVATE_UPLOAD') != 'true' or os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1'):
+              raise SystemExit('Explicit private confirmation required; reruns cannot upload')
+          group = os.environ['TARGET_GROUP']
+          if group == 'fleet':
+              targets = [(c, 'channels') for c in load_channels()]
+              targets += [(c, 'language_channels') for c in language_audit_channels()]
+              targets += [(c, 'additional_channels') for c in supplementary_audit_channels()]
+              targets += [(SimpleNamespace(channel_key=k, secret_profile=p, channel_id=i, official_name=n, display_name=n), 'additional_channels') for k,p,i,n in [
+                  ('health_japan','HEALTH_JAPAN','UCC_PcHMv-Uxpr00Pjw_J2Wg','Health Clinic Japan'),
+                  ('health_usa','HEALTH_USA','UC91BpNSb4nUwD6jrpthK7FQ','Health Clinic USA')]]
+              assert len(targets) == 23 and len({c.channel_id for c,s in targets}) == 23
+          else:
+              c = SimpleNamespace(channel_key='seoul_journal', secret_profile='SEOUL_JOURNAL', channel_id='UChRUdHZlXSjftAqBtdDNEWA', official_name='SEOUL JOURNAL', display_name='SEOUL JOURNAL')
+              targets = [(c, 'additional_channels')]
+          results = []
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+          for channel, section in targets:
+              prior = store.read()[0].get('private_checks', {}).get(channel.channel_key, {})
+              if canary and prior.get('status') == 'verified' and prior.get('privacy_status') == 'private' and prior.get('publication_key') == today + ':' + channel.channel_key:
+                  results.append(prior)
+                  continue
+              row = check_channel(channel, store, canary=canary, audit_section=section)
+              results.append(row)
+          Path('artifacts').mkdir(exist_ok=True)
+          Path('artifacts/fleet-' + group + '.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+          summary = ['|Channel|Result|Reason|Video ID|', '|---|---|---|---|']
+          summary += ['|' + '|'.join(str(r.get(k, '')) for k in ('channel_key','status','error_code','video_id')) + '|' for r in results]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(summary))
+          print(json.dumps([{'channel_key':r['channel_key'],'status':r['status'],'error_code':r.get('error_code'),'video_id':r.get('video_id')} for r in results]))
+          raise SystemExit(0 if all(r.get('status') == 'verified' and not r.get('dashboard_error') for r in results) else 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanitized-fleet-${{ github.job }}-${{ github.run_id }}
+          path: artifacts/fleet-*.json
+          retention-days: 30
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      TARGET_GROUP: journal
+      MODE: ${{ inputs.mode || 'audit' }}
+      CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
+      YOUTUBE_OAUTH_CLIENT_ID_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SEOUL_JOURNAL: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SEOUL_JOURNAL: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Install free renderer only for authorized private tests
+        if: ${{ inputs.mode == 'private_batch' }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Refresh access tokens and verify exact channels
+        shell: python
+        run: |
+          import datetime as dt, json, os
+          from pathlib import Path
+          from types import SimpleNamespace
+          from automation_hub.youtube_private_check import (StatusStore, check_channel, load_channels, language_audit_channels, supplementary_audit_channels)
+          store = StatusStore()
+          canary = os.environ.get('MODE', 'audit') == 'private_batch'
+          if canary and (os.environ.get('CONFIRM_PRIVATE_UPLOAD') != 'true' or os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1'):
+              raise SystemExit('Explicit private confirmation required; reruns cannot upload')
+          group = os.environ['TARGET_GROUP']
+          if group == 'fleet':
+              targets = [(c, 'channels') for c in load_channels()]
+              targets += [(c, 'language_channels') for c in language_audit_channels()]
+              targets += [(c, 'additional_channels') for c in supplementary_audit_channels()]
+              targets += [(SimpleNamespace(channel_key=k, secret_profile=p, channel_id=i, official_name=n, display_name=n), 'additional_channels') for k,p,i,n in [
+                  ('health_japan','HEALTH_JAPAN','UCC_PcHMv-Uxpr00Pjw_J2Wg','Health Clinic Japan'),
+                  ('health_usa','HEALTH_USA','UC91BpNSb4nUwD6jrpthK7FQ','Health Clinic USA')]]
+              assert len(targets) == 23 and len({c.channel_id for c,s in targets}) == 23
+          else:
+              c = SimpleNamespace(channel_key='seoul_journal', secret_profile='SEOUL_JOURNAL', channel_id='UChRUdHZlXSjftAqBtdDNEWA', official_name='SEOUL JOURNAL', display_name='SEOUL JOURNAL')
+              targets = [(c, 'additional_channels')]
+          results = []
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+          for channel, section in targets:
+              prior = store.read()[0].get('private_checks', {}).get(channel.channel_key, {})
+              if canary and prior.get('status') == 'verified' and prior.get('privacy_status') == 'private' and prior.get('publication_key') == today + ':' + channel.channel_key:
+                  results.append(prior)
+                  continue
+              row = check_channel(channel, store, canary=canary, audit_section=section)
+              results.append(row)
+          Path('artifacts').mkdir(exist_ok=True)
+          Path('artifacts/fleet-' + group + '.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+          summary = ['|Channel|Result|Reason|Video ID|', '|---|---|---|---|']
+          summary += ['|' + '|'.join(str(r.get(k, '')) for k in ('channel_key','status','error_code','video_id')) + '|' for r in results]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(summary))
+          print(json.dumps([{'channel_key':r['channel_key'],'status':r['status'],'error_code':r.get('error_code'),'video_id':r.get('video_id')} for r in results]))
+          raise SystemExit(0 if all(r.get('status') == 'verified' and not r.get('dashboard_error') for r in results) else 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanitized-fleet-${{ github.job }}-${{ github.run_id }}
+          path: artifacts/fleet-*.json
+          retention-days: 30
