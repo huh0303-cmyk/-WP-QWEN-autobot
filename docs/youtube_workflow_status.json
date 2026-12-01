@@ -518,7 +518,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:31:23.219499+00:00",
+  "updated_at": "2026-12-01T15:31:24.534524+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -646,12 +646,13 @@
       "channel_key": "shopping",
       "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
       "display_name": "Seoul_Jisoo1",
-      "checked_at": "2026-12-01T15:04:07.518024+00:00",
+      "checked_at": "2026-12-01T15:31:22.337879+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674535245",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
       "handle": "@rosiespicks",
+      "publication_key": "2026-12-02:shopping",
       "error_code": "invalid_client"
     },
     "health_japan": {
