@@ -39,5 +39,11 @@
   ],
   "paid_overages_enabled": false,
   "sns_responsibility": "Codex; separate existing task",
-  "brief": "docs/ANTIGRAVITY_YOUTUBE_TEAM_ASSIGNMENT_2026-12-02.md"
+  "brief": "docs/ANTIGRAVITY_YOUTUBE_TEAM_ASSIGNMENT_2026-12-02.md",
+  "routing_policy": "docs/AI_WORK_ROUTING_POLICY_2026-12-02.md",
+  "routing_notification_delivered_to": [
+    "198801f0-c936-44f6-9f35-f43a57ff3911",
+    "e2570e38-8a49-468a-a0bf-72e69df9774d",
+    "ed1619e3-552e-40a3-b1f0-2edc61d339f9"
+  ]
 }

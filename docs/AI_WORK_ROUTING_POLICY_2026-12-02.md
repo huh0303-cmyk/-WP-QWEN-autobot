@@ -8,7 +8,7 @@ An explicit owner instruction overrides this default division.
 
 | Work | Default execution owner | Evidence required |
 | --- | --- | --- |
-| Website research, signed-in browser workflows, page/account settings and browser checks | Aside when no sufficient connector/API exists | Actual observed page/result and account identity; owner-controlled authentication where required |
+| Website research, signed-in browser workflows, page/account settings and browser checks | Aside when available and no sufficient connector/API exists; supported current browser fallback if blocked | Actual observed page/result and account identity; owner-controlled authentication where required |
 | All 24 YouTube channels: execution coordination, publishing recovery, monetization and marketing | Existing Antigravity Boss and assigned specialists | Named accepted assignments, current channel matrix, actual run/receipt/video URLs and dated revenue evidence |
 | Substantial code changes, isolated branches/worktrees, tests, reviews and parallel coding | Orca when reachable; current Codex/GitHub execution when not | Correct branch/workspace, diff, appropriate checks, saved/fetched GitHub result |
 | Small fixes or connected-service operations | The current capable assistant/connector/API | Verified external state or saved code result; no unnecessary handoff |
@@ -55,8 +55,10 @@ apps open. Actual service authentication and runner availability still apply.
 - Specialist creation and metadata were verified; role acceptance and Boss's
   allocation acknowledgement remain unconfirmed. Do not label these as running.
 - Aside CLI responds and its installed guide describes agent delegation, signed-in
-  browser operation and memory. Store this routing preference through Aside's
-  supported memory workflow, not by directly editing its memory files.
+  browser operation and memory. The attempted supported memory task
+  `guTC9HhnbuTIGlCt` failed with HTTP 402, insufficient credits. The preference was
+  not saved to Aside memory. Do not top up/upgrade or directly edit its memory
+  files; use the project policy and an available supported browser/API fallback.
 - Orca's installation directory remains, but `orca` was not found on PATH and the
   main executable was not found in the known install directory during this check.
   CLI/runtime connectivity is unverified. Current Codex/GitHub execution is the

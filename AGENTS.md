@@ -35,7 +35,8 @@ Read `docs/AI_WORK_ROUTING_POLICY_2026-12-02.md` before choosing an execution ap
 The user should state the outcome, not choose Aside, Antigravity or Orca each time.
 Choose the available tool from the task and current ownership; continue within
 existing authorization without asking the user to pick an app. Use supported
-connectors/APIs first when sufficient. Aside is the default for browser work;
+connectors/APIs first when sufficient. Aside is the default for browser work when
+available; use a supported available browser when its execution is blocked;
 the existing Antigravity Boss owns all 24 YouTube channels, monetization and
 marketing; Orca is preferred for substantial isolated coding/parallel code work
 when its CLI is available. Use current Codex/GitHub tools for code work when Orca
