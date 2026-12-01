@@ -58,3 +58,14 @@ token, or daily usage quota. Therefore continuity is handled by checkpoints:
 - Koreanews365 and The Seoul Journal start at 3-5 total articles per site per
   day, not 3-5 per category, with at least two original articles per day and at
   least 30 percent original articles per week.
+
+## 2026-12-01 KST — staff WordPress click publisher scope
+
+The owner requested a staff-usable Chrome extension: select a WordPress site,
+category/topic keyword and image count, then click to automatically publish.
+Implement per-request public publication for staff explicitly granted that permission;
+draft-only staff cannot publish. This does not enable legacy recurring schedules or
+bypass source, quality, image, cost or credential gates. The employee submission
+authorizes that selected job. A 0–4 image choice applies only to this tool, leaving
+shared provider limits unchanged. Implementation is on a feature branch; deployment
+and live publication remain unverified.

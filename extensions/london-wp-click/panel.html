@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>런던 딸깍 워드프레스</title><link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header><span class="brand">LONDON PROJECT</span><span class="badge">WORDPRESS</span></header>
+  <main>
+    <section class="intro"><span class="eyebrow">콘텐츠를 만드는 가장 짧은 동선</span>
+      <h1>준비는 간단하게.<br>발행은 <em>딸깍.</em></h1>
+      <p>사이트부터 이미지까지 고르면<br>글쓰기와 발행을 이어서 처리합니다.</p></section>
+    <details id="settings"><summary>직원 연결 설정 <span id="staff-name">연결 필요</span></summary>
+      <label for="access-code">직원 접속 코드</label>
+      <input id="access-code" type="password" autocomplete="off" placeholder="관리자가 발급한 코드">
+      <small>워드프레스 비밀번호·AI 키를 입력하지 않습니다.</small>
+      <label class="check"><input type="checkbox" id="remember"> 이 PC에서 접속 코드 기억</label>
+      <div class="row"><button id="connect" type="button" class="secondary">연결하기</button>
+        <button id="logout" type="button" class="quiet">연결 해제</button></div>
+    </details>
+    <form id="publish-form">
+      <fieldset id="fields" disabled>
+        <label for="site"><b>01</b> 워드프레스 사이트</label>
+        <select id="site" required><option value="">사이트를 선택하세요</option></select>
+        <label for="category"><b>02</b> 카테고리</label>
+        <select id="category" required><option value="">사이트를 먼저 선택하세요</option></select>
+        <label for="keyword"><b>03</b> 오늘의 주제 키워드</label>
+        <input id="keyword" required minlength="2" maxlength="120" placeholder="예: 서울 가을 주말 여행 코스">
+        <div class="two"><div><label for="image-count"><b>04</b> 이미지 수</label>
+          <select id="image-count"><option value="0">이미지 없음</option><option value="1" selected>1장</option>
+            <option value="2">2장</option><option value="3">3장</option><option value="4">4장</option></select></div>
+          <div><label for="mode">발행 방식</label><select id="mode"><option value="draft">초안 저장</option>
+            <option value="publish" id="public-option">즉시 공개 발행</option></select></div></div>
+        <small>첫 이미지는 대표 이미지, 나머지는 본문에 배치합니다. 무료 사진 우선, 서버에서 허용한 경우 AI로 보완합니다.</small>
+        <div class="destination" id="destination">발행할 사이트를 선택해 주세요.</div>
+        <button id="submit" type="submit" class="primary">딸깍 · 초안 만들기 <span>↗</span></button>
+      </fieldset>
+    </form>
+    <section id="progress" hidden aria-live="polite">
+      <div class="progress-title"><h2>작업 진행</h2><span id="job-state">접수 중</span></div>
+      <ol id="stages"><li>주제 확인</li><li>글쓰기</li><li>이미지 준비</li><li>업로드</li><li>게시 검증</li></ol>
+      <p id="job-message"></p><a id="result-link" hidden target="_blank" rel="noopener">결과 글 열기 ↗</a>
+      <button id="new-job" class="secondary" type="button" hidden>새 글 작성</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <section class="history"><div class="row"><h2>최근 작업</h2><button id="refresh" class="quiet" type="button">새로고침</button></div><div id="history-list">연결 후 작업 내역을 확인할 수 있습니다.</div></section>
+    <footer>런던프로젝트 · 직원용 발행 도구</footer>
+  </main><script src="panel.js"></script>
+</body></html>

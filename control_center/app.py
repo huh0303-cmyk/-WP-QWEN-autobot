@@ -284,6 +284,9 @@ def control_center_logout():
 @app.before_request
 def require_control_center_login():
     """Protect every PWA route when deployment credentials are configured."""
+    if request.path.startswith('/api/wp-click/'):
+        # This blueprint independently enforces employee bearer credentials and site scope.
+        return None
     if request.path in {"/healthz", "/api/vps/publish", "/control-login", "/control-logout"} or request.endpoint == "blog_visits":
         return None
     username = os.environ.get("CONTROL_CENTER_USERNAME", "").strip()
@@ -2648,3 +2651,6 @@ _install_blog_korea365_ranking(app, get_site_data, get_blogger_data, get_tistory
 
 from .london_gpt_app import install as _install_london_gpt_app
 _london_gpt_snapshot = _install_london_gpt_app(app, _sys.modules[__name__])
+
+from .wp_click import install as _install_wp_click
+_install_wp_click(app)
