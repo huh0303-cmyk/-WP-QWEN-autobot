@@ -400,9 +400,21 @@
       "studio_url": "https://studio.youtube.com/video/yHC0pooAlGI/edit",
       "privacy_status": "private",
       "processing_status": "succeeded"
+    },
+    "language_it": {
+      "channel_key": "language_it",
+      "channel_id": "UCK8B-BM09Cz-ockaQYLL5LA",
+      "display_name": "Italian_SOS",
+      "checked_at": "2026-12-01T15:21:33.897407+00:00",
+      "stage": "render",
+      "status": "running",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@Italian_SOS",
+      "publication_key": "2026-12-02:language_it"
     }
   },
-  "updated_at": "2026-12-01T15:21:34.861804+00:00",
+  "updated_at": "2026-12-01T15:21:36.165330+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
