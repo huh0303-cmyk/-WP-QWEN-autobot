@@ -17,12 +17,13 @@
       "channel_key": "healing",
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "CAFE HEALING",
-      "checked_at": "2026-12-01T15:03:26.361446+00:00",
+      "checked_at": "2026-12-01T15:05:11.721641+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674458139",
-      "handle": "@cafe_healing1"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674747946",
+      "handle": "@cafe_healing1",
+      "publication_key": "2026-12-02:healing"
     },
     "starbucks": {
       "channel_key": "starbucks",
@@ -143,7 +144,7 @@
       "publication_key": "2026-12-02:globalmusic"
     }
   },
-  "updated_at": "2026-12-01T15:05:13.287689+00:00",
+  "updated_at": "2026-12-01T15:05:16.596180+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
