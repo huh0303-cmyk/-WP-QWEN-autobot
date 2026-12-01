@@ -1,0 +1,78 @@
+import importlib
+import json
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+
+@pytest.fixture
+def publisher(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    return importlib.import_module('meta_12_publisher')
+
+
+def test_configured_model_is_used_and_key_is_absent_from_url(publisher, monkeypatch):
+    monkeypatch.setenv('META_GEMINI_FREE_MODEL', 'configured-free-model')
+    monkeypatch.setenv('GEMINI_API_KEY', 'PRIVATE_TEST_KEY')
+    post={'caption':'포장과 옵션을 확인하세요.','image_title':'구매 전 확인','image_subtitle':'옵션 체크'}
+    payload={'candidates':[{'content':{'parts':[{'text':json.dumps(post)}]}}]}
+    response=Mock()
+    response.__enter__=Mock(return_value=response)
+    response.__exit__=Mock(return_value=False)
+    response.read.return_value=json.dumps(payload).encode()
+    open_request=Mock(return_value=response)
+    monkeypatch.setattr(publisher.urllib.request,'urlopen',open_request)
+    account=next(a for a in publisher.POLICY['accounts'] if a['key']=='seoul_jisoo1')
+    result=publisher.generate(account,'threads',{'slot_id':'today'},None)
+    request=open_request.call_args.args[0]
+    assert '/models/configured-free-model:generateContent' in request.full_url
+    assert 'PRIVATE_TEST_KEY' not in request.full_url
+    assert result['model']=='configured-free-model'
+    assert result['image_title']=='구매 전 확인'
+
+
+@pytest.mark.parametrize('status',['PUBLISHED','ATTEMPT_RESERVED','NEEDS_RECONCILIATION'])
+def test_repeat_bootstrap_never_takes_second_slot_or_retries_uncertainty(publisher,status):
+    from meta_12_daily_schedule import plan
+    slots=plan('2026-12-02')
+    group=[s for s in slots if s['platform']=='threads' and s['account_key']=='korean_sos1']
+    state={group[0]['slot_id']:{'status':status}}
+    assert publisher.selected_slots(slots,state,datetime(2026,12,2,1,tzinfo=publisher.KST),'bootstrap','threads:korean_sos1')==[]
+
+
+def test_bootstrap_is_explicit_and_normal_schedule_stays_inside_windows(publisher):
+    from meta_12_daily_schedule import plan
+    slots=plan('2026-12-02')
+    now=datetime(2026,12,2,1,tzinfo=publisher.KST)
+    assert publisher.selected_slots(slots,{},now,'due')==[]
+    selected=publisher.selected_slots(slots,{},now,'bootstrap','threads:korean_sos1,threads:seoul_jisoo1')
+    assert len(selected)==2
+    assert all(s['slot']==1 for s in selected)
+    with pytest.raises(ValueError):
+        publisher.selected_slots(slots,{},now,'bootstrap','threads:retired_handle')
+
+
+def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monkeypatch,tmp_path):
+    monkeypatch.setenv('META_PUBLISH_OPERATION','preview')
+    monkeypatch.setenv('META_BOOTSTRAP_DESTINATIONS','threads:korean_sos1')
+    monkeypatch.setattr(publisher,'ROOT',tmp_path)
+    monkeypatch.setattr(publisher,'STATE',tmp_path/'absent-state.json')
+    monkeypatch.setattr(publisher,'credentials',lambda:({('threads','korean_sos1'):('PRIVATE_TEST_TOKEN','')},[]))
+    api=Mock(return_value={'id':'123','username':'korean_sos1'})
+    commit=Mock(side_effect=AssertionError('Preview must not commit'))
+    monkeypatch.setattr(publisher,'api',api)
+    monkeypatch.setattr(publisher,'commit',commit)
+    monkeypatch.setattr(publisher,'make_image',Mock())
+    monkeypatch.setattr(publisher,'generate',lambda *args:{'caption':'안녕하세요. Hello.','image_title':'인사','image_subtitle':'Hello','model':'configured-free-model'})
+    publisher.main()
+    commit.assert_not_called()
+    assert api.call_count==1
+    assert api.call_args.args[0].endswith('/me?fields=id,username')
+    report=tmp_path/'reports/meta_12_publish_preview.json'
+    data=json.loads(report.read_text(encoding='utf-8'))
+    assert data['publication_attempted'] is False
+    assert data['posts'][0]['status']=='PREVIEW'
+    assert 'PRIVATE_TEST_TOKEN' not in report.read_text(encoding='utf-8')
+    assert not (tmp_path/'absent-state.json').exists()
