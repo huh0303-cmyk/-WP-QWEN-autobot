@@ -45,12 +45,13 @@ def caption_matches_platform(caption,platform):
     if not caption or len(caption)>limit:return False
     if platform=='threads':
         if not re.search('[가-힣]',caption):return False
-        for line in caption.splitlines():
-            # A quoted lesson example may itself be polite. Narration must be
-            # casual; do not turn a language lesson into a formal announcement.
-            if line.lstrip().startswith(('"',"'",'“','「')):continue
-            prose=re.sub(r'[\W_]+$','',line.strip())
-            if prose.endswith(('습니다','합니다','해요','세요','이에요','예요')):return False
+        # Check every prose sentence, including sentences followed by hashtags
+        # or emojis. Quoted lesson examples may legitimately be polite.
+        prose=re.sub(r'["“「][^"”」]*["”」]','',caption)
+        nouns={'필요','수요','개요','동요','주요','중요','가요'}
+        for word in re.findall('[가-힣]+',prose):
+            if word.endswith(('습니다','합니다','니다')):return False
+            if word.endswith('요') and word not in nouns:return False
     return True
 
 
@@ -67,15 +68,15 @@ def generate(account,platform,slot,source,previous_captions=()):
         content_rule='Educational content only; do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
     elif account['key']=='seoul_jisoo1':
         brief='Create one concrete, useful shopping checklist in Korean about checking product sizes, options, packaging or preparing a return. Avoid generic hidden-shop exploration advice.'
-        content_rule='No current prices, health treatment promises, fake rankings, or invented links.'
+        content_rule='No current prices, health treatment promises, fake rankings, or invented links. Do not assert legal return/refund rights or say a receipt is always mandatory. Recommend checking the seller instructions and keeping order records.'
     else:
         brief='Create one concise neutral Korean politics/current-affairs post from the provided source brief.'
         content_rule='No unsupported claims, predictions, polling numbers or partisan insults.'
     limit=POLICY.get('platform_style',{}).get('threads',{}).get('caption_max_chars',180) if platform=='threads' else 1700
-    style=('Threads caption: Korean casual banmal only, 2-4 very short conversational lines, one useful relatable hook and a light question, no formal yo/seumnida narration. Do not copy the full card lesson into the caption. Use at most two hashtags. ' if platform=='threads' else 'Instagram: visual-first native content with a concise supporting caption. ')
+    style=('Threads caption: Korean casual banmal only, 2-4 very short conversational lines, one concrete relatable idea and a light question. Every narration sentence must use casual endings such as 해, 봐, 어, 까. Never use 안녕하세요, 가져왔어요, 배워볼까요, 주세요, 습니다 or other formal yo/seumnida narration. No generic clickbait, no fabricated first-person experience. Do not copy the full card lesson into the caption. Use at most two hashtags. ' if platform=='threads' else 'Instagram: visual-first native content with a concise supporting caption. ')
     prompt=(f"Return strict JSON with keys caption, card_text, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
       f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title <= 24 characters; image_subtitle <= 70 characters. Original, useful, no markdown fences. "
-      +style+'card_text is the actual useful lesson/checklist printed on the image, at most 650 characters and 15 lines. '
+      +style+'card_text is the actual useful lesson/checklist printed on the image, at most 650 characters and 15 lines. No markdown syntax in any string. '
       'Do not repeat these previous captions: '+json.dumps(list(previous_captions)[-6:],ensure_ascii=False))
     # Honor the existing configured free model. Retired hardcoded 1.5/2.0
     # models caused repeated HTTP 404 before any reservation or publication.
@@ -91,9 +92,10 @@ def generate(account,platform,slot,source,previous_captions=()):
                     raw=''.join(part.get('text','') for c in payload.get('candidates',[]) for part in c.get('content',{}).get('parts',[]))
                     post=json.loads(raw)
                     caption=str(post.get('caption','')).strip();title=str(post.get('image_title','')).strip();subtitle=str(post.get('image_subtitle','')).strip()
-                    card_text=str(post.get('card_text','')).strip() or caption
+                    card_text=(str(post.get('card_text','')).strip() or caption).replace('**','')
                     if caption_matches_platform(caption,platform) and len(card_text)<=650 and len(card_text.splitlines())<=15:
                         return {'caption':caption,'card_text':card_text,'image_title':title[:24],'image_subtitle':subtitle[:70],'model':m}
+                    last_err='content failed platform style or card length validation'
                 except urllib.error.HTTPError as e:
                     last_err='content API HTTP '+str(e.code)
                     if e.code==429:
@@ -189,6 +191,11 @@ def selected_slots(slots,state,now,operation,destinations=''):
 def main():
     operation=os.environ.get('META_PUBLISH_OPERATION','due')
     if operation!='preview' and os.environ.get('META_LIVE_PUBLISH','false').lower()!='true':print('RESULT=BLOCKED_LIVE_SWITCH_OFF');return
+    registry=ROOT/'config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json'
+    if registry.is_file():
+        approved={(r['platform'].lower(),r.get('handle','').lstrip('@').lower()) for r in json.loads(registry.read_text(encoding='utf-8'))['accounts'] if r['platform'] in ('Instagram','Threads')}
+        requested={(p,a[p].lower().lstrip('@')) for a in POLICY['accounts'] for p in POLICY['platforms']}
+        if approved!=requested:raise RuntimeError('Current SNS account master mismatch; publication blocked')
     creds,missing=credentials()
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan

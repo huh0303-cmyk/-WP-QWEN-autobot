@@ -78,10 +78,11 @@ def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monk
     assert not (tmp_path/'absent-state.json').exists()
 
 
-@pytest.mark.parametrize('caption',['옵션을 확인하세요.','오늘의 소식입니다. 감사합니다.','길'*181,'Only English caption'])
+@pytest.mark.parametrize('caption',['옵션을 확인하세요.','오늘의 소식입니다. 감사합니다.','길'*181,'Only English caption','안녕하세요! 일본어 꿀팁 가져왔어요. 같이 배워볼까요? 😉 #일본어'])
 def test_threads_rejects_formal_long_and_non_korean_narration(publisher,caption):
     assert not publisher.caption_matches_platform(caption,'threads')
 
 
 def test_threads_short_banmal_and_polite_quoted_lesson_are_allowed(publisher):
     assert publisher.caption_matches_platform('인사 한마디로 분위기가 달라져.\n"감사합니다"\n오늘 누구에게 전하고 싶어?','threads')
+    assert publisher.caption_matches_platform('사이즈 비교가 필요? 집에 있는 옷부터 봐.','threads')
