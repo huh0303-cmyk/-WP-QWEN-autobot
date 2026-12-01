@@ -51,6 +51,8 @@ jobs:
       JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
       JOBKOREAGLOBALCOM: ${{ secrets.JOBKOREAGLOBALCOM }}
       KOREA365ORG: ${{ secrets.KOREA365ORG }}
+      KOREANEWS365COM: ${{ secrets.KOREANEWS365COM }}
+      THESEOULJOURNALCOM: ${{ secrets.THESEOULJOURNALCOM }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
