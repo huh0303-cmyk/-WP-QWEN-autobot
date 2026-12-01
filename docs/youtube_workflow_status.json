@@ -274,9 +274,21 @@
       "studio_url": "https://studio.youtube.com/video/D6DLWzMe7D4/edit",
       "privacy_status": "private",
       "processing_status": "succeeded"
+    },
+    "seoul_journal": {
+      "channel_key": "seoul_journal",
+      "channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+      "display_name": "SEOUL JOURNAL",
+      "checked_at": "2026-12-01T15:13:16.604752+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "publication_key": "2026-12-02:seoul_journal",
+      "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:09:56.327245+00:00",
+  "updated_at": "2026-12-01T15:13:17.572733+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
