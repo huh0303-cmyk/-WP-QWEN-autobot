@@ -1,0 +1,54 @@
+# YouTube control workflow repair — 2026-12-01 KST
+
+## Scope and evidence checkpoint
+
+- User authorized inspection, code/config repairs, OAuth/channel verification and a real private upload test; no new public release is authorized by this session. Never print or commit credentials.
+- `huh0303-cmyk/London-Project` could not be resolved by the existing GitHub CLI identity or GitHub connector repository search. The existing working copy, live control-page links and GitHub Pages configuration identify `huh0303-cmyk/-WP-QWEN-autobot`. Reuse its existing secrets and channel registry.
+- Isolated branch `codex/youtube-private-workflow-20261201` starts at fetched main `88860a8b`; unrelated uncommitted changes in the user's older working copy are preserved.
+- Read current entrypoint, AGENTS.md, operation policy, working agreement and relevant activity records. Current execution is GitHub-only; retired VPS queues and SSH are not recovery targets.
+- Remote Desktop Commander confirms ChrisHUH online and runs PowerShell. Python Playwright, PyAutoGUI, pytest and Google API client packages are available locally.
+- Live Playwright navigation to `https://control.korea365.org/` returns HTTP 200, title `런던프로젝트 통제실`. GitHub Pages API confirms `main:/docs`. The page displays 23 YouTube accounts but lacks a direct YouTube workflow entry in top navigation; social rows link to generic SNS settings.
+- Current core executor registry has ten distinct locked channel IDs. Other thirteen displayed channels use separate executors; ten verified core channels must not be reported as all 23 verified.
+- Environment read-only evidence: `YOUTUBE_AUTO_PUBLISH_ENABLED=true`, `YOUTUBE_COST_HOLD=false` (updated November 9). Older outage notes saying these are unknown are historical. No variables or secrets were changed; no secret values were read.
+- Worker runs `46384255848`, `46350237578`, `46342764516`, `46333519744` failed. Latest run failed in execution; root cause remains under inspection.
+- Code findings: generic dispatch sends `confirm_publication=true`; only History has a private-only override. Worker OAuth refresh does not prove exact identity before rendering. Missing calendar rows bypass duplicate checks. Dashboard writer does not insert a missing job item. Uploaded-but-unverified evidence needs preservation before retry.
+
+## Next actions
+
+Implement an explicit private-only test path reusing channel profiles and secrets, verify OAuth and locked identity before rendering, preserve ambiguous upload evidence, publish sanitized workflow state to the existing Pages dashboard, run focused failure-path tests and live private canary. Record live results separately from code completion.
+
+## Repair checkpoint and live OAuth evidence
+
+- Existing read-only audit run `46654482747`: GLOBALMUSIC and HEALING passed; NASA_SPACE_TIMES, KPOP, RETRO_REELS_TIMES, STARBUCKS, MBB, INVENTION_TIMES, SILENT_ERA_TIMES, HISTORY_TODAY_TIMES all returned `invalid_grant`. These eight need exact-channel reauthorization; do not bypass or substitute another channel token.
+- Latest History failure artifact identifies malformed generated JSON (`JSONDecodeError: Expecting comma delimiter`) in the archive production path, before upload. This is separate from current OAuth failure.
+- Implemented a private diagnostic flow with original four-second color bars and silence, locked channel verification, explicit confirmation, a durable pre-upload marker, preserved video ID and post-upload exact-channel/private/processing verification. Ambiguous attempts block future uploads, including across dates. It reuses existing environment secrets; no paid generation APIs.
+- Manual production workflow now defaults to private. Dashboard dispatch explicitly requests private and accepts existing caller signatures. Exact identity check now precedes calendar claim and render. Unpersisted fallback/missing calendar rows no longer bypass duplicate protection. Worker dashboard inserts missing job records. Existing approved scheduled-public policy is unchanged; none was dispatched in this session.
+- Added a Pages status panel and sanitized durable per-channel status. Credential/request/session-URL data is never written to the dashboard.
+- Local focused verification: 40 tests passed; JavaScript syntax, workflow YAML parse and diff checks passed. Live diagnostic and production/editorial rendering remain unverified at this checkpoint.
+- Owner confirmed availability to complete Google account selection/login when a reauthorization screen is prepared.
+
+## Live private-test attempt and additional corrections
+
+- Sanitized per-channel audit run `46655513025` reproduced 2/10 identity successes and eight `invalid_grant` failures, and persisted all ten results to `docs/youtube_workflow_status.json` on main. Its overall failure is intentional because eight channels failed; successful channels remain preserved.
+- First private canary `46655689708` authenticated Healing, then stopped at `render_failed` before the durable upload marker or upload. Added explicit ffmpeg installation to the diagnostic workflow and a separate missing-render-tool error code. Retrying this pre-upload failure is safe; no YouTube video ID was returned.
+- Local real renderer produced a 385,934-byte MP4; ffprobe verified 4.000000 seconds. This is a diagnostic, not a full editorial episode.
+- Fixed the existing interactive OAuth helper: removed full authorization URL printing and token-in-process-arguments writes, enforced exact registry identity with no alternate-channel writes, verified state, bounded owner interaction, and saved the matching client pair plus token to the existing youtube-channels environment using stdin. Existing installed OAuth client JSON in Downloads is reused without reading its contents into chat or GitHub.
+- Remote Desktop Commander started the headful Playwright OAuth repair at History; observed `AUTH_SCREEN_READY`, expected UC ID verified against registry. Owner must complete account selection/login/consent. PyAutoGUI desktop accessibility check reports 1920x1080; no credential screenshots were taken.
+- History malformed JSON handling now requests at most two complete, schema-checked narration/metadata responses; invalid responses block rendering/upload rather than salvaging fragments. Corrected the remaining group dispatcher reference to a retired queue.
+- Local focused suite now passes 49 tests, including wrong-channel/no-secret-write, token via stdin, malformed JSON, private override, upload timeout/no-retry, durable pre-upload marker and preserved video ID on post-upload verification failure.
+
+## Verified private upload receipt
+
+- Corrected diagnostic run `46656443185` completed successfully. YouTube returned video `mTre0-Twe38`; exact channel `UC7yEsLM-HoXudngrD-4FIqg`, privacy `private`, and `processingDetails.processingStatus=succeeded` were read back through the authenticated API. Studio: https://studio.youtube.com/video/mTre0-Twe38/edit . No public release was requested or performed.
+- Fetched back the GitHub status file and independently checked the persisted matching ID, channel, private visibility, processing success, publication key `2026-12-01:healing` and run URL. This proves the diagnostic render/upload/verification path, not longform editorial production or all 23 accounts.
+- OAuth repair first headful Playwright window ended with TargetClosedError. Switched to the owner's normal browser to reuse existing Google sign-in. A completed History consent returned a different channel; the strict identity guard rejected it and saved no secrets. Reopened the same exact History target; owner authentication remains pending. Historical mapping: HISTORY_TV_TODAY, former brand label Spanish Survival. Do not infer identity from either label.
+- Extended production playlist/knowledge uploaders to preserve the returned video ID before thumbnail or verification can fail. Unverified receipts cannot pass calendar validation; invalid final receipts now make the worker fail instead of producing a false successful workflow.
+- Production worker status is now synced to the existing Pages status document, with local receipts retained if dashboard sync fails. Raw worker logs are no longer uploaded as public workflow artifacts; only result/dashboard JSON is retained.
+
+## Final pre-deployment checks
+
+- GitHub CI `46657726304` passes 74 tests, including both Linux-only worker failure-path checks. Local focused suite: 53 passed, two Linux-only skips. Metadata, free TTS policy, and owner-music/thumbnail asset preflight `46657563072` also passed. No additional content upload was performed by these checks.
+- Live duplicate test `46658072966` was intentionally blocked with `prior_upload_requires_reconciliation_or_already_verified`; no new upload call occurred and the existing verified Healing receipt remains intact.
+- Separate read-only workflow checks: Health Clinic Japan/USA pass (`46658183921`); TOPIK unauthorized_client and Japanese SOS invalid_grant (`46658178377`); Seoul Jisoo unauthorized_client (`46658189419`). The five exact UC IDs match the locked 23-channel registry and are recorded in `docs/youtube_additional_auth_status.json` for dashboard display. Across the 15 checked channels, four passed and eleven failed; eight additional language channels remain untested.
+- Playwright desktop/mobile preview confirmed the panel, correct workflow links and status rows; mobile panel width 374px at a 390px viewport. The initial preview used an older cached Pages snapshot; a cache-busted live JSON check now confirms the successful Healing video mTre0-Twe38. Public Pages deployment was explicitly requested; the final code deployment/live panel check follows PR #312 merge.
+- Full editorial longform render/upload remains unverified. Eight core-channel reauthorizations remain owner-assisted/pending; the current History consent must return the exact registry ID before any secret is saved. Remaining language/shopping auth failures and eight untested language destinations require separate repair/tests. No secret values, callback URLs, resumable URLs or credentials are in tracked evidence.

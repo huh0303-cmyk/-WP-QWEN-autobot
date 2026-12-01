@@ -1959,7 +1959,7 @@ def _run_group_publish(group: str) -> None:
         for channel in targets:
             label = str(channel.get("official_name") or channel["channel_key"])
             try:
-                job = enqueue_youtube_vps(channel["channel_key"], label, group, run_now=True)
+                job = dispatch_youtube_job(channel["channel_key"], label, group, run_now=True)
                 _record({"job_id": job["job_id"], "label": label, "platform": "youtube",
                          "site_id": channel["channel_key"], "workflow": "youtube-vps-worker", "run_id": None,
                          "run_url": "", "status": "queued", "conclusion": None, "reason": "VPS 제작 대기"})

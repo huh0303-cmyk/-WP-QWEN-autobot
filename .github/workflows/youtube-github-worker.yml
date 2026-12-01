@@ -25,9 +25,15 @@ on:
         required: true
         type: boolean
         default: false
+      upload_privacy:
+        description: Private by default; public requires existing content approval
+        required: true
+        type: choice
+        default: private
+        options: [private, public]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: youtube-publish-${{ (inputs.channel || 'history') }}
@@ -47,6 +53,8 @@ jobs:
     timeout-minutes: 180
     env:
       PYTHONUNBUFFERED: "1"
+      GITHUB_TOKEN: ${{ github.token }}
+      YOUTUBE_PRIVATE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_privacy != 'public' && '1' || '0' }}
       YOUTUBE_COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
       FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -225,6 +233,6 @@ jobs:
           path: |
             artifacts/youtube_playlist_result.json
             artifacts/youtube_curio_result.json
-            data/youtube_github_queue/logs/
+            data/bulk_publish_state_youtube_*.json
           if-no-files-found: warn
           retention-days: 30

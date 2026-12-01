@@ -1500,3 +1500,24 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Owner reported that the English login credentials failed and that the password is not known. Stop repeated sign-in submissions; do not guess credentials, read saved passwords, or initiate a password change on the owner's behalf.
 - Official Instagram sign-in for the Threads SSO flow remains at the owner's authentication handoff with username english_sos1. No English token was issued or saved. Owner-controlled password recovery is required before this account can be completed; other accounts can continue independently when their authenticated sessions are available.
 - Remaining requested scope is unchanged: complete Threads English/Chinese/Seoul Journal registrations, then all six Instagram checks, relevant card-format real publications, and remaining Japanese/Korean test-post cleanup. Jisoo test deletion is owner-reported, not independently verified.
+
+## 2026-12-01 KST — YouTube control workflow audit checkpoint
+
+- task_id: youtube-control-private-workflow-20261201. See docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md for current evidence, repository mapping correction, authorized private-only test scope, defects and next actions. Existing user working-copy changes preserved; no upload, public release, secret or environment mutation occurred.
+
+
+## 2026-12-01 KST — YouTube private workflow implementation checkpoint
+
+- Read-only OAuth audit 46654482747: two passed, eight invalid_grant. Added explicit private diagnostic, durable upload isolation, post-upload verification, Pages status panel and pre-render identity gate; 40 focused local tests passed. See docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md. No test upload yet; public publishing, secrets and environment gates unchanged.
+
+## 2026-12-01 KST — YouTube live status, pre-upload failure and OAuth handoff
+
+- Runs 46655513025 (audit: 2 pass, 8 invalid_grant) and 46655689708 (Healing diagnostic: render failed before upload) recorded in the audit document and sanitized Pages status. Added missing diagnostic renderer installation, bounded History JSON validation and secure exact-channel OAuth repair; 49 focused tests pass. History authentication screen is open for owner login/consent. No video upload or public publication verified at this checkpoint.
+
+## 2026-12-01 KST — Healing private diagnostic upload verified
+
+- Run 46656443185 succeeded: mTre0-Twe38 belongs to UC7yEsLM-HoXudngrD-4FIqg, privacy private, processing succeeded; GitHub status fetched back. No public release. Diagnostic is four-second original color bars/silence, not a full editorial video. History OAuth consent returned the wrong channel and stored no secrets; exact-target reauthorization remains pending. Production unverified receipts and dashboard sync repairs are recorded in docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md.
+
+## 2026-12-01 KST — YouTube verification and deployment readiness
+
+- PR #312: 74 GitHub CI tests plus metadata, free-TTS and owner-music/thumbnail preflights pass. Duplicate canary 46658072966 correctly blocked without changing verified video mTre0-Twe38. Extra read-only checks: Health JP/USA pass; TOPIK/Japanese SOS/Seoul Jisoo auth failures. Overall 4/15 checked identities pass, 11 fail, 8 language destinations untested. Supplemental dashboard manifest IDs match locked registry. Desktop/mobile preview passed. Full longform production and exact History OAuth repair remain pending. See audit document for run IDs and next actions; no public release performed.
