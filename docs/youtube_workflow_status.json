@@ -453,7 +453,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:22:56.148018+00:00",
+  "updated_at": "2026-12-01T15:22:58.396710+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -569,12 +569,13 @@
       "channel_key": "ja",
       "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
       "display_name": "Japanese_SOS",
-      "checked_at": "2026-12-01T15:04:05.141652+00:00",
+      "checked_at": "2026-12-01T15:22:57.452038+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674535245",
-      "handle": "@japanese_sos"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@japanese_sos",
+      "publication_key": "2026-12-02:ja"
     },
     "shopping": {
       "channel_key": "shopping",
