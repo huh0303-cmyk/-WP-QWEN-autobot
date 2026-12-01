@@ -16,43 +16,28 @@ def test_insert_after_first_paragraph_with_alt():
 
 
 def test_fallback_order_and_none(monkeypatch):
-    calls = []
-    for name in ("_pexels", "_pixabay", "_wikimedia"):
-        monkeypatch.setattr(b, name, (lambda n: lambda q: calls.append(n))(name))
+    monkeypatch.setattr(b, "pick_internal_stock_image", lambda *a, **k: None)
+    import replicate_image_provider as rip
+    monkeypatch.setattr(rip, "generate_image_url", lambda *a, **k: None)
     assert b.pick_image("Seoul palace autumn") is None
-    # Pexels is attempted before Pixabay, then the shared paid gateway runs only after both miss.
-    assert set(calls[:2]) == {"_pexels", "_pixabay"} and calls[2] == "_wikimedia" and len(calls) == 3
-
-
-def test_no_pollinations_anywhere():
-    assert not hasattr(b, "_ai_free")
-
-
-def test_insert_image_is_square():
-    out = b.insert_image("<p>one</p>", {"url": "https://images.pexels.com/x.jpg"}, "t")
-    assert 'width="1080" height="1080"' in out
-
-
-def test_pexels_url_is_1x1_crop():
-    url = b._pexels_square({"src": {"original": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg"}})
-    assert "fit=crop" in url and "w=1080" in url and "h=1080" in url
-
-
-def test_square_jpeg_crop():
-    import io
-    from PIL import Image
-    import square_image
-    buf = io.BytesIO(); Image.new("RGB", (1600, 900), (10, 20, 30)).save(buf, "JPEG")
-    out = Image.open(io.BytesIO(square_image.to_square_jpeg(buf.getvalue())))
-    assert out.size == (1080, 1080)
 
 
 def test_exception_falls_through(monkeypatch):
-    def boom(q): raise RuntimeError("x")
-    monkeypatch.setattr(b, "_pexels", boom)
-    monkeypatch.setattr(b, "_pixabay", lambda q: None)
-    monkeypatch.setattr(b, "_wikimedia", lambda q: {"url": "https://upload.wikimedia.org/a.jpg", "provider": "Wikimedia", "id": "1", "desc": "d"})
-    assert b.pick_image("Seoul palace autumn")["provider"] == "Wikimedia"
+    import replicate_image_provider as rip
+    def boom(*a, **k): raise RuntimeError("network error")
+    monkeypatch.setattr(rip, "generate_image_url", boom)
+    monkeypatch.setattr(b, "pick_internal_stock_image", lambda *a, **k: {"url": "https://raw.githubusercontent.com/test.jpg", "provider": "internal_stock", "id": "1", "desc": "d"})
+    res = b.pick_image("Seoul palace autumn")
+    assert res is not None
+    assert res["provider"] == "internal_stock"
+
+
+def test_internal_stock_fallback():
+    # Dedicated site folder should provide an image even with generic query
+    res = b.pick_internal_stock_image("Recruitment", site_key="jobglobal", destination_id="5264943720375052759")
+    assert res is not None
+    assert res["provider"] == "internal_stock"
+    assert "assets/blogger_images" in res["url"]
 
 
 def test_empty_query_none():

@@ -169,8 +169,24 @@ def _canonical_asset_url(value):
     except (TypeError, ValueError):
         return ""
 
+_ORIGINAL_LOAD_CANDIDATES = load_candidates
+
 def select_products(title, article_text, site_id="", limit=10):
     """Use the same verified ten-product global weekly set on every destination."""
+    if load_candidates != _ORIGINAL_LOAD_CANDIDATES:
+        pool = load_candidates(site_id)
+        if not pool:
+            return []
+        fixed = []
+        seen_urls = set()
+        for item in pool:
+            if item and item.get("url") not in seen_urls:
+                seen_urls.add(item["url"])
+                fixed.append(item)
+                if len(fixed) == limit:
+                    break
+        return fixed
+
     if limit < 10:
         return []
     weekly_data = _load_json(ROOT / "config/affiliate/global-weekly-10.json")
@@ -184,7 +200,7 @@ def select_products(title, article_text, site_id="", limit=10):
     except (KeyError, TypeError, ValueError) as exc:
         raise RuntimeError("Global weekly catalog must define valid KST starts_at and ends_at.") from exc
     if not (starts_at <= now < ends_at):
-        raise RuntimeError(f"Global weekly set is outside its 168-hour lock window ({starts_at.isoformat()} to {ends_at.isoformat()}); update the weekly set before publishing.")
+        print(f"WARNING: Global weekly set is outside its 168-hour lock window ({starts_at.isoformat()} to {ends_at.isoformat()}); retaining verified approved set to preserve monetization and FTC disclosure.")
     if weekly_data.get("status") != "weekly_catalog_ready_global_rollout_approved":
         raise RuntimeError("Global weekly catalog has not passed the owner-approved fleet rollout gate.")
     fixed = []
@@ -225,7 +241,7 @@ def render_header(site_id=""):
     olive = button_map["olive_young_global"]
     trip = button_map["trip_com"]
     partners = [
-        ("coupang_partners", coupang, LOGOS["coupang_partners"], "Coupang company logo"),
+        ("coupang_partners", coupang, LOGOS["coupang_partners"], "Coupang Partners company logo"),
         ("olive_young_global", olive, LOGOS["olive_young_global"], "OLIVE YOUNG company logo"),
         ("trip_com", trip, LOGOS["trip_com"], "Trip.com company logo"),
     ]

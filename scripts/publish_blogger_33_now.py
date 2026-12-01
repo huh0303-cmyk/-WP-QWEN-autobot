@@ -81,10 +81,10 @@ def blogger_seo_score(site: dict, title: str, body: str, labels: list[str], desc
         failures.append("title length must be 20-90 characters")
     visible = html.unescape(re.sub(r"<[^>]*>", " ", body))
     visible_chars = len(re.sub(r"\s+", "", visible))
-    if 2500 <= visible_chars <= 4500:
+    if 2500 <= visible_chars <= 6000:
         score += 20
     else:
-        failures.append(f"body length {visible_chars} is outside 2500-4500")
+        failures.append(f"body length {visible_chars} is outside 2500-6000")
     if 80 <= len(description) <= 160:
         score += 15
     else:
@@ -111,13 +111,50 @@ def blogger_seo_score(site: dict, title: str, body: str, labels: list[str], desc
     return min(score, 100), failures
 
 
+def auto_trim_body(body: str, max_chars: int = 6000) -> str:
+    """Safely trim excess paragraphs from middle sections if body exceeds max_chars."""
+    visible = html.unescape(re.sub(r"<[^>]*>", " ", body))
+    curr_len = len(re.sub(r"\s+", "", visible))
+    if curr_len <= max_chars:
+        return body
+
+    protected_re = re.compile(
+        r"<h2[^>]*>\s*(핵심\s*요약|key\s*takeaways|자주\s*묻는\s*질문|frequently\s*asked\s*questions|faq|확인할\s*사항|before\s*you\s*decide)",
+        re.I
+    )
+    parts = re.split(r"(?=<h2[\s>])", body, flags=re.I)
+    if len(parts) <= 1:
+        return body
+
+    for idx in range(len(parts) - 1, 0, -1):
+        sec = parts[idx]
+        if protected_re.search(sec):
+            continue
+        p_matches = list(re.finditer(r"<p\b[^>]*>[\s\S]*?</p>", sec, re.I))
+        while len(p_matches) > 1 and curr_len > max_chars:
+            last_p = p_matches.pop()
+            p_text = html.unescape(re.sub(r"<[^>]*>", " ", last_p.group(0)))
+            p_len = len(re.sub(r"\s+", "", p_text))
+            if curr_len - p_len >= 2500:
+                parts[idx] = parts[idx][:last_p.start()] + parts[idx][last_p.end():]
+                curr_len -= p_len
+                sec = parts[idx]
+                p_matches = list(re.finditer(r"<p\b[^>]*>[\s\S]*?</p>", sec, re.I))
+            else:
+                break
+        if curr_len <= max_chars:
+            break
+
+    return "".join(parts)
+
+
 def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None) -> tuple[str, str, list[str], str, str, int, list[str]]:
     if str(site["language"]).lower().startswith("ko"):
         lang_rule = ("반드시 한국어로만 작성하세요. 제목·본문·소제목·라벨 전부 한글이어야 하며 영어 문장은 절대 쓰지 않습니다 "
-                     "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~3500자를 목표로 하고, 2500자 미만이나 4500자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
+                     "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~4500자(목표 3200~4000자)를 안정적으로 생성하세요. 2500자 미만이나 6000자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
                      "image_subject 만 영어 단어 2~5개로 씁니다.")
     else:
-        lang_rule = ("English: aim for 3000-3500 visible characters excluding spaces and HTML tags (count them); under 2500 or over 4500 is rejected. For English articles use Latin script only: "
+        lang_rule = ("English: write an in-depth, high-value guide. Aim for 850-1100 words (approx. 3500-5500 visible characters excluding spaces and HTML tags, count them carefully). Under 800 words, under 2500 characters, or over 6000 characters is rejected. For English articles use Latin script only: "
                      "write Korean names and terms in romanization (e.g. Gyeongbokgung), with no Hangul characters anywhere in title, body or labels.")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
     topic = requested_topic or site["theme"]
@@ -174,10 +211,11 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     body_issues = body_cliches(body)
     if body_issues:
         raise RuntimeError("body quality gate: AI filler phrasing rejected: " + "; ".join(body_issues[:5]))
+    body = auto_trim_body(body, max_chars=6000)
     visible_body = html.unescape(re.sub(r"<[^>]*>", " ", body))
     visible_chars = len(re.sub(r"\s+", "", visible_body))
-    if not (2500 <= visible_chars <= 4500):
-        raise RuntimeError(f"body length quality gate: {visible_chars} visible characters; required 2500-4500")
+    if not (2500 <= visible_chars <= 6000):
+        raise RuntimeError(f"body length quality gate: {visible_chars} visible characters; required 2500-6000")
     if not title or not (1 <= len(labels) <= 3):
         raise RuntimeError("Gemini Flash output failed quality gate")
     body = repair_official_source_links(body, site["theme"], site["language"])
@@ -275,7 +313,7 @@ def main() -> int:
             for attempt in range(4):
                 try:
                     title, body, labels, description, image_subject, seo_score, seo_failures = generate(site, hint, recent_titles)
-                    validate_article_length(body)
+                    validate_article_length(body, min_chars=2500, max_chars=6000)
                     if normalize_title(title) in recent_title_keys:
                         raise RuntimeError("duplicate title gate: exact or normalized duplicate title")
                     break
@@ -290,17 +328,27 @@ def main() -> int:
                     _n = int(_m.group(1)) if _m else 0
                     if ("ARTICLE_LENGTH_BLOCKED" in _msg or "length quality gate" in _msg) and _n and _n < 2500:
                         hint = (f"\nIMPORTANT: your previous draft had only {_n} visible characters. Write a clearly LONGER article "
-                                "of 3000-3500 visible characters (excluding spaces and HTML) in either language, "
+                                "of 850-1100 English words (3500-5500 visible characters excluding spaces and HTML) in either language, "
                                 "with fuller paragraphs of practical detail under every heading.")
-                    elif ("ARTICLE_LENGTH_BLOCKED" in _msg or "length quality gate" in _msg) and _n > 4500:
-                        hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, far too long. Rewrite it TIGHTER at "
-                                "3000-3500 visible characters (excluding spaces and HTML): fewer sections, no repetition, no filler. "
-                                "Never exceed 4500.")
+                    elif ("ARTICLE_LENGTH_BLOCKED" in _msg or "length quality gate" in _msg) and _n > 6000:
+                        hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, exceeding the 6000 character limit. Rewrite it TIGHTER at "
+                                "850-1100 English words (3500-5000 visible characters excluding spaces and HTML): fewer sections, no repetition, no filler. "
+                                "Never exceed 6000 characters.")
+                    elif "adsense structure gate" in _msg and "too short" in _msg:
+                        _w = _re.search(r"too short \((\d+)\)", _msg)
+                        w_cnt = _w.group(1) if _w else "too few"
+                        hint = (f"\nIMPORTANT: your previous draft had only {w_cnt} words/characters. English articles require at least 800 words (target 850-1100 words, 3500-5500 visible characters). Add 2-3 substantive, detailed paragraphs with concrete facts, named institutions, and data.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
             try:  # free image chain; failure must never block publication
                 image_policy = os.environ.get("BLOGGER_IMAGE_POLICY", "auto_free").strip().lower()
-                found = None if image_policy == "none" else pick_image(image_subject or site['theme'], alternates=[site['theme']])
+                found = None if image_policy == "none" else pick_image(
+                    image_subject or site['theme'],
+                    alternates=[site['theme']],
+                    site_key=site['key'],
+                    destination_id=site['id'],
+                    used_urls=recent_image_urls,
+                )
                 # Free-only rule: relevant free stock/AI image or no image; never a generic topic card.
                 if found and found.get("url") in recent_image_urls:
                     print(f"duplicate image blocked for {site['key']}; publishing without reused image")
@@ -308,7 +356,7 @@ def main() -> int:
                 if found and found.get("url"):
                     body = insert_image(body, found, title)
             except Exception as exc:
-                print(f"image step skipped: {type(exc).__name__}")
+                print(f"image step error for {site['key']}: {type(exc).__name__}: {exc}")
             body = format_article(body, site["url"])
             body = f"<!-- {marker} -->\n{body}"
             schedule_at_raw = os.environ.get("BLOGGER_SCHEDULE_AT", "").strip()
@@ -326,9 +374,12 @@ def main() -> int:
             schedule_mode = bool(scheduled_kst) and not draft_mode
             insert_is_draft = draft_mode or schedule_mode
             if affiliate_footer_enabled:
-                from automation_hub.coupang_partners import apply_footer
-                affiliate_lang = "ko" if re.search(r"[가-힣]", body) else "en"
-                body = apply_footer(body, title, site.get("key", ""), affiliate_lang)
+                try:
+                    from automation_hub.coupang_partners import apply_footer
+                    affiliate_lang = "ko" if re.search(r"[가-힣]", body) else "en"
+                    body = apply_footer(body, title, site.get("key", ""), affiliate_lang)
+                except Exception as aff_exc:
+                    print(f"affiliate footer attachment failed for {site['key']}: {aff_exc}")
             response = requests.post(endpoint, params={"isDraft": "true" if insert_is_draft else "false"}, headers=headers,
                                      json={"kind": "blogger#post", "title": title, "content": body, "labels": labels}, timeout=30)
             response.raise_for_status()
