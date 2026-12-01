@@ -121,7 +121,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:25:46.048798+00:00",
+  "updated_at": "2026-12-01T14:25:47.722433+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -223,6 +223,17 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46667195447",
       "handle": "@seoul_topik1"
+    },
+    "ja": {
+      "channel_key": "ja",
+      "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
+      "display_name": "Japanese_SOS",
+      "checked_at": "2026-12-01T14:25:47.099162+00:00",
+      "stage": "identity_verified",
+      "status": "verified",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46667195447",
+      "handle": "@japanese_sos"
     }
   }
 }
