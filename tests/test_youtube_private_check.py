@@ -170,3 +170,14 @@ def test_private_override_cannot_become_public(monkeypatch):
     monkeypatch.setenv('YOUTUBE_PRIVATE_ONLY', '1')
     assert upload_privacy_status() == 'private'
     assert public_allowed() is False
+
+
+def test_additional_language_audit_uses_existing_runtime_token_names():
+    channels = check.language_audit_channels()
+    assert len(channels) == 8
+    assert len({c.channel_id for c in channels}) == 8
+    assert {c.secret_profile for c in channels} == {'LANGUAGE_' + code for code in ['EN', 'ZH', 'VI', 'ES', 'FR', 'DE', 'IT', 'PT']}
+    for channel in channels:
+        fields = check.credentials_for(channel, {'YOUTUBE_OAUTH_CLIENT_ID': 'test-client',
+            'YOUTUBE_OAUTH_CLIENT_SECRET': 'test-secret', 'YOUTUBE_OAUTH_REFRESH_TOKEN_' + channel.secret_profile: 'test-token'})
+        assert fields['REFRESH_TOKEN'] == 'test-token'
