@@ -172,10 +172,11 @@ def stock_query(subject: str, theme: str = "") -> str:
 
 def choose_scoped_keyword(site_url: str, proposed: str, candidates: list[str]) -> str:
     """Reject off-topic trends before authoring and select a verified in-scope keyword."""
+    proposed = str(proposed).split("\t", 1)[0].strip()
     if topic_fits(site_url, proposed):
         return proposed
     for candidate in candidates:
-        candidate = candidate.strip()
+        candidate = str(candidate).split("\t", 1)[0].strip()
         if candidate and not candidate.startswith('#') and topic_fits(site_url, candidate):
             print(f'Off-topic trend [{proposed}] replaced with in-scope keyword [{candidate}]')
             return candidate
