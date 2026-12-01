@@ -4,8 +4,8 @@ import hashlib
 import random
 
 KST = dt.timezone(dt.timedelta(hours=9))
-WEEKLY = ('nasa', 'invention', 'silent_era', 'retro_reels')
-DAILY = ('history',)
+WEEKLY = ()
+DAILY = ('nasa', 'history', 'invention', 'silent_era', 'retro_reels')
 
 def slots(channel, day):
     if channel not in WEEKLY + DAILY:

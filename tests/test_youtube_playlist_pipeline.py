@@ -139,3 +139,73 @@ def test_benchmark_thumbnail_all_five_channels(tmp_path):
         assert Path(result_path).is_file()
         with Image.open(result_path) as img:
             assert img.size == (1280, 720)
+
+
+def test_youtube_worker_workflow_schedules_all_ten_channels_without_collisions():
+    import re
+    import yaml
+
+    workflow_path = ROOT / ".github/workflows/youtube-github-worker.yml"
+    raw = workflow_path.read_text(encoding="utf-8")
+    parsed = yaml.safe_load(raw)
+    on_block = parsed.get("on") or parsed.get(True)
+    crons = [entry["cron"] for entry in on_block["schedule"]]
+
+    expected_channels = {
+        "globalmusic", "mbb", "starbucks", "kpop", "healing",
+        "nasa", "history", "invention", "silent_era", "retro_reels",
+    }
+    assert len(crons) == 10
+    assert len(set(crons)) == 10, "Cron schedules must not collide"
+    for cron in crons:
+        minute = cron.split()[0]
+        assert minute != "0", f"Avoid exact-hour cron slot: {cron}"
+
+    # Verify every cron expression is mapped in the Resolve target channel case block
+    case_matches = dict(re.findall(r'"([^"]+)"\)\s+CH=([a-z_]+)\s+;;', raw))
+    assert set(case_matches.keys()) == set(crons)
+    assert set(case_matches.values()) == expected_channels
+
+    # Verify healing clears PEXELS_API_KEY and PIXABAY_KEY in free-only config
+    assert 'echo "PEXELS_API_KEY="' in raw
+    assert 'echo "PIXABAY_KEY="' in raw
+    assert "github.event.schedule" in raw
+
+
+def test_healing_free_only_channel_allowed_and_knowledge_cost_hold(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_COST_HOLD", "true")
+    monkeypatch.setenv("PLAYLIST_FREE_ONLY_CHANNEL", "healing")
+    monkeypatch.setenv("PLAYLIST_PAID_API_ENABLED", "false")
+    monkeypatch.setenv("PLAYLIST_MUSIC_SOURCE", "free_natural_ambience")
+    monkeypatch.setenv("PLAYLIST_IMAGE_SOURCE", "pexels_direct_free")
+    monkeypatch.setenv("AUTO_TOPIC", "false")
+    monkeypatch.setenv("HEALING_VARIANT", "sequential")
+    for key in (
+        "SHEET_ID", "GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET",
+        "GOOGLE_OAUTH_REFRESH_TOKEN", "YOUTUBE_OAUTH_CLIENT_ID_HEALING",
+        "YOUTUBE_OAUTH_CLIENT_SECRET_HEALING", "YOUTUBE_OAUTH_REFRESH_TOKEN_HEALING",
+    ):
+        monkeypatch.setenv(key, f"val-{key}")
+    for key in ("GEMINI_API_KEY", "OPENAI_API_KEY", "LYRIA_API_KEY", "FISH_AUDIO_API_KEY", "PIXABAY_KEY", "PEXELS_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+
+    assert runtime.free_only_channel_allowed("healing")
+    runtime.check_cost_hold("healing")
+
+    # Exposing PEXELS_API_KEY must block healing under free-only policy
+    monkeypatch.setenv("PEXELS_API_KEY", "should-be-cleared")
+    assert not runtime.free_only_channel_allowed("healing")
+    monkeypatch.delenv("PEXELS_API_KEY")
+
+    # All 5 knowledge channels are authorized under check_cost_hold
+    for ch in ("nasa", "history", "invention", "silent_era", "retro_reels"):
+        runtime.check_cost_hold(ch)
+
+
+def test_youtube_worker_has_fallback_topics_for_all_five_playlist_channels():
+    source = (ROOT / "scripts/youtube_github_worker.py").read_text(encoding="utf-8")
+    assert "PLAYLIST_FALLBACK_TOPICS" in source
+    assert "def pick_playlist_fallback_topic(" in source
+    for ch in PLAYLIST_CHANNELS:
+        assert f'"{ch}":' in source
+    assert "PREFLIGHT_AUTH_FAILED" in source

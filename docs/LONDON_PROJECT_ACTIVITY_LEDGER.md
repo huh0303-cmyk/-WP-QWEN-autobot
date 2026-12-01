@@ -1500,3 +1500,33 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Owner reported that the English login credentials failed and that the password is not known. Stop repeated sign-in submissions; do not guess credentials, read saved passwords, or initiate a password change on the owner's behalf.
 - Official Instagram sign-in for the Threads SSO flow remains at the owner's authentication handoff with username english_sos1. No English token was issued or saved. Owner-controlled password recovery is required before this account can be completed; other accounts can continue independently when their authenticated sessions are available.
 - Remaining requested scope is unchanged: complete Threads English/Chinese/Seoul Journal registrations, then all six Instagram checks, relevant card-format real publications, and remaining Japanese/Korean test-post cleanup. Jisoo test deletion is owner-reported, not independently verified.
+
+
+## 2026-12-01 KST — five YouTube knowledge channels restored to daily 1-video cadence and video sourcing pipelines hardened
+
+- task_id: `task_eb63739092dc`; Goal: restore daily 1-video production/publishing workflow for all 5 knowledge channels (`nasa`, `history`, `invention`, `silent_era`, `retro_reels`) and resolve video sourcing pipeline failures.
+- Sourcing Analysis & Root Cause Findings:
+  1. Archive.org query syntax crash: full topic titles with colons (e.g. `The Printing Press: The Machine That Ignited the Modern Mind`) broke Solr syntax on archive.org, returning errors or 0 results. Added `_clean_query_term` and smart subject extraction (`subject = topic.split(":", 1)[0]`).
+  2. Silent film public domain gate: `CHANNEL_ARCHIVE_CONFIG["silent_era"]` had `max_year: None`, causing pre-1929 films without explicit license URLs to be rejected. Configured `max_year: 1929`.
+  3. Prelinger and collection fallback: enabled broad archive fallback when collection-restricted queries yield no clips.
+  4. NASA thumbnail fallback: `scripts/nasa_archive_longform.py` deleted `hero_frame_path` and crashed with `RuntimeError("WAITING_ASSETS: reviewed NASA image is missing")` when date-specific static assets were absent. Fixed to preserve hero frame and fall back to Gemini thumbnail generation and emergency background.
+  5. Multi-channel topic pool & in-memory fallbacks: expanded `scripts/pick_knowledge_topic.py` to curate and rotate daily topics for all 5 channels (`history_today`, `invention_today`, `nasa_today`, `silent_era_today`, `retro_reels_today`). Updated `youtube_github_worker.py` to support fallback rows for all 5 channels.
+  6. Daily schedule & workflow normalization: `.github/workflows/youtube-github-worker.yml` now schedules all 5 knowledge channels daily at staggered KST times (nasa 11:15, history 09:23, invention 13:45, silent_era 15:15, retro_reels 17:30) with dynamic channel resolution from `github.event.schedule`. Updated `knowledge_channel_cadence.py` and `seed_knowledge_calendar.py` so all 5 channels receive daily 7-day/week slots.
+- Verification: 78 unit tests passed (`tests/test_knowledge_*.py`, `tests/test_youtube_*.py`, `tests/test_seed_knowledge_calendar.py`, `scripts/test_history_episode_contract.py`). YAML workflow syntax and channel registry validated.
+- Pull Request & CI Resolution: PR #302 opened (`huh0303-cmyk/fix-knowledge-youtube-daily`). Aligned legacy assertions in `tests/test_github_only_routing.py` and `tests/test_survival_adjective_short.py` to match current multi-cron schedule and 9-channel daily SOS registry. Restricted `cafe-romantic-preflight.yml` push trigger to `main` so branch pushes do not misfire on external Drive assets. Included `tests/test_knowledge_video_sourcing.py` in worker CI suite.
+
+
+## 2026-12-01 KST — PR #302 충돌 해소·플레이리스트 5채널 크론 복구·NASA 채널 정지 원인 확인
+
+- task_id: `task_b340238cc4c3` (PR #302 `huh0303-cmyk/fix-knowledge-youtube-daily`)
+- 충돌 해소: `origin/main`(PR #303 5개 플레이리스트 파이프라인 복구 포함)을 `huh0303-cmyk/fix-knowledge-youtube-daily`에 병합하여 PR #303의 5채널 플레이리스트 프리플라이트 OAuth 검증·무료 전용 가드·메타데이터/썸네일/드라이브 쿨다운 수정과 PR #302의 5개 지식 채널 일일 스케줄·아카이브 소싱·NASA 썸네일 복구를 모두 보존했다.
+- 10채널 분산 크론 복구 (`.github/workflows/youtube-github-worker.yml`):
+  - 지식 5채널: `history` (09:23 KST / `23 0 * * *`), `nasa` (11:15 KST / `15 2 * * *`), `invention` (13:45 KST / `45 4 * * *`), `silent_era` (15:15 KST / `15 6 * * *`), `retro_reels` (17:30 KST / `30 8 * * *`)
+  - 플레이리스트 5채널 (strict free-only): `globalmusic` (10:13 KST / `13 1 * * *`), `mbb` (12:43 KST / `43 3 * * *`), `starbucks` (14:19 KST / `19 5 * * *`), `kpop` (16:41 KST / `41 7 * * *`), `healing` (18:19 KST / `19 9 * * *`)
+  - 스케줄별 독립 concurrency group 유지(한 채널 실패가 타 채널 중단 불가), `healing` 무료 전용 실행 시 `PEXELS_API_KEY`/`PIXABAY_KEY` 비움 보완, `scripts/youtube_github_worker.py`에 플레이리스트 5채널 인메모리 폴백 토픽 추가.
+- `NASA & Space Times (@NASA_XFILES)` stale 원인 검증:
+  - 저장소 전 설정(`config/youtube_channels.json`, `config/youtube-ten-channel-lock.json`, `docs/social_inventory.json`)의 채널 ID는 `UCtNLZO07Oh3UnXPI2CjOgNg`로 일치하며 `data/social_metrics_history/2026-11-24.json` (`2026-11-24T15:10:07+09:00`)까지 정상 수집(`ok`)되었다가 `2026-11-25T13:57:14+09:00`부터 `YouTube API에서 채널 ID를 찾지 못함`으로 전환됨.
+  - 공개 페이지 직접 확인 결과: `https://www.youtube.com/channel/UCtNLZO07Oh3UnXPI2CjOgNg`는 `"This channel was removed because it violated our Community Guidelines."` 경고 표시, 최근 영상 `UbKyQb67Gio`는 `"the YouTube account associated with this video has been terminated"`, `https://www.youtube.com/@NASA_XFILES`는 HTTP 404. 설정 오타가 아니라 YouTube의 채널 정지/삭제가 근본 원인임.
+  - 임의 대체 채널 ID를 생성하지 않고, `scripts/social_public_snapshot.py`에 공식 YouTube Data API v3 `forHandle` 폴백 조회와 명확한 오류 메시지(`채널 삭제·정지·비공개 또는 ID 변경 여부 확인 필요`)를 추가했다. 후속 조치: 대표의 YouTube 이의제기 또는 검증된 새 채널 ID 제공 필요(자동화 시트에서 `nasa` 채널 비활성화 검토).
+- 검증: 로컬 통합 회귀 테스트 19개 파일 `117 passed, 4 skipped`, `py_compile` 통과, workflow YAML 파싱(`YAML_OK`) 통과, `audit_no_vps_runtime.py` PASS, 무료 전용 TTS 정책 검사(`TTS_FREE_POLICY_PASS`) 통과.
+- 안전: 실시간 공개 업로드·발행·PR 병합 미실행. 비밀정보 미포함.

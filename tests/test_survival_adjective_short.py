@@ -13,7 +13,11 @@ def test_all_ten_languages_have_exact_unique_channels_and_native_locale_voices()
     assert len({row["channel_id"] for row in channels.values()}) == 10
     for code, profile in LANGUAGES.items():
         assert profile.voice.startswith(profile.locale + "-")
-        assert channels[code]["upload_enabled"] is (code != "ko")
+        if code == "ko":
+            assert channels[code]["upload_enabled"] is False
+            assert channels[code]["channel_status"] == "VERIFIED_REGISTRY_ID"
+        else:
+            assert channels[code]["upload_enabled"] is True
 
 
 def test_catalog_has_a_full_month_of_localized_pairs():

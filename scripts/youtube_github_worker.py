@@ -92,6 +92,62 @@ def _prepare_invention_today(service, spreadsheet_id, now) -> None:
         print(f"Warning: append invention row to Sheet failed: {exc}", flush=True)
 
 
+PLAYLIST_FALLBACK_TOPICS: dict[str, tuple[str, ...]] = {
+    "globalmusic": (
+        "Warm French & Japanese Acoustic Cafe Love Songs for a Quiet Evening",
+        "Parisian Terrace Acoustic Romance for Late Night Coffee & Reading",
+        "Soft Kyoto & Paris Cafe Chanson Melodies for Rainy Afternoon Calm",
+        "Gentle Acoustic Guitar & Piano Love Songs by the Window",
+        "Candlelit European Cafe Acoustic Ballads for Slow Evenings",
+        "Tender Sunset Romantic Cafe Playlist for Unwinding After Work",
+        "Timeless Bistro Love Songs & Soft Jazz for Peaceful Nights",
+    ),
+    "mbb": (
+        "Mozart, Bach & Beethoven Piano Masterpieces for Deep Focus and Study",
+        "Gentle Classical Piano & Chamber Sonatas by Mozart for Reading",
+        "Bach Prelude & Fugue Classics for Calm Morning Concentration",
+        "Beethoven Moonlight & Peaceful Adagios for Evening Relaxation",
+        "Vienna Study Hall Classical Piano Works by Mozart & Beethoven",
+        "Quiet Baroque & Classical Instrumental Pieces for Productive Work",
+        "Timeless Classical Solo Piano Collection for Restful Reflection",
+    ),
+    "starbucks": (
+        "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain",
+        "Morning Espresso Bar Acoustic Jazz & Smooth Coffeehouse Beats",
+        "Rainy Window Cafe Jazz & Bossa Nova for Focus and Study",
+        "Warm Roastery Acoustic Guitar & Soft Piano Coffeehouse Session",
+        "Afternoon Corner Cafe Instrumental Jazz for Reading & Writing",
+        "Evening Coffeehouse Lounge Jazz & Mellow Acoustic Melodies",
+        "Weekend Brunch Cafe Jazz Vibes & Gentle Warm Rhythm",
+    ),
+    "kpop": (
+        "Gentle Korean Acoustic Pop Ballads for a Calm Evening",
+        "Seoul Night Cafe Soft K-Pop Acoustic Guitar & Piano Playlist",
+        "Warm Korean Indie & Acoustic Pop Songs for Study and Coffee",
+        "Peaceful Rainy Day Seoul Cafe K-Acoustic Melodies",
+        "Late Night Korean Acoustic Vocals & Soft Cafe Ballads",
+        "Sunny Morning Seoul Coffeehouse K-Pop Acoustic Vibes",
+        "Dreamy Korean Acoustic Lounge Songs for Relaxing Unwind",
+    ),
+    "healing": (
+        "Peaceful Nature Ambience for Deep Sleep and Focus",
+        "Gentle Forest Rain & Calm Wind Sounds for Stress Relief",
+        "Crackling Fireplace & Quiet Night Ambience for Deep Rest",
+        "Soft Mountain Temple Bells & Dawn Birdsong for Meditation",
+        "Calm Woodland Breeze & Distant Stream for Mindful Study",
+        "Warm Cozy Cabin Rainstorm Ambience for Restful Sleep",
+        "Serene Morning Forest Birds & Soft Nature Soundscape",
+    ),
+}
+
+
+def pick_playlist_fallback_topic(channel_key: str, now: dt.datetime) -> str:
+    pool = PLAYLIST_FALLBACK_TOPICS.get(channel_key, ())
+    if not pool:
+        return f"Relaxing {channel_key} Cafe Playlist"
+    return pool[now.timetuple().tm_yday % len(pool)]
+
+
 def _claim(job: dict) -> tuple[object, str]:
     sid = os.environ["SHEET_ID"]
     service = get_sheets_service()
@@ -134,27 +190,23 @@ def _claim(job: dict) -> tuple[object, str]:
     ]
     selected, _ = selector(rows, now, enabled, 1)
     if not selected:
-        if requested in ("invention", "silent_era", "retro_reels", "starbucks", "history"):
-            fallbacks = {
-                "invention": ("YouTube Knowledge", "en", "The Printing Press: The Machine That Ignited the Modern Mind"),
-                "silent_era": ("YouTube Knowledge", "en", "The Dawn of Cinema: Early Silent Film Pioneers and Masterpieces"),
-                "retro_reels": ("YouTube Knowledge", "en", "American Life in the 1970s: The Golden Age of Road Trips and Diners"),
-                "starbucks": ("YouTube Playlist", "en", "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain"),
-                "history": ("YouTube Knowledge", "en", f"Today in World History: {now.strftime('%B %d')} Discoveries"),
-            }
-            if requested == "invention":
-                from pick_knowledge_topic import invention_today
-                inv_topic = invention_today(now)
+        knowledge_channels = ("nasa", "history", "invention", "silent_era", "retro_reels")
+        playlist_channels = tuple(PLAYLIST_FALLBACK_TOPICS)
+        if requested in knowledge_channels or requested in playlist_channels:
+            if requested in knowledge_channels:
+                from pick_knowledge_topic import pick_topic_for_channel
+                ctype, clang = "YouTube Knowledge", "en"
+                topic_text = pick_topic_for_channel(requested, now)
             else:
-                inv_topic = fallbacks[requested][2]
-            ctype, clang = fallbacks[requested][0], fallbacks[requested][1]
+                ctype, clang = "YouTube Playlist", "en"
+                topic_text = pick_playlist_fallback_topic(requested, now)
             row = {
                 "id": f"{requested.upper()}-{now:%Y%m%d}",
                 "when": now,
                 "type": ctype,
                 "key": requested,
                 "language": clang,
-                "topic": inv_topic,
+                "topic": topic_text,
                 "status": READY,
                 "url": "",
                 "notes": "Operator GitHub Actions instant production fallback",

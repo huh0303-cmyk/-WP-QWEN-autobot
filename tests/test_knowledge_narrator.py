@@ -1,21 +1,21 @@
-from unittest.mock import Mock, patch
-
-from scripts.knowledge_narrator import _documentary_candidates, select_documentary_narrator
-
-
-def test_filters_to_english_documentary_male_and_female_voices():
-    response = Mock()
-    response.json.return_value = {"voices": [
-        {"voice_id": "usm", "name": "US Man", "labels": {"accent": "american", "gender": "male", "use case": "narration"}},
-        {"voice_id": "ukf", "name": "UK Woman", "labels": {"accent": "british", "gender": "female", "use case": "documentary"}},
-        {"voice_id": "cartoon", "name": "Character", "labels": {"accent": "american", "gender": "male", "use case": "characters"}},
-    ]}
-    response.raise_for_status.return_value = None
-    with patch("scripts.knowledge_narrator.requests.get", return_value=response):
-        assert {voice["voice_id"] for voice in _documentary_candidates("key")} == {"usm", "ukf"}
+import pytest
+from scripts.knowledge_narrator import select_documentary_narrator
 
 
-def test_blank_config_never_overrides_fallback(monkeypatch):
-    monkeypatch.setenv("KNOWLEDGE_VOICE_US_MALE_ID", "")
-    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
-    assert select_documentary_narrator()["voice_id"]
+@pytest.mark.parametrize("channel", ["nasa", "history", "invention", "silent_era", "retro_reels"])
+def test_select_documentary_narrator_for_knowledge_channels(channel):
+    narrator = select_documentary_narrator(channel)
+    assert narrator["voice_id"]
+    assert narrator["name"]
+    assert narrator["gender"] in ("male", "female")
+    assert narrator["language"] == "en"
+    assert narrator["profile"] == channel
+    assert "documentary" in narrator["style"].lower() or "news" in narrator["style"].lower()
+
+
+def test_select_documentary_narrator_rotates_voices():
+    seen = set()
+    for _ in range(10):
+        narrator = select_documentary_narrator("history")
+        seen.add(narrator["voice_id"])
+    assert len(seen) >= 2

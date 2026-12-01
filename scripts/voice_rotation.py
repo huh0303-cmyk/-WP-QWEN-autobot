@@ -7,7 +7,7 @@ from pathlib import Path
 
 HISTORY = Path(os.getenv("TTS_VOICE_HISTORY_PATH", "data/tts_voice_history.json"))
 LANGUAGES = {"health_usa":"en","health_japan":"ja","shopping":"en","nasa":"en",
-             "history":"en","silent_era":"en","retro_reels":"en","seoul_journal":"ko"}
+             "history":"en","invention":"en","silent_era":"en","retro_reels":"en","seoul_journal":"ko"}
 
 def choose_voice(channel: str, episode_date=None) -> dict[str, str]:
     """Choose an approved voice, excluding the last voice for this channel.

@@ -3,12 +3,12 @@ name: CAFE_ROMANTIC - Free-only asset preflight
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/cafe-romantic-preflight.yml"
       - "scripts/cafe_romantic_preflight.py"
       - "scripts/playlist_owner_library.py"
       - "scripts/youtube_playlist_maker.py"
-      - "scripts/youtube_github_worker.py"
 
 permissions:
   contents: read

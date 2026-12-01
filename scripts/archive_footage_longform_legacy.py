@@ -36,7 +36,7 @@ CHANNEL_ARCHIVE_CONFIG = {
                 "domain": "on-this-day historical events"},
     "invention": {"collections": ["prelinger"], "require_pd_license": True, "max_year": None,
                   "domain": "the history of inventions, shown through real vintage footage"},
-    "silent_era": {"collections": None, "require_pd_license": True, "max_year": None,
+    "silent_era": {"collections": None, "require_pd_license": True, "max_year": 1929,
                     "domain": "Old Hollywood silent and black-and-white films with documentary narration"},
     "retro_reels": {"collections": ["prelinger"], "require_pd_license": True, "max_year": None,
                      "domain": "Retro USA everyday American life in the 1960s through 2000s"},
@@ -46,8 +46,15 @@ CHANNEL_ARCHIVE_CONFIG = {
 # ════════════════════════════════════════════════════════════
 # 1. Internet Archive 검색 + 퍼블릭도메인 필터 + 다운로드
 # ════════════════════════════════════════════════════════════
+def _clean_query_term(term):
+    """Remove special characters that break Lucene/Solr search on archive.org."""
+    cleaned = re.sub(r'[:"\'()[\]{}+!~?^/\\&|]', ' ', term or '')
+    return ' '.join(cleaned.split())
+
+
 def _build_query(topic, cfg):
-    q = f'({topic}) AND mediatype:(movies)'
+    cleaned = _clean_query_term(topic)
+    q = f'({cleaned}) AND mediatype:(movies)'
     if cfg["collections"]:
         coll = " OR ".join(f"collection:{c}" for c in cfg["collections"])
         q += f" AND ({coll})"
@@ -252,9 +259,20 @@ def fetch_archive_clips(topic, channel_key, workdir, n_target=16):
         topic = "Charlie Chaplin silent comedy"
 
     attempts = [topic]
+    if ":" in topic:
+        subject = topic.split(":", 1)[0].strip()
+        if subject and subject not in attempts:
+            attempts.append(subject)
+        if subject.lower().startswith("the "):
+            sub_no_the = subject[4:].strip()
+            if sub_no_the and sub_no_the not in attempts:
+                attempts.append(sub_no_the)
+
     core_words = " ".join(topic.split()[:3])
-    if core_words and core_words != topic:
-        attempts.append(core_words)
+    core_clean = re.sub(r'[:"\'()[\]{}+!~?^/\\&|]', ' ', core_words).strip()
+    if core_clean and core_clean not in attempts:
+        attempts.append(core_clean)
+
     keywords = _extract_keywords(topic)
     if channel_key == "history":
         keyword_query = " ".join(sorted(keywords))
@@ -279,14 +297,20 @@ def fetch_archive_clips(topic, channel_key, workdir, n_target=16):
     docs = []
     used_query = None
     for i, q in enumerate(attempts):
-        found = search_archive_org(q, cfg, n_target * 3)
-        before = len(found)
-        found = [d for d in found if _is_relevant(d, keywords)]
-        if before and not found:
-            log(f"   (검색은 됐지만 주제와 무관한 결과뿐이라 버림: \"{q}\", {before}건 전부 제외)")
-        if found:
-            docs = found
-            used_query = q
+        configs_to_try = [cfg]
+        if cfg.get("collections"):
+            configs_to_try.append({**cfg, "collections": None})
+        for c in configs_to_try:
+            found = search_archive_org(q, c, n_target * 3)
+            before = len(found)
+            found = [d for d in found if _is_relevant(d, keywords)]
+            if before and not found:
+                log(f"   (검색은 됐지만 주제와 무관한 결과뿐이라 버림: \"{q}\", {before}건 전부 제외)")
+            if found:
+                docs = found
+                used_query = q
+                break
+        if docs:
             break
         log(f"   (검색 결과 없음: \"{q}\" — 범위를 넓혀 재시도)")
     if not docs and channel_key != "history":
@@ -570,6 +594,22 @@ def main():
             if short_query and short_query.lower() != topic.lower():
                 log(f"   ⚠️ 전체 문장으로 클립 없음 — 핵심어만으로 재시도: {short_query}")
                 clips = fetch_archive_clips(short_query, channel_key, workdir)
+        if not clips and channel_key != "history":
+            from pick_knowledge_topic import get_fallback_topics
+            fallbacks = get_fallback_topics(channel_key)
+            if fallbacks:
+                log(f"   ⚠️ '{topic}' 주제로 클립 없음 — {channel_key} 채널 검증된 대체 주제 풀에서 재시도")
+                for alt_topic in fallbacks:
+                    if alt_topic.lower() == topic.lower():
+                        continue
+                    alt_clips = fetch_archive_clips(alt_topic, channel_key, workdir)
+                    if alt_clips:
+                        clips = alt_clips
+                        topic = alt_topic
+                        os.environ["TOPIC"] = topic
+                        os.environ["TOPIC_KEYWORD"] = topic
+                        log(f"   ✅ 대체 주제로 확보: {topic}")
+                        break
     if not clips:
         log("❌ 이 주제로 사용 가능한 퍼블릭도메인 클립을 하나도 못 찾음 — 주제를 바꿔서 재시도 필요")
         raise SystemExit(1)
