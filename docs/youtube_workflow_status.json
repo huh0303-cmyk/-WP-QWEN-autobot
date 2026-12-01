@@ -156,13 +156,15 @@
       "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
       "display_name": "CAFE_KPOP",
       "checked_at": "2026-12-01T15:05:42.502444+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674811544",
       "handle": "@kpop_studio7",
       "publication_key": "2026-12-02:kpop",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "MdtV2Cq7diw",
+      "studio_url": "https://studio.youtube.com/video/MdtV2Cq7diw/edit"
     },
     "history": {
       "channel_key": "history",
@@ -178,7 +180,7 @@
       "upload_attempted": true
     }
   },
-  "updated_at": "2026-12-01T15:05:55.069488+00:00",
+  "updated_at": "2026-12-01T15:05:57.375051+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
