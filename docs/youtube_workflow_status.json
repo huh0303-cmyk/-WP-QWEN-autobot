@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:50:40.848693+00:00",
+  "updated_at": "2026-12-01T16:21:10.369588+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -672,11 +672,10 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY_TV_TODAY",
-      "checked_at": "2026-12-01T14:34:10.007444+00:00",
-      "stage": "production_finished",
-      "status": "blocked",
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46668037408",
-      "error_code": "production_failed_review_run"
+      "checked_at": "2026-12-01T16:21:09.058929+00:00",
+      "stage": "production_running",
+      "status": "running",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46689369102"
     }
   }
 }
