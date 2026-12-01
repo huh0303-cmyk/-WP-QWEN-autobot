@@ -2,6 +2,7 @@ name: Affiliate live rollout — existing published posts
 
 on:
   push:
+    branches: [main]
     paths:
       - "config/affiliate/initial-rollout-trigger.json"
       - "config/affiliate/wordpress-rollout-trigger.json"
@@ -91,7 +92,6 @@ jobs:
           KTECH365COM: ${{ secrets.KTECH365COM }}
           KIECAKOREAORG: ${{ secrets.KIECAKOREAORG }}
           KSAKOREAORG: ${{ secrets.KSAKOREAORG }}
-          SISKOREACOM: ${{ secrets.SISKOREACOM }}
           KIKOREACOM: ${{ secrets.KIKOREACOM }}
           KOREANEWS365COM: ${{ secrets.KOREANEWS365COM }}
           BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
