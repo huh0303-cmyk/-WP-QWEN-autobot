@@ -1542,3 +1542,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — History chooser found; app name caused confusion
 
 - Owner chose the recommendation to keep Studio permissions and requested the auth screen. Signed-in Chrome OAuth chooser contains HISTORY_TV_TODAY; SEOUL JOURNAL at the top is the application name. Selected the exact History brand 106734459301129845742; Google unverified-app warning is now displayed. No warning bypass, final consent, role change or secret write. This disproves the earlier missing-brand/permission-model inference for the observed flow. Preparing owner takeover; after consent verify exact UC ID before saving credentials and rerun audit.
+
+## 2026-12-01 KST — History and Invention OAuth restored; remaining batch active
+
+- Owner asked to authenticate every failed channel now, with exact handle-first guidance. History UCVBvZwodUF4s57KeNicxQ3w and Invention UCgNj-yS93A_fOHXXvG49fww verified/saved to existing environment; no roles changed. NASA consent hit an unresolved identity-query HttpError and saved nothing. Silent Era attempt selected Retro and was blocked without save. Retro @RETRO_USA1 / RETRO_REELS_TIMES is now selected at the Google warning; remaining core sequence Silent Era, Starbucks, Mozart, KPOP is active. Added all-language/shopping repair profiles, paired credential routing and safe API reason diagnostics; 37 relevant tests pass, one unrelated pre-existing voice-pool assertion excluded. See audit for exact processes, receipts and next actions.
