@@ -423,18 +423,20 @@
       "channel_id": "UCKvKhETLGPaRV3qfWv2bM2g",
       "display_name": "Portuguese_SOS",
       "checked_at": "2026-12-01T15:22:07.055398+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@Portuguese_SOS",
       "publication_key": "2026-12-02:language_pt",
       "upload_attempted": true,
       "video_id": "fc7D8E0q_V8",
-      "studio_url": "https://studio.youtube.com/video/fc7D8E0q_V8/edit"
+      "studio_url": "https://studio.youtube.com/video/fc7D8E0q_V8/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:22:16.221270+00:00",
+  "updated_at": "2026-12-01T15:22:28.680126+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
