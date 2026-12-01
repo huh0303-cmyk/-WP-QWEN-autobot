@@ -117,12 +117,13 @@
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "Cafe healing",
       "checked_at": "2026-12-01T13:28:10.511784+00:00",
-      "stage": "render",
+      "stage": "upload_attempted",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46656443185",
-      "publication_key": "2026-12-01:healing"
+      "publication_key": "2026-12-01:healing",
+      "upload_attempted": true
     }
   },
-  "updated_at": "2026-12-01T13:28:12.685937+00:00"
+  "updated_at": "2026-12-01T13:28:14.506466+00:00"
 }
