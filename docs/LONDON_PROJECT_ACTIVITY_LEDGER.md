@@ -1561,3 +1561,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — Prior handles corrected and saved-token recheck started
 
 - Owner requested all previous OAuth/token/incorrect mapping work be revalidated now. Exact public channel metadata verifies 22 IDs/current handles; NASA remains publicly unverified. Dated evidence and mapping live fields preserve locked UC IDs and supersede stale handles. Silent Era, Starbucks, TOPIK, English and KPOP were exact-ID verified and stored; current Japanese personal-account step is pending. Fresh stored-token audit 46665165790 and read-only calendar forensic check dispatched. Added supplementary identity checks and current-handle dashboard labels; 26 focused tests pass. Full editorial production remains unverified; no new/public upload. See audit document for timestamps and corrected handles.
+
+## 2026-12-01 KST — Fresh token recheck confirms core 9/10; three more languages restored
+
+- Core saved-token recheck 46666611745 passes nine destinations including Starbucks; NASA alone still invalid_grant. Japanese, Chinese and Vietnamese exact-ID authorizations saved; Spanish owner flow currently pending. Corrected stale forensic script (previous run only read historical row 2593) to inspect requested channel/KST date without mutation; three tests pass. Corrected forensic evidence is required before a full private editorial retry. OAuth app audience/publication status remains to be inspected for durable token lifetime; no status/role change performed.
