@@ -504,16 +504,18 @@
       "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
       "display_name": "Health Clinic USA",
       "checked_at": "2026-12-01T15:28:18.625825+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
       "handle": "@health_clinic_USA",
       "publication_key": "2026-12-02:health_usa",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "FiU6o3KbHxo",
+      "studio_url": "https://studio.youtube.com/video/FiU6o3KbHxo/edit"
     }
   },
-  "updated_at": "2026-12-01T15:28:24.008386+00:00",
+  "updated_at": "2026-12-01T15:28:27.242800+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
