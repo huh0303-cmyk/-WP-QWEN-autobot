@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "런던 발행기",
+  "version": "0.3.0",
+  "description": "한 번 클릭해 PC 실행기와 워드프레스 발행 콘솔을 엽니다.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoUft/gal5E34ld5PHOvehKvabNy9jsxdrp2ns9BtZKMEsDKx6z1qQbw75gp7/D9wE67BcidzF+NWWisZikbdn77mATRrRLyX+22Cz6nhxW0OtSLbOugg5X6PWzoyRbVijcgGzlV1hOXJ2WlZSo2soQGt2Ivfy3ySCBg9lpLv/mpf8DTUjAZ9n64KzEkJtPioEMFpHrR2fVycoYYXnZ3qq6j+Nb5CAj7NufU1JzKdxt7Nw/Y5WO8wNdc+5gOlObRzVnGBLexZnnqVg7C5jJYp5twKnd7CbbqvOqO1JpNuWVcMGtpL5eKbD6YzVorbFcFMcYvCqU8xk2k9BVyEpH2XJQIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

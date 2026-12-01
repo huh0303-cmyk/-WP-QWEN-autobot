@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "런던 딸깍 워드프레스",
+  "version": "0.1.0",
+  "description": "사이트·카테고리·키워드·이미지 수를 선택하는 직원용 워드프레스 발행기",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://control.korea365.org/*"],
+  "action": {"default_title": "딸깍 워드프레스 열기"},
+  "background": {"service_worker": "background.js"},
+  "side_panel": {"default_path": "panel.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src https://control.korea365.org"}
+}

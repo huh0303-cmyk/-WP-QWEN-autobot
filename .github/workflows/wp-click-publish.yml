@@ -1,0 +1,89 @@
+name: WP Click Staff Publisher
+run-name: "WP Click ${{ inputs.job_id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        required: true
+        type: string
+      request_json:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: wp-click-${{ inputs.job_id }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: london-project
+    timeout-minutes: 40
+    env:
+      WP_CLICK_JOB_ID: ${{ inputs.job_id }}
+      WP_CLICK_REQUEST_JSON: ${{ inputs.request_json }}
+      PIPELINE_COST_HOLD: ${{ vars.LONDON_PIPELINE_COST_HOLD }}
+      AI_TEXT_PROVIDER: auto_free
+      IMAGE_MODEL: auto_free
+      REPLICATE_API_TOKEN: ${{ vars.WP_CLICK_AI_IMAGES_ENABLED == 'true' && secrets.REPLICATE_API_TOKEN || '' }}
+      KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
+      KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
+      KOREAINVEST365COM: ${{ secrets.KOREAINVEST365COM }}
+      KIKOREACOM: ${{ secrets.KIKOREACOM }}
+      KOREAINSURANCE365COM: ${{ secrets.KOREAINSURANCE365COM }}
+      KFINANCE365COM: ${{ secrets.KFINANCE365COM }}
+      KOREATAXNLAWCOM: ${{ secrets.KOREATAXNLAWCOM }}
+      KOREACRYPTO365COM: ${{ secrets.KOREACRYPTO365COM }}
+      KREALESTATE365COM: ${{ secrets.KREALESTATE365COM }}
+      KTECH365COM: ${{ secrets.KTECH365COM }}
+      KSKIN365COM: ${{ secrets.KSKIN365COM }}
+      OLIVEYOUNGKOREACOM: ${{ secrets.OLIVEYOUNGKOREACOM }}
+      KWORLD365COM: ${{ secrets.KWORLD365COM }}
+      KTRIP365COM: ${{ secrets.KTRIP365COM }}
+      KVISA365COM: ${{ secrets.KVISA365COM }}
+      KOREAWEDDING365COM: ${{ secrets.KOREAWEDDING365COM }}
+      KSTUDY365COM: ${{ secrets.KSTUDY365COM }}
+      STUDYINKOREA365COM: ${{ secrets.STUDYINKOREA365COM }}
+      KIECAKOREAORG: ${{ secrets.KIECAKOREAORG }}
+      KSAKOREAORG: ${{ secrets.KSAKOREAORG }}
+      SISKOREACOM: ${{ secrets.SISKOREACOM }}
+      JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
+      JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
+      JOBKOREAGLOBALCOM: ${{ secrets.JOBKOREAGLOBALCOM }}
+      KOREA365ORG: ${{ secrets.KOREA365ORG }}
+      KOREANEWS365COM: ${{ secrets.KOREANEWS365COM }}
+      THESEOULJOURNALCOM: ${{ secrets.THESEOULJOURNALCOM }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install publishing dependencies
+        run: python -m pip install requests beautifulsoup4 Pillow google-genai google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
+      - name: Research topic
+        env:
+          WP_CLICK_STAGE: research
+        run: python scripts/wp_click_worker.py
+      - name: Write article
+        env:
+          WP_CLICK_STAGE: write
+        run: python scripts/wp_click_worker.py
+      - name: Prepare images
+        env:
+          WP_CLICK_STAGE: image
+        run: python scripts/wp_click_worker.py
+      - name: Publish and verify
+        env:
+          WP_CLICK_STAGE: publish
+        run: python scripts/wp_click_worker.py
+      - name: Save staff result receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp-click-${{ inputs.job_id }}
+          path: artifacts/wp-click/
+          retention-days: 90
+          if-no-files-found: warn
