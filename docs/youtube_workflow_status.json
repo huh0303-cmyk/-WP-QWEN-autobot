@@ -31,8 +31,19 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
       "error_code": "invalid_grant"
+    },
+    "mbb": {
+      "channel_key": "mbb",
+      "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
+      "display_name": "Cafe Mozart",
+      "checked_at": "2026-12-01T13:22:14.899114+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "error_code": "invalid_grant"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:13.888747+00:00"
+  "updated_at": "2026-12-01T13:22:15.496014+00:00"
 }
