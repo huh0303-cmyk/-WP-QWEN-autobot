@@ -95,12 +95,6 @@ jobs:
       TARGET_GROUP: fleet
       MODE: ${{ inputs.mode || 'audit' }}
       CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
-      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_JAPAN: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP }}
-      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_USA: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -111,8 +105,7 @@ jobs:
         if: ${{ inputs.mode == 'private_batch' }}
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
           fi
       - name: Refresh access tokens and verify exact channels
         shell: python
@@ -130,10 +123,13 @@ jobs:
               targets = [(c, 'channels') for c in load_channels()]
               targets += [(c, 'language_channels') for c in language_audit_channels()]
               targets += [(c, 'additional_channels') for c in supplementary_audit_channels()]
+              assert len(targets) == 21 and len({c.channel_id for c,s in targets}) == 21
+          elif group == 'health':
+              targets = []
               targets += [(SimpleNamespace(channel_key=k, secret_profile=p, channel_id=i, official_name=n, display_name=n), 'additional_channels') for k,p,i,n in [
                   ('health_japan','HEALTH_JAPAN','UCC_PcHMv-Uxpr00Pjw_J2Wg','Health Clinic Japan'),
                   ('health_usa','HEALTH_USA','UC91BpNSb4nUwD6jrpthK7FQ','Health Clinic USA')]]
-              assert len(targets) == 23 and len({c.channel_id for c,s in targets}) == 23
+              assert len(targets) == 2 and len({c.channel_id for c,s in targets}) == 2
           else:
               c = SimpleNamespace(channel_key='seoul_journal', secret_profile='SEOUL_JOURNAL', channel_id='UChRUdHZlXSjftAqBtdDNEWA', official_name='SEOUL JOURNAL', display_name='SEOUL JOURNAL')
               targets = [(c, 'additional_channels')]
@@ -145,6 +141,8 @@ jobs:
                   results.append(prior)
                   continue
               row = check_channel(channel, store, canary=canary, audit_section=section)
+              if canary and row.get('stage') == 'oauth' and row.get('status') == 'blocked':
+                  store.write(section, channel.channel_key, row)
               results.append(row)
           Path('artifacts').mkdir(exist_ok=True)
           Path('artifacts/fleet-' + group + '.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -182,8 +180,7 @@ jobs:
         if: ${{ inputs.mode == 'private_batch' }}
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
           fi
       - name: Refresh access tokens and verify exact channels
         shell: python
@@ -201,10 +198,13 @@ jobs:
               targets = [(c, 'channels') for c in load_channels()]
               targets += [(c, 'language_channels') for c in language_audit_channels()]
               targets += [(c, 'additional_channels') for c in supplementary_audit_channels()]
+              assert len(targets) == 21 and len({c.channel_id for c,s in targets}) == 21
+          elif group == 'health':
+              targets = []
               targets += [(SimpleNamespace(channel_key=k, secret_profile=p, channel_id=i, official_name=n, display_name=n), 'additional_channels') for k,p,i,n in [
                   ('health_japan','HEALTH_JAPAN','UCC_PcHMv-Uxpr00Pjw_J2Wg','Health Clinic Japan'),
                   ('health_usa','HEALTH_USA','UC91BpNSb4nUwD6jrpthK7FQ','Health Clinic USA')]]
-              assert len(targets) == 23 and len({c.channel_id for c,s in targets}) == 23
+              assert len(targets) == 2 and len({c.channel_id for c,s in targets}) == 2
           else:
               c = SimpleNamespace(channel_key='seoul_journal', secret_profile='SEOUL_JOURNAL', channel_id='UChRUdHZlXSjftAqBtdDNEWA', official_name='SEOUL JOURNAL', display_name='SEOUL JOURNAL')
               targets = [(c, 'additional_channels')]
@@ -216,6 +216,86 @@ jobs:
                   results.append(prior)
                   continue
               row = check_channel(channel, store, canary=canary, audit_section=section)
+              if canary and row.get('stage') == 'oauth' and row.get('status') == 'blocked':
+                  store.write(section, channel.channel_key, row)
+              results.append(row)
+          Path('artifacts').mkdir(exist_ok=True)
+          Path('artifacts/fleet-' + group + '.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+          summary = ['|Channel|Result|Reason|Video ID|', '|---|---|---|---|']
+          summary += ['|' + '|'.join(str(r.get(k, '')) for k in ('channel_key','status','error_code','video_id')) + '|' for r in results]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('\n'.join(summary))
+          print(json.dumps([{'channel_key':r['channel_key'],'status':r['status'],'error_code':r.get('error_code'),'video_id':r.get('video_id')} for r in results]))
+          raise SystemExit(0 if all(r.get('status') == 'verified' and not r.get('dashboard_error') for r in results) else 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sanitized-fleet-${{ github.job }}-${{ github.run_id }}
+          path: artifacts/fleet-*.json
+          retention-days: 30
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      GITHUB_TOKEN: ${{ github.token }}
+      TARGET_GROUP: health
+      MODE: ${{ inputs.mode || 'audit' }}
+      CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
+      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_JAPAN: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_JAPAN: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP }}
+      YOUTUBE_OAUTH_CLIENT_ID_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_HEALTH_USA: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_HEALTH_USA: ${{ secrets.HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests
+      - name: Install free renderer only for authorized private tests
+        if: ${{ inputs.mode == 'private_batch' }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }
+          fi
+      - name: Refresh access tokens and verify exact channels
+        shell: python
+        run: |
+          import datetime as dt, json, os
+          from pathlib import Path
+          from types import SimpleNamespace
+          from automation_hub.youtube_private_check import (StatusStore, check_channel, load_channels, language_audit_channels, supplementary_audit_channels)
+          store = StatusStore()
+          canary = os.environ.get('MODE', 'audit') == 'private_batch'
+          if canary and (os.environ.get('CONFIRM_PRIVATE_UPLOAD') != 'true' or os.environ.get('GITHUB_RUN_ATTEMPT', '1') != '1'):
+              raise SystemExit('Explicit private confirmation required; reruns cannot upload')
+          group = os.environ['TARGET_GROUP']
+          if group == 'fleet':
+              targets = [(c, 'channels') for c in load_channels()]
+              targets += [(c, 'language_channels') for c in language_audit_channels()]
+              targets += [(c, 'additional_channels') for c in supplementary_audit_channels()]
+              assert len(targets) == 21 and len({c.channel_id for c,s in targets}) == 21
+          elif group == 'health':
+              targets = []
+              targets += [(SimpleNamespace(channel_key=k, secret_profile=p, channel_id=i, official_name=n, display_name=n), 'additional_channels') for k,p,i,n in [
+                  ('health_japan','HEALTH_JAPAN','UCC_PcHMv-Uxpr00Pjw_J2Wg','Health Clinic Japan'),
+                  ('health_usa','HEALTH_USA','UC91BpNSb4nUwD6jrpthK7FQ','Health Clinic USA')]]
+              assert len(targets) == 2 and len({c.channel_id for c,s in targets}) == 2
+          else:
+              c = SimpleNamespace(channel_key='seoul_journal', secret_profile='SEOUL_JOURNAL', channel_id='UChRUdHZlXSjftAqBtdDNEWA', official_name='SEOUL JOURNAL', display_name='SEOUL JOURNAL')
+              targets = [(c, 'additional_channels')]
+          results = []
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+          for channel, section in targets:
+              prior = store.read()[0].get('private_checks', {}).get(channel.channel_key, {})
+              if canary and prior.get('status') == 'verified' and prior.get('privacy_status') == 'private' and prior.get('publication_key') == today + ':' + channel.channel_key:
+                  results.append(prior)
+                  continue
+              row = check_channel(channel, store, canary=canary, audit_section=section)
+              if canary and row.get('stage') == 'oauth' and row.get('status') == 'blocked':
+                  store.write(section, channel.channel_key, row)
               results.append(row)
           Path('artifacts').mkdir(exist_ok=True)
           Path('artifacts/fleet-' + group + '.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
