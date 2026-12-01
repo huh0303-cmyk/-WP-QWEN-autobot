@@ -16,7 +16,7 @@ def publisher(monkeypatch):
 def test_configured_model_is_used_and_key_is_absent_from_url(publisher, monkeypatch):
     monkeypatch.setenv('META_GEMINI_FREE_MODEL', 'configured-free-model')
     monkeypatch.setenv('GEMINI_API_KEY', 'PRIVATE_TEST_KEY')
-    post={'caption':'포장과 옵션을 확인하세요.','image_title':'구매 전 확인','image_subtitle':'옵션 체크'}
+    post={'caption':'옵션, 끝까지 확인해? 받기 전에 사이즈부터 봐.','image_title':'구매 전 확인','image_subtitle':'옵션 체크'}
     payload={'candidates':[{'content':{'parts':[{'text':json.dumps(post)}]}}]}
     response=Mock()
     response.__enter__=Mock(return_value=response)
@@ -76,3 +76,12 @@ def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monk
     assert data['posts'][0]['status']=='PREVIEW'
     assert 'PRIVATE_TEST_TOKEN' not in report.read_text(encoding='utf-8')
     assert not (tmp_path/'absent-state.json').exists()
+
+
+@pytest.mark.parametrize('caption',['옵션을 확인하세요.','오늘의 소식입니다. 감사합니다.','길'*181,'Only English caption'])
+def test_threads_rejects_formal_long_and_non_korean_narration(publisher,caption):
+    assert not publisher.caption_matches_platform(caption,'threads')
+
+
+def test_threads_short_banmal_and_polite_quoted_lesson_are_allowed(publisher):
+    assert publisher.caption_matches_platform('인사 한마디로 분위기가 달라져.\n"감사합니다"\n오늘 누구에게 전하고 싶어?','threads')

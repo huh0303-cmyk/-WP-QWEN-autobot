@@ -1,5 +1,5 @@
 """Fail-closed randomized publisher for six Instagram and six Threads accounts."""
-import hashlib,json,os,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
+import hashlib,json,os,re,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
@@ -40,6 +40,20 @@ def source_for(slot):
     if not item or item.get('reviewed') is not True or not str(item.get('source_url','')).startswith('https://') or not item.get('verified_facts'):raise RuntimeError('source-backed reviewed queue item required')
     return item
 
+def caption_matches_platform(caption,platform):
+    limit=POLICY.get('platform_style',{}).get('threads',{}).get('caption_max_chars',180) if platform=='threads' else 1700
+    if not caption or len(caption)>limit:return False
+    if platform=='threads':
+        if not re.search('[가-힣]',caption):return False
+        for line in caption.splitlines():
+            # A quoted lesson example may itself be polite. Narration must be
+            # casual; do not turn a language lesson into a formal announcement.
+            if line.lstrip().startswith(('"',"'",'“','「')):continue
+            prose=re.sub(r'[\W_]+$','',line.strip())
+            if prose.endswith(('습니다','합니다','해요','세요','이에요','예요')):return False
+    return True
+
+
 def generate(account,platform,slot,source,previous_captions=()):
     keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
                       os.environ.get('GEMINI_API_KEY_2','').strip(),
@@ -49,7 +63,7 @@ def generate(account,platform,slot,source,previous_captions=()):
         brief='Verified source URL: '+source['source_url']+'\nVerified facts: '+json.dumps(source['verified_facts'],ensure_ascii=False)
         content_rule='Use only the listed verified facts. Include the source URL. Do not add claims.'
     elif account['key'] in ('english_sos1','japanese_sos1','chinese_sos1','korean_sos1'):
-        brief='Create exactly three short practical beginner phrases in '+account['language']+'. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Keep each platform version self-contained.'
+        brief='Put exactly three short practical beginner phrases in '+account['language']+' on card_text. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Use three short blocks of three lines each, at most 15 lines and 650 characters total.'
         content_rule='Educational content only; do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
     elif account['key']=='seoul_jisoo1':
         brief='Create one concrete, useful shopping checklist in Korean about checking product sizes, options, packaging or preparing a return. Avoid generic hidden-shop exploration advice.'
@@ -57,9 +71,11 @@ def generate(account,platform,slot,source,previous_captions=()):
     else:
         brief='Create one concise neutral Korean politics/current-affairs post from the provided source brief.'
         content_rule='No unsupported claims, predictions, polling numbers or partisan insults.'
-    limit=460 if platform=='threads' else 1700
-    prompt=(f"Return strict JSON with keys caption, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
+    limit=POLICY.get('platform_style',{}).get('threads',{}).get('caption_max_chars',180) if platform=='threads' else 1700
+    style=('Threads caption: Korean casual banmal only, 2-4 very short conversational lines, one useful relatable hook and a light question, no formal yo/seumnida narration. Do not copy the full card lesson into the caption. Use at most two hashtags. ' if platform=='threads' else 'Instagram: visual-first native content with a concise supporting caption. ')
+    prompt=(f"Return strict JSON with keys caption, card_text, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
       f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title <= 24 characters; image_subtitle <= 70 characters. Original, useful, no markdown fences. "
+      +style+'card_text is the actual useful lesson/checklist printed on the image, at most 650 characters and 15 lines. '
       'Do not repeat these previous captions: '+json.dumps(list(previous_captions)[-6:],ensure_ascii=False))
     # Honor the existing configured free model. Retired hardcoded 1.5/2.0
     # models caused repeated HTTP 404 before any reservation or publication.
@@ -75,8 +91,9 @@ def generate(account,platform,slot,source,previous_captions=()):
                     raw=''.join(part.get('text','') for c in payload.get('candidates',[]) for part in c.get('content',{}).get('parts',[]))
                     post=json.loads(raw)
                     caption=str(post.get('caption','')).strip();title=str(post.get('image_title','')).strip();subtitle=str(post.get('image_subtitle','')).strip()
-                    if caption and len(caption)<=limit and not (platform=='threads' and len(caption)>500):
-                        return {'caption':caption,'image_title':title[:24],'image_subtitle':subtitle[:70],'model':m}
+                    card_text=str(post.get('card_text','')).strip() or caption
+                    if caption_matches_platform(caption,platform) and len(card_text)<=650 and len(card_text.splitlines())<=15:
+                        return {'caption':caption,'card_text':card_text,'image_title':title[:24],'image_subtitle':subtitle[:70],'model':m}
                 except urllib.error.HTTPError as e:
                     last_err='content API HTTP '+str(e.code)
                     if e.code==429:
@@ -115,7 +132,7 @@ def make_image(path,account,slot,post):
         d.text((115,270+index*80),line,font=big,fill=(255,224,105))
     for size in range(38,23,-2):
         body_font=ImageFont.truetype(font_path,size)
-        lines=wrap_card_text(post['caption'],body_font,840)
+        lines=wrap_card_text(post.get('card_text') or post['caption'],body_font,840)
         step=size+14
         if len(lines)*step<=690:break
     else:raise RuntimeError('Card text does not fit; publication blocked')
@@ -196,7 +213,7 @@ def main():
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
                 row['image_url']=f'https://raw.githubusercontent.com/{REPO}/main/{asset}'
                 assets.append(asset)
-            row['caption']=post['caption'];state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
+            row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
     if operation=='preview':
