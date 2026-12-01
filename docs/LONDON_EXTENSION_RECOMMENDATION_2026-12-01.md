@@ -7,3 +7,6 @@ Version 0.3 adds a separate least-permission nativeMessaging Chrome launcher. A 
 Observed app state: Antigravity reports insufficient AI credits; runtime is blocked. Orca already had seven bots and AGY Swarm Bridge; its swarm UI reported stalled. Existing london-publisher boss engine was changed via UI from Antigravity to Claude Sonnet 5.5, preserving history/settings and without a live model request. Configuration saved is verified; Claude connectivity and seven new specialist role wiring are NOT verified or complete. No subscription purchase, public publication or new schedule activation occurred.
 
 Target roles: boss; AdSense; keywords/categories; WordPress; Blogger; SNS Instagram/Facebook/Threads; YouTube/TikTok; quality/support. Seven specialists are a target, not an assertion that they were installed. Next: verify actual native launcher in Chrome and one authenticated AI/WordPress draft; finish specialist configuration after supported bridge settings are inspected and runtime is available.
+
+
+Update: Antigravity recovery verified. Global orchestrator changed to Gemini 4 Neon with Gemini 4 Hydrogen executor and overages disabled; fresh text-only test returned LONDON_CONNECTION_OK. Gemini quota was available despite Claude/GPT quota 0%. Earlier runtime-blocked finding is superseded for Gemini. Seven specialist setup remains outstanding.

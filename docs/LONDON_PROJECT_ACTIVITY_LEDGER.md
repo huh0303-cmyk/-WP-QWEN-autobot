@@ -1539,3 +1539,12 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Actual native launcher Chrome installation and real AI/WordPress draft remain pending. Unpacked installation requires developer mode; no store release or automatic updater exists. See LONDON_EXTENSION_RECOMMENDATION_2026-12-01.md.
 
 - Verification: 24 existing publisher tests passed; JavaScript syntax and Python compile passed; 3 native-message framing/strict-action cases passed using a mocked process (no browser launched). Isolated Windows installer completed exit 0. Default user installation started; browser extension load and end-to-end native call remain unverified. Package SHA256 6e494573a2363fdd27287b748071913f27d055227de808e560c5f397e86f0e9d.
+
+
+## 2026-12-01 KST — corrected Antigravity quota diagnosis and recovered response
+
+- Correction superseding the earlier blanket runtime-blocked claim: Models & Usage displays Google AI Pro, Gemini weekly/five-hour remaining 100%, Claude/GPT weekly remaining 0%, reset in 4 days 16 hours, additional AI credits 0. These are UI-reported amounts, not independently audited billing. The selected global orchestrator was Claude Opus 5.5 despite the main conversation showing Gemini 4 Neon; this is consistent with an exhausted hidden orchestrator route, but prior failed request internals were not traced.
+- Changed global Antigravity orchestrator from Claude Opus 5.5 to Gemini 4 Neon, retained Gemini 4 Hydrogen executor, and disabled AI credit overages. Reopened settings and verified persisted orchestrator; screenshot verified overages off. No purchase or increased access.
+- New isolated conversation London Connection Test (3d70493a-32c3-4982-ace0-853ae1409800) returned exact LONDON_CONNECTION_OK on Gemini 4 Neon. Prompt expressly prohibited tools, file reads, settings edits and publication; no tool invocation shown. Actual Antigravity text response recovered. This does not prove specialist routing or publishing.
+- Official plans https://antigravity.google/docs/plans documents Google plan-specific quotas and no BYOK/endpoint support; separate Claude/ChatGPT subscriptions must not be represented as credits automatically transferred into Antigravity.
+- Publisher follow-up: default current-user local installation completed exit 0; installed native host open message returned ok true and launched the existing console. Chrome extension itself is not yet loaded, so full Chrome-to-host end-to-end remains pending.
