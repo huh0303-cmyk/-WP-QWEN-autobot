@@ -22,6 +22,9 @@ CONTENT_SCOPE="politics"
 CANONICAL_SEOUL_JOURNAL_CHANNEL_ID="UChRUdHZlXSjftAqBtdDNEWA"
 THUMBNAIL_BENCHMARKS=ROOT/"config"/"seoul_journal_thumbnail_benchmarks.json"
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+# Wikimedia Commons API rejects spoofed generic browser UAs with HTTP 429; use a
+# policy-compliant descriptive User-Agent with contact info for all Wikimedia hosts.
+COMMONS_UA={"User-Agent":"SeoulJournalShortsBot/1.0 (https://theseouljournal.com; contact@theseouljournal.com)"}
 PRIORITY_FIGURES={
     "이재명":"Lee Jae-myung", "한동훈":"Han Dong-hoon", "김민석":"Kim Min-seok politician",
     "정청래":"Chung Chung-rae", "오세훈":"Oh Se-hoon", "추미애":"Choo Mi-ae",
@@ -57,17 +60,35 @@ def load_thumbnail_benchmark_contract():
     (OUT/"thumbnail-benchmark-receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding="utf-8")
     return receipt
 
-def get_with_retries(url, *, params=None, timeout=40, attempts=5):
+def _headers_for_url(url, headers=None):
+    if headers is not None:
+        return headers
+    host=(urlparse(str(url)).hostname or "").lower()
+    if host.endswith("wikimedia.org") or host.endswith("wikipedia.org"):
+        return COMMONS_UA
+    return UA
+
+
+def get_with_retries(url, *, params=None, headers=None, timeout=40, attempts=5):
     last=None
+    req_headers=_headers_for_url(url, headers)
     for attempt in range(attempts):
         try:
-            response=requests.get(url,params=params,headers=UA,timeout=timeout)
+            response=requests.get(url,params=params,headers=req_headers,timeout=timeout)
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
             last=exc
             if attempt+1<attempts:
-                time.sleep(2.0*(attempt+1))
+                retry_after=0.0
+                resp=getattr(exc,"response",None)
+                if resp is not None and getattr(resp,"status_code",None)==429:
+                    raw_ra=(resp.headers or {}).get("Retry-After","")
+                    try:
+                        retry_after=min(15.0, max(1.0, float(raw_ra)))
+                    except (TypeError, ValueError):
+                        retry_after=0.0
+                time.sleep(max(2.0*(attempt+1), retry_after))
     raise last
 
 
@@ -730,6 +751,83 @@ def render(headline, photo, audio, photos=None, poll_question="", poll_options=N
     return video
 
 
+def _commons_queries_for_figure(name, english):
+    """Build deduplicated Wikimedia Commons search queries (English + Korean)."""
+    base=english.strip()
+    clean_base=re.sub(r"\s+politician\s*$","",base,flags=re.IGNORECASE).strip()
+    candidates=[base, clean_base, f"{clean_base} politician", name]
+    queries=[]
+    seen=set()
+    for q in candidates:
+        key=q.strip().casefold()
+        if q.strip() and key not in seen:
+            seen.add(key)
+            queries.append(q.strip())
+    return queries
+
+
+def _title_matches_figure(title, name, english):
+    """Accept Wikimedia Commons titles matching either English name tokens or Korean name."""
+    if name and name in title:
+        return True
+    tokens=[part.lower() for part in english.split() if len(part)>3 and part.lower()!="politician"]
+    lower=title.lower()
+    if tokens and all(token in lower for token in tokens[:2]):
+        return True
+    return False
+
+
+def _download_commons_pages(pages, *, label, name, english, require_figure_match, photos, hashes, sources, limit):
+    for page in pages.values():
+        title=page.get("title","")
+        if require_figure_match and not _title_matches_figure(title, name, english):
+            continue
+        info=(page.get("imageinfo") or [{}])[0]
+        ext=info.get("extmetadata",{})
+        lower_title=title.casefold()
+        mime=info.get("mime","").casefold()
+        if any(word in lower_title for word in ("signature","logo","flag","map","diagram","coat of arms")):
+            continue
+        if not mime.startswith("image/") or mime in ("image/svg+xml","image/gif"):
+            continue
+        license_name=ext.get("LicenseShortName",{}).get("value","")
+        if not any(key in license_name.lower() for key in ("cc","public domain","pd","kogl")):
+            continue
+        image_url=info.get("thumburl") or info.get("url")
+        if not image_url:
+            continue
+        try:
+            raw=get_with_retries(image_url,headers=COMMONS_UA,timeout=20,attempts=2).content
+            im=Image.open(BytesIO(raw)).convert("RGB")
+            if min(im.size)<300:
+                continue
+            digest=hashlib.sha256(im.resize((64,64)).tobytes()).hexdigest()
+            if digest in hashes:
+                continue
+            hashes.add(digest)
+            target=OUT/f"source-photo-{len(photos):02d}.jpg"
+            im.save(target,quality=90)
+            photos.append(target)
+            sources.append({
+                "figure":label,"title":title,"description_url":info.get("descriptionurl"),
+                "license":license_name,
+                "license_url":ext.get("LicenseUrl",{}).get("value",""),
+                "artist":BeautifulSoup(ext.get("Artist",{}).get("value",""),"html.parser").get_text(" ",strip=True),
+                "credit_url":((BeautifulSoup(ext.get("Credit",{}).get("value",""),"html.parser").find("a") or {}).get("href","") if ext.get("Credit",{}).get("value") else ""),
+                "visual_description":BeautifulSoup(ext.get("ImageDescription",{}).get("value","") or ext.get("ObjectName",{}).get("value",""),"html.parser").get_text(" ",strip=True)[:500],
+                "categories":ext.get("Categories",{}).get("value","")[:500],
+                "attribution_required":ext.get("AttributionRequired",{}).get("value","").casefold()=="true",
+                "sha256":hashlib.sha256(raw).hexdigest(),
+                "usage_note":"자료사진; 현재 사건 현장 사진 아님",
+            })
+            if len(photos)>=limit:
+                break
+        except Exception as exc:
+            status=getattr(getattr(exc,"response",None),"status_code",None)
+            detail=f"{type(exc).__name__}({status})" if status else type(exc).__name__
+            log(f"Commons photo skipped for {label}: {detail}")
+
+
 def fetch_article_photos(url, lead_url, article_html, meta):
     """Fetch reusable Commons file photos of the named principal figure(s).
 
@@ -746,68 +844,49 @@ def fetch_article_photos(url, lead_url, article_html, meta):
     photos=[]; hashes=set(); sources=[]
     for name in figures:
         english=PRIORITY_FIGURES[name]
-        for query in (english,f"{english} politician"):
+        for query in _commons_queries_for_figure(name, english):
             try:
                 response=get_with_retries(api,params={
                     "action":"query","generator":"search","gsrsearch":query,"gsrnamespace":6,
                     "gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
                     "iiurlwidth":1400,"format":"json",
-                },timeout=20)
+                },headers=COMMONS_UA,timeout=20)
                 pages=response.json().get("query",{}).get("pages",{})
             except Exception as exc:
-                log(f"Commons search skipped for {name}: {type(exc).__name__}")
+                status=getattr(getattr(exc,"response",None),"status_code",None)
+                detail=f"{type(exc).__name__}({status})" if status else type(exc).__name__
+                log(f"Commons search skipped for {name} query={query!r}: {detail}")
                 continue
-            tokens=[part.lower() for part in english.split() if len(part)>3 and part.lower()!="politician"]
-            for page in pages.values():
-                title=page.get("title","")
-                if tokens and not all(token in title.lower() for token in tokens[:2]):
-                    continue
-                info=(page.get("imageinfo") or [{}])[0]
-                ext=info.get("extmetadata",{})
-                lower_title=title.casefold()
-                mime=info.get("mime","").casefold()
-                if any(word in lower_title for word in ("signature","logo","flag","map","diagram","coat of arms")):
-                    continue
-                if mime in ("image/svg+xml","image/gif"):
-                    continue
-                license_name=ext.get("LicenseShortName",{}).get("value","")
-                if not any(key in license_name.lower() for key in ("cc","public domain","pd")):
-                    continue
-                image_url=info.get("thumburl") or info.get("url")
-                if not image_url:
-                    continue
-                try:
-                    raw=get_with_retries(image_url,timeout=20,attempts=2).content
-                    im=Image.open(BytesIO(raw)).convert("RGB")
-                    if min(im.size)<300:
-                        continue
-                    digest=hashlib.sha256(im.resize((64,64)).tobytes()).hexdigest()
-                    if digest in hashes:
-                        continue
-                    hashes.add(digest)
-                    target=OUT/f"source-photo-{len(photos):02d}.jpg"
-                    im.save(target,quality=90)
-                    photos.append(target)
-                    sources.append({
-                        "figure":name,"title":title,"description_url":info.get("descriptionurl"),
-                        "license":license_name,
-                        "license_url":ext.get("LicenseUrl",{}).get("value",""),
-                        "artist":BeautifulSoup(ext.get("Artist",{}).get("value",""),"html.parser").get_text(" ",strip=True),
-                        "credit_url":((BeautifulSoup(ext.get("Credit",{}).get("value",""),"html.parser").find("a") or {}).get("href","") if ext.get("Credit",{}).get("value") else ""),
-                        "visual_description":BeautifulSoup(ext.get("ImageDescription",{}).get("value","") or ext.get("ObjectName",{}).get("value",""),"html.parser").get_text(" ",strip=True)[:500],
-                        "categories":ext.get("Categories",{}).get("value","")[:500],
-                        "attribution_required":ext.get("AttributionRequired",{}).get("value","").casefold()=="true",
-                        "sha256":hashlib.sha256(raw).hexdigest(),
-                        "usage_note":"자료사진; 현재 사건 현장 사진 아님",
-                    })
-                    if len(photos)>=8:
-                        break
-                except Exception as exc:
-                    log(f"Commons photo skipped for {name}: {type(exc).__name__}")
+            _download_commons_pages(
+                pages, label=name, name=name, english=english,
+                require_figure_match=True, photos=photos, hashes=hashes, sources=sources, limit=8,
+            )
             if len(photos)>=5:
                 break
         if len(photos)>=8:
             break
+    # Supplement with licensed National Assembly context photos only when at least
+    # one real named-figure photo was already secured, never as a 0-figure fallback.
+    if 1 <= len(photos) < 5:
+        for ctx_query in ("National Assembly of South Korea", "National Assembly Building Seoul"):
+            if len(photos)>=5:
+                break
+            try:
+                response=get_with_retries(api,params={
+                    "action":"query","generator":"search","gsrsearch":ctx_query,"gsrnamespace":6,
+                    "gsrlimit":20,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
+                    "iiurlwidth":1400,"format":"json",
+                },headers=COMMONS_UA,timeout=20)
+                pages=response.json().get("query",{}).get("pages",{})
+            except Exception as exc:
+                status=getattr(getattr(exc,"response",None),"status_code",None)
+                detail=f"{type(exc).__name__}({status})" if status else type(exc).__name__
+                log(f"Commons context search skipped query={ctx_query!r}: {detail}")
+                continue
+            _download_commons_pages(
+                pages, label=f"{figures[0]} (국회 배경)", name="", english="",
+                require_figure_match=False, photos=photos, hashes=hashes, sources=sources, limit=5,
+            )
     (OUT/"photo-sources.json").write_text(json.dumps(sources,ensure_ascii=False,indent=2),encoding="utf-8")
     meta["principal_figures"]=figures
     meta["photo_sources"]=sources
@@ -904,7 +983,9 @@ def upload_private(video,meta,source_url):
     response=None
     while response is None:
         _,response=req.next_chunk()
-    video_id=response["id"]
+    video_id=str((response or {}).get("id") or "").strip()
+    if not video_id:
+        raise RuntimeError("YouTube upload returned no video ID; refusing to claim success")
     # YouTube may initially return P0D and reject a custom thumbnail while the
     # new upload is still processing. Wait for a real duration before setting it.
     saved=[]

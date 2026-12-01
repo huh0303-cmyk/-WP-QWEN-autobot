@@ -161,12 +161,15 @@ def youtube_service():
 def ensure_not_duplicate(svc,uploads,day,category,slot):
     # YouTube API uses uploader video metadata, check all video titles for both categories today.
     rows = svc.playlistItems().list(part="snippet,contentDetails",playlistId=uploads,maxResults=30).execute().get("items",[])
+    day_compact = str(day).replace("-", "")
+    expected_tags = {f"[JOURNAL-{slot.upper()}-{day_compact}]", f"[JOURNAL-{slot.upper()}-{day}]"}
     for row in rows:
         title = row.get("snippet",{}).get("title","")
-        if f"[JOURNAL-{slot.upper()}-{day}]" in title:
+        if any(tag in title for tag in expected_tags):
             raise RuntimeError("Already uploaded this category today, refusing duplicate")
 
 def upload(video, news, category, svc, slot):
+    import time
     from googleapiclient.http import MediaFileUpload
     day = dt.datetime.now(KST).strftime("%Y%m%d")
     tag = f"[JOURNAL-{slot.upper()}-{day}]"
@@ -185,11 +188,18 @@ def upload(video, news, category, svc, slot):
     result = None
     while result is None:
         _,result=req.next_chunk()
-    video_id = result.get("id")
+    video_id = str((result or {}).get("id") or "").strip()
     if not video_id:
         raise RuntimeError("YouTube did not return a video ID")
-    # Verify on the authenticated channel, without a second upload on uncertainty.
-    check=svc.videos().list(part="snippet,status",id=video_id).execute().get("items",[])
+    # Verify on the authenticated channel with bounded eventual-consistency retries,
+    # without a second upload on uncertainty.
+    check = []
+    for attempt in range(8):
+        check = svc.videos().list(part="snippet,status",id=video_id).execute().get("items",[])
+        if len(check) == 1:
+            break
+        if attempt < 7:
+            time.sleep(2)
     if len(check)!=1 or check[0]["snippet"]["channelId"]!=CHANNEL_ID:
         raise RuntimeError("Uploaded video channel identity not confirmed, do not retry")
     actual_privacy=check[0]["status"]["privacyStatus"]

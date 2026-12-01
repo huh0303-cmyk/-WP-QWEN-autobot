@@ -16,19 +16,68 @@ ROOT = Path(__file__).resolve().parents[1]
 PAIR_PATH = ROOT / "config" / "survival_adjective_pairs.json"
 CHANNEL_PATH = ROOT / "config" / "survival_language_channels.json"
 
+SOS_SECRET_SUFFIXES: dict[str, str] = {
+    "ko": "SEOUL_TOPIK",
+    "en": "ENGLISH_SOS",
+    "ja": "JAPANESE_SOS",
+    "zh": "CHINESE_SOS",
+    "vi": "VIETNAMESE_SOS",
+    "es": "SPANISH_SOS",
+    "fr": "FRENCH_SOS",
+    "de": "GERMAN_SOS",
+    "it": "ITALIAN_SOS",
+    "pt": "PORTUGUESE_SOS",
+}
+
 
 def norm(value: str) -> str:
     value = unicodedata.normalize("NFKC", str(value or "")).casefold()
     return re.sub(r"[^\w]+", "", value, flags=re.UNICODE)
 
 
-def service_for(code: str):
-    suffix = f"LANGUAGE_{code.upper()}"
-    client_id = os.getenv(f"YOUTUBE_OAUTH_CLIENT_ID_{suffix}") or os.getenv("YOUTUBE_OAUTH_CLIENT_ID", "")
-    client_secret = os.getenv(f"YOUTUBE_OAUTH_CLIENT_SECRET_{suffix}") or os.getenv("YOUTUBE_OAUTH_CLIENT_SECRET", "")
-    refresh = os.getenv(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{suffix}", "")
+def oauth_credentials_for(code: str) -> tuple[str, str, str, str]:
+    """Resolve per-channel OAuth triplet first, then LANGUAGE_{CODE} fallback.
+
+    Generic YOUTUBE_OAUTH_REFRESH_TOKEN is never used as a fallback.
+    """
+    code_lower = code.strip().lower()
+    sos_suffix = SOS_SECRET_SUFFIXES.get(code_lower, "")
+    if sos_suffix:
+        sos_id = os.getenv(f"YOUTUBE_OAUTH_CLIENT_ID_{sos_suffix}", "").strip()
+        sos_secret = os.getenv(f"YOUTUBE_OAUTH_CLIENT_SECRET_{sos_suffix}", "").strip()
+        sos_refresh = os.getenv(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{sos_suffix}", "").strip()
+        if all((sos_id, sos_secret, sos_refresh)):
+            return sos_id, sos_secret, sos_refresh, f"YOUTUBE_OAUTH_*_{sos_suffix}"
+    suffix = f"LANGUAGE_{code_lower.upper()}"
+    client_id = (os.getenv(f"YOUTUBE_OAUTH_CLIENT_ID_{suffix}") or os.getenv("YOUTUBE_OAUTH_CLIENT_ID", "")).strip()
+    client_secret = (os.getenv(f"YOUTUBE_OAUTH_CLIENT_SECRET_{suffix}") or os.getenv("YOUTUBE_OAUTH_CLIENT_SECRET", "")).strip()
+    refresh = os.getenv(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{suffix}", "").strip()
     if not all((client_id, client_secret, refresh)):
-        raise RuntimeError(f"Missing YouTube OAuth credentials for language={code}")
+        raise RuntimeError(f"Missing YouTube OAuth credentials for language={code_lower}")
+    return client_id, client_secret, refresh, f"YOUTUBE_OAUTH_REFRESH_TOKEN_{suffix}"
+
+
+def format_oauth_reauth_hint(code: str, channel_id: str, exc: Exception) -> str | None:
+    lowered = str(exc).casefold()
+    error_code = next(
+        (key for key in ("unauthorized_client", "invalid_grant", "invalid_client") if key in lowered),
+        None,
+    )
+    if not error_code:
+        return None
+    code_lower = code.strip().lower()
+    sos_suffix = SOS_SECRET_SUFFIXES.get(code_lower, f"LANGUAGE_{code_lower.upper()}")
+    return (
+        f"OAUTH_REAUTH_REQUIRED language={code_lower} channel_id={channel_id} "
+        f"error={error_code} action=\"Re-authorize channel {channel_id} and update "
+        f"YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_{code_lower.upper()} "
+        f"(or triplet YOUTUBE_OAUTH_{{CLIENT_ID,CLIENT_SECRET,REFRESH_TOKEN}}_{sos_suffix}) "
+        f"in GitHub env youtube-channels\""
+    )
+
+
+def service_for(code: str):
+    client_id, client_secret, refresh, _ = oauth_credentials_for(code)
     credentials = Credentials(
         token=None, refresh_token=refresh,
         token_uri="https://oauth2.googleapis.com/token",
@@ -100,15 +149,35 @@ def main() -> int:
         raise RuntimeError("No reviewed adjective lessons remain in the vocabulary catalog.")
 
     used_metadata = {}
+    checked_codes = []
+    skipped_codes = {}
     for code in codes:
+        channel_id = by_code[code]["channel_id"]
         try:
             svc = service_for(code)
-            rows = channel_metadata(svc, by_code[code]["channel_id"])
+            rows = channel_metadata(svc, channel_id)
             used_metadata[code] = [norm(item) for item in rows]
+            checked_codes.append(code)
             print(f"HISTORY_CHECK_OK language={code} uploads_scanned={len(rows)}", flush=True)
         except Exception as exc:
+            hint = format_oauth_reauth_hint(code, channel_id, exc)
+            if hint:
+                print(hint, flush=True)
             print(f"HISTORY_CHECK_SKIPPED language={code} reason={exc}", flush=True)
+            skipped_codes[code] = str(exc)[:300]
             used_metadata[code] = []
+
+    if not checked_codes:
+        raise RuntimeError(
+            "History scan failed for ALL requested language channels "
+            f"({', '.join(codes)}); refusing to blindly select pair #0 and waste build minutes. "
+            "Fix OAuth secrets for at least one channel first."
+        )
+    print(
+        f"HISTORY_CHECK_SUMMARY checked={len(checked_codes)}/{len(codes)} "
+        f"ok={','.join(checked_codes)} skipped={','.join(skipped_codes) or 'none'}",
+        flush=True,
+    )
 
     for pair in catalog:
         # Search all ten channels, and keep title/description/tags from each

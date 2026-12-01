@@ -22,7 +22,13 @@ def main():
             'invalid_grant': 'Refresh token expired, revoked, or issued for another client. Re-authorize the expected YouTube channel and replace REFRESH_TOKEN.',
             'invalid_client': 'OAuth client ID or secret rejected. Verify the matching Google Cloud OAuth client credentials.',
         }.get(error, 'Inspect Google OAuth client configuration and granted YouTube scopes.')
-        raise RuntimeError(f'{profile}: OAUTH_PREFLIGHT_FAILED [{error}]. {guidance} Publishing blocked before generation.')
+        secret_name = os.environ.get('SECRET_NAME', 'REFRESH_TOKEN').strip() or 'REFRESH_TOKEN'
+        expected_hint = os.environ.get('EXPECTED_CHANNEL_ID', '').strip()
+        raise RuntimeError(
+            f'{profile}: OAUTH_PREFLIGHT_FAILED [{error}] secret={secret_name}'
+            + (f' channel_id={expected_hint}' if expected_hint else '')
+            + f'. {guidance} Publishing blocked before generation.'
+        )
     data = response.json()
     scopes = set(data.get('scope', '').split())
     allowed = {'https://www.googleapis.com/auth/youtube', 'https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'}

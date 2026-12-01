@@ -60,7 +60,10 @@ def main():
         media_body=MediaFileUpload(str(folder/"seoul-journal-short.mp4"),mimetype="video/mp4",resumable=True))
     response=None
     while response is None: _,response=request.next_chunk()
-    video_id=response["id"]; thumbnail_status="not_set"
+    video_id=str((response or {}).get("id") or "").strip()
+    if not video_id:
+        raise RuntimeError("YouTube did not return a video ID")
+    thumbnail_status="not_set"
     receipt={"video_id":video_id,"url":"https://www.youtube.com/shorts/"+video_id,
              "channel_id":CHANNEL,"source_url":meta["source_url"],"slot_marker":marker,
              "publish_at":schedule,"revision_of":revision,"uploaded_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
@@ -71,7 +74,17 @@ def main():
         thumbnail_status="api_set"
     except Exception as exc:
         thumbnail_status="not_set_"+type(exc).__name__
-    saved=yt.videos().list(part="snippet,status,contentDetails",id=video_id).execute()["items"][0]
+    import time
+    saved_items=[]
+    for attempt in range(8):
+        saved_items=yt.videos().list(part="snippet,status,contentDetails",id=video_id).execute().get("items",[])
+        if len(saved_items)==1:
+            break
+        if attempt<7:
+            time.sleep(2)
+    if len(saved_items)!=1:
+        raise RuntimeError(f"Uploaded video {video_id} not readable after bounded checks; receipt saved")
+    saved=saved_items[0]
     receipt.update({"privacy":saved["status"]["privacyStatus"],"title":saved["snippet"]["title"],
                     "duration":saved["contentDetails"].get("duration"),"thumbnail_status":thumbnail_status})
     if saved["snippet"]["channelId"]!=CHANNEL: raise RuntimeError("Readback channel mismatch")
