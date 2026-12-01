@@ -92,6 +92,62 @@ def _prepare_invention_today(service, spreadsheet_id, now) -> None:
         print(f"Warning: append invention row to Sheet failed: {exc}", flush=True)
 
 
+PLAYLIST_FALLBACK_TOPICS: dict[str, tuple[str, ...]] = {
+    "globalmusic": (
+        "Warm French & Japanese Acoustic Cafe Love Songs for a Quiet Evening",
+        "Parisian Terrace Acoustic Romance for Late Night Coffee & Reading",
+        "Soft Kyoto & Paris Cafe Chanson Melodies for Rainy Afternoon Calm",
+        "Gentle Acoustic Guitar & Piano Love Songs by the Window",
+        "Candlelit European Cafe Acoustic Ballads for Slow Evenings",
+        "Tender Sunset Romantic Cafe Playlist for Unwinding After Work",
+        "Timeless Bistro Love Songs & Soft Jazz for Peaceful Nights",
+    ),
+    "mbb": (
+        "Mozart, Bach & Beethoven Piano Masterpieces for Deep Focus and Study",
+        "Gentle Classical Piano & Chamber Sonatas by Mozart for Reading",
+        "Bach Prelude & Fugue Classics for Calm Morning Concentration",
+        "Beethoven Moonlight & Peaceful Adagios for Evening Relaxation",
+        "Vienna Study Hall Classical Piano Works by Mozart & Beethoven",
+        "Quiet Baroque & Classical Instrumental Pieces for Productive Work",
+        "Timeless Classical Solo Piano Collection for Restful Reflection",
+    ),
+    "starbucks": (
+        "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain",
+        "Morning Espresso Bar Acoustic Jazz & Smooth Coffeehouse Beats",
+        "Rainy Window Cafe Jazz & Bossa Nova for Focus and Study",
+        "Warm Roastery Acoustic Guitar & Soft Piano Coffeehouse Session",
+        "Afternoon Corner Cafe Instrumental Jazz for Reading & Writing",
+        "Evening Coffeehouse Lounge Jazz & Mellow Acoustic Melodies",
+        "Weekend Brunch Cafe Jazz Vibes & Gentle Warm Rhythm",
+    ),
+    "kpop": (
+        "Gentle Korean Acoustic Pop Ballads for a Calm Evening",
+        "Seoul Night Cafe Soft K-Pop Acoustic Guitar & Piano Playlist",
+        "Warm Korean Indie & Acoustic Pop Songs for Study and Coffee",
+        "Peaceful Rainy Day Seoul Cafe K-Acoustic Melodies",
+        "Late Night Korean Acoustic Vocals & Soft Cafe Ballads",
+        "Sunny Morning Seoul Coffeehouse K-Pop Acoustic Vibes",
+        "Dreamy Korean Acoustic Lounge Songs for Relaxing Unwind",
+    ),
+    "healing": (
+        "Peaceful Nature Ambience for Deep Sleep and Focus",
+        "Gentle Forest Rain & Calm Wind Sounds for Stress Relief",
+        "Crackling Fireplace & Quiet Night Ambience for Deep Rest",
+        "Soft Mountain Temple Bells & Dawn Birdsong for Meditation",
+        "Calm Woodland Breeze & Distant Stream for Mindful Study",
+        "Warm Cozy Cabin Rainstorm Ambience for Restful Sleep",
+        "Serene Morning Forest Birds & Soft Nature Soundscape",
+    ),
+}
+
+
+def pick_playlist_fallback_topic(channel_key: str, now: dt.datetime) -> str:
+    pool = PLAYLIST_FALLBACK_TOPICS.get(channel_key, ())
+    if not pool:
+        return f"Relaxing {channel_key} Cafe Playlist"
+    return pool[now.timetuple().tm_yday % len(pool)]
+
+
 def _claim(job: dict) -> tuple[object, str]:
     sid = os.environ["SHEET_ID"]
     service = get_sheets_service()
@@ -135,14 +191,15 @@ def _claim(job: dict) -> tuple[object, str]:
     selected, _ = selector(rows, now, enabled, 1)
     if not selected:
         knowledge_channels = ("nasa", "history", "invention", "silent_era", "retro_reels")
-        if requested in knowledge_channels or requested == "starbucks":
-            from pick_knowledge_topic import pick_topic_for_channel
+        playlist_channels = tuple(PLAYLIST_FALLBACK_TOPICS)
+        if requested in knowledge_channels or requested in playlist_channels:
             if requested in knowledge_channels:
+                from pick_knowledge_topic import pick_topic_for_channel
                 ctype, clang = "YouTube Knowledge", "en"
                 topic_text = pick_topic_for_channel(requested, now)
             else:
                 ctype, clang = "YouTube Playlist", "en"
-                topic_text = "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain"
+                topic_text = pick_playlist_fallback_topic(requested, now)
             row = {
                 "id": f"{requested.upper()}-{now:%Y%m%d}",
                 "when": now,
@@ -170,11 +227,36 @@ def _claim(job: dict) -> tuple[object, str]:
 
 
 def _playlist(env: dict[str, str], log_handle) -> str:
+    upper = env['CHANNEL_KEY'].upper()
+    for key in ('CLIENT_ID', 'CLIENT_SECRET', 'REFRESH_TOKEN'):
+        value = env.get(f'YOUTUBE_OAUTH_{key}_{upper}', '') or env.get(f'YOUTUBE_OAUTH_{key}', '')
+        if value:
+            env[f'YOUTUBE_OAUTH_{key}'] = value
+    if not env.get('YOUTUBE_OAUTH_CLIENT_ID') and env.get('GOOGLE_OAUTH_CLIENT_ID'):
+        env['YOUTUBE_OAUTH_CLIENT_ID'] = env['GOOGLE_OAUTH_CLIENT_ID']
+    if not env.get('YOUTUBE_OAUTH_CLIENT_SECRET') and env.get('GOOGLE_OAUTH_CLIENT_SECRET'):
+        env['YOUTUBE_OAUTH_CLIENT_SECRET'] = env['GOOGLE_OAUTH_CLIENT_SECRET']
+
+    # Preflight OAuth check before running expensive rendering
+    rf_token = env.get('YOUTUBE_OAUTH_REFRESH_TOKEN', '')
+    c_id = env.get('YOUTUBE_OAUTH_CLIENT_ID', '')
+    c_sec = env.get('YOUTUBE_OAUTH_CLIENT_SECRET', '')
+    if rf_token and c_id and c_sec:
+        try:
+            from google.oauth2.credentials import Credentials
+            from google.auth.transport.requests import Request
+            c = Credentials(token=None, refresh_token=rf_token, token_uri="https://oauth2.googleapis.com/token",
+                            client_id=c_id, client_secret=c_sec)
+            c.refresh(Request())
+            log_handle.write(f"[PREFLIGHT] YouTube OAuth refresh verified for {env['CHANNEL_KEY']}\n")
+            log_handle.flush()
+        except Exception as exc:
+            msg = f"PREFLIGHT_AUTH_FAILED for {env['CHANNEL_KEY']}: {exc}"
+            log_handle.write(f"[PREFLIGHT_ERROR] {msg}\n")
+            log_handle.flush()
+            raise RuntimeError(msg) from exc
+
     if env['CHANNEL_KEY'] == 'healing':
-        for key in ('CLIENT_ID', 'CLIENT_SECRET', 'REFRESH_TOKEN'):
-            value = env.get(f'YOUTUBE_OAUTH_{key}_HEALING', '')
-            if value:
-                env[f'YOUTUBE_OAUTH_{key}'] = value
         env.update(HEALING_VARIANT='sequential', ROOM_RESULT_SOURCE='artifacts/youtube_playlist_result.json')
         _run([sys.executable, 'scripts/healing_motion.py'], env, log_handle)
         return 'artifacts/youtube_playlist_result.json'
@@ -187,11 +269,35 @@ def _playlist(env: dict[str, str], log_handle) -> str:
         # CAFE_ROMANTIC uses only owner-approved music and free Pexels photos.
         # Never invoke paid Gemini image generation in this channel's playlist path.
         env.update(
-            PLAYLIST_MUSIC_SOURCE="owner_drive",
+            PLAYLIST_MUSIC_SOURCE=env.get("PLAYLIST_MUSIC_SOURCE", "owner_drive"),
             PLAYLIST_IMAGE_SOURCE="pexels_api",
             PLAYLIST_PAID_API_ENABLED="false",
             GEMINI_API_KEY="",
-            CAPTION_TEXT="French and Japanese love songs for a quiet cafe evening.",
+            CAPTION_TEXT=env.get("CAPTION_TEXT", "French and Japanese love songs for a quiet cafe evening."),
+        )
+    elif env["CHANNEL_KEY"] == "mbb":
+        env.update(
+            PLAYLIST_MUSIC_SOURCE=env.get("PLAYLIST_MUSIC_SOURCE", "owner_local"),
+            PLAYLIST_IMAGE_SOURCE="pexels_api",
+            PLAYLIST_PAID_API_ENABLED="false",
+            GEMINI_API_KEY="",
+            CAPTION_TEXT=env.get("CAPTION_TEXT", "Masterpieces by Mozart, Bach, and Beethoven for study and relaxation."),
+        )
+    elif env["CHANNEL_KEY"] == "starbucks":
+        env.update(
+            PLAYLIST_MUSIC_SOURCE=env.get("PLAYLIST_MUSIC_SOURCE", "owner_library"),
+            PLAYLIST_IMAGE_SOURCE="pexels_api",
+            PLAYLIST_PAID_API_ENABLED="false",
+            GEMINI_API_KEY="",
+            CAPTION_TEXT=env.get("CAPTION_TEXT", "Cozy coffeehouse acoustic jazz and ambient coffee vibes."),
+        )
+    elif env["CHANNEL_KEY"] == "kpop":
+        env.update(
+            PLAYLIST_MUSIC_SOURCE=env.get("PLAYLIST_MUSIC_SOURCE", "owner_library"),
+            PLAYLIST_IMAGE_SOURCE="pexels_api",
+            PLAYLIST_PAID_API_ENABLED="false",
+            GEMINI_API_KEY="",
+            CAPTION_TEXT=env.get("CAPTION_TEXT", "Gentle Korean acoustic pop songs for a peaceful evening."),
         )
     _run([sys.executable, "scripts/youtube_playlist_maker.py"], env, log_handle)
     meta = json.loads((output / "upload_meta.json").read_text(encoding="utf-8"))
@@ -199,11 +305,6 @@ def _playlist(env: dict[str, str], log_handle) -> str:
     env.update(VIDEO_DRIVE_ID=meta["video_drive_id"], THUMB_DRIVE_ID=meta.get("thumb_drive_id", ""),
                YT_TITLE=meta["title"], YT_DESCRIPTION=meta["description"], YT_TAGS=",".join(meta.get("tags") or []),
                LOCAL_VIDEO_PATH=str(output / "final.mp4"), LOCAL_THUMB_PATH=str(thumbnails[0]) if thumbnails else "")
-    upper = env["CHANNEL_KEY"].upper()
-    for key in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"):
-        channel_value = env.get(f"YOUTUBE_OAUTH_{key}_{upper}", "")
-        if channel_value:
-            env[f"YOUTUBE_OAUTH_{key}"] = channel_value
     _run([sys.executable, "scripts/youtube_calendar_result.py", "upload-start"], env, log_handle)
     _run([sys.executable, "scripts/youtube_publish_approved.py"], env, log_handle)
     return "artifacts/youtube_playlist_result.json"

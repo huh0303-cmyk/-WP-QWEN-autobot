@@ -88,10 +88,13 @@ def test_youtube_github_worker_workflow_schedules_all_five_channels():
     data = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
     on_block = data.get("on") or data.get(True)
     schedules = [s["cron"] for s in on_block["schedule"]]
-    assert len(schedules) == 5
-    # Verify the 5 expected schedules
-    expected_crons = {"15 2 * * *", "23 0 * * *", "45 4 * * *", "15 6 * * *", "30 8 * * *"}
-    assert set(schedules) == expected_crons
+    assert len(schedules) == 10
+    assert len(set(schedules)) == 10
+    # Verify the 5 expected knowledge schedules and 5 playlist schedules are all present
+    expected_knowledge_crons = {"15 2 * * *", "23 0 * * *", "45 4 * * *", "15 6 * * *", "30 8 * * *"}
+    expected_playlist_crons = {"13 1 * * *", "43 3 * * *", "19 5 * * *", "41 7 * * *", "19 9 * * *"}
+    assert expected_knowledge_crons.issubset(set(schedules))
+    assert expected_playlist_crons.issubset(set(schedules))
 
 
 def test_nasa_thumbnail_hero_frame_fallback(tmp_path, monkeypatch):

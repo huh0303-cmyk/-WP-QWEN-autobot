@@ -14,6 +14,7 @@ def test_all_ten_languages_have_exact_unique_channels_and_native_locale_voices()
     for code, profile in LANGUAGES.items():
         assert profile.voice.startswith(profile.locale + "-")
         if code == "ko":
+            assert channels[code]["upload_enabled"] is False
             assert channels[code]["channel_status"] == "VERIFIED_REGISTRY_ID"
         else:
             assert channels[code]["upload_enabled"] is True

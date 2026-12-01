@@ -95,3 +95,48 @@ def test_receipt_metadata_uses_latest_verified_social_post_and_spec(monkeypatch,
     assert row["latest_content_text_length"] == len("오늘의 한국어 표현\n예문과 설명")
     assert row["latest_text_engine"] == "Gemini 3.5 Flash Lite"
     assert row["latest_image_engine"] == "Pexels"
+
+
+def test_youtube_falls_back_to_for_handle_when_channel_id_lookup_misses(monkeypatch):
+    def fake_get_json(url, *, params=None, **kwargs):
+        if url.endswith("/youtube/v3/channels") and params and "id" in params:
+            return {"items": []}
+        if url.endswith("/youtube/v3/channels") and params and params.get("forHandle") == "@NASA_XFILES":
+            return {
+                "items": [{
+                    "id": "UCreplacement123456789012",
+                    "snippet": {"title": "NASA & Space Times", "publishedAt": "2021-02-24T00:00:00Z"},
+                    "statistics": {"subscriberCount": "12", "viewCount": "345", "videoCount": "9"},
+                    "contentDetails": {"relatedPlaylists": {}},
+                }]
+            }
+        raise AssertionError((url, params))
+
+    monkeypatch.setattr(snapshot, "get_json", fake_get_json)
+    result = snapshot.fetch_youtube([{
+        "platform": "YouTube",
+        "handle": "NASA_XFILES",
+        "url": "https://www.youtube.com/channel/UCtNLZO07Oh3UnXPI2CjOgNg",
+    }], "test-api-key")
+    row = result["youtube|nasa_xfiles"]
+    assert row["status"] == "ok"
+    assert row["subscribers"] == 12
+    assert row["resolved_channel_id"] == "UCreplacement123456789012"
+    assert "forHandle" in row["data_source"]
+
+
+def test_youtube_reports_clear_error_when_channel_id_and_handle_both_missing(monkeypatch):
+    def fake_get_json(url, *, params=None, **kwargs):
+        if url.endswith("/youtube/v3/channels"):
+            return {"items": []}
+        raise AssertionError((url, params))
+
+    monkeypatch.setattr(snapshot, "get_json", fake_get_json)
+    result = snapshot.fetch_youtube([{
+        "platform": "YouTube",
+        "handle": "NASA_XFILES",
+        "url": "https://www.youtube.com/channel/UCtNLZO07Oh3UnXPI2CjOgNg",
+    }], "test-api-key")
+    row = result["youtube|nasa_xfiles"]
+    assert row["status"] == "api_error"
+    assert "채널 삭제·정지·비공개" in row["error"]

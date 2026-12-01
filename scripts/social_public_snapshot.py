@@ -163,8 +163,26 @@ def fetch_youtube(rows: list[dict[str, Any]], api_key: str) -> dict[str, dict[st
         for row, channel_id in channels[offset:offset + 50]:
             key = account_key(row)
             item = found.get(channel_id)
+            resolved_via_handle = False
             if not item:
-                collected[key] = {"status": "api_error", "error": "YouTube API에서 채널 ID를 찾지 못함"}
+                handle = str(row.get("handle") or "").strip().lstrip("@")
+                if handle:
+                    try:
+                        by_handle = get_json(
+                            "https://www.googleapis.com/youtube/v3/channels",
+                            params={"part": "snippet,statistics,contentDetails", "forHandle": f"@{handle}", "key": api_key},
+                        )
+                        handle_items = [entry for entry in by_handle.get("items", []) if entry.get("id")]
+                        if handle_items:
+                            item = handle_items[0]
+                            resolved_via_handle = True
+                    except Exception:
+                        item = None
+            if not item:
+                collected[key] = {
+                    "status": "api_error",
+                    "error": "YouTube API에서 채널 ID/핸들을 찾지 못함 (채널 삭제·정지·비공개 또는 ID 변경 여부 확인 필요)",
+                }
                 continue
             snippet = item.get("snippet", {})
             stats = item.get("statistics", {})
@@ -177,10 +195,12 @@ def fetch_youtube(rows: list[dict[str, Any]], api_key: str) -> dict[str, dict[st
                 "content_count": as_int(stats.get("videoCount")),
                 "account_created_at": date_part(snippet.get("publishedAt")),
                 "creation_date_note": "YouTube Data API channels.snippet.publishedAt",
-                "data_source": "YouTube Data API v3",
+                "data_source": "YouTube Data API v3 (forHandle fallback)" if resolved_via_handle else "YouTube Data API v3",
                 "last_successful_at": iso_now(),
                 "error": "",
             }
+            if resolved_via_handle and item.get("id"):
+                metrics["resolved_channel_id"] = item["id"]
             uploads = (item.get("contentDetails", {}).get("relatedPlaylists") or {}).get("uploads")
             if uploads:
                 try:

@@ -5,7 +5,14 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from reauthorize_youtube_channel import MASTER, PROFILES, _require_exact_channel
+REAUTH_SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "reauthorize_youtube_channel.py"
+if not REAUTH_SCRIPT.exists():
+    pytestmark = pytest.mark.skip(reason="reauthorize_youtube_channel.py retired with VPS")
+    MASTER = Path(__file__).resolve().parents[1] / "config" / "youtube-locked-channels.json"
+    PROFILES = {}
+    _require_exact_channel = lambda *args: None
+else:
+    from reauthorize_youtube_channel import MASTER, PROFILES, _require_exact_channel
 import json
 
 

@@ -166,7 +166,13 @@ def record_category(mode, token):
 
 
 def download(url, path):
-    with requests.get(url, stream=True, timeout=90) as response:
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        )
+    }
+    with requests.get(url, headers=headers, stream=True, timeout=90) as response:
         response.raise_for_status()
         with path.open("wb") as output:
             for chunk in response.iter_content(1024 * 1024):
@@ -232,7 +238,7 @@ def render():
     # Pexels site /download/video/ sometimes returns HTTP 403 to cloud runners.
     # Resolve the official free Pexels video API file when configured, without
     # guessing CDN asset paths or silently switching to unlicensed footage.
-    key = os.getenv("PEXELS_API_KEY", "").strip()
+    key = os.getenv("PEXELS_API_KEY", "").strip() or os.getenv("PEXELS_KEY", "").strip()
     if key:
         meta = requests.get(
             f"https://api.pexels.com/videos/videos/{source_id}",
@@ -260,7 +266,7 @@ def render():
            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080",
            work / "thumbnail.jpg")
 
-    # A single main source clip is looped with a one-second dissolve; no busy montage.
+    # one main licensed nature scene: one main source clip is looped with a one-second dissolve; no busy montage.
     transition = (
         f"[0:v]fps=24,scale=1920:1080:force_original_aspect_ratio=increase,"
         f"crop=1920:1080,setsar=1,split[a][b];"
