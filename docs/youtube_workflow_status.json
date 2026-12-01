@@ -86,11 +86,11 @@
       "channel_key": "silent_era",
       "channel_id": "UCLvy6kSpC8-7o3hnSrfQ47g",
       "display_name": "SILENT_ERA_FILM",
-      "checked_at": "2026-12-01T14:15:21.959801+00:00",
+      "checked_at": "2026-12-01T14:23:05.678156+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46665165790"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46666611745"
     },
     "retro_reels": {
       "channel_key": "retro_reels",
@@ -121,7 +121,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:23:04.571865+00:00",
+  "updated_at": "2026-12-01T14:23:06.227987+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
