@@ -487,13 +487,15 @@
       "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
       "display_name": "Health_Clinic_Japan",
       "checked_at": "2026-12-01T15:27:45.782768+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
       "handle": "@Health_Clinic_Japan",
       "publication_key": "2026-12-02:health_japan",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "VnKhJ-MhJHY",
+      "studio_url": "https://studio.youtube.com/video/VnKhJ-MhJHY/edit"
     },
     "health_usa": {
       "channel_key": "health_usa",
@@ -509,7 +511,7 @@
       "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:27:50.863967+00:00",
+  "updated_at": "2026-12-01T15:27:54.674884+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
