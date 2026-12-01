@@ -67,7 +67,10 @@ def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
         server.timeout = 0.2
         flow.redirect_uri = f"http://localhost:{server.server_port}/"
-        auth_url, expected_state = flow.authorization_url(access_type="offline", prompt="consent select_account")
+        mapping = json.loads((ROOT / 'config/youtube_oauth_brand_mapping.json').read_text(encoding='utf-8'))
+        account_hint = mapping.get('channels', {}).get(channel.channel_key, {}).get('google_account', '')
+        hints = {'login_hint': account_hint} if account_hint else {}
+        auth_url, expected_state = flow.authorization_url(access_type="offline", prompt="consent select_account", **hints)
         if not webbrowser.open(auth_url):
             raise RuntimeError("owner_browser_open_failed")
         print(f"AUTH_SCREEN_READY channel={channel.channel_key} expected_id={channel.channel_id}", flush=True)

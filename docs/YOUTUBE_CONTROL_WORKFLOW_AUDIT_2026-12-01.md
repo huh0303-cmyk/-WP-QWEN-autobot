@@ -74,3 +74,10 @@ Implement an explicit private-only test path reusing channel profiles and secret
 - Google documentation/official issue explanation describes API limitations with Studio delegated permissions: https://support.google.com/youtube/answer/9481328 and https://issuetracker.google.com/issues/576738616 . This matches a plausible cause of the missing OAuth brand choice; it is a diagnosis to test, not proof that an opt-out will repair every channel. Do not change permission models globally.
 - Requested owner approval for a History-only permission-model transition because existing manager access may be affected. The exact current permissions screen is retained for review; dependent changes are paused pending that decision. No new credential was saved.
 - Hardened the local OAuth callback page to remove its one-time code/query from the visible address bar after receipt, preventing future browser-title/inventory exposure. Credentials still remain only in memory and approved GitHub Secrets stdin writes.
+
+## Permission recommendation correction — preserve Studio permissions
+
+- Owner asked what the permission transition means and which is better long term; this is not approval to change permissions. No opt-out is authorized.
+- Further official guidance recommends Studio channel permissions and says switching back to Brand Account roles requires inviting users again: https://support.google.com/youtube/answer/4628007 . https://support.google.com/youtube/answer/9367690 limits YouTube API use by invited delegates; it does not prove that the true primary owner must migrate all permissions.
+- Corrected recommendation: retain Studio permissions, verify the actual primary-owner/account-selection path first, and consider a History-only exception only if an owner-token attempt is conclusively blocked and the owner approves the precise access effects. The earlier permission-transition suggestion was premature; do not execute it from this record.
+- Added login_hint from the existing canonical owner mapping to steer reauthorization toward the recorded Google account, without changing scopes, roles, or channel IDs. The wrong-channel guard remains mandatory.
