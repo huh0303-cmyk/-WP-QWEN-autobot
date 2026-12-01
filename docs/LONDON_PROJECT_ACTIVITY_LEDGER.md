@@ -1500,3 +1500,15 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Owner reported that the English login credentials failed and that the password is not known. Stop repeated sign-in submissions; do not guess credentials, read saved passwords, or initiate a password change on the owner's behalf.
 - Official Instagram sign-in for the Threads SSO flow remains at the owner's authentication handoff with username english_sos1. No English token was issued or saved. Owner-controlled password recovery is required before this account can be completed; other accounts can continue independently when their authenticated sessions are available.
 - Remaining requested scope is unchanged: complete Threads English/Chinese/Seoul Journal registrations, then all six Instagram checks, relevant card-format real publications, and remaining Japanese/Korean test-post cleanup. Jisoo test deletion is owner-reported, not independently verified.
+
+
+## 2026-12-01 KST — Orca 보스 1 + Antigravity 전문 담당 7 저장소 설정 및 인계 문서 정합
+
+- task_id: `task_b340238cc4c3` (branch `docs/london-orca-antigravity-7-agents-20261201`)
+- 배경: Orca `london-publisher` `SOUL.md`가 참조하는 `docs/LONDON_ORCA_ANTIGRAVITY_SETUP_2026-12-01.md`와 `config/london_agents/`가 저장소 `main` 및 기존 브랜치에 존재하지 않아, 확인된 1보스 + 7전문 담당 구조와 일치하도록 정본 문서·기계판독 레지스트리·명세 파일을 생성했다.
+- 구성 정렬:
+  - 보스 1 (Orca): `london-publisher` (단일 지휘 창구, 중복 보스 생성 금지, 역할 수와 실행 프로세스 수 구분).
+  - 전문 담당 7 (Antigravity `config/london_agents/`): `london-adsense`, `london-keywords`, `london-wordpress`, `london-blogger-tistory`, `london-social`, `london-video`, `london-quality-support` (기존 `wp-publisher`, `blogger-publisher`, `social-publisher`, `youtube-knowledge`, `youtube-playlist` 실행 경로 보존).
+  - 핵심 운영 원칙 명시: 계정별 실패 격리, 요청별 중복 방지 키(타임아웃 후 기존 게시물 선조회), URL·글 ID·게시 상태·대표/본문 이미지·ALT 실물 검증 게이트, 무료 전용 비용 잠금(Gemini 4 Neon/Hydrogen, 추가 결제·자동 유료 전환 금지), GitHub 기존 스케줄 중복 구동 금지, YouTube 승인 전 비공개 정책, 동일 세션 GitHub 기록 및 비밀정보 커밋/출력 금지.
+- 생성/갱신 파일: `docs/LONDON_ORCA_ANTIGRAVITY_SETUP_2026-12-01.md`, `config/london_agents/roster.json`, `config/london_agents/london-*.md` (7종), `tests/test_london_agents_config.py`, `docs/LONDON_PROJECT_ACTIVITY_LEDGER.md`.
+- 안전: 이 정합 작업으로 실시간 공개 발행, 예약 실행, PR 병합을 수행하지 않았으며 비밀번호·토큰·세션 ID를 포함하지 않았다.
