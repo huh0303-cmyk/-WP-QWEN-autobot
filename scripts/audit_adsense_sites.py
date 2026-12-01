@@ -24,7 +24,7 @@ DOMAINS = [
     "oliveyoungkorea.com", "koreacrypto365.com", "jobinkorea365.com",
     "koreawedding365.com", "theseouljournal.com", "ktech365.com",
     "kieca-korea.org", "ki-korea.com", "ksa-korea.org", "koreataxnlaw.com",
-    "jobkoreaglobal.com", "studyinkorea365.com", "korea365.org", "sis-korea.com",
+    "jobkoreaglobal.com", "studyinkorea365.com", "korea365.org",
     "krealestate365.com", "k-health365.com",
     # 2026-09-26 런던프로젝트클로드: kskin365.com이 site_registry.py의
     # 27-site 정본 목록에는 있는데 이 감사 목록에서 빠져 있었다 — 실제로 감사된

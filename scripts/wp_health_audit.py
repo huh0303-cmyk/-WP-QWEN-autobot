@@ -13,6 +13,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "wp_health.json"
 DASH = ROOT / "docs" / "dashboard.json"
+RETIRED_WP_DOMAINS = frozenset({"ksa-korea.org", "ki-korea.com", "sis-korea.com", "theseouljournal.com"})
 HEADERS = {"User-Agent": "Korea365-ReadOnly-HealthAudit/1.0"}
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
@@ -70,9 +71,18 @@ def inspect(row):
         result["error"] = type(exc).__name__ + ": " + str(exc)[:150]
     return result
 
+def is_retired_wp(row):
+    host = (urllib.parse.urlparse(str(row.get("url") or "")).hostname or str(row.get("site") or "")).lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host in RETIRED_WP_DOMAINS
+
 def main():
     data = json.loads(DASH.read_text(encoding="utf-8"))
-    sites = {r["site"]: r for r in data.get("rows", []) if r.get("platform") == "wordpress" and r.get("url")}
+    sites = {
+        r["site"]: r for r in data.get("rows", [])
+        if r.get("platform") == "wordpress" and r.get("url") and not is_retired_wp(r)
+    }
     results = [inspect(row) for row in sites.values()]
     payload = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "method": "public_wordpress_rest_read_only", "sample": "latest_50_public_posts", "warning": "Editorial/technical heuristic, NOT Rank Math score or Site Kit analytics; unknown is never green", "sites": {r["site"]: r for r in results}}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

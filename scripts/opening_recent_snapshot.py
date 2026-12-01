@@ -136,10 +136,14 @@ def main():
     tistory=json.loads((ROOT/"config/tistory_portfolio.json").read_text(encoding="utf-8"))["sites"]
     rooms=json.loads((ROOT/"config/automation_rooms.json").read_text(encoding="utf-8"))["rooms"]
     inv=json.loads((ROOT/"config/london_social_account_inventory_2026-09-24.json").read_text(encoding="utf-8"))
+    retired_wp={"ksa-korea.org","ki-korea.com","sis-korea.com","theseouljournal.com"}
     jobs=[]
     for p in profiles:
-        u=(p.get("wordpress") or {}).get("url")
-        if u: jobs.append(("blog",u.rstrip("/"),wp_dates,u.rstrip("/")))
+        wp=p.get("wordpress") or {}
+        u=wp.get("url")
+        host=(u.split("://",1)[-1].split("/",1)[0].lower().removeprefix("www.")) if u else ""
+        if u and wp.get("enabled",True) is not False and not wp.get("retired") and host not in retired_wp:
+            jobs.append(("blog",u.rstrip("/"),wp_dates,u.rstrip("/")))
         u=(p.get("blogspot") or {}).get("url")
         if u: jobs.append(("blog",u.rstrip("/"),blogger_dates,u.rstrip("/")))
     for x in tistory:

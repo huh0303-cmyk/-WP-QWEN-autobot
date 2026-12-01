@@ -36,7 +36,7 @@ SITES = [
     ("https://k-visa365.com", "KVISA365COM"), ("https://koreawedding365.com", "KOREAWEDDING365COM"),
     ("https://kstudy365.com", "KSTUDY365COM"), ("https://studyinkorea365.com", "STUDYINKOREA365COM"),
     ("https://kieca-korea.org", "KIECAKOREAORG"), ("https://ksa-korea.org", "KSAKOREAORG"),
-    ("https://sis-korea.com", "SISKOREACOM"), ("https://jobkorea365.com", "JOBKOREA365COM"),
+    ("https://jobkorea365.com", "JOBKOREA365COM"),
     ("https://jobinkorea365.com", "JOBINKOREA365COM"), ("https://jobkoreaglobal.com", "JOBKOREAGLOBALCOM"),
     ("https://korea365.org", "KOREA365ORG"), ("https://koreanews365.com", "KOREANEWS365COM"),
     ("https://theseouljournal.com", "THESEOULJOURNALCOM"),
