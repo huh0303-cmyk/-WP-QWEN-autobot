@@ -120,13 +120,15 @@
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "CAFE HEALING",
       "checked_at": "2026-12-01T15:05:11.721641+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674747946",
       "handle": "@cafe_healing1",
       "publication_key": "2026-12-02:healing",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "hw_NuNTLVUQ",
+      "studio_url": "https://studio.youtube.com/video/hw_NuNTLVUQ/edit"
     },
     "globalmusic": {
       "channel_key": "globalmusic",
@@ -144,7 +146,7 @@
       "studio_url": "https://studio.youtube.com/video/mOIKVDNWSwk/edit"
     }
   },
-  "updated_at": "2026-12-01T15:05:23.796967+00:00",
+  "updated_at": "2026-12-01T15:05:26.021414+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
