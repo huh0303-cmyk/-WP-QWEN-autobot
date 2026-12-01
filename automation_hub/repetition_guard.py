@@ -94,7 +94,7 @@ def title_self_issues(title):
 def repetition_issues(title, body, history):
     lead = opening(clean_opening(title, body)).casefold()
     issues = list(title_self_issues(title))
-    if re.match(r'(?i)^\s*(?:how\s+(?:to|do|does|can|could|should|is|are|much|many|long|often|old)|a\s+guide\s+to)\b', plain(title)):
+    if re.match(r'(?i)^\s*(?:how\b|a\s+guide\s+to\b)', plain(title)):
         issues.append('REPETITION: How-start headline is forbidden')
     for old in history:
         old_title = old.get('title', '')
