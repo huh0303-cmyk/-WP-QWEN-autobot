@@ -27,7 +27,10 @@ class TitleRepeatGuard(unittest.TestCase):
             self.assertTrue(title_cliches(title), title)
             self.assertTrue(repetition_issues(title, "<p>Specific article body.</p>", []), title)
         self.assertEqual(title_self_issues("Dividend Tax Rules for Overseas Investors"), [])
-        self.assertEqual(title_self_issues("Korean Ramen vs Japanese Ramen"), [])
+        # Country-first detection must not silence the independent word-repeat guard.
+        issues = title_self_issues("Korean Ramen vs Japanese Ramen")
+        self.assertFalse(any("country-first opening" in issue for issue in issues))
+        self.assertTrue(any("word repeated" in issue for issue in issues))
 
     def test_generic_gerund_openings_blocked(self):
         for title in ("Understanding Korea Rental Deposits", "Navigating Health Insurance Options", "Managing Tax Obligations", "Preparing for University Applications"):
