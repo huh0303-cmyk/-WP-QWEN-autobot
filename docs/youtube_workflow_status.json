@@ -481,9 +481,22 @@
       "handle": "@rosiespicks",
       "publication_key": "2026-12-02:shopping",
       "error_code": "invalid_client"
+    },
+    "health_japan": {
+      "channel_key": "health_japan",
+      "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
+      "display_name": "Health_Clinic_Japan",
+      "checked_at": "2026-12-01T15:23:32.118736+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@Health_Clinic_Japan",
+      "publication_key": "2026-12-02:health_japan",
+      "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:23:30.799174+00:00",
+  "updated_at": "2026-12-01T15:23:32.675665+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
