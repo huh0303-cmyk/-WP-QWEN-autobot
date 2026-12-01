@@ -98,12 +98,15 @@ def public_status(site, now):
                     'inventory_source': source,
                 }
                 break
-            except (requests.RequestException, ValueError, TypeError) as exc:
+            except (requests.RequestException, OSError, ValueError, TypeError) as exc:
                 last_error = f'{source}_inventory_failed:{type(exc).__name__}'
         if result is None:
             return {'status': 'READ_ERROR', 'reason': last_error}
     else:
-        result = check(site)
+        try:
+            result = check(site)
+        except Exception as exc:
+            return {'status': 'READ_ERROR', 'reason': f'check_failed:{type(exc).__name__}'}
         if result['status'] not in {'public_post_found', 'no_public_post_in_response'}:
             return {'status': 'READ_ERROR', 'reason': result['status']}
     raw = result.get('latest_published')
@@ -323,8 +326,14 @@ def main():
     now = datetime.now(KST)
     sites = sites_for(args.platform)
     api = GitHub(os.environ['GITHUB_REPOSITORY'], os.environ['GH_DISPATCH_TOKEN'])
+    def _safe_public_status(site):
+        try:
+            return public_status(site, now)
+        except Exception as exc:
+            return {'status': 'READ_ERROR', 'reason': f'unhandled_public_status:{type(exc).__name__}'}
+
     with ThreadPoolExecutor(max_workers=8) as pool:
-        public = list(pool.map(lambda site: public_status(site, now), sites))
+        public = list(pool.map(_safe_public_status, sites))
     pairs = list(zip(sites, public))
     # Every platform gets independent per-site random slots. Public inventory is
     # checked first, so an earlier publisher is satisfied instead of duplicated.
@@ -338,7 +347,7 @@ def main():
             if slots:
                 row['slot_kst'] = slots[site['site_id']].strftime('%H:%M')
             dispatched += int(used)
-        except (requests.RequestException, ValueError, KeyError) as exc:
+        except Exception as exc:
             row = {'site_id': site['site_id'], 'url': site['url'], 'status': 'RECONCILIATION_ERROR', 'error_type': type(exc).__name__}
         rows.append(row)
     report = {'day_kst': now.date().isoformat(), 'platform': args.platform, 'target': len(sites),

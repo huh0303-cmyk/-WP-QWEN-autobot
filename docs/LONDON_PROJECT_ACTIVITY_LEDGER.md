@@ -1,5 +1,20 @@
 # 런던프로젝트 작업 원장 정책
 
+## 2026-12-01 — Track 1: 블로그스팟 PR #305 충돌 해소·하드닝 및 워드프레스 격리·품질게이트·사후검증 강화
+- task_id: `track1-blogger-pr305-wp-hardening-20261201` (Orca `task_3d88fc59cb79`)
+- 요청/원칙: 1-Boss(Orca) + 7-Specialist(Antigravity) 운영 원칙에 따라 계정·사이트별 장애 격리, 실발행 사후검증(URL·post ID·발행 상태·이미지·ALT), 엄격한 품질 게이트(빈 제목·1,500자 미만/H2=0 얇은 글·이미지/ALT 누락 차단)를 코드로 강제. 실시간 공개 발행·PR 자동 머지·시크릿 출력/커밋 금지 준수.
+- 작업 1 (Blogspot PR #305 `huh0303-cmyk/fix-blogspot25-gate-coupang`, commit `9a7bcb99`):
+  - `origin/main` 머지 충돌 해소(`scripts/publish_blogger_33_now.py`·`scripts/editorial_topic_scope.py`), 기존 PR #305 수정사항(2,500~6,000자 게이트 조화, `auto_trim_body`, 쿠팡 파트너스 푸터·공정위 고지 복구, 내부 스톡 폴백)과 `origin/main` 수정사항(`teacher_intent`, TSV 메타 제거, 필수 FAQ/출처 유지 지침)을 모두 보존.
+  - `scripts/publish_blogger_33_now.py` 하드닝: `validate_non_empty_title`로 빈 제목·공백·태그 전용 제목 및 영어 Hangul 괄호 제거 후 빈 제목 차단, 사이트별 `found` 상태 초기화·`run_image_urls` 반영·예외 격리 강화, `verify_blogger_publication`에서 공개 URL·post ID·`LIVE` 상태·제휴 푸터 제외 본문 대표 이미지·비어있지 않은 ALT 속성 검증.
+  - 검증: 로컬 `pytest` 40/40 통과(`test_blogger_gate_and_monetization_recovery.py` 외 6개 테스트 스위트), PR #305 `MERGEABLE`, GitHub Actions `test` check 통과(run `46607948084`).
+- 작업 2 (WordPress 하드닝, 신규 브랜치 `fix/wp-isolation-quality-gate-20261201`, `scripts/wp_health_audit.py` 미수정 — PR #304 유지):
+  - `scripts/wp_publish_hardening.py` 신규 모듈 및 `scripts/autopost_current.py` 연동:
+    - `validate_wp_content_quality`: `koreanews365.com`의 기존 길이 면제 우회를 제거하고 전체 워드프레스 사이트에 비어있지 않은 제목, 제휴 블록 제외 본문 1,500자 이상, H2 구조(일반 블로그 2개 이상·뉴스룸 1개 이상) 하드 게이트 적용(`WP_ACCEPT_MIN = 1500`).
+    - `run_isolated_wp_main` + `scripts/daily_publication_floor.py` 예외 격리: `jobkorea365.com`·`kstudy365.com` 등 DNS/SSL/키워드/REST 장애가 개별 사이트에 격리되어 정상 사이트의 발행·디스패치를 중단하지 않도록 보강.
+    - `verify_wp_post_publication`: 발행 성공 보고 전 공개 URL(`verify_publication`), 양수 post ID, REST `status == "publish"`, 비어있지 않은 공개 제목, 대표 이미지(`featured_media` `source_url` + 비어있지 않은 `alt_text`) 또는 본문 편집 이미지·ALT 검증 강제.
+  - `tests/test_wp_hardening_isolation_and_gates.py` 회귀 테스트 및 `.github/workflows/wp-hardening-tests.yml` CI 테스트 워크플로 추가.
+- 상태: 코드·회귀 테스트·PR CI 검증 완료(머지 및 실발행은 소유자 승인 대기, 미실행).
+
 ## 2026-11-24 — 활성 WordPress 23개 즉시 발행·공개 검증
 - task_id: `wordpress-23-publish-now-20261124-2200`
 - 요청/승인: 소유자가 2026-11-24 KST에 활성 WordPress 23개 각각 1건의 즉시 공개 발행을 명시적으로 요청했다. 기존 자동화 코드와 설정은 변경하지 않았다.
