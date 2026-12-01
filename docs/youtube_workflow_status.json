@@ -509,7 +509,7 @@
       "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:23:34.460385+00:00",
+  "updated_at": "2026-12-01T15:27:46.996213+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -644,6 +644,18 @@
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674535245",
       "handle": "@rosiespicks",
       "error_code": "invalid_client"
+    },
+    "health_japan": {
+      "channel_key": "health_japan",
+      "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
+      "display_name": "Health_Clinic_Japan",
+      "checked_at": "2026-12-01T15:27:45.782768+00:00",
+      "stage": "identity_verified",
+      "status": "verified",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
+      "handle": "@Health_Clinic_Japan",
+      "publication_key": "2026-12-02:health_japan"
     }
   },
   "production": {
