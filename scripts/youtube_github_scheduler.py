@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import sys
 from pathlib import Path
@@ -17,6 +18,23 @@ from automation_hub.youtube_registry import load_channels
 from automation_hub.youtube_github_runtime import check_cost_hold, enqueue
 from gsheets_direct import get_sheets_service
 from youtube_github_worker import process_one
+
+
+def quarantined_channels(status_path: Path, expected: dict[str, str]) -> set[str]:
+    """Exclude only exact-ID auth failures until a later successful audit replaces them."""
+    try:
+        state = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        # The worker still performs its own exact-channel preflight.
+        return set()
+    rows = state.get("channels", {}) if isinstance(state, dict) else {}
+    if not isinstance(rows, dict):
+        return set()
+    auth_errors = {"invalid_grant", "invalid_client", "unauthorized_client", "missing_credentials",
+                   "channel_identity_mismatch", "identity_scope_or_api_rejected", "upload_scope_unverified"}
+    return {key for key, row in rows.items()
+            if isinstance(row, dict) and row.get("channel_id") == expected.get(key)
+            and row.get("status") == "blocked" and row.get("error_code") in auth_errors}
 
 
 def find_due_channel(channel_filter: str = "") -> str:
@@ -42,6 +60,11 @@ def find_due_channel(channel_filter: str = "") -> str:
         if len(row) >= 7 and row[6] in {"ON", "TRUE", "1"}
     }
     enabled = set(channels) & sheet_enabled
+    isolated = quarantined_channels(ROOT / "docs/youtube_workflow_status.json",
+                                    {key: channel.channel_id for key, channel in channels.items()})
+    enabled -= isolated
+    if isolated:
+        print("OAuth-isolated channels (others remain enabled): " + ", ".join(sorted(isolated)))
     from seed_knowledge_calendar import seed
     seed(service, spreadsheet_id, enabled)
     if channel_filter:
