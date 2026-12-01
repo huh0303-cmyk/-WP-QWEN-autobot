@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "scripts/wp_publish_hardening.py"
+      - "scripts/wp_health_audit.py"
       - "scripts/autopost_current.py"
       - "scripts/daily_publication_floor.py"
       - "tests/test_wp_hardening_isolation_and_gates.py"
@@ -12,6 +13,7 @@ on:
   push:
     paths:
       - "scripts/wp_publish_hardening.py"
+      - "scripts/wp_health_audit.py"
       - "scripts/autopost_current.py"
       - "scripts/daily_publication_floor.py"
       - "tests/test_wp_hardening_isolation_and_gates.py"
@@ -31,5 +33,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip pytest requests beautifulsoup4 lxml Pillow google-api-python-client google-auth google-genai
-      - run: python -m py_compile scripts/wp_publish_hardening.py scripts/autopost_current.py scripts/daily_publication_floor.py
+      - run: python -m py_compile scripts/wp_publish_hardening.py scripts/wp_health_audit.py scripts/autopost_current.py scripts/daily_publication_floor.py
       - run: PYTHONPATH=. pytest -q tests/test_wp_hardening_isolation_and_gates.py tests/test_daily_publication_floor.py

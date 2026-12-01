@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import scripts.autopost_current as current_wp
 import scripts.autopost_mega as mega
 import scripts.daily_publication_floor as floor
+import scripts.wp_health_audit as wp_audit
 import scripts.wp_publish_hardening as wp_hard
 from automation_hub.public_verifier import PublicationVerification
 
@@ -380,3 +381,60 @@ def test_daily_publication_floor_isolates_site_dns_and_reconcile_errors(monkeypa
     assert by_id["wp_jobkorea365"] == "READ_ERROR"
     assert by_id["wp_kstudy365"] == "RECONCILIATION_ERROR"
     assert by_id["wp_khealth365"] == "DISPATCHED"
+
+
+def test_wp_health_audit_regex_fixes_whitespace_w_titles_and_template_leak(monkeypatch):
+    # L21: plain() must collapse whitespace (spaces, tabs, newlines) after stripping HTML
+    assert wp_audit.plain("<p>Hello   world\n\tfrom\r\nKorea</p>") == "Hello world from Korea"
+
+    # L47 & L56: distinct English titles containing 'w' must NOT collapse to 'w'/'ww' false duplicates,
+    # and template_leak regex must compile cleanly without re.error.
+    long_body = "<p>" + ("Substantive editorial reporting from Seoul. " * 20) + "</p>"
+    distinct_w_posts = [
+        {"id": 1, "date": "2026-12-01T09:00:00", "link": "https://example.com/1", "featured_media": 101,
+         "title": {"rendered": "Seoul Winter Transit Pass Guide"}, "content": {"rendered": long_body}},
+        {"id": 2, "date": "2026-11-30T09:00:00", "link": "https://example.com/2", "featured_media": 102,
+         "title": {"rendered": "Korea Work Visa Renewal Checklist"}, "content": {"rendered": long_body}},
+        {"id": 3, "date": "2026-11-29T09:00:00", "link": "https://example.com/3", "featured_media": 103,
+         "title": {"rendered": "Weekend Weather Advisory in Busan"}, "content": {"rendered": long_body}},
+        {"id": 4, "date": "2026-11-28T09:00:00", "link": "https://example.com/4", "featured_media": 104,
+         "title": {"rendered": "Wellness Clinic Screening Overview"}, "content": {"rendered": long_body}},
+    ]
+
+    class FakeResp:
+        def __init__(self, status_code=200, payload=None):
+            self.status_code = status_code
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+    def fake_fetch(url, params=None):
+        if "/wp-json/wp/v2/posts" in url:
+            return FakeResp(200, distinct_w_posts)
+        return FakeResp(200, {})
+
+    monkeypatch.setattr(wp_audit, "fetch", fake_fetch)
+    res_clean = wp_audit.inspect({"site": "wp_example", "url": "https://example.com"})
+    assert res_clean["status"] == "green"
+    assert res_clean["exact_duplicate_titles"] == 0
+    assert res_clean["content_flags"] == 0
+    assert "error" not in res_clean
+
+    # Genuine punctuation-variant duplicates and template leaks must still be detected as red
+    bad_posts = [
+        {"id": 10, "date": "2026-12-01T09:00:00", "link": "https://example.com/10", "featured_media": 201,
+         "title": {"rendered": "Korea Work Visa: Renewal Steps"}, "content": {"rendered": long_body}},
+        {"id": 11, "date": "2026-11-30T09:00:00", "link": "https://example.com/11", "featured_media": 202,
+         "title": {"rendered": "Korea Work Visa - Renewal Steps!"}, "content": {"rendered": long_body + "<p>[Image Prompt: Seoul street]</p>"}},
+    ]
+    monkeypatch.setattr(
+        wp_audit,
+        "fetch",
+        lambda url, params=None: FakeResp(200, bad_posts) if "/wp-json/wp/v2/posts" in url else FakeResp(200, {}),
+    )
+    res_bad = wp_audit.inspect({"site": "wp_example", "url": "https://example.com"})
+    assert res_bad["status"] == "red"
+    assert res_bad["exact_duplicate_titles"] == 1
+    assert res_bad["content_flags"] == 1
+
