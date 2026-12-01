@@ -121,7 +121,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:37:27.198472+00:00",
+  "updated_at": "2026-12-01T14:37:29.069466+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -171,11 +171,11 @@
       "channel_key": "language_fr",
       "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
       "display_name": "French_SOS",
-      "checked_at": "2026-12-01T14:30:39.918105+00:00",
+      "checked_at": "2026-12-01T14:37:28.308092+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46668127914",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46669414748",
       "handle": "@french_sos"
     },
     "language_de": {
