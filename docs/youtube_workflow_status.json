@@ -10,8 +10,18 @@
       "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025"
+    },
+    "healing": {
+      "channel_key": "healing",
+      "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
+      "display_name": "Cafe healing",
+      "checked_at": "2026-12-01T13:22:11.678544+00:00",
+      "stage": "identity_verified",
+      "status": "verified",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:10.655857+00:00"
+  "updated_at": "2026-12-01T13:22:12.351615+00:00"
 }
