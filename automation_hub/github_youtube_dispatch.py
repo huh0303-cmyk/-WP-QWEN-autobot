@@ -11,7 +11,7 @@ REPOSITORY = "huh0303-cmyk/-WP-QWEN-autobot"
 WORKFLOW = "youtube-github-worker.yml"
 
 
-def dispatch_youtube_job(channel_key: str) -> dict:
+def dispatch_youtube_job(channel_key: str, label: str = "", state_group: str = "", run_now: bool = True) -> dict:
     channel_key = str(channel_key or "").strip().lower()
     allowed = {
         "globalmusic", "healing", "starbucks", "mbb", "kpop",
@@ -39,13 +39,12 @@ def dispatch_youtube_job(channel_key: str) -> dict:
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
         },
-        json={"ref": ref, "inputs": ({"confirm_private_upload": "true"} if channel_key == "history" else {"channel": channel_key, "confirm_publication": "true"})},
+        json={"ref": ref, "inputs": ({"confirm_private_upload": "true"} if channel_key == "history" else {"channel": channel_key, "confirm_publication": "true", "upload_privacy": "private"})},
         timeout=30,
     )
     if response.status_code != 204:
         # Do not expose response headers or credential values in errors.
-        detail = (response.text or "")[:300]
-        raise RuntimeError(f"GitHub Actions dispatch failed (HTTP {response.status_code}): {detail}")
+        raise RuntimeError(f"GitHub Actions dispatch failed (HTTP {response.status_code})")
     return {
         "job_id": f"gh-dispatch-{channel_key}-{int(time.time())}",
         "channel_key": channel_key,

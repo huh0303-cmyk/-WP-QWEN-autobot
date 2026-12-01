@@ -16,3 +16,13 @@
 ## Next actions
 
 Implement an explicit private-only test path reusing channel profiles and secrets, verify OAuth and locked identity before rendering, preserve ambiguous upload evidence, publish sanitized workflow state to the existing Pages dashboard, run focused failure-path tests and live private canary. Record live results separately from code completion.
+
+## Repair checkpoint and live OAuth evidence
+
+- Existing read-only audit run `46654482747`: GLOBALMUSIC and HEALING passed; NASA_SPACE_TIMES, KPOP, RETRO_REELS_TIMES, STARBUCKS, MBB, INVENTION_TIMES, SILENT_ERA_TIMES, HISTORY_TODAY_TIMES all returned `invalid_grant`. These eight need exact-channel reauthorization; do not bypass or substitute another channel token.
+- Latest History failure artifact identifies malformed generated JSON (`JSONDecodeError: Expecting comma delimiter`) in the archive production path, before upload. This is separate from current OAuth failure.
+- Implemented a private diagnostic flow with original four-second color bars and silence, locked channel verification, explicit confirmation, a durable pre-upload marker, preserved video ID and post-upload exact-channel/private/processing verification. Ambiguous attempts block future uploads, including across dates. It reuses existing environment secrets; no paid generation APIs.
+- Manual production workflow now defaults to private. Dashboard dispatch explicitly requests private and accepts existing caller signatures. Exact identity check now precedes calendar claim and render. Unpersisted fallback/missing calendar rows no longer bypass duplicate protection. Worker dashboard inserts missing job records. Existing approved scheduled-public policy is unchanged; none was dispatched in this session.
+- Added a Pages status panel and sanitized durable per-channel status. Credential/request/session-URL data is never written to the dashboard.
+- Local focused verification: 40 tests passed; JavaScript syntax, workflow YAML parse and diff checks passed. Live diagnostic and production/editorial rendering remain unverified at this checkpoint.
+- Owner confirmed availability to complete Google account selection/login when a reauthorization screen is prepared.

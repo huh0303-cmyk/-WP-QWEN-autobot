@@ -25,6 +25,12 @@ on:
         required: true
         type: boolean
         default: false
+      upload_privacy:
+        description: Private by default; public requires existing content approval
+        required: true
+        type: choice
+        default: private
+        options: [private, public]
 
 permissions:
   contents: read
@@ -47,6 +53,7 @@ jobs:
     timeout-minutes: 180
     env:
       PYTHONUNBUFFERED: "1"
+      YOUTUBE_PRIVATE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_privacy != 'public' && '1' || '0' }}
       YOUTUBE_COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
       FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

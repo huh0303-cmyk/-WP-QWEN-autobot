@@ -41,8 +41,7 @@ def main():
     service = get_sheets_service()
     rows = [r for r in read_calendar(service, sid) if r["id"] == schedule_id]
     if not rows:
-        print(f"CALENDAR_BYPASS: Schedule {schedule_id} is an ad-hoc/fallback execution; skipping Sheets update.", flush=True)
-        return
+        raise RuntimeError("Calendar row missing; refusing untracked generation/upload")
     row = rows[0]
     marker = f"[yt-calendar:{schedule_id}:{token}]"
     run_id = os.environ.get("GITHUB_RUN_ID")
@@ -72,7 +71,7 @@ def main():
     url, error = private_result(args.result, channel)
     status = expected_status if url else "실패"
     run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}"
-    notes = row["notes"] + f"\n{run_url}\n" + (error or "채널 ID 및 공개 상태 검증 완료; 업로드 즉시 공개")
+    notes = row["notes"] + f"\n{run_url}\n" + (error or f"채널 ID 및 {upload_privacy_status()} 상태 검증 완료")
     update_row(service, sid, row, status, url, notes)
     service.spreadsheets().values().append(spreadsheetId=sid, range="'자동화_유튜브실행'!A:I",
         valueInputOption="RAW", insertDataOption="INSERT_ROWS", body={"values": [[

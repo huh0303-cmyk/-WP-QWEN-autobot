@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from automation_hub.youtube_calendar import KST, READY, TAB, read_calendar, select_due, select_next_ready, update_row
 from automation_hub.youtube_registry import load_channels
+from automation_hub.youtube_private_check import authenticate
+from automation_hub.youtube_release import upload_privacy_status
 from automation_hub.youtube_github_runtime import enqueue, queue_root, cost_hold_active, check_cost_hold
 from gsheets_direct import get_sheets_service
 
@@ -38,10 +40,14 @@ def _update_dashboard(job: dict, status: str, conclusion=None, reason="") -> Non
         state = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         state = {"status": "polling", "started_at": None, "finished_at": None, "items": []}
-    for item in state.get("items", []):
+    items = state.setdefault("items", [])
+    for item in items:
         if item.get("job_id") == job["job_id"]:
             item.update(status=status, conclusion=conclusion, reason=reason)
             break
+    else:
+        items.append({"job_id": job["job_id"], "platform": "youtube", "site_id": job.get("channel_key", ""),
+                      "status": status, "conclusion": conclusion, "reason": reason})
     items = state.get("items", [])
     if items and all(item.get("status") == "done" for item in items):
         state.update(status="done", finished_at=dt.datetime.now(dt.timezone.utc).isoformat())
@@ -134,33 +140,6 @@ def _claim(job: dict) -> tuple[object, str]:
     ]
     selected, _ = selector(rows, now, enabled, 1)
     if not selected:
-        if requested in ("invention", "silent_era", "retro_reels", "starbucks", "history"):
-            fallbacks = {
-                "invention": ("YouTube Knowledge", "en", "The Printing Press: The Machine That Ignited the Modern Mind"),
-                "silent_era": ("YouTube Knowledge", "en", "The Dawn of Cinema: Early Silent Film Pioneers and Masterpieces"),
-                "retro_reels": ("YouTube Knowledge", "en", "American Life in the 1970s: The Golden Age of Road Trips and Diners"),
-                "starbucks": ("YouTube Playlist", "en", "Cozy Autumn Coffeehouse Vibes with Warm Jazz and Rain"),
-                "history": ("YouTube Knowledge", "en", f"Today in World History: {now.strftime('%B %d')} Discoveries"),
-            }
-            if requested == "invention":
-                from pick_knowledge_topic import invention_today
-                inv_topic = invention_today(now)
-            else:
-                inv_topic = fallbacks[requested][2]
-            ctype, clang = fallbacks[requested][0], fallbacks[requested][1]
-            row = {
-                "id": f"{requested.upper()}-{now:%Y%m%d}",
-                "when": now,
-                "type": ctype,
-                "key": requested,
-                "language": clang,
-                "topic": inv_topic,
-                "status": READY,
-                "url": "",
-                "notes": "Operator GitHub Actions instant production fallback",
-            }
-            token = uuid.uuid4().hex
-            return row, token
         raise RuntimeError(
             f"CALENDAR_NOT_READY: No eligible calendar row for {requested or 'current due channels'}. "
             "Create/enable a channel calendar entry with a unique topic, valid date, "
@@ -169,8 +148,8 @@ def _claim(job: dict) -> tuple[object, str]:
     row = selected[0]
     token = uuid.uuid4().hex
     marker = f"[yt-calendar:{row['id']}:{token}]"
-    note = "운영자 GitHub Actions 즉시 제작·공개 요청" if job.get("run_now") else "GitHub Actions 예약 제작·즉시 공개 요청"
-    update_row(service, sid, row, "자료수집", "", row["notes"] + f"\n{marker} {note}; 업로드 상태 PUBLIC")
+    note = "운영자 GitHub Actions 제작 요청" if job.get("run_now") else "GitHub Actions 예약 제작 요청"
+    update_row(service, sid, row, "자료수집", "", row["notes"] + f"\n{marker} {note}; 업로드 상태 {upload_privacy_status().upper()}")
     return row, token
 
 
@@ -291,6 +270,8 @@ def run_job(job: dict) -> None:
     result_path = ""
     claimed = False
     try:
+        requested = next(c for c in load_channels() if c.channel_key == job.get("channel_key"))
+        authenticate(requested)  # Verify exact OAuth destination before claims or rendering.
         row, token = _claim(job)
         channel = next(c for c in load_channels() if c.channel_key == row["key"])
         env.update(CHANNEL_KEY=row["key"], TOPIC=row["topic"], LANGUAGE=row.get("language", ""),
