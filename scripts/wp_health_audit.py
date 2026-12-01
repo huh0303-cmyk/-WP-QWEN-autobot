@@ -53,7 +53,7 @@ def inspect(row):
             else: no_image += 1
             body = plain(p.get("content", {}).get("rendered", ""))
             if len(body) < 450: issues.append("short_article")
-            if re.search(r"\\[Image Prompt:|<3-6 word|as an ai language model", body, re.I): issues.append("template_leak")
+            if re.search(r"\[Image Prompt:|<3-6 word|as an ai language model", body, re.I): issues.append("template_leak")
         result["exact_duplicate_titles"] = sum(v - 1 for v in title_seen.values() if v > 1)
         result["reused_featured_media"] = sum(v - 1 for v in image_seen.values() if v > 1)
         result["missing_featured_media"] = no_image
