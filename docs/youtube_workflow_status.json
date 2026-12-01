@@ -494,9 +494,22 @@
       "handle": "@Health_Clinic_Japan",
       "publication_key": "2026-12-02:health_japan",
       "error_code": "unauthorized_client"
+    },
+    "health_usa": {
+      "channel_key": "health_usa",
+      "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
+      "display_name": "Health Clinic USA",
+      "checked_at": "2026-12-01T15:23:33.873020+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@health_clinic_USA",
+      "publication_key": "2026-12-02:health_usa",
+      "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:23:32.675665+00:00",
+  "updated_at": "2026-12-01T15:23:34.460385+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
