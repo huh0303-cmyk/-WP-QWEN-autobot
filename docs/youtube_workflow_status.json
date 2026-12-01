@@ -366,9 +366,21 @@
       "studio_url": "https://studio.youtube.com/video/XF2JupKToDk/edit",
       "privacy_status": "private",
       "processing_status": "succeeded"
+    },
+    "language_fr": {
+      "channel_key": "language_fr",
+      "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
+      "display_name": "French_SOS",
+      "checked_at": "2026-12-01T15:20:22.776273+00:00",
+      "stage": "render",
+      "status": "running",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "handle": "@french_sos",
+      "publication_key": "2026-12-02:language_fr"
     }
   },
-  "updated_at": "2026-12-01T15:20:23.625304+00:00",
+  "updated_at": "2026-12-01T15:20:25.405977+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
