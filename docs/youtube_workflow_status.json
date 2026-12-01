@@ -457,16 +457,18 @@
       "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
       "display_name": "Japanese_SOS",
       "checked_at": "2026-12-01T15:22:57.452038+00:00",
-      "stage": "upload_attempted",
+      "stage": "uploaded_private",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@japanese_sos",
       "publication_key": "2026-12-02:ja",
-      "upload_attempted": true
+      "upload_attempted": true,
+      "video_id": "kiLghOe67VE",
+      "studio_url": "https://studio.youtube.com/video/kiLghOe67VE/edit"
     }
   },
-  "updated_at": "2026-12-01T15:23:03.037648+00:00",
+  "updated_at": "2026-12-01T15:23:06.009574+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
