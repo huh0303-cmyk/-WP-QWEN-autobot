@@ -74,12 +74,13 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY._TV2",
-      "checked_at": "2026-12-01T15:03:34.858346+00:00",
+      "checked_at": "2026-12-01T15:05:48.196433+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674458139",
-      "handle": "@HISTORY_TV2"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674830734",
+      "handle": "@HISTORY_TV2",
+      "publication_key": "2026-12-02:history"
     },
     "invention": {
       "channel_key": "invention",
@@ -163,7 +164,7 @@
       "publication_key": "2026-12-02:kpop"
     }
   },
-  "updated_at": "2026-12-01T15:05:48.169790+00:00",
+  "updated_at": "2026-12-01T15:05:50.447423+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
