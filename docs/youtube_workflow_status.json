@@ -338,18 +338,20 @@
       "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
       "display_name": "Vietnamese_SOS",
       "checked_at": "2026-12-01T15:19:22.641642+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@Vietnamese_SOS",
       "publication_key": "2026-12-02:language_vi",
       "upload_attempted": true,
       "video_id": "8LfbrqLMELw",
-      "studio_url": "https://studio.youtube.com/video/8LfbrqLMELw/edit"
+      "studio_url": "https://studio.youtube.com/video/8LfbrqLMELw/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:19:30.147097+00:00",
+  "updated_at": "2026-12-01T15:19:48.466135+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
