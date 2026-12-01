@@ -1,5 +1,28 @@
 # YouTube persistent connections
 
+## Owner clarification — 2026-12-02 KST
+
+These are three separate destinations, never interchangeable:
+
+| Owner channel name | Editorial purpose | Exact channel ID | Credential destination |
+| --- | --- | --- | --- |
+| Nasa_Space / NASA_XFILES | Space knowledge | UCtNLZO07Oh3UnXPI2CjOgNg | YOUTUBE_OAUTH_{CLIENT_ID,CLIENT_SECRET,REFRESH_TOKEN}_NASA_SPACE_TIMES |
+| seoul_jisoo1 / Seoul_Jisoo1 | Shopping | UCAizx0tPkRSol8sIhanN_QQ | YOUTUBE_OAUTH_{CLIENT_ID,CLIENT_SECRET,REFRESH_TOKEN}_SHOPPING_SEOUL_JISOO1 |
+| Seoul_Journal1 / 서울저널 | Politics and current affairs | UChRUdHZlXSjftAqBtdDNEWA (prior authenticated API observation, December 1) | Existing SEOUL_JOURNAL_YOUTUBE_* credentials; preserve |
+
+The Google OAuth application's display name `SEOUL JOURNAL` does not identify
+the destination channel. The current recovery targets only NASA and shopping;
+it must never replace Journal credentials or change channel IDs based on app name.
+Require a working refresh token and an exact singleton `channels.list(mine=true)`
+ID match before writing the matching dedicated triplet in `youtube-channels`.
+
+Current December 2 checkpoint: loopback server restored on port 8085; NASA brand
+selected, owner review of Google's unverified-app warning pending. NASA and
+shopping are not yet verified/saved by this recovery session. Secret metadata
+before recovery: NASA triplet last updated November 12; shopping CLIENT_ID
+December 1 and REFRESH_TOKEN September 30, with no dedicated CLIENT_SECRET.
+These timestamps are metadata, not proof that existing credentials work.
+
 Verified 2026-09-24 KST. Reuse stored connections; do not ask the user to authorize again unless an actual revocation or new scope requires it.
 
 ## Verified coverage

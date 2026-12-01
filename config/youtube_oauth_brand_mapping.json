@@ -205,6 +205,8 @@
     "nasa": {
       "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
       "display_name": "NASA_XFILES",
+      "editorial_scope": "Space and astronomy knowledge; owner calls this Nasa_Space. Distinct from Seoul_Journal1 and Seoul_Jisoo1.",
+      "credential_profile": "NASA_SPACE_TIMES",
       "oauth_brand_name": "NASA_XFILES",
       "prior_oauth_brand_name": "K-RELAX",
       "brand_profile_name_verified": "live_google_brand_list_2026-10-01",
@@ -266,6 +268,8 @@
     "shopping": {
       "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
       "display_name": "Seoul_Jisoo1",
+      "editorial_scope": "Shopping. Distinct from political/current-affairs Seoul_Journal1 and space-knowledge NASA_XFILES.",
+      "credential_profile": "SHOPPING_SEOUL_JISOO1",
       "oauth_brand_name": "Seoul_Jisoo1",
       "prior_oauth_brand_name": "K-ENTER",
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
