@@ -97,8 +97,19 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
       "error_code": "invalid_grant"
+    },
+    "retro_reels": {
+      "channel_key": "retro_reels",
+      "channel_id": "UCwh49EokdWFJqYFE_zA6XDQ",
+      "display_name": "RETRO_USA1",
+      "checked_at": "2026-12-01T13:22:26.147948+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "error_code": "invalid_grant"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:25.138648+00:00"
+  "updated_at": "2026-12-01T13:22:26.799638+00:00"
 }
