@@ -19,19 +19,82 @@ from survival_adjective_short import LANGUAGES, channel_map
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "artifacts" / "youtube" / "language-adjectives"
 
+# Per-channel OAuth secret suffix aliases stored in the `youtube-channels`
+# GitHub environment (migrated 2026-11-12 with dedicated per-channel OAuth
+# client IDs/secrets alongside legacy LANGUAGE_{CODE} refresh tokens).
+SOS_SECRET_SUFFIXES: dict[str, str] = {
+    "ko": "SEOUL_TOPIK",
+    "en": "ENGLISH_SOS",
+    "ja": "JAPANESE_SOS",
+    "zh": "CHINESE_SOS",
+    "vi": "VIETNAMESE_SOS",
+    "es": "SPANISH_SOS",
+    "fr": "FRENCH_SOS",
+    "de": "GERMAN_SOS",
+    "it": "ITALIAN_SOS",
+    "pt": "PORTUGUESE_SOS",
+}
+
 
 def env_for(code: str, name: str) -> str:
-    suffix = f"LANGUAGE_{code.upper()}"
+    code_lower = code.strip().lower()
+    suffix = f"LANGUAGE_{code_lower.upper()}"
+    sos_suffix = SOS_SECRET_SUFFIXES.get(code_lower, "")
+    # Prefer a complete per-channel SOS/TOPIK triplet when all three secrets are
+    # configured so a rotated environment-level shared CLIENT_ID never breaks
+    # channels that already have dedicated credentials.
+    if sos_suffix:
+        triplet = (
+            os.environ.get(f"YOUTUBE_OAUTH_CLIENT_ID_{sos_suffix}", "").strip(),
+            os.environ.get(f"YOUTUBE_OAUTH_CLIENT_SECRET_{sos_suffix}", "").strip(),
+            os.environ.get(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{sos_suffix}", "").strip(),
+        )
+        if all(triplet):
+            return os.environ[f"YOUTUBE_OAUTH_{name}_{sos_suffix}"].strip()
     # Refresh tokens must be language-specific. The OAuth application client ID
     # and secret are shared safely; exact channel identity is verified separately.
-    value = os.environ.get(f"YOUTUBE_OAUTH_{name}_{suffix}")
+    value = os.environ.get(f"YOUTUBE_OAUTH_{name}_{suffix}", "").strip()
     # Existing channel secrets store the shared OAuth client ID/secret once;
     # refresh tokens remain strictly language-specific to prevent wrong-channel auth.
     if not value and name in {"CLIENT_ID", "CLIENT_SECRET"}:
-        value = os.environ.get(f"YOUTUBE_OAUTH_{name}")
+        value = os.environ.get(f"YOUTUBE_OAUTH_{name}", "").strip()
     if not value:
         raise RuntimeError(f"Missing YOUTUBE_OAUTH_{name}_{suffix}")
     return value
+
+
+def oauth_credential_source(code: str) -> str:
+    code_lower = code.strip().lower()
+    sos_suffix = SOS_SECRET_SUFFIXES.get(code_lower, "")
+    if sos_suffix and all(
+        os.environ.get(f"YOUTUBE_OAUTH_{part}_{sos_suffix}", "").strip()
+        for part in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN")
+    ):
+        return f"YOUTUBE_OAUTH_*_{sos_suffix}"
+    return f"YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_{code_lower.upper()}"
+
+
+def format_oauth_reauth_hint(code: str, channel_id: str, exc: Exception) -> str | None:
+    """Return a crisp 1-line owner re-auth hint when a refresh grant fails."""
+    text = str(exc)
+    lowered = text.casefold()
+    error_code = next(
+        (key for key in ("unauthorized_client", "invalid_grant", "invalid_client") if key in lowered),
+        None,
+    )
+    if not error_code:
+        return None
+    code_lower = code.strip().lower()
+    sos_suffix = SOS_SECRET_SUFFIXES.get(code_lower, f"LANGUAGE_{code_lower.upper()}")
+    source = oauth_credential_source(code_lower)
+    return (
+        f"OAUTH_REAUTH_REQUIRED language={code_lower} channel_id={channel_id} "
+        f"error={error_code} secret={source} "
+        f"action=\"Re-authorize channel {channel_id} with the active OAuth client and update "
+        f"YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_{code_lower.upper()} "
+        f"(or dedicated triplet YOUTUBE_OAUTH_{{CLIENT_ID,CLIENT_SECRET,REFRESH_TOKEN}}_{sos_suffix}) "
+        f"in GitHub env youtube-channels\""
+    )
 
 
 def youtube_service(code: str):
@@ -292,7 +355,9 @@ def publish_one(manifest_path: Path, privacy: str, publish_at: str | None = None
     response = None
     while response is None:
         _, response = request.next_chunk()
-    video_id = response["id"]
+    video_id = str((response or {}).get("id") or "").strip()
+    if not video_id:
+        raise RuntimeError(f"YouTube upload returned no video ID for {code}; refusing to claim success")
     video = wait_for_verified_video(service, video_id, expected_channel, privacy, publish_at)
     receipt = {
         "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -338,17 +403,29 @@ def main() -> int:
         replace_map[codes[0]] = args.replace_video_id
     receipts = []
     failures = []
+    registry = channel_map()
     for code in codes:
-        print(f"PUBLISH {code}", flush=True)
+        print(f"PUBLISH {code} auth_source={oauth_credential_source(code)}", flush=True)
         try:
             receipt = publish_one(root / code / "manifest.json", args.privacy, args.publish_at)
             receipts.append(receipt)
-            print(f"PUBLISH_OK {code} video_id={receipt.get('video_id', '')}", flush=True)
+            print(f"PUBLISH_OK {code} video_id={receipt.get('video_id', '')} url={receipt.get('url', '')}", flush=True)
         except Exception as exc:
             # Fail closed for this language only. Duplicate detection and channel-ID
             # checks remain intact, but one channel must not prevent the other nine
             # independent channels from being processed.
-            failure = {"language_code": code, "error_type": type(exc).__name__, "error": str(exc)[:1200]}
+            channel_id = registry.get(code, {}).get("channel_id", "unknown")
+            reauth_hint = format_oauth_reauth_hint(code, channel_id, exc)
+            failure = {
+                "language_code": code,
+                "channel_id": channel_id,
+                "auth_source": oauth_credential_source(code),
+                "error_type": type(exc).__name__,
+                "error": str(exc)[:1200],
+            }
+            if reauth_hint:
+                failure["reauth_hint"] = reauth_hint
+                print(reauth_hint, flush=True)
             failures.append(failure)
             print(f"PUBLISH_FAILED {code}: {type(exc).__name__}: {str(exc)[:500]}", flush=True)
 

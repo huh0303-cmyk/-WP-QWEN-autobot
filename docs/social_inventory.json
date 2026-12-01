@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-15",
-  "basis": "Live public profile verification on 2026-11-15. English_SOS canonical brand. YouTube actual @english_sos_sic; Instagram and Threads actual @english_pick1, public display english_pick pending rename. Publishing credentials unchanged and write scopes not inferred. English_SOS YouTube and English Pick One Instagram/Threads are separate accounts; do not merge identities or credentials.",
+  "basis": "Live public profile verification on 2026-11-15 (YouTube English_SOS canonical channel ID UCrjkKWMHzAAvpLIFgHnwcWg and @english_sos1/@english_sos_sic resolution re-verified on 2026-12-01). English_SOS canonical brand. YouTube canonical handle @english_sos1 (@english_sos_sic redirects to the same channel UCrjkKWMHzAAvpLIFgHnwcWg); Instagram and Threads actual @english_pick1, public display english_pick pending rename. Publishing credentials unchanged and write scopes not inferred. English_SOS YouTube and English Pick One Instagram/Threads are separate accounts; do not merge identities or credentials.",
   "accounts": [
     {
       "platform": "YouTube",
@@ -17,15 +17,16 @@
       "platform": "YouTube",
       "name": "English_SOS",
       "handle": "english_sos1",
-      "url": "https://www.youtube.com/@English_SOS1",
-      "status": "public_handle_verified_channel_id_match_2026-11-15",
+      "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
+      "url": "https://www.youtube.com/channel/UCrjkKWMHzAAvpLIFgHnwcWg",
+      "status": "public_handle_verified_channel_id_match_2026-12-01",
       "exists": true,
       "followers": null,
       "views": null,
       "last_publish": "",
       "display_name_source": "owner_confirmed_2026-11-15",
-      "handle_verification": "pending_live_handle_check; do not change OAuth mapping based on display name",
-      "handle_selection_note": "English_SOS unavailable (owned by unrelated 505영어그림책 channel); English_SOS1 resolves to this channel ID."
+      "handle_verification": "live_verified_2026-12-01: @english_sos1 and @english_sos_sic both resolve to UCrjkKWMHzAAvpLIFgHnwcWg (English_SOS1); do not change OAuth mapping based on display name",
+      "handle_selection_note": "English_SOS unavailable (owned by unrelated 505영어그림책 channel); both @english_sos1 and @english_sos_sic resolve to UCrjkKWMHzAAvpLIFgHnwcWg."
     },
     {
       "platform": "YouTube",

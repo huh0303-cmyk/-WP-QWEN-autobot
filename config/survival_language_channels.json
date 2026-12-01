@@ -26,7 +26,9 @@
       "language": "English",
       "series_name": "English_SOS",
       "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
-      "channel_identity_source": "london_social_account_inventory_2026-09-24.json",
+      "handle": "english_sos1",
+      "legacy_handle_aliases": ["english_sos_sic"],
+      "channel_identity_source": "london_social_account_inventory_2026-09-24.json + live verified 2026-12-01",
       "channel_status": "VERIFIED_REGISTRY_ID",
       "upload_enabled": true
     },

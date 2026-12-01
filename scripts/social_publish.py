@@ -115,6 +115,20 @@ def recommended_publish_times(meta):
 # ════════════════════════════════════════════════════════════
 # YouTube Shorts
 # ════════════════════════════════════════════════════════════
+SOS_SECRET_SUFFIXES = {
+    "ko": "SEOUL_TOPIK",
+    "en": "ENGLISH_SOS",
+    "ja": "JAPANESE_SOS",
+    "zh": "CHINESE_SOS",
+    "vi": "VIETNAMESE_SOS",
+    "es": "SPANISH_SOS",
+    "fr": "FRENCH_SOS",
+    "de": "GERMAN_SOS",
+    "it": "ITALIAN_SOS",
+    "pt": "PORTUGUESE_SOS",
+}
+
+
 def language_channel_identity(meta):
     """Resolve language-tagged content to its exact registered YouTube channel."""
     lang = str(meta.get("lang", "")).strip().lower()
@@ -132,23 +146,58 @@ def language_channel_identity(meta):
     requested = os.environ.get("TARGET_LANG", "").strip().lower()
     if requested and requested != lang:
         raise RuntimeError(f"Content language mismatch: metadata={lang}, TARGET_LANG={requested}")
+    sos_suffix = SOS_SECRET_SUFFIXES.get(lang, "")
+    if sos_suffix:
+        sos_id = os.environ.get(f"YOUTUBE_OAUTH_CLIENT_ID_{sos_suffix}", "").strip()
+        sos_secret = os.environ.get(f"YOUTUBE_OAUTH_CLIENT_SECRET_{sos_suffix}", "").strip()
+        sos_refresh = os.environ.get(f"YOUTUBE_OAUTH_REFRESH_TOKEN_{sos_suffix}", "").strip()
+        if all((sos_id, sos_secret, sos_refresh)):
+            return lang, channel_id, sos_refresh, sos_id, sos_secret
     secret_name = f"YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_{lang.upper()}"
     refresh = os.environ.get(secret_name, "").strip()
     if not refresh:
         raise RuntimeError(f"Missing {secret_name}; generic OAuth fallback is forbidden")
-    return lang, channel_id, refresh
+    client_id = (os.environ.get(f"YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_{lang.upper()}") or os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", "") or YOUTUBE_OAUTH_CLIENT_ID).strip()
+    client_secret = (os.environ.get(f"YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_{lang.upper()}") or os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", "") or YOUTUBE_OAUTH_CLIENT_SECRET).strip()
+    return lang, channel_id, refresh, client_id, client_secret
+
+
+def _verify_uploaded_youtube_video(service, video_id, expected_channel, expected_privacy="private"):
+    last_error = None
+    for attempt in range(8):
+        rows = service.videos().list(part="snippet,status", id=video_id).execute().get("items", [])
+        if len(rows) == 1:
+            video = rows[0]
+            actual_channel = video.get("snippet", {}).get("channelId")
+            actual_privacy = video.get("status", {}).get("privacyStatus")
+            if expected_channel and actual_channel != expected_channel:
+                raise RuntimeError(
+                    f"Post-upload verification failed: expected channel {expected_channel}, got {actual_channel}"
+                )
+            if actual_privacy != expected_privacy:
+                raise RuntimeError(
+                    f"Post-upload verification failed: expected privacy {expected_privacy}, got {actual_privacy}"
+                )
+            return video
+        last_error = f"Uploaded video {video_id} not yet readable"
+        if attempt < 7:
+            time.sleep(2)
+    raise RuntimeError(f"Uploaded video {video_id} could not be verified ({last_error}); automatic retry is forbidden")
 
 
 def publish_youtube(video_path, meta):
     identity = language_channel_identity(meta)
     if identity:
-        lang, expected_channel, refresh_token = identity
-        if not all([YOUTUBE_OAUTH_CLIENT_ID, YOUTUBE_OAUTH_CLIENT_SECRET]):
+        lang, expected_channel, refresh_token, client_id, client_secret = identity
+        if not all([client_id, client_secret]):
             return {"ok": False, "skipped": True, "reason": "YouTube OAuth client credentials missing"}
     else:
-        if not all([YOUTUBE_OAUTH_CLIENT_ID, YOUTUBE_OAUTH_CLIENT_SECRET, YOUTUBE_OAUTH_REFRESH_TOKEN]):
+        client_id = os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", YOUTUBE_OAUTH_CLIENT_ID).strip()
+        client_secret = os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", YOUTUBE_OAUTH_CLIENT_SECRET).strip()
+        refresh_token = os.environ.get("YOUTUBE_OAUTH_REFRESH_TOKEN", YOUTUBE_OAUTH_REFRESH_TOKEN).strip()
+        if not all([client_id, client_secret, refresh_token]):
             return {"ok": False, "skipped": True, "reason": "YOUTUBE_OAUTH_* 시크릿 없음"}
-        refresh_token = YOUTUBE_OAUTH_REFRESH_TOKEN
+        lang = ""
         expected_channel = None
 
     from google.oauth2.credentials import Credentials
@@ -160,11 +209,11 @@ def publish_youtube(video_path, meta):
         token=None,
         refresh_token=refresh_token,
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=YOUTUBE_OAUTH_CLIENT_ID,
-        client_secret=YOUTUBE_OAUTH_CLIENT_SECRET,
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=None,
     )
-    service = build("youtube", "v3", credentials=creds)
+    service = build("youtube", "v3", credentials=creds, cache_discovery=False)
     if expected_channel:
         mine = service.channels().list(part="id", mine=True).execute().get("items", [])
         actual = [row.get("id", "") for row in mine]
@@ -197,19 +246,16 @@ def publish_youtube(video_path, meta):
                 raise
             time.sleep(min(2 ** retries, 8))
 
-    video_id = response["id"]
-    if expected_channel:
-        rows = service.videos().list(part="snippet,status", id=video_id).execute().get("items", [])
-        if len(rows) != 1:
-            raise RuntimeError(f"Uploaded video {video_id} could not be verified; automatic retry is forbidden")
-        video = rows[0]
-        actual_channel = video.get("snippet", {}).get("channelId")
-        actual_privacy = video.get("status", {}).get("privacyStatus")
-        if actual_channel != expected_channel or actual_privacy != "private":
-            raise RuntimeError(f"Post-upload verification failed: expected {expected_channel}/private, got {actual_channel}/{actual_privacy}")
+    video_id = str((response or {}).get("id") or "").strip()
+    if not video_id:
+        raise RuntimeError("YouTube upload returned no video ID; refusing to claim success")
+    verified = _verify_uploaded_youtube_video(service, video_id, expected_channel, "private")
     return {"ok": True, "note": "비공개 업로드 완료 — 스튜디오에서 검수 후 직접 공개 필요",
+            "video_id": video_id,
             "url": f"https://studio.youtube.com/video/{video_id}/edit",
-            "channel_id": expected_channel, "language": meta.get("lang")}
+            "channel_id": verified.get("snippet", {}).get("channelId") or expected_channel,
+            "privacy_status": verified.get("status", {}).get("privacyStatus", "private"),
+            "language": meta.get("lang")}
 
 
 # ════════════════════════════════════════════════════════════

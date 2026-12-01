@@ -37,16 +37,20 @@ UA = {"User-Agent": "Korea365-ChannelVideo/1.0"}
 CHANNELS = {
     "health_usa": {
         "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ", "token_env": "HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_EN",
+        "client_id_env": "HEALTH_CLINIC_YOUTUBE_CLIENT_ID_EN", "client_secret_env": "HEALTH_CLINIC_YOUTUBE_CLIENT_SECRET_EN",
         "lang": "en", "voice": "en-US-AriaNeural", "category": "26", "kind": "health", "offset": 0,
         "name": "Health Clinic USA", "tag": "#HealthClinicUSA #SeniorHealth #HealthyAging",
     },
     "health_japan": {
         "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg", "token_env": "HEALTH_CLINIC_YOUTUBE_REFRESH_TOKEN_JP",
+        "client_id_env": "HEALTH_CLINIC_YOUTUBE_CLIENT_ID_JP", "client_secret_env": "HEALTH_CLINIC_YOUTUBE_CLIENT_SECRET_JP",
         "lang": "ja", "voice": "ja-JP-NanamiNeural", "category": "26", "kind": "health", "offset": 17,
         "name": "Health_Clinic_Japan", "tag": "#シニア健康 #健康習慣 #サプリメント",
     },
     "shopping": {
         "channel_id": "UCAizx0tPkRSol8sIhanN_QQ", "token_env": "YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1",
+        "client_id_env": "YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1",
+        "client_secret_env": "YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1",
         "lang": "en", "voice": "en-US-JennyNeural", "category": "19", "kind": "shopping", "offset": 0,
         "name": "Seoul_Jisoo1", "tag": "#Korea #SeoulTravel #KoreaHotels",
     },
@@ -1268,21 +1272,63 @@ def make_thumbnail(
 
 
 # ----------------------------------------------------------------- YouTube
+class OAuthReauthRequiredError(RuntimeError):
+    """Raised when a channel refresh token does not match the active OAuth client."""
+
+
+def resolve_oauth_credentials(channel: str) -> tuple[str, str, str]:
+    cfg = CHANNELS[channel]
+    token = os.environ.get(cfg["token_env"], "").strip()
+    if not token:
+        raise RuntimeError(f"Missing secret {cfg['token_env']}")
+    per_id = os.environ.get(cfg.get("client_id_env", ""), "").strip()
+    per_secret = os.environ.get(cfg.get("client_secret_env", ""), "").strip()
+    if per_id and per_secret:
+        client_id, client_secret = per_id, per_secret
+    else:
+        client_id = os.environ.get("YOUTUBE_OAUTH_CLIENT_ID", "").strip()
+        client_secret = os.environ.get("YOUTUBE_OAUTH_CLIENT_SECRET", "").strip()
+    if not client_id or not client_secret:
+        raise RuntimeError(f"Missing YOUTUBE_OAUTH_CLIENT_ID/SECRET for {channel}")
+    return client_id, client_secret, token
+
+
+def format_oauth_reauth_error(channel: str, exc: Exception) -> str | None:
+    lowered = str(exc).casefold()
+    error_code = next(
+        (key for key in ("unauthorized_client", "invalid_grant", "invalid_client") if key in lowered),
+        None,
+    )
+    if not error_code:
+        return None
+    cfg = CHANNELS[channel]
+    env_scope = "GitHub env youtube-channels" if channel == "shopping" else "GitHub repository secrets"
+    return (
+        f"OAUTH_REAUTH_REQUIRED channel={channel}({cfg['channel_id']}) secret={cfg['token_env']} "
+        f"error={error_code} action=\"Re-authorize {cfg['name']} ({cfg['channel_id']}) with the active "
+        f"OAuth client and update {cfg['token_env']} (or set {cfg.get('client_id_env')}/{cfg.get('client_secret_env')}) "
+        f"in {env_scope}\""
+    )
+
+
 def youtube_service(channel: str):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    cfg = CHANNELS[channel]
-    token = os.environ.get(cfg["token_env"], "")
-    if not token:
-        raise RuntimeError(f"Missing secret {cfg['token_env']}")
+    client_id, client_secret, token = resolve_oauth_credentials(channel)
     creds = Credentials(token=None, refresh_token=token, token_uri="https://oauth2.googleapis.com/token",
-                        client_id=os.environ["YOUTUBE_OAUTH_CLIENT_ID"], client_secret=os.environ["YOUTUBE_OAUTH_CLIENT_SECRET"], scopes=None)
+                        client_id=client_id, client_secret=client_secret, scopes=None)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
 def preflight(channel: str):
     svc = youtube_service(channel)
-    items = svc.channels().list(part="id,contentDetails", mine=True).execute().get("items", [])
+    try:
+        items = svc.channels().list(part="id,contentDetails", mine=True).execute().get("items", [])
+    except Exception as exc:
+        reauth_msg = format_oauth_reauth_error(channel, exc)
+        if reauth_msg:
+            raise OAuthReauthRequiredError(reauth_msg) from None
+        raise
     if len(items) != 1 or items[0]["id"] != CHANNELS[channel]["channel_id"]:
         got = [i["id"] for i in items]
         raise RuntimeError(f"Exact-channel check failed for {channel}: expected {CHANNELS[channel]['channel_id']}, got {got}")
@@ -1448,7 +1494,9 @@ def upload(channel: str, svc, outdir: Path, data: dict, topic: dict, privacy: st
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
-    vid = resp["id"]
+    vid = str((resp or {}).get("id") or "").strip()
+    if not vid:
+        raise RuntimeError(f"YouTube upload returned no video ID for {channel}; refusing to claim success")
     video = _wait_for_verified_video(svc, vid, cfg["channel_id"], privacy)  # fails closed on wrong channel/privacy
     thumb_ok = True
     try:
@@ -1553,4 +1601,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OAuthReauthRequiredError as exc:
+        print(str(exc), flush=True)
+        raise SystemExit(1)

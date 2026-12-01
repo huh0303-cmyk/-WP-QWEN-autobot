@@ -1,4 +1,4 @@
-﻿name: Verify Korean and Japanese YouTube upload credentials
+﻿name: Verify 10 Survival Language YouTube upload credentials
 
 on:
   workflow_dispatch: {}
@@ -7,39 +7,71 @@ permissions:
   contents: read
 
 jobs:
-  korean:
+  preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: youtube-channels
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - code: ko
+            channel_id: UCdA24IuR-JE7qButWv5jLqA
+            sos_suffix: SEOUL_TOPIK
+          - code: en
+            channel_id: UCrjkKWMHzAAvpLIFgHnwcWg
+            sos_suffix: ENGLISH_SOS
+          - code: ja
+            channel_id: UCOWoNH_d6p45ywQ6W0Z1Jng
+            sos_suffix: JAPANESE_SOS
+          - code: zh
+            channel_id: UCGTd7RhfaUaGGbVRsNPUN6Q
+            sos_suffix: CHINESE_SOS
+          - code: vi
+            channel_id: UCRZ0uc_bxKDMwz3noBBi9KQ
+            sos_suffix: VIETNAMESE_SOS
+          - code: es
+            channel_id: UC9mvVEdL9Tllkit5v2Qv8UQ
+            sos_suffix: SPANISH_SOS
+          - code: fr
+            channel_id: UCmt8f9yUT6iTxBys8eH4-Cg
+            sos_suffix: FRENCH_SOS
+          - code: de
+            channel_id: UCKF98zgzm7YRWlyMaoJJKIQ
+            sos_suffix: GERMAN_SOS
+          - code: it
+            channel_id: UCK8B-BM09Cz-ockaQYLL5LA
+            sos_suffix: ITALIAN_SOS
+          - code: pt
+            channel_id: UCKvKhETLGPaRV3qfWv2bM2g
+            sos_suffix: PORTUGUESE_SOS
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install requests -q
-      - name: Verify exact TOPIK channel and upload scope
+      - name: Verify exact ${{ matrix.code }} Survival channel and upload scope
         env:
-          PROFILE: ko
-          EXPECTED_CHANNEL_ID: UCdA24IuR-JE7qButWv5jLqA
-          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
-        run: python scripts/youtube_auth_preflight.py
-  japanese:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    environment: youtube-channels
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install requests -q
-      - name: Verify exact Japanese Survival channel and upload scope
-        env:
-          PROFILE: ja
-          EXPECTED_CHANNEL_ID: UCOWoNH_d6p45ywQ6W0Z1Jng
-          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
-          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA }}
-        run: python scripts/youtube_auth_preflight.py
+          PROFILE: ${{ matrix.code }}
+          EXPECTED_CHANNEL_ID: ${{ matrix.channel_id }}
+          SOS_SUFFIX: ${{ matrix.sos_suffix }}
+          SHARED_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          SHARED_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          SOS_CLIENT_ID: ${{ secrets[format('YOUTUBE_OAUTH_CLIENT_ID_{0}', matrix.sos_suffix)] }}
+          SOS_CLIENT_SECRET: ${{ secrets[format('YOUTUBE_OAUTH_CLIENT_SECRET_{0}', matrix.sos_suffix)] }}
+          SOS_REFRESH_TOKEN: ${{ secrets[format('YOUTUBE_OAUTH_REFRESH_TOKEN_{0}', matrix.sos_suffix)] }}
+          LANG_REFRESH_TOKEN: ${{ secrets[format('YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_{0}', matrix.code == 'ko' && 'KO' || matrix.code == 'en' && 'EN' || matrix.code == 'ja' && 'JA' || matrix.code == 'zh' && 'ZH' || matrix.code == 'vi' && 'VI' || matrix.code == 'es' && 'ES' || matrix.code == 'fr' && 'FR' || matrix.code == 'de' && 'DE' || matrix.code == 'it' && 'IT' || 'PT')] }}
+        run: |
+          if [ -n "${SOS_CLIENT_ID:-}" ] && [ -n "${SOS_CLIENT_SECRET:-}" ] && [ -n "${SOS_REFRESH_TOKEN:-}" ]; then
+            export CLIENT_ID="$SOS_CLIENT_ID"
+            export CLIENT_SECRET="$SOS_CLIENT_SECRET"
+            export REFRESH_TOKEN="$SOS_REFRESH_TOKEN"
+            export SECRET_NAME="YOUTUBE_OAUTH_*_${SOS_SUFFIX}"
+          else
+            export CLIENT_ID="$SHARED_CLIENT_ID"
+            export CLIENT_SECRET="$SHARED_CLIENT_SECRET"
+            export REFRESH_TOKEN="$LANG_REFRESH_TOKEN"
+            export SECRET_NAME="YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_${PROFILE^^}"
+          fi
+          python scripts/youtube_auth_preflight.py

@@ -31,6 +31,7 @@ Gemini 아이콘 대신 순수 타이포그래피 카드로 대체해서 이미�
 import os
 import sys
 import json
+import time
 import random
 import subprocess
 from datetime import datetime, timezone, timedelta
@@ -322,7 +323,12 @@ def upload_private(final_path, thumb_path, title, description, word_count):
         client_id=GOOGLE_OAUTH_CLIENT_ID, client_secret=GOOGLE_OAUTH_CLIENT_SECRET,
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
-    youtube = build("youtube", "v3", credentials=creds)
+    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    expected_channel = "UCdA24IuR-JE7qButWv5jLqA"
+    mine = youtube.channels().list(part="id", mine=True).execute().get("items", [])
+    actual = [row.get("id", "") for row in mine]
+    if len(actual) != 1 or actual[0] != expected_channel:
+        raise RuntimeError(f"TOPIK exact-channel check failed: expected {expected_channel}, got {actual}")
 
     body = {
         "snippet": {
@@ -342,11 +348,29 @@ def upload_private(final_path, thumb_path, title, description, word_count):
         status, response = request.next_chunk()
         if status:
             log(f"   업로드 진행률: {int(status.progress() * 100)}%")
-    video_id = response["id"]
-    log(f"   ✅ 업로드 완료(비공개): https://youtu.be/{video_id}")
+    video_id = str((response or {}).get("id") or "").strip()
+    if not video_id:
+        raise RuntimeError("YouTube upload returned no video ID; refusing to claim success")
+    verified = []
+    for attempt in range(8):
+        verified = youtube.videos().list(part="snippet,status", id=video_id).execute().get("items", [])
+        if len(verified) == 1:
+            break
+        if attempt < 7:
+            time.sleep(2)
+    if (
+        len(verified) != 1
+        or verified[0].get("snippet", {}).get("channelId") != expected_channel
+        or verified[0].get("status", {}).get("privacyStatus") != "private"
+    ):
+        raise RuntimeError(f"TOPIK post-upload verification failed for {video_id}; do not retry blindly")
+    log(f"   ✅ 업로드 검증 완료(비공개): https://youtu.be/{video_id}")
 
-    youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumb_path)).execute()
-    log("   ✅ 썸네일 설정 완료")
+    try:
+        youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumb_path)).execute()
+        log("   ✅ 썸네일 설정 완료")
+    except Exception as exc:
+        log(f"   ⚠️ 썸네일 설정 실패(비공개 업로드 유지): {exc}")
     return video_id
 
 
