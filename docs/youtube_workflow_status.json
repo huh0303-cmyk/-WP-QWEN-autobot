@@ -518,7 +518,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:49:41.236011+00:00",
+  "updated_at": "2026-12-01T15:49:44.223247+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -682,13 +682,12 @@
       "channel_key": "health_usa",
       "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
       "display_name": "Health Clinic USA",
-      "checked_at": "2026-12-01T15:28:18.625825+00:00",
+      "checked_at": "2026-12-01T15:49:43.170637+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
-      "handle": "@health_clinic_USA",
-      "publication_key": "2026-12-02:health_usa"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46683703477",
+      "handle": "@health_clinic_USA"
     }
   },
   "production": {
