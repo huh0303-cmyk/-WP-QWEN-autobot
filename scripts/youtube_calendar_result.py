@@ -21,6 +21,7 @@ def private_result(path, channel):
     vid = data.get("video_id", "")
     import re
     if (not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
+            or data.get("post_upload_verified") is False
             or data.get("privacy_status") != upload_privacy_status()
             or data.get("public_allowed") is not public_allowed()
             or data.get("channel_key") != channel
@@ -77,6 +78,8 @@ def main():
         valueInputOption="RAW", insertDataOption="INSERT_ROWS", body={"values": [[
             row["when"].isoformat(), channel, row["cells"][2], os.getenv("WORKER_WORKFLOW", ""),
             status, run_url, "", url, error]]}).execute()
+    if error:
+        raise RuntimeError(error)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@
   const list = document.createElement('ul'); panel.append(list);
   section.insertBefore(panel, section.querySelector('.table-wrap'));
   const statuses = {verified: '검증 완료', blocked: '차단', reconciliation_required: '확인 후 재개 필요', running: '진행 중'};
-  const stages = {oauth: 'OAuth 인증', identity_verified: '채널·업로드 권한 확인', render: '시험 영상 제작', upload_attempted: '업로드 시도 기록', uploaded_private: '비공개 업로드 후 확인 중', post_upload_verified: '비공개·채널·처리 완료 확인'};
+  const stages = {oauth: 'OAuth 인증', identity_verified: '채널·업로드 권한 확인', render: '시험 영상 제작', upload_attempted: '업로드 시도 기록', uploaded_private: '비공개 업로드 후 확인 중', post_upload_verified: '비공개·채널·처리 완료 확인', production_running: '콘텐츠 제작 진행 중', production_finished: '콘텐츠 작업 종료'};
   const errors = {invalid_grant: '토큰 만료·취소 또는 클라이언트 불일치: 해당 채널 재인증 필요', invalid_client: 'OAuth 클라이언트 설정 확인 필요', unauthorized_client: '토큰과 OAuth 클라이언트 조합 확인 필요', missing_credentials: '기존 자격증명 설정 누락', channel_identity_mismatch: '대상 채널 불일치', identity_scope_or_api_rejected: '채널 조회 권한 또는 API 접근 확인 필요', upload_scope_unverified: '업로드 권한 확인 필요'};
   function add(row, kind) {
     const li = document.createElement('li');
@@ -50,6 +50,7 @@
       list.replaceChildren();
       summary.textContent = '인증 검증 ' + channels.filter(r => r.status === 'verified').length + '/' + channels.length + '채널 · 비공개 시험 검증 ' + checks.filter(r => r.status === 'verified' && r.privacy_status === 'private').length + '건 · 기록 갱신 ' + new Date(data.updated_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
       channels.forEach(r => add(r, '인증')); checks.forEach(r => add(r, '비공개 시험'));
+      Object.values(data.production || {}).forEach(r => add(r, r.privacy_status === 'public' ? '공개 콘텐츠' : '비공개 콘텐츠'));
     } catch (_) { summary.textContent = '점검 기록을 읽지 못했습니다. GitHub 실행 증거를 확인하세요. 인증·업로드 성공으로 간주하지 않습니다.'; }
   }
   refresh(); setInterval(refresh, 60000);

@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from automation_hub.youtube_identity import verify_authenticated_channel, verify_uploaded_video
+from automation_hub.youtube_upload_receipt import preserve_pending_upload
 from automation_hub.youtube_release import public_allowed, result_url, upload_privacy_status
 
 for _stream in (sys.stdout, sys.stderr):
@@ -138,6 +139,7 @@ def upload_to_youtube(service, video_path, thumb_path, title, description, tags=
             log(f"   업로드 진행률: {int(status_obj.progress() * 100)}%")
 
     video_id = response["id"]
+    preserve_pending_upload(os.path.join(ROOT, RESULT_PATH), os.environ.get("CHANNEL_KEY", ""), video_id, privacy_status)
     if thumb_path and os.path.exists(thumb_path):
         try:
             service.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(thumb_path)).execute()
@@ -159,6 +161,7 @@ def write_result(video_id, channel_key, verified_channel_id):
         "privacy_status": privacy_status,
         "channel_key": channel_key,
         "verified_channel_id": verified_channel_id,
+        "post_upload_verified": True,
         "public_allowed": public_allowed(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }

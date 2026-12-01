@@ -24,8 +24,10 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googlea
 def save_verified_credentials(channel, creds):
     from googleapiclient.discovery import build
     service = build("youtube", "v3", credentials=creds)
-    items = service.channels().list(part="id", mine=True).execute().get("items", [])
+    items = service.channels().list(part="snippet", mine=True).execute().get("items", [])
     if [item.get("id") for item in items] != [channel.channel_id]:
+        print(json.dumps({"expected_channel_id": channel.channel_id,
+                          "actual_channels": [{"id": i.get("id"), "title": i.get("snippet", {}).get("title")} for i in items]}), flush=True)
         raise RuntimeError("channel_identity_mismatch_no_secrets_saved")
     if not creds.refresh_token:
         raise RuntimeError("missing_refresh_token_no_secrets_saved")
@@ -41,7 +43,7 @@ def save_verified_credentials(channel, creds):
 
 def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
     from google_auth_oauthlib.flow import InstalledAppFlow
-    from playwright.sync_api import sync_playwright
+    import webbrowser
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     if "installed" not in cfg:
         raise RuntimeError("existing_installed_client_required")
@@ -66,18 +68,12 @@ def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
         server.timeout = 0.2
         flow.redirect_uri = f"http://localhost:{server.server_port}/"
         auth_url, expected_state = flow.authorization_url(access_type="offline", prompt="consent select_account")
-        browser_dir = Path.home() / ".codex" / "youtube-oauth-browser"
-        with sync_playwright() as playwright:
-            context = playwright.chromium.launch_persistent_context(str(browser_dir), headless=False,
-                        args=["--start-maximized"], no_viewport=True)
-            page = context.new_page()
-            page.goto(auth_url, wait_until="domcontentloaded", timeout=60000)
-            print(f"AUTH_SCREEN_READY channel={channel.channel_key} expected_id={channel.channel_id}", flush=True)
-            deadline = time.monotonic() + timeout
-            while not captured and time.monotonic() < deadline:
-                server.handle_request()
-                page.wait_for_timeout(200)
-            context.close()
+        if not webbrowser.open(auth_url):
+            raise RuntimeError("owner_browser_open_failed")
+        print(f"AUTH_SCREEN_READY channel={channel.channel_key} expected_id={channel.channel_id}", flush=True)
+        deadline = time.monotonic() + timeout
+        while not captured and time.monotonic() < deadline:
+            server.handle_request()
     if not captured.get("code"):
         raise RuntimeError("owner_authorization_incomplete")
     flow.fetch_token(code=captured["code"])

@@ -1513,3 +1513,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — YouTube live status, pre-upload failure and OAuth handoff
 
 - Runs 46655513025 (audit: 2 pass, 8 invalid_grant) and 46655689708 (Healing diagnostic: render failed before upload) recorded in the audit document and sanitized Pages status. Added missing diagnostic renderer installation, bounded History JSON validation and secure exact-channel OAuth repair; 49 focused tests pass. History authentication screen is open for owner login/consent. No video upload or public publication verified at this checkpoint.
+
+## 2026-12-01 KST — Healing private diagnostic upload verified
+
+- Run 46656443185 succeeded: mTre0-Twe38 belongs to UC7yEsLM-HoXudngrD-4FIqg, privacy private, processing succeeded; GitHub status fetched back. No public release. Diagnostic is four-second original color bars/silence, not a full editorial video. History OAuth consent returned the wrong channel and stored no secrets; exact-target reauthorization remains pending. Production unverified receipts and dashboard sync repairs are recorded in docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md.

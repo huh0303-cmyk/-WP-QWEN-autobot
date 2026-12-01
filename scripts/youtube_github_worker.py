@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from automation_hub.youtube_calendar import KST, READY, TAB, read_calendar, select_due, select_next_ready, update_row
 from automation_hub.youtube_registry import load_channels
-from automation_hub.youtube_private_check import authenticate
+from automation_hub.youtube_private_check import authenticate, StatusStore
 from automation_hub.youtube_release import upload_privacy_status
 from automation_hub.youtube_github_runtime import enqueue, queue_root, cost_hold_active, check_cost_hold
 from gsheets_direct import get_sheets_service
@@ -57,6 +57,25 @@ def _update_dashboard(job: dict, status: str, conclusion=None, reason="") -> Non
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)
+    if os.environ.get("GITHUB_TOKEN") and job.get("channel_key"):
+        channel = next(c for c in load_channels() if c.channel_key == job["channel_key"])
+        receipt_path = ROOT / ("artifacts/youtube_playlist_result.json" if channel.channel_type == "playlist"
+                               else "artifacts/youtube_curio_result.json")
+        summary = {"channel_key": channel.channel_key, "channel_id": channel.channel_id,
+                   "display_name": channel.official_name or channel.display_name,
+                   "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                   "stage": "production_running" if status != "done" else "production_finished",
+                   "status": "running" if status != "done" else ("verified" if conclusion == "success" else "blocked"),
+                   "run_url": f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"}
+        if status == "done" and conclusion == "success" and receipt_path.is_file():
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            summary.update({key: receipt[key] for key in ("video_id", "privacy_status", "verified_channel_id") if key in receipt})
+        elif status == "done":
+            summary["error_code"] = "production_failed_review_run"
+        try:
+            StatusStore().write("production", channel.channel_key, summary)
+        except Exception:
+            print("DASHBOARD_SYNC_FAILED: local receipt preserved; review run artifacts", flush=True)
 
 
 def _prepare_history_today(service, spreadsheet_id, now) -> None:
