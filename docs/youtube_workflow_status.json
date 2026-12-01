@@ -79,11 +79,11 @@
       "channel_key": "invention",
       "channel_id": "UCgNj-yS93A_fOHXXvG49fww",
       "display_name": "INVENTION_STORY1",
-      "checked_at": "2026-12-01T13:22:22.867718+00:00",
+      "checked_at": "2026-12-01T13:55:49.651583+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46661538809",
       "error_code": "invalid_grant"
     },
     "silent_era": {
@@ -127,7 +127,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T13:55:48.364107+00:00",
+  "updated_at": "2026-12-01T13:55:49.980533+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
