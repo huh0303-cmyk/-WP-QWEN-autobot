@@ -321,15 +321,16 @@
       "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
       "display_name": "Chinese_SOS",
       "checked_at": "2026-12-01T15:18:55.335592+00:00",
-      "stage": "render",
+      "stage": "upload_attempted",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@Chinese_SOS",
-      "publication_key": "2026-12-02:language_zh"
+      "publication_key": "2026-12-02:language_zh",
+      "upload_attempted": true
     }
   },
-  "updated_at": "2026-12-01T15:18:58.422866+00:00",
+  "updated_at": "2026-12-01T15:18:59.984743+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
