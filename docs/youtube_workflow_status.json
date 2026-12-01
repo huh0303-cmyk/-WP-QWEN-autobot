@@ -129,7 +129,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T13:42:37.921786+00:00",
+  "updated_at": "2026-12-01T13:42:39.196028+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -180,6 +180,17 @@
       "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
       "display_name": "French_SOS",
       "checked_at": "2026-12-01T13:42:37.694888+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46659140823",
+      "error_code": "unauthorized_client"
+    },
+    "language_de": {
+      "channel_key": "language_de",
+      "channel_id": "UCKF98zgzm7YRWlyMaoJJKIQ",
+      "display_name": "German_SOS",
+      "checked_at": "2026-12-01T13:42:38.956970+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
