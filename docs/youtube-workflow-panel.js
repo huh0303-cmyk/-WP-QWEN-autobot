@@ -52,6 +52,7 @@
         if (extra.ok) additional = (await extra.json()).channels || [];
       } catch (_) { /* Missing supplementary evidence never implies success. */ }
       const channels = Object.values(data.channels || {}), checks = Object.values(data.private_checks || {});
+      additional = additional.concat(Object.values(data.language_channels || {}));
       list.replaceChildren();
       summary.textContent = '핵심 인증 ' + channels.filter(r => r.status === 'verified').length + '/' + channels.length + '채널 · 추가 인증 ' + additional.filter(r => r.status === 'verified').length + '/' + additional.length + '채널 · 미점검 ' + Math.max(0, 23 - channels.length - additional.length) + '채널 · 비공개 시험 검증 ' + checks.filter(r => r.status === 'verified' && r.privacy_status === 'private').length + '건 · 기록 갱신 ' + new Date(data.updated_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
       channels.forEach(r => add(r, '인증')); checks.forEach(r => add(r, '비공개 시험'));

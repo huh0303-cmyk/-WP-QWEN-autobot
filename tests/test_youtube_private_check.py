@@ -170,3 +170,25 @@ def test_private_override_cannot_become_public(monkeypatch):
     monkeypatch.setenv('YOUTUBE_PRIVATE_ONLY', '1')
     assert upload_privacy_status() == 'private'
     assert public_allowed() is False
+
+
+def test_additional_language_audit_uses_existing_runtime_token_names():
+    channels = check.language_audit_channels()
+    assert len(channels) == 8
+    assert len({c.channel_id for c in channels}) == 8
+    assert {c.secret_profile for c in channels} == {'LANGUAGE_' + code for code in ['EN', 'ZH', 'VI', 'ES', 'FR', 'DE', 'IT', 'PT']}
+    for channel in channels:
+        fields = check.credentials_for(channel, {'YOUTUBE_OAUTH_CLIENT_ID': 'test-client',
+            'YOUTUBE_OAUTH_CLIENT_SECRET': 'test-secret', 'YOUTUBE_OAUTH_REFRESH_TOKEN_' + channel.secret_profile: 'test-token'})
+        assert fields['REFRESH_TOKEN'] == 'test-token'
+
+
+def test_combined_audit_targets_cover_exactly_locked_23_channels():
+    import json
+    core = {c.channel_id for c in load_channels()}
+    languages = {c.channel_id for c in check.language_audit_channels()}
+    extra = {r['channel_id'] for r in json.loads((check.ROOT / 'docs/youtube_additional_auth_status.json').read_text())['channels']}
+    master = json.loads((check.ROOT / 'config/YOUTUBE_23_CHANNEL_MASTER_LOCK_2026-09-27.json').read_text(encoding='utf-8'))
+    locked = {r['channel_id'] for rows in master['groups'].values() for r in rows}
+    assert len(core) + len(languages) + len(extra) == 23
+    assert core | languages | extra == locked
