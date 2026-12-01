@@ -13,6 +13,7 @@ import re
 import subprocess
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import requests
 
@@ -23,6 +24,16 @@ STATUS_PATH = "docs/youtube_workflow_status.json"
 UPLOAD_SCOPES = {"https://www.googleapis.com/auth/youtube",
                  "https://www.googleapis.com/auth/youtube.upload",
                  "https://www.googleapis.com/auth/youtube.force-ssl"}
+
+
+def language_audit_channels():
+    """Use the existing eight-language runtime credentials, without enabling executors."""
+    data = json.loads((ROOT / 'config/survival_language_channels.json').read_text(encoding='utf-8'))
+    return [SimpleNamespace(channel_key='language_' + row['language_code'],
+                            secret_profile='LANGUAGE_' + row['language_code'].upper(),
+                            channel_id=row['channel_id'], official_name=row['series_name'],
+                            display_name=row['series_name'])
+            for row in data['languages'] if row['language_code'] not in {'ko', 'ja'}]
 
 
 class CheckFailure(RuntimeError):
@@ -176,14 +187,14 @@ def verify_private(channel, video_id, headers, http=requests):
     raise CheckFailure("processing_pending_reconciliation_required")
 
 
-def check_channel(channel, store, *, canary=False, output=None):
+def check_channel(channel, store, *, canary=False, output=None, audit_section='channels'):
     now = dt.datetime.now(dt.timezone.utc)
     marker = now.astimezone(dt.timezone(dt.timedelta(hours=9))).date().isoformat() + ":" + channel.channel_key
     row = {"channel_key": channel.channel_key, "channel_id": channel.channel_id,
            "display_name": channel.official_name or channel.display_name,
            "checked_at": now.isoformat(), "stage": "oauth", "status": "running", "private_only": True,
            "run_url": f"https://github.com/{store.repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"}
-    section = "private_checks" if canary else "channels"
+    section = "private_checks" if canary else audit_section
     video_id = None
     upload_attempted = False
     try:
@@ -195,7 +206,7 @@ def check_channel(channel, store, *, canary=False, output=None):
             row["publication_key"] = marker
         headers = authenticate(channel)
         row.update(stage="identity_verified", status="verified")
-        store.write("channels", channel.channel_key, dict(row))
+        store.write(audit_section, channel.channel_key, dict(row))
         if canary:
             row.update(stage="render", status="running")
             store.write(section, channel.channel_key, row)
@@ -230,16 +241,17 @@ def check_channel(channel, store, *, canary=False, output=None):
 def main():
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["audit", "private_canary"], default="audit")
+    parser.add_argument("--mode", choices=["audit", "language_audit", "private_canary"], default="audit")
     parser.add_argument("--channel", default="healing", choices=[c.channel_key for c in load_channels()])
     args = parser.parse_args()
     if args.mode == "private_canary" and (os.environ.get("CONFIRM_PRIVATE_UPLOAD") != "true" or os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1"):
         raise SystemExit("Private test confirmation required; reruns cannot upload")
     store = StatusStore()
-    channels = load_channels()
+    channels = language_audit_channels() if args.mode == 'language_audit' else load_channels()
     if args.mode == "private_canary":
         channels = [c for c in channels if c.channel_key == args.channel]
-    results = [check_channel(c, store, canary=args.mode == "private_canary") for c in channels]
+    results = [check_channel(c, store, canary=args.mode == "private_canary",
+                             audit_section='language_channels' if args.mode == 'language_audit' else 'channels') for c in channels]
     path = ROOT / "artifacts" / "youtube-private-check.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(results, indent=2), encoding="utf-8")
