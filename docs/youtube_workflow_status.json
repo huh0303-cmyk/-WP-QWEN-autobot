@@ -169,15 +169,16 @@
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY._TV2",
       "checked_at": "2026-12-01T15:05:48.196433+00:00",
-      "stage": "render",
+      "stage": "upload_attempted",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674830734",
       "handle": "@HISTORY_TV2",
-      "publication_key": "2026-12-02:history"
+      "publication_key": "2026-12-02:history",
+      "upload_attempted": true
     }
   },
-  "updated_at": "2026-12-01T15:05:53.631772+00:00",
+  "updated_at": "2026-12-01T15:05:55.069488+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
