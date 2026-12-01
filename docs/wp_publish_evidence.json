@@ -65,6 +65,29 @@
       "run_status": "success",
       "evidence_source": "GitHub Actions job log 132218420143",
       "evidence_checked_at": "2026-11-15T01:15:00+09:00"
+    },
+    "jobkoreaglobal.com": {
+      "groups": [
+        "success",
+        "success",
+        "success",
+        "success",
+        "success"
+      ],
+      "run_id": 46635737487,
+      "run_status": "success",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46635737487",
+      "published_url": "https://jobkoreaglobal.com/strategic-sourcing-how-global-talent-fair-korea-employers-can-navigate-sponsorship-and-compliance/",
+      "title": "Strategic Sourcing: How Global Talent Fair Korea Employers Can Navigate Sponsorship and Compliance",
+      "text_engine": "Google Gemini 2.5 Flash Lite (gemini-2.5-flash-lite)",
+      "image_engine": "Pexels (photo 8470831)",
+      "character_count": 2441,
+      "image_count": 1,
+      "seo_readiness_score": 75,
+      "seo_readiness_minimum": 70,
+      "rank_math_score": null,
+      "evidence_source": "GitHub Actions run 46635737487 log and public article manually verified",
+      "evidence_checked_at": "2026-12-01T11:38:26.237Z"
     }
   }
 }
