@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from scripts.youtube_oauth_local_server import Recovery, TARGETS, verify_and_save
+from scripts.youtube_oauth_local_server import Recovery, TARGETS, verify_and_save, client_config_for_target
 
 
 def test_locked_mapping_rejects_other_profile_before_refresh_or_write():
@@ -46,3 +46,18 @@ def test_callback_exception_body_never_reaches_receipt():
     recovery.finish({'key': 'nasa', 'flow': flow}, {'code': ['private-code']})
     assert recovery.receipts['nasa']['error_code'] == 'RuntimeError'
     assert 'SENSITIVE' not in str(recovery.receipts)
+
+
+def test_nasa_cannot_fall_back_to_shared_journal_app(tmp_path):
+    with patch('scripts.youtube_oauth_local_server.NASA_CLIENT_CONFIG_PATH', tmp_path / 'absent.json'):
+        with pytest.raises(ValueError, match='dedicated_application_not_configured'):
+            client_config_for_target('nasa', {'installed': {'client_id': 'shared', 'project_id': 'journal'}})
+
+
+def test_separate_client_in_same_journal_project_is_rejected(tmp_path):
+    import json
+    path = tmp_path / 'client.json'
+    path.write_text(json.dumps({'installed': {'client_id': 'different-client', 'project_id': 'journal'}}))
+    with patch('scripts.youtube_oauth_local_server.NASA_CLIENT_CONFIG_PATH', path):
+        with pytest.raises(ValueError, match='separate_oauth_application_project'):
+            client_config_for_target('nasa', {'installed': {'client_id': 'shared', 'project_id': 'journal'}})

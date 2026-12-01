@@ -16,9 +16,14 @@ it must never replace Journal credentials or change channel IDs based on app nam
 Require a working refresh token and an exact singleton `channels.list(mine=true)`
 ID match before writing the matching dedicated triplet in `youtube-channels`.
 
-Current December 2 checkpoint: loopback server restored on port 8085; NASA brand
-selected, owner review of Google's unverified-app warning pending. NASA and
-shopping are not yet verified/saved by this recovery session. Secret metadata
+Current December 2 checkpoint: owner requires YouTube work to be assigned to the
+existing Antigravity Boss and swarm, while this assistant continues SNS. NASA now
+requires a separate OAuth application, not just a separate token profile. Cloud
+project creation is blocked by the observed project quota. No existing unrelated
+project was repurposed and no Journal application was renamed. The old shared-app
+loopback flow was stopped; NASA and shopping remain unverified/unsaved by this
+recovery session. The local recovery script now rejects NASA configuration that
+reuses the shared Journal client or project, with no fallback. Secret metadata
 before recovery: NASA triplet last updated November 12; shopping CLIENT_ID
 December 1 and REFRESH_TOKEN September 30, with no dedicated CLIENT_SECRET.
 These timestamps are metadata, not proof that existing credentials work.

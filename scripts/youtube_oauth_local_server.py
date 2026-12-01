@@ -25,6 +25,22 @@ TARGETS = {
     'nasa': ('UCtNLZO07Oh3UnXPI2CjOgNg', 'NASA_SPACE_TIMES', 'NASA_XFILES — Space knowledge'),
     'shopping': ('UCAizx0tPkRSol8sIhanN_QQ', 'SHOPPING_SEOUL_JISOO1', 'Seoul_Jisoo1 — Shopping'),
 }
+NASA_CLIENT_CONFIG_PATH = Path.home() / 'Downloads/korea365-nasa-space-oauth-client.json'
+
+
+def client_config_for_target(key, shared_config):
+    if key != 'nasa':
+        return shared_config
+    if not NASA_CLIENT_CONFIG_PATH.is_file():
+        raise ValueError('nasa_dedicated_application_not_configured')
+    dedicated = json.loads(NASA_CLIENT_CONFIG_PATH.read_text(encoding='utf-8'))
+    installed = dedicated.get('installed', {})
+    shared = shared_config.get('installed', {})
+    if (not installed.get('client_id') or not installed.get('project_id')
+            or installed.get('client_id') == shared.get('client_id')
+            or installed.get('project_id') == shared.get('project_id')):
+        raise ValueError('nasa_requires_separate_oauth_application_project')
+    return dedicated
 
 
 def secret_metadata(environment=None):
@@ -87,7 +103,7 @@ class Recovery:
             raise ValueError('unsupported_target')
         if any(row['status'] == 'verifying' for row in self.receipts.values()):
             raise ValueError('verification_in_progress')
-        flow = InstalledAppFlow.from_client_config(self.config, scopes=SCOPES)
+        flow = InstalledAppFlow.from_client_config(client_config_for_target(key, self.config), scopes=SCOPES)
         flow.redirect_uri = 'http://localhost:8085/callback'
         url, state = flow.authorization_url(access_type='offline', prompt='consent select_account',
                                             login_hint='huh0303@gmail.com')
@@ -166,7 +182,7 @@ def handler(recovery):
             if parsed.path not in {'/', '/oauth-received'}:
                 return self.respond('Not found', 404)
             rows = ''.join(f'<section><h2>{html.escape(label)}</h2><p>{channel_id}</p><p>{html.escape(recovery.receipts[key]["status"])}</p><a href="/authorize/{key}">Authorize {html.escape(label)}</a></section>' for key, (channel_id, _, label) in TARGETS.items())
-            self.respond('<!doctype html><meta charset="utf-8"><title>Korea365 Channel Authorization</title><style>body{font:20px system-ui;max-width:850px;margin:60px auto}section{padding:20px;border:1px solid #bbb;margin:20px 0}a{display:inline-block;padding:12px;background:#1357a6;color:white}</style><h1>YouTube channel authorization</h1><p>OAuth app: SEOUL JOURNAL. Existing SEOUL JOURNAL credentials are preserved.</p>' + rows + '<p><a href="/">Refresh verification status</a></p>')
+            self.respond('<!doctype html><meta charset="utf-8"><title>Korea365 Channel Authorization</title><style>body{font:20px system-ui;max-width:850px;margin:60px auto}section{padding:20px;border:1px solid #bbb;margin:20px 0}a{display:inline-block;padding:12px;background:#1357a6;color:white}</style><h1>YouTube channel authorization</h1><p>NASA requires its own OAuth application. Existing SEOUL JOURNAL credentials are preserved.</p>' + rows + '<p><a href="/">Refresh verification status</a></p>')
     return Handler
 
 
