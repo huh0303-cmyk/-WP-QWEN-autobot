@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "method": "public_channel_page_metadata_externalId_match",
+  "channels": [
+    {
+      "key": "globalmusic",
+      "channel_id": "UCbJfEtsffpgI5MsKkB7BYvQ",
+      "registered_handle": "cafe_romantic",
+      "status": "verified_public_page",
+      "title": "CAFE_ROMANTIC",
+      "handle": "@cafe_romantic",
+      "source": "https://www.youtube.com/channel/UCbJfEtsffpgI5MsKkB7BYvQ"
+    },
+    {
+      "key": "healing",
+      "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
+      "registered_handle": "cafe_healing1",
+      "status": "verified_public_page",
+      "title": "CAFE HEALING",
+      "handle": "@cafe_healing1",
+      "source": "https://www.youtube.com/channel/UC7yEsLM-HoXudngrD-4FIqg"
+    },
+    {
+      "key": "starbucks",
+      "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
+      "registered_handle": "Starbucksvibes",
+      "status": "verified_public_page",
+      "title": "CAFE_STARBUCKSVIBES",
+      "handle": "@Starbucksvibes",
+      "source": "https://www.youtube.com/channel/UC_e-sbLkVgwJNYEeobolNog"
+    },
+    {
+      "key": "mbb",
+      "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
+      "registered_handle": "cafe_mozart",
+      "status": "verified_public_page",
+      "title": "CAFE_CLASSIC1",
+      "handle": "@cafe_classic1",
+      "source": "https://www.youtube.com/channel/UC7jOhyMa-FIrzZuea97z1Pw"
+    },
+    {
+      "key": "kpop",
+      "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
+      "registered_handle": "kpop_studio7",
+      "status": "verified_public_page",
+      "title": "CAFE_KPOP",
+      "handle": "@kpop_studio7",
+      "source": "https://www.youtube.com/channel/UCKZsfAWyCmY0jckf4IWZrqw"
+    },
+    {
+      "key": "nasa",
+      "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
+      "registered_handle": "NASA_XFILES",
+      "status": "unverified"
+    },
+    {
+      "key": "history",
+      "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+      "registered_handle": "HISTORY_TV_TODAY",
+      "status": "verified_public_page",
+      "title": "HISTORY._TV2",
+      "handle": "@HISTORY_TV2",
+      "source": "https://www.youtube.com/channel/UCVBvZwodUF4s57KeNicxQ3w"
+    },
+    {
+      "key": "invention",
+      "channel_id": "UCgNj-yS93A_fOHXXvG49fww",
+      "registered_handle": "INVENTION_STORY1",
+      "status": "verified_public_page",
+      "title": "INVENTION_TV2",
+      "handle": "@INVENTION_TV2",
+      "source": "https://www.youtube.com/channel/UCgNj-yS93A_fOHXXvG49fww"
+    },
+    {
+      "key": "silent_era",
+      "channel_id": "UCLvy6kSpC8-7o3hnSrfQ47g",
+      "registered_handle": "OLD_HOLLYWOOD1",
+      "status": "verified_public_page",
+      "title": "CINEMA_TV3",
+      "handle": "@OLD_HOLLYWOOD1",
+      "source": "https://www.youtube.com/channel/UCLvy6kSpC8-7o3hnSrfQ47g"
+    },
+    {
+      "key": "retro_reels",
+      "channel_id": "UCwh49EokdWFJqYFE_zA6XDQ",
+      "registered_handle": "RETRO_USA1",
+      "status": "verified_public_page",
+      "title": "RETRO_USA1",
+      "handle": "@RETRO_USA1",
+      "source": "https://www.youtube.com/channel/UCwh49EokdWFJqYFE_zA6XDQ"
+    },
+    {
+      "key": "ko",
+      "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
+      "registered_handle": "seoul_topik1",
+      "status": "verified_public_page",
+      "title": "서울국제대학-TOPIK센터",
+      "handle": "@seoul_topik1",
+      "source": "https://www.youtube.com/channel/UCdA24IuR-JE7qButWv5jLqA"
+    },
+    {
+      "key": "en",
+      "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
+      "registered_handle": "English_Survival",
+      "status": "verified_public_page",
+      "title": "English_SOS1",
+      "handle": "@english_sos1",
+      "source": "https://www.youtube.com/channel/UCrjkKWMHzAAvpLIFgHnwcWg"
+    },
+    {
+      "key": "ja",
+      "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
+      "registered_handle": "seoul_japanese1",
+      "status": "verified_public_page",
+      "title": "Japanese_SOS",
+      "handle": "@japanese_sos",
+      "source": "https://www.youtube.com/channel/UCOWoNH_d6p45ywQ6W0Z1Jng"
+    },
+    {
+      "key": "zh",
+      "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
+      "registered_handle": "SIS_ChineseSurvival",
+      "status": "verified_public_page",
+      "title": "Chinese_SOS",
+      "handle": "@Chinese_SOS",
+      "source": "https://www.youtube.com/channel/UCGTd7RhfaUaGGbVRsNPUN6Q"
+    },
+    {
+      "key": "vi",
+      "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
+      "registered_handle": "SIS_VietnameseSurvival",
+      "status": "verified_public_page",
+      "title": "Vietnamese_SOS",
+      "handle": "@Vietnamese_SOS",
+      "source": "https://www.youtube.com/channel/UCRZ0uc_bxKDMwz3noBBi9KQ"
+    },
+    {
+      "key": "es",
+      "channel_id": "UC9mvVEdL9Tllkit5v2Qv8UQ",
+      "registered_handle": "SIS_SpanishSurvival",
+      "status": "verified_public_page",
+      "title": "Spanish_SOS",
+      "handle": "@Spanish_SOS",
+      "source": "https://www.youtube.com/channel/UC9mvVEdL9Tllkit5v2Qv8UQ"
+    },
+    {
+      "key": "fr",
+      "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
+      "registered_handle": "SIS_FrenchSurvival",
+      "status": "verified_public_page",
+      "title": "French_SOS",
+      "handle": "@french_sos",
+      "source": "https://www.youtube.com/channel/UCmt8f9yUT6iTxBys8eH4-Cg"
+    },
+    {
+      "key": "de",
+      "channel_id": "UCKF98zgzm7YRWlyMaoJJKIQ",
+      "registered_handle": "SIS_GermanSurvival",
+      "status": "verified_public_page",
+      "title": "German_SOS",
+      "handle": "@german_sos",
+      "source": "https://www.youtube.com/channel/UCKF98zgzm7YRWlyMaoJJKIQ"
+    },
+    {
+      "key": "it",
+      "channel_id": "UCK8B-BM09Cz-ockaQYLL5LA",
+      "registered_handle": "SIS_ItalianSurvival",
+      "status": "verified_public_page",
+      "title": "Italian_SOS",
+      "handle": "@Italian_SOS",
+      "source": "https://www.youtube.com/channel/UCK8B-BM09Cz-ockaQYLL5LA"
+    },
+    {
+      "key": "pt",
+      "channel_id": "UCKvKhETLGPaRV3qfWv2bM2g",
+      "registered_handle": "Portuguese_survival",
+      "status": "verified_public_page",
+      "title": "Portuguese_SOS",
+      "handle": "@Portuguese_SOS",
+      "source": "https://www.youtube.com/channel/UCKvKhETLGPaRV3qfWv2bM2g"
+    },
+    {
+      "key": "health_japan",
+      "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
+      "registered_handle": "Health_Clinic_Japan",
+      "status": "verified_public_page",
+      "title": "Health_Clinic_Japan",
+      "handle": "@Health_Clinic_Japan",
+      "source": "https://www.youtube.com/channel/UCC_PcHMv-Uxpr00Pjw_J2Wg"
+    },
+    {
+      "key": "health_usa",
+      "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
+      "registered_handle": "health_clinic_USA",
+      "status": "verified_public_page",
+      "title": "Health Clinic USA",
+      "handle": "@health_clinic_USA",
+      "source": "https://www.youtube.com/channel/UC91BpNSb4nUwD6jrpthK7FQ"
+    },
+    {
+      "key": "shopping",
+      "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
+      "registered_handle": "jisoopicks",
+      "status": "verified_public_page",
+      "title": "Seoul_Jisoo1",
+      "handle": "@rosiespicks",
+      "source": "https://www.youtube.com/channel/UCAizx0tPkRSol8sIhanN_QQ"
+    }
+  ],
+  "checked_on_kst": "2026-12-01",
+  "recorded_at_kst": "2026-12-01T23:21:30.887788+09:00"
+}

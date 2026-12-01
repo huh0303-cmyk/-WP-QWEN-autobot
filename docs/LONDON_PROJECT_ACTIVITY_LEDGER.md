@@ -1557,3 +1557,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — Mozart restored; KPOP owner consent displayed
 
 - Mozart @cafe_mozart / UC7jOhyMa-FIrzZuea97z1Pw verified and matching triplet saved at 2026-12-01T14:11:08Z. Current target is KPOP @kpop_studio7 / UCKZsfAWyCmY0jckf4IWZrqw. Selected CAFE_KPOP in the live Google brand chooser; unverified-app warning is displayed and retained for owner review. No automated warning bypass or public upload. Remaining retry targets include NASA, Silent Era, Starbucks, then ten languages and shopping; proceed one target at a time to prevent screen/instruction misalignment.
+
+## 2026-12-01 KST — Prior handles corrected and saved-token recheck started
+
+- Owner requested all previous OAuth/token/incorrect mapping work be revalidated now. Exact public channel metadata verifies 22 IDs/current handles; NASA remains publicly unverified. Dated evidence and mapping live fields preserve locked UC IDs and supersede stale handles. Silent Era, Starbucks, TOPIK, English and KPOP were exact-ID verified and stored; current Japanese personal-account step is pending. Fresh stored-token audit 46665165790 and read-only calendar forensic check dispatched. Added supplementary identity checks and current-handle dashboard labels; 26 focused tests pass. Full editorial production remains unverified; no new/public upload. See audit document for timestamps and corrected handles.

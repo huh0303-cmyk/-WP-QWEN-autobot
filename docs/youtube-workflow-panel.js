@@ -32,7 +32,7 @@
   const errors = {invalid_grant: '토큰 만료·취소 또는 클라이언트 불일치: 해당 채널 재인증 필요', invalid_client: 'OAuth 클라이언트 설정 확인 필요', unauthorized_client: '토큰과 OAuth 클라이언트 조합 확인 필요', missing_credentials: '기존 자격증명 설정 누락', channel_identity_mismatch: '대상 채널 불일치', identity_scope_or_api_rejected: '채널 조회 권한 또는 API 접근 확인 필요', upload_scope_unverified: '업로드 권한 확인 필요'};
   function add(row, kind) {
     const li = document.createElement('li');
-    let text = (row.display_name || row.channel_key) + ' · ' + kind + ' · ' + (statuses[row.status] || '확인 필요') + ' · ' + (stages[row.stage] || '단계 확인 필요');
+    let text = (row.display_name || row.channel_key) + (row.handle ? ' (' + row.handle + ')' : '') + ' · ' + kind + ' · ' + (statuses[row.status] || '확인 필요') + ' · ' + (stages[row.stage] || '단계 확인 필요');
     if (row.error_code) text += ' · ' + (errors[row.error_code] || '오류 격리됨: 실행 기록에서 확인');
     li.textContent = text + ' · ' + new Date(row.checked_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
     if (/^https:\/\/github\.com\/huh0303-cmyk\/-WP-QWEN-autobot\/actions\/runs\/\d+$/.test(row.run_url || '')) {
@@ -52,6 +52,8 @@
         if (extra.ok) additional = (await extra.json()).channels || [];
       } catch (_) { /* Missing supplementary evidence never implies success. */ }
       const channels = Object.values(data.channels || {}), checks = Object.values(data.private_checks || {});
+      const overrides = Object.values(data.additional_channels || {});
+      additional = additional.map(row => overrides.find(x => x.channel_id === row.channel_id) || row);
       additional = additional.concat(Object.values(data.language_channels || {}));
       list.replaceChildren();
       summary.textContent = '핵심 인증 ' + channels.filter(r => r.status === 'verified').length + '/' + channels.length + '채널 · 추가 인증 ' + additional.filter(r => r.status === 'verified').length + '/' + additional.length + '채널 · 미점검 ' + Math.max(0, 23 - channels.length - additional.length) + '채널 · 비공개 시험 검증 ' + checks.filter(r => r.status === 'verified' && r.privacy_status === 'private').length + '건 · 기록 갱신 ' + new Date(data.updated_at).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) + ' KST';
