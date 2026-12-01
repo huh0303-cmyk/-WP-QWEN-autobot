@@ -53,8 +53,19 @@
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
       "error_code": "invalid_grant"
+    },
+    "nasa": {
+      "channel_key": "nasa",
+      "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
+      "display_name": "NASA_XFILES",
+      "checked_at": "2026-12-01T13:22:18.738083+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46655513025",
+      "error_code": "invalid_grant"
     }
   },
   "private_checks": {},
-  "updated_at": "2026-12-01T13:22:17.711295+00:00"
+  "updated_at": "2026-12-01T13:22:19.850429+00:00"
 }
