@@ -321,18 +321,20 @@
       "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
       "display_name": "Chinese_SOS",
       "checked_at": "2026-12-01T15:18:55.335592+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
       "handle": "@Chinese_SOS",
       "publication_key": "2026-12-02:language_zh",
       "upload_attempted": true,
       "video_id": "4wX2U4pG584",
-      "studio_url": "https://studio.youtube.com/video/4wX2U4pG584/edit"
+      "studio_url": "https://studio.youtube.com/video/4wX2U4pG584/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:19:03.533395+00:00",
+  "updated_at": "2026-12-01T15:19:20.868591+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
