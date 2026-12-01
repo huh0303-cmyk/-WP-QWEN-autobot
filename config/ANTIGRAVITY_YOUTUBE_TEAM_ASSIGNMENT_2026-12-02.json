@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "assigned_at_kst": "2026-12-02T02:27:59.264190+09:00",
+  "owner_directive": "24-channel YouTube automatic publishing, monetization and marketing assigned to Antigravity",
+  "channel_registry": "config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json",
+  "youtube_channel_count": 24,
+  "boss": {
+    "conversation_id": "198801f0-c936-44f6-9f35-f43a57ff3911",
+    "allocation_request_delivered": true,
+    "allocation_acknowledgement_confirmed": false
+  },
+  "video_execution": {
+    "conversation_id": "240baccc-8386-42db-b032-3460f92a1539",
+    "role": "Existing YouTube execution specialist"
+  },
+  "specialists": [
+    {
+      "role": "monetization",
+      "title": "London - YouTube Monetization Specialist",
+      "conversation_id": "e2570e38-8a49-468a-a0bf-72e69df9774d",
+      "creation_confirmed": true,
+      "metadata_confirmed": true,
+      "coordinator_id": "198801f0-c936-44f6-9f35-f43a57ff3911",
+      "acceptance_confirmed": false,
+      "execution_status": "awaiting_role_acknowledgement",
+      "acceptance_receipt": null
+    },
+    {
+      "role": "marketing",
+      "title": "London - YouTube Growth and Marketing Specialist",
+      "conversation_id": "ed1619e3-552e-40a3-b1f0-2edc61d339f9",
+      "creation_confirmed": true,
+      "metadata_confirmed": true,
+      "coordinator_id": "198801f0-c936-44f6-9f35-f43a57ff3911",
+      "acceptance_confirmed": false,
+      "execution_status": "awaiting_role_acknowledgement",
+      "acceptance_receipt": null
+    }
+  ],
+  "paid_overages_enabled": false,
+  "sns_responsibility": "Codex; separate existing task",
+  "brief": "docs/ANTIGRAVITY_YOUTUBE_TEAM_ASSIGNMENT_2026-12-02.md"
+}
