@@ -1,0 +1,13 @@
+{
+  "date_kst": "2026-12-02",
+  "tool": "Existing installed Antigravity agentapi send-message",
+  "recipient_id": "198801f0-c936-44f6-9f35-f43a57ff3911",
+  "title": "Owner YouTube assignment and monetization priority",
+  "delivery_response": "sendMessage.recipientId matched existing coordinator",
+  "cli_exit_code": 0,
+  "assignment_reference": "docs/ANTIGRAVITY_YOUTUBE_HANDOFF_2026-12-02.md",
+  "handoff_commit": "36dbc9f4285fa19070a7055a1764ac70a7280414",
+  "actual_swarm_allocation": "unconfirmed",
+  "execution_started": "unconfirmed",
+  "paid_overages_enabled": false
+}

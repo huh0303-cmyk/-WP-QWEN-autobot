@@ -66,3 +66,11 @@ must be reported separately; do not invent a reason for zero earnings. TikTok TO
 along with Facebook, Instagram and Threads. Metricool brand 7080348 currently maps
 to the TOPIK YouTube ID, TikTok seoultopik, Instagram korean_sos1 and Facebook asset
 1128119143729384. Connection metadata is not proof of current write access/revenue.
+
+## Delivery checkpoint
+
+The handoff message was delivered successfully through the installed Antigravity
+agentapi to coordinator 198801f0-c936-44f6-9f35-f43a57ff3911. See
+`docs/evidence/antigravity-youtube-handoff-receipt-2026-12-02.json`. Allocation and
+execution are not yet acknowledged. Do not treat message delivery as active swarm
+execution. No paid quota overage or new agent was enabled.
