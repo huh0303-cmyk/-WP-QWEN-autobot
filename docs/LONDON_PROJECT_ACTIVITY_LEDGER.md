@@ -1500,3 +1500,8 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Owner reported that the English login credentials failed and that the password is not known. Stop repeated sign-in submissions; do not guess credentials, read saved passwords, or initiate a password change on the owner's behalf.
 - Official Instagram sign-in for the Threads SSO flow remains at the owner's authentication handoff with username english_sos1. No English token was issued or saved. Owner-controlled password recovery is required before this account can be completed; other accounts can continue independently when their authenticated sessions are available.
 - Remaining requested scope is unchanged: complete Threads English/Chinese/Seoul Journal registrations, then all six Instagram checks, relevant card-format real publications, and remaining Japanese/Korean test-post cleanup. Jisoo test deletion is owner-reported, not independently verified.
+
+## 2026-12-01 KST — YouTube control workflow audit checkpoint
+
+- task_id: youtube-control-private-workflow-20261201. See docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md for current evidence, repository mapping correction, authorized private-only test scope, defects and next actions. Existing user working-copy changes preserved; no upload, public release, secret or environment mutation occurred.
+
