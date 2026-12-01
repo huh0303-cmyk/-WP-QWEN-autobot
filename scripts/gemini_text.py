@@ -48,6 +48,15 @@ def gemini_generate_text(prompt: str, *, temperature: float = 0.7, language: str
                 print(f"Gemini writer success: {lang} {model} (key #{key_index + 1})")
                 return result.strip()
             except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
-                failures.append(f"key{key_index + 1}:{model}:{type(exc).__name__}")
-                print(f"Gemini writer fallback: {lang} {model} key#{key_index + 1} {type(exc).__name__}")
+                # Log the HTTP status and Google's error message so a failing key, quota or model name is visible in the run log.
+                resp = getattr(exc, "response", None)
+                status = getattr(resp, "status_code", None)
+                detail = ""
+                if resp is not None:
+                    try:
+                        detail = (resp.json().get("error", {}) or {}).get("message", "") or resp.text[:200]
+                    except Exception:
+                        detail = (resp.text or "")[:200]
+                failures.append(f"key{key_index + 1}:{model}:{status or type(exc).__name__}")
+                print(f"Gemini writer fallback: {lang} {model} key#{key_index + 1} {type(exc).__name__} status={status} {detail[:200]}".rstrip())
     raise RuntimeError("WRITERS_EXHAUSTED: " + "; ".join(failures))
