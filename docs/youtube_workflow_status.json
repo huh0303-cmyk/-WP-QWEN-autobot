@@ -503,17 +503,16 @@
       "channel_key": "health_usa",
       "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
       "display_name": "Health Clinic USA",
-      "checked_at": "2026-12-01T15:23:33.873020+00:00",
-      "stage": "oauth",
-      "status": "blocked",
+      "checked_at": "2026-12-01T15:28:18.625825+00:00",
+      "stage": "render",
+      "status": "running",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46676209854",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
       "handle": "@health_clinic_USA",
-      "publication_key": "2026-12-02:health_usa",
-      "error_code": "unauthorized_client"
+      "publication_key": "2026-12-02:health_usa"
     }
   },
-  "updated_at": "2026-12-01T15:28:20.425730+00:00",
+  "updated_at": "2026-12-01T15:28:22.013956+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
