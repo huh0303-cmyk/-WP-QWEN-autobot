@@ -24,7 +24,7 @@ SITES = [
     "https://ktech365.com", "https://kskin365.com", "https://oliveyoungkorea.com",
     "https://kworld365.com", "https://k-trip365.com", "https://k-visa365.com",
     "https://koreawedding365.com", "https://kstudy365.com", "https://studyinkorea365.com",
-    "https://kieca-korea.org", "https://ksa-korea.org", "https://sis-korea.com",
+    "https://kieca-korea.org", "https://ksa-korea.org",
     "https://jobkorea365.com", "https://jobinkorea365.com", "https://jobkoreaglobal.com",
     "https://korea365.org", "https://koreanews365.com", "https://theseouljournal.com",
 ]

@@ -1,0 +1,111 @@
+name: SNS Publishing, Metrics & Site Retirement Tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/meta_12_publisher.py"
+      - "scripts/threads_6_publisher.py"
+      - "scripts/meta_account_preflight.py"
+      - "scripts/facebook_page_preflight.py"
+      - "scripts/meta_oauth_helper.py"
+      - "scripts/tiktok_oauth_helper.py"
+      - "scripts/register_meta_account_token.py"
+      - "scripts/social_public_snapshot.py"
+      - "scripts/social_publish.py"
+      - "scripts/daily_dashboard.py"
+      - "scripts/gsc_unified_ranking.py"
+      - "scripts/wp_health_audit.py"
+      - "scripts/opening_recent_snapshot.py"
+      - "scripts/audit_adsense_sites.py"
+      - "scripts/daily_site_traffic.py"
+      - "scripts/a_group_sequential_dispatch.py"
+      - "scripts/publish_watchdog.py"
+      - "config/automation_rooms.json"
+      - "config/adsense_site_status.json"
+      - "config/affiliate/portfolio-master-policy-2026-11-05.json"
+      - "docs/dashboard.json"
+      - ".github/workflows/meta-five-account-daily-preflight.yml"
+      - ".github/workflows/meta-12-randomized-publisher.yml"
+      - ".github/workflows/threads-6-publisher.yml"
+      - ".github/workflows/social-public-metrics.yml"
+      - ".github/workflows/sns-pipeline-and-site-retirement-tests.yml"
+      - "tests/test_sns_publishing_pipeline.py"
+      - "tests/test_sis_korea_retirement.py"
+      - "tests/test_social_public_snapshot.py"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/meta_12_publisher.py"
+      - "scripts/threads_6_publisher.py"
+      - "scripts/meta_oauth_helper.py"
+      - "scripts/tiktok_oauth_helper.py"
+      - "scripts/social_public_snapshot.py"
+      - "scripts/daily_dashboard.py"
+      - "tests/test_sns_publishing_pipeline.py"
+      - "tests/test_sis_korea_retirement.py"
+      - ".github/workflows/sns-pipeline-and-site-retirement-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install pytest pillow requests pyyaml -q
+      - name: Compile modified scripts
+        run: |
+          python -m py_compile \
+            scripts/meta_12_publisher.py \
+            scripts/threads_6_publisher.py \
+            scripts/meta_account_preflight.py \
+            scripts/facebook_page_preflight.py \
+            scripts/meta_oauth_helper.py \
+            scripts/tiktok_oauth_helper.py \
+            scripts/register_meta_account_token.py \
+            scripts/social_public_snapshot.py \
+            scripts/social_publish.py \
+            scripts/daily_dashboard.py \
+            scripts/gsc_unified_ranking.py \
+            scripts/wp_health_audit.py \
+            scripts/opening_recent_snapshot.py \
+            scripts/audit_adsense_sites.py \
+            scripts/daily_site_traffic.py \
+            scripts/a_group_sequential_dispatch.py \
+            scripts/publish_watchdog.py
+      - name: Validate workflow YAML syntax
+        run: |
+          python -c "import yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in [
+            '.github/workflows/meta-five-account-daily-preflight.yml',
+            '.github/workflows/meta-12-randomized-publisher.yml',
+            '.github/workflows/threads-6-publisher.yml',
+            '.github/workflows/social-public-metrics.yml',
+            '.github/workflows/sns-pipeline-and-site-retirement-tests.yml'
+          ]]"
+      - name: Run SNS, metrics, and site-retirement regression tests
+        run: |
+          PYTHONPATH=. python -m pytest -v \
+            tests/test_sis_korea_retirement.py \
+            tests/test_sns_publishing_pipeline.py \
+            tests/test_social_public_snapshot.py \
+            tests/test_meta_12_identity.py \
+            tests/test_meta_account_preflight_identity.py \
+            tests/test_meta_daily_schedule.py \
+            tests/test_meta_five_account_policy.py \
+            tests/test_meta_publish.py \
+            tests/test_meta_static.py \
+            tests/test_facebook_page_preflight.py \
+            tests/test_social_publish_language_routing.py \
+            tests/test_social_topic_publish.py \
+            tests/test_social_native_copy.py \
+            tests/test_ceo_sns_probe.py \
+            tests/test_adsense_audit.py \
+            tests/test_room_safety_contract.py \
+            tests/test_daily_dashboard_content_metadata.py

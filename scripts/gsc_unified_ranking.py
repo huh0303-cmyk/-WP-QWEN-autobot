@@ -26,6 +26,17 @@ INACTIVE_BLOGSPOT_URLS = {
     "https://jobkorea365.blogspot.com",
     "https://k-health365-edu.blogspot.com",
 }
+RETIRED_WP_DOMAINS = frozenset({
+    "ksa-korea.org",
+    "ki-korea.com",
+    "sis-korea.com",
+    "theseouljournal.com",
+})
+
+
+def _host_of(url: str) -> str:
+    host = str(url or "").split("://", 1)[-1].split("/", 1)[0].lower()
+    return host[4:] if host.startswith("www.") else host
 
 
 def load_active_targets():
@@ -36,7 +47,9 @@ def load_active_targets():
         if item.get("platform") == "wordpress"
         and item.get("enabled") is not False
         and item.get("retired") is not True
+        and str(item.get("status") or "").lower() != "retired"
         and item.get("url")
+        and _host_of(item.get("url")) not in RETIRED_WP_DOMAINS
     ]
     portfolio = json.loads((ROOT / "config" / "blogger_portfolio.json").read_text(encoding="utf-8"))
     blogspot = [

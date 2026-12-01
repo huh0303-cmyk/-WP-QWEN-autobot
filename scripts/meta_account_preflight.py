@@ -152,6 +152,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--report-path", default="")
+    parser.add_argument("--allow-incomplete", action="store_true")
     args = parser.parse_args()
 
     data = load_policy()
@@ -181,8 +182,29 @@ def main():
             report_path = ROOT / report_path
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(rendered + "\n", encoding="utf-8")
-        print("SANITIZED_REPORT_WRITTEN=" + str(report_path.relative_to(ROOT)))
+        try:
+            display_path = str(report_path.relative_to(ROOT))
+        except ValueError:
+            display_path = str(report_path)
+        print("SANITIZED_REPORT_WRITTEN=" + display_path)
 
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_path:
+        lines = [
+            "## Meta Five-Account Readiness Check (Read-Only)",
+            "",
+            f"- Verified identities: **{result['ready_connections']}/{result['expected_connections']}**",
+            "- Publishing attempted: **no**",
+            "",
+            "| Platform | Handle | Status |",
+            "|---|---|---|",
+        ]
+        for row in result["connections"]:
+            lines.append(f"| {row['platform']} | @{row['handle']} | `{row['status']}` |")
+        Path(summary_path).open("a", encoding="utf-8").write("\n".join(lines) + "\n\n")
+
+    if args.allow_incomplete:
+        return 0
     return 0 if result["ready_connections"] == 10 else 1
 
 

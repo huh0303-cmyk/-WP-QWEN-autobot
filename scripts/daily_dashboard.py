@@ -29,12 +29,20 @@ KST = dt.timezone(dt.timedelta(hours=9))
 OUT = ROOT / "docs" / "dashboard.json"
 HIST = ROOT / "data" / "dashboard_history.json"
 PAGEVIEWS_HIST = ROOT / "data" / "blogger_pageviews_history.json"
+RETIRED_WP_DOMAINS = frozenset({"ksa-korea.org", "ki-korea.com", "sis-korea.com", "theseouljournal.com"})
 EMPTY = dict(clicks=None, clicks_delta=None, impressions=None, impressions_delta=None,
              cumulative=None, cumulative_delta=None, cumulative_impressions=None,
              google_indexed=None, google_indexed_delta=None, google_indexed_status="GSC_INDEX_COUNT_UNAVAILABLE",
              google_indexed_checked_at=None)
 SEARCH_EMPTY = dict(clicks=None, clicks_delta=None, impressions=None, impressions_delta=None,
                     cumulative=None, cumulative_delta=None, cumulative_impressions=None)
+
+
+def is_retired_wordpress_url(url):
+    host = (urlparse(str(url or "")).hostname or str(url or "").split("://", 1)[-1].split("/", 1)[0]).lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host in RETIRED_WP_DOMAINS
 
 
 def token():
@@ -378,18 +386,19 @@ def main():
                 for room in rooms.get("rooms", [])
                 if room.get("platform") == "naver" and room.get("enabled") and room.get("destination_id")]
     targets += [("newsroom", item["url"].rstrip("/"), item.get("name", item.get("url", ""))) for item in hub.get("sites", [])
-                if item.get("platform") == "wordpress" and item.get("url", "").rstrip("/") not in wp23_sites
-                and "ksa-korea.org" not in item.get("url", "").lower()
-                and "theseouljournal.com" not in item.get("url", "").lower()]
-    # Retired destinations: exclude from dashboard inventory without deleting any site content.
-    # Exclude retired WordPress newsroom domains; only the 31 visible active Blogger destinations are included.
-    targets = [t for t in targets if "ksa-korea.org" not in t[1].lower()
-               and "theseouljournal.com" not in t[1].lower()]
-    # Only one newsroom is active in the control-room inventory.
-    newsroom_targets = [t for t in targets if t[0] == "newsroom"]
+                if item.get("platform") == "wordpress"
+                and item.get("enabled") is not False
+                and item.get("retired") is not True
+                and str(item.get("status", "")).lower() != "retired"
+                and item.get("url", "").rstrip("/") not in wp23_sites
+                and not is_retired_wordpress_url(item.get("url", ""))]
+    # Retired destinations: exclude retired WordPress/newsroom domains without touching Blogspot (e.g. sis-korea.blogspot.com).
+    targets = [t for t in targets if not (t[0] in {"wordpress", "newsroom"} and is_retired_wordpress_url(t[1]))]
+    # Only one newsroom is active in the control-room inventory (koreanews365.com).
+    newsroom_targets = [t for t in targets if t[0] == "newsroom" and "koreanews365.com" in t[1].lower()]
+    targets = [t for t in targets if t[0] != "newsroom"]
     if newsroom_targets:
-        chosen = next((t for t in newsroom_targets if "koreanews365.com" in t[1].lower()), newsroom_targets[0])
-        targets = [t for t in targets if t[0] != "newsroom"]
+        chosen = newsroom_targets[0]
         targets.append((chosen[0], chosen[1], "Koreanews365.com"))
     targets = list(dict.fromkeys(targets))
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {}

@@ -11,7 +11,7 @@ SITES = [
     "krealestate365.com","ktech365.com","kskin365.com","oliveyoungkorea.com",
     "kworld365.com","k-trip365.com","k-visa365.com","koreawedding365.com",
     "kstudy365.com","studyinkorea365.com","kieca-korea.org","ksa-korea.org",
-    "sis-korea.com","jobkorea365.com","jobinkorea365.com","jobkoreaglobal.com",
+    "jobkorea365.com","jobinkorea365.com","jobkoreaglobal.com",
     "korea365.org","koreanews365.com","theseouljournal.com",
 ]
 

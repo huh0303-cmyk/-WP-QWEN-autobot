@@ -253,13 +253,15 @@
       "room_id": "wp_sis",
       "platform": "wordpress",
       "name": "sis-korea.com",
-      "enabled": true,
+      "enabled": false,
       "workflow": "daily-network-publish.yml",
       "language": "en",
       "group": "B",
-      "publish_policy": "draft",
+      "publish_policy": "paused",
       "duplicate_guard": true,
-      "status": "READY"
+      "status": "RETIRED",
+      "retired_at": "2026-11-09",
+      "retirement_reason": "Owner permanently discontinued sis-korea.com; excluded from WordPress publishing, audits, and control room. sis-korea.blogspot.com remains active."
     },
     {
       "room_id": "wp_jobkorea365",

@@ -2,6 +2,7 @@ name: Affiliate Engine — new WordPress and Blogger content
 
 on:
   push:
+    branches: [main]
     paths:
       - "affiliate-engine/runner.py"
       - "affiliate-engine/config/affiliate-routing.json"
@@ -77,7 +78,6 @@ jobs:
           STUDYINKOREA365COM: ${{ secrets.STUDYINKOREA365COM }}
           KIECAKOREAORG: ${{ secrets.KIECAKOREAORG }}
           KSAKOREAORG: ${{ secrets.KSAKOREAORG }}
-          SISKOREACOM: ${{ secrets.SISKOREACOM }}
           JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
           JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
           JOBKOREAGLOBALCOM: ${{ secrets.JOBKOREAGLOBALCOM }}

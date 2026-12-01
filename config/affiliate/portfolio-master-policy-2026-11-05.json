@@ -233,17 +233,6 @@
       "reason": "비영리 유학 정보와 대학 연결 중심"
     },
     {
-      "domain": "sis-korea.com",
-      "provider": "coupang",
-      "count": 10,
-      "categories": [
-        "TOPIK 교재",
-        "한국어 학습도구",
-        "문구",
-        "교육 장비"
-      ]
-    },
-    {
       "domain": "jobkorea365.com",
       "provider": "coupang",
       "count": 10,

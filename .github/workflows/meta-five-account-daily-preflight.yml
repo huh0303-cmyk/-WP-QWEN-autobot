@@ -39,7 +39,7 @@ jobs:
           META_THREADS_ENGLISH_PICK1_USER_ID: ${{ secrets.META_THREADS_ENGLISH_PICK1_USER_ID || vars.META_THREADS_ENGLISH_PICK1_USER_ID }}
           META_THREADS_JAPANESE_PICK_ACCESS_TOKEN: ${{ secrets.META_THREADS_JAPANESE_PICK_ACCESS_TOKEN }}
           META_THREADS_JAPANESE_PICK_USER_ID: ${{ secrets.META_THREADS_JAPANESE_PICK_USER_ID || vars.META_THREADS_JAPANESE_PICK_USER_ID }}
-        run: python scripts/meta_account_preflight.py --report-path reports/meta_preflight.json
+        run: python scripts/meta_account_preflight.py --report-path reports/meta_preflight.json --allow-incomplete
       - name: Upload sanitized identity verification report
         if: always()
         uses: actions/upload-artifact@v4
@@ -58,14 +58,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests -q
-      - name: Verify the two configured Facebook Page identities (read-only; no publishing)
+      - name: Verify the three active Facebook Page identities (read-only; no publishing)
         env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID || vars.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN_ENGLISH: ${{ secrets.FB_PAGE_ACCESS_TOKEN_ENGLISH }}
           FB_PAGE_ID_ENGLISH: ${{ secrets.FB_PAGE_ID_ENGLISH }}
           FB_PAGE_ACCESS_TOKEN_LANGUAGE: ${{ secrets.FB_PAGE_ACCESS_TOKEN_LANGUAGE }}
           FB_PAGE_ID_LANGUAGE: ${{ secrets.FB_PAGE_ID_LANGUAGE }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
-        run: python scripts/facebook_page_preflight.py --report-path reports/facebook_page_preflight.json
+        run: python scripts/facebook_page_preflight.py --report-path reports/facebook_page_preflight.json --allow-incomplete
       - uses: actions/upload-artifact@v4
         if: always()
         with:

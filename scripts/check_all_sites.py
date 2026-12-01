@@ -23,7 +23,6 @@ SITES = [
     ("https://studyinkorea365.com",    "STUDYINKOREA365COM",    44),
     ("https://kieca-korea.org",        "KIECAKOREAORG",         24),
     ("https://ksa-korea.org",          "KSAKOREAORG",           25),
-    ("https://sis-korea.com",          "SISKOREACOM",           29),
     ("https://jobkorea365.com",        "JOBKOREA365COM",        57),
     ("https://jobinkorea365.com",      "JOBINKOREA365COM",      64),
     ("https://jobkoreaglobal.com",     "JOBKOREAGLOBALCOM",     54),

@@ -4806,29 +4806,6 @@
    "cumulative_delta": null,
    "cumulative_impressions": null,
    "rank": 63
-  },
-  {
-   "site": "sis-korea.com",
-   "url": "https://sis-korea.com",
-   "platform": "newsroom",
-   "display_name": "Koreanews365.com",
-   "status": "NO_GSC_ACCESS",
-   "gsc_property": null,
-   "google_indexed": null,
-   "google_indexed_status": "GSC_INDEX_COUNT_UNAVAILABLE",
-   "google_indexed_checked_at": null,
-   "google_indexed_delta": null,
-   "content": null,
-   "latest_publish_date": null,
-   "content_delta": null,
-   "clicks": null,
-   "clicks_delta": null,
-   "impressions": null,
-   "impressions_delta": null,
-   "cumulative": null,
-   "cumulative_delta": null,
-   "cumulative_impressions": null,
-   "rank": 64
   }
  ]
 }

@@ -745,7 +745,6 @@ def get_site_data():
         {"domain": "jobinkorea365.com", "today": 82, "total": 2400, "diff": 10, "persona": "", "tone": ""},
         {"domain": "jobkoreaglobal.com", "today": 75, "total": 2100, "diff": 3, "persona": "", "tone": ""},
         {"domain": "oliveyoungkorea.com", "today": 70, "total": 1900, "diff": -4, "persona": "", "tone": ""},
-        {"domain": "sis-korea.com", "today": 65, "total": 1600, "diff": 2, "persona": "", "tone": ""},
         {"domain": "studyinkorea365.com", "today": 60, "total": 1300, "diff": 1, "persona": "", "tone": ""},
         {"domain": "theseouljournal.com", "today": 55, "total": 1000, "diff": 0, "persona": "", "tone": ""}
     ]

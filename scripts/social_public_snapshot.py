@@ -35,12 +35,23 @@ def iso_now() -> str:
 
 
 def date_part(value: Any) -> str | None:
-    if not value:
+    if value is None or value == "":
         return None
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        try:
+            return datetime.fromtimestamp(float(value), timezone.utc).astimezone(KST).date().isoformat()
+        except (OSError, OverflowError, ValueError):
+            return None
+    text = str(value).strip()
+    if text.isdigit() and len(text) >= 9:
+        try:
+            return datetime.fromtimestamp(int(text), timezone.utc).astimezone(KST).date().isoformat()
+        except (OSError, OverflowError, ValueError):
+            return None
     try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date().isoformat()
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).date().isoformat()
     except (TypeError, ValueError):
-        return str(value)[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", str(value)) else None
+        return text[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", text) else None
 
 
 def as_int(value: Any) -> int | None:
@@ -143,64 +154,84 @@ def base_record(row: dict[str, Any]) -> dict[str, Any]:
 
 def fetch_youtube(rows: list[dict[str, Any]], api_key: str) -> dict[str, dict[str, Any]]:
     channels = []
+    handle_rows = []
     for row in rows:
-        match = re.search(r"/channel/(UC[A-Za-z0-9_-]{20,})", str(row.get("url") or ""))
+        url_text = str(row.get("url") or "")
+        match = re.search(r"/channel/(UC[A-Za-z0-9_-]{20,})", url_text)
         if match:
             channels.append((row, match.group(1)))
-    if not channels:
+            continue
+        handle_match = re.search(r"/@([A-Za-z0-9._-]+)", url_text)
+        handle = (handle_match.group(1) if handle_match else str(row.get("handle") or "").strip().lstrip("@"))
+        if handle:
+            handle_rows.append((row, handle))
+    if not channels and not handle_rows:
         return {}
     if not api_key:
-        return {account_key(row): {"status": "auth_needed", "error": "GitHub Secret YOUTUBE_API_KEY 없음"} for row, _ in channels}
+        all_rows = [row for row, _ in channels] + [row for row, _ in handle_rows]
+        return {account_key(row): {"status": "auth_needed", "error": "GitHub Secret YOUTUBE_API_KEY 없음"} for row in all_rows}
 
-    ids = [channel_id for _, channel_id in channels]
     collected: dict[str, dict[str, Any]] = {}
     latest_video_ids: dict[str, str] = {}
+
+    def record_channel_item(row: dict[str, Any], item: dict[str, Any] | None) -> None:
+        key = account_key(row)
+        if not item:
+            collected[key] = {"status": "api_error", "error": "YouTube API에서 채널 ID를 찾지 못함"}
+            return
+        snippet = item.get("snippet", {})
+        stats = item.get("statistics", {})
+        metrics = {
+            "status": "ok",
+            "followers": as_int(stats.get("subscriberCount")),
+            "subscribers": as_int(stats.get("subscriberCount")),
+            "total_views": as_int(stats.get("viewCount")),
+            "total_metric_label": "누적 조회수",
+            "content_count": as_int(stats.get("videoCount")),
+            "account_created_at": date_part(snippet.get("publishedAt")),
+            "creation_date_note": "YouTube Data API channels.snippet.publishedAt",
+            "data_source": "YouTube Data API v3",
+            "last_successful_at": iso_now(),
+            "error": "",
+        }
+        uploads = (item.get("contentDetails", {}).get("relatedPlaylists") or {}).get("uploads")
+        if uploads:
+            try:
+                latest = get_json("https://www.googleapis.com/youtube/v3/playlistItems",
+                                  params={"part": "snippet,contentDetails", "playlistId": uploads,
+                                          "maxResults": 1, "key": api_key})
+                items = latest.get("items", [])
+                if items:
+                    details = items[0].get("contentDetails", {})
+                    item_snippet = items[0].get("snippet", {})
+                    metrics["last_publish"] = date_part(details.get("videoPublishedAt") or item_snippet.get("publishedAt"))
+                    metrics["latest_content_title"] = item_snippet.get("title") or None
+                    metrics["latest_content_published_at"] = details.get("videoPublishedAt") or item_snippet.get("publishedAt")
+                    video_id = details.get("videoId") or (item_snippet.get("resourceId") or {}).get("videoId")
+                    if video_id:
+                        latest_video_ids[key] = video_id
+                        metrics["latest_content_url"] = f"https://www.youtube.com/watch?v={video_id}"
+            except Exception as exc:
+                metrics["last_publish_error"] = str(exc)[:180]
+        collected[key] = metrics
+
+    ids = [channel_id for _, channel_id in channels]
     for offset in range(0, len(ids), 50):
         batch = ids[offset:offset + 50]
         data = get_json("https://www.googleapis.com/youtube/v3/channels",
                         params={"part": "snippet,statistics,contentDetails", "id": ",".join(batch), "key": api_key})
         found = {item["id"]: item for item in data.get("items", []) if item.get("id")}
         for row, channel_id in channels[offset:offset + 50]:
-            key = account_key(row)
-            item = found.get(channel_id)
-            if not item:
-                collected[key] = {"status": "api_error", "error": "YouTube API에서 채널 ID를 찾지 못함"}
-                continue
-            snippet = item.get("snippet", {})
-            stats = item.get("statistics", {})
-            metrics = {
-                "status": "ok",
-                "followers": as_int(stats.get("subscriberCount")),
-                "subscribers": as_int(stats.get("subscriberCount")),
-                "total_views": as_int(stats.get("viewCount")),
-                "total_metric_label": "누적 조회수",
-                "content_count": as_int(stats.get("videoCount")),
-                "account_created_at": date_part(snippet.get("publishedAt")),
-                "creation_date_note": "YouTube Data API channels.snippet.publishedAt",
-                "data_source": "YouTube Data API v3",
-                "last_successful_at": iso_now(),
-                "error": "",
-            }
-            uploads = (item.get("contentDetails", {}).get("relatedPlaylists") or {}).get("uploads")
-            if uploads:
-                try:
-                    latest = get_json("https://www.googleapis.com/youtube/v3/playlistItems",
-                                      params={"part": "snippet,contentDetails", "playlistId": uploads,
-                                              "maxResults": 1, "key": api_key})
-                    items = latest.get("items", [])
-                    if items:
-                        details = items[0].get("contentDetails", {})
-                        snippet = items[0].get("snippet", {})
-                        metrics["last_publish"] = date_part(details.get("videoPublishedAt") or snippet.get("publishedAt"))
-                        metrics["latest_content_title"] = snippet.get("title") or None
-                        metrics["latest_content_published_at"] = details.get("videoPublishedAt") or snippet.get("publishedAt")
-                        video_id = details.get("videoId") or (snippet.get("resourceId") or {}).get("videoId")
-                        if video_id:
-                            latest_video_ids[key] = video_id
-                            metrics["latest_content_url"] = f"https://www.youtube.com/watch?v={video_id}"
-                except Exception as exc:
-                    metrics["last_publish_error"] = str(exc)[:180]
-            collected[key] = metrics
+            record_channel_item(row, found.get(channel_id))
+
+    for row, handle in handle_rows:
+        try:
+            data = get_json("https://www.googleapis.com/youtube/v3/channels",
+                            params={"part": "snippet,statistics,contentDetails", "forHandle": handle, "key": api_key})
+            items = data.get("items", [])
+            record_channel_item(row, items[0] if items else None)
+        except Exception as exc:
+            collected[account_key(row)] = {"status": "api_error", "error": str(exc)[:180]}
 
     # Latest-item engagement is fetched in batches to keep YouTube quota use low.
     video_ids = list(latest_video_ids.values())
@@ -278,10 +309,24 @@ def fetch_facebook(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
 def fetch_instagram(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
     token = str(auth.get("access_token") or "").strip()
     user_id = str(auth.get("user_id") or auth.get("ig_user_id") or auth.get("id") or "").strip()
-    if not token or not user_id:
-        return {"status": "auth_needed", "error": "Instagram Business/Creator user_id와 access_token 등록 필요"}
-    base = f"https://graph.facebook.com/{META_VERSION}/{user_id}"
+    if not token:
+        return {"status": "auth_needed", "error": "Instagram Business/Creator access_token 등록 필요"}
+    login_type = str(auth.get("login_type") or "").strip().lower()
+    use_ig_graph = login_type == "instagram" or token.startswith(("IGA", "IGQ"))
+    api_host = "graph.instagram.com" if use_ig_graph else "graph.facebook.com"
+    version = "v25.0" if use_ig_graph else META_VERSION
+    if not user_id:
+        me_fields = "user_id,username" if use_ig_graph else "id,username"
+        me = get_json(f"https://{api_host}/{version}/me", params={"fields": me_fields, "access_token": token})
+        user_id = str(me.get("user_id") or me.get("id") or "").strip()
+        if not user_id:
+            return {"status": "auth_needed", "error": "Instagram user_id를 /me에서 확인할 수 없음"}
+    base = f"https://{api_host}/{version}/{user_id}"
     data = get_json(base, params={"fields": "username,name,followers_count,follows_count,media_count", "access_token": token})
+    expected_handle = str(row.get("handle") or "").strip().lstrip("@").lower()
+    actual_handle = str(data.get("username") or "").strip().lstrip("@").lower()
+    if expected_handle and actual_handle and expected_handle != actual_handle:
+        raise RuntimeError(f"Instagram 계정 불일치: expected=@{expected_handle}, actual=@{actual_handle}")
     latest_post: dict[str, Any] = {}
     try:
         media = get_json(base + "/media", params={
@@ -302,7 +347,7 @@ def fetch_instagram(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]
         "latest_content_text_length": len(caption) if caption else None,
         "latest_content_likes": as_int(latest_post.get("like_count")),
         "latest_content_comments": as_int(latest_post.get("comments_count")),
-        "data_source": f"Instagram Graph API / Meta {META_VERSION}",
+        "data_source": f"Instagram Graph API / {api_host} {version}",
         "last_successful_at": iso_now(),
         "creation_date_note": "Instagram Graph API는 계정 개설일을 제공하지 않음",
         "error": "",
@@ -312,10 +357,20 @@ def fetch_instagram(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]
 def fetch_threads(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
     token = str(auth.get("access_token") or "").strip()
     user_id = str(auth.get("user_id") or auth.get("id") or "").strip()
-    if not token or not user_id:
-        return {"status": "auth_needed", "error": "Threads user_id와 access_token 등록 필요"}
+    if not token:
+        return {"status": "auth_needed", "error": "Threads access_token 등록 필요"}
+    if not user_id:
+        me = get_json("https://graph.threads.net/v1.0/me", params={"fields": "id,username", "access_token": token})
+        user_id = str(me.get("id") or "").strip()
+        expected_handle = str(row.get("handle") or "").strip().lstrip("@").lower()
+        actual_handle = str(me.get("username") or "").strip().lstrip("@").lower()
+        if expected_handle and actual_handle and expected_handle != actual_handle:
+            raise RuntimeError(f"Threads 계정 불일치: expected=@{expected_handle}, actual=@{actual_handle}")
+        if not user_id:
+            return {"status": "auth_needed", "error": "Threads user_id를 /me에서 확인할 수 없음"}
     root = f"https://graph.threads.net/v1.0/{user_id}"
     values: dict[str, Any] = {}
+    errors: dict[str, str] = {}
     try:
         insights = get_json(root + "/threads_insights", params={
             "metric": "followers_count,views,likes,replies,reposts,quotes", "access_token": token,
@@ -329,7 +384,7 @@ def fetch_threads(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
             if isinstance(value, (int, float)):
                 values[name] = int(value)
     except Exception as exc:
-        values["_insights_error"] = str(exc)[:180]
+        errors["insights"] = str(exc)[:180]
     latest_post: dict[str, Any] = {}
     content_count = None
     try:
@@ -350,9 +405,9 @@ def fetch_threads(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
             if not batch:
                 break
     except Exception as exc:
-        values["_media_error"] = str(exc)[:180]
-    if not values and not latest_post:
-        raise RuntimeError(values.get("_insights_error") or values.get("_media_error") or "Threads API에서 측정값을 반환하지 않음")
+        errors["media"] = str(exc)[:180]
+    if not values and not latest_post and content_count is None:
+        raise RuntimeError(errors.get("insights") or errors.get("media") or "Threads API에서 측정값을 반환하지 않음")
     post_text = str(latest_post.get("text") or "")
     return {
         "status": "ok", "followers": as_int(values.get("followers_count")),
@@ -367,7 +422,7 @@ def fetch_threads(row: dict[str, Any], auth: dict[str, Any]) -> dict[str, Any]:
         "latest_content_comments": as_int(latest_post.get("replies")),
         "data_source": "Threads Graph API", "last_successful_at": iso_now(),
         "creation_date_note": "Threads API는 계정 개설일을 제공하지 않음",
-        "error": values.get("_insights_error", "") or values.get("_media_error", ""),
+        "error": errors.get("insights", "") or errors.get("media", ""),
     }
 
 
@@ -447,6 +502,29 @@ def receipt_metadata(row: dict[str, Any]) -> dict[str, Any]:
         if not (role_match or handle_match or name_match):
             continue
         matches.append(receipt)
+    for receipt_file in ("threads_6_publishing_receipts.json", "meta_12_publishing_receipts.json"):
+        try:
+            ledger = json.loads((ROOT / "data" / receipt_file).read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError):
+            continue
+        if not isinstance(ledger, dict):
+            continue
+        for entry in ledger.values():
+            if not isinstance(entry, dict) or entry.get("status") != "PUBLISHED":
+                continue
+            if str(entry.get("platform") or "").lower() != platform:
+                continue
+            entry_handle = str(entry.get("expected_handle") or "").strip().lstrip("@").lower()
+            if handle and entry_handle and (entry_handle == handle or entry_handle.rstrip("1") == handle.rstrip("1")):
+                matches.append({
+                    "platform": platform,
+                    "handle": entry_handle,
+                    "title": first_line(entry.get("caption")),
+                    "url": entry.get("public_url"),
+                    "published_at": entry.get("published_at_kst") or entry.get("at_kst"),
+                    "character_count": len(str(entry.get("caption") or "")) or None,
+                    "text_engine": entry.get("model") or None,
+                })
     receipt = max(matches, key=lambda item: str(item.get("published_at") or "")) if matches else {}
     content_id = str(receipt.get("content_id") or "")
     spec = {}
@@ -467,15 +545,23 @@ def receipt_metadata(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def load_auth_config() -> tuple[dict[str, Any], str]:
+    raw = os.environ.get("SOCIAL_METRICS_AUTH_JSON", "").strip()
+    if not raw:
+        return {}, ""
+    try:
+        parsed = json.loads(raw)
+        if not isinstance(parsed, dict):
+            return {}, "SOCIAL_METRICS_AUTH_JSON must be a JSON object"
+        return parsed, ""
+    except ValueError as exc:
+        return {}, f"Invalid SOCIAL_METRICS_AUTH_JSON: {type(exc).__name__}"
+
+
 def collect() -> dict[str, Any]:
     inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
     rows = inventory.get("accounts", [])
-    try:
-        auth_config = json.loads(os.environ.get("SOCIAL_METRICS_AUTH_JSON", "{}") or "{}")
-        if not isinstance(auth_config, dict):
-            raise ValueError("SOCIAL_METRICS_AUTH_JSON must be a JSON object")
-    except ValueError as exc:
-        raise SystemExit(f"Invalid SOCIAL_METRICS_AUTH_JSON: {exc}")
+    auth_config, auth_warning = load_auth_config()
     previous = read_previous()
     results: dict[str, dict[str, Any]] = {}
     youtube_rows = [row for row in rows if row.get("platform") == "YouTube" and row.get("exists", True)]
@@ -573,6 +659,8 @@ def collect() -> dict[str, Any]:
         "platform_status_counts": statuses,
         "accounts": output_rows,
     }
+    if auth_warning:
+        output["auth_config_warning"] = auth_warning
     return output
 
 
