@@ -81,8 +81,8 @@ class PhotoReuseGuard(unittest.TestCase):
     def test_pexels_skips_already_used_photo(self):
         import blogger_free_image as B
         from unittest import mock
-        photos = {"photos": [{"id": 1, "width": 9, "height": 5, "alt": "seoul subway train", "src": {"large": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg"}},
-                             {"id": 2, "width": 9, "height": 5, "alt": "seoul subway station", "src": {"large": "https://images.pexels.com/photos/2/pexels-photo-2.jpeg"}}]}
+        photos = {"photos": [{"id": 1, "width": 1200, "height": 800, "alt": "seoul subway train", "src": {"large": "https://images.pexels.com/photos/1/pexels-photo-1.jpeg"}},
+                             {"id": 2, "width": 1200, "height": 800, "alt": "seoul subway station", "src": {"large": "https://images.pexels.com/photos/2/pexels-photo-2.jpeg"}}]}
         resp = mock.Mock(); resp.raise_for_status = lambda: None; resp.json = lambda: photos
         with mock.patch.object(B, "_key", return_value="k"), mock.patch.object(B.requests, "get", return_value=resp), mock.patch.object(B, "_is_image", return_value=True):
             self.assertEqual(B._pexels("seoul subway", frozenset({"1"}))["id"], "2")
