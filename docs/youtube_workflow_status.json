@@ -156,12 +156,13 @@
       "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
       "display_name": "CAFE_KPOP",
       "checked_at": "2026-12-01T15:05:42.502444+00:00",
-      "stage": "render",
+      "stage": "upload_attempted",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674811544",
       "handle": "@kpop_studio7",
-      "publication_key": "2026-12-02:kpop"
+      "publication_key": "2026-12-02:kpop",
+      "upload_attempted": true
     },
     "history": {
       "channel_key": "history",
@@ -176,7 +177,7 @@
       "publication_key": "2026-12-02:history"
     }
   },
-  "updated_at": "2026-12-01T15:05:51.813544+00:00",
+  "updated_at": "2026-12-01T15:05:53.631772+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
