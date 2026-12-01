@@ -71,13 +71,12 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY._TV2",
-      "checked_at": "2026-12-01T15:05:48.196433+00:00",
+      "checked_at": "2026-12-01T15:50:00.270940+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674830734",
-      "handle": "@HISTORY_TV2",
-      "publication_key": "2026-12-02:history"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46683703477",
+      "handle": "@HISTORY_TV2"
     },
     "invention": {
       "channel_key": "invention",
@@ -512,7 +511,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:49:58.680343+00:00",
+  "updated_at": "2026-12-01T15:50:00.772170+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
