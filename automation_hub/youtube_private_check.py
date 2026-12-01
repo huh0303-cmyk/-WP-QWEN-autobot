@@ -36,6 +36,22 @@ def language_audit_channels():
             for row in data['languages'] if row['language_code'] not in {'ko', 'ja'}]
 
 
+def supplementary_audit_channels():
+    master = json.loads((ROOT / 'config/YOUTUBE_23_CHANNEL_MASTER_LOCK_2026-09-27.json').read_text(encoding='utf-8'))
+    profiles = {'ko': 'LANGUAGE_KO', 'ja': 'LANGUAGE_JA', 'shopping': 'SHOPPING_SEOUL_JISOO1'}
+    return [SimpleNamespace(channel_key=r['key'], secret_profile=profiles[r['key']], channel_id=r['channel_id'],
+                            official_name=r.get('official_name', r['key']), display_name=r.get('official_name', r['key']))
+            for rows in master['groups'].values() for r in rows if r['key'] in profiles]
+
+
+def current_public_identity(channel_id):
+    path = ROOT / 'config/youtube_public_identities_2026-12-01.json'
+    if not path.is_file():
+        return {}
+    rows = json.loads(path.read_text(encoding='utf-8')).get('channels', [])
+    return next((r for r in rows if r['channel_id'] == channel_id and r.get('status') == 'verified_public_page'), {})
+
+
 class CheckFailure(RuntimeError):
     def __init__(self, code):
         self.code = code
@@ -194,6 +210,9 @@ def check_channel(channel, store, *, canary=False, output=None, audit_section='c
            "display_name": channel.official_name or channel.display_name,
            "checked_at": now.isoformat(), "stage": "oauth", "status": "running", "private_only": True,
            "run_url": f"https://github.com/{store.repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"}
+    public_identity = current_public_identity(channel.channel_id)
+    if public_identity:
+        row.update(display_name=public_identity['title'], handle=public_identity['handle'])
     section = "private_checks" if canary else audit_section
     video_id = None
     upload_attempted = False
@@ -241,17 +260,19 @@ def check_channel(channel, store, *, canary=False, output=None, audit_section='c
 def main():
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["audit", "language_audit", "private_canary"], default="audit")
+    parser.add_argument("--mode", choices=["audit", "language_audit", "supplementary_audit", "private_canary"], default="audit")
     parser.add_argument("--channel", default="healing", choices=[c.channel_key for c in load_channels()])
     args = parser.parse_args()
     if args.mode == "private_canary" and (os.environ.get("CONFIRM_PRIVATE_UPLOAD") != "true" or os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1"):
         raise SystemExit("Private test confirmation required; reruns cannot upload")
     store = StatusStore()
     channels = language_audit_channels() if args.mode == 'language_audit' else load_channels()
+    if args.mode == 'supplementary_audit':
+        channels = supplementary_audit_channels()
     if args.mode == "private_canary":
         channels = [c for c in channels if c.channel_key == args.channel]
     results = [check_channel(c, store, canary=args.mode == "private_canary",
-                             audit_section='language_channels' if args.mode == 'language_audit' else 'channels') for c in channels]
+                             audit_section={'language_audit': 'language_channels', 'supplementary_audit': 'additional_channels'}.get(args.mode, 'channels')) for c in channels]
     path = ROOT / "artifacts" / "youtube-private-check.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(results, indent=2), encoding="utf-8")

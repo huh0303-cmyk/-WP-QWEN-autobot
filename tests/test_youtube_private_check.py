@@ -192,3 +192,14 @@ def test_combined_audit_targets_cover_exactly_locked_23_channels():
     locked = {r['channel_id'] for rows in master['groups'].values() for r in rows}
     assert len(core) + len(languages) + len(extra) == 23
     assert core | languages | extra == locked
+
+
+def test_supplementary_checks_use_isolated_existing_profiles():
+    channels = check.supplementary_audit_channels()
+    assert {c.secret_profile for c in channels} == {'LANGUAGE_KO', 'LANGUAGE_JA', 'SHOPPING_SEOUL_JISOO1'}
+    assert len({c.channel_id for c in channels}) == 3
+
+
+def test_unverified_public_lookup_cannot_override_identity():
+    assert check.current_public_identity('UCtNLZO07Oh3UnXPI2CjOgNg') == {}
+    assert check.current_public_identity('UCwrong') == {}

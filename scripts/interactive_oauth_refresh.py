@@ -37,6 +37,12 @@ def authorization_targets():
                     secret_profile='LANGUAGE_' + key.upper() if key in LANGUAGE_ALIASES else 'SHOPPING_SEOUL_JISOO1',
                     secret_alias_profiles=[LANGUAGE_ALIASES[key]] if key in LANGUAGE_ALIASES else [],
                     handle=row['handle'])
+    public_path = ROOT / 'config/youtube_public_identities_2026-12-01.json'
+    if public_path.is_file():
+        for row in json.loads(public_path.read_text(encoding='utf-8')).get('channels', []):
+            target = targets.get(row['key'])
+            if target and target.channel_id == row['channel_id'] and row.get('status') == 'verified_public_page':
+                target.handle = row['handle'].lstrip('@')
     return targets
 
 
@@ -99,7 +105,7 @@ def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
         auth_url, expected_state = flow.authorization_url(access_type="offline", prompt="consent select_account", **hints)
         if not webbrowser.open(auth_url):
             raise RuntimeError("owner_browser_open_failed")
-        print(f"AUTH_SCREEN_READY channel={channel.channel_key} expected_id={channel.channel_id}", flush=True)
+        print(f"AUTH_SCREEN_READY channel={channel.channel_key} handle=@{channel.handle} expected_id={channel.channel_id}", flush=True)
         deadline = time.monotonic() + timeout
         while not captured and time.monotonic() < deadline:
             server.handle_request()

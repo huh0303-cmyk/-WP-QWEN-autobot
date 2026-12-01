@@ -8,7 +8,10 @@
       "google_account": "huh0303@gmail.com",
       "account_type": "primary_google_account_not_brand",
       "account_switcher_verified": "live_youtube_account_switcher_and_channel_move_preflight_2026-10-01",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Japanese_SOS",
+      "live_public_handle": "@japanese_sos",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "health_japan": {
       "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
@@ -18,7 +21,10 @@
       "brand_profile_name_verified": "live_google_brand_list_2026-10-01",
       "google_brand_id": "108767753086893855106",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Health_Clinic_Japan",
+      "live_public_handle": "@Health_Clinic_Japan",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "health_usa": {
       "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
@@ -28,7 +34,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "100139444347726889788",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Health Clinic USA",
+      "live_public_handle": "@health_clinic_USA",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "ko": {
       "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
@@ -36,7 +45,10 @@
       "oauth_brand_name": "서울국제대학SIS",
       "google_brand_id": "106362135040860340178",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "서울국제대학-TOPIK센터",
+      "live_public_handle": "@seoul_topik1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "en": {
       "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
@@ -44,7 +56,10 @@
       "oauth_brand_name": "English Survival",
       "google_brand_id": "103144850455313221947",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "English_SOS1",
+      "live_public_handle": "@english_sos1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "it": {
       "channel_id": "UCK8B-BM09Cz-ockaQYLL5LA",
@@ -52,7 +67,10 @@
       "oauth_brand_name": "Italian Survival",
       "google_brand_id": "101469748905879577842",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Italian_SOS",
+      "live_public_handle": "@Italian_SOS",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "pt": {
       "channel_id": "UCKvKhETLGPaRV3qfWv2bM2g",
@@ -62,7 +80,10 @@
       "brand_profile_name_verified": "live_google_brand_list_2026-10-01",
       "google_brand_id": "113384771035218611829",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Portuguese_SOS",
+      "live_public_handle": "@Portuguese_SOS",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "vi": {
       "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
@@ -70,7 +91,10 @@
       "oauth_brand_name": "비영리한국유학협회KSA",
       "google_brand_id": "109363668247401986184",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Vietnamese_SOS",
+      "live_public_handle": "@Vietnamese_SOS",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "es": {
       "channel_id": "UC9mvVEdL9Tllkit5v2Qv8UQ",
@@ -80,7 +104,10 @@
       "brand_profile_name_verified": "live_google_brand_list_2026-10-01",
       "google_brand_id": "105922525541599728865",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Spanish_SOS",
+      "live_public_handle": "@Spanish_SOS",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "zh": {
       "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
@@ -88,7 +115,10 @@
       "oauth_brand_name": "Chinese Survival (second same-name brand)",
       "google_brand_id": "107471814279256124167",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Chinese_SOS",
+      "live_public_handle": "@Chinese_SOS",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "de": {
       "channel_id": "UCKF98zgzm7YRWlyMaoJJKIQ",
@@ -98,7 +128,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "107899574901731335221",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "German_SOS",
+      "live_public_handle": "@german_sos",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "fr": {
       "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
@@ -108,7 +141,10 @@
       "brand_profile_name_verified": "live_google_brand_list_2026-10-01",
       "google_brand_id": "105017684393643407967",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "French_SOS",
+      "live_public_handle": "@french_sos",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "retro_reels": {
       "channel_id": "UCwh49EokdWFJqYFE_zA6XDQ",
@@ -116,7 +152,10 @@
       "oauth_brand_name": "RETRO_REELS_TIMES",
       "google_brand_id": "100419392102201693624",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "RETRO_USA1",
+      "live_public_handle": "@RETRO_USA1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "silent_era": {
       "channel_id": "UCLvy6kSpC8-7o3hnSrfQ47g",
@@ -124,7 +163,10 @@
       "oauth_brand_name": "SILENT_ERA_TIMES",
       "google_brand_id": "101090753941969226396",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "CINEMA_TV3",
+      "live_public_handle": "@OLD_HOLLYWOOD1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "invention": {
       "channel_id": "UCgNj-yS93A_fOHXXvG49fww",
@@ -134,7 +176,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "112975172469027628086",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "INVENTION_TV2",
+      "live_public_handle": "@INVENTION_TV2",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "history": {
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
@@ -152,7 +197,10 @@
       "live_brand_account_id_verified": "106734459301129845742",
       "oauth_application_display_name": "SEOUL JOURNAL",
       "oauth_chooser_brand_verified_20261201": true,
-      "oauth_selection_note": "SEOUL JOURNAL is the application name, not the destination channel. Select HISTORY_TV_TODAY in the account/brand list; verify locked UC ID after consent."
+      "oauth_selection_note": "SEOUL JOURNAL is the application name, not the destination channel. Select HISTORY_TV_TODAY in the account/brand list; verify locked UC ID after consent.",
+      "live_public_title": "HISTORY._TV2",
+      "live_public_handle": "@HISTORY_TV2",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "nasa": {
       "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
@@ -170,7 +218,10 @@
       "oauth_brand_name": "Mozart-Bach-Beethoven",
       "google_brand_id": "100198972855437260214",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "CAFE_CLASSIC1",
+      "live_public_handle": "@cafe_classic1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "starbucks": {
       "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
@@ -181,7 +232,10 @@
       "google_brand_id": "100701315143211582152",
       "google_account": "huh0303@gmail.com",
       "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
-      "note": "Two Chinese Survival entries appeared; this Google brand ID was selected and returned the exact Starbucks UC ID. Never infer identity from selector order alone."
+      "note": "Two Chinese Survival entries appeared; this Google brand ID was selected and returned the exact Starbucks UC ID. Never infer identity from selector order alone.",
+      "live_public_title": "CAFE_STARBUCKSVIBES",
+      "live_public_handle": "@Starbucksvibes",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "kpop": {
       "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
@@ -191,7 +245,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "107027220305669374994",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "CAFE_KPOP",
+      "live_public_handle": "@kpop_studio7",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "globalmusic": {
       "channel_id": "UCbJfEtsffpgI5MsKkB7BYvQ",
@@ -201,7 +258,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "101180557547708405545",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "existing_channel_oauth_preflight_and_owner_brand_mapping_2026-10-01"
+      "confirmed_by": "existing_channel_oauth_preflight_and_owner_brand_mapping_2026-10-01",
+      "live_public_title": "CAFE_ROMANTIC",
+      "live_public_handle": "@cafe_romantic",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "shopping": {
       "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
@@ -211,7 +271,10 @@
       "brand_profile_name_verified": "live_google_brand_profile_2026-10-01",
       "google_brand_id": "101619364237374251295",
       "google_account": "huh0303@gmail.com",
-      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01"
+      "confirmed_by": "owner_consent_and_exact_mine_channel_id_2026-10-01",
+      "live_public_title": "Seoul_Jisoo1",
+      "live_public_handle": "@rosiespicks",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     },
     "healing": {
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
@@ -224,7 +287,10 @@
       "confirmed_by": "owner_and_live_youtube_account_switcher_2026-10-01",
       "reject_brand_names": [
         "K-HEALING"
-      ]
+      ],
+      "live_public_title": "CAFE HEALING",
+      "live_public_handle": "@cafe_healing1",
+      "live_public_identity_checked_on_kst": "2026-12-01"
     }
   },
   "rule": "Use channel_id as the authority. Names are navigation hints only. Verify channels.list(mine=true) before saving credentials or uploading. Never replace a configured ID based on a similar brand name."

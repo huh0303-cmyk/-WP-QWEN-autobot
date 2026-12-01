@@ -6,7 +6,7 @@ on:
         description: Audit ten core channels or upload one private diagnostic
         type: choice
         default: audit
-        options: [audit, language_audit, private_canary]
+        options: [audit, language_audit, supplementary_audit, private_canary]
       channel:
         description: Exact channel for the private diagnostic
         type: choice
@@ -50,6 +50,11 @@ jobs:
       YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_PT: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_PT }}
       CONFIRM_PRIVATE_UPLOAD: ${{ inputs.confirm_private_upload && 'true' || 'false' }}
       YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_EN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_EN }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA }}
+      YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1 }}
       YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ZH: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ZH }}
       YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_VI: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_VI }}
       YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ES }}
