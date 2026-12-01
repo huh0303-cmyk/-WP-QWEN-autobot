@@ -81,12 +81,13 @@
     "invention": {
       "channel_key": "invention",
       "channel_id": "UCgNj-yS93A_fOHXXvG49fww",
-      "display_name": "INVENTION_STORY1",
-      "checked_at": "2026-12-01T14:23:03.978834+00:00",
+      "display_name": "INVENTION_TV2",
+      "checked_at": "2026-12-01T15:03:36.406297+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46666611745"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674458139",
+      "handle": "@INVENTION_TV2"
     },
     "silent_era": {
       "channel_key": "silent_era",
@@ -127,7 +128,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T15:03:35.497992+00:00",
+  "updated_at": "2026-12-01T15:03:37.811272+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
