@@ -261,15 +261,16 @@
       "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
       "display_name": "CAFE_CLASSIC1",
       "checked_at": "2026-12-01T15:09:20.844456+00:00",
-      "stage": "render",
+      "stage": "upload_attempted",
       "status": "running",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46674788591",
       "handle": "@cafe_classic1",
-      "publication_key": "2026-12-02:mbb"
+      "publication_key": "2026-12-02:mbb",
+      "upload_attempted": true
     }
   },
-  "updated_at": "2026-12-01T15:09:23.128700+00:00",
+  "updated_at": "2026-12-01T15:09:24.809935+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
