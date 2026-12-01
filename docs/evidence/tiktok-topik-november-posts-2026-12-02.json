@@ -14,7 +14,8 @@
   "summary": {
     "posts": 50,
     "views_snapshot_sum": 123146,
-    "shorter_than_60s": 15,
+    "shorter_than_60s": 14,
+    "duration_unknown_or_zero": 1,
     "at_least_60s": 35,
     "durations_seconds": [
       0,
