@@ -212,3 +212,12 @@ def choose_scoped_keyword(site_url: str, proposed: str, candidates: list[str]) -
         return fallback
 
     raise ValueError(f'No in-scope keyword available for {host_clean}; preserving editorial purity')
+
+
+def teacher_intent(title):
+    text=title.casefold()
+    if not re.search(r'teacher|teaching',text):return None
+    if re.search(r'first.week|induction|handover|classroom access',text):return 'induction'
+    if re.search(r'document|credential|qualification',text):return 'documents'
+    if re.search(r'recruit|sponsor|hiring',text):return 'recruitment-and-sponsorship'
+    return None
