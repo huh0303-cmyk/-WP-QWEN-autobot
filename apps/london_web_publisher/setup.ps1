@@ -36,7 +36,14 @@ try {
             $processInfo = Get-CimInstance Win32_Process -Filter ("ProcessId=" + [int]$runtime.pid) -ErrorAction SilentlyContinue
             $expectedPython = Join-Path $installPath '.venv\Scripts\pythonw.exe'
             $expectedEntry = Join-Path $installPath 'app.py'
-            if ($processInfo -and $processInfo.ExecutablePath -eq $expectedPython -and $processInfo.CommandLine.IndexOf($expectedEntry,[StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            $basePythonw = ''
+            $venvConsole = Join-Path $installPath '.venv\Scripts\python.exe'
+            if (Test-Path -LiteralPath $venvConsole) {
+                $basePrefix = & $venvConsole -c "import sys; print(sys.base_prefix)"
+                if ($LASTEXITCODE -eq 0 -and $basePrefix) { $basePythonw = Join-Path ([string]$basePrefix) 'pythonw.exe' }
+            }
+            $ownedPython = $processInfo -and ($processInfo.ExecutablePath -eq $expectedPython -or ($basePythonw -and $processInfo.ExecutablePath -eq $basePythonw))
+            if ($ownedPython -and $processInfo.CommandLine -and $processInfo.CommandLine.IndexOf($expectedEntry,[StringComparison]::OrdinalIgnoreCase) -ge 0) {
                 Stop-Process -Id ([int]$runtime.pid)
                 Start-Sleep -Milliseconds 600
             } else { throw '기존 실행 경로를 확인할 수 없습니다. 기존 발행기를 종료한 뒤 다시 설치해 주세요.' }
