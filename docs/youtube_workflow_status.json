@@ -67,11 +67,11 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY_TV_TODAY",
-      "checked_at": "2026-12-01T13:55:47.907155+00:00",
+      "checked_at": "2026-12-01T14:15:17.992870+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46661538809"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46665165790"
     },
     "invention": {
       "channel_key": "invention",
@@ -125,7 +125,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T14:15:17.087352+00:00",
+  "updated_at": "2026-12-01T14:15:18.936869+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
