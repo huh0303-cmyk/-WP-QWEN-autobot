@@ -68,6 +68,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install requests
+      - name: Install free diagnostic renderer
+        if: ${{ inputs.mode == 'private_canary' }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
       - name: Audit OAuth or run confirmed private diagnostic
         env:
           MODE: ${{ inputs.mode || 'audit' }}

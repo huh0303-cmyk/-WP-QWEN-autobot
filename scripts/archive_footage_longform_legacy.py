@@ -11,6 +11,7 @@ import json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import requests  # noqa: E402
+from narration_json import generate_documentary_json
 
 from curio_longform import (  # noqa: E402
     gemini_generate_text, get_duration, run_ffmpeg, _strip_json_fence,
@@ -392,8 +393,7 @@ Also write "title_hint": a short natural phrase capturing the video's angle.
 Respond with JSON only, no explanation, no markdown fences:
 {{"narration": "...", "title_hint": "..."}}
 """
-    text = gemini_generate_text(prompt, temperature=0.85)
-    return json.loads(_strip_json_fence(text))
+    return generate_documentary_json(gemini_generate_text, prompt, {"narration": str, "title_hint": str}, 0.85)
 
 
 def generate_youtube_metadata(topic, channel_key, narration):
@@ -426,8 +426,7 @@ Write:
 Respond with JSON only, no explanation, no markdown fences:
 {{"title": "...", "description": "...", "tags": ["...", "..."]}}
 """
-    text = gemini_generate_text(prompt, temperature=0.8)
-    return json.loads(_strip_json_fence(text))
+    return generate_documentary_json(gemini_generate_text, prompt, {"title": str, "description": str, "tags": list}, 0.8)
 
 
 # ════════════════════════════════════════════════════════════

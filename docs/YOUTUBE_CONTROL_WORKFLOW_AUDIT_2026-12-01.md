@@ -26,3 +26,13 @@ Implement an explicit private-only test path reusing channel profiles and secret
 - Added a Pages status panel and sanitized durable per-channel status. Credential/request/session-URL data is never written to the dashboard.
 - Local focused verification: 40 tests passed; JavaScript syntax, workflow YAML parse and diff checks passed. Live diagnostic and production/editorial rendering remain unverified at this checkpoint.
 - Owner confirmed availability to complete Google account selection/login when a reauthorization screen is prepared.
+
+## Live private-test attempt and additional corrections
+
+- Sanitized per-channel audit run `46655513025` reproduced 2/10 identity successes and eight `invalid_grant` failures, and persisted all ten results to `docs/youtube_workflow_status.json` on main. Its overall failure is intentional because eight channels failed; successful channels remain preserved.
+- First private canary `46655689708` authenticated Healing, then stopped at `render_failed` before the durable upload marker or upload. Added explicit ffmpeg installation to the diagnostic workflow and a separate missing-render-tool error code. Retrying this pre-upload failure is safe; no YouTube video ID was returned.
+- Local real renderer produced a 385,934-byte MP4; ffprobe verified 4.000000 seconds. This is a diagnostic, not a full editorial episode.
+- Fixed the existing interactive OAuth helper: removed full authorization URL printing and token-in-process-arguments writes, enforced exact registry identity with no alternate-channel writes, verified state, bounded owner interaction, and saved the matching client pair plus token to the existing youtube-channels environment using stdin. Existing installed OAuth client JSON in Downloads is reused without reading its contents into chat or GitHub.
+- Remote Desktop Commander started the headful Playwright OAuth repair at History; observed `AUTH_SCREEN_READY`, expected UC ID verified against registry. Owner must complete account selection/login/consent. PyAutoGUI desktop accessibility check reports 1920x1080; no credential screenshots were taken.
+- History malformed JSON handling now requests at most two complete, schema-checked narration/metadata responses; invalid responses block rendering/upload rather than salvaging fragments. Corrected the remaining group dispatcher reference to a retired queue.
+- Local focused suite now passes 49 tests, including wrong-channel/no-secret-write, token via stdin, malformed JSON, private override, upload timeout/no-retry, durable pre-upload marker and preserved video ID on post-upload verification failure.

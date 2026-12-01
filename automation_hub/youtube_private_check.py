@@ -119,6 +119,8 @@ def render_diagnostic(path):
                         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "4",
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
                         "-movflags", "+faststart", str(path)], check=True, capture_output=True, timeout=60)
+    except FileNotFoundError:
+        raise CheckFailure("render_tool_missing") from None
     except (OSError, subprocess.SubprocessError):
         raise CheckFailure("render_failed") from None
 

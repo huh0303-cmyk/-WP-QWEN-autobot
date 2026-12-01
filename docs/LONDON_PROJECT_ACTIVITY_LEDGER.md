@@ -1509,3 +1509,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — YouTube private workflow implementation checkpoint
 
 - Read-only OAuth audit 46654482747: two passed, eight invalid_grant. Added explicit private diagnostic, durable upload isolation, post-upload verification, Pages status panel and pre-render identity gate; 40 focused local tests passed. See docs/YOUTUBE_CONTROL_WORKFLOW_AUDIT_2026-12-01.md. No test upload yet; public publishing, secrets and environment gates unchanged.
+
+## 2026-12-01 KST — YouTube live status, pre-upload failure and OAuth handoff
+
+- Runs 46655513025 (audit: 2 pass, 8 invalid_grant) and 46655689708 (Healing diagnostic: render failed before upload) recorded in the audit document and sanitized Pages status. Added missing diagnostic renderer installation, bounded History JSON validation and secure exact-channel OAuth repair; 49 focused tests pass. History authentication screen is open for owner login/consent. No video upload or public publication verified at this checkpoint.
