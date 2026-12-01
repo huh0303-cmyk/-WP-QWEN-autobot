@@ -511,7 +511,7 @@
       "error_code": "unauthorized_client"
     }
   },
-  "updated_at": "2026-12-01T15:27:56.349288+00:00",
+  "updated_at": "2026-12-01T15:27:57.816208+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -658,6 +658,18 @@
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
       "handle": "@Health_Clinic_Japan",
       "publication_key": "2026-12-02:health_japan"
+    },
+    "seoul_journal": {
+      "channel_key": "seoul_journal",
+      "channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+      "display_name": "SEOUL JOURNAL",
+      "checked_at": "2026-12-01T15:27:54.826804+00:00",
+      "stage": "oauth",
+      "status": "blocked",
+      "private_only": true,
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46679234731",
+      "publication_key": "2026-12-02:seoul_journal",
+      "error_code": "unauthorized_client"
     }
   },
   "production": {
