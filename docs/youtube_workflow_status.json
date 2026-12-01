@@ -117,15 +117,17 @@
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "Cafe healing",
       "checked_at": "2026-12-01T13:28:10.511784+00:00",
-      "stage": "uploaded_private",
-      "status": "running",
+      "stage": "post_upload_verified",
+      "status": "verified",
       "private_only": true,
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46656443185",
       "publication_key": "2026-12-01:healing",
       "upload_attempted": true,
       "video_id": "mTre0-Twe38",
-      "studio_url": "https://studio.youtube.com/video/mTre0-Twe38/edit"
+      "studio_url": "https://studio.youtube.com/video/mTre0-Twe38/edit",
+      "privacy_status": "private",
+      "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-01T13:28:17.762648+00:00"
+  "updated_at": "2026-12-01T13:28:34.494774+00:00"
 }
