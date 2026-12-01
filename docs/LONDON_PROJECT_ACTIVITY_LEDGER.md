@@ -1525,3 +1525,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## 2026-12-01 KST — All 23 current credential paths audited
 
 - PR #312 merged at c45e0567. Read-only language audit 46659140823 returned unauthorized_client for all eight remaining language channels; combined 23 locked destinations now have 4 passes/19 current-runtime credential failures. Existing unmerged PR #311 identifies alternative per-language triplets; run 46659361871 checks these alternatives before requiring reauthorization. Added separate language audit/status coverage and exact-set regression check; no upload or secret mutation. Live Pages verification and exact-channel owner authentication remain pending.
+
+## 2026-12-01 KST — Stored alternative language credentials also rejected
+
+- Read-only alternative-triplet preflight 46659361871 failed for all ten language channels: seven newer SOS/SEOUL_TOPIK triplets invalid_grant; English/Vietnamese legacy unauthorized_client, Japanese invalid_grant. Corrects the unverified readiness assumption in unmerged PR #311. Overall 4/23 pass, 19 blocked; no new authorization or secret change. PR #313 completes read-only coverage/status display; History browser consent remains pending.
