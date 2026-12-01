@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/editorial-guards-tests.yml"
+      - "tests/test_repetition_guard.py"
+      - "scripts/editorial_topic_scope.py"
       - "automation_hub/article_metadata_guard.py"
       - "automation_hub/original_writer.py"
       - "automation_hub/repetition_guard.py"
