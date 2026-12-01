@@ -7,11 +7,11 @@ ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'apps/london_web_publisher'
 FILES=['app.py','vault.py','browser_ai.py','publishing.py','requirements.txt',
        'INSTALL.bat','RUN.bat','setup.ps1','run.ps1','README_KO.md','site_choices.json',
-       'static/index.html','static/style.css','static/app.js']
+       'static/index.html','static/style.css','static/app.js','native_host.py','extension_id.txt']
 
 
 def main():
-    output=ROOT/'artifacts/London-Web-Publisher-0.2.0.zip'
+    output=ROOT/'artifacts/London-Chrome-Publisher-0.3.0.zip'
     output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
         for name in FILES:
@@ -24,6 +24,9 @@ def main():
             info=zipfile.ZipInfo('London-Web-Publisher/'+name,date_time=(2026,12,1,0,0,0))
             info.compress_type=zipfile.ZIP_DEFLATED
             archive.writestr(info,data)
+        for file in sorted((ROOT/'extensions/london-local-launcher').iterdir()):
+            if file.is_file():
+                archive.writestr('London-Chrome-Extension/'+file.name,file.read_bytes())
     print(output)
     print('SHA256 '+hashlib.sha256(output.read_bytes()).hexdigest())
 

@@ -1,4 +1,4 @@
-param([string]$InstallRoot = '', [string]$DataRoot = '', [switch]$NoLaunch, [switch]$NoShortcut)
+﻿param([string]$InstallRoot = '', [string]$DataRoot = '', [switch]$NoLaunch, [switch]$NoShortcut)
 $ErrorActionPreference = 'Stop'
 try {
     $sourceRoot = [IO.Path]::GetFullPath($PSScriptRoot)
@@ -54,7 +54,7 @@ try {
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     & icacls.exe $dataPath /inheritance:r /grant:r "*${sid}:(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw '접속정보 폴더의 접근 권한을 설정하지 못했습니다.' }
-    $files = @('app.py','vault.py','browser_ai.py','publishing.py','requirements.txt','run.ps1','setup.ps1','RUN.bat','INSTALL.bat','README_KO.md','site_choices.json')
+    $files = @('app.py','vault.py','browser_ai.py','publishing.py','requirements.txt','run.ps1','setup.ps1','RUN.bat','INSTALL.bat','README_KO.md','site_choices.json','native_host.py','extension_id.txt')
     if ($sourceRoot -ne $installPath) {
         foreach ($name in $files) {
             $sourceFile = Join-Path $sourceRoot $name
@@ -66,6 +66,19 @@ try {
             Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $staticPath $file.Name) -Force
         }
     }
+    # Register only this extension, for the current Windows user.
+    $extensionId = (Get-Content -LiteralPath (Join-Path $installPath 'extension_id.txt') -Raw).Trim()
+    if ($extensionId -notmatch '^[a-p]{32}$') { throw 'Invalid extension identity.' }
+    $hostCmd = Join-Path $installPath 'native-host.cmd'
+    $hostPython = Join-Path $installPath '.venv\Scripts\python.exe'
+    $hostScript = Join-Path $installPath 'native_host.py'
+    [IO.File]::WriteAllText($hostCmd, ('@echo off' + "`r`n" + '"' + $hostPython + '" "' + $hostScript + '"' + "`r`n"), [Text.Encoding]::Default)
+    $hostManifest = Join-Path $installPath 'native-host.json'
+    $hostJson = @{name='org.korea365.london_publisher';description='London local publisher launcher';path=$hostCmd;type='stdio';allowed_origins=@("chrome-extension://$extensionId/")} | ConvertTo-Json -Depth 3
+    [IO.File]::WriteAllText($hostManifest, $hostJson, (New-Object Text.UTF8Encoding($false)))
+    $registryPath = 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\org.korea365.london_publisher'
+    New-Item -Path $registryPath -Force | Out-Null
+    Set-Item -Path $registryPath -Value $hostManifest
     Write-Host '[3/4] 필요한 구성요소 설치 중 (처음에는 시간이 걸릴 수 있습니다)...'
     $venvPython = Join-Path $installPath '.venv\Scripts\python.exe'
     if (-not (Test-Path -LiteralPath $venvPython)) {
