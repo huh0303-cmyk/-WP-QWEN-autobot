@@ -48,12 +48,15 @@
     "published_at_kst": "2026-12-02T12:22:22.426785+09:00"
   },
   "2026-12-02:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
     "at_kst": "2026-12-02T12:22:08.248995+09:00",
     "caption": "일본어가 너무 빠르게 들릴 때 쓸 말이야.\n첫 문장부터 입으로 한 번 따라 해볼래?",
-    "content_sha256": "ba93bd4cd64ed846b246e6009e27a0c76cacab687fa96b24eeb2e53d7e5d5ecb"
+    "content_sha256": "ba93bd4cd64ed846b246e6009e27a0c76cacab687fa96b24eeb2e53d7e5d5ecb",
+    "id": "18069446672512589",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgblCDnDjfL",
+    "published_at_kst": "2026-12-02T12:22:37.582065+09:00"
   }
 }
