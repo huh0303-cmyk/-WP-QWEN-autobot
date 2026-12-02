@@ -24,5 +24,31 @@
     "journal": "0/5 reusable politician photos; quality gate blocks upload",
     "jisoo": "incomplete client pair; fresh fallback audit invalid_client"
   },
-  "topik_prepared_lesson": "guarded route prepared; not uploaded at this checkpoint"
+  "topik_prepared_lesson": {
+    "run": 46998206765,
+    "status": "PUBLISHED",
+    "video_id": "g4WWJoo1K20",
+    "public_url": "https://www.youtube.com/shorts/g4WWJoo1K20",
+    "public_embed_http": 200,
+    "processing_status": "succeeded",
+    "exact_channel_id": "UCdA24IuR-JE7qButWv5jLqA"
+  },
+  "nine_language_existing_release": {
+    "run": 46848072342,
+    "target_day_kst": "2026-12-03",
+    "scheduled_release_kst": "08:17",
+    "video_ids": [
+      "F8lnZS5TxrU",
+      "WbPD5stNhms",
+      "nYb5SwGprsY",
+      "urIpcM4KyDA",
+      "l_-sp_CNkII",
+      "V-F5dpY6R48",
+      "4bCLgPJXAB0",
+      "seMxLUgKRTM",
+      "HqkCysBMPtQ"
+    ],
+    "fresh_public_oembed_http": "200 for all nine; accessible does not independently distinguish public from unlisted",
+    "new_uploads_in_this_session": 0
+  }
 }
