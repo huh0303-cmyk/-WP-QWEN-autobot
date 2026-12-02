@@ -57,7 +57,10 @@ def caption_matches_platform(caption,platform):
 
 def reviewed_editorial_post(account, platform, slot, previous_captions=()):
     """Use only an exact-slot original editorial item; never synthesize news facts."""
-    path = ROOT / 'config/meta_reviewed_editorial_2026-12-02.json'
+    day = slot.get('date_kst', '')
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
+        return None
+    path = ROOT / 'config' / f'meta_reviewed_editorial_{day}.json'
     if not path.is_file() or account.get('source_required'):
         return None
     queue = json.loads(path.read_text(encoding='utf-8'))
@@ -74,7 +77,7 @@ def reviewed_editorial_post(account, platform, slot, previous_captions=()):
         raise RuntimeError('Reviewed editorial caption style/duplicate check failed')
     if not post['image_title'] or not post['card_text'] or len(post['card_text']) > 650 or len(post['card_text'].splitlines()) > 15:
         raise RuntimeError('Reviewed editorial card check failed')
-    post['model'] = 'original-editorial-2026-12-02'
+    post['model'] = 'original-editorial-' + day
     return post
 
 

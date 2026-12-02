@@ -68,7 +68,7 @@ def test_legacy_null_counter_does_not_break_progression(tmp_path):
 def test_reviewed_lesson_three_has_all_languages_and_renders(tmp_path):
     from meta_language_card import render_language_card
     from PIL import Image
-    reviewed=json.loads((Path(__file__).resolve().parents[1]/'config/meta_language_reviewed_lessons.json').read_text())['3']
+    reviewed=json.loads((Path(__file__).resolve().parents[1]/'config/meta_language_reviewed_lessons.json').read_text(encoding='utf-8'))['3']
     assert set(reviewed)==set(c.LANGUAGES)
     for key,item in reviewed.items():
         assert len(item['card_text'].split('\n\n'))==3

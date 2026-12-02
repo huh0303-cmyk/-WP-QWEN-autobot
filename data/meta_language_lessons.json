@@ -1,0 +1,34 @@
+{
+  "2026-12-03:english_sos1": {
+    "card_text": "① Hello. · hello\n헬로 | 안녕하세요\nHello.\n\n② I am Chris. · ai am kris\n아이 앰 크리스 | 저는 크리스입니다\nI am Chris.\n\n③ Nice to meet you. · nais tu meet yoo\n나이스 투 미트 유 | 만나서 반갑습니다\nNice to meet you.",
+    "caption": "자기소개 세 문장",
+    "image_title": "자기소개",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-003-2026-12-02",
+    "lesson_number": 3
+  },
+  "2026-12-03:japanese_sos1": {
+    "card_text": "① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you.",
+    "caption": "자기소개 세 문장",
+    "image_title": "자기소개",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-003-2026-12-02",
+    "lesson_number": 3
+  },
+  "2026-12-03:chinese_sos1": {
+    "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you.",
+    "caption": "자기소개 세 문장",
+    "image_title": "자기소개",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-003-2026-12-02",
+    "lesson_number": 3
+  },
+  "2026-12-03:korean_sos1": {
+    "card_text": "① 안녕하세요. · annyeonghaseyo\n안녕하세요 | 만나서 하는 공손한 인사\nHello.\n\n② 저는 크리스입니다. · jeoneun keuriseuimnida\n저는 크리스임니다 | 자신의 이름을 소개하는 말\nI am Chris.\n\n③ 만나서 반갑습니다. · mannaseo bangapseumnida\n만나서 반갑씀니다 | 처음 만난 기쁨을 전하는 말\nNice to meet you.",
+    "caption": "자기소개 세 문장",
+    "image_title": "자기소개",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-003-2026-12-02",
+    "lesson_number": 3
+  }
+}
