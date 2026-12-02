@@ -5,12 +5,13 @@
       "channel_key": "globalmusic",
       "channel_id": "UCbJfEtsffpgI5MsKkB7BYvQ",
       "display_name": "CAFE_ROMANTIC",
-      "checked_at": "2026-12-01T15:49:44.941277+00:00",
+      "checked_at": "2026-12-02T00:06:26.269387+00:00",
       "stage": "identity_verified",
-      "status": "verified",
+      "status": "blocked",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46683703477",
-      "handle": "@cafe_romantic"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727",
+      "handle": "@cafe_romantic",
+      "error_code": "dashboard_write_failed"
     },
     "healing": {
       "channel_key": "healing",
@@ -508,7 +509,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-02T00:06:28.923052+00:00",
+  "updated_at": "2026-12-02T00:06:30.274969+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
