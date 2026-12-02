@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T11:27:54.609348+00:00",
+  "generated_at": "2026-12-02T17:01:19.295595+00:00",
   "method": "public_wordpress_rest_read_only",
   "sample": "latest_50_public_posts",
   "warning": "Editorial/technical heuristic, NOT Rank Math score or Site Kit analytics; unknown is never green",
   "sites": {
     "korea365.org": {
       "site": "korea365.org",
-      "checked_at": "2026-12-01T11:27:06.262757+00:00",
+      "checked_at": "2026-12-02T16:59:57.236950+00:00",
       "status": "red",
       "posts_checked": 50,
       "http_status": 200,
@@ -21,7 +21,7 @@
     },
     "oliveyoungkorea.com": {
       "site": "oliveyoungkorea.com",
-      "checked_at": "2026-12-01T11:27:08.288938+00:00",
+      "checked_at": "2026-12-02T17:00:00.490920+00:00",
       "status": "red",
       "posts_checked": 50,
       "http_status": 200,
@@ -36,7 +36,7 @@
     },
     "koreawedding365.com": {
       "site": "koreawedding365.com",
-      "checked_at": "2026-12-01T11:27:10.448480+00:00",
+      "checked_at": "2026-12-02T17:00:04.577372+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -51,22 +51,22 @@
     },
     "jobkoreaglobal.com": {
       "site": "jobkoreaglobal.com",
-      "checked_at": "2026-12-01T11:27:12.583124+00:00",
+      "checked_at": "2026-12-02T17:00:07.924738+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
       "exact_duplicate_titles": 0,
       "reused_featured_media": 0,
-      "missing_featured_media": 33,
+      "missing_featured_media": 32,
       "repeated_title_prefixes": 1,
       "content_flags": 0,
-      "latest_publish_date": "2026-11-25",
+      "latest_publish_date": "2026-12-01",
       "rank_math": "not_authenticated",
       "site_kit": "use_google_apis_not_public_plugin_scraping"
     },
     "koreainsurance365.com": {
       "site": "koreainsurance365.com",
-      "checked_at": "2026-12-01T11:27:14.514609+00:00",
+      "checked_at": "2026-12-02T17:00:13.021430+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -81,14 +81,14 @@
     },
     "jobkorea365.com": {
       "site": "jobkorea365.com",
-      "checked_at": "2026-12-01T11:27:16.517035+00:00",
+      "checked_at": "2026-12-02T17:00:15.822631+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "SSLError: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFI"
     },
     "jobinkorea365.com": {
       "site": "jobinkorea365.com",
-      "checked_at": "2026-12-01T11:27:17.078491+00:00",
+      "checked_at": "2026-12-02T17:00:18.685083+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -103,7 +103,7 @@
     },
     "k-trip365.com": {
       "site": "k-trip365.com",
-      "checked_at": "2026-12-01T11:27:19.276936+00:00",
+      "checked_at": "2026-12-02T17:00:21.743138+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -118,7 +118,7 @@
     },
     "koreamedicaltour.com": {
       "site": "koreamedicaltour.com",
-      "checked_at": "2026-12-01T11:27:21.487163+00:00",
+      "checked_at": "2026-12-02T17:00:25.754688+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -133,7 +133,7 @@
     },
     "ktech365.com": {
       "site": "ktech365.com",
-      "checked_at": "2026-12-01T11:27:23.440501+00:00",
+      "checked_at": "2026-12-02T17:00:28.495408+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -148,7 +148,7 @@
     },
     "koreacrypto365.com": {
       "site": "koreacrypto365.com",
-      "checked_at": "2026-12-01T11:27:25.614470+00:00",
+      "checked_at": "2026-12-02T17:00:32.355157+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -163,7 +163,7 @@
     },
     "koreataxnlaw.com": {
       "site": "koreataxnlaw.com",
-      "checked_at": "2026-12-01T11:27:27.623855+00:00",
+      "checked_at": "2026-12-02T17:00:35.131733+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -178,7 +178,7 @@
     },
     "k-health365.com": {
       "site": "k-health365.com",
-      "checked_at": "2026-12-01T11:27:29.706620+00:00",
+      "checked_at": "2026-12-02T17:00:38.739582+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -193,7 +193,7 @@
     },
     "k-visa365.com": {
       "site": "k-visa365.com",
-      "checked_at": "2026-12-01T11:27:31.890703+00:00",
+      "checked_at": "2026-12-02T17:00:41.819305+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -202,13 +202,13 @@
       "missing_featured_media": 10,
       "repeated_title_prefixes": 0,
       "content_flags": 0,
-      "latest_publish_date": "2026-11-29",
+      "latest_publish_date": "2026-12-02",
       "rank_math": "not_authenticated",
       "site_kit": "use_google_apis_not_public_plugin_scraping"
     },
     "kfinance365.com": {
       "site": "kfinance365.com",
-      "checked_at": "2026-12-01T11:27:33.645912+00:00",
+      "checked_at": "2026-12-02T17:00:43.700852+00:00",
       "status": "red",
       "posts_checked": 50,
       "http_status": 200,
@@ -223,7 +223,7 @@
     },
     "kieca-korea.org": {
       "site": "kieca-korea.org",
-      "checked_at": "2026-12-01T11:27:35.657658+00:00",
+      "checked_at": "2026-12-02T17:00:47.537370+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -238,7 +238,7 @@
     },
     "koreainvest365.com": {
       "site": "koreainvest365.com",
-      "checked_at": "2026-12-01T11:27:37.778794+00:00",
+      "checked_at": "2026-12-02T17:00:50.809141+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -253,7 +253,7 @@
     },
     "koreanews365.com": {
       "site": "koreanews365.com",
-      "checked_at": "2026-12-01T11:27:39.623334+00:00",
+      "checked_at": "2026-12-02T17:00:54.536855+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -268,7 +268,7 @@
     },
     "krealestate365.com": {
       "site": "krealestate365.com",
-      "checked_at": "2026-12-01T11:27:44.602810+00:00",
+      "checked_at": "2026-12-02T17:01:00.125967+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -283,22 +283,22 @@
     },
     "kskin365.com": {
       "site": "kskin365.com",
-      "checked_at": "2026-12-01T11:27:46.653454+00:00",
+      "checked_at": "2026-12-02T17:01:04.134828+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
       "exact_duplicate_titles": 0,
       "reused_featured_media": 0,
-      "missing_featured_media": 28,
+      "missing_featured_media": 27,
       "repeated_title_prefixes": 0,
       "content_flags": 0,
-      "latest_publish_date": "2026-11-30",
+      "latest_publish_date": "2026-12-02",
       "rank_math": "not_authenticated",
       "site_kit": "use_google_apis_not_public_plugin_scraping"
     },
     "kstudy365.com": {
       "site": "kstudy365.com",
-      "checked_at": "2026-12-01T11:27:48.835373+00:00",
+      "checked_at": "2026-12-02T17:01:07.179998+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -313,7 +313,7 @@
     },
     "kworld365.com": {
       "site": "kworld365.com",
-      "checked_at": "2026-12-01T11:27:50.941520+00:00",
+      "checked_at": "2026-12-02T17:01:13.276530+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
@@ -328,7 +328,7 @@
     },
     "studyinkorea365.com": {
       "site": "studyinkorea365.com",
-      "checked_at": "2026-12-01T11:27:52.674443+00:00",
+      "checked_at": "2026-12-02T17:01:14.754228+00:00",
       "status": "yellow",
       "posts_checked": 50,
       "http_status": 200,
