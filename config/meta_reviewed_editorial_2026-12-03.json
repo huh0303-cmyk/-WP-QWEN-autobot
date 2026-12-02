@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-03",
+  "scope": "Original shopping checklists; exact dated slots only; no news or expired-content reuse",
+  "posts": {
+    "2026-12-03:threads:seoul_jisoo1:1": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "가방 살 때 리터 숫자만 보진 마.\n매일 넣는 물건의 가로·세로부터 재 봐.\n넌 가방에 꼭 넣어 다니는 게 뭐야?",
+      "card_text": "1. 넣을 물건의 실제 크기 확인\n노트북 화면 인치와 본체의 가로·세로 크기는 달라.\n\n2. 가방 내부 치수와 비교\n외부 치수만 보지 말고 내부 공간 안내를 확인해.\n\n3. 여닫는 입구와 수납 구조 확인\n입구 폭, 칸막이 위치와 지퍼 구조도 함께 살펴봐.",
+      "image_title": "가방 크기 확인 3단계",
+      "image_subtitle": ""
+    },
+    "2026-12-03:instagram:seoul_jisoo1:1": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "가방 살 때 리터 숫자만 보진 마.\n매일 넣는 물건의 가로·세로부터 재 봐.\n넌 가방에 꼭 넣어 다니는 게 뭐야?\n\n구매 전에 실측과 제품의 치수 안내를 함께 확인해 봐.\n#쇼핑체크 #서울지수",
+      "card_text": "1. 넣을 물건의 실제 크기 확인\n노트북 화면 인치와 본체의 가로·세로 크기는 달라.\n\n2. 가방 내부 치수와 비교\n외부 치수만 보지 말고 내부 공간 안내를 확인해.\n\n3. 여닫는 입구와 수납 구조 확인\n입구 폭, 칸막이 위치와 지퍼 구조도 함께 살펴봐.",
+      "image_title": "가방 크기 확인 3단계",
+      "image_subtitle": ""
+    },
+    "2026-12-03:threads:seoul_jisoo1:2": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "수납함은 바깥 치수만 보고 고르면 아쉬울 수 있어.\n놓을 공간부터 재고 뚜껑 여는 자리도 남겨 둬.\n어느 공간부터 정리하고 싶어?",
+      "card_text": "1. 놓을 공간의 가로·깊이·높이 재기\n선반 안쪽의 실제 빈 공간을 기준으로 봐.\n\n2. 제품 치수의 기준 확인\n손잡이·뚜껑이 포함된 외부 치수인지 살펴봐.\n\n3. 사용 중 필요한 공간 남기기\n뚜껑을 열거나 서랍을 당길 자리가 있는지 확인해.",
+      "image_title": "수납함 사기 전 공간 재기",
+      "image_subtitle": ""
+    },
+    "2026-12-03:instagram:seoul_jisoo1:2": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "수납함은 바깥 치수만 보고 고르면 아쉬울 수 있어.\n놓을 공간부터 재고 뚜껑 여는 자리도 남겨 둬.\n어느 공간부터 정리하고 싶어?\n\n구매 전에 실측과 제품의 치수 안내를 함께 확인해 봐.\n#쇼핑체크 #서울지수",
+      "card_text": "1. 놓을 공간의 가로·깊이·높이 재기\n선반 안쪽의 실제 빈 공간을 기준으로 봐.\n\n2. 제품 치수의 기준 확인\n손잡이·뚜껑이 포함된 외부 치수인지 살펴봐.\n\n3. 사용 중 필요한 공간 남기기\n뚜껑을 열거나 서랍을 당길 자리가 있는지 확인해.",
+      "image_title": "수납함 사기 전 공간 재기",
+      "image_subtitle": ""
+    }
+  }
+}

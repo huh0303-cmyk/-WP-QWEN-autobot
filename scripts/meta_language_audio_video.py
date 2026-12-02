@@ -11,7 +11,7 @@ import tempfile
 import wave
 
 
-def build(card, audio_paths, output):
+def build(card, audio_paths, output, portrait=False):
     if len(audio_paths) != 3 or not Path(card).is_file():
         raise ValueError('A card and exactly three generated phrase WAV files are required')
     with tempfile.TemporaryDirectory(prefix='language-audio-') as folder:
@@ -40,8 +40,9 @@ def build(card, audio_paths, output):
                             writer.writeframes(reader.readframes(reader.getnframes()))
         output = Path(output)
         output.parent.mkdir(parents=True,exist_ok=True)
+        video_filter = 'scale=1080:1350' + (',pad=1080:1920:0:285:color=0xF4F2ED' if portrait else '')
         subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-framerate','24','-i',str(card),
-                        '-i',str(combined),'-vf','scale=1080:1350','-c:v','libx264','-preset','veryfast',
+                        '-i',str(combined),'-vf',video_filter,'-c:v','libx264','-preset','veryfast',
                         '-tune','stillimage','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k',
                         '-shortest','-movflags','+faststart',str(output)],check=True)
         info = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(output)],text=True))
@@ -55,5 +56,6 @@ if __name__ == '__main__':
     parser.add_argument('--card',required=True)
     parser.add_argument('--audio',required=True,nargs=3)
     parser.add_argument('--output',required=True)
+    parser.add_argument('--portrait',action='store_true')
     args=parser.parse_args()
-    print(build(args.card,args.audio,args.output))
+    print(build(args.card,args.audio,args.output,portrait=args.portrait))

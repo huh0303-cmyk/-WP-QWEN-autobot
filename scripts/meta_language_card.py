@@ -14,8 +14,10 @@ PALETTES = {
 def render_language_card(path, account, slot, post):
     ink, accent, label, code = PALETTES[account['key']]
     regular = next((p for p in ('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+                               str(Path.home()/'.cache/london-project/fonts/NotoSansCJKkr-Regular.otf'),
                                'C:/Windows/Fonts/malgun.ttf') if Path(p).exists()), None)
     bold = next((p for p in ('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
+                            str(Path.home()/'.cache/london-project/fonts/NotoSansCJKkr-Bold.otf'),
                             'C:/Windows/Fonts/malgunbd.ttf', regular) if p and Path(p).exists()), None)
     if not regular:
         raise RuntimeError('Multilingual card font missing')
@@ -32,6 +34,11 @@ def render_language_card(path, account, slot, post):
             f = font(size, heavy)
         if f.getlength(value) > max_width:
             raise RuntimeError('Language card line too long; use a shorter beginner phrase')
+        missing = [c for c in set(value) if c.strip()
+                   and bytes(f.getmask(c)) == bytes(f.getmask('\uffff'))]
+        if missing:
+            raise RuntimeError('Language card font lacks required glyphs: ' +
+                               ', '.join(f'U+{ord(c):04X}' for c in sorted(missing)))
         d.text((x, y), value, font=f, fill=fill)
 
     d.rectangle((0, 0, 1080, 370), fill=ink)

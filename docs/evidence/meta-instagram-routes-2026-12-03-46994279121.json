@@ -1,0 +1,132 @@
+{
+  "publication_attempted": false,
+  "secret_mutation": false,
+  "targets": [
+    {
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "routes": [
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": 0,
+          "error_type": "OAuthException",
+          "route": "instagram_login",
+          "identity_verified": false
+        },
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": null,
+          "error_type": "OAuthException",
+          "route": "facebook_login",
+          "identity_verified": false
+        }
+      ],
+      "token_family_hint": "instagram_style",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "account_key": "japanese_sos1",
+      "expected_handle": "japanese_sos1",
+      "routes": [
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": 0,
+          "error_type": "OAuthException",
+          "route": "instagram_login",
+          "identity_verified": false
+        },
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": null,
+          "error_type": "OAuthException",
+          "route": "facebook_login",
+          "identity_verified": false
+        }
+      ],
+      "token_family_hint": "instagram_style",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "routes": [],
+      "status": "MISSING_CREDENTIALS"
+    },
+    {
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "routes": [
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": 0,
+          "error_type": "OAuthException",
+          "route": "instagram_login",
+          "identity_verified": false
+        },
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": null,
+          "error_type": "OAuthException",
+          "route": "facebook_login",
+          "identity_verified": false
+        }
+      ],
+      "token_family_hint": "instagram_style",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "account_key": "seoul_jisoo1",
+      "expected_handle": "seoul_jisoo1",
+      "routes": [
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": 0,
+          "error_type": "OAuthException",
+          "route": "instagram_login",
+          "identity_verified": false
+        },
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": null,
+          "error_type": "OAuthException",
+          "route": "facebook_login",
+          "identity_verified": false
+        }
+      ],
+      "token_family_hint": "instagram_style",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "account_key": "seoul_journal1",
+      "expected_handle": "seoul_journal1",
+      "routes": [
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": 0,
+          "error_type": "OAuthException",
+          "route": "instagram_login",
+          "identity_verified": false
+        },
+        {
+          "http_status": 401,
+          "error_code": 190,
+          "error_subcode": null,
+          "error_type": "OAuthException",
+          "route": "facebook_login",
+          "identity_verified": false
+        }
+      ],
+      "token_family_hint": "instagram_style",
+      "status": "NOT_VERIFIED"
+    }
+  ]
+}

@@ -94,16 +94,16 @@ def test_reviewed_editorial_is_exact_date_slot_and_never_calls_model(publisher, 
     monkeypatch.delenv('GEMINI_API_KEY_3', raising=False)
     monkeypatch.setattr(publisher.urllib.request, 'urlopen', Mock(side_effect=AssertionError('Editorial must not call model')))
     from meta_12_daily_schedule import plan
-    slots = [s for s in plan('2026-12-02') if s['platform'] == 'threads' and s['account_key'] in {'korean_sos1', 'japanese_sos1', 'seoul_jisoo1'}]
-    assert len(slots) == 6
+    slots = [s for s in plan('2026-12-03') if s['account_key'] == 'seoul_jisoo1']
+    assert len(slots) == 4
     for slot in slots:
         account = next(a for a in publisher.POLICY['accounts'] if a['key'] == slot['account_key'])
-        post = publisher.generate(account, 'threads', slot, None)
-        assert post['model'] == 'original-editorial-2026-12-02'
-        assert publisher.caption_matches_platform(post['caption'], 'threads')
+        post = publisher.generate(account, slot['platform'], slot, None)
+        assert post['model'] == 'original-editorial-2026-12-03'
+        assert publisher.caption_matches_platform(post['caption'], slot['platform'])
         assert 0 < len(post['card_text']) <= 650
         with pytest.raises(RuntimeError, match='duplicate'):
-            publisher.reviewed_editorial_post(account, 'threads', slot, [post['caption']])
+            publisher.reviewed_editorial_post(account, slot['platform'], slot, [post['caption']])
 
 
 def test_reviewed_editorial_cannot_supply_another_day_or_news(publisher):
