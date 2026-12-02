@@ -1,12 +1,12 @@
 {
   "total_lessons": 100,
   "last_verified_lesson": {
-    "korean_sos1": null,
-    "english_sos1": null,
-    "japanese_sos1": null,
-    "chinese_sos1": null
+    "korean_sos1": 2,
+    "english_sos1": 2,
+    "japanese_sos1": 2,
+    "chinese_sos1": 2
   },
-  "baseline_status": "Pending last published lesson number; do not infer it from unnumbered posts.",
+  "baseline_status": "Owner explicitly instructed all four languages to start at lesson 3/100 on 2026-12-02 KST; baseline 2 is an owner-set starting offset, not a historical publication claim.",
   "format": "3 blocks: original + Latin romanization; Korean pronunciation + Korean meaning; English meaning. Phrases 1 and 2 simple, phrase 3 practical. Shared daily card on Instagram and Threads.",
   "topics": [
     "인사",
