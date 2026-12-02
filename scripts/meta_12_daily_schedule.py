@@ -17,7 +17,8 @@ def plan(day):
         for platform in policy["platforms"]:
             handle = account[platform]
             destination = f"{platform}:{account['key']}"
-            for index, (start, end) in enumerate(windows, 1):
+            account_windows = windows if account.get("posts_per_day", 2) > 1 else [[policy["daily_cadence"]["random_window_kst"]["start"], policy["daily_cadence"]["random_window_kst"]["end"]]]
+            for index, (start, end) in enumerate(account_windows, 1):
                 seed = hashlib.sha256(f"{day}:{destination}:{index}".encode()).hexdigest()
                 rng = random.Random(seed)
                 sh, sm = map(int, start.split(":"))

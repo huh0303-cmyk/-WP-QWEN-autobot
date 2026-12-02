@@ -78,8 +78,8 @@ def reviewed_editorial_post(account, platform, slot, previous_captions=()):
     return post
 
 
-def generate(account,platform,slot,source,previous_captions=()):
-    editorial = reviewed_editorial_post(account, platform, slot, previous_captions)
+def generate_unsequenced(account,platform,slot,source,previous_captions=()):
+    editorial = None if 'Beginner lesson ' in account.get('topic', '') else reviewed_editorial_post(account, platform, slot, previous_captions)
     if editorial is not None:
         return editorial
     keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
@@ -90,7 +90,7 @@ def generate(account,platform,slot,source,previous_captions=()):
         brief='Verified source URL: '+source['source_url']+'\nVerified facts: '+json.dumps(source['verified_facts'],ensure_ascii=False)
         content_rule='Use only the listed verified facts. Include the source URL. Do not add claims.'
     elif account['key'] in ('english_sos1','japanese_sos1','chinese_sos1','korean_sos1'):
-        brief='Put exactly three short practical beginner phrases in '+account['language']+' on card_text. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Use three short blocks of three lines each, at most 15 lines and 650 characters total.'
+        brief='Put exactly three short practical beginner phrases: first two very simple, third a useful daily-life sentence. Use numbered blocks ① ② ③. Choose a coherent new beginner theme. Put these phrases in '+account['language']+' on card_text. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Use three short blocks of three lines each, at most 15 lines and 650 characters total.'
         content_rule='Educational content only; do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
     elif account['key']=='seoul_jisoo1':
         brief='Create one concrete, useful shopping checklist in Korean about checking product sizes, options, packaging or preparing a return. Avoid generic hidden-shop exploration advice.'
@@ -134,6 +134,12 @@ def generate(account,platform,slot,source,previous_captions=()):
                     continue
     raise RuntimeError(last_err or 'content generation exhausted all keys and models')
 
+def generate(account,platform,slot,source,previous_captions=()):
+    from meta_language_course import LANGUAGES, lesson_post
+    if account['key'] in LANGUAGES:
+        return lesson_post(account, platform, slot, generate_unsequenced)
+    return generate_unsequenced(account,platform,slot,source,previous_captions)
+
 def wrap_card_text(text,font,width):
     lines=[]
     for paragraph in text.splitlines():
@@ -152,6 +158,9 @@ def wrap_card_text(text,font,width):
 
 
 def make_image(path,account,slot,post):
+    if post.get("lesson_number"):
+        from meta_language_card import render_language_card
+        return render_language_card(path,account,slot,post)
     w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
     im=Image.new('RGB',(w,h),colors[account['key']]);d=ImageDraw.Draw(im)
     font_path=next((p for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','C:/Windows/Fonts/malgun.ttf'] if Path(p).is_file()),None)
@@ -163,14 +172,30 @@ def make_image(path,account,slot,post):
     title=post['image_title'].strip() or account['topic']
     for index,line in enumerate(wrap_card_text(title,big,840)[:2]):
         d.text((115,270+index*80),line,font=big,fill=(255,224,105))
-    for size in range(38,23,-2):
-        body_font=ImageFont.truetype(font_path,size)
-        lines=wrap_card_text(post.get('card_text') or post['caption'],body_font,840)
-        step=size+14
-        if len(lines)*step<=690:break
-    else:raise RuntimeError('Card text does not fit; publication blocked')
-    y=470
-    for line in lines:d.text((120,y),line,font=body_font,fill=(255,255,255));y+=step
+    if post.get('lesson_number'):
+        blocks = re.split(r'\n\s*\n', post['card_text'].strip())
+        if len(blocks) != 3:
+            raise RuntimeError('Language card requires exactly three separated phrase blocks')
+        d.text((115,405),post['image_subtitle'],font=font,fill=(255,224,105))
+        for index, block in enumerate(blocks):
+            top = 490 + index * 225
+            d.rounded_rectangle((100,top,980,top+205),radius=22,fill=(246,248,255))
+            for size in range(32,21,-2):
+                body_font=ImageFont.truetype(font_path,size)
+                lines=wrap_card_text(block,body_font,810)
+                if len(lines)*(size+10)<=180:break
+            else:raise RuntimeError('Phrase block does not fit')
+            for line_index,line in enumerate(lines):
+                d.text((130,top+12+line_index*(size+10)),line,font=body_font,fill=(25,40,65))
+    else:
+        for size in range(38,23,-2):
+            body_font=ImageFont.truetype(font_path,size)
+            lines=wrap_card_text(post.get('card_text') or post['caption'],body_font,840)
+            step=size+14
+            if len(lines)*step<=690:break
+        else:raise RuntimeError('Card text does not fit; publication blocked')
+        y=470
+        for line in lines:d.text((120,y),line,font=body_font,fill=(255,255,255));y+=step
     d.text((115,1200),'@'+account[slot['platform']]+'  |  '+slot['date_kst'],font=small,fill=(205,218,238))
     path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format='PNG',optimize=True)
 
@@ -234,6 +259,9 @@ def main():
     due=[];assets=[];changed=False
     slots=selected_slots(plan(today),state,now,operation,os.environ.get('META_BOOTSTRAP_DESTINATIONS',''))
     for slot in slots:
+        if os.environ.get('META_PUBLISH_PLATFORM') and slot['platform'] != os.environ['META_PUBLISH_PLATFORM']:continue
+        from meta_language_course import daily_already_attempted, receipts
+        if daily_already_attempted(slot, receipts()):continue
         account=next(x for x in POLICY['accounts'] if x['key']==slot['account_key'])
         token,uid=creds.get((slot['platform'],slot['account_key']),('',''))
         if not token:
@@ -245,13 +273,13 @@ def main():
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
-            if any(r.get('content_sha256')==digest for r in state.values()):raise RuntimeError('Duplicate content blocked')
+            if any(r.get('content_sha256')==digest and r.get('platform')==slot['platform'] and r.get('account_key')==account['key'] for r in state.values()):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
             if slot['platform'] in ('instagram','threads'):
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
                 row['image_url']=f'https://raw.githubusercontent.com/{REPO}/main/{asset}'
                 assets.append(asset)
-            row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
+            row['tts']=post.get('tts');row['lesson_number']=post.get('lesson_number');row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
     if operation=='preview':
@@ -261,7 +289,7 @@ def main():
         if len(due)!=len(slots):raise RuntimeError('Preview incomplete; no publication attempted')
         return
     if changed:
-        STATE.parent.mkdir(parents=True,exist_ok=True);STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit(assets+[str(STATE.relative_to(ROOT))],'meta: reserve verified 12-target slots and images')
+        STATE.parent.mkdir(parents=True,exist_ok=True);STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit(assets+(['data/meta_language_lessons.json'] if (ROOT/'data/meta_language_lessons.json').exists() else [])+[str(STATE.relative_to(ROOT))],'meta: reserve verified 12-target slots and images')
     for slot,token,uid,row in due:
         try:
             if slot['platform']=='instagram':
@@ -288,3 +316,4 @@ def main():
     if changed:commit([str(STATE.relative_to(ROOT))],'meta: record 12-target publication receipts')
     print(f"RESULT=DISPATCH_FINISHED reserved={len(due)} live_posts_attempted={len(due)}")
 if __name__=='__main__':main()
+
