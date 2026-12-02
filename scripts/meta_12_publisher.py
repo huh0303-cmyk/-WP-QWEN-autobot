@@ -158,6 +158,9 @@ def wrap_card_text(text,font,width):
 
 
 def make_image(path,account,slot,post):
+    if post.get("lesson_number"):
+        from meta_language_card import render_language_card
+        return render_language_card(path,account,slot,post)
     w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
     im=Image.new('RGB',(w,h),colors[account['key']]);d=ImageDraw.Draw(im)
     font_path=next((p for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','C:/Windows/Fonts/malgun.ttf'] if Path(p).is_file()),None)
@@ -276,7 +279,7 @@ def main():
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
                 row['image_url']=f'https://raw.githubusercontent.com/{REPO}/main/{asset}'
                 assets.append(asset)
-            row['lesson_number']=post.get('lesson_number');row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
+            row['tts']=post.get('tts');row['lesson_number']=post.get('lesson_number');row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
     if operation=='preview':
@@ -313,3 +316,4 @@ def main():
     if changed:commit([str(STATE.relative_to(ROOT))],'meta: record 12-target publication receipts')
     print(f"RESULT=DISPATCH_FINISHED reserved={len(due)} live_posts_attempted={len(due)}")
 if __name__=='__main__':main()
+

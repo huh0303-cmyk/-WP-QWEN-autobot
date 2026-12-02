@@ -54,3 +54,31 @@ def test_uncertain_and_manual_attempts_count_toward_daily_cap():
     assert c.daily_already_attempted(slot,[row])
     assert not c.daily_already_attempted(dict(slot,platform='instagram'),[row])
     assert not c.daily_already_attempted(slot,[dict(row,status='PREVIEW')])
+
+
+
+def test_legacy_null_counter_does_not_break_progression(tmp_path):
+    config=tmp_path/'config.json'
+    config.write_text(json.dumps({'last_verified_lesson':{'english_sos1':2}}))
+    content={'card_text':'Hello\na\nb\n\nHi\na\nb\n\nGood day\na\nb'}
+    with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',tmp_path/'cache.json'),patch.object(c,'receipts',return_value=[{'account_key':'english_sos1','status':'PUBLISHED','lesson_number':None}]):
+        assert c.lesson_post({'key':'english_sos1'},'threads',{'date_kst':'2026-12-03'},lambda *args:content)['lesson_number']==3
+
+
+def test_reviewed_lesson_three_has_all_languages_and_renders(tmp_path):
+    from meta_language_card import render_language_card
+    from PIL import Image
+    reviewed=json.loads((Path(__file__).resolve().parents[1]/'config/meta_language_reviewed_lessons.json').read_text())['3']
+    assert set(reviewed)==set(c.LANGUAGES)
+    for key,item in reviewed.items():
+        assert len(item['card_text'].split('\n\n'))==3
+        post=dict(item,lesson_number=3,image_title=f'오늘의 {c.LANGUAGES[key]} 초급')
+        output=tmp_path/f'{key}.png'
+        render_language_card(output,{'key':key,'instagram':key},{'platform':'instagram'},post)
+        assert Image.open(output).size==(1080,1350)
+
+
+def test_audio_video_requires_actual_generated_files(tmp_path):
+    from meta_language_audio_video import build
+    with pytest.raises(ValueError,match='required'):
+        build(tmp_path/'absent.png',[],tmp_path/'out.mp4')

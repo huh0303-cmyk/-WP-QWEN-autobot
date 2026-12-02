@@ -1630,3 +1630,12 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Initial URL in mediaFiles failed local file conversion; TikTok missing-title validation also failed before creation. Corrected info.media and tiktokData.title. Exactly one accepted post per network. Temporary web planner required login and was closed; connected tool supplied actual delivery results.
 - Created/viewed ACTIVE app heartbeat sns-12 for daily08:05KST original per-account production/publication, existing GitHub cadence, free-only tools and durable receipts. Matching historical automations were PAUSED/unrelated; not resumed. Future daily execution has not occurred and depends on actual app/connector availability.
 - Full scope remains six Threads plus six Instagram. Actual publication counts: Threads3/6, Instagram1/6, plus TOPIK TikTok1 and Facebook1. Remaining eight platform/account entries require credential recovery; no failures relabelled as success. All twelve stored in operating-state JSON. Known Meta app dashboard requires Facebook login; blank form is prepared, no credentials entered. Owner login is the next unavoidable step before authorization recovery. NASA/shopping YouTube and production errors remain unresolved; active scheduler alone is not a public YouTube upload.
+
+
+## 2026-12-02 — Owner selected 3강/100강; flashcard redesign and Pinokio TTS preparation
+- All four language starting offsets set to 2 by explicit owner instruction; next lesson is 3/100.
+- Added reviewed self-introduction lesson 3 in Korean/English/Japanese/Chinese and an editorial card renderer with distinct brand colors, original-script hierarchy, romanization, Korean pronunciation/meaning and English meaning.
+- Fixed legacy null counters and per-destination duplicate checks so both platforms can share the same lesson.
+- Validation: 21 tests passed, including four-language rendering and progression/identity checks. Preview: demo_assets/meta_12/course-japanese-lesson-003-preview.png.
+- User requested Pinokio TTS. Both PCs offline; installed engine/endpoint not yet verifiable. Prepared original-script TTS manifests and a real-WAV-to-video builder (three repetitions/phrase with pauses). No real Pinokio speech, audio publication or numbered live post is claimed.
+- Remaining: verify scheduled/live numbered receipts; inspect installed Pinokio TTS once the owner reconnects Desktop Commander, test/listen and wire verified audio video publishing.

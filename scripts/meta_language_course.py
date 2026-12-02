@@ -1,5 +1,6 @@
 """Shared, durable daily lessons; baseline must come from verified history/owner."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,11 @@ def lesson_post(account, platform, slot, generator):
             raise RuntimeError('100 lessons completed; no automatic restart')
         lesson_account = dict(account, topic=f"Beginner lesson {number}/100: {config.get('topics', ['Basic practical conversation'] * 100)[number - 1]}")
         prior = tuple(r.get('card_text', r.get('caption', '')) for r in receipts() if r.get('account_key') == key)
-        post = generator(lesson_account, platform, slot, None, prior)
+        reviewed_path = CONFIG.with_name('meta_language_reviewed_lessons.json')
+        reviewed = json.loads(reviewed_path.read_text(encoding='utf-8')) if reviewed_path.exists() else {}
+        post = reviewed.get(str(number), {}).get(key)
+        if post is None:
+            post = generator(lesson_account, platform, slot, None, prior)
         blocks = post.get('card_text', '').strip().split('\n\n')
         if len(blocks) != 3 or any(len(block.splitlines()) < 3 for block in blocks):
             raise RuntimeError('Lesson requires three phrase blocks with pronunciation and meanings')
@@ -55,7 +60,9 @@ def lesson_post(account, platform, slot, generator):
     number = post['lesson_number']
     post['image_title'] = f'오늘의 {LANGUAGES[key]} 초급'
     post['image_subtitle'] = f'{number}강/100강 · 하루 3문장'
+    post['tts'] = {'requested_provider': 'Pinokio-installed TTS', 'status': 'AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE', 'language': account.get('language', ''), 'repetitions': 3, 'texts': [re.sub(r'^[①②③1-3][.、)\s]*', '', re.split(r'\s+[·•]\s+', b.splitlines()[0], maxsplit=1)[0]) for b in re.split(r'\n\s*\n', post['card_text'].strip())]}
     post['caption'] = (f'📚 오늘의 {LANGUAGES[key]} 초급 · {number}강/100강\n'
                        '①② 기초 표현 + ③ 실생활 한마디 ✨\n'
                        '카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?')
     return post
+

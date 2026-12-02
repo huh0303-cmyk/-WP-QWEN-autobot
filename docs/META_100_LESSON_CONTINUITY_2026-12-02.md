@@ -26,7 +26,7 @@ for any of the four languages. No historical lesson number is invented.
   attempts, while a failing destination does not block other accounts.
 - Existing main publication remains unchanged while this draft awaits baseline.
 
-## Validation and remaining work
+## Initial validation and remaining work (superseded below)
 18 targeted tests passed (language scheduling/progression/daily guards and Meta
 identity validation); multilingual three-panel PNG rendered and visually checked.
 Python compilation and git diff whitespace checks passed. No new live publication
@@ -39,3 +39,33 @@ Set config/meta_language_course.json last_verified_lesson accordingly; test and
 merge this prepared change, then verify workflow runs and actual publication URLs.
 Null baselines deliberately block the new numbered publisher, so do not merge
 before establishing them. No request for a new paid service is needed.
+
+## Owner confirmed start and requested visual/audio upgrade — December 2 KST
+
+Owner instructed all four languages to start at 3강/100강. Set the starting offset
+to 2; this is an owner-selected offset, not a claim that historical posts proved
+lesson 2. Ready to merge after the tests below.
+
+Replaced the first renderer with editorial flashcards: brand-specific colors,
+large original text, separate romanization, Korean pronunciation/meaning, English
+meaning, numbered panels and visible course progress. Added reviewed lesson 3
+(self-introduction) for all four languages so the first lesson does not depend on
+text-generation API availability. Subsequent lessons follow the 100-topic course.
+Fixed cross-platform duplicate gating (same lesson is allowed on both platforms,
+repeat in the same destination is blocked) and legacy null counter compatibility.
+
+TTS request: use the engine installed inside Pinokio. Both registered PCs were
+offline at the time of checking; no Pinokio engine/endpoint/voice is verified.
+Do not claim TTS is connected or replace it silently with another provider.
+Receipts now contain original-script TTS phrase manifests, 3 repetitions each.
+scripts/meta_language_audio_video.py builds an MP4 from a rendered card and three
+actual generated WAV files, with a pause after each repetition; it requires real
+audio files and checks that the output has an audio stream. This is preparation,
+not proof of spoken output. No audio video is auto-published in this revision.
+Next step when PC reconnects: inspect the installed Pinokio engine, run all four
+language voice checks, generate/listen to actual speech, then connect verified
+video output to platform publication. Static cards continue independently.
+
+Validation: 21 tests passed, including all four card renders, null legacy counter,
+shared lesson progression, destination identity and required real audio inputs.
+Pinokio-generated speech and live numbered publication remain unverified.
