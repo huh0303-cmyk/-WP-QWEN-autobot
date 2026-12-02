@@ -1,10 +1,12 @@
 {
   "2026-12-03:ko:lesson003": {
-    "status": "UPLOADED_AWAITING_READBACK",
+    "status": "PUBLISHED",
     "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
     "video_sha256": "72b09bebda2b7deeac2b503454b972878886089caa2a487b7eb8a426b2a86c4a",
     "title": "한국어 초급 3강/100강 | 자기소개 세 문장 #Shorts",
     "at_kst": "2026-12-03T08:51:08.811419+09:00",
-    "video_id": "g4WWJoo1K20"
+    "video_id": "g4WWJoo1K20",
+    "public_url": "https://www.youtube.com/shorts/g4WWJoo1K20",
+    "processing_status": "succeeded"
   }
 }
