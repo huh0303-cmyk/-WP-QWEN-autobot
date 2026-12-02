@@ -1,0 +1,46 @@
+name: Publish reviewed TOPIK lesson with Pinokio speech
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publication:
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: youtube-publish-ko
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: inputs.confirm_publication == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: youtube-channels
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      CONFIRM_PUBLICATION: 'true'
+      YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+      YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+      YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests google-api-python-client google-auth pillow edge-tts
+      - name: Configure receipt author
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Publish exact reviewed lesson and verify public processing
+        run: python scripts/publish_prepared_topik_lesson.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prepared-topik-receipt-${{ github.run_id }}
+          path: data/youtube_prepared_course_receipts.json
