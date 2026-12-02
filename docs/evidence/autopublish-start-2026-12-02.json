@@ -1,0 +1,233 @@
+{
+  "date_kst": "2026-12-02",
+  "owner_instruction": "Start authorized automatic publication; then TikTok, Facebook, Instagram, Threads",
+  "scheduler_run_id": 46776139722,
+  "scheduler_status": "completed",
+  "scheduler_workflow_active": true,
+  "auto_publish_enabled": true,
+  "cost_hold": false,
+  "fleet_audit_run_id": 46775879727,
+  "fleet_audit_results": [
+    {
+      "channel_key": "globalmusic",
+      "channel_id": "UCbJfEtsffpgI5MsKkB7BYvQ",
+      "status": "blocked",
+      "stage": "identity_verified",
+      "error_code": "dashboard_write_failed",
+      "checked_at": "2026-12-02T00:06:26.269387+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "healing",
+      "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:31.680598+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "starbucks",
+      "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:33.481089+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "mbb",
+      "channel_id": "UC7jOhyMa-FIrzZuea97z1Pw",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:35.446668+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "kpop",
+      "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:37.400971+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "nasa",
+      "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
+      "status": "blocked",
+      "stage": "oauth",
+      "error_code": "invalid_grant",
+      "checked_at": "2026-12-02T00:06:39.280415+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "history",
+      "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:41.121424+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "invention",
+      "channel_id": "UCgNj-yS93A_fOHXXvG49fww",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:43.067559+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "silent_era",
+      "channel_id": "UCLvy6kSpC8-7o3hnSrfQ47g",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:44.994477+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "retro_reels",
+      "channel_id": "UCwh49EokdWFJqYFE_zA6XDQ",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:46.907443+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_en",
+      "channel_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:49.039473+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_zh",
+      "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:50.833981+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_vi",
+      "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:52.816330+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_es",
+      "channel_id": "UC9mvVEdL9Tllkit5v2Qv8UQ",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:54.848511+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_fr",
+      "channel_id": "UCmt8f9yUT6iTxBys8eH4-Cg",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:56.618361+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_de",
+      "channel_id": "UCKF98zgzm7YRWlyMaoJJKIQ",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:58.600285+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_it",
+      "channel_id": "UCK8B-BM09Cz-ockaQYLL5LA",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:07:00.428367+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "language_pt",
+      "channel_id": "UCKvKhETLGPaRV3qfWv2bM2g",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:07:02.218324+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "ko",
+      "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:07:04.336717+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "ja",
+      "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:07:06.307379+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "shopping",
+      "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
+      "status": "blocked",
+      "stage": "oauth",
+      "error_code": "invalid_client",
+      "checked_at": "2026-12-02T00:07:08.449202+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "health_japan",
+      "channel_id": "UCC_PcHMv-Uxpr00Pjw_J2Wg",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:25.535916+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "health_usa",
+      "channel_id": "UC91BpNSb4nUwD6jrpthK7FQ",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:28.504154+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    },
+    {
+      "channel_key": "seoul_journal",
+      "channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+      "status": "verified",
+      "stage": "identity_verified",
+      "checked_at": "2026-12-02T00:06:25.320859+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727"
+    }
+  ],
+  "boss_start_coordination_delivered": true,
+  "boss_acceptance_confirmed": false,
+  "social": {
+    "metricool_brand_id": 7080348,
+    "timezone": "Asia/Seoul",
+    "connected_handles": {
+      "tiktok": "seoultopik",
+      "facebook_page_id": "1128119143729384",
+      "instagram": "korean_sos1"
+    },
+    "scheduled_posts_dec2_dec3": 0,
+    "metricool_publish_permission": "not_established_by_connection_only",
+    "vidiq_instagram": {
+      "username": "englishsurvival1",
+      "can_publish": false,
+      "not_substituted_for_canonical_handle": true
+    },
+    "vidiq_topik_youtube_can_publish": true,
+    "meta_recovery_pr": 320,
+    "meta_recovery_state": "open_merge_conflict",
+    "required_threads_style": "short casual Korean banmal"
+  },
+  "new_publication_confirmed": false,
+  "scheduler_conclusion": "success",
+  "scheduler_result": "no_due_calendar_row_no_upload",
+  "calendar_rows_seeded": 0
+}
