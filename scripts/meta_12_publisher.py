@@ -55,7 +55,33 @@ def caption_matches_platform(caption,platform):
     return True
 
 
+def reviewed_editorial_post(account, platform, slot, previous_captions=()):
+    """Use only an exact-slot original editorial item; never synthesize news facts."""
+    path = ROOT / 'config/meta_reviewed_editorial_2026-12-02.json'
+    if not path.is_file() or account.get('source_required'):
+        return None
+    queue = json.loads(path.read_text(encoding='utf-8'))
+    expected = f"{slot.get('date_kst', '')}:{platform}:{account['key']}:{slot.get('slot', '')}"
+    if queue.get('date_kst') != slot.get('date_kst') or expected != slot.get('slot_id'):
+        return None
+    item = queue.get('posts', {}).get(expected)
+    if item is None:
+        return None
+    if item.get('editorially_checked') is not True or item.get('expected_handle') != account[platform]:
+        raise RuntimeError('Reviewed editorial identity/quality check failed')
+    post = {key: str(item.get(key, '')).strip() for key in ('caption', 'card_text', 'image_title', 'image_subtitle')}
+    if not caption_matches_platform(post['caption'], platform) or post['caption'] in previous_captions:
+        raise RuntimeError('Reviewed editorial caption style/duplicate check failed')
+    if not post['image_title'] or not post['card_text'] or len(post['card_text']) > 650 or len(post['card_text'].splitlines()) > 15:
+        raise RuntimeError('Reviewed editorial card check failed')
+    post['model'] = 'original-editorial-2026-12-02'
+    return post
+
+
 def generate(account,platform,slot,source,previous_captions=()):
+    editorial = reviewed_editorial_post(account, platform, slot, previous_captions)
+    if editorial is not None:
+        return editorial
     keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
                       os.environ.get('GEMINI_API_KEY_2','').strip(),
                       os.environ.get('GEMINI_API_KEY_3','').strip()] if k]

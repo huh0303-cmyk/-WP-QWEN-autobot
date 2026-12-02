@@ -86,3 +86,41 @@ def test_threads_rejects_formal_long_and_non_korean_narration(publisher,caption)
 def test_threads_short_banmal_and_polite_quoted_lesson_are_allowed(publisher):
     assert publisher.caption_matches_platform('인사 한마디로 분위기가 달라져.\n"감사합니다"\n오늘 누구에게 전하고 싶어?','threads')
     assert publisher.caption_matches_platform('사이즈 비교가 필요? 집에 있는 옷부터 봐.','threads')
+
+
+def test_reviewed_editorial_is_exact_date_slot_and_never_calls_model(publisher, monkeypatch):
+    monkeypatch.delenv('GEMINI_API_KEY', raising=False)
+    monkeypatch.delenv('GEMINI_API_KEY_2', raising=False)
+    monkeypatch.delenv('GEMINI_API_KEY_3', raising=False)
+    monkeypatch.setattr(publisher.urllib.request, 'urlopen', Mock(side_effect=AssertionError('Editorial must not call model')))
+    from meta_12_daily_schedule import plan
+    slots = [s for s in plan('2026-12-02') if s['platform'] == 'threads' and s['account_key'] in {'korean_sos1', 'japanese_sos1', 'seoul_jisoo1'}]
+    assert len(slots) == 6
+    for slot in slots:
+        account = next(a for a in publisher.POLICY['accounts'] if a['key'] == slot['account_key'])
+        post = publisher.generate(account, 'threads', slot, None)
+        assert post['model'] == 'original-editorial-2026-12-02'
+        assert publisher.caption_matches_platform(post['caption'], 'threads')
+        assert 0 < len(post['card_text']) <= 650
+        with pytest.raises(RuntimeError, match='duplicate'):
+            publisher.reviewed_editorial_post(account, 'threads', slot, [post['caption']])
+
+
+def test_reviewed_editorial_cannot_supply_another_day_or_news(publisher):
+    from meta_12_daily_schedule import plan
+    slot = next(s for s in plan('2026-12-03') if s['platform'] == 'threads' and s['account_key'] == 'korean_sos1')
+    account = next(a for a in publisher.POLICY['accounts'] if a['key'] == 'korean_sos1')
+    assert publisher.reviewed_editorial_post(account, 'threads', slot) is None
+    assert publisher.reviewed_editorial_post({'source_required': True}, 'threads', slot) is None
+
+
+def test_reviewed_editorial_rejects_unreviewed_or_wrong_handle(publisher, monkeypatch, tmp_path):
+    from meta_12_daily_schedule import plan
+    slot = next(s for s in plan('2026-12-02') if s['platform'] == 'threads' and s['account_key'] == 'korean_sos1')
+    account = next(a for a in publisher.POLICY['accounts'] if a['key'] == 'korean_sos1')
+    path = tmp_path / 'config/meta_reviewed_editorial_2026-12-02.json'
+    path.parent.mkdir()
+    monkeypatch.setattr(publisher, 'ROOT', tmp_path)
+    path.write_text(json.dumps({'date_kst': '2026-12-02', 'posts': {slot['slot_id']: {'expected_handle': 'another_account', 'editorially_checked': True}}}))
+    with pytest.raises(RuntimeError, match='identity'):
+        publisher.reviewed_editorial_post(account, 'threads', slot)

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-02",
+  "scope": "Original useful language lessons and shopping checklists; exact dated Threads slots only; no automatic news fallback",
+  "posts": {
+    "2026-12-02:threads:korean_sos1:1": {
+      "expected_handle": "korean_sos1",
+      "editorially_checked": true,
+      "caption": "천천히 말해 달라는 한마디, 알아두면 덜 당황해.\n세 표현 중 먼저 써보고 싶은 건 뭐야?",
+      "card_text": "천천히 말해 주세요. · cheoncheonhi malhae juseyo\n발음: 천천히 말해 주세요 | 뜻: 속도를 낮춰 달라는 부탁\nPlease speak slowly.\n\n다시 말해 주세요. · dasi malhae juseyo\n발음: 다시 말해 주세요 | 뜻: 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n잘 모르겠어요. · jal moreugesseoyo\n발음: 잘 모르겠어요 | 뜻: 잘 이해하지 못했다는 말\nI’m not sure.",
+      "image_title": "천천히, 한 번 더",
+      "image_subtitle": ""
+    },
+    "2026-12-02:threads:korean_sos1:2": {
+      "expected_handle": "korean_sos1",
+      "editorially_checked": true,
+      "caption": "모르는 단어를 만났을 때 쓸 말 세 개야.\n다음 수업에서 하나 골라 써볼래?",
+      "card_text": "무슨 뜻이에요? · museun tteusieyo\n발음: 무슨 뜻이에요 | 뜻: 의미를 묻는 말\nWhat does it mean?\n\n예를 들어 주세요. · yereul deureo juseyo\n발음: 예를 들어 주세요 | 뜻: 예시를 부탁하는 말\nPlease give an example.\n\n적어 주세요. · jeogeo juseyo\n발음: 적어 주세요 | 뜻: 글로 써 달라는 부탁\nPlease write it down.",
+      "image_title": "뜻을 물어볼 때",
+      "image_subtitle": ""
+    },
+    "2026-12-02:threads:japanese_sos1:1": {
+      "expected_handle": "japanese_sos1",
+      "editorially_checked": true,
+      "caption": "일본어가 너무 빠르게 들릴 때 쓸 말이야.\n첫 문장부터 입으로 한 번 따라 해볼래?",
+      "card_text": "ゆっくり話してください · yukkuri hanashite kudasai\n윳쿠리 하나시테 쿠다사이 | 천천히 말해 주세요\nPlease speak slowly.\n\nもう一度お願いします · mou ichido onegaishimasu\n모- 이치도 오네가이시마스 | 한 번 더 부탁해요\nOne more time, please.\n\nよく分かりません · yoku wakarimasen\n요쿠 와카리마센 | 잘 모르겠어요\nI don’t really understand.",
+      "image_title": "聞き返す日本語",
+      "image_subtitle": ""
+    },
+    "2026-12-02:threads:japanese_sos1:2": {
+      "expected_handle": "japanese_sos1",
+      "editorially_checked": true,
+      "caption": "길 물을 때 긴 문장부터 외울 필요 없어.\n이 세 마디 중 뭐부터 기억할래?",
+      "card_text": "駅はどこですか · eki wa doko desu ka\n에키와 도코 데스카 | 역은 어디예요?\nWhere is the station?\n\nまっすぐです · massugu desu\n맛스구 데스 | 곧장 가면 돼요\nIt’s straight ahead.\n\nありがとうございます · arigatou gozaimasu\n아리가토- 고자이마스 | 감사합니다\nThank you.",
+      "image_title": "道を聞く日本語",
+      "image_subtitle": ""
+    },
+    "2026-12-02:threads:seoul_jisoo1:1": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "사이즈표, 숫자만 보고 고르진 마.\n잘 맞는 옷 하나 꺼내서 같은 부위끼리 비교해 봐.\n넌 살 때 어디부터 재?",
+      "card_text": "1. 잘 맞는 옷을 평평하게 놓고 재기\n가슴·허리·총장 중 필요한 부위를 골라.\n\n2. 판매자의 측정 기준 확인하기\n단면인지 둘레인지, 어디서부터 잰 길이인지 봐.\n\n3. 소재와 핏을 함께 확인하기\n신축성·안감·원하는 여유를 살펴봐.\n\n사이즈 이름보다 같은 기준으로 잰 숫자를 비교해.",
+      "image_title": "옷 사이즈 비교 3단계",
+      "image_subtitle": ""
+    },
+    "2026-12-02:threads:seoul_jisoo1:2": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "택배 받으면 포장부터 버리는 편이야?\n주문한 옵션이 맞는지 먼저 보고, 필요한 기록은 남겨 둬.",
+      "card_text": "1. 주문 내역과 받은 옵션 비교\n색상·크기·수량이 맞는지 확인해.\n\n2. 제품 상태 확인\n문제가 보이면 상태와 포장을 사진으로 남겨 둬.\n\n3. 판매자의 안내 확인\n문의·교환·반품 절차와 필요한 자료를 살펴봐.\n\n처리 가능 여부와 조건은 제품·판매자 안내에 따라 달라.",
+      "image_title": "택배 받으면 먼저 볼 것",
+      "image_subtitle": ""
+    }
+  }
+}
