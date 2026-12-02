@@ -1,0 +1,28 @@
+{
+  "date_kst": "2026-12-03",
+  "threads_run": 46997662469,
+  "threads_publications": {
+    "japanese_sos1": "https://www.threads.com/@japanese_sos1/post/DgdxM_alqUq",
+    "korean_sos1": "https://www.threads.com/@korean_sos1/post/DgdxOaDlkIr",
+    "seoul_jisoo1": "https://www.threads.com/@seoul_jisoo1/post/DgdxPqJlkxt"
+  },
+  "supplementary_auth_run": 46997449510,
+  "auth": {
+    "ko": "identity_verified",
+    "ja": "identity_verified",
+    "shopping": "invalid_client"
+  },
+  "meta_native_scheduled": {
+    "tiktok": 451782277,
+    "facebook": 451782394,
+    "instagram": 451782466
+  },
+  "remaining": {
+    "instagram_direct": "five stored credentials rejected HTTP401 OAuth190; Chinese missing",
+    "threads": "English HTTP401; Chinese and Journal missing",
+    "history": "archive_footage_longform subprocess exits1; child log absent in old artifacts, root cause not proven",
+    "journal": "0/5 reusable politician photos; quality gate blocks upload",
+    "jisoo": "incomplete client pair; fresh fallback audit invalid_client"
+  },
+  "topik_prepared_lesson": "guarded route prepared; not uploaded at this checkpoint"
+}
