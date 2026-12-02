@@ -107,7 +107,7 @@
     "published_at_kst": "2026-12-02T09:22:14.427559+09:00"
   },
   "2026-12-03:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "SCHEDULED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "korean_sos1",
@@ -134,6 +134,10 @@
       "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
       "voice": "sohee"
     },
-    "reason": "Reserve the exact daily Instagram slot before external scheduling; blocks same-destination GitHub duplicate even if direct credentials recover."
+    "reason": "Reserve the exact daily Instagram slot before external scheduling; blocks same-destination GitHub duplicate even if direct credentials recover.",
+    "metricool_id": 451782466,
+    "metricool_uuid": "-7595162212542297433",
+    "provider_status": "PENDING",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433"
   }
 }

@@ -1,0 +1,394 @@
+{
+  "day_kst": "2026-12-03",
+  "checked_at_kst": "2026-12-03T08:34:50.000+09:00",
+  "account_scope": {
+    "instagram": 6,
+    "threads": 6
+  },
+  "published_today_confirmed": {
+    "instagram": 0,
+    "threads": 0
+  },
+  "native_scheduled_count": 3,
+  "prepared_languages": 4,
+  "lesson_number": 3,
+  "pinokio_phrases_verified": 12,
+  "accounts": [
+    {
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false,
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:english_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "english_sos1",
+          "platform": "instagram",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "16:06"
+        }
+      ]
+    },
+    {
+      "platform": "threads",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": null,
+      "handle_match": false,
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:english_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "english_sos1",
+          "platform": "threads",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "11:02"
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "account_key": "japanese_sos1",
+      "expected_handle": "japanese_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false,
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:japanese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "japanese_sos1",
+          "platform": "instagram",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "13:46"
+        }
+      ]
+    },
+    {
+      "platform": "threads",
+      "account_key": "japanese_sos1",
+      "expected_handle": "japanese_sos1",
+      "identity": "VERIFIED",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 200,
+      "account_id_match": null,
+      "handle_match": true,
+      "resolved_user_id": "29215504688106894",
+      "state": "PLANNED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:japanese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "japanese_sos1",
+          "platform": "threads",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "15:36"
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "identity": "MISSING_CREDENTIALS",
+      "write_scope": "NOT_CHECKED",
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:chinese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "chinese_sos1",
+          "platform": "instagram",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "12:48"
+        }
+      ]
+    },
+    {
+      "platform": "threads",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "identity": "MISSING_CREDENTIALS",
+      "write_scope": "NOT_CHECKED",
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:chinese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "chinese_sos1",
+          "platform": "threads",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "19:35"
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false,
+      "state": "SCHEDULED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:korean_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "korean_sos1",
+          "platform": "instagram",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "13:07"
+        }
+      ],
+      "route": "Metricool brand 7080348",
+      "metricool_id": 451782466,
+      "public_publication_confirmed": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "identity": "VERIFIED",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 200,
+      "account_id_match": null,
+      "handle_match": true,
+      "resolved_user_id": "29799482952988243",
+      "state": "PLANNED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:korean_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "korean_sos1",
+          "platform": "threads",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "22:33"
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_jisoo1",
+      "expected_handle": "seoul_jisoo1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": null,
+      "handle_match": false,
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:seoul_jisoo1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_jisoo1",
+          "platform": "instagram",
+          "expected_handle": "seoul_jisoo1",
+          "slot": 1,
+          "time_kst": "09:58"
+        },
+        {
+          "slot_id": "2026-12-03:instagram:seoul_jisoo1:2",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_jisoo1",
+          "platform": "instagram",
+          "expected_handle": "seoul_jisoo1",
+          "slot": 2,
+          "time_kst": "14:21"
+        }
+      ]
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_jisoo1",
+      "expected_handle": "seoul_jisoo1",
+      "identity": "VERIFIED",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 200,
+      "account_id_match": null,
+      "handle_match": true,
+      "resolved_user_id": "29598479706425784",
+      "state": "PLANNED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:seoul_jisoo1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_jisoo1",
+          "platform": "threads",
+          "expected_handle": "seoul_jisoo1",
+          "slot": 1,
+          "time_kst": "10:14"
+        },
+        {
+          "slot_id": "2026-12-03:threads:seoul_jisoo1:2",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_jisoo1",
+          "platform": "threads",
+          "expected_handle": "seoul_jisoo1",
+          "slot": 2,
+          "time_kst": "16:21"
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_journal1",
+      "expected_handle": "seoul_journal1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false,
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:instagram:seoul_journal1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_journal1",
+          "platform": "instagram",
+          "expected_handle": "seoul_journal1",
+          "slot": 1,
+          "time_kst": "11:22"
+        },
+        {
+          "slot_id": "2026-12-03:instagram:seoul_journal1:2",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_journal1",
+          "platform": "instagram",
+          "expected_handle": "seoul_journal1",
+          "slot": 2,
+          "time_kst": "18:01"
+        }
+      ]
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_journal1",
+      "expected_handle": "seoul_journal1",
+      "identity": "MISSING_CREDENTIALS",
+      "write_scope": "NOT_CHECKED",
+      "state": "AUTHENTICATION_REQUIRED",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-03:threads:seoul_journal1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_journal1",
+          "platform": "threads",
+          "expected_handle": "seoul_journal1",
+          "slot": 1,
+          "time_kst": "11:01"
+        },
+        {
+          "slot_id": "2026-12-03:threads:seoul_journal1:2",
+          "date_kst": "2026-12-03",
+          "account_key": "seoul_journal1",
+          "platform": "threads",
+          "expected_handle": "seoul_journal1",
+          "slot": 2,
+          "time_kst": "15:59"
+        }
+      ]
+    }
+  ],
+  "native_schedules": [
+    {
+      "publication_key": "2026-12-03:tiktok:seoultopik:1",
+      "network": "tiktok",
+      "id": 451782277,
+      "uuid": "5339596034537376216",
+      "publication_date": {
+        "dateTime": "2026-12-03T09:33:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING",
+          "detailedStatus": "Pending"
+        }
+      ],
+      "auto_publish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ],
+      "caption": "📚 한국어 초급 3강/100강 · 자기소개\n안녕하세요 / 저는 크리스입니다 / 만나서 반갑습니다\n원문을 듣고 각 문장을 세 번씩 따라 해 봐.\n어떤 문장부터 써보고 싶어?\n#한국어공부 #LearnKorean #TOPIK\nAI 음성 사용",
+      "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=5339596034537376216"
+    },
+    {
+      "publication_key": "2026-12-03:facebook:1128119143729384:1",
+      "network": "facebook",
+      "id": 451782394,
+      "uuid": "1984113939667044332",
+      "publication_date": {
+        "dateTime": "2026-12-03T09:34:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "facebook",
+          "status": "PENDING",
+          "detailedStatus": "Pending"
+        }
+      ],
+      "auto_publish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ],
+      "caption": "📚 오늘의 한국어 초급 · 3강/100강\n주제는 처음 만났을 때의 자기소개입니다.\n\n안녕하세요. / 저는 크리스입니다. / 만나서 반갑습니다.\n\n화면의 원문·발음·뜻을 보고 각 문장을 세 번씩 따라 말해 보세요. 이름을 자기 이름으로 바꿔 연습해도 좋습니다.\n오늘 쓸 한 문장을 댓글로 남겨 보세요.\n#한국어공부 #TOPIK #LearnKorean\nAI 음성 사용",
+      "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=1984113939667044332"
+    },
+    {
+      "publication_key": "2026-12-03:instagram:korean_sos1:1",
+      "network": "instagram",
+      "id": 451782466,
+      "uuid": "-7595162212542297433",
+      "publication_date": {
+        "dateTime": "2026-12-03T13:07:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING",
+          "detailedStatus": "Pending"
+        }
+      ],
+      "auto_publish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ],
+      "caption": "📚 오늘의 한국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n원문을 듣고 세 번씩 따라 해 봐!\n자기 이름을 넣어 소개해 보는 건 어때? 💬\n저장해 두고 한 문장씩 연습해 봐.\n#한국어공부 #한국어회화 #LearnKorean #TOPIK\nAI 음성 사용",
+      "instagram_data": {
+        "autoPublish": true,
+        "type": "REEL",
+        "showReelOnFeed": true,
+        "isAiGenerated": true,
+        "isPaidPartnership": false
+      },
+      "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433"
+    }
+  ],
+  "remaining_authentication": "Unchanged; owner Meta login remains pending. No CUA calls made during this heartbeat."
+}
