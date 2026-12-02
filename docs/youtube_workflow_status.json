@@ -60,11 +60,11 @@
       "channel_key": "nasa",
       "channel_id": "UCtNLZO07Oh3UnXPI2CjOgNg",
       "display_name": "NASA_XFILES",
-      "checked_at": "2026-12-02T00:06:39.280415+00:00",
+      "checked_at": "2026-12-02T15:20:42.843494+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46775879727",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/46913307203",
       "error_code": "invalid_grant"
     },
     "history": {
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-02T15:20:41.706410+00:00",
+  "updated_at": "2026-12-02T15:20:43.024681+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
