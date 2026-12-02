@@ -138,10 +138,15 @@ def wrap_card_text(text,font,width):
     lines=[]
     for paragraph in text.splitlines():
         line=''
-        for char in paragraph:
-            if line and font.getlength(line+char)>width:
-                lines.append(line.rstrip());line=''
-            line+=char
+        for token in re.findall(r'\S+|\s+', paragraph):
+            if font.getlength(token)>width:
+                pieces=list(token)
+            else:
+                pieces=[token]
+            for piece in pieces:
+                if line and font.getlength(line+piece)>width:
+                    lines.append(line.rstrip());line=''
+                line+=piece.lstrip() if not line else piece
         lines.append(line.rstrip())
     return lines
 
