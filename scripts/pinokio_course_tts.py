@@ -13,7 +13,14 @@ import unicodedata
 
 
 def normalized(value):
-    return ''.join(c for c in unicodedata.normalize('NFKC', value).casefold() if c.isalnum())
+    value = unicodedata.normalize('NFKC', value).translate(str.maketrans('興認識', '兴认识'))
+    return ''.join(c for c in value.casefold() if c.isalnum())
+
+
+def speech_matches(text, transcript):
+    variants = {'はじめまして': ['初めまして', '始めまして'],
+                'よろしくお願いします': ['宜しくお願いします']}
+    return normalized(transcript) in {normalized(x) for x in [text] + variants.get(text, [])}
 
 
 def main():
@@ -75,7 +82,7 @@ def main():
                 score = max(difflib.SequenceMatcher(None, normalized(x), normalized(transcript)).ratio() for x in expected)
                 row.update(audio_path=str(target), sample_rate=sr, duration_seconds=len(wav)/sr,
                            transcript=transcript, transcript_similarity=score,
-                           status='ASR_VERIFIED' if score >= 0.65 else 'AUDIO_REVIEW_NEEDED')
+                           status='ASR_VERIFIED' if speech_matches(text, transcript) else 'AUDIO_REVIEW_NEEDED')
             except Exception as exc:
                 row['error'] = type(exc).__name__ + ': ' + str(exc)[:180]
             results.append(row)

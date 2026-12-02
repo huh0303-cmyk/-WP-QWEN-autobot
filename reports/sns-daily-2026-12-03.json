@@ -1,0 +1,197 @@
+{
+  "day_kst": "2026-12-03",
+  "publication_attempted": false,
+  "prepared_lessons": [
+    {
+      "account_key": "english_sos1",
+      "image_path": "demo_assets/meta_12/course-2026-12-03-english_sos1-003.png",
+      "lesson_number": 3,
+      "caption": "📚 오늘의 영어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "LOCAL_SPEECH_GENERATED_TRANSCRIPT_VERIFIED",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Hello.",
+          "I am Chris.",
+          "Nice to meet you."
+        ],
+        "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "voice": "ryan"
+      },
+      "slots": [
+        {
+          "slot_id": "2026-12-03:threads:english_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "english_sos1",
+          "platform": "threads",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "11:02"
+        },
+        {
+          "slot_id": "2026-12-03:instagram:english_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "english_sos1",
+          "platform": "instagram",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "16:06"
+        }
+      ],
+      "spoken_video_path": "artifacts/pinokio-course-2026-12-03/english_sos1-lesson-003.mp4"
+    },
+    {
+      "account_key": "japanese_sos1",
+      "image_path": "demo_assets/meta_12/course-2026-12-03-japanese_sos1-003.png",
+      "lesson_number": 3,
+      "caption": "📚 오늘의 일본어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "LOCAL_SPEECH_GENERATED_TRANSCRIPT_VERIFIED",
+        "language": "Japanese",
+        "repetitions": 3,
+        "texts": [
+          "はじめまして",
+          "私はクリスです",
+          "よろしくお願いします"
+        ],
+        "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "voice": "ono_anna"
+      },
+      "slots": [
+        {
+          "slot_id": "2026-12-03:instagram:japanese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "japanese_sos1",
+          "platform": "instagram",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "13:46"
+        },
+        {
+          "slot_id": "2026-12-03:threads:japanese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "japanese_sos1",
+          "platform": "threads",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "15:36"
+        }
+      ],
+      "spoken_video_path": "artifacts/pinokio-course-2026-12-03/japanese_sos1-lesson-003.mp4"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "image_path": "demo_assets/meta_12/course-2026-12-03-chinese_sos1-003.png",
+      "lesson_number": 3,
+      "caption": "📚 오늘의 중국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "LOCAL_SPEECH_GENERATED_TRANSCRIPT_VERIFIED",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "你好！",
+          "我叫克里斯。",
+          "很高兴认识你。"
+        ],
+        "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "voice": "vivian"
+      },
+      "slots": [
+        {
+          "slot_id": "2026-12-03:instagram:chinese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "chinese_sos1",
+          "platform": "instagram",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "12:48"
+        },
+        {
+          "slot_id": "2026-12-03:threads:chinese_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "chinese_sos1",
+          "platform": "threads",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "19:35"
+        }
+      ],
+      "spoken_video_path": "artifacts/pinokio-course-2026-12-03/chinese_sos1-lesson-003.mp4"
+    },
+    {
+      "account_key": "korean_sos1",
+      "image_path": "demo_assets/meta_12/course-2026-12-03-korean_sos1-003.png",
+      "lesson_number": 3,
+      "caption": "📚 오늘의 한국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "LOCAL_SPEECH_GENERATED_TRANSCRIPT_VERIFIED",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "안녕하세요.",
+          "저는 크리스입니다.",
+          "만나서 반갑습니다."
+        ],
+        "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "voice": "sohee"
+      },
+      "slots": [
+        {
+          "slot_id": "2026-12-03:instagram:korean_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "korean_sos1",
+          "platform": "instagram",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "13:07"
+        },
+        {
+          "slot_id": "2026-12-03:threads:korean_sos1:1",
+          "date_kst": "2026-12-03",
+          "account_key": "korean_sos1",
+          "platform": "threads",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "22:33"
+        }
+      ],
+      "spoken_video_path": "artifacts/pinokio-course-2026-12-03/korean_sos1-lesson-003.mp4"
+    }
+  ],
+  "native_instagram_reservation": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "korean_sos1",
+    "expected_handle": "korean_sos1",
+    "at_kst": "2026-12-03T08:25:00+09:00",
+    "date_kst": "2026-12-03",
+    "publish_at_kst": "2026-12-03T13:07:00+09:00",
+    "lesson_number": 3,
+    "operation": "metricool_scheduled",
+    "route": "Metricool brand 7080348",
+    "caption": "📚 오늘의 한국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "content_sha256": "9b3cb46ec53c4a4539738824c9825c23596e049cc734fe0bbf85d30f3ff97dcc",
+    "video_path": "assets/social_video/korean-sos-lesson-003-20261203.mp4",
+    "video_sha256": "72b09bebda2b7deeac2b503454b972878886089caa2a487b7eb8a426b2a86c4a",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "LOCAL_SPEECH_GENERATED_TRANSCRIPT_VERIFIED",
+      "language": "Korean",
+      "repetitions": 3,
+      "texts": [
+        "안녕하세요.",
+        "저는 크리스입니다.",
+        "만나서 반갑습니다."
+      ],
+      "actual_model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "voice": "sohee"
+    },
+    "reason": "Reserve the exact daily Instagram slot before external scheduling; blocks same-destination GitHub duplicate even if direct credentials recover."
+  },
+  "native_instagram_reservation_slot_id": "2026-12-03:instagram:korean_sos1:1"
+}

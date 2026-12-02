@@ -1,0 +1,38 @@
+{
+  "2026-12-03:tiktok:seoultopik:1": {
+    "status": "ATTEMPT_RESERVED",
+    "at_kst": "2026-12-03T08:27:05.387440+09:00",
+    "publication_key": "2026-12-03:tiktok:seoultopik:1",
+    "platform": "tiktok",
+    "brand_id": 7080348,
+    "lesson_number": 3,
+    "publish_at_kst": "2026-12-03T09:33:00+09:00",
+    "media_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/social_video/korean-sos-lesson-003-20261203.mp4",
+    "caption": "📚 한국어 초급 3강/100강 · 자기소개\n안녕하세요 / 저는 크리스입니다 / 만나서 반갑습니다\n원문을 듣고 각 문장을 세 번씩 따라 해 봐.\n어떤 문장부터 써보고 싶어?\n#한국어공부 #LearnKorean #TOPIK\nAI 음성 사용",
+    "content_sha256": "a5df9127855e35bdf513028978522dccd3d1ebfe690063ae92deb868b7a14f9c"
+  },
+  "2026-12-03:facebook:1128119143729384:1": {
+    "status": "ATTEMPT_RESERVED",
+    "at_kst": "2026-12-03T08:27:05.387440+09:00",
+    "publication_key": "2026-12-03:facebook:1128119143729384:1",
+    "platform": "facebook",
+    "brand_id": 7080348,
+    "lesson_number": 3,
+    "publish_at_kst": "2026-12-03T09:34:00+09:00",
+    "media_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/social_video/korean-sos-lesson-003-20261203.mp4",
+    "caption": "📚 오늘의 한국어 초급 · 3강/100강\n주제는 처음 만났을 때의 자기소개입니다.\n\n안녕하세요. / 저는 크리스입니다. / 만나서 반갑습니다.\n\n화면의 원문·발음·뜻을 보고 각 문장을 세 번씩 따라 말해 보세요. 이름을 자기 이름으로 바꿔 연습해도 좋습니다.\n오늘 쓸 한 문장을 댓글로 남겨 보세요.\n#한국어공부 #TOPIK #LearnKorean\nAI 음성 사용",
+    "content_sha256": "45c801678e13f4f4272bb8381bba03cd506f95d58c4964c1b5ecc683822f4c07"
+  },
+  "2026-12-03:instagram:korean_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "at_kst": "2026-12-03T08:27:05.387440+09:00",
+    "publication_key": "2026-12-03:instagram:korean_sos1:1",
+    "platform": "instagram",
+    "brand_id": 7080348,
+    "lesson_number": 3,
+    "publish_at_kst": "2026-12-03T13:07:00+09:00",
+    "media_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/social_video/korean-sos-lesson-003-20261203.mp4",
+    "caption": "📚 오늘의 한국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n원문을 듣고 세 번씩 따라 해 봐!\n자기 이름을 넣어 소개해 보는 건 어때? 💬\n저장해 두고 한 문장씩 연습해 봐.\n#한국어공부 #한국어회화 #LearnKorean #TOPIK\nAI 음성 사용",
+    "content_sha256": "c4e650c10a07849e89acc3ed21831c7cf7f5518cda07ca16c523ec848467e64e"
+  }
+}

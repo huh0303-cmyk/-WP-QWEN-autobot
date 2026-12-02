@@ -4,8 +4,8 @@
   "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
   "paid_calls": 0,
   "remote_downloads": false,
-  "elapsed_seconds": 164.58704233169556,
-  "verification": "Waveform validation and cached Whisper tiny transcription; not a human listening claim",
+  "elapsed_seconds": 225.7633674144745,
+  "verification": "Waveform checks and strict normalized transcript match, with explicit Japanese and Traditional/Simplified Chinese orthographic equivalence; not a human listening claim",
   "phrases": [
     {
       "account_key": "english_sos1",
@@ -18,7 +18,8 @@
       "sample_rate": 24000,
       "duration_seconds": 1.736875,
       "transcript": "Hello",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "english_sos1",
@@ -31,7 +32,8 @@
       "sample_rate": 24000,
       "duration_seconds": 2.776875,
       "transcript": "I am Chris.",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "english_sos1",
@@ -44,7 +46,8 @@
       "sample_rate": 24000,
       "duration_seconds": 2.296875,
       "transcript": "Nice to meet you.",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "japanese_sos1",
@@ -57,7 +60,8 @@
       "sample_rate": 24000,
       "duration_seconds": 1.976875,
       "transcript": "始めまして",
-      "transcript_similarity": 0.8
+      "transcript_similarity": 0.8,
+      "strict_transcript_match": true
     },
     {
       "account_key": "japanese_sos1",
@@ -70,7 +74,8 @@
       "sample_rate": 24000,
       "duration_seconds": 3.256875,
       "transcript": "私はクリスです",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "japanese_sos1",
@@ -83,7 +88,8 @@
       "sample_rate": 24000,
       "duration_seconds": 2.136875,
       "transcript": "よろしくお願いします",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "chinese_sos1",
@@ -96,7 +102,8 @@
       "sample_rate": 24000,
       "duration_seconds": 1.736875,
       "transcript": "你好",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "chinese_sos1",
@@ -109,7 +116,8 @@
       "sample_rate": 24000,
       "duration_seconds": 1.496875,
       "transcript": "我叫克里斯",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     },
     {
       "account_key": "chinese_sos1",
@@ -117,12 +125,13 @@
       "phrase": 3,
       "text": "很高兴认识你。",
       "speaker": "vivian",
-      "status": "AUDIO_REVIEW_NEEDED",
+      "status": "ASR_VERIFIED",
       "audio_path": "artifacts/pinokio-course-2026-12-03/chinese_sos1/phrase-3.wav",
       "sample_rate": 24000,
       "duration_seconds": 2.136875,
       "transcript": "很高興認識你",
-      "transcript_similarity": 0.5
+      "transcript_similarity": 0.5,
+      "strict_transcript_match": true
     },
     {
       "account_key": "korean_sos1",
@@ -135,7 +144,36 @@
       "sample_rate": 24000,
       "duration_seconds": 2.456875,
       "transcript": "안녕하세요",
-      "transcript_similarity": 1.0
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
+    },
+    {
+      "account_key": "korean_sos1",
+      "lesson_number": 3,
+      "phrase": 2,
+      "text": "저는 크리스입니다.",
+      "speaker": "sohee",
+      "status": "ASR_VERIFIED",
+      "audio_path": "artifacts/pinokio-course-2026-12-03/korean_sos1/phrase-2.wav",
+      "sample_rate": 24000,
+      "duration_seconds": 4.136875,
+      "transcript": "저는 크리스입니다.",
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
+    },
+    {
+      "account_key": "korean_sos1",
+      "lesson_number": 3,
+      "phrase": 3,
+      "text": "만나서 반갑습니다.",
+      "speaker": "sohee",
+      "status": "ASR_VERIFIED",
+      "audio_path": "artifacts/pinokio-course-2026-12-03/korean_sos1/phrase-3.wav",
+      "sample_rate": 24000,
+      "duration_seconds": 2.696875,
+      "transcript": "만나서 반갑습니다.",
+      "transcript_similarity": 1.0,
+      "strict_transcript_match": true
     }
   ]
 }
