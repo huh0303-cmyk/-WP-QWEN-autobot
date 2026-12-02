@@ -34,5 +34,23 @@
     "id": "17997247053026482",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgPsXB7lFHL",
     "published_at_kst": "2026-11-27T21:35:42.422697+09:00"
+  },
+  "2026-12-02:threads:seoul_jisoo1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-02T12:22:08.248995+09:00",
+    "caption": "사이즈표, 숫자만 보고 고르진 마.\n잘 맞는 옷 하나 꺼내서 같은 부위끼리 비교해 봐.\n넌 살 때 어디부터 재?",
+    "content_sha256": "04887b2d131b57396be185716e292eae1dd71ad78eddadde7743c0064ed9d0c1"
+  },
+  "2026-12-02:threads:japanese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "japanese_sos1",
+    "expected_handle": "japanese_sos1",
+    "at_kst": "2026-12-02T12:22:08.248995+09:00",
+    "caption": "일본어가 너무 빠르게 들릴 때 쓸 말이야.\n첫 문장부터 입으로 한 번 따라 해볼래?",
+    "content_sha256": "ba93bd4cd64ed846b246e6009e27a0c76cacab687fa96b24eeb2e53d7e5d5ecb"
   }
 }
