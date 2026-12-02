@@ -69,3 +69,11 @@ video output to platform publication. Static cards continue independently.
 Validation: 21 tests passed, including all four card renders, null legacy counter,
 shared lesson progression, destination identity and required real audio inputs.
 Pinokio-generated speech and live numbered publication remain unverified.
+
+## Deployment evidence
+PR #326 merged to main as eef49154a4038a6ef7be1a7f4dfddad051a59042.
+Fetched main config confirms all four offsets are 2. Public PR UI also showed
+Merged. No numbered publication receipts existed at the verification point.
+Manual workflow dispatch was unavailable in the cloud browser's logged-out
+session; no sign-in/credential changes were attempted. Existing scheduled
+workflows remain configured. Pinokio connection still awaits the offline PC.
