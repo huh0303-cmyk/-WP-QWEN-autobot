@@ -6,6 +6,24 @@
     "instagram",
     "threads"
   ],
+  "platform_style": {
+    "threads": {
+      "tone": "Korean casual banmal; friendly and concise",
+      "caption_max_chars": 180,
+      "short_lines": "2-4",
+      "purpose": "One relatable idea and a light question; detailed lesson/checklist belongs on the card",
+      "avoid": "Formal announcements, long copied Instagram captions, excessive hashtags"
+    },
+    "instagram": {
+      "purpose": "Visual cards/carousels and Reels first; readable image content, concise supporting caption"
+    },
+    "facebook": {
+      "purpose": "Useful context and explanation for the page audience; native post or Reel"
+    },
+    "tiktok": {
+      "purpose": "Video opening hook, clear pacing and payoff; concise caption supporting the video"
+    }
+  },
   "daily_cadence": {
     "posts_per_account_per_platform": 2,
     "random_window_kst": {

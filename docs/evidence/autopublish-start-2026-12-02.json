@@ -2,7 +2,7 @@
   "date_kst": "2026-12-02",
   "owner_instruction": "Start authorized automatic publication; then TikTok, Facebook, Instagram, Threads",
   "scheduler_run_id": 46776139722,
-  "scheduler_status": "in_progress",
+  "scheduler_status": "completed",
   "scheduler_workflow_active": true,
   "auto_publish_enabled": true,
   "cost_hold": false,
@@ -226,5 +226,8 @@
     "meta_recovery_state": "open_merge_conflict",
     "required_threads_style": "short casual Korean banmal"
   },
-  "new_publication_confirmed": false
+  "new_publication_confirmed": false,
+  "scheduler_conclusion": "success",
+  "scheduler_result": "no_due_calendar_row_no_upload",
+  "calendar_rows_seeded": 0
 }

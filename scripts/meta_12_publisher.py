@@ -1,5 +1,5 @@
 """Fail-closed randomized publisher for six Instagram and six Threads accounts."""
-import hashlib,json,os,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
+import hashlib,json,os,re,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
@@ -40,7 +40,48 @@ def source_for(slot):
     if not item or item.get('reviewed') is not True or not str(item.get('source_url','')).startswith('https://') or not item.get('verified_facts'):raise RuntimeError('source-backed reviewed queue item required')
     return item
 
-def generate(account,platform,slot,source):
+def caption_matches_platform(caption,platform):
+    limit=POLICY.get('platform_style',{}).get('threads',{}).get('caption_max_chars',180) if platform=='threads' else 1700
+    if not caption or len(caption)>limit:return False
+    if platform=='threads':
+        if not re.search('[가-힣]',caption):return False
+        # Check every prose sentence, including sentences followed by hashtags
+        # or emojis. Quoted lesson examples may legitimately be polite.
+        prose=re.sub(r'["“「][^"”」]*["”」]','',caption)
+        nouns={'필요','수요','개요','동요','주요','중요','가요'}
+        for word in re.findall('[가-힣]+',prose):
+            if word.endswith(('습니다','합니다','니다')):return False
+            if word.endswith('요') and word not in nouns:return False
+    return True
+
+
+def reviewed_editorial_post(account, platform, slot, previous_captions=()):
+    """Use only an exact-slot original editorial item; never synthesize news facts."""
+    path = ROOT / 'config/meta_reviewed_editorial_2026-12-02.json'
+    if not path.is_file() or account.get('source_required'):
+        return None
+    queue = json.loads(path.read_text(encoding='utf-8'))
+    expected = f"{slot.get('date_kst', '')}:{platform}:{account['key']}:{slot.get('slot', '')}"
+    if queue.get('date_kst') != slot.get('date_kst') or expected != slot.get('slot_id'):
+        return None
+    item = queue.get('posts', {}).get(expected)
+    if item is None:
+        return None
+    if item.get('editorially_checked') is not True or item.get('expected_handle') != account[platform]:
+        raise RuntimeError('Reviewed editorial identity/quality check failed')
+    post = {key: str(item.get(key, '')).strip() for key in ('caption', 'card_text', 'image_title', 'image_subtitle')}
+    if not caption_matches_platform(post['caption'], platform) or post['caption'] in previous_captions:
+        raise RuntimeError('Reviewed editorial caption style/duplicate check failed')
+    if not post['image_title'] or not post['card_text'] or len(post['card_text']) > 650 or len(post['card_text'].splitlines()) > 15:
+        raise RuntimeError('Reviewed editorial card check failed')
+    post['model'] = 'original-editorial-2026-12-02'
+    return post
+
+
+def generate(account,platform,slot,source,previous_captions=()):
+    editorial = reviewed_editorial_post(account, platform, slot, previous_captions)
+    if editorial is not None:
+        return editorial
     keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
                       os.environ.get('GEMINI_API_KEY_2','').strip(),
                       os.environ.get('GEMINI_API_KEY_3','').strip()] if k]
@@ -49,31 +90,38 @@ def generate(account,platform,slot,source):
         brief='Verified source URL: '+source['source_url']+'\nVerified facts: '+json.dumps(source['verified_facts'],ensure_ascii=False)
         content_rule='Use only the listed verified facts. Include the source URL. Do not add claims.'
     elif account['key'] in ('english_sos1','japanese_sos1','chinese_sos1','korean_sos1'):
-        brief='Create exactly three short practical beginner phrases in '+account['language']+'. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Keep each platform version self-contained.'
-        content_rule='Educational content only; do not invent facts or reuse a prior phrase. Image title/subtitle must be concise Latin characters (transliteration is allowed).'
+        brief='Put exactly three short practical beginner phrases in '+account['language']+' on card_text. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Use three short blocks of three lines each, at most 15 lines and 650 characters total.'
+        content_rule='Educational content only; do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
     elif account['key']=='seoul_jisoo1':
-        brief='Create one useful Seoul shopping or everyday lifestyle tip in Korean.'
-        content_rule='No current prices, health treatment promises, fake rankings, or invented links.'
+        brief='Create one concrete, useful shopping checklist in Korean about checking product sizes, options, packaging or preparing a return. Avoid generic hidden-shop exploration advice.'
+        content_rule='No current prices, health treatment promises, fake rankings, or invented links. Do not assert legal return/refund rights or say a receipt is always mandatory. Recommend checking the seller instructions and keeping order records.'
     else:
         brief='Create one concise neutral Korean politics/current-affairs post from the provided source brief.'
         content_rule='No unsupported claims, predictions, polling numbers or partisan insults.'
-    limit=460 if platform=='threads' else 1700
-    prompt=(f"Return strict JSON with keys caption, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
-      f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title and image_subtitle must be ASCII Latin text, each <= 70 chars. Original, useful, no markdown fences.")
-    models=['gemini-2.0-flash','gemini-1.5-flash','gemini-1.5-flash-8b']
+    limit=POLICY.get('platform_style',{}).get('threads',{}).get('caption_max_chars',180) if platform=='threads' else 1700
+    style=('Threads caption: Korean casual banmal only, 2-4 very short conversational lines, one concrete relatable idea and a light question. Every narration sentence must use casual endings such as 해, 봐, 어, 까. Never use 안녕하세요, 가져왔어요, 배워볼까요, 주세요, 습니다 or other formal yo/seumnida narration. No generic clickbait, no fabricated first-person experience. Do not copy the full card lesson into the caption. Use at most two hashtags. ' if platform=='threads' else 'Instagram: visual-first native content with a concise supporting caption. ')
+    prompt=(f"Return strict JSON with keys caption, card_text, image_title, image_subtitle. Account={account['key']}; platform={platform}; slot={slot['slot_id']}. "
+      f"Topic={account['topic']}. {brief} {content_rule} Caption <= {limit} characters. image_title <= 24 characters; image_subtitle <= 70 characters. Original, useful, no markdown fences. "
+      +style+'card_text is the actual useful lesson/checklist printed on the image, at most 650 characters and 15 lines. No markdown syntax in any string. '
+      'Do not repeat these previous captions: '+json.dumps(list(previous_captions)[-6:],ensure_ascii=False))
+    # Honor the existing configured free model. Retired hardcoded 1.5/2.0
+    # models caused repeated HTTP 404 before any reservation or publication.
+    models=[os.environ.get('META_GEMINI_FREE_MODEL','').strip() or 'gemini-2.5-flash-lite']
     last_err=None
     for k in keys:
         for m in models:
             for attempt in range(2):
                 url=f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
-                req=urllib.request.Request(url+'?key='+urllib.parse.quote(k),data=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':0.6,'responseMimeType':'application/json'}}).encode(),headers={'Content-Type':'application/json','User-Agent':'LondonProject-Meta12-Content/1.0'},method='POST')
+                req=urllib.request.Request(url,data=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':0.6,'responseMimeType':'application/json'}}).encode(),headers={'Content-Type':'application/json','x-goog-api-key':k,'User-Agent':'LondonProject-Meta12-Content/1.0'},method='POST')
                 try:
                     with urllib.request.urlopen(req,timeout=40) as r:payload=json.loads(r.read().decode())
                     raw=''.join(part.get('text','') for c in payload.get('candidates',[]) for part in c.get('content',{}).get('parts',[]))
                     post=json.loads(raw)
                     caption=str(post.get('caption','')).strip();title=str(post.get('image_title','')).strip();subtitle=str(post.get('image_subtitle','')).strip()
-                    if caption and len(caption)<=limit and not (platform=='threads' and len(caption)>500):
-                        return {'caption':caption,'image_title':title[:70],'image_subtitle':subtitle[:70]}
+                    card_text=(str(post.get('card_text','')).strip() or caption).replace('**','')
+                    if caption_matches_platform(caption,platform) and len(card_text)<=650 and len(card_text.splitlines())<=15:
+                        return {'caption':caption,'card_text':card_text,'image_title':title[:24],'image_subtitle':subtitle[:70],'model':m}
+                    last_err='content failed platform style or card length validation'
                 except urllib.error.HTTPError as e:
                     last_err='content API HTTP '+str(e.code)
                     if e.code==429:
@@ -86,23 +134,44 @@ def generate(account,platform,slot,source):
                     continue
     raise RuntimeError(last_err or 'content generation exhausted all keys and models')
 
+def wrap_card_text(text,font,width):
+    lines=[]
+    for paragraph in text.splitlines():
+        line=''
+        for token in re.findall(r'\S+|\s+', paragraph):
+            if font.getlength(token)>width:
+                pieces=list(token)
+            else:
+                pieces=[token]
+            for piece in pieces:
+                if line and font.getlength(line+piece)>width:
+                    lines.append(line.rstrip());line=''
+                line+=piece.lstrip() if not line else piece
+        lines.append(line.rstrip())
+    return lines
+
+
 def make_image(path,account,slot,post):
     w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
     im=Image.new('RGB',(w,h),colors[account['key']]);d=ImageDraw.Draw(im)
-    font_path='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold_path='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-    font=ImageFont.truetype(font_path,42);big=ImageFont.truetype(bold_path,70);small=ImageFont.truetype(font_path,30)
+    font_path=next((p for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','C:/Windows/Fonts/malgun.ttf'] if Path(p).is_file()),None)
+    if not font_path:raise RuntimeError('Multilingual card font missing; publication blocked')
+    font=ImageFont.truetype(font_path,40);big=ImageFont.truetype(font_path,60);small=ImageFont.truetype(font_path,28)
     d.rounded_rectangle((70,75,1010,1275),radius=46,outline=(255,255,255),width=4)
     brand=account['key'].replace('_',' ').upper();d.text((115,145),brand,font=font,fill=(255,255,255))
     d.line((115,220,965,220),fill=(255,255,255),width=3)
-    title=''.join(c for c in post['image_title'] if ord(c)<128).strip() or 'TODAY\'S LESSON'
-    subtitle=''.join(c for c in post['image_subtitle'] if ord(c)<128).strip()
-    d.text((115,340),title[:32],font=big,fill=(255,224,105),spacing=12)
-    wrapped=[]
-    for line in subtitle.splitlines() or ['A useful idea for today']:
-        wrapped.extend(__import__('textwrap').wrap(line,width=34) or [''])
-    y=500
-    for line in wrapped[:5]:d.text((120,y),line,font=font,fill=(255,255,255));y+=68
-    d.text((115,1150),'LONDON PROJECT  •  '+slot['date_kst'],font=small,fill=(205,218,238))
+    title=post['image_title'].strip() or account['topic']
+    for index,line in enumerate(wrap_card_text(title,big,840)[:2]):
+        d.text((115,270+index*80),line,font=big,fill=(255,224,105))
+    for size in range(38,23,-2):
+        body_font=ImageFont.truetype(font_path,size)
+        lines=wrap_card_text(post.get('card_text') or post['caption'],body_font,840)
+        step=size+14
+        if len(lines)*step<=690:break
+    else:raise RuntimeError('Card text does not fit; publication blocked')
+    y=470
+    for line in lines:d.text((120,y),line,font=body_font,fill=(255,255,255));y+=step
+    d.text((115,1200),'@'+account[slot['platform']]+'  |  '+slot['date_kst'],font=small,fill=(205,218,238))
     path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format='PNG',optimize=True)
 
 def commit(paths,message):
@@ -127,17 +196,44 @@ def commit(paths,message):
     if retry.returncode!=0:
         raise RuntimeError('GitHub receipt push failed after one safe rebase retry: '+retry.stderr[-500:].strip())
 
+def selected_slots(slots,state,now,operation,destinations=''):
+    if operation not in {'due','preview','bootstrap'}:raise ValueError('Unknown publishing operation')
+    if operation in {'preview','bootstrap'}:
+        selected={x.strip() for x in destinations.split(',') if x.strip()}
+        known={f"{s['platform']}:{s['account_key']}" for s in slots}
+        if not selected or not selected.issubset(known):raise ValueError('Explicit current destinations required')
+        result=[]
+        for destination in sorted(selected):
+            group=[s for s in slots if f"{s['platform']}:{s['account_key']}"==destination]
+            # A repeat bootstrap must not take the second daily slot or retry an
+            # uncertain attempt merely because the first bootstrap was interrupted.
+            if any(s['slot_id'] in state for s in group):continue
+            result.append(group[0])
+        return result
+    result=[]
+    for slot in slots:
+        if slot['slot_id'] in state:continue
+        hh,mm=map(int,slot['time_kst'].split(':'))
+        target=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
+        if 0<=(now-target).total_seconds()<=POLICY['daily_cadence']['catchup_minutes']*60:result.append(slot)
+    return result
+
+
 def main():
-    if os.environ.get('META_LIVE_PUBLISH','false').lower()!='true':print('RESULT=BLOCKED_LIVE_SWITCH_OFF');return
+    operation=os.environ.get('META_PUBLISH_OPERATION','due')
+    if operation!='preview' and os.environ.get('META_LIVE_PUBLISH','false').lower()!='true':print('RESULT=BLOCKED_LIVE_SWITCH_OFF');return
+    registry=ROOT/'config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json'
+    if registry.is_file():
+        approved={(r['platform'].lower(),r.get('handle','').lstrip('@').lower()) for r in json.loads(registry.read_text(encoding='utf-8'))['accounts'] if r['platform'] in ('Instagram','Threads')}
+        requested={(p,a[p].lower().lstrip('@')) for a in POLICY['accounts'] for p in POLICY['platforms']}
+        if approved!=requested:raise RuntimeError('Current SNS account master mismatch; publication blocked')
     creds,missing=credentials()
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     due=[];assets=[];changed=False
-    for slot in plan(today):
-        if slot['slot_id'] in state:continue
-        hh,mm=map(int,slot['time_kst'].split(':'));target=now.replace(hour=hh,minute=mm,second=0,microsecond=0);delay=(now-target).total_seconds()
-        if delay<0 or delay>POLICY['daily_cadence']['catchup_minutes']*60:continue
+    slots=selected_slots(plan(today),state,now,operation,os.environ.get('META_BOOTSTRAP_DESTINATIONS',''))
+    for slot in slots:
         account=next(x for x in POLICY['accounts'] if x['key']==slot['account_key'])
         token,uid=creds.get((slot['platform'],slot['account_key']),('',''))
         if not token:
@@ -146,15 +242,24 @@ def main():
         try:
             endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
             me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
-            source=source_for(slot);post=generate(account,slot['platform'],slot,source)
-            row={'status':'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':hashlib.sha256(post['caption'].encode()).hexdigest()}
+            previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
+            source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
+            digest=hashlib.sha256(post['caption'].encode()).hexdigest()
+            if any(r.get('content_sha256')==digest for r in state.values()):raise RuntimeError('Duplicate content blocked')
+            row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
             if slot['platform'] in ('instagram','threads'):
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
                 row['image_url']=f'https://raw.githubusercontent.com/{REPO}/main/{asset}'
                 assets.append(asset)
-            row['caption']=post['caption'];state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
+            row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
+    if operation=='preview':
+        output=ROOT/'reports/meta_12_publish_preview.json';output.parent.mkdir(exist_ok=True)
+        output.write_text(json.dumps({'publication_attempted':False,'posts':[{'slot_id':s['slot_id'],**row} for s,_,_,row in due]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(f'RESULT=PREVIEW_READY destinations={len(due)} publication_attempted=false')
+        if len(due)!=len(slots):raise RuntimeError('Preview incomplete; no publication attempted')
+        return
     if changed:
         STATE.parent.mkdir(parents=True,exist_ok=True);STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit(assets+[str(STATE.relative_to(ROOT))],'meta: reserve verified 12-target slots and images')
     for slot,token,uid,row in due:

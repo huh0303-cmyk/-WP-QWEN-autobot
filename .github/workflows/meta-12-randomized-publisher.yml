@@ -3,6 +3,16 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      operation:
+        description: "due uses normal slots; preview never publishes; bootstrap publishes one current-day slot per selected destination now"
+        type: choice
+        options: [due, preview, bootstrap]
+        default: due
+      destinations:
+        description: "Destinations for preview/bootstrap only"
+        type: string
+        default: "threads:korean_sos1,threads:japanese_sos1,threads:seoul_jisoo1"
 permissions:
   contents: write
 concurrency:
@@ -10,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dispatch:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'preview')
     runs-on: ubuntu-latest
     environment: META-SOCIAL
     timeout-minutes: 20
@@ -23,12 +33,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install Pillow -q
+      - name: Install Korean and Japanese card fonts
+        run: sudo apt-get install --no-install-recommends -y fonts-noto-cjk -qq
       - name: Publish only due, exact-identity verified, pre-tested destinations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           META_GEMINI_FREE_MODEL: ${{ vars.META_GEMINI_FREE_MODEL }}
+          META_PUBLISH_OPERATION: ${{ inputs.operation || 'due' }}
+          META_BOOTSTRAP_DESTINATIONS: ${{ inputs.destinations }}
           META_LIVE_PUBLISH: ${{ vars.META_LIVE_PUBLISH }}
           META_12_TARGETS_READY: ${{ vars.META_12_TARGETS_READY }}
           META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN }}
@@ -56,6 +70,14 @@ jobs:
           META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN }}
           META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
         run: python scripts/meta_12_publisher.py
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.operation == 'preview'
+        with:
+          name: meta-12-content-preview-${{ github.run_id }}
+          path: |
+            reports/meta_12_publish_preview.json
+            demo_assets/meta_12/*.png
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
