@@ -56,7 +56,7 @@
     "published_at_kst": "2026-11-27T21:06:35.293981+09:00"
   },
   "2026-12-02:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
@@ -67,10 +67,13 @@
     "image_path": "demo_assets/meta_12/2026-12-02_threads_japanese_sos1_1.png",
     "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-02_threads_japanese_sos1_1.png",
     "caption": "일본어가 너무 빠르게 들릴 때 쓸 말이야.\n첫 문장부터 입으로 한 번 따라 해볼래?",
-    "card_text": "ゆっくり話してください · yukkuri hanashite kudasai\n윳쿠리 하나시테 쿠다사이 | 천천히 말해 주세요\nPlease speak slowly.\n\nもう一度お願いします · mou ichido onegaishimasu\n모- 이치도 오네가이시마스 | 한 번 더 부탁해요\nOne more time, please.\n\nよく分かりません · yoku wakarimasen\n요쿠 와카리마센 | 잘 모르겠어요\nI don’t really understand."
+    "card_text": "ゆっくり話してください · yukkuri hanashite kudasai\n윳쿠리 하나시테 쿠다사이 | 천천히 말해 주세요\nPlease speak slowly.\n\nもう一度お願いします · mou ichido onegaishimasu\n모- 이치도 오네가이시마스 | 한 번 더 부탁해요\nOne more time, please.\n\nよく分かりません · yoku wakarimasen\n요쿠 와카리마센 | 잘 모르겠어요\nI don’t really understand.",
+    "id": "18380318626210289",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgbQbAnm4bg",
+    "published_at_kst": "2026-12-02T09:22:14.427559+09:00"
   },
   "2026-12-02:threads:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "korean_sos1",
     "expected_handle": "korean_sos1",
@@ -81,10 +84,13 @@
     "image_path": "demo_assets/meta_12/2026-12-02_threads_korean_sos1_1.png",
     "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-02_threads_korean_sos1_1.png",
     "caption": "천천히 말해 달라는 한마디, 알아두면 덜 당황해.\n세 표현 중 먼저 써보고 싶은 건 뭐야?",
-    "card_text": "천천히 말해 주세요. · cheoncheonhi malhae juseyo\n발음: 천천히 말해 주세요 | 뜻: 속도를 낮춰 달라는 부탁\nPlease speak slowly.\n\n다시 말해 주세요. · dasi malhae juseyo\n발음: 다시 말해 주세요 | 뜻: 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n잘 모르겠어요. · jal moreugesseoyo\n발음: 잘 모르겠어요 | 뜻: 잘 이해하지 못했다는 말\nI’m not sure."
+    "card_text": "천천히 말해 주세요. · cheoncheonhi malhae juseyo\n발음: 천천히 말해 주세요 | 뜻: 속도를 낮춰 달라는 부탁\nPlease speak slowly.\n\n다시 말해 주세요. · dasi malhae juseyo\n발음: 다시 말해 주세요 | 뜻: 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n잘 모르겠어요. · jal moreugesseoyo\n발음: 잘 모르겠어요 | 뜻: 잘 이해하지 못했다는 말\nI’m not sure.",
+    "id": "17915268858483653",
+    "public_url": "https://www.threads.com/@korean_sos1/post/DgbQcWXG_E0",
+    "published_at_kst": "2026-12-02T09:22:14.427559+09:00"
   },
   "2026-12-02:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -95,6 +101,9 @@
     "image_path": "demo_assets/meta_12/2026-12-02_threads_seoul_jisoo1_1.png",
     "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-02_threads_seoul_jisoo1_1.png",
     "caption": "사이즈표, 숫자만 보고 고르진 마.\n잘 맞는 옷 하나 꺼내서 같은 부위끼리 비교해 봐.\n넌 살 때 어디부터 재?",
-    "card_text": "1. 잘 맞는 옷을 평평하게 놓고 재기\n가슴·허리·총장 중 필요한 부위를 골라.\n\n2. 판매자의 측정 기준 확인하기\n단면인지 둘레인지, 어디서부터 잰 길이인지 봐.\n\n3. 소재와 핏을 함께 확인하기\n신축성·안감·원하는 여유를 살펴봐.\n\n사이즈 이름보다 같은 기준으로 잰 숫자를 비교해."
+    "card_text": "1. 잘 맞는 옷을 평평하게 놓고 재기\n가슴·허리·총장 중 필요한 부위를 골라.\n\n2. 판매자의 측정 기준 확인하기\n단면인지 둘레인지, 어디서부터 잰 길이인지 봐.\n\n3. 소재와 핏을 함께 확인하기\n신축성·안감·원하는 여유를 살펴봐.\n\n사이즈 이름보다 같은 기준으로 잰 숫자를 비교해.",
+    "id": "18012985169780918",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgbQdrcm-vp",
+    "published_at_kst": "2026-12-02T09:22:14.427559+09:00"
   }
 }
