@@ -1,0 +1,190 @@
+{
+  "checked_at_kst": "2026-12-02T09:37:06+09:00",
+  "account_scope": {
+    "instagram": 6,
+    "threads": 6
+  },
+  "published_account_counts": {
+    "instagram": 1,
+    "threads": 3
+  },
+  "accounts": [
+    {
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "handle": "english_sos1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "threads",
+      "account_key": "english_sos1",
+      "handle": "english_sos1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "instagram",
+      "account_key": "japanese_sos1",
+      "handle": "japanese_sos1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "threads",
+      "account_key": "japanese_sos1",
+      "handle": "japanese_sos1",
+      "direct_api_identity": "VERIFIED",
+      "direct_api_http_status": 200,
+      "status": "PUBLISHED",
+      "public_url": "https://www.threads.com/@japanese_sos1/post/DgbQbAnm4bg",
+      "route": "GitHub Actions / Threads API"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "handle": "chinese.sos1",
+      "direct_api_identity": "MISSING_CREDENTIALS",
+      "direct_api_http_status": null,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "threads",
+      "account_key": "chinese_sos1",
+      "handle": "chinese.sos1",
+      "direct_api_identity": "MISSING_CREDENTIALS",
+      "direct_api_http_status": null,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "handle": "korean_sos1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "PUBLISHED",
+      "public_url": "https://www.instagram.com/reel/DgbR7ZJILm0/",
+      "route": "Metricool brand 7080348"
+    },
+    {
+      "platform": "threads",
+      "account_key": "korean_sos1",
+      "handle": "korean_sos1",
+      "direct_api_identity": "VERIFIED",
+      "direct_api_http_status": 200,
+      "status": "PUBLISHED",
+      "public_url": "https://www.threads.com/@korean_sos1/post/DgbQcWXG_E0",
+      "route": "GitHub Actions / Threads API"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_jisoo1",
+      "handle": "seoul_jisoo1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_jisoo1",
+      "handle": "seoul_jisoo1",
+      "direct_api_identity": "VERIFIED",
+      "direct_api_http_status": 200,
+      "status": "PUBLISHED",
+      "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgbQdrcm-vp",
+      "route": "GitHub Actions / Threads API"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_journal1",
+      "handle": "seoul_journal1",
+      "direct_api_identity": "MISMATCH_OR_API_ERROR",
+      "direct_api_http_status": 401,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_journal1",
+      "handle": "seoul_journal1",
+      "direct_api_identity": "MISSING_CREDENTIALS",
+      "direct_api_http_status": null,
+      "status": "AUTHENTICATION_REQUIRED",
+      "public_url": null
+    }
+  ],
+  "other_confirmed_publications": [
+    {
+      "platform": "tiktok",
+      "id": 450293300,
+      "uuid": "-2133777612096124834",
+      "publication_date": {
+        "dateTime": "2026-12-02T09:33:00",
+        "timezone": "Asia/Seoul"
+      },
+      "text": "한국어가 너무 빠르게 들릴 때 쓰는 세 문장 🇰🇷\n천천히 말해 주세요 / 다시 말해 주세요 / 잘 모르겠어요\n끝까지 보고 마지막 질문에 한 문장으로 답해 봐.\n#한국어공부 #LearnKorean #TOPIK\nAI 음성 사용",
+      "providers": [
+        {
+          "network": "tiktok",
+          "id": "7714498259363941653",
+          "status": "PUBLISHED",
+          "publicUrl": "https://www.tiktok.com/@seoultopik/video/7714498259363941653",
+          "detailedStatus": "Published"
+        }
+      ],
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-10608665096464233807.mp4"
+      ],
+      "auto_publish": true,
+      "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-2133777612096124834"
+    },
+    {
+      "platform": "facebook",
+      "id": 450293578,
+      "uuid": "-8669118805640329128",
+      "publication_date": {
+        "dateTime": "2026-12-02T09:34:00",
+        "timezone": "Asia/Seoul"
+      },
+      "text": "한국어가 너무 빠르게 들릴 때는 모르는 척 넘어가기보다 다시 말해 달라고 부탁해 보세요.\n\n이번 73초 학습 영상에서는 세 문장을 듣고, 따라 말하고, 마지막 질문으로 복습합니다.\n• 천천히 말해 주세요.\n• 다시 말해 주세요.\n• 잘 모르겠어요.\n\n오늘 써보고 싶은 표현을 댓글로 남겨 보세요.\n#한국어공부 #TOPIK #LearnKorean\nAI 음성 사용",
+      "providers": [
+        {
+          "network": "facebook",
+          "id": "2388436705248958",
+          "status": "PUBLISHED",
+          "publicUrl": "https://facebook.com/reel/2388436705248958",
+          "detailedStatus": "Published"
+        }
+      ],
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-10608665096464233807.mp4"
+      ],
+      "auto_publish": true,
+      "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-8669118805640329128"
+    }
+  ],
+  "daily_generation_automation": {
+    "id": "sns-12",
+    "name": "SNS 12계정 일일 제작·발행",
+    "status": "ACTIVE",
+    "time_kst": "08:05 daily",
+    "actual_daily_run_confirmed": false
+  },
+  "remaining_owner_step": {
+    "service": "Meta for Developers via Facebook login",
+    "app_id": "1383946033947009",
+    "login_page_prepared": true,
+    "credentials_entered_by_agent": false,
+    "scope_recovery_complete": false
+  },
+  "youtube_state": "Existing scheduler active; no due row on bounded launch; NASA/shopping authentication and original production errors unresolved. No new real public YouTube publication confirmed."
+}
