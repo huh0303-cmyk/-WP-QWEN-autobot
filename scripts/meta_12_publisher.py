@@ -79,7 +79,7 @@ def reviewed_editorial_post(account, platform, slot, previous_captions=()):
 
 
 def generate_unsequenced(account,platform,slot,source,previous_captions=()):
-    editorial = reviewed_editorial_post(account, platform, slot, previous_captions)
+    editorial = None if 'Beginner lesson ' in account.get('topic', '') else reviewed_editorial_post(account, platform, slot, previous_captions)
     if editorial is not None:
         return editorial
     keys=[k for k in [os.environ.get('GEMINI_API_KEY','').strip(),
@@ -270,7 +270,7 @@ def main():
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
-            if any(r.get('content_sha256')==digest for r in state.values()):raise RuntimeError('Duplicate content blocked')
+            if any(r.get('content_sha256')==digest and r.get('platform')==slot['platform'] and r.get('account_key')==account['key'] for r in state.values()):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
             if slot['platform'] in ('instagram','threads'):
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
