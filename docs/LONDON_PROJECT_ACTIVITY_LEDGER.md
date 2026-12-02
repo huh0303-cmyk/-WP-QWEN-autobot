@@ -1639,3 +1639,8 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Validation: 21 tests passed, including four-language rendering and progression/identity checks. Preview: demo_assets/meta_12/course-japanese-lesson-003-preview.png.
 - User requested Pinokio TTS. Both PCs offline; installed engine/endpoint not yet verifiable. Prepared original-script TTS manifests and a real-WAV-to-video builder (three repetitions/phrase with pauses). No real Pinokio speech, audio publication or numbered live post is claimed.
 - Remaining: verify scheduled/live numbered receipts; inspect installed Pinokio TTS once the owner reconnects Desktop Commander, test/listen and wire verified audio video publishing.
+
+## 2026-12-02 23:52 KST — Blogger33 daily audit blocked by unverified SSH host key
+- Strict SSH to `root@187.127.121.57` rejected changed host identity. Presented ED25519 fingerprint `SHA256:xGz5BAS5YPG5zrRx8d/ugCTdNg10MhDFavjKmUrXGQg`; established ECDSA record conflicts at `known_hosts:3`. No bypass or trust-store change.
+- Timer, exact 33-target schedule, service results, publication keys, OAuth/API state and shared results artifact remain unverified; failed blog keys cannot be established. No Actions dispatch, retry or publication.
+- Evidence and next action: `docs/BLOGGER33_DAILY_AUDIT_2026-12-02.md`. Confirm host identity through a trusted provider channel, then repeat the read-only audit.
