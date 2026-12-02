@@ -36,13 +36,16 @@
     "published_at_kst": "2026-11-27T21:35:42.422697+09:00"
   },
   "2026-12-02:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
     "at_kst": "2026-12-02T12:22:08.248995+09:00",
     "caption": "사이즈표, 숫자만 보고 고르진 마.\n잘 맞는 옷 하나 꺼내서 같은 부위끼리 비교해 봐.\n넌 살 때 어디부터 재?",
-    "content_sha256": "04887b2d131b57396be185716e292eae1dd71ad78eddadde7743c0064ed9d0c1"
+    "content_sha256": "04887b2d131b57396be185716e292eae1dd71ad78eddadde7743c0064ed9d0c1",
+    "id": "18063920636546287",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgblAhaDqV_",
+    "published_at_kst": "2026-12-02T12:22:22.426785+09:00"
   },
   "2026-12-02:threads:japanese_sos1:1": {
     "status": "ATTEMPT_RESERVED",
