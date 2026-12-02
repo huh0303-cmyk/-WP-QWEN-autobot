@@ -141,7 +141,7 @@
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433"
   },
   "2026-12-03:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
@@ -164,10 +164,13 @@
     },
     "lesson_number": 3,
     "caption": "📚 오늘의 일본어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you."
+    "card_text": "① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you.",
+    "id": "18004908420046526",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgdxM_alqUq",
+    "published_at_kst": "2026-12-03T08:47:09.694991+09:00"
   },
   "2026-12-03:threads:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "korean_sos1",
     "expected_handle": "korean_sos1",
@@ -190,10 +193,13 @@
     },
     "lesson_number": 3,
     "caption": "📚 오늘의 한국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 안녕하세요. · annyeonghaseyo\n안녕하세요 | 만나서 하는 공손한 인사\nHello.\n\n② 저는 크리스입니다. · jeoneun keuriseuimnida\n저는 크리스임니다 | 자신의 이름을 소개하는 말\nI am Chris.\n\n③ 만나서 반갑습니다. · mannaseo bangapseumnida\n만나서 반갑씀니다 | 처음 만난 기쁨을 전하는 말\nNice to meet you."
+    "card_text": "① 안녕하세요. · annyeonghaseyo\n안녕하세요 | 만나서 하는 공손한 인사\nHello.\n\n② 저는 크리스입니다. · jeoneun keuriseuimnida\n저는 크리스임니다 | 자신의 이름을 소개하는 말\nI am Chris.\n\n③ 만나서 반갑습니다. · mannaseo bangapseumnida\n만나서 반갑씀니다 | 처음 만난 기쁨을 전하는 말\nNice to meet you.",
+    "id": "17992038903095103",
+    "public_url": "https://www.threads.com/@korean_sos1/post/DgdxOaDlkIr",
+    "published_at_kst": "2026-12-03T08:47:09.694991+09:00"
   },
   "2026-12-03:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -206,6 +212,9 @@
     "tts": null,
     "lesson_number": null,
     "caption": "가방 살 때 리터 숫자만 보진 마.\n매일 넣는 물건의 가로·세로부터 재 봐.\n넌 가방에 꼭 넣어 다니는 게 뭐야?",
-    "card_text": "1. 넣을 물건의 실제 크기 확인\n노트북 화면 인치와 본체의 가로·세로 크기는 달라.\n\n2. 가방 내부 치수와 비교\n외부 치수만 보지 말고 내부 공간 안내를 확인해.\n\n3. 여닫는 입구와 수납 구조 확인\n입구 폭, 칸막이 위치와 지퍼 구조도 함께 살펴봐."
+    "card_text": "1. 넣을 물건의 실제 크기 확인\n노트북 화면 인치와 본체의 가로·세로 크기는 달라.\n\n2. 가방 내부 치수와 비교\n외부 치수만 보지 말고 내부 공간 안내를 확인해.\n\n3. 여닫는 입구와 수납 구조 확인\n입구 폭, 칸막이 위치와 지퍼 구조도 함께 살펴봐.",
+    "id": "18087368195339099",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgdxPqJlkxt",
+    "published_at_kst": "2026-12-03T08:47:09.694991+09:00"
   }
 }
