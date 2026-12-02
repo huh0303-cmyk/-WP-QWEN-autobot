@@ -129,28 +129,85 @@ _pexels.accepts_exclude = True
 _pixabay.accepts_exclude = True
 
 
-def pick_image(query: str, alternates=(), *, allow_paid_fallback: bool = True):
-    """Use the shared randomized four-provider gateway; permanently host the result."""
+def pick_internal_stock_image(query: str, site_key: str = "", destination_id: str = "", used_urls: set | None = None) -> dict | None:
+    """Internal free stock fallback: select an approved repository asset."""
+    used = set(used_urls or ())
+    repo = os.getenv("GITHUB_REPOSITORY", "huh0303-cmyk/-WP-QWEN-autobot")
+    base_url = f"https://raw.githubusercontent.com/{repo}/main"
+
+    # 1. Check site's dedicated folder in assets/blogger_images/{destination_id}
+    if destination_id:
+        site_folder = ROOT / "assets" / "blogger_images" / str(destination_id)
+        if site_folder.is_dir():
+            candidates = sorted(site_folder.glob("*.*"))
+            for cand in candidates:
+                if cand.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                    url = f"{base_url}/assets/blogger_images/{destination_id}/{cand.name}"
+                    if url not in used:
+                        print(f"image_engine_used=internal_stock_dedicated;hosted=true")
+                        return {"url": url, "provider": "internal_stock", "id": cand.stem, "desc": query or site_key}
+
+    # 2. Match theme/subject keywords against assets/blogger_images top-level files
+    search_words = {w.lower() for w in re.findall(r"[a-z0-9]+", f"{query} {site_key}") if len(w) > 2 and w.lower() not in STOP}
+    blogger_dir = ROOT / "assets" / "blogger_images"
+    if blogger_dir.is_dir():
+        candidates = sorted(blogger_dir.glob("*.*"))
+        for cand in candidates:
+            if cand.is_file() and cand.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                cand_words = {w.lower() for w in re.findall(r"[a-z0-9]+", cand.name) if len(w) > 2}
+                if search_words & cand_words:
+                    url = f"{base_url}/assets/blogger_images/{cand.name}"
+                    if url not in used:
+                        print(f"image_engine_used=internal_stock_theme;hosted=true")
+                        return {"url": url, "provider": "internal_stock", "id": cand.stem, "desc": query or site_key}
+
+    # 3. Check assets/tistory_images
+    tistory_dir = ROOT / "assets" / "tistory_images"
+    if tistory_dir.is_dir():
+        candidates = sorted(tistory_dir.glob("*.jpg"))
+        for cand in candidates:
+            url = f"{base_url}/assets/tistory_images/{cand.name}"
+            if url not in used:
+                print(f"image_engine_used=internal_stock_general;hosted=true")
+                return {"url": url, "provider": "internal_stock", "id": cand.stem, "desc": query or site_key}
+
+    return None
+
+
+_internal_stock = pick_internal_stock_image
+
+
+def pick_image(query: str, alternates=(), *, site_key: str = "", destination_id: str = "", used_urls: set | None = None, allow_paid_fallback: bool = True):
+    """Use the shared randomized four-provider gateway; fallback to internal stock if external engines return none."""
     from replicate_image_provider import generate_image_url
     import replicate_image_provider as gateway
     from stable_image_hosting import host_permanently
     queries = [q for q in (query, *alternates) if _words(str(q or ""))]
     if not queries:
         return None
-    # The shared gateway randomizes all four engines and logs the actual winner.
+    used = set(used_urls or ())
+    theme_context = alternates[0] if alternates else (query or "Blogger article")
+
+    # 1. External stock/AI provider search
     for q in queries:
         try:
-            source_url = generate_image_url(q, theme="Blogger article", mode="auto")
+            source_url = generate_image_url(q, theme=theme_context, mode="auto")
             if not source_url:
                 continue
             provider = gateway.last_image_model
             asset_key = "blogger-" + re.sub(r"[^a-z0-9]+", "-", q.lower())[:45] + "-" + __import__("hashlib").sha256(source_url.encode()).hexdigest()[:12]
             hosted = host_permanently(source_url, asset_key=asset_key, folder="blogger_images")
-            if hosted:
+            if hosted and hosted not in used:
                 print(f"image_engine_used={provider};hosted=true")
                 return {"url": hosted, "provider": provider, "id": asset_key, "desc": q}
         except Exception as exc:
             print(f"image_engine_error={type(exc).__name__}")
+
+    # 2. Internal free stock fallback (repository assets)
+    internal = pick_internal_stock_image(query, site_key=site_key, destination_id=destination_id, used_urls=used)
+    if internal:
+        return internal
+
     return None
 
 

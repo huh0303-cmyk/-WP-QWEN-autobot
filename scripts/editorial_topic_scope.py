@@ -145,12 +145,20 @@ def topic_fits(site_url: str, keyword: str) -> bool:
 
 def stock_query(subject: str, theme: str = "") -> str:
     """Map known instructional subjects to high-relevance concrete photography queries."""
-    text = (str(subject) + ' ' + str(theme)).casefold()
+    clean_sub = str(subject or "").strip()
+    sub_words = re.findall(r"[a-zA-Z0-9가-힣]+", clean_sub)
+    if 2 <= len(sub_words) <= 5 and not re.search(r"how to|guide|checklist|tips|understanding|rules|overview", clean_sub, re.I):
+        if re.search(r"skyline|palace|architecture|building|office|meeting|interview|clinic|hospital|store|passport|campus|street|city|night|sunset|display|product|chart|market|study", clean_sub, re.I):
+            return clean_sub
+
+    text = (clean_sub + ' ' + str(theme)).casefold()
 
     # Domain specific matching
     for domain, rule in DOMAIN_TOPIC_RULES.items():
         domain_key = domain.split('.')[0].replace('-', '').replace('365', '')
-        if domain_key in text or re.search(rule['required'], text, re.IGNORECASE):
+        if domain_key in text:
+            return rule['default_query']
+        if domain not in ('koreanews365.com', 'k-trip365.com') and re.search(rule['required'], text, re.IGNORECASE):
             return rule['default_query']
 
     # Concrete topical defaults
