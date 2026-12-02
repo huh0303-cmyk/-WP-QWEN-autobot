@@ -38,7 +38,7 @@ def lesson_post(account, platform, slot, generator):
     cache_key = f'{day}:{key}'
     if cache_key not in lessons:
         completed = [r.get('lesson_number', baseline) for r in receipts()
-                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED']
+                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED' and isinstance(r.get('lesson_number', baseline), int)]
         number = max([baseline] + completed) + 1
         if number > 100:
             raise RuntimeError('100 lessons completed; no automatic restart')
