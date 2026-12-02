@@ -50,7 +50,8 @@
       "threads": "english_sos1",
       "language": "English",
       "topic": "Beginner practical English",
-      "source_required": false
+      "source_required": false,
+      "posts_per_day": 1
     },
     {
       "key": "japanese_sos1",
@@ -58,7 +59,8 @@
       "threads": "japanese_sos1",
       "language": "Japanese",
       "topic": "Beginner practical Japanese",
-      "source_required": false
+      "source_required": false,
+      "posts_per_day": 1
     },
     {
       "key": "chinese_sos1",
@@ -66,7 +68,8 @@
       "threads": "chinese.sos1",
       "language": "Chinese",
       "topic": "Beginner practical Chinese",
-      "source_required": false
+      "source_required": false,
+      "posts_per_day": 1
     },
     {
       "key": "korean_sos1",
@@ -74,7 +77,8 @@
       "threads": "korean_sos1",
       "language": "Korean",
       "topic": "Beginner practical Korean",
-      "source_required": false
+      "source_required": false,
+      "posts_per_day": 1
     },
     {
       "key": "seoul_jisoo1",

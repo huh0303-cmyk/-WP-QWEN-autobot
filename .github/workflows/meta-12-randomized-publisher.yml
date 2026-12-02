@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: meta-12-destination-publisher
+  group: meta-shared-publisher
   cancel-in-progress: false
 jobs:
   dispatch:
