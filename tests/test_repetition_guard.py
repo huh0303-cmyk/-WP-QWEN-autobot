@@ -155,3 +155,41 @@ def test_blogger_structure_language_fix_does_not_relax_gates():
     assert "fewer than 6 <h2> sections" in issues
     assert any("minimum 2500" in issue for issue in issues)
     assert "YMYL topic missing disclaimer note" in issues
+
+@pytest.fixture
+def rejected_blogger_draft_class():
+    import ast
+    import json
+    from pathlib import Path
+    source = Path(__file__).resolve().parents[1] / "scripts" / "publish_blogger_33_now.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "RejectedBloggerDraft")
+    namespace = {"json": json, "__name__": "draft_retry_test"}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), "exec"), namespace)
+    return namespace["RejectedBloggerDraft"]
+
+
+def test_blogger_retry_keeps_rejected_draft_and_original_error(rejected_blogger_draft_class):
+    import json
+    draft = {"title": "Foreign exchange bank designation", "content_html": "<h2>FAQ</h2><p>기준일: 2026</p>", "labels": ["investment"]}
+    error = rejected_blogger_draft_class("body length quality gate: 5327 visible characters; required 2500-4500", draft)
+    draft["title"] = "Unrelated replacement"
+    assert isinstance(error, RuntimeError)
+    assert str(error) == "body length quality gate: 5327 visible characters; required 2500-4500"
+    context = error.repair_context()
+    recovered = json.loads(context.split("Rejected draft JSON:\n", 1)[1])
+    assert recovered["title"] == "Foreign exchange bank designation"
+    assert recovered["content_html"] == draft["content_html"]
+    assert "required headings, FAQ and official sources" in context
+    assert "without dropping required sections or inventing facts" in context
+
+
+def test_blogger_draft_retry_keeps_attempt_budget_and_quality_thresholds():
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "scripts" / "publish_blogger_33_now.py").read_text(encoding="utf-8")
+    assert "BLOGGER_SEO_MIN_SCORE = 70" in source
+    assert "for attempt in range(4):" in source
+    assert "if not (2500 <= visible_chars <= 4500):" in source
+    assert "raise RejectedBloggerDraft(f\"body length quality gate:" in source
+    assert "raise RejectedBloggerDraft(\"language mismatch:" in source
+    assert "hint += gate_exc.repair_context()" in source
