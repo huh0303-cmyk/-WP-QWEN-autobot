@@ -67,7 +67,7 @@ def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monk
     monkeypatch.setattr(publisher,'api',api)
     monkeypatch.setattr(publisher,'commit',commit)
     monkeypatch.setattr(publisher,'make_image',Mock())
-    monkeypatch.setattr(publisher,'generate',lambda *args:{'caption':'안녕하세요. Hello.','image_title':'인사','image_subtitle':'Hello','model':'configured-free-model'})
+    monkeypatch.setattr(publisher,'generate',lambda *args:{'caption':'인사 한마디, 같이 해 봐!','image_title':'인사','image_subtitle':'Hello','model':'configured-free-model'})
     publisher.main()
     commit.assert_not_called()
     assert api.call_count==1

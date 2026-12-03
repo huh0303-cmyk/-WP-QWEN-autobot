@@ -41,8 +41,11 @@ jobs:
           META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
           REPORT_PATH: reports/meta_12_preflight.json
         run: |
+          set +e
           python scripts/meta_12_preflight.py
+          result=$?
           python scripts/meta_instagram_route_preflight.py
+          exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

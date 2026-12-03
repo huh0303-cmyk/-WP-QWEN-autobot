@@ -53,4 +53,6 @@ def main():
     out.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     path=Path(os.environ.get('REPORT_PATH','reports/meta_12_preflight.json'));path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(f"RESULT={report['result']} VERIFIED={report['identity_verified_count']}/12 PUBLISHING=NOT_ATTEMPTED")
+    if report['result']!='ALL_12_IDENTITIES_VERIFIED':
+        raise SystemExit('META_ACCOUNT_AUTH_INCOMPLETE: each destination was checked independently')
 if __name__=='__main__':main()

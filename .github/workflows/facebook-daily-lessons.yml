@@ -1,0 +1,48 @@
+name: Facebook English and multilingual daily lessons
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [preview, due, bootstrap]
+        default: preview
+permissions:
+  contents: write
+concurrency:
+  group: meta-shared-publisher
+  cancel-in-progress: false
+jobs:
+  lessons:
+    if: github.ref == 'refs/heads/main' || inputs.operation == 'preview'
+    runs-on: ubuntu-latest
+    environment: social-publish
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install Pillow requests -q
+      - run: sudo apt-get install --no-install-recommends -y fonts-noto-cjk -qq
+      - name: Exact-page inventory, useful lesson and durable publication receipt
+        env:
+          FB_PAGE_ACCESS_TOKEN_ENGLISH: ${{ secrets.FB_PAGE_ACCESS_TOKEN_ENGLISH }}
+          FB_PAGE_ID_ENGLISH: ${{ secrets.FB_PAGE_ID_ENGLISH }}
+          FB_PAGE_ACCESS_TOKEN_LANGUAGE: ${{ secrets.FB_PAGE_ACCESS_TOKEN_LANGUAGE }}
+          FB_PAGE_ID_LANGUAGE: ${{ secrets.FB_PAGE_ID_LANGUAGE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          META_GEMINI_FREE_MODEL: ${{ vars.META_GEMINI_FREE_MODEL }}
+          OPERATION: ${{ inputs.operation || 'due' }}
+        run: python scripts/facebook_daily_lessons.py --operation "$OPERATION"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: facebook-daily-lessons-${{ github.run_id }}
+          path: |
+            reports/facebook_daily_results.json
+            demo_assets/facebook_daily/*.jpg
+            data/facebook_daily_receipts.json

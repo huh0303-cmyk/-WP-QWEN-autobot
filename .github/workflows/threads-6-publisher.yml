@@ -50,3 +50,10 @@ jobs:
           META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN }}
           META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
         run: python scripts/threads_6_publisher.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: threads-6-publish-results-${{ github.run_id }}
+          path: |
+            reports/meta_12_publish_run.json
+            data/meta_12_publishing_receipts.json

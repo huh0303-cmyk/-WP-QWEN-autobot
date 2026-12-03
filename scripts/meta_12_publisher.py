@@ -298,6 +298,8 @@ def main():
             me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
+            if not caption_matches_platform(post['caption'],slot['platform']):
+                raise RuntimeError('Final caption style gate failed; Threads requires short Korean banmal')
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
             if any(r.get('content_sha256')==digest and r.get('platform')==slot['platform'] and r.get('account_key')==account['key'] for r in state.values()):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
