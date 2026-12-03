@@ -1,0 +1,49 @@
+name: Instagram three-language daily health and token maintenance
+on:
+  schedule:
+    - cron: '23 21 * * *' # 06:23 KST, weekends included
+  workflow_dispatch:
+    inputs:
+      renew:
+        description: 'Renew valid long-lived tokens and save encrypted Secrets'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: meta-shared-publisher
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    environment: META-SOCIAL
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install Pillow -q
+      - name: Check each exact Instagram identity and daily receipt independently
+        env:
+          META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_ENGLISH_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_ENGLISH_SOS1_USER_ID }}
+          META_INSTAGRAM_JAPANESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_JAPANESE_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_JAPANESE_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_JAPANESE_SOS1_USER_ID }}
+          META_INSTAGRAM_CHINESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_CHINESE_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_CHINESE_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_CHINESE_SOS1_USER_ID }}
+          INSTAGRAM_SECRET_MAINTENANCE_TOKEN: ${{ secrets.GH_PAT }}
+          RENEW: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.renew) }}
+          PERSIST: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          args=()
+          if [ "$PERSIST" = "true" ]; then args+=(--persist); fi
+          if [ "$RENEW" = "true" ]; then args+=(--renew); fi
+          python scripts/instagram_three_daily_health.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instagram-three-daily-health-${{ github.run_id }}
+          path: docs/instagram_three_daily_status.json
+          if-no-files-found: error

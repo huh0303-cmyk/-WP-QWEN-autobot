@@ -55,6 +55,8 @@ def test_bootstrap_is_explicit_and_normal_schedule_stays_inside_windows(publishe
 
 
 def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monkeypatch,tmp_path):
+    import meta_language_course
+    monkeypatch.setattr(meta_language_course,'receipts',lambda:[])
     monkeypatch.setenv('META_PUBLISH_OPERATION','preview')
     monkeypatch.setenv('META_BOOTSTRAP_DESTINATIONS','threads:korean_sos1')
     monkeypatch.setattr(publisher,'ROOT',tmp_path)
