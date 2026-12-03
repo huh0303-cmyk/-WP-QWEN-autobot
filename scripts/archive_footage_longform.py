@@ -95,7 +95,6 @@ def _gemini_thumbnail(topic: str, channel_key: str, hero_frame_path: str, workdi
         "retro_reels": "Retro USA everyday American homes and social life from the 1960s through 2000s",
         "american_archive": "American archive history documentary",
     }.get(channel_key, "archival history documentary")
-    del channel_theme
 
     source_path = None
     if hero_frame_path and Path(hero_frame_path).is_file():

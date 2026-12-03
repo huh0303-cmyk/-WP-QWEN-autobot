@@ -2,7 +2,13 @@ name: YouTube GitHub Worker
 
 on:
   schedule:
-    - cron: '23 0 * * *' # 09:23 KST, TODAY IN HISTORY
+    - cron: '23 0 * * *'  # 09:23 KST -> history (HISTORY._TV2)
+    - cron: '15 2 * * *'  # 11:15 KST -> invention (INVENTION_TV2)
+    - cron: '15 4 * * *'  # 13:15 KST -> silent_era (CINEMA_TV3)
+    - cron: '15 6 * * *'  # 15:15 KST -> retro_reels (RETRO_USA1)
+    - cron: '15 8 * * *'  # 17:15 KST -> starbucks (CAFE_STARBUCKSVIBES, free-only)
+    - cron: '15 10 * * *' # 19:15 KST -> kpop (CAFE_KPOP, free-only)
+    - cron: '15 12 * * *' # 21:15 KST -> globalmusic (CAFE_CLASSIC1, free-only)
   workflow_dispatch:
     inputs:
       channel:
@@ -36,7 +42,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: youtube-publish-${{ (inputs.channel || 'history') }}
+  group: youtube-publish-${{ inputs.channel || github.event.schedule || 'history' }}
   cancel-in-progress: false
 
 jobs:
@@ -118,6 +124,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve isolated target channel
+        id: resolve
+        env:
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          CRON_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ -n "$INPUT_CHANNEL" ]]; then
+            CH="$INPUT_CHANNEL"
+          else
+            case "$CRON_SCHEDULE" in
+              "15 2 * * *")  CH="invention" ;;
+              "15 4 * * *")  CH="silent_era" ;;
+              "15 6 * * *")  CH="retro_reels" ;;
+              "15 8 * * *")  CH="starbucks" ;;
+              "15 10 * * *") CH="kpop" ;;
+              "15 12 * * *") CH="globalmusic" ;;
+              *)             CH="history" ;;
+            esac
+          fi
+          echo "channel=$CH" >> "$GITHUB_OUTPUT"
+          echo "Resolved isolated YouTube channel: $CH"
       - name: Validate channel registry before installing dependencies
         run: |
           python - <<'PY'
@@ -129,7 +156,7 @@ jobs:
           PY
       - name: Install free runner tools
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -144,9 +171,9 @@ jobs:
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
           fi
       - name: Configure strict free-only playlist run
-        if: ${{ contains(fromJSON('["globalmusic", "mbb", "starbucks", "kpop", "healing"]'), (inputs.channel || 'history')) }}
+        if: ${{ contains(fromJSON('["globalmusic", "mbb", "starbucks", "kpop", "healing"]'), steps.resolve.outputs.channel) }}
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           set -euo pipefail
           {
@@ -184,7 +211,7 @@ jobs:
       - name: Verify explicit cost-hold release or strict free-only exception
         env:
           COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           set -euo pipefail
           if [[ "${COST_HOLD,,}" == "false" ]]; then
@@ -203,7 +230,7 @@ jobs:
           fi
       - name: Preflight selected channel credentials
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
         run: |
           python - <<'PY'
           import os, sys
@@ -218,7 +245,7 @@ jobs:
           PY
       - name: Execute selected channel on GitHub-hosted runner
         env:
-          CHANNEL: ${{ (inputs.channel || 'history') }}
+          CHANNEL: ${{ steps.resolve.outputs.channel }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
@@ -229,7 +256,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-github-worker-${{ (inputs.channel || 'history') }}-${{ github.run_id }}
+          name: youtube-github-worker-${{ steps.resolve.outputs.channel }}-${{ github.run_id }}
           path: |
             artifacts/youtube_playlist_result.json
             artifacts/youtube_curio_result.json
