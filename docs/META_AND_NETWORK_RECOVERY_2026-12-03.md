@@ -127,3 +127,7 @@ Facebook 재검증 실행에서 두 게시물을 다시 조회했고 새 글을 
 | blogger_seoul_intl_school_guide | 2026-11-14 | [확인](https://seoulintlschoolguide.blogspot.com/2026/11/international-admissions-and-topik.html) | body length quality gate: 4615 visible characters; required 2500-4500 |
 
 기계 판독 증거: [Meta 전체](evidence/meta-all-recovery-2026-12-03.json), [사이트별 공개 URL](evidence/network-public-inventory-2026-12-03.json). 비밀값은 포함하지 않는다.
+
+## 관제센터 최종 실화면 검증 추가
+
+PR336 병합 후 실제 Chrome 화면에서 Facebook3개 인증 확인, 두09:11 게시 링크, 언어계정 하루1강, Threads3개 인증·08:47 게시 링크, 나머지 계정 재연결 필요 표시를 확인했다. Run47002776510에서 일부 인증 검사 실패와 무관하게 상태 통합·GitHub 저장은 성공했다. 최종 관련 테스트는63개 통과다. 통계 미집계는 발행 인증과 분리해 그대로 미확인으로 표시한다.
