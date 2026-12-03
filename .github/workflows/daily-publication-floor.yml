@@ -5,7 +5,9 @@ on:
   # One safety owner for WordPress and Blogger. Each destination receives an
   # independent random KST slot and is publicly checked before dispatch.
   schedule:
-    - cron: '7,37 21,22,23,0,1,2,3,4,5,6,7,8,9,10,11,12,13 * * *'  # 06:07-22:37 KST
+    # Re-register both off-peak half-hour ticks without changing the KST window.
+    - cron: '7 0-13,21-23 * * *'   # 06:07-22:07 KST
+    - cron: '37 0-13,21-23 * * *'  # 06:37-22:37 KST
   workflow_dispatch:
     inputs:
       platform:
