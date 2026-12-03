@@ -64,6 +64,32 @@ def blogger_posts(session, blog_id, token):
 def clean_title(value):
     return html.unescape(re.sub(r"<[^>]+>", "", str(value or ""))).strip()
 
+
+def patch_blogger_content(session, endpoint, token, post_id, content):
+    """Modify only content; require and preserve the current admin title."""
+    headers = {"Authorization": f"Bearer {token}"}
+    url = endpoint + "/" + str(post_id)
+    before = session.get(url, params={"view": "ADMIN"}, headers=headers, timeout=60)
+    before.raise_for_status()
+    original = before.json()
+    title = original.get("title")
+    if not isinstance(title, str) or not clean_title(title):
+        raise ValueError("Blogger title missing before update; repair title separately")
+    write_headers = dict(headers)
+    if original.get("etag"):
+        write_headers["If-Match"] = original["etag"]
+    changed = session.patch(url, headers=write_headers, json={"content": content}, timeout=60)
+    changed.raise_for_status()
+    after = session.get(url, params={"view": "ADMIN"}, headers=headers, timeout=60)
+    after.raise_for_status()
+    verified = after.json()
+    if verified.get("title") != title:
+        raise ValueError("Blogger title changed during content-only update")
+    for field in ("status", "published"):
+        if field in original and verified.get(field) != original[field]:
+            raise ValueError("Blogger metadata changed during content-only update: " + field)
+    return verified
+
 def lang_for(site, content):
     # Affiliate product cards are English across the entire network.
     return "en"
@@ -221,14 +247,8 @@ def main():
                             else: entry["errors"].append({"post_id":post.get("id"),"reason":"footer unchanged; inspect catalog or legacy markup"})
                             continue
                         if args.mode == "apply":
-                            payload = dict(post); payload["content"] = new
-                            put = session.put(endpoint + "/" + str(post["id"]),params={"fetchBody": "true"},
-                                headers={"Authorization":f"Bearer {blogger_token}"},json=payload,timeout=60)
-                            put.raise_for_status()
-                            verify = session.get(endpoint + "/" + str(post["id"]),params={"view":"ADMIN"},
-                                headers={"Authorization":f"Bearer {blogger_token}"},timeout=60)
-                            verify.raise_for_status()
-                            content = verify.json().get("content","")
+                            verified_post = patch_blogger_content(session, endpoint, blogger_token, post["id"], new)
+                            content = verified_post.get("content", "")
                             expected = set(p["url"] for p in select_products(title,raw,sid))
                             if HEADER_START not in content or HEADER_END not in content or START not in content or END not in content or not expected.issubset(distinct_links(content)):
                                 entry["errors"].append({"post_id":post["id"],"reason":"Blogger read-back verification failed"}); continue
