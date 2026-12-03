@@ -111,6 +111,21 @@ def blogger_seo_score(site: dict, title: str, body: str, labels: list[str], desc
     return min(score, 100), failures
 
 
+class RejectedBloggerDraft(RuntimeError):
+    """Keep a rejected draft available for the next bounded regeneration attempt."""
+
+    def __init__(self, message: str, draft: dict):
+        super().__init__(message)
+        self.draft = dict(draft)
+
+    def repair_context(self) -> str:
+        return ("\nRevise this exact rejected draft instead of starting another article. "
+                "Preserve its concrete subject, factual qualifications, required headings, FAQ and official sources. "
+                "Correct the stated length/language issue without dropping required sections or inventing facts. "
+                "Return the same JSON schema only. Rejected draft JSON:\n"
+                + json.dumps(self.draft, ensure_ascii=False))
+
+
 def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None) -> tuple[str, str, list[str], str, str, int, list[str]]:
     if str(site["language"]).lower().startswith("ko"):
         lang_rule = ("반드시 한국어로만 작성하세요. 제목·본문·소제목·라벨 전부 한글이어야 하며 영어 문장은 절대 쓰지 않습니다 "
@@ -177,7 +192,7 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     visible_body = html.unescape(re.sub(r"<[^>]*>", " ", body))
     visible_chars = len(re.sub(r"\s+", "", visible_body))
     if not (2500 <= visible_chars <= 4500):
-        raise RuntimeError(f"body length quality gate: {visible_chars} visible characters; required 2500-4500")
+        raise RejectedBloggerDraft(f"body length quality gate: {visible_chars} visible characters; required 2500-4500", data)
     if not title or not (1 <= len(labels) <= 3):
         raise RuntimeError("Gemini Flash output failed quality gate")
     body = repair_official_source_links(body, site["theme"], site["language"])
@@ -198,7 +213,7 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     if mismatches:
         for m in list(_re.finditer(_HANGUL + r"+", body))[:4]:
             print("hangul context:", repr(body[max(0, m.start() - 40):m.end() + 20]))
-        raise RuntimeError("language mismatch: English output contains Korean text in " + ", ".join(mismatches))
+        raise RejectedBloggerDraft("language mismatch: English output contains Korean text in " + ", ".join(mismatches), data)
     description = build_search_description(title=title, topic=site["theme"], language=site["language"])
     validate_search_description(description)
     image_subject = str(data.get("image_subject") or "").strip()[:100]
@@ -299,6 +314,8 @@ def main() -> int:
                                 "Keep the required FAQ and all required headings concise, not omitted. Preserve required sources and practical details.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
+                    if isinstance(gate_exc, RejectedBloggerDraft):
+                        hint += gate_exc.repair_context()
             try:  # free image chain; failure must never block publication
                 image_policy = os.environ.get("BLOGGER_IMAGE_POLICY", "auto_free").strip().lower()
                 found = None if image_policy == "none" else pick_image(image_subject or site['theme'], alternates=[site['theme']])
