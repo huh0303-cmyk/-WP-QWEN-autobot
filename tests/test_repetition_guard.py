@@ -193,3 +193,57 @@ def test_blogger_draft_retry_keeps_attempt_budget_and_quality_thresholds():
     assert "raise RejectedBloggerDraft(f\"body length quality gate:" in source
     assert "raise RejectedBloggerDraft(\"language mismatch:" in source
     assert "hint += gate_exc.repair_context()" in source
+
+@pytest.fixture
+def dashboard_public_metadata_functions():
+    import ast
+    import datetime as dt
+    from pathlib import Path
+    source = Path(__file__).resolve().parents[1] / "scripts" / "daily_dashboard.py"
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in {"kst_publish_date", "content_metadata"}]
+    namespace = {"dt": dt, "KST": dt.timezone(dt.timedelta(hours=9))}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source), "exec"), namespace)
+    return namespace
+
+
+@pytest.mark.parametrize("value,expected", [
+    ("2026-12-02T17:36:57.195-08:00", "2026-12-03"),
+    ("2026-12-03T10:36:52.671+09:00", "2026-12-03"),
+    ("2026-11-30T16:00:00Z", "2026-12-01"),
+    ("2026-12-03T01:12:25+00:00", "2026-12-03"),
+    ("2026-12-03", "2026-12-03"),
+    ("", None), (None, None), ("not-a-date", None),
+])
+def test_public_publish_date_is_normalized_before_date_slice(dashboard_public_metadata_functions, value, expected):
+    assert dashboard_public_metadata_functions["kst_publish_date"](value) == expected
+
+
+def test_wordpress_naive_gmt_uses_utc(dashboard_public_metadata_functions):
+    assert dashboard_public_metadata_functions["kst_publish_date"]("2026-11-30T16:00:00", assume_utc=True) == "2026-12-01"
+
+
+@pytest.mark.parametrize("published", [
+    {"$t": "2026-12-02T17:36:57.195-08:00"},
+    [{"$t": "2026-12-02T17:36:57.195-08:00"}],
+    [{"$t": "invalid"}, {"$t": "2026-12-02T17:36:57.195-08:00"}],
+])
+def test_blogger_metadata_keeps_count_and_kst_date(dashboard_public_metadata_functions, published):
+    from types import SimpleNamespace
+    namespace = dashboard_public_metadata_functions
+    response = SimpleNamespace(ok=True, json=lambda: {"feed": {"openSearch$totalResults": {"$t": "66"}, "entry": [{"published": published}]}})
+    namespace["requests"] = SimpleNamespace(get=lambda *args, **kwargs: response)
+    assert namespace["content_metadata"]("https://example.blogspot.com", "blogspot") == {"content_count": 66, "latest_publish_date": "2026-12-03"}
+
+
+def test_wordpress_metadata_prefers_explicit_gmt(dashboard_public_metadata_functions):
+    from types import SimpleNamespace
+    namespace = dashboard_public_metadata_functions
+    calls = []
+    response = SimpleNamespace(ok=True, headers={"X-WP-Total": "105"}, json=lambda: [{"date": "2026-11-30T16:00:00", "date_gmt": "2026-11-30T16:00:00"}])
+    def get(url, **kwargs):
+        calls.append(url)
+        return response
+    namespace["requests"] = SimpleNamespace(get=get)
+    assert namespace["content_metadata"]("https://example.test", "wordpress") == {"content_count": 105, "latest_publish_date": "2026-12-01"}
+    assert "_fields=id,date,date_gmt" in calls[0]
