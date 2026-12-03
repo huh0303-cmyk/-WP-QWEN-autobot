@@ -15,8 +15,9 @@ from meta_12_publisher import KST, POLICY, ROOT, STATE, api, commit
 from meta_12_identity import validated_user_id
 from meta_12_daily_schedule import plan
 from meta_instagram_route_preflight import query
+from meta_threads_token_health import secret_updated_at, mask
 
-KEYS=('english_sos1','japanese_sos1','chinese_sos1')
+KEYS=tuple(a['key'] for a in POLICY['accounts'] if a.get('instagram'))
 STATUS=ROOT/'docs/instagram_three_daily_status.json'
 
 
@@ -63,19 +64,36 @@ def check_account(account, previous, now, renew=False):
     # be durably saved before any later job can use it.
     if not os.getenv('INSTAGRAM_SECRET_MAINTENANCE_TOKEN','').strip():
         return dict(row,token_renewal='SECRET_MAINTENANCE_CREDENTIAL_REQUIRED')
+    name=prefix+'_ACCESS_TOKEN'
+    admin=os.environ['INSTAGRAM_SECRET_MAINTENANCE_TOKEN'].strip()
+    try:
+        updated=secret_updated_at(name,admin)
+        row['secret_updated_at']=updated.isoformat()
+        age=now-updated
+        if age<timedelta(0):
+            return dict(row,token_renewal='SECRET_AGE_UNAVAILABLE')
+        if age<timedelta(hours=24):
+            return dict(row,token_renewal='SKIP_YOUNGER_THAN_24H')
+        if age<timedelta(days=7):
+            return dict(row,token_renewal='NOT_DUE')
+    except Exception:
+        return dict(row,token_renewal='SECRET_AGE_UNAVAILABLE')
     refreshed,evidence=query('https://graph.instagram.com/refresh_access_token?'+
         urllib.parse.urlencode({'grant_type':'ig_refresh_token','access_token':token}),token)
     new_token=refreshed.get('access_token','')
     lifetime=refreshed.get('expires_in')
-    if not isinstance(new_token,str) or not new_token or not isinstance(lifetime,int) or lifetime<=0:
+    if not isinstance(new_token,str) or not new_token or type(lifetime) is not int or lifetime<=0:
         # A valid identity may still have a short-lived or <24h-old token.
         # Never label that a successful refresh or overwrite the working secret.
         return dict(row,token_renewal='REFRESH_REJECTED',refresh_http_status=evidence.get('http_status'),
                     refresh_error_code=evidence.get('error_code'),next_action='CHECK_LONG_LIVED_TOKEN_AGE_AND_GRANT')
+    mask(new_token)
     try:
         me=api('https://graph.instagram.com/v25.0/me?fields=user_id,username',new_token)
         validated_user_id('instagram',me,account['instagram'],uid)
-        save_secret(prefix+'_ACCESS_TOKEN',new_token)
+        if secret_updated_at(name,admin)!=updated:
+            return dict(row,token_renewal='CONCURRENT_SECRET_CHANGE')
+        save_secret(name,new_token)
     except Exception:
         return dict(row,token_renewal='REFRESH_NOT_PERSISTED',next_action='CHECK_ENCRYPTED_SECRET_SAVE')
     return dict(row,token_renewal='REFRESHED_AND_SAVED',last_refreshed_at_kst=now.isoformat(),
@@ -90,30 +108,37 @@ def main():
     old=json.loads(STATUS.read_text(encoding='utf-8')) if STATUS.exists() else {}
     old={r['account_key']:r for r in old.get('accounts',[])}
     receipts=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-    slots={r['account_key']:r for r in plan(day) if r['platform']=='instagram'}
+    slots={key:[r for r in plan(day) if r['platform']=='instagram' and r['account_key']==key] for key in KEYS}
     rows=[]
     for key in KEYS:
         account=next(a for a in POLICY['accounts'] if a['key']==key)
         try:row=check_account(account,old.get(key,{}),now,args.renew)
         except Exception:row={'account_key':key,'expected_handle':account['instagram'],'status':'CHECK_FAILED','identity_verified':False}
-        receipt=receipts.get(slots[key]['slot_id'],{})
-        row.update(slot_kst=slots[key]['time_kst'],publication_status=receipt.get('status','NO_PUBLICATION_RECEIPT'),
-                   public_url=receipt.get('public_url',''),lesson_number=receipt.get('lesson_number'))
+        daily=[dict(slot_id=s['slot_id'],slot_kst=s['time_kst'],
+                    status=receipts.get(s['slot_id'],{}).get('status','NO_PUBLICATION_RECEIPT'),
+                    public_url=receipts.get(s['slot_id'],{}).get('public_url','')) for s in slots[key]]
+        published=[r for r in daily if r['status']=='PUBLISHED']
+        receipt=(published or [r for r in daily if r['status']!='NO_PUBLICATION_RECEIPT'] or [{}])[-1]
+        row.update(slot_kst=', '.join(s['time_kst'] for s in slots[key]),
+                   publication_status=receipt.get('status','NO_PUBLICATION_RECEIPT'),
+                   public_url=receipt.get('public_url',''),daily_receipts=daily)
+        row['lesson_number']=receipts.get(receipt.get('slot_id',''),{}).get('lesson_number')
         rows.append(row)
     report={'checked_at_kst':now.isoformat(),'day_kst':day,'publication_attempted':False,
-            'cadence':'One lesson per account per KST day, weekends included',
+            'cadence':'Policy-defined daily cadence, weekends included',
             'accounts':rows}
     STATUS.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    if args.persist:commit([str(STATUS.relative_to(ROOT))],'instagram: record three-account daily auth and publication health [skip ci]')
+    if args.persist:commit([str(STATUS.relative_to(ROOT))],'instagram: record six-account daily auth and publication health [skip ci]')
     summary=os.getenv('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary,'a',encoding='utf-8') as output:
-            output.write('\n## Instagram three-language daily readiness\n\n')
+            output.write('\n## Instagram six-account daily readiness\n\n')
             output.writelines(f"- @{r['expected_handle']}: {r['status']}; {r['publication_status']}; slot {r['slot_kst']} KST\n" for r in rows)
     print(json.dumps(report,ensure_ascii=False))
     if any(not r['identity_verified'] or r.get('token_renewal') in {
-        'REFRESH_REJECTED','REFRESH_NOT_PERSISTED','SECRET_MAINTENANCE_CREDENTIAL_REQUIRED'} for r in rows):
-        raise SystemExit('INSTAGRAM_THREE_INCOMPLETE: per-account evidence saved; no posts attempted')
+        'REFRESH_REJECTED','REFRESH_NOT_PERSISTED','SECRET_MAINTENANCE_CREDENTIAL_REQUIRED',
+        'SECRET_AGE_UNAVAILABLE','CONCURRENT_SECRET_CHANGE'} for r in rows):
+        raise SystemExit('INSTAGRAM_SIX_INCOMPLETE: per-account evidence saved; no posts attempted')
 
 
 if __name__=='__main__':main()
