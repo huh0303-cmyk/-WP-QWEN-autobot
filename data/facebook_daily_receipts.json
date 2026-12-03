@@ -16,5 +16,19 @@
     "media_id": "122131407909415236",
     "public_url": "https://www.facebook.com/122131407963415236/posts/122131407933415236",
     "published_at_kst": "2026-12-03T09:11:10.262604+09:00"
+  },
+  "2026-12-03:facebook:sis_language_center": {
+    "platform": "facebook",
+    "page_key": "sis_language_center",
+    "page_id": "1236641259534475",
+    "account_key": "japanese_sos1",
+    "lesson_number": 3,
+    "caption": "오늘의 Japanese 초급 · 3강/100강\n① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you.\n\n원문과 발음, 뜻을 보고 세 번씩 따라 읽어 보세요. 마지막에는 화면을 가리고 기억나는 문장을 말해 보세요.",
+    "card_text": "① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you.",
+    "image_path": "demo_assets/facebook_daily/2026-12-03_sis_language_center.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/facebook_daily/2026-12-03_sis_language_center.jpg",
+    "content_sha256": "0d244fa6817f92ae05580c2f285477ea1c436897d48082a32e7842abc28b9154",
+    "status": "ATTEMPT_RESERVED",
+    "at_kst": "2026-12-03T09:11:00.336836+09:00"
   }
 }
