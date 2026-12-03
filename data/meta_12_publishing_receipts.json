@@ -216,5 +216,31 @@
     "id": "18087368195339099",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgdxPqJlkxt",
     "published_at_kst": "2026-12-03T08:47:09.694991+09:00"
+  },
+  "2026-12-04:threads:japanese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "japanese_sos1",
+    "expected_handle": "japanese_sos1",
+    "at_kst": "2026-12-04T03:33:14.492463+09:00",
+    "content_sha256": "d35c12c192c956d774b8a3b2b0826674da48bfc02b6e5920833d7dd424c67edf",
+    "content_model": "gemini-2.5-flash-lite",
+    "operation": "bootstrap",
+    "image_path": "demo_assets/meta_12/2026-12-04_threads_japanese_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-04_threads_japanese_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Japanese",
+      "repetitions": 3,
+      "texts": [
+        "はじめまして",
+        "私はクリスです",
+        "よろしくお願いします"
+      ]
+    },
+    "lesson_number": 4,
+    "caption": "📚 오늘의 일본어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① はじめまして · hajimemashite\n하지메마시테 | 처음 뵙겠습니다\nNice to meet you.\n\n② 私はクリスです · watashi wa Kurisu desu\n와타시와 쿠리스 데스 | 저는 크리스입니다\nI am Chris.\n\n③ よろしくお願いします · yoroshiku onegaishimasu\n요로시쿠 오네가이시마스 | 잘 부탁드립니다\nI look forward to getting to know you."
   }
 }
