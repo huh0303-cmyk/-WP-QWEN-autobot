@@ -59,3 +59,66 @@ def test_wordpress_health_regex_regressions(monkeypatch):
     assert result["exact_duplicate_titles"] == 0
     assert result["content_flags"] == 1
     assert result["status"] == "red"
+
+@pytest.fixture
+def blogger_content_patch():
+    # Load only helpers, without registry/OAuth side effects.
+    import ast
+    import html
+    import re
+    from pathlib import Path
+    source_path = Path(__file__).resolve().parents[1] / "scripts/backfill_coupang_all_existing_posts.py"
+    tree = ast.parse(source_path.read_text(encoding="utf-8"))
+    names = {"clean_title", "patch_blogger_content"}
+    nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+    assert len(nodes) == 2
+    namespace = {"html": html, "re": re}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source_path), "exec"), namespace)
+    return namespace["patch_blogger_content"]
+
+
+def blogger_patch_session(before, after):
+    class Response:
+        def __init__(self, data): self.data = data
+        def raise_for_status(self): pass
+        def json(self): return self.data
+    class Session:
+        def __init__(self): self.reads = 0; self.writes = []
+        def get(self, *args, **kwargs):
+            self.reads += 1
+            assert kwargs["params"] == {"view": "ADMIN"}
+            return Response(before if self.reads == 1 else after)
+        def patch(self, url, **kwargs):
+            self.writes.append((url, kwargs))
+            return Response({})
+    return Session()
+
+
+def test_blogger_patch_changes_only_content(blogger_content_patch):
+    original = {"title": "Original &amp; exact title", "etag": '"revision-1"', "status": "LIVE", "published": "2026-11-14T01:00:00Z"}
+    updated = dict(original, content="new body")
+    session = blogger_patch_session(original, updated)
+    assert blogger_content_patch(session, "https://example.test/posts", "test-placeholder", "42", "new body") == updated
+    assert len(session.writes) == 1
+    url, request = session.writes[0]
+    assert url == "https://example.test/posts/42"
+    assert request["json"] == {"content": "new body"}
+    assert request["headers"]["If-Match"] == '"revision-1"'
+
+
+@pytest.mark.parametrize("title", [None, "", "   ", "<b></b>"])
+def test_blogger_patch_holds_missing_title_without_write(blogger_content_patch, title):
+    session = blogger_patch_session({"title": title}, {})
+    with pytest.raises(ValueError, match="title missing"):
+        blogger_content_patch(session, "https://example.test/posts", "test-placeholder", "42", "new body")
+    assert session.writes == []
+
+
+@pytest.mark.parametrize("field,value", [("title", ""), ("status", "DRAFT"), ("published", "2026-12-03T01:00:00Z")])
+def test_blogger_patch_rejects_metadata_drift(blogger_content_patch, field, value):
+    original = {"title": "Original title", "status": "LIVE", "published": "2026-11-14T01:00:00Z"}
+    updated = dict(original)
+    updated[field] = value
+    session = blogger_patch_session(original, updated)
+    with pytest.raises(ValueError, match="changed during content-only update"):
+        blogger_content_patch(session, "https://example.test/posts", "test-placeholder", "42", "new body")
