@@ -62,7 +62,8 @@ jobs:
       - run: python -m pip install --upgrade pip requests
       - name: Update existing published posts with verified affiliate blocks
         env:
-          MODE: ${{ github.event_name == 'push' && 'apply' || inputs.mode || 'preview' }}
+          # A code push may preview, but must never authorize fleet-wide edits.
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'preview' }}
           PLATFORM: ${{ matrix.platform }}
           SITE_ID: ${{ inputs.site_id || '' }}
           LIMIT_PER_SITE: "0"
