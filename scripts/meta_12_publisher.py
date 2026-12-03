@@ -163,7 +163,12 @@ def wrap_card_text(text,font,width):
 def make_image(path,account,slot,post):
     if post.get("lesson_number"):
         from meta_language_card import render_language_card
-        return render_language_card(path,account,slot,post)
+        render_language_card(path,account,slot,post)
+        if slot['platform']=='instagram':
+            with Image.open(path) as source:
+                image=source.convert('RGB')
+            image.save(path,format='JPEG',quality=95,subsampling=0)
+        return
     w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
     im=Image.new('RGB',(w,h),colors[account['key']]);d=ImageDraw.Draw(im)
     font_path=next((p for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','C:/Windows/Fonts/malgun.ttf'] if Path(p).is_file()),None)
@@ -200,7 +205,9 @@ def make_image(path,account,slot,post):
         y=470
         for line in lines:d.text((120,y),line,font=body_font,fill=(255,255,255));y+=step
     d.text((115,1200),'@'+account[slot['platform']]+'  |  '+slot['date_kst'],font=small,fill=(205,218,238))
-    path.parent.mkdir(parents=True,exist_ok=True);im.save(path,format='PNG',optimize=True)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if slot['platform']=='instagram':im.save(path,format='JPEG',quality=95,subsampling=0)
+    else:im.save(path,format='PNG',optimize=True)
 
 def commit(paths,message):
     if not paths:return
@@ -243,8 +250,23 @@ def selected_slots(slots,state,now,operation,destinations=''):
         if slot['slot_id'] in state:continue
         hh,mm=map(int,slot['time_kst'].split(':'))
         target=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
-        if 0<=(now-target).total_seconds()<=POLICY['daily_cadence']['catchup_minutes']*60:result.append(slot)
+        # Recover delayed runners/repaired credentials throughout the same KST day.
+        # Existing receipts still prevent replay, including uncertain writes.
+        if now>=target:result.append(slot)
     return result
+
+
+def save_run_report(now, operation, outcomes):
+    path=ROOT/'reports/meta_12_publish_run.json';path.parent.mkdir(exist_ok=True)
+    report={'checked_at_kst':now.isoformat(),'operation':operation,'destinations':outcomes,
+            'blocked_or_failed':sum(r['status'] in {'MISSING_CREDENTIALS','PREPARATION_FAILED','NEEDS_RECONCILIATION'} for r in outcomes)}
+    path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    summary=os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        with open(summary,'a',encoding='utf-8') as output:
+            output.write('\n## Account publication results\n\n')
+            output.writelines(f"- {r['slot_id']}: {r['status']}\n" for r in outcomes)
+    return report
 
 
 def main():
@@ -259,7 +281,7 @@ def main():
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
-    due=[];assets=[];changed=False
+    due=[];assets=[];changed=False;outcomes=[]
     slots=selected_slots(plan(today),state,now,operation,os.environ.get('META_BOOTSTRAP_DESTINATIONS',''))
     for slot in slots:
         if os.environ.get('META_PUBLISH_PLATFORM') and slot['platform'] != os.environ['META_PUBLISH_PLATFORM']:continue
@@ -269,6 +291,7 @@ def main():
         token,uid=creds.get((slot['platform'],slot['account_key']),('',''))
         if not token:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON=missing_token",flush=True)
+            outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
             continue
         try:
             endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
@@ -279,12 +302,14 @@ def main():
             if any(r.get('content_sha256')==digest and r.get('platform')==slot['platform'] and r.get('account_key')==account['key'] for r in state.values()):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
             if slot['platform'] in ('instagram','threads'):
-                asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.png";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
+                extension='jpg' if slot['platform']=='instagram' else 'png'
+                asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.{extension}";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
                 row['image_url']=f'https://raw.githubusercontent.com/{REPO}/main/{asset}'
                 assets.append(asset)
             row['tts']=post.get('tts');row['lesson_number']=post.get('lesson_number');row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
+            outcomes.append({'slot_id':slot['slot_id'],'status':'PREPARATION_FAILED','error':str(e)[:100]})
     if operation=='preview':
         output=ROOT/'reports/meta_12_publish_preview.json';output.parent.mkdir(exist_ok=True)
         output.write_text(json.dumps({'publication_attempted':False,'posts':[{'slot_id':s['slot_id'],**row} for s,_,_,row in due]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -317,6 +342,11 @@ def main():
             state[slot['slot_id']].update({'status':'NEEDS_RECONCILIATION','error':str(e)[:120]});print(f"NEEDS_RECONCILIATION destination={slot['platform']}:{slot['expected_handle']} error={str(e)[:100]}",flush=True)
         STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');changed=True
     if changed:commit([str(STATE.relative_to(ROOT))],'meta: record 12-target publication receipts')
+    outcomes.extend({'slot_id':slot['slot_id'],'status':state[slot['slot_id']]['status'],
+                     'public_url':state[slot['slot_id']].get('public_url','')} for slot,_,_,_ in due)
+    report=save_run_report(now,operation,outcomes)
     print(f"RESULT=DISPATCH_FINISHED reserved={len(due)} live_posts_attempted={len(due)}")
+    if report['blocked_or_failed']:
+        raise SystemExit('INCOMPLETE_PUBLICATION: see per-account results; other accounts were processed')
 if __name__=='__main__':main()
 

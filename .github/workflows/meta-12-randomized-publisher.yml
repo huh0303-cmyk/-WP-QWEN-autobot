@@ -77,10 +77,13 @@ jobs:
           path: |
             reports/meta_12_publish_preview.json
             demo_assets/meta_12/*.png
+            demo_assets/meta_12/*.jpg
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: meta-12-publishing-receipts-${{ github.run_id }}
-          path: data/meta_12_publishing_receipts.json
+          path: |
+            data/meta_12_publishing_receipts.json
+            reports/meta_12_publish_run.json
           if-no-files-found: ignore
