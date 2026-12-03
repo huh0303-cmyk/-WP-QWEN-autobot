@@ -60,6 +60,20 @@ def recent_posts(site, auth=None):
             break
     else:
         raise RuntimeError("Recent post scan exceeded safety page limit")
+    # Prevent deadlock when the only post(s) in the 15-day window have no images:
+    # widen to the latest 20 published posts so the duplicate-image radar calibrates
+    # against real historical editorial photos instead of failing closed forever.
+    if posts and not historical_photo_urls(posts):
+        r = requests.get(
+            site.rstrip('/') + '/wp-json/wp/v2/posts',
+            auth=auth,
+            params={"per_page": 20, "page": 1, "status": "publish", "_embed": "true"},
+            timeout=30,
+        )
+        if r.ok:
+            wider = r.json()
+            if isinstance(wider, list) and wider:
+                return wider
     return posts
 
 def photo_url(post):

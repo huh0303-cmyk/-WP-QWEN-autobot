@@ -347,14 +347,24 @@ def main() -> int:
                 from automation_hub.coupang_partners import apply_footer
                 affiliate_lang = "ko" if re.search(r"[가-힣]", body) else "en"
                 body = apply_footer(body, title, site.get("key", ""), affiliate_lang)
-            response = requests.post(endpoint, params={"isDraft": "true" if insert_is_draft else "false"}, headers=headers,
-                                     json={"kind": "blogger#post", "title": title, "content": body, "labels": labels}, timeout=30)
+            response = None
+            for _post_try in range(4):
+                response = requests.post(endpoint, params={"isDraft": "true" if insert_is_draft else "false"}, headers=headers,
+                                         json={"kind": "blogger#post", "title": title, "content": body, "labels": labels}, timeout=30)
+                if response.status_code not in (429, 500, 502, 503):
+                    break
+                time.sleep(8 * (_post_try + 1))
             response.raise_for_status()
             post = response.json(); url = post.get("url", "")
             if schedule_mode:
                 publish_endpoint = f"{endpoint}/{post.get('id', '')}/publish"
                 publish_date = scheduled_kst.replace(tzinfo=timezone(timedelta(hours=9))).astimezone(timezone.utc).isoformat().replace("+00:00","Z")
-                scheduled = requests.post(publish_endpoint, params={"publishDate": publish_date}, headers=headers, timeout=30)
+                scheduled = None
+                for _sched_try in range(4):
+                    scheduled = requests.post(publish_endpoint, params={"publishDate": publish_date}, headers=headers, timeout=30)
+                    if scheduled.status_code not in (429, 500, 502, 503):
+                        break
+                    time.sleep(8 * (_sched_try + 1))
                 scheduled.raise_for_status()
                 post = scheduled.json()
                 ok = bool(post.get("id")) and str(post.get("status", "")).upper() == "SCHEDULED"

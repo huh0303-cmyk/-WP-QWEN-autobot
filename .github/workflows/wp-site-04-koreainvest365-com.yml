@@ -3,7 +3,7 @@ run-name: 'WP 04 koreainvest365.com manual'
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   publish-one:
     uses: ./.github/workflows/daily-network-publish.yml
