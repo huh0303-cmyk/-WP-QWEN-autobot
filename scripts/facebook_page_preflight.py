@@ -9,6 +9,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
+    ("korean_topik", "FB_PAGE_ID", "FB_PAGE_ACCESS_TOKEN"),
     ("english", "FB_PAGE_ID_ENGLISH", "FB_PAGE_ACCESS_TOKEN_ENGLISH"),
     ("language", "FB_PAGE_ID_LANGUAGE", "FB_PAGE_ACCESS_TOKEN_LANGUAGE"),
 )
@@ -27,7 +28,8 @@ def inspect_page(key: str, page_id: str, token: str, api_version: str = "v25.0",
         # Page access-token identity check only. Do not infer write permission.
         response = session.get(
             f"https://graph.facebook.com/{api_version}/me",
-            params={"fields": "id,name", "access_token": token},
+            params={"fields": "id,name"},
+            headers={"Authorization": "Bearer "+token},
             timeout=20,
         )
         row["http_status"] = response.status_code
@@ -38,7 +40,6 @@ def inspect_page(key: str, page_id: str, token: str, api_version: str = "v25.0",
             row["error_code"] = error.get("code")
             row["error_subcode"] = error.get("error_subcode")
             row["error_type"] = error.get("type")
-            row["error_message"] = str(error.get("message", ""))[:240]
             return row
         row["resolved_page_id"] = str(payload.get("id", ""))
         row["page_name"] = payload.get("name", "")
@@ -57,6 +58,12 @@ def main() -> int:
         inspect_page(key, os.getenv(id_name, "").strip(), os.getenv(token_name, "").strip(), version)
         for key, id_name, token_name in PAGES
     ]
+    registry=json.loads((ROOT/'config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json').read_text(encoding='utf-8'))
+    expected={r['key']:r['page_asset_id'] for r in registry['accounts'] if r['platform']=='Facebook'}
+    expected['language']=expected['sis_language_center']
+    for row in rows:
+        if row.get('resolved_page_id') and row['resolved_page_id']!=expected[row['page_key']]:
+            row['status']='CANONICAL_PAGE_ID_MISMATCH'
     verified = sum(row["status"].startswith("PAGE_IDENTITY_VERIFIED") for row in rows)
     report = {
         "expected_connections": len(PAGES),

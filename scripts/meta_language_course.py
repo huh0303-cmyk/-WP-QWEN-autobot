@@ -12,7 +12,7 @@ LANGUAGES = {'korean_sos1': '한국어', 'english_sos1': '영어',
 
 def receipts():
     rows = []
-    for name in ('meta_12_publishing_receipts.json', 'threads_6_publishing_receipts.json'):
+    for name in ('meta_12_publishing_receipts.json', 'threads_6_publishing_receipts.json', 'facebook_daily_receipts.json'):
         path = ROOT / 'data' / name
         if path.exists():
             rows.extend(json.loads(path.read_text(encoding='utf-8')).values())
