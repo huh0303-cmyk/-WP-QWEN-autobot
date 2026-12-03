@@ -245,5 +245,21 @@
     "id": "18085193258348343",
     "public_url": "https://www.threads.com/@japanese_sos1/post/DgfyEx-CT0h",
     "published_at_kst": "2026-12-04T03:33:14.492463+09:00"
+  },
+  "2026-12-04:threads:seoul_jisoo1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-04T04:22:45.201924+09:00",
+    "content_sha256": "ee7c8340980b68c21dc63a8436fd4150939990dede5ef5476742117b475b6486",
+    "content_model": "gemini-2.5-flash-lite",
+    "operation": "bootstrap",
+    "image_path": "demo_assets/meta_12/2026-12-04_threads_seoul_jisoo1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-04_threads_seoul_jisoo1_1.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "물건 살 때 사이즈 고민 많지? \n이것만 체크해도 실패 확률 줄어들어. \n너는 제일 중요하게 보는 게 뭐야?",
+    "card_text": "온라인 쇼핑, 사이즈 실패 줄이는 꿀팁!\n\n1. 옷/신발: 실제 입던 것과 상세 사이즈 비교하기.\n2. 가방/소품: 매일 넣는 물건(휴대폰, 파우치 등) 크기 재서 가방에 들어갈지 확인하기.\n3. 옵션/색상: 주문 전 옵션과 색상 재고, 배송 기간 확인하기.\n4. 포장: 파손 위험 있는 물건은 포장 상태 꼼꼼히 보기.\n5. 반품/교환: 판매자 안내사항 꼭 확인하고, 주문 기록 남겨두기."
   }
 }
