@@ -122,3 +122,36 @@ def test_blogger_patch_rejects_metadata_drift(blogger_content_patch, field, valu
     session = blogger_patch_session(original, updated)
     with pytest.raises(ValueError, match="changed during content-only update"):
         blogger_content_patch(session, "https://example.test/posts", "test-placeholder", "42", "new body")
+
+@pytest.mark.parametrize("language", ["en", "en-US"])
+@pytest.mark.parametrize("theme", ["general", "finance", "crypto", "visa", "health", "jobs", "education", "금융"])
+def test_blogger_english_structure_prompt_has_no_hangul(language, theme):
+    import re
+    from scripts.blogger_adsense_structure import rules_for
+    prompt = rules_for(language, theme)
+    assert not re.search(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", prompt)
+    assert "As of: <verified month and year>" in prompt
+    assert "기준일" not in prompt
+    assert "<h2>Key takeaways</h2>" in prompt
+    assert "<h2>Frequently asked questions</h2>" in prompt
+    assert "<h2>Before you decide</h2>" in prompt
+    assert "{AS_OF}" not in prompt and "{BAD_TITLE_EXAMPLES}" not in prompt
+
+
+def test_blogger_korean_structure_prompt_preserves_localized_examples():
+    from scripts.blogger_adsense_structure import rules_for
+    prompt = rules_for("ko-KR", "finance")
+    assert "기준일: <확인한 월과 연도>" in prompt
+    assert "...: 7가지" in prompt
+    assert "<h2>핵심 요약</h2>" in prompt
+    assert "<h2>자주 묻는 질문</h2>" in prompt
+    assert "<h2>확인할 사항</h2>" in prompt
+    assert "{AS_OF}" not in prompt and "{BAD_TITLE_EXAMPLES}" not in prompt
+
+
+def test_blogger_structure_language_fix_does_not_relax_gates():
+    from scripts.blogger_adsense_structure import structure_issues
+    issues = structure_issues("<p>Short copy.</p>", "finance", "en")
+    assert "fewer than 6 <h2> sections" in issues
+    assert any("minimum 2500" in issue for issue in issues)
+    assert "YMYL topic missing disclaimer note" in issues
