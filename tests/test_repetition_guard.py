@@ -247,3 +247,20 @@ def test_wordpress_metadata_prefers_explicit_gmt(dashboard_public_metadata_funct
     namespace["requests"] = SimpleNamespace(get=get)
     assert namespace["content_metadata"]("https://example.test", "wordpress") == {"content_count": 105, "latest_publish_date": "2026-12-01"}
     assert "_fields=id,date,date_gmt" in calls[0]
+
+def test_control_elapsed_badge_uses_zero_based_kst_days():
+    import json
+    import re
+    import subprocess
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+    function = re.search(r"function publishElapsedFor\(r\)\{[\s\S]+?\n\}", source).group(0)
+    script = "global.window={WP_VERIFIED_PUBLISH_DATES:{}};function esc(v){return String(v)};Date.now=()=>Date.parse('2026-12-03T01:45:00Z');\n" + function
+    script += "\nconsole.log(JSON.stringify([null,'invalid','2026-12-03','2026-12-02','2026-12-01','2026-12-02T17:36:57.195-08:00'].map(v=>publishElapsedFor({site:'example.test',latest_publish_date:v}))));"
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    values = json.loads(result.stdout)
+    assert all("미확인" in value for value in values[:2])
+    assert 'class="good"' in values[2] and "오늘 발행" in values[2]
+    assert 'class="warn"' in values[3] and "1일 경과" in values[3]
+    assert 'class="danger"' in values[4] and "2일 경과" in values[4]
+    assert 'class="good"' in values[5] and "24시간 이내" in values[5]
