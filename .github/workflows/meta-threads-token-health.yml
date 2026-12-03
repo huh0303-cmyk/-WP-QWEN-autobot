@@ -1,0 +1,71 @@
+name: Threads six-account token health and maintenance
+on:
+  schedule:
+    - cron: '41 21 * * *' # 06:41 KST daily, renew only after seven days
+  workflow_dispatch:
+    inputs:
+      renew:
+        description: Renew eligible long-lived tokens; never publish
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: meta-shared-publisher
+  cancel-in-progress: false
+jobs:
+  health:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: META-SOCIAL
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test renewal safety without network or secrets
+        run: |
+          python -m py_compile scripts/meta_threads_token_health.py
+          python -m unittest discover -s tests -p test_meta_threads_token_health.py -v
+      - name: Verify identities and maintain eligible tokens without posting
+        env:
+          META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN || secrets.META_THREADS_ENGLISH_PICK1_ACCESS_TOKEN }}
+          META_THREADS_ENGLISH_SOS1_USER_ID: ${{ vars.META_THREADS_ENGLISH_SOS1_USER_ID }}
+          META_THREADS_JAPANESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_JAPANESE_SOS1_ACCESS_TOKEN }}
+          META_THREADS_JAPANESE_SOS1_USER_ID: ${{ vars.META_THREADS_JAPANESE_SOS1_USER_ID }}
+          META_THREADS_CHINESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_CHINESE_SOS1_ACCESS_TOKEN }}
+          META_THREADS_CHINESE_SOS1_USER_ID: ${{ vars.META_THREADS_CHINESE_SOS1_USER_ID }}
+          META_THREADS_KOREAN_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_KOREAN_SOS1_ACCESS_TOKEN || secrets.META_THREADS_SEOUL_TOPIK_ACCESS_TOKEN }}
+          META_THREADS_KOREAN_SOS1_USER_ID: ${{ vars.META_THREADS_KOREAN_SOS1_USER_ID }}
+          META_THREADS_SEOUL_JISOO1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JISOO1_ACCESS_TOKEN || secrets.META_THREADS_SEOUL_JISOO_ACCESS_TOKEN }}
+          META_THREADS_SEOUL_JISOO1_USER_ID: ${{ vars.META_THREADS_SEOUL_JISOO1_USER_ID }}
+          META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN }}
+          META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
+          THREADS_SECRET_MAINTENANCE_TOKEN: ${{ secrets.GH_PAT }}
+          RENEW: ${{ github.event_name == 'schedule' || inputs.renew }}
+        run: |
+          args=()
+          if [ "$RENEW" = "true" ]; then args+=(--renew); fi
+          python scripts/meta_threads_token_health.py "${args[@]}"
+      - name: Preserve non-secret health metadata even when some accounts fail
+        if: always()
+        run: |
+          set -euo pipefail
+          file=docs/meta_threads_token_health.json
+          if [ ! -f "$file" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: update Threads token health metadata [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: threads-token-health-${{ github.run_id }}
+          path: docs/meta_threads_token_health.json
+          if-no-files-found: warn
