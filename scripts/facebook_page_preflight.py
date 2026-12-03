@@ -54,13 +54,13 @@ def main() -> int:
     parser.add_argument("--report-path", default="reports/facebook_page_preflight.json")
     args = parser.parse_args()
     version = os.getenv("META_GRAPH_API_VERSION", "v25.0").strip() or "v25.0"
-    rows = [
-        inspect_page(key, os.getenv(id_name, "").strip(), os.getenv(token_name, "").strip(), version)
-        for key, id_name, token_name in PAGES
-    ]
     registry=json.loads((ROOT/'config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json').read_text(encoding='utf-8'))
     expected={r['key']:r['page_asset_id'] for r in registry['accounts'] if r['platform']=='Facebook'}
     expected['language']=expected['sis_language_center']
+    rows = [
+        inspect_page(key, os.getenv(id_name, "").strip() or expected[key], os.getenv(token_name, "").strip(), version)
+        for key, id_name, token_name in PAGES
+    ]
     for row in rows:
         if row.get('resolved_page_id') and row['resolved_page_id']!=expected[row['page_key']]:
             row['status']='CANONICAL_PAGE_ID_MISMATCH'

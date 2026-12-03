@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: pip install Pillow -q
       - name: Check all 12 exact account identities (read-only)
         env:
           META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN }}
@@ -39,12 +40,26 @@ jobs:
           META_THREADS_SEOUL_JISOO1_USER_ID: ${{ vars.META_THREADS_SEOUL_JISOO1_USER_ID }}
           META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN }}
           META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
+          META_INSTAGRAM_ENGLISH_PICK1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_ENGLISH_PICK1_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN_ENGLISH: ${{ secrets.IG_ACCESS_TOKEN_ENGLISH }}
+          META_INSTAGRAM_JAPANESE_PICK_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_JAPANESE_PICK_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN_LANGUAGE: ${{ secrets.IG_ACCESS_TOKEN_LANGUAGE }}
+          META_INSTAGRAM_SEOUL_TOPIK_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_SEOUL_TOPIK_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_INSTAGRAM_SEOUL_CHRIS_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_SEOUL_CHRIS_ACCESS_TOKEN }}
+          META_INSTAGRAM_SEOUL_JISOO_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_SEOUL_JISOO_ACCESS_TOKEN }}
+          META_THREADS_ENGLISH_PICK1_ACCESS_TOKEN: ${{ secrets.META_THREADS_ENGLISH_PICK1_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN_ENGLISH: ${{ secrets.THREADS_ACCESS_TOKEN_ENGLISH }}
           REPORT_PATH: reports/meta_12_preflight.json
         run: |
           set +e
+          python scripts/meta_legacy_credential_preflight.py
           python scripts/meta_12_preflight.py
           result=$?
           python scripts/meta_instagram_route_preflight.py
+          python scripts/meta_published_receipt_audit.py
+          audit_result=$?
+          if [ "$audit_result" -ne 0 ]; then result=$audit_result; fi
           exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -53,4 +68,6 @@ jobs:
           path: |
             reports/meta_12_preflight.json
             reports/meta_instagram_routes.json
+            reports/meta_existing_credential_candidates.json
+            reports/meta_published_receipt_audit.json
           if-no-files-found: ignore
