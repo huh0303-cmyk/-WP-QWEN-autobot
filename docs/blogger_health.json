@@ -1,19 +1,9 @@
 {
-  "generated_at": "2026-12-03T06:56:44.239634+00:00",
+  "generated_at": "2026-12-03T21:34:40.019643+00:00",
   "source": "public Blogger Atom feed; last 200 posts",
   "sites": {
-    "k-trip365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:21.043454+00:00",
-      "status": "ok",
-      "posts_checked": 74,
-      "posts_7d": 1,
-      "latest_publish_date": "2026-12-02",
-      "days_since_publish": 1,
-      "duplicate_titles": 8,
-      "duplicate_scope": "recent_200_posts"
-    },
     "korea-life-support365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:21.827613+00:00",
+      "checked_at": "2026-12-03T21:34:09.401723+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 2,
@@ -23,7 +13,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "beauty.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:22.596155+00:00",
+      "checked_at": "2026-12-03T21:34:10.432754+00:00",
       "status": "ok",
       "posts_checked": 70,
       "posts_7d": 1,
@@ -33,7 +23,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "glow.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:23.724792+00:00",
+      "checked_at": "2026-12-03T21:34:11.448996+00:00",
       "status": "ok",
       "posts_checked": 72,
       "posts_7d": 2,
@@ -43,7 +33,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "job.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:24.528026+00:00",
+      "checked_at": "2026-12-03T21:34:12.594589+00:00",
       "status": "ok",
       "posts_checked": 70,
       "posts_7d": 1,
@@ -53,7 +43,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "jobinkorea365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:25.239363+00:00",
+      "checked_at": "2026-12-03T21:34:13.737604+00:00",
       "status": "ok",
       "posts_checked": 68,
       "posts_7d": 1,
@@ -63,7 +53,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "jobkoreaglobal.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:25.881202+00:00",
+      "checked_at": "2026-12-03T21:34:14.567480+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -72,8 +62,18 @@
       "duplicate_titles": 6,
       "duplicate_scope": "recent_200_posts"
     },
+    "k-trip365.blogspot.com": {
+      "checked_at": "2026-12-03T21:34:15.498190+00:00",
+      "status": "ok",
+      "posts_checked": 74,
+      "posts_7d": 1,
+      "latest_publish_date": "2026-12-02",
+      "days_since_publish": 1,
+      "duplicate_titles": 8,
+      "duplicate_scope": "recent_200_posts"
+    },
     "k-visa365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:26.518587+00:00",
+      "checked_at": "2026-12-03T21:34:16.577268+00:00",
       "status": "ok",
       "posts_checked": 66,
       "posts_7d": 1,
@@ -83,7 +83,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "kfinance365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:27.189077+00:00",
+      "checked_at": "2026-12-03T21:34:17.508981+00:00",
       "status": "ok",
       "posts_checked": 67,
       "posts_7d": 1,
@@ -93,7 +93,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "ki-korea.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:27.808004+00:00",
+      "checked_at": "2026-12-03T21:34:18.474041+00:00",
       "status": "ok",
       "posts_checked": 66,
       "posts_7d": 1,
@@ -103,7 +103,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "kieca-korea.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:28.414252+00:00",
+      "checked_at": "2026-12-03T21:34:19.520756+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 2,
@@ -113,7 +113,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "korea365guide.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:29.165964+00:00",
+      "checked_at": "2026-12-03T21:34:20.458669+00:00",
       "status": "ok",
       "posts_checked": 65,
       "posts_7d": 1,
@@ -123,7 +123,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreacrypto365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:29.863677+00:00",
+      "checked_at": "2026-12-03T21:34:21.298096+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -133,7 +133,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreainsurance365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:30.609369+00:00",
+      "checked_at": "2026-12-03T21:34:22.184544+00:00",
       "status": "ok",
       "posts_checked": 65,
       "posts_7d": 1,
@@ -143,7 +143,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreainvest365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:31.289914+00:00",
+      "checked_at": "2026-12-03T21:34:23.169717+00:00",
       "status": "ok",
       "posts_checked": 71,
       "posts_7d": 1,
@@ -153,7 +153,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreamedicaltour1.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:32.039776+00:00",
+      "checked_at": "2026-12-03T21:34:23.990501+00:00",
       "status": "ok",
       "posts_checked": 65,
       "posts_7d": 1,
@@ -163,7 +163,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreanews365daily.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:32.723676+00:00",
+      "checked_at": "2026-12-03T21:34:25.003936+00:00",
       "status": "ok",
       "posts_checked": 67,
       "posts_7d": 3,
@@ -173,7 +173,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreataxnlaw.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:33.398586+00:00",
+      "checked_at": "2026-12-03T21:34:25.964154+00:00",
       "status": "ok",
       "posts_checked": 68,
       "posts_7d": 1,
@@ -183,7 +183,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "koreawedding365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:34.139437+00:00",
+      "checked_at": "2026-12-03T21:34:26.878753+00:00",
       "status": "ok",
       "posts_checked": 70,
       "posts_7d": 1,
@@ -193,7 +193,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "krealestate365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:34.819815+00:00",
+      "checked_at": "2026-12-03T21:34:27.855869+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -203,7 +203,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "ksa-korea.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:35.547957+00:00",
+      "checked_at": "2026-12-03T21:34:28.847795+00:00",
       "status": "ok",
       "posts_checked": 71,
       "posts_7d": 3,
@@ -213,7 +213,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "kstudy365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:36.246295+00:00",
+      "checked_at": "2026-12-03T21:34:29.710760+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -223,7 +223,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "ktech365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:37.106250+00:00",
+      "checked_at": "2026-12-03T21:34:30.651197+00:00",
       "status": "ok",
       "posts_checked": 70,
       "posts_7d": 1,
@@ -233,7 +233,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "kworld365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:37.843178+00:00",
+      "checked_at": "2026-12-03T21:34:31.515604+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -243,7 +243,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "kworld365seoul.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:38.565149+00:00",
+      "checked_at": "2026-12-03T21:34:32.442300+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -253,7 +253,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "lab.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:39.319563+00:00",
+      "checked_at": "2026-12-03T21:34:33.320255+00:00",
       "status": "ok",
       "posts_checked": 71,
       "posts_7d": 2,
@@ -263,7 +263,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "medical.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:40.109136+00:00",
+      "checked_at": "2026-12-03T21:34:34.217566+00:00",
       "status": "ok",
       "posts_checked": 66,
       "posts_7d": 1,
@@ -273,7 +273,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "seoulintlschoolguide.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:40.841325+00:00",
+      "checked_at": "2026-12-03T21:34:35.292281+00:00",
       "status": "ok",
       "posts_checked": 67,
       "posts_7d": 1,
@@ -283,7 +283,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "sis-korea.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:41.497934+00:00",
+      "checked_at": "2026-12-03T21:34:36.373853+00:00",
       "status": "ok",
       "posts_checked": 65,
       "posts_7d": 1,
@@ -293,7 +293,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "skin.k-health365.com": {
-      "checked_at": "2026-12-03T06:56:42.203640+00:00",
+      "checked_at": "2026-12-03T21:34:37.300741+00:00",
       "status": "ok",
       "posts_checked": 75,
       "posts_7d": 1,
@@ -303,7 +303,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "studyinkorea365.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:42.908187+00:00",
+      "checked_at": "2026-12-03T21:34:38.492740+00:00",
       "status": "ok",
       "posts_checked": 69,
       "posts_7d": 1,
@@ -313,7 +313,7 @@
       "duplicate_scope": "recent_200_posts"
     },
     "theseouljournal.blogspot.com": {
-      "checked_at": "2026-12-03T06:56:43.605075+00:00",
+      "checked_at": "2026-12-03T21:34:39.306354+00:00",
       "status": "ok",
       "posts_checked": 64,
       "posts_7d": 1,
