@@ -1,0 +1,16 @@
+{
+  "2026-12-03:facebook:english": {
+    "platform": "facebook",
+    "page_key": "english",
+    "page_id": "1247951015067104",
+    "account_key": "english_sos1",
+    "lesson_number": 3,
+    "caption": "오늘의 English 초급 · 3강/100강\n① Hello. · hello\n헬로 | 안녕하세요\nHello.\n\n② I am Chris. · ai am kris\n아이 앰 크리스 | 저는 크리스입니다\nI am Chris.\n\n③ Nice to meet you. · nais tu meet yoo\n나이스 투 미트 유 | 만나서 반갑습니다\nNice to meet you.\n\n원문과 발음, 뜻을 보고 세 번씩 따라 읽어 보세요. 마지막에는 화면을 가리고 기억나는 문장을 말해 보세요.",
+    "card_text": "① Hello. · hello\n헬로 | 안녕하세요\nHello.\n\n② I am Chris. · ai am kris\n아이 앰 크리스 | 저는 크리스입니다\nI am Chris.\n\n③ Nice to meet you. · nais tu meet yoo\n나이스 투 미트 유 | 만나서 반갑습니다\nNice to meet you.",
+    "image_path": "demo_assets/facebook_daily/2026-12-03_english.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/facebook_daily/2026-12-03_english.jpg",
+    "content_sha256": "274041ca71eaf8a6478acbfc0979342254ec053d4e814b6fa0844ac65928a443",
+    "status": "ATTEMPT_RESERVED",
+    "at_kst": "2026-12-03T09:11:00.336836+09:00"
+  }
+}
