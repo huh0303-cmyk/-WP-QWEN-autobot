@@ -545,6 +545,12 @@ def main():
             os.makedirs(event_dir, exist_ok=True)
             event_clips = fetch_archive_clips(event['text'], channel_key, event_dir, n_target=4)
             if not event_clips:
+                ev_kw = _extract_keywords(event['text'])
+                ev_short = " ".join(sorted(ev_kw)[:6])
+                if ev_short and ev_short.lower() != event['text'].lower():
+                    log(f"   ⚠️ 역사 사건 전체 문장으로 클립 없음 — 핵심어 재시도: {ev_short}")
+                    event_clips = fetch_archive_clips(ev_short, channel_key, event_dir, n_target=4)
+            if not event_clips:
                 continue
             try:
                 event_clips = inspect_and_filter_clips(event['text'], event_clips, event_dir, run_ffmpeg, log)

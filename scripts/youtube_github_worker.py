@@ -27,7 +27,18 @@ from gsheets_direct import get_sheets_service
 
 
 def _run(command: list[str], env: dict[str, str], log_handle) -> None:
-    subprocess.run(command, cwd=ROOT, env=env, stdout=log_handle, stderr=subprocess.STDOUT, check=True)
+    try:
+        subprocess.run(command, cwd=ROOT, env=env, stdout=log_handle, stderr=subprocess.STDOUT, check=True)
+    except subprocess.CalledProcessError:
+        log_handle.flush()
+        try:
+            tail = Path(log_handle.name).read_text(encoding="utf-8", errors="ignore").splitlines()[-50:]
+            print("=== SUBPROCESS FAILURE LOG TAIL ===", flush=True)
+            for line in tail:
+                print(line, flush=True)
+        except Exception:
+            pass
+        raise
 
 
 def _state_path(group: str) -> Path:
