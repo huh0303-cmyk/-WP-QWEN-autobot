@@ -12,6 +12,14 @@ SAMPLE={
  'seoul_jisoo1':'서울지수 연결 테스트입니다. 구매 전 용도와 필수 기능을 먼저 확인해요. #서울지수',
  'seoul_journal1':'서울저널 계정 연결 테스트입니다. 실제 뉴스가 아닌 게시 연결 확인용 글입니다. #서울저널'
 }
+THREADS_SAMPLE={
+ 'english_sos1':'영어 SOS 계정 연결 확인 중이야. 오늘 영어 한 문장 같이 연습해 볼래? #EnglishSOS',
+ 'japanese_sos1':'일본어 SOS 계정 연결 확인 중이야. 오늘 일본어 한 문장 같이 연습해 볼래? #JapaneseSOS',
+ 'chinese_sos1':'중국어 SOS 계정 연결 확인 중이야. 오늘 중국어 한 문장 같이 연습해 볼래? #ChineseSOS',
+ 'korean_sos1':'한국어 SOS 계정 연결 확인 중이야. 오늘 한국어 한 문장 같이 연습해 볼래? #KoreanSOS',
+ 'seoul_jisoo1':'서울지수 계정 연결 확인 중이야. 구매 전엔 용도랑 필수 기능부터 확인해 봐. #서울지수',
+ 'seoul_journal1':'서울저널 계정 연결 확인 중이야. 이 글은 실제 뉴스가 아니라 게시 연결을 확인하는 테스트야. #서울저널'
+}
 def main():
     platform=os.environ.get('PUBLISH_PLATFORM','').lower();key=os.environ.get('PUBLISH_ACCOUNT','').lower()
     if platform not in POLICY['platforms']:raise SystemExit('BLOCKED=INVALID_PLATFORM')
@@ -27,7 +35,7 @@ def main():
     try:uid=validated_user_id(platform,me,expected,uid)
     except ValueError:raise SystemExit('BLOCKED=IDENTITY_MISMATCH; no post sent')
     now=datetime.now(KST);row.update({'identity_verified':True,'test_status':'ATTEMPT_RESERVED','test_attempted_at_kst':now.isoformat()});data['updated_at_kst']=now.isoformat();READINESS.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit([str(READINESS.relative_to(ROOT))],'meta: reserve one destination test before publish')
-    caption=SAMPLE[key];slot={'date_kst':now.date().isoformat()}
+    caption=(THREADS_SAMPLE if platform=='threads' else SAMPLE)[key];slot={'date_kst':now.date().isoformat()}
     if platform=='instagram':
         slot.update({'slot_id':'test:'+platform+':'+key,'account_key':key});post={'image_title':key.replace('_',' ').upper(),'image_subtitle':'PUBLIC CONNECTION TEST'}
         asset=f'demo_assets/meta_12/tests/{platform}_{key}.png';make_image(ROOT/asset,account,slot,post);commit([asset],'meta: add one-account test card')
