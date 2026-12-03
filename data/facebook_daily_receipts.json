@@ -10,7 +10,9 @@
     "image_path": "demo_assets/facebook_daily/2026-12-03_english.jpg",
     "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/facebook_daily/2026-12-03_english.jpg",
     "content_sha256": "274041ca71eaf8a6478acbfc0979342254ec053d4e814b6fa0844ac65928a443",
-    "status": "ATTEMPT_RESERVED",
-    "at_kst": "2026-12-03T09:11:00.336836+09:00"
+    "status": "NEEDS_RECONCILIATION",
+    "at_kst": "2026-12-03T09:11:00.336836+09:00",
+    "id": "1247951015067104_122131407933415236",
+    "media_id": "122131407909415236"
   }
 }
