@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-03T07:40:05.466740+00:00",
+  "updated_at": "2026-12-03T07:41:06.432451+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -676,6 +676,15 @@
       "stage": "production_running",
       "status": "running",
       "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47059483360"
+    },
+    "starbucks": {
+      "channel_key": "starbucks",
+      "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
+      "display_name": "Starbucks vibes",
+      "checked_at": "2026-12-03T07:41:06.244181+00:00",
+      "stage": "production_running",
+      "status": "running",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47059487768"
     }
   }
 }
