@@ -71,16 +71,30 @@ def indexed_sitemap_count(h, prop):
     return None, "GSC_PAGE_INDEXING_REPORT_UI_ONLY"
 
 
+def kst_publish_date(value, *, assume_utc=False):
+    """Normalize a public publication timestamp before taking its Korean date."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc if assume_utc else KST)
+    return stamp.astimezone(KST).date().isoformat()
+
+
 def content_metadata(url, platform):
     """Return published content count and latest publish date using lightweight public endpoints."""
     try:
         if platform in {"wordpress", "newsroom"}:
-            endpoint = url.rstrip("/") + "/wp-json/wp/v2/posts?per_page=1&orderby=date&order=desc&_fields=id,date"
+            endpoint = url.rstrip("/") + "/wp-json/wp/v2/posts?per_page=1&orderby=date&order=desc&_fields=id,date,date_gmt"
             r = requests.get(endpoint, timeout=25)
             if r.ok:
                 total = int(r.headers["X-WP-Total"]) if "X-WP-Total" in r.headers else None
                 items = r.json()
-                latest = (items[0].get("date") or "")[:10] if items else None
+                latest = (kst_publish_date(items[0].get("date_gmt"), assume_utc=True)
+                          or kst_publish_date(items[0].get("date"))) if items else None
                 return {"content_count": total, "latest_publish_date": latest or None}
         elif platform == "blogspot":
             # Blogger's public JSON feed is readable without OAuth for public blogs.
@@ -97,11 +111,11 @@ def content_metadata(url, platform):
                     # a list, so accept both shapes without discarding the count.
                     published = entries[0].get("published")
                     if isinstance(published, dict):
-                        latest = str(published.get("$t") or "")[:10] or None
+                        latest = kst_publish_date(published.get("$t"))
                     elif isinstance(published, list):
                         for item in published:
                             if isinstance(item, dict):
-                                candidate = str(item.get("$t") or "")[:10]
+                                candidate = kst_publish_date(item.get("$t"))
                                 if candidate:
                                     latest = candidate
                                     break
