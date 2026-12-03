@@ -167,11 +167,12 @@ function cadenceFor(r){
 function publishElapsedFor(r){
  var key=String(r.site||'').split('://').pop().split('/')[0].toLowerCase();var live=(window.WP_VERIFIED_PUBLISH_DATES||{})[key];var v=r.latest_publish_date||r.recent_publish_date||r.published_at||r.last_publish_at;if(live&&(!v||Date.parse(live)>Date.parse(v)))v=live;
  if(!v)return '<span class="na">⚪ 미확인</span>';
- var t=Date.parse(String(v));if(!Number.isFinite(t))return '<span class="na">⚪ 미확인</span>';
- var hours=Math.max(0,(Date.now()-t)/3600000),days=Math.floor(hours/24)+1;
- var cls=days>=3?'danger':days>=2?'warn':'good';
- var dot=days>=3?'🔴':days>=2?'🟡':'🟢';
- return '<span class="'+cls+'" title="'+esc(String(v))+'">'+dot+' '+days+'일 경과</span>';
+ var dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(String(v));var t=Date.parse(dateOnly?String(v)+'T00:00:00+09:00':String(v));if(!Number.isFinite(t))return '<span class="na">⚪ 미확인</span>';
+ var hours=Math.max(0,(Date.now()-t)/3600000),days=Math.floor(hours/24);
+ var cls=days>=2?'danger':days>=1?'warn':'good';
+ var dot=days>=2?'🔴':days>=1?'🟡':'🟢';
+ var label=days===0?(dateOnly?'오늘 발행':'24시간 이내'):days+'일 경과';
+ return '<span class="'+cls+'" title="'+esc(String(v))+'">'+dot+' '+label+'</span>';
 }
 function seoHealthFor(r){
  var x=HEALTH_DATA&&HEALTH_DATA.sites&&HEALTH_DATA.sites[r.site];
