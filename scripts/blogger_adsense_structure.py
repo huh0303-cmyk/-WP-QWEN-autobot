@@ -113,7 +113,7 @@ _RULES_TEMPLATE = """AdSense-ready structure (follow exactly, HTML only, no <h1>
 5. {H_VERIFY}: a <ul> of 2-4 links to official institutions, chosen ONLY from this approved list and written as
    <a href="https://DOMAIN/" rel="noopener" target="_blank">institution name</a> (homepage only, never a deep link, never any other site):
    {SOURCES}
-   Next to each link say in one line what the reader can verify there. End the section with "기준일: <current month and year 2026>" (English: "As of: <month> 2026").
+   Next to each link say in one line what the reader can verify there. End the section with "{AS_OF}".
    Do NOT invent statistics, quotes, dates, prices or credentials. Every number must be attributable to a named institution, otherwise describe it qualitatively or say it varies.
 6. Original wording, no copied passages, no keyword stuffing, no clickbait, no promises of income or guaranteed results,
    no adult/violent/illegal/medical-claim content, no affiliate or advertising language.
@@ -121,7 +121,7 @@ _RULES_TEMPLATE = """AdSense-ready structure (follow exactly, HTML only, no <h1>
    <p><em>...</em></p> note: informational only, not professional advice, consult a qualified professional (in the article language).
 8. Never mention AI, models, prompts, or how the article was produced.
 9. Depth over volume: give concrete, checkable specifics a reader cannot get from a generic summary (named programs, eligibility conditions,
-   steps in order, common mistakes, what to prepare). No template-style titles ("...: 7가지", "...하면 됩니다"); the title must name the specific question the article answers.
+   steps in order, common mistakes, what to prepare). No template-style titles ({BAD_TITLE_EXAMPLES}); the title must name the specific question the article answers.
 10. Mention at least once, naturally, who the information is for and when it was last checked; never claim to be a doctor, lawyer, tax accountant or any real person."""
 
 
@@ -166,7 +166,9 @@ def rules_for(language: str, theme: str = "") -> str:
     key = "ko" if str(language).lower().startswith("ko") else "en"
     k, f, v = _HEADINGS[key]
     return (_RULES_TEMPLATE.replace("{H_KEY}", k).replace("{H_FAQ}", f).replace("{H_VERIFY}", v)
-            .replace("{SOURCES}", ", ".join(official_domains(theme))))
+            .replace("{SOURCES}", ", ".join(official_domains(theme)))
+            .replace("{AS_OF}", "기준일: <확인한 월과 연도>" if key == "ko" else "As of: <verified month and year>")
+            .replace("{BAD_TITLE_EXAMPLES}", '"...: 7가지", "...하면 됩니다"' if key == "ko" else '"...: 7 things", "All you need to know about..."'))
 
 
 RULES = rules_for("en")
