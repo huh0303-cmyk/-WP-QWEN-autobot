@@ -78,3 +78,22 @@ jobs:
           name: facebook-page-preflight-${{ github.run_id }}
           path: reports/facebook_page_preflight.json
           if-no-files-found: ignore
+  control-status:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: [preflight, facebook-preflight]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install Pillow -q
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*preflight-${{ github.run_id }}'
+          path: reports/current-meta-preflight
+      - name: Record exact identity and public receipt facts even when some accounts failed
+        run: python scripts/export_meta_daily_status.py --input reports/current-meta-preflight --persist
