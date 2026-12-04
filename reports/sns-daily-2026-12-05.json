@@ -10,14 +10,15 @@
       "lesson_number": 4,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "ASR_VERIFIED",
         "language": "English",
         "repetitions": 3,
         "texts": [
           "Thank you.",
           "Thanks a lot.",
           "Thank you for your help."
-        ]
+        ],
+        "verification": "Actual waveform plus cached Whisper tiny strict transcript match; not human listening"
       },
       "account_key": "english_sos1",
       "card_path": "demo_assets/meta_12/course-2026-12-05-english_sos1-004.png",
@@ -40,7 +41,8 @@
           "slot": 1,
           "time_kst": "21:33"
         }
-      ]
+      ],
+      "video_path": "artifacts\\pinokio-course-2026-12-05\\english_sos1-lesson-004.mp4"
     },
     {
       "card_text": "① すみません。 · sumimasen\n스미마센 | 미안합니다\nI am sorry.\n\n② ごめんなさい。 · gomen nasai\n고멘나사이 | 미안해요\nI am sorry.\n\n③ 遅れてすみません。 · okurete sumimasen\n오쿠레테 스미마센 | 늦어서 죄송합니다\nI am sorry I am late.",
@@ -51,14 +53,15 @@
       "lesson_number": 5,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "AUDIO_REVIEW_NEEDED",
         "language": "Japanese",
         "repetitions": 3,
         "texts": [
           "すみません。",
           "ごめんなさい。",
           "遅れてすみません。"
-        ]
+        ],
+        "verification": "Actual waveform plus cached Whisper tiny strict transcript match; not human listening"
       },
       "account_key": "japanese_sos1",
       "card_path": "demo_assets/meta_12/course-2026-12-05-japanese_sos1-005.png",
@@ -92,14 +95,15 @@
       "lesson_number": 3,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "ASR_VERIFIED",
         "language": "Chinese",
         "repetitions": 3,
         "texts": [
           "你好！",
           "我叫克里斯。",
           "很高兴认识你。"
-        ]
+        ],
+        "verification": "Actual waveform plus cached Whisper tiny strict transcript match; not human listening"
       },
       "account_key": "chinese_sos1",
       "card_path": "demo_assets/meta_12/course-2026-12-05-chinese_sos1-003.png",
@@ -122,7 +126,8 @@
           "slot": 1,
           "time_kst": "11:58"
         }
-      ]
+      ],
+      "video_path": "artifacts\\pinokio-course-2026-12-05\\chinese_sos1-lesson-003.mp4"
     },
     {
       "card_text": "① 감사합니다. · gamsahamnida\n감사함니다 | 공손하게 고마움을 전하는 말\nThank you.\n\n② 고맙습니다. · gomapseumnida\n고맙씀니다 | 감사의 마음을 전하는 말\nThank you.\n\n③ 도와주셔서 감사합니다. · dowajusyeoseo gamsahamnida\n도와주셔서 감사함니다 | 도움을 받은 뒤 하는 말\nThank you for your help.",
@@ -133,14 +138,15 @@
       "lesson_number": 4,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "ASR_VERIFIED",
         "language": "Korean",
         "repetitions": 3,
         "texts": [
           "감사합니다.",
           "고맙습니다.",
           "도와주셔서 감사합니다."
-        ]
+        ],
+        "verification": "Actual waveform plus cached Whisper tiny strict transcript match; not human listening"
       },
       "account_key": "korean_sos1",
       "card_path": "demo_assets/meta_12/course-2026-12-05-korean_sos1-004.png",
@@ -163,7 +169,9 @@
           "slot": 1,
           "time_kst": "15:01"
         }
-      ]
+      ],
+      "video_path": "artifacts\\pinokio-course-2026-12-05\\korean_sos1-lesson-004.mp4",
+      "public_asset_path": "assets/social_video/korean-sos-lesson-004-20261205.mp4"
     }
   ],
   "slots": [
@@ -314,5 +322,23 @@
   ],
   "publication_attempted": false,
   "prior_native_reconciled": 3,
-  "previous_day_native_missing": true
+  "previous_day_native_missing": true,
+  "native_current_mapping": {
+    "brand_id": 7080348,
+    "tiktok": "seoultopik",
+    "facebook": "UNVERIFIED_EMPTY_BRAND_INFO",
+    "instagram": "UNVERIFIED_EMPTY_BRAND_INFO"
+  },
+  "native_blocked": [
+    {
+      "network": "facebook",
+      "status": "BLOCKED_MAPPING_NOT_VERIFIED",
+      "external_attempt": false
+    },
+    {
+      "network": "instagram",
+      "status": "BLOCKED_MAPPING_NOT_VERIFIED",
+      "external_attempt": false
+    }
+  ]
 }
