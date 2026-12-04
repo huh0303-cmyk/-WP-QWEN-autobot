@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-04T06:28:45.236423+09:00",
+  "checked_at_kst": "2026-12-04T20:00:01.499094+09:00",
   "collection_status": "partial",
   "rows": [
     {
@@ -71,12 +71,12 @@
     {
       "platform": "Instagram",
       "brand": "TOPIK",
-      "followers": 3417,
-      "formatted_followers": "3,417(증감 미확인)",
+      "followers": null,
+      "formatted_followers": "미집계(증감 미확인)",
       "delta": null,
       "delta_reason": "동일 마감 기준의 전일 스냅샷 미검증",
       "source": "공식 API",
-      "status": "조회 성공",
+      "status": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.",
       "period_views": "미집계(증감 미확인)"
     },
     {
