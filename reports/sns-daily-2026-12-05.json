@@ -1,0 +1,318 @@
+{
+  "day_kst": "2026-12-05",
+  "prepared_lessons": [
+    {
+      "card_text": "① Thank you. · thank yoo\n땡큐 | 고마워요\nThank you.\n\n② Thanks a lot. · thanks uh lot\n땡스 어 랏 | 정말 고마워요\nThank you very much.\n\n③ Thank you for your help. · thank yoo fer yor help\n땡큐 포 유어 헬프 | 도와줘서 고마워요\nThank you for helping me.",
+      "caption": "📚 오늘의 영어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 영어 초급",
+      "image_subtitle": "4강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-004-2026-12-05",
+      "lesson_number": 4,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Thank you.",
+          "Thanks a lot.",
+          "Thank you for your help."
+        ]
+      },
+      "account_key": "english_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-05-english_sos1-004.png",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-05:instagram:english_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "english_sos1",
+          "platform": "instagram",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "13:02"
+        },
+        {
+          "slot_id": "2026-12-05:threads:english_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "english_sos1",
+          "platform": "threads",
+          "expected_handle": "english_sos1",
+          "slot": 1,
+          "time_kst": "21:33"
+        }
+      ]
+    },
+    {
+      "card_text": "① すみません。 · sumimasen\n스미마센 | 미안합니다\nI am sorry.\n\n② ごめんなさい。 · gomen nasai\n고멘나사이 | 미안해요\nI am sorry.\n\n③ 遅れてすみません。 · okurete sumimasen\n오쿠레테 스미마센 | 늦어서 죄송합니다\nI am sorry I am late.",
+      "caption": "📚 오늘의 일본어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 일본어 초급",
+      "image_subtitle": "5강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-005-2026-12-05",
+      "lesson_number": 5,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Japanese",
+        "repetitions": 3,
+        "texts": [
+          "すみません。",
+          "ごめんなさい。",
+          "遅れてすみません。"
+        ]
+      },
+      "account_key": "japanese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-05-japanese_sos1-005.png",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-05:instagram:japanese_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "japanese_sos1",
+          "platform": "instagram",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "16:55"
+        },
+        {
+          "slot_id": "2026-12-05:threads:japanese_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "japanese_sos1",
+          "platform": "threads",
+          "expected_handle": "japanese_sos1",
+          "slot": 1,
+          "time_kst": "18:23"
+        }
+      ]
+    },
+    {
+      "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you.",
+      "caption": "📚 오늘의 중국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 중국어 초급",
+      "image_subtitle": "3강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-003-2026-12-02",
+      "lesson_number": 3,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "你好！",
+          "我叫克里斯。",
+          "很高兴认识你。"
+        ]
+      },
+      "account_key": "chinese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-05-chinese_sos1-003.png",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-05:threads:chinese_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "chinese_sos1",
+          "platform": "threads",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "11:16"
+        },
+        {
+          "slot_id": "2026-12-05:instagram:chinese_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "chinese_sos1",
+          "platform": "instagram",
+          "expected_handle": "chinese.sos1",
+          "slot": 1,
+          "time_kst": "11:58"
+        }
+      ]
+    },
+    {
+      "card_text": "① 감사합니다. · gamsahamnida\n감사함니다 | 공손하게 고마움을 전하는 말\nThank you.\n\n② 고맙습니다. · gomapseumnida\n고맙씀니다 | 감사의 마음을 전하는 말\nThank you.\n\n③ 도와주셔서 감사합니다. · dowajusyeoseo gamsahamnida\n도와주셔서 감사함니다 | 도움을 받은 뒤 하는 말\nThank you for your help.",
+      "caption": "📚 오늘의 한국어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 한국어 초급",
+      "image_subtitle": "4강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-004-2026-12-05",
+      "lesson_number": 4,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "감사합니다.",
+          "고맙습니다.",
+          "도와주셔서 감사합니다."
+        ]
+      },
+      "account_key": "korean_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-05-korean_sos1-004.png",
+      "planned_slots": [
+        {
+          "slot_id": "2026-12-05:instagram:korean_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "korean_sos1",
+          "platform": "instagram",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "13:10"
+        },
+        {
+          "slot_id": "2026-12-05:threads:korean_sos1:1",
+          "date_kst": "2026-12-05",
+          "account_key": "korean_sos1",
+          "platform": "threads",
+          "expected_handle": "korean_sos1",
+          "slot": 1,
+          "time_kst": "15:01"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "2026-12-05:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "08:36"
+    },
+    {
+      "slot_id": "2026-12-05:threads:seoul_journal1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "09:30"
+    },
+    {
+      "slot_id": "2026-12-05:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "10:57"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "11:12"
+    },
+    {
+      "slot_id": "2026-12-05:threads:chinese_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "11:16"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "11:58"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:english_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "13:02"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:korean_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "13:10"
+    },
+    {
+      "slot_id": "2026-12-05:threads:korean_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "15:01"
+    },
+    {
+      "slot_id": "2026-12-05:threads:seoul_journal1:2",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "15:25"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "16:03"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "16:55"
+    },
+    {
+      "slot_id": "2026-12-05:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "18:01"
+    },
+    {
+      "slot_id": "2026-12-05:threads:japanese_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "18:23"
+    },
+    {
+      "slot_id": "2026-12-05:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-05",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "19:31"
+    },
+    {
+      "slot_id": "2026-12-05:threads:english_sos1:1",
+      "date_kst": "2026-12-05",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "21:33"
+    }
+  ],
+  "publication_attempted": false,
+  "prior_native_reconciled": 3,
+  "previous_day_native_missing": true
+}

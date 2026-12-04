@@ -46,5 +46,37 @@
     "image_subtitle": "Beginner Lesson 4/100: Expressing Gratitude",
     "model": "gemini-2.5-flash-lite",
     "lesson_number": 4
+  },
+  "2026-12-05:english_sos1": {
+    "card_text": "① Thank you. · thank yoo\n땡큐 | 고마워요\nThank you.\n\n② Thanks a lot. · thanks uh lot\n땡스 어 랏 | 정말 고마워요\nThank you very much.\n\n③ Thank you for your help. · thank yoo fer yor help\n땡큐 포 유어 헬프 | 도와줘서 고마워요\nThank you for helping me.",
+    "caption": "감사",
+    "image_title": "감사",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-004-2026-12-05",
+    "lesson_number": 4
+  },
+  "2026-12-05:japanese_sos1": {
+    "card_text": "① すみません。 · sumimasen\n스미마센 | 미안합니다\nI am sorry.\n\n② ごめんなさい。 · gomen nasai\n고멘나사이 | 미안해요\nI am sorry.\n\n③ 遅れてすみません。 · okurete sumimasen\n오쿠레테 스미마센 | 늦어서 죄송합니다\nI am sorry I am late.",
+    "caption": "사과",
+    "image_title": "사과",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-05",
+    "lesson_number": 5
+  },
+  "2026-12-05:chinese_sos1": {
+    "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you.",
+    "caption": "자기소개 세 문장",
+    "image_title": "자기소개",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-003-2026-12-02",
+    "lesson_number": 3
+  },
+  "2026-12-05:korean_sos1": {
+    "card_text": "① 감사합니다. · gamsahamnida\n감사함니다 | 공손하게 고마움을 전하는 말\nThank you.\n\n② 고맙습니다. · gomapseumnida\n고맙씀니다 | 감사의 마음을 전하는 말\nThank you.\n\n③ 도와주셔서 감사합니다. · dowajusyeoseo gamsahamnida\n도와주셔서 감사함니다 | 도움을 받은 뒤 하는 말\nThank you for your help.",
+    "caption": "감사",
+    "image_title": "감사",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-004-2026-12-05",
+    "lesson_number": 4
   }
 }
