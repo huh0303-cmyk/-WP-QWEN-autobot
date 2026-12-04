@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T06:13:48.789911+09:00",
+ "generated_at": "2026-12-04T19:51:00.701831+09:00",
  "reference_date": "2026-12-01",
- "blogspot_content_metadata_checked_at": "2026-12-04T06:13:48.789911+09:00",
+ "blogspot_content_metadata_checked_at": "2026-12-04T19:51:00.701831+09:00",
  "blogger_pageviews": {
   "generated_at": "2026-12-04T06:33:30.296441+09:00",
   "source": "Rendered public Blogger Total Pageviews widget; approximate dashboard signal, not analytics-grade",
@@ -3419,9 +3419,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 50909,
+   "total_visitors": 51686,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:06.316830+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:46.777588+09:00",
    "rank": 1
   },
   {
@@ -3448,9 +3448,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 31383,
+   "total_visitors": 31622,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:02.898011+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:45.193390+09:00",
    "rank": 2
   },
   {
@@ -3464,9 +3464,9 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 105,
-   "latest_publish_date": "2026-12-03",
-   "content_delta": 0,
+   "content": 106,
+   "latest_publish_date": "2026-12-04",
+   "content_delta": 1,
    "clicks": 1,
    "clicks_delta": 1,
    "cumulative": 22,
@@ -3477,9 +3477,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 14112,
+   "total_visitors": 14585,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:01.470195+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:46.115948+09:00",
    "rank": 3
   },
   {
@@ -3506,9 +3506,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 22229,
+   "total_visitors": 23155,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:59.204113+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:44.253468+09:00",
    "rank": 4
   },
   {
@@ -3535,9 +3535,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 23488,
+   "total_visitors": 24467,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:55.043375+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:41.460621+09:00",
    "rank": 5
   },
   {
@@ -3564,9 +3564,9 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 28181,
+   "total_visitors": 28632,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:03.505369+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:46.291737+09:00",
    "rank": 6
   },
   {
@@ -3593,36 +3593,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 14969,
+   "total_visitors": 15126,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:03.517789+09:00",
+   "visitor_total_checked_at": "2026-12-04T06:26:46.410072+09:00",
    "rank": 7
-  },
-  {
-   "site": "jobkorea365.com",
-   "url": "https://jobkorea365.com",
-   "platform": "wordpress",
-   "display_name": "jobkorea365.com",
-   "status": "OK",
-   "gsc_property": "https://jobkorea365.com/",
-   "google_indexed": 10,
-   "google_indexed_status": "GSC_UI_VERIFIED",
-   "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
-   "google_indexed_delta": null,
-   "content": null,
-   "latest_publish_date": null,
-   "content_delta": null,
-   "clicks": 0,
-   "clicks_delta": 0,
-   "cumulative": 15,
-   "cumulative_delta": 0,
-   "impressions": 7,
-   "impressions_delta": -8,
-   "cumulative_impressions": 1376,
-   "google_not_indexed": null,
-   "google_indexed_report_updated_at": "2026-11-09",
-   "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 8
   },
   {
    "site": "ktech365.com",
@@ -3648,10 +3622,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 24322,
+   "total_visitors": 24729,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:57.938952+09:00",
-   "rank": 9
+   "visitor_total_checked_at": "2026-12-04T06:26:43.354879+09:00",
+   "rank": 8
   },
   {
    "site": "korea-life-support365.blogspot.com",
@@ -3678,7 +3652,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 10
+   "rank": 9
   },
   {
    "site": "koreamedicaltour.com",
@@ -3704,10 +3678,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 16664,
+   "total_visitors": 16975,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:54.983345+09:00",
-   "rank": 11
+   "visitor_total_checked_at": "2026-12-04T06:26:41.441362+09:00",
+   "rank": 10
   },
   {
    "site": "k-trip365.com",
@@ -3733,10 +3707,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 21226,
+   "total_visitors": 21802,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:01.358641+09:00",
-   "rank": 12
+   "visitor_total_checked_at": "2026-12-04T06:26:44.233406+09:00",
+   "rank": 11
   },
   {
    "site": "krealestate365.com",
@@ -3762,10 +3736,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 13511,
+   "total_visitors": 13869,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:55.955767+09:00",
-   "rank": 13
+   "visitor_total_checked_at": "2026-12-04T06:26:42.426808+09:00",
+   "rank": 12
   },
   {
    "site": "beauty.k-health365.com",
@@ -3776,7 +3750,7 @@
    "gsc_property": "https://beauty.k-health365.com/",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:13:56.432233+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:08.211956+09:00",
    "google_indexed_delta": null,
    "content": 70,
    "latest_publish_date": "2026-12-03",
@@ -3789,7 +3763,7 @@
    "impressions": 0,
    "impressions_delta": 0,
    "cumulative_impressions": 66,
-   "rank": 14
+   "rank": 13
   },
   {
    "site": "glow.k-health365.com",
@@ -3816,7 +3790,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 15
+   "rank": 14
   },
   {
    "site": "job.k-health365.com",
@@ -3827,7 +3801,7 @@
    "gsc_property": "sc-domain:k-health365.com",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:13:59.397011+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:11.180338+09:00",
    "google_indexed_delta": null,
    "content": 70,
    "latest_publish_date": "2026-11-28",
@@ -3840,7 +3814,7 @@
    "impressions": 0,
    "impressions_delta": 0,
    "cumulative_impressions": 8106,
-   "rank": 16
+   "rank": 15
   },
   {
    "site": "jobinkorea365.blogspot.com",
@@ -3867,7 +3841,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 17
+   "rank": 16
   },
   {
    "site": "jobkoreaglobal.blogspot.com",
@@ -3894,7 +3868,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 18
+   "rank": 17
   },
   {
    "site": "k-health365.com",
@@ -3907,9 +3881,9 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 395,
-   "latest_publish_date": "2026-12-03",
-   "content_delta": 0,
+   "content": 396,
+   "latest_publish_date": "2026-12-04",
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 27,
@@ -3920,10 +3894,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 29115,
+   "total_visitors": 30424,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:56.104565+09:00",
-   "rank": 19
+   "visitor_total_checked_at": "2026-12-04T06:26:41.462330+09:00",
+   "rank": 18
   },
   {
    "site": "k-healthcare.tistory.com",
@@ -3934,7 +3908,7 @@
    "gsc_property": "https://k-healthcare.tistory.com/",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:14:00.940512+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:12.271209+09:00",
    "google_indexed_delta": null,
    "content": null,
    "latest_publish_date": "2026-10-18",
@@ -3947,7 +3921,7 @@
    "impressions": 0,
    "impressions_delta": -1,
    "cumulative_impressions": 13,
-   "rank": 20
+   "rank": 19
   },
   {
    "site": "k-trip365.blogspot.com",
@@ -3974,7 +3948,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 21
+   "rank": 20
   },
   {
    "site": "k-trip365.tistory.com",
@@ -3985,7 +3959,7 @@
    "gsc_property": "https://k-trip365.tistory.com/",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:14:01.195170+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:12.542946+09:00",
    "google_indexed_delta": null,
    "content": null,
    "latest_publish_date": "2026-12-03",
@@ -3998,7 +3972,7 @@
    "impressions": 0,
    "impressions_delta": 0,
    "cumulative_impressions": 36,
-   "rank": 22
+   "rank": 21
   },
   {
    "site": "k-visa365.blogspot.com",
@@ -4025,7 +3999,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 23
+   "rank": 22
   },
   {
    "site": "k-visa365.com",
@@ -4038,9 +4012,9 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 65,
-   "latest_publish_date": "2026-12-02",
-   "content_delta": 0,
+   "content": 66,
+   "latest_publish_date": "2026-12-04",
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 8,
@@ -4051,10 +4025,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 13699,
+   "total_visitors": 14055,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:59.910817+09:00",
-   "rank": 24
+   "visitor_total_checked_at": "2026-12-04T06:26:43.889949+09:00",
+   "rank": 23
   },
   {
    "site": "kfinance365.blogspot.com",
@@ -4081,7 +4055,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 25
+   "rank": 24
   },
   {
    "site": "kfinance365.com",
@@ -4107,10 +4081,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 28191,
+   "total_visitors": 30260,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:55.973166+09:00",
-   "rank": 26
+   "visitor_total_checked_at": "2026-12-04T06:26:42.391039+09:00",
+   "rank": 25
   },
   {
    "site": "ki-korea.blogspot.com",
@@ -4123,10 +4097,10 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 66,
-   "latest_publish_date": "2026-12-03",
+   "content": 67,
+   "latest_publish_date": "2026-12-04",
    "content_metadata_source": "Blogger public Atom JSON feed",
-   "content_delta": 0,
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 0,
@@ -4137,7 +4111,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 27
+   "rank": 26
   },
   {
    "site": "kieca-korea.blogspot.com",
@@ -4164,7 +4138,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 28
+   "rank": 27
   },
   {
    "site": "korea365guide.blogspot.com",
@@ -4191,7 +4165,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 29
+   "rank": 28
   },
   {
    "site": "koreacrypto365.blogspot.com",
@@ -4218,7 +4192,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 30
+   "rank": 29
   },
   {
    "site": "koreacrypto365.com",
@@ -4244,10 +4218,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 18606,
+   "total_visitors": 20212,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:55.979856+09:00",
-   "rank": 31
+   "visitor_total_checked_at": "2026-12-04T06:26:41.513969+09:00",
+   "rank": 30
   },
   {
    "site": "koreainsurance365.blogspot.com",
@@ -4260,10 +4234,10 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 65,
-   "latest_publish_date": "2026-12-03",
+   "content": 66,
+   "latest_publish_date": "2026-12-04",
    "content_metadata_source": "Blogger public Atom JSON feed",
-   "content_delta": 0,
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 0,
@@ -4274,7 +4248,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 32
+   "rank": 31
   },
   {
    "site": "koreainvest365.blogspot.com",
@@ -4301,7 +4275,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 33
+   "rank": 32
   },
   {
    "site": "koreainvest365.com",
@@ -4327,10 +4301,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 26723,
+   "total_visitors": 27242,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:54.974798+09:00",
-   "rank": 34
+   "visitor_total_checked_at": "2026-12-04T06:26:41.454062+09:00",
+   "rank": 33
   },
   {
    "site": "koreamedicaltour1.blogspot.com",
@@ -4357,7 +4331,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 35
+   "rank": 34
   },
   {
    "site": "koreanews365.com",
@@ -4383,10 +4357,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 12557,
+   "total_visitors": 13399,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:06.921078+09:00",
-   "rank": 36
+   "visitor_total_checked_at": "2026-12-04T06:26:49.275967+09:00",
+   "rank": 35
   },
   {
    "site": "koreanews365daily.blogspot.com",
@@ -4413,7 +4387,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 37
+   "rank": 36
   },
   {
    "site": "koreataxnlaw.blogspot.com",
@@ -4440,7 +4414,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 38
+   "rank": 37
   },
   {
    "site": "koreataxnlaw.com",
@@ -4453,9 +4427,9 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 88,
-   "latest_publish_date": "2026-12-03",
-   "content_delta": 0,
+   "content": 89,
+   "latest_publish_date": "2026-12-04",
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 1,
@@ -4466,10 +4440,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 15353,
+   "total_visitors": 15838,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:56.050079+09:00",
-   "rank": 39
+   "visitor_total_checked_at": "2026-12-04T06:26:41.401982+09:00",
+   "rank": 38
   },
   {
    "site": "koreawedding365.blogspot.com",
@@ -4496,7 +4470,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 40
+   "rank": 39
   },
   {
    "site": "krealestate365.blogspot.com",
@@ -4523,7 +4497,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 41
+   "rank": 40
   },
   {
    "site": "ksa-korea.blogspot.com",
@@ -4550,7 +4524,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 42
+   "rank": 41
   },
   {
    "site": "kskin365.com",
@@ -4576,10 +4550,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 22583,
+   "total_visitors": 22931,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:58.461904+09:00",
-   "rank": 43
+   "visitor_total_checked_at": "2026-12-04T06:26:44.087223+09:00",
+   "rank": 42
   },
   {
    "site": "kstudy365.blogspot.com",
@@ -4592,10 +4566,10 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 69,
-   "latest_publish_date": "2026-12-03",
+   "content": 70,
+   "latest_publish_date": "2026-12-04",
    "content_metadata_source": "Blogger public Atom JSON feed",
-   "content_delta": 0,
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 0,
@@ -4606,7 +4580,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 44
+   "rank": 43
   },
   {
    "site": "kstudy365.com",
@@ -4632,10 +4606,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 15325,
+   "total_visitors": 15479,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:03.287381+09:00",
-   "rank": 45
+   "visitor_total_checked_at": "2026-12-04T06:26:46.245654+09:00",
+   "rank": 44
   },
   {
    "site": "ktech365.blogspot.com",
@@ -4662,7 +4636,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 46
+   "rank": 45
   },
   {
    "site": "kworld365.blogspot.com",
@@ -4689,7 +4663,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 47
+   "rank": 46
   },
   {
    "site": "kworld365.com",
@@ -4715,10 +4689,10 @@
    "google_not_indexed": 490,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 25500,
+   "total_visitors": 26121,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:20:58.829692+09:00",
-   "rank": 48
+   "visitor_total_checked_at": "2026-12-04T06:26:44.858512+09:00",
+   "rank": 47
   },
   {
    "site": "kworld365seoul.blogspot.com",
@@ -4745,7 +4719,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 49
+   "rank": 48
   },
   {
    "site": "lab.k-health365.com",
@@ -4756,7 +4730,7 @@
    "gsc_property": "sc-domain:k-health365.com",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:13:59.227848+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:10.452881+09:00",
    "google_indexed_delta": null,
    "content": 71,
    "latest_publish_date": "2026-12-01",
@@ -4769,7 +4743,7 @@
    "impressions": 0,
    "impressions_delta": 0,
    "cumulative_impressions": 8106,
-   "rank": 50
+   "rank": 49
   },
   {
    "site": "medical.k-health365.com",
@@ -4780,7 +4754,7 @@
    "gsc_property": "sc-domain:k-health365.com",
    "google_indexed": null,
    "google_indexed_status": "GSC_PAGE_INDEXING_REPORT_UI_ONLY",
-   "google_indexed_checked_at": "2026-12-04T06:13:55.358165+09:00",
+   "google_indexed_checked_at": "2026-12-04T19:51:07.599144+09:00",
    "google_indexed_delta": null,
    "content": 66,
    "latest_publish_date": "2026-12-03",
@@ -4793,7 +4767,7 @@
    "impressions": 0,
    "impressions_delta": 0,
    "cumulative_impressions": 8106,
-   "rank": 51
+   "rank": 50
   },
   {
    "site": "seoulintlschoolguide.blogspot.com",
@@ -4806,10 +4780,10 @@
    "google_indexed_status": "GSC_UI_VERIFIED",
    "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
    "google_indexed_delta": null,
-   "content": 67,
-   "latest_publish_date": "2026-12-03",
+   "content": 68,
+   "latest_publish_date": "2026-12-04",
    "content_metadata_source": "Blogger public Atom JSON feed",
-   "content_delta": 0,
+   "content_delta": 1,
    "clicks": 0,
    "clicks_delta": 0,
    "cumulative": 0,
@@ -4820,7 +4794,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 52
+   "rank": 51
   },
   {
    "site": "sis-korea.blogspot.com",
@@ -4847,7 +4821,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 53
+   "rank": 52
   },
   {
    "site": "skin.k-health365.com",
@@ -4874,7 +4848,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 54
+   "rank": 53
   },
   {
    "site": "studyinkorea365.blogspot.com",
@@ -4901,7 +4875,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 55
+   "rank": 54
   },
   {
    "site": "studyinkorea365.com",
@@ -4927,10 +4901,10 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "total_visitors": 19738,
+   "total_visitors": 20930,
    "total_visitors_delta": null,
-   "visitor_total_checked_at": "2026-12-03T02:21:02.404166+09:00",
-   "rank": 56
+   "visitor_total_checked_at": "2026-12-04T06:26:46.003098+09:00",
+   "rank": 55
   },
   {
    "site": "theseouljournal.blogspot.com",
@@ -4957,7 +4931,7 @@
    "google_not_indexed": null,
    "google_indexed_report_updated_at": "2026-11-09",
    "google_indexed_source": "Google Search Console Page Indexing UI",
-   "rank": 57
+   "rank": 56
   },
   {
    "site": "blog.naver.com/health-standard",
@@ -4981,7 +4955,7 @@
    "cumulative": null,
    "cumulative_delta": null,
    "cumulative_impressions": null,
-   "rank": 58
+   "rank": 57
   },
   {
    "site": "blog.naver.com/k-insight-vietnam",
@@ -5005,7 +4979,7 @@
    "cumulative": null,
    "cumulative_delta": null,
    "cumulative_impressions": null,
-   "rank": 59
+   "rank": 58
   },
   {
    "site": "blog.naver.com/sky-only",
@@ -5029,7 +5003,7 @@
    "cumulative": null,
    "cumulative_delta": null,
    "cumulative_impressions": null,
-   "rank": 60
+   "rank": 59
   },
   {
    "site": "huh0303.tistory.com",
@@ -5053,6 +5027,32 @@
    "cumulative": null,
    "cumulative_delta": null,
    "cumulative_impressions": null,
+   "rank": 60
+  },
+  {
+   "site": "jobkorea365.com",
+   "url": "https://jobkorea365.com",
+   "platform": "wordpress",
+   "display_name": "jobkorea365.com",
+   "status": "NO_GSC_ACCESS",
+   "gsc_property": null,
+   "google_indexed": 10,
+   "google_indexed_status": "GSC_UI_VERIFIED",
+   "google_indexed_checked_at": "2026-11-15T09:42:11+09:00",
+   "google_indexed_delta": null,
+   "content": null,
+   "latest_publish_date": null,
+   "content_delta": null,
+   "clicks": null,
+   "clicks_delta": null,
+   "impressions": null,
+   "impressions_delta": null,
+   "cumulative": null,
+   "cumulative_delta": null,
+   "cumulative_impressions": null,
+   "google_not_indexed": null,
+   "google_indexed_report_updated_at": "2026-11-09",
+   "google_indexed_source": "Google Search Console Page Indexing UI",
    "rank": 61
   },
   {
