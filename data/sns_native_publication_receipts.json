@@ -1,6 +1,6 @@
 {
   "2026-12-03:tiktok:seoultopik:1": {
-    "status": "SCHEDULED",
+    "status": "PUBLISHED",
     "at_kst": "2026-12-03T08:27:05.387440+09:00",
     "publication_key": "2026-12-03:tiktok:seoultopik:1",
     "platform": "tiktok",
@@ -12,12 +12,16 @@
     "content_sha256": "a5df9127855e35bdf513028978522dccd3d1ebfe690063ae92deb868b7a14f9c",
     "metricool_id": 451782277,
     "metricool_uuid": "5339596034537376216",
-    "provider_status": "PENDING",
+    "provider_status": "PUBLISHED",
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=5339596034537376216",
-    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00"
+    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00",
+    "post_id": "7714869340394376468",
+    "public_url": "https://www.tiktok.com/@seoultopik/video/7714869340394376468",
+    "verified_at_kst": "2026-12-05T08:10:29.819910+09:00",
+    "identity_evidence": "Canonical brand 7080348; exact existing Metricool reservation id+uuid; provider public URL"
   },
   "2026-12-03:facebook:1128119143729384:1": {
-    "status": "SCHEDULED",
+    "status": "PUBLISHED",
     "at_kst": "2026-12-03T08:27:05.387440+09:00",
     "publication_key": "2026-12-03:facebook:1128119143729384:1",
     "platform": "facebook",
@@ -29,12 +33,16 @@
     "content_sha256": "45c801678e13f4f4272bb8381bba03cd506f95d58c4964c1b5ecc683822f4c07",
     "metricool_id": 451782394,
     "metricool_uuid": "1984113939667044332",
-    "provider_status": "PENDING",
+    "provider_status": "PUBLISHED",
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=1984113939667044332",
-    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00"
+    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00",
+    "post_id": "1832300035569820",
+    "public_url": "https://facebook.com/reel/1832300035569820",
+    "verified_at_kst": "2026-12-05T08:10:29.819910+09:00",
+    "identity_evidence": "Canonical brand 7080348; exact existing Metricool reservation id+uuid; provider public URL"
   },
   "2026-12-03:instagram:korean_sos1:1": {
-    "status": "SCHEDULED",
+    "status": "PUBLISHED",
     "at_kst": "2026-12-03T08:27:05.387440+09:00",
     "publication_key": "2026-12-03:instagram:korean_sos1:1",
     "platform": "instagram",
@@ -46,8 +54,12 @@
     "content_sha256": "c4e650c10a07849e89acc3ed21831c7cf7f5518cda07ca16c523ec848467e64e",
     "metricool_id": 451782466,
     "metricool_uuid": "-7595162212542297433",
-    "provider_status": "PENDING",
+    "provider_status": "PUBLISHED",
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433",
-    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00"
+    "scheduled_receipt_at_kst": "2026-12-03T08:34:50.000+09:00",
+    "post_id": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+    "public_url": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+    "verified_at_kst": "2026-12-05T08:10:29.819910+09:00",
+    "identity_evidence": "Canonical brand 7080348; exact existing Metricool reservation id+uuid; provider public URL"
   }
 }

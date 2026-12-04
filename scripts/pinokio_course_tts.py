@@ -28,6 +28,8 @@ def main():
     parser.add_argument('--app-dir', required=True)
     parser.add_argument('--manifest', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--seed-offset', type=int, default=0,
+                        help='Deterministic alternate seed for a reviewed failed phrase retry')
     args = parser.parse_args()
     app = Path(args.app_dir).resolve()
     if not (app/'qwen_tts').is_dir():
@@ -67,7 +69,7 @@ def main():
             target = folder/f'phrase-{index}.wav'
             try:
                 if not target.is_file():
-                    torch.manual_seed(int(manifest['day_kst'].replace('-', '')) + len(results))
+                    torch.manual_seed(int(manifest['day_kst'].replace('-', '')) + len(results) + args.seed_offset)
                     wavs, sr = tts.generate_custom_voice(text=text, language=language, speaker=speaker,
                         non_streaming_mode=True, max_new_tokens=192, do_sample=True)
                     wav = np.asarray(wavs[0])

@@ -1,0 +1,69 @@
+{
+  "checked_at_utc": "2026-12-04T23:07:47.997Z",
+  "brand_id": 7080348,
+  "posts": [
+    {
+      "id": 451782277,
+      "uuid": "5339596034537376216",
+      "publicationDate": {
+        "dateTime": "2026-12-03T09:33:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "id": "7714869340394376468",
+          "status": "PUBLISHED",
+          "publicUrl": "https://www.tiktok.com/@seoultopik/video/7714869340394376468",
+          "detailedStatus": "Published"
+        }
+      ],
+      "autoPublish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ]
+    },
+    {
+      "id": 451782394,
+      "uuid": "1984113939667044332",
+      "publicationDate": {
+        "dateTime": "2026-12-03T09:34:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "facebook",
+          "id": "1832300035569820",
+          "status": "PUBLISHED",
+          "publicUrl": "https://facebook.com/reel/1832300035569820",
+          "detailedStatus": "Published"
+        }
+      ],
+      "autoPublish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ]
+    },
+    {
+      "id": 451782466,
+      "uuid": "-7595162212542297433",
+      "publicationDate": {
+        "dateTime": "2026-12-03T13:07:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "id": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+          "status": "PUBLISHED",
+          "publicUrl": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+          "detailedStatus": "Published"
+        }
+      ],
+      "autoPublish": true,
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-5334555777084682788.mp4"
+      ]
+    }
+  ]
+}

@@ -107,7 +107,7 @@
     "published_at_kst": "2026-12-02T09:22:14.427559+09:00"
   },
   "2026-12-03:instagram:korean_sos1:1": {
-    "status": "SCHEDULED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "korean_sos1",
@@ -137,8 +137,11 @@
     "reason": "Reserve the exact daily Instagram slot before external scheduling; blocks same-destination GitHub duplicate even if direct credentials recover.",
     "metricool_id": 451782466,
     "metricool_uuid": "-7595162212542297433",
-    "provider_status": "PENDING",
-    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433"
+    "provider_status": "PUBLISHED",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-7595162212542297433",
+    "post_id": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+    "public_url": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+    "verified_at_kst": "2026-12-05T08:10:29.819910+09:00"
   },
   "2026-12-03:threads:japanese_sos1:1": {
     "status": "PUBLISHED",
