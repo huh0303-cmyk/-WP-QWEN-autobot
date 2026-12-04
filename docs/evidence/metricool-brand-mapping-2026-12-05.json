@@ -1,0 +1,21 @@
+{
+  "checked_day_kst": "2026-12-05",
+  "brand_id": 7080348,
+  "field_ids": [
+    "BRIN01",
+    "BRIN03",
+    "BRIN10",
+    "BRIN25"
+  ],
+  "result": {
+    "rows": [
+      [
+        "Korean SOS | TOPIK",
+        "",
+        "",
+        "seoultopik"
+      ]
+    ]
+  },
+  "interpretation": "Brand and TikTok name are returned; Facebook Page and Instagram names are blank. Current Facebook/Instagram destination mapping is unverified; do not schedule these providers."
+}

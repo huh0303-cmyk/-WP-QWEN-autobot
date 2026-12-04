@@ -1,0 +1,48 @@
+{
+  "day_kst": "2026-12-05",
+  "brand_id": 7080348,
+  "model": "Pinokio-installed Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "media_sha256": "853e9a9e96eefecedb9ab93787db38e2988e9e99b90e95a26c2b3b4d97bb1707",
+  "no_revenue_eligibility_claim": true,
+  "posts": [
+    {
+      "publication_key": "2026-12-05:tiktok:seoultopik:1",
+      "target_handle": "seoultopik",
+      "network": "tiktok",
+      "date_time": "2026-12-05T09:33:00",
+      "info": {
+        "text": "📚 한국어 초급 4강/100강 · 감사\n감사합니다 / 고맙습니다 / 도와주셔서 감사합니다\n원문을 듣고 각 문장을 세 번씩 따라 해 봐.\n오늘 고마움을 전하고 싶은 사람이 있어?\n#한국어공부 #LearnKorean #TOPIK\nAI 음성 사용",
+        "providers": [
+          {
+            "network": "tiktok"
+          }
+        ],
+        "publicationDate": {
+          "dateTime": "2026-12-05T09:33:00",
+          "timezone": "Asia/Seoul"
+        },
+        "media": [
+          "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/social_video/korean-sos-lesson-004-20261205.mp4"
+        ],
+        "autoPublish": true,
+        "saveExternalMediaFiles": true,
+        "tiktokData": {
+          "title": "한국어 초급 4강/100강 · 감사",
+          "privacyOption": "PUBLIC_TO_EVERYONE"
+        }
+      }
+    }
+  ],
+  "blocked_providers": [
+    {
+      "network": "facebook",
+      "status": "BLOCKED_MAPPING_NOT_VERIFIED",
+      "external_attempt": false
+    },
+    {
+      "network": "instagram",
+      "status": "BLOCKED_MAPPING_NOT_VERIFIED",
+      "external_attempt": false
+    }
+  ]
+}
