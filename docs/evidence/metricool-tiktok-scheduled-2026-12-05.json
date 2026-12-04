@@ -1,0 +1,26 @@
+{
+  "brand_id": 7080348,
+  "target_handle": "seoultopik",
+  "checked_day_kst": "2026-12-05",
+  "posts": [
+    {
+      "id": 454858429,
+      "uuid": "-6849533288375040883",
+      "publicationDate": {
+        "dateTime": "2026-12-05T09:33:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING",
+          "detailedStatus": "Pending"
+        }
+      ],
+      "media": [
+        "https://static.metricool.com/planner/202612/7080348-file-14158027492345757659.mp4"
+      ],
+      "autoPublish": true
+    }
+  ]
+}
