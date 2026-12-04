@@ -23,6 +23,16 @@ def speech_matches(text, transcript):
     return normalized(transcript) in {normalized(x) for x in [text] + variants.get(text, [])}
 
 
+def write_receipt(path, receipt):
+    """Keep the previous checkpoint intact if storage fails mid-write."""
+    temporary = path.with_name(path.name + '.tmp')
+    try:
+        temporary.write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app-dir', required=True)
@@ -79,6 +89,8 @@ def main():
                         raise RuntimeError('Speech waveform quality check failed')
                     sf.write(target, wav, sr)
                 wav, sr = sf.read(target)
+                if not len(wav) or not np.isfinite(wav).all() or not 0.4 < len(wav)/sr < 15 or float(np.sqrt(np.mean(wav**2))) <= 0.001:
+                    raise RuntimeError('Cached speech waveform quality check failed')
                 transcript = verifier.transcribe(str(target), language=iso, fp16=False, temperature=0)['text'].strip()
                 expected = [text] + alternatives.get(text, [])
                 score = max(difflib.SequenceMatcher(None, normalized(x), normalized(transcript)).ratio() for x in expected)
@@ -88,11 +100,11 @@ def main():
             except Exception as exc:
                 row['error'] = type(exc).__name__ + ': ' + str(exc)[:180]
             results.append(row)
-            (output/'receipt.json').write_text(json.dumps({'provider':'Pinokio-installed Qwen3-TTS',
+            write_receipt(output/'receipt.json', {'provider':'Pinokio-installed Qwen3-TTS',
                 'day_kst':manifest['day_kst'], 'model':'Qwen3-TTS-12Hz-0.6B-CustomVoice',
                 'paid_calls':0,'remote_downloads':False,'elapsed_seconds':time.time()-started,
                 'verification':'Waveform validation and cached Whisper tiny transcription; not a human listening claim',
-                'phrases':results}, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+                'phrases':results})
             print(json.dumps(row, ensure_ascii=True), flush=True)
     return 0 if all(r['status']=='ASR_VERIFIED' for r in results) else 1
 
