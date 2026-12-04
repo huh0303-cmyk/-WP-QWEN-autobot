@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-03T09:23:30.610858+09:00",
-  "audit_run_id": "47002776510",
+  "recorded_at_kst": "2026-12-04T10:06:13.510652+09:00",
+  "audit_run_id": "47240045044",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -21,9 +21,9 @@
       "key": "korean_sos",
       "handle": "korean_sos1",
       "profile_url": "https://www.threads.com/@korean_sos1",
-      "identity_status": "VERIFIED",
-      "identity_verified": true,
-      "http_status": 200,
+      "identity_status": "MISMATCH_OR_API_ERROR",
+      "identity_verified": false,
+      "http_status": 401,
       "cadence": "일1회",
       "last_published_at_kst": "2026-12-03T08:47:09.694991+09:00",
       "last_public_url": "https://www.threads.com/@korean_sos1/post/DgdxOaDlkIr",
@@ -47,9 +47,9 @@
       "key": "english_sos",
       "handle": "english_sos1",
       "profile_url": "https://www.threads.com/@english_sos1",
-      "identity_status": "MISMATCH_OR_API_ERROR",
-      "identity_verified": false,
-      "http_status": 401,
+      "identity_status": "VERIFIED",
+      "identity_verified": true,
+      "http_status": 200,
       "cadence": "일1회",
       "last_published_at_kst": null,
       "last_public_url": null,
@@ -77,8 +77,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": "2026-12-03T08:47:09.694991+09:00",
-      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgdxM_alqUq",
+      "last_published_at_kst": "2026-12-04T03:33:14.492463+09:00",
+      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgfyEx-CT0h",
       "receipt_status": "PUBLISHED"
     },
     {
@@ -129,8 +129,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일2회",
-      "last_published_at_kst": "2026-12-03T08:47:09.694991+09:00",
-      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgdxPqJlkxt",
+      "last_published_at_kst": "2026-12-04T04:22:45.201924+09:00",
+      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/Dgf3wjNFNRA",
       "receipt_status": "PUBLISHED"
     },
     {
