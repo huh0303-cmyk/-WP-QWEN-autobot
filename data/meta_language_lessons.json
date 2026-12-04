@@ -38,5 +38,13 @@
     "image_subtitle": "자기소개와 첫인사 나누기",
     "model": "gemini-2.5-flash-lite",
     "lesson_number": 4
+  },
+  "2026-12-04:english_sos1": {
+    "caption": "오늘 감사 표현 배워볼까?\n고마워, 정말 고마워, 도와줘서 고마워.\n오늘 하루 어땠어?\n#korean #learnkorean",
+    "card_text": "① 고마워\n[gomawo]\n고마워 | 고마워\nThanks.\n\n② 정말 고마워\n[jeongmal gomawo]\n정말 고마워 | 정말 고마워\nThank you so much.\n\n③ 도와줘서 고마워\n[dowajwoseo gomawo]\n도와줘서 고마워 | 도와줘서 고마워\nThanks for your help.",
+    "image_title": "감사 표현",
+    "image_subtitle": "Beginner Lesson 4/100: Expressing Gratitude",
+    "model": "gemini-2.5-flash-lite",
+    "lesson_number": 4
   }
 }

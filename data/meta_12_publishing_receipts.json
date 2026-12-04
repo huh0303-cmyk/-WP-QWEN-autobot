@@ -264,5 +264,21 @@
     "id": "18502090912097453",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/Dgf3wjNFNRA",
     "published_at_kst": "2026-12-04T04:22:45.201924+09:00"
+  },
+  "2026-12-04:threads:seoul_jisoo1:2": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-04T22:51:51.065207+09:00",
+    "content_sha256": "6197bb1e73d853d6385492cb7bbcfe08bd1b762cf70f7aa86f8ed1003e339e92",
+    "content_model": "gemini-2.5-flash-lite",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-04_threads_seoul_jisoo1_2.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-04_threads_seoul_jisoo1_2.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "옷 살 때 사이즈 때문에 고민 많지?\n이것만 체크해도 실패 확 줄어들어.\n너는 뭘 제일 중요하게 봐?",
+    "card_text": "온라인 쇼핑, 사이즈 실패 줄이는 법!\n\n1. 내 몸에 잘 맞는 옷과 비교해 봐.\n\n2. 상세 사이즈표(총장, 어깨, 가슴, 소매 등)를 꼼꼼히 확인해.\n\n3. 모델 착용샷은 참고만 하고, 내 체형과 비교해 봐.\n\n4. 옵션(색상, 사이즈, 재질)을 다시 한번 확인해.\n\n5. 판매자 문의사항이나 반품/교환 조건을 확인해 둬.\n\n6. 주문 내역은 꼭 기록해 두자.\n\n이것만 잘 챙겨도 쇼핑 실패 확률을 확 줄일 수 있어!"
   }
 }
