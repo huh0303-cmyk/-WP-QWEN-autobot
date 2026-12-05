@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-04T20:11:27.815489+09:00",
+  "checked_at_kst": "2026-12-05T12:43:24.046951+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -56,7 +56,7 @@
       "name": "HISTORY._TV2",
       "handle": "HISTORY_TV_TODAY",
       "subscribers": 2,
-      "views": 50,
+      "views": 51,
       "videos": 8,
       "connected": true
     },
@@ -88,31 +88,31 @@
       "name": "서울국제대학-TOPIK센터",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 417758,
-      "videos": 1371,
+      "views": 417808,
+      "videos": 1372,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English_SOS1",
       "handle": "english_sos1",
-      "subscribers": 57,
-      "views": 35427,
-      "videos": 101,
+      "subscribers": 58,
+      "views": 38648,
+      "videos": 102,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_SOS",
       "handle": "seoul_japanese1",
       "subscribers": 39,
-      "views": 24627,
-      "videos": 145,
+      "views": 24628,
+      "videos": 146,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "Chinese_SOS",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 20,
-      "views": 3134,
+      "views": 3177,
       "videos": 25,
       "connected": true
     },
@@ -120,7 +120,7 @@
       "name": "Portuguese_SOS",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1408,
+      "views": 1411,
       "videos": 26,
       "connected": true
     },
@@ -160,7 +160,7 @@
       "name": "French_SOS",
       "handle": "SIS_FrenchSurvival",
       "subscribers": 3,
-      "views": 812,
+      "views": 825,
       "videos": 26,
       "connected": true
     },
@@ -168,7 +168,7 @@
       "name": "German_SOS",
       "handle": "SIS_GermanSurvival",
       "subscribers": 8,
-      "views": 1239,
+      "views": 1242,
       "videos": 22,
       "connected": true
     },
@@ -176,7 +176,7 @@
       "name": "Spanish_SOS",
       "handle": "SIS_SpanishSurvival",
       "subscribers": 1,
-      "views": 1276,
+      "views": 1281,
       "videos": 23,
       "connected": true
     },
@@ -184,7 +184,7 @@
       "name": "Italian_SOS",
       "handle": "SIS_ItalianSurvival",
       "subscribers": 3,
-      "views": 1220,
+      "views": 1221,
       "videos": 22,
       "connected": true
     }
