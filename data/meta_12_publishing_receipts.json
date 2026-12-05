@@ -363,5 +363,31 @@
     "id": "17958812670296088",
     "public_url": "https://www.threads.com/@japanese_sos1/post/DgjO1AhEb4B",
     "published_at_kst": "2026-12-05T11:42:01.221904+09:00"
+  },
+  "2026-12-05:threads:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese.sos1",
+    "at_kst": "2026-12-05T13:02:54.670978+09:00",
+    "content_sha256": "7aca3a26ae0ad8ec7ebc5b08c4c16908261f99c4a0ab13d60e7094a6b5bd103f",
+    "content_model": "reviewed-lesson-003-2026-12-02",
+    "operation": "bootstrap",
+    "image_path": "demo_assets/meta_12/2026-12-05_threads_chinese_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-05_threads_chinese_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "你好！",
+        "我叫克里斯。",
+        "很高兴认识你。"
+      ]
+    },
+    "lesson_number": 3,
+    "caption": "📚 오늘의 중국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you."
   }
 }
