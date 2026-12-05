@@ -52,6 +52,9 @@ def wp_photo(row,site):
     if len(matches)>1:raise ValueError('MEDIA_RECONCILIATION_REQUIRED')
     if matches:
         media=matches[0]
+        if before['featured_media']!=media['id']:
+            current=get(media_endpoint+'/'+str(before['featured_media']),auth=auth)
+            if current.get('source_url')!=row['url']:raise ValueError('FEATURED_IMAGE_CHANGED_SINCE_REVIEW')
         check=requests.get(media['source_url'],timeout=30);check.raise_for_status()
         if hashlib.sha256(check.content).hexdigest()!=row['image_sha256']:raise ValueError('EXISTING_MEDIA_HASH_MISMATCH')
     else:
@@ -69,6 +72,8 @@ def wp_photo(row,site):
         if after.get(field)!=before.get(field):raise ValueError('UNRELATED_WP_FIELD_CHANGED_'+field)
     actual=get(media_endpoint+'/'+str(media['id']),auth=auth)
     if actual.get('alt_text')!=row['approved_alt']:raise ValueError('ALT_READBACK_MISMATCH')
+    actual_photo=requests.get(actual['source_url'],timeout=30);actual_photo.raise_for_status()
+    if hashlib.sha256(actual_photo.content).hexdigest()!=row['image_sha256']:raise ValueError('PUBLISHED_MEDIA_BYTES_CHANGED_RECONCILE')
     return {'type':'image','key':row['repair_key'],'status':'VERIFIED','post_url':after['link'],'new_media_id':media['id'],'new_photo_url':media['source_url'],'image_sha256':row['image_sha256'],'title_body_slug_state_preserved':True,'alt_verified':True}
 
 def replace_image_tag(body,old_url,new_url,alt):

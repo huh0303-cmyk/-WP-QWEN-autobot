@@ -51,3 +51,15 @@ def test_fallback_wp_image_cannot_bypass_shared_guard(monkeypatch):
     namespace,request=publisher_namespace(monkeypatch,'https://photos/fallback.jpg')
     assert namespace['ensure_featured_media']('https://example.org','password','','Title')==0
     request.post.assert_not_called()
+
+def test_orphan_replacement_media_never_overwrites_a_later_editorial_change(monkeypatch,tmp_path):
+    import hashlib
+    row={'id':1,'repair_key':'wp_test:1','title':'Reviewed heading','url':'https://site/old.jpg','image_sha256':hashlib.sha256(b'photo').hexdigest()}
+    before={'id':1,'title':{'raw':'Reviewed heading'},'featured_media':99}
+    monkeypatch.setattr(repair,'OUT',tmp_path)
+    monkeypatch.setattr(repair,'approved_bytes',lambda _:b'photo')
+    monkeypatch.setattr(repair,'get',Mock(side_effect=[before,[{'id':7,'source_url':'https://site/prior-repair.jpg'}],{'source_url':'https://site/manually-selected-later.jpg'}]))
+    monkeypatch.setenv('WP_TEST','secret')
+    post=Mock();monkeypatch.setattr(repair.requests,'post',post)
+    with pytest.raises(ValueError,match='FEATURED_IMAGE_CHANGED_SINCE_REVIEW'):repair.wp_photo(row,{'url':'https://site','secret_name':'WP_TEST'})
+    post.assert_not_called()
