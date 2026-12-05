@@ -21,13 +21,19 @@ assert routing["selection_policy"]["pool_category_counts"] == expected
 assert routing["selection_policy"]["per_article_category_counts"] == expected
 assert routing["selection_policy"]["randomize_per_article"] is False
 
-# Validate the actual schema: shared policy v9 uses footer_logo_banners,
-# not the removed legacy header_buttons property.
-assert shared["version"] == 9
+# Validate the approved v11 weekly-rotation schema and its safety invariants:
+# footer_logo_banners replaced the removed legacy header_buttons property.
+assert shared["version"] == 11, "Expected approved shared policy v11"
 assert shared["footer_logo_banners"] == expected_buttons
 assert shared["product_cards"]["count"] == 10
 assert shared["product_cards"]["provider_count"] == {"coupang_partners": 10}
 assert shared["product_cards"]["category_count"] == expected
+assert shared["product_cards"]["rotation_cadence"] == "weekly_168_hours"
+assert shared["product_cards"]["weekly_category_mix"] == expected
+assert shared["rotation_policy"]["cadence"] == "every_168_hours"
+assert shared["rotation_policy"]["categories"] == expected
+assert shared["rotation_policy"]["apply_to_existing_posts"] is True
+assert shared["rotation_policy"]["apply_to_new_posts"] is True
 
 # Top-button declaration order is not the visual order; header_design is authoritative.
 assert {x["provider"] for x in routing["top_buttons"]} == set(expected_buttons)
@@ -42,7 +48,7 @@ assert routing["affiliate_programs"]["agoda"]["enabled"] is False
 assert shared["guardrails"]["agoda_enabled"] is False
 
 print("AFFILIATE_CONFIG_VALID=PASS")
-print("POLICY=v7.0.0_LOCKED; SHARED_POLICY=v9")
+print("POLICY=v7.0.0_LOCKED; SHARED_POLICY=v11")
 print("HEADER=COUPANG_ORANGE+OLIVEYOUNG_GREEN+TRIPCOM_BLUE")
 print("PER_ARTICLE=HEALTH5+KBEAUTY_SKINCARE5")
 print("UP_TO_10_VERIFIED_PRODUCTS=REQUIRED")

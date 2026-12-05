@@ -16,6 +16,11 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from pathlib import Path
+_PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
 for _stream in (sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")
@@ -222,6 +227,31 @@ def publish_tiktok(video_path, meta):
     if not TIKTOK_ACCESS_TOKEN:
         return {"ok": False, "skipped": True, "reason": "TIKTOK_ACCESS_TOKEN 없음"}
 
+    from pathlib import Path
+    receipt_path = Path(str(video_path) + '.tiktok-receipt.json')
+    digest = hashlib.sha256(Path(video_path).read_bytes()).hexdigest()
+    if receipt_path.exists():
+        saved = json.loads(receipt_path.read_text(encoding='utf-8'))
+        if saved.get('sha256') != digest:
+            raise RuntimeError('TikTok receipt belongs to another video; reconcile before replacement')
+        if saved.get('publish_id'):
+            from scripts.tiktok_post_status import fetch_status
+            return fetch_status(TIKTOK_ACCESS_TOKEN, saved['publish_id'], saved['privacy_level'])
+        raise RuntimeError('TikTok init outcome uncertain; reconcile before retry')
+    # Exact canonical destination and supported privacy must be proven before init.
+    from scripts.tiktok_publishing_preflight import inspect
+    brand = os.environ.get('SOCIAL_BRAND', 'TOPIK').upper()
+    expected = {'TOPIK': 'seoultopik', 'ENGLISH': 'sis_languagecenter'}.get(brand)
+    if not expected:
+        raise RuntimeError('TikTok exact destination is unconfigured')
+    identity = inspect(expected, TIKTOK_ACCESS_TOKEN)
+    if identity['status'] != 'IDENTITY_AND_POSTING_SCOPE_VERIFIED':
+        raise RuntimeError('TikTok destination check failed: ' + identity['status'])
+    if TIKTOK_PRIVACY_LEVEL not in identity.get('privacy_level_options', []):
+        raise RuntimeError('TikTok requested privacy is unavailable for this destination')
+    receipt = {'sha256': digest, 'expected_handle': expected, 'privacy_level': TIKTOK_PRIVACY_LEVEL,
+               'status': 'INIT_RESERVED', 'publish_id': None}
+    receipt_path.write_text(json.dumps(receipt), encoding='utf-8')
     size = os.path.getsize(video_path)
     init_body = {
         "post_info": {
@@ -246,8 +276,10 @@ def publish_tiktok(video_path, meta):
     data = r.json().get("data", {})
     upload_url = data.get("upload_url")
     publish_id = data.get("publish_id")
-    if not upload_url:
-        raise RuntimeError(f"틱톡 init 실패: {r.text[:500]}")
+    if not upload_url or not publish_id:
+        raise RuntimeError('TikTok init did not return upload URL and publish ID; reconcile before retry')
+    receipt.update(publish_id=publish_id, status='INITIALIZED')
+    receipt_path.write_text(json.dumps(receipt), encoding='utf-8')
 
     with open(video_path, "rb") as f:
         video_bytes = f.read()
@@ -259,8 +291,8 @@ def publish_tiktok(video_path, meta):
     )
     up.raise_for_status()
 
-    note = "" if TIKTOK_PRIVACY_LEVEL == "PUBLIC_TO_EVERYONE" else " (앱 미감사 상태 — 본인 계정 비공개 초안으로만 올라감)"
-    return {"ok": True, "publish_id": publish_id, "note": note.strip()}
+    from scripts.tiktok_post_status import fetch_status
+    return fetch_status(TIKTOK_ACCESS_TOKEN, publish_id, TIKTOK_PRIVACY_LEVEL)
 
 
 # ════════════════════════════════════════════════════════════
