@@ -227,10 +227,71 @@ def failed_runs(since: dt.datetime):
             check=True, capture_output=True, text=True, timeout=60,
         ).stdout
         data = json.loads(out)
-        names = collections.Counter(r["name"] for r in data.get("workflow_runs", []))
-        return {"count": data.get("total_count", 0), "top": names.most_common(5)}
+        runs = data.get("workflow_runs", [])
+        names = collections.Counter(r["name"] for r in runs)
+        latest = {}
+        for r in runs:
+            latest.setdefault(r["name"], r["id"])
+        return {"count": data.get("total_count", 0), "top": names.most_common(5), "latest": latest}
     except Exception as exc:
         return {"count": None, "top": [], "error": str(exc)[:120]}
+
+
+def first_error(run_id) -> str | None:
+    """실패 실행 로그에서 원인 한 줄(Error/Exception)을 뽑는다."""
+    try:
+        jobs = json.loads(subprocess.run(["gh", "api", f"repos/{REPO_SLUG}/actions/runs/{run_id}/jobs"],
+                                         check=True, capture_output=True, text=True, timeout=60).stdout)
+        for j in jobs.get("jobs", []):
+            if j.get("conclusion") != "failure":
+                continue
+            log = subprocess.run(["gh", "api", f"repos/{REPO_SLUG}/actions/jobs/{j['id']}/logs"],
+                                 capture_output=True, text=True, timeout=60).stdout
+            for line in log.splitlines():
+                body = line.split("Z ", 1)[-1].strip()
+                if any(k in body for k in ("Error:", "Error ", "Exception", "error:")) and not body.startswith("##[error]Process completed"):
+                    return body[:160]
+    except Exception:
+        return None
+    return None
+
+
+def proposals(ad, yt, wp, fr, exp, bs_miss, wp_miss):
+    """전날 수치로 '돈 버는 제안'을 만든다. (영향 큰 순)"""
+    out = []
+    # A. 발행을 막는 반복 실패 (글이 안 나가면 조회수·수익 모두 0)
+    if fr.get("top") and fr["top"][0][1] >= 10:
+        name, cnt = fr["top"][0]
+        err = first_error(fr.get("latest", {}).get(name))
+        out.append(f"[발행 복구] '{name}' {cnt}회 실패" + (f" (원인: {err})" if err else "")
+                   + (f". 고치면 어제 못 나간 Blogspot {len(bs_miss)}곳 발행이 다시 돌 수 있습니다." if "blog" in name.lower()
+                      else f". 고치면 어제 못 나간 WP {len(wp_miss)}곳 발행이 다시 돌 수 있습니다." if "WP" in name
+                      else ". 원인 수정을 제안합니다."))
+    # B. 방문자는 많은데 애드센스 수익이 0인 사이트
+    earning = {d for d, _, v, _ in ad["rows"] if v and v > 0}
+    zero = [(d, v) for d, v, _, _ in wp["rows"] if d not in earning][:3]
+    if zero:
+        out.append("[광고 수익 0] 방문 많은데 수익 없는 사이트: " + ", ".join(f"{d} {v:,}명" for d, v in zero)
+                   + ". 애드센스 사이트 승인·광고 게재 상태 확인을 제안합니다(현재 수익 기록 사이트: " + (", ".join(sorted(earning)) or "없음") + ").")
+    # C. 유튜브 급성장 채널 → 같은 형식 증산
+    if yt["rows"] and (yt["rows"][0][1] or 0) >= 300:
+        nm, dv, v, s, _ = yt["rows"][0]
+        out.append(f"[유튜브 증산] {nm} 하루 +{dv:,}회로 가장 빠릅니다. 같은 형식 영상을 하루 1개 더 올리는 것을 제안합니다.")
+    # D. 1,000명 이상 채널 수익 미연결
+    big = [r for r in yt["rows"] if isinstance(r[3], int) and r[3] >= YPP_SUBS]
+    if big:
+        out.append(f"[유튜브 수익] {big[0][0]} 구독 {big[0][3]:,}명. 수익화(YPP) 상태 확인과 수익 조회 권한 연결이 필요합니다.")
+    # E. 방문자 급감 사이트
+    drops = sorted(((d, v, p) for d, v, p, _ in wp["rows"] if isinstance(p, int) and p - v >= 300 and v < p * 0.7),
+                   key=lambda r: r[1] - r[2])[:2]
+    if drops:
+        out.append("[방문 급감] " + ", ".join(f"{d} {p:,}→{v:,}" for d, v, p in drops)
+                   + ". 상위 글 검색 노출(GSC)과 최근 발행 중단 여부 점검을 제안합니다.")
+    # F. 만료 도메인
+    gone = [d for d, _, left, _ in exp if left < 0]
+    if gone:
+        out.append(f"[도메인] 만료 {len(gone)}개({', '.join(gone)}). 갱신할지 정리할지 결정이 필요합니다. 갱신은 비용이 들어 승인 필요.")
+    return out
 
 
 # ---------------------------------------------------------------- formatting
@@ -248,7 +309,7 @@ def usd(v):
     return f"-${abs(v):,.2f}" if v < 0 else f"${v:,.2f}"
 
 
-def build(repo: str, ref: str, report_date: dt.date):
+def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None):
     now = dt.datetime.now(dt.timezone.utc)
     yday = (report_date - dt.timedelta(days=1)).isoformat()
     ad = adsense(repo, ref, now)
@@ -286,6 +347,10 @@ def build(repo: str, ref: str, report_date: dt.date):
         if a is not None and a > 30:
             todo.append(f"[집계] {label} 데이터가 {int(a)}시간 전 값")
 
+    props = proposals(ad, yt, wp, fr, exp, bs_miss, wp_miss)[:3]
+    acts = (actions or {}).get("done") or []
+    act_skips = (actions or {}).get("skipped") or []
+
     # ---- 카톡 (200자)
     md = f"{report_date.month}/{report_date.day}"
     if ad["yesterday"] is not None:
@@ -299,8 +364,10 @@ def build(repo: str, ref: str, report_date: dt.date):
         yt_line,
         f"WP 방문 {n(wp['total'])}·발행 {len(wp_ok)}/{wp_n}",
         f"블로그스팟 PV {sg(bs['delta']) or '확인불가'}·발행 {len(bs_ok)}/{bs_n}",
-        f"챙길 것 {len(todo)}건 → 메일·대시보드",
+        f"💡제안 {len(props)}·이미 한 일 {len(acts)}·챙길 것 {len(todo)} → 메일",
     ])
+    if props:
+        kakao += "\n1순위: " + props[0].split("]", 1)[0].lstrip("[")
     if len(kakao) > 200:
         kakao = kakao[:199] + "…"
 
@@ -316,18 +383,22 @@ def build(repo: str, ref: str, report_date: dt.date):
         T.append(f"  · {d}: 어제 {usd(y) if y is not None else '-'} / 올해 {usd(v)}")
     T.append(f"- 유튜브 수익: 아직 연결 안 됨(YouTube Analytics 수익 권한 필요). 구독 {YPP_SUBS:,}명 이상 채널: "
              + (", ".join(f"{r[0]} {r[3]:,}명" for r in yt["rows"] if isinstance(r[3], int) and r[3] >= YPP_SUBS) or "없음"))
-    T += ["", "■ 2. 총장이 챙길 것"] + ([f"- {t}" for t in todo] or ["- 없음"])
-    T += ["", f"■ 3. WordPress 방문자 ({vd} 하루, 많은 순)"]
+    T += ["", "■ 2. 오늘의 돈 버는 제안 (비서실장)"] + ([f"{i}. {p}" for i, p in enumerate(props[:3], 1)] or ["- 없음"])
+    T += ["", "■ 3. 이미 한 일 (승인 없이 가능한 안전한 조치)"] + ([f"- {x}" for x in acts] or ["- 없음"])
+    if act_skips:
+        T += [f"  (건너뜀: {'; '.join(act_skips[:5])})"]
+    T += ["", "■ 4. 총장이 챙길 것"] + ([f"- {t}" for t in todo] or ["- 없음"])
+    T += ["", f"■ 5. WordPress 방문자 ({vd} 하루, 많은 순)"]
     T += [f"  {i}. {d} {v:,} ({sg(v - p) if isinstance(p, int) else '-'})" for i, (d, v, p, _) in enumerate(wp["rows"][:15], 1)]
     T += [f"  합계 {n(wp['total'])} (전날 {n(wp['prev_total'])})"]
-    T += ["", "■ 4. Blogspot 하루 페이지뷰 증가 (많은 순, 공개 위젯 추정치)"]
+    T += ["", "■ 6. Blogspot 하루 페이지뷰 증가 (많은 순, 공개 위젯 추정치)"]
     T += [f"  {i}. {t} {sg(d) or '-'} (누적 {v:,})" for i, (t, d, v) in enumerate(bs["rows"][:15], 1)]
-    T += ["", "■ 5. 유튜브 채널 하루 조회 증가 (많은 순)"]
+    T += ["", "■ 7. 유튜브 채널 하루 조회 증가 (많은 순)"]
     T += [f"  {i}. {nm} {sg(d) or '-'} (누적 {v:,}, 구독 {n(s)})" for i, (nm, d, v, s, _) in enumerate(yt["rows"][:15], 1)]
-    T += ["", "■ 6. 어제 발행 미완료",
+    T += ["", "■ 8. 어제 발행 미완료",
           "- WP: " + (", ".join(f"{k}({s})" for k, s in wp_miss) or "없음"),
           "- Blogspot: " + (", ".join(f"{k}({s})" for k, s in bs_miss) or "없음"),
-          "", "■ 7. 자동화 실패 (최근 24시간, 많은 순)"]
+          "", "■ 9. 자동화 실패 (최근 24시간, 많은 순)"]
     T += [f"  · {nm} {c}건" for nm, c in fr["top"]] or ["  · 없음"]
     T += ["", "※ GitHub에 커밋된 자동 수집 기록 기준. VERIFIED_COMPLETE 아님. 애드센스는 예상 수익(USD)."]
     text = "\n".join(T)
@@ -353,7 +424,7 @@ body{{font-family:'Noto Sans KR',system-ui,sans-serif;margin:0;background:#f6f7f
 main{{max-width:880px;margin:0 auto;padding:20px}} h1{{font-size:22px;margin:0 0 4px}} h2{{font-size:17px;margin:28px 0 8px;border-left:4px solid #2563EB;padding-left:8px}}
 .meta{{color:#6b7280;font-size:13px}} .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}}
 .kpi{{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px}} .kpi .l{{font-size:12px;color:#6b7280}} .kpi .v{{font-size:22px;font-weight:700}} .kpi .s{{font-size:12px;color:#6b7280}}
-.money .v{{color:#047857}} ul.todo{{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 12px 12px 30px;margin:0}}
+.money .v{{color:#047857}} ul.todo,ol.todo{{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 12px 12px 30px;margin:0}}
 table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;font-size:14px}} th,td{{padding:6px 10px;border-bottom:1px solid #f0f1f3;text-align:left}} th{{background:#f3f4f6;font-weight:600}}
 .note{{font-size:12px;color:#6b7280;margin-top:24px}}
 </style></head><body><main>
@@ -367,6 +438,8 @@ table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e
 {kpi('어제 발행', f"{len(wp_ok) + len(bs_ok)}/{wp_n + bs_n}", f"WP {len(wp_ok)}/{wp_n} · BS {len(bs_ok)}/{bs_n}")}
 {kpi('자동화 실패 24h', n(fr['count']))}
 </div>
+<h2>💡 오늘의 돈 버는 제안</h2><ol class=todo style="background:#ecfdf5;border-color:#a7f3d0">{''.join(f'<li>{html.escape(p)}</li>' for p in props[:3]) or '<li>없음</li>'}</ol>
+<h2>이미 한 일</h2><ul class=todo style="background:#eff6ff;border-color:#bfdbfe">{''.join(f'<li>{html.escape(x)}</li>' for x in acts) or '<li>없음</li>'}</ul>
 <h2>총장이 챙길 것</h2><ul class=todo>{''.join(f'<li>{html.escape(t)}</li>' for t in todo) or '<li>없음</li>'}</ul>
 <h2>💰 애드센스 사이트별 (어제 많은 순)</h2>
 {table(['사이트', '어제', '올해 누적', '누적 하루 변화'], [(d, usd(y) if y is not None else '-', usd(v), usd(dd) if dd is not None else '-') for d, y, v, dd in ad['rows']])}
@@ -387,7 +460,7 @@ table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e
 <p class=note>GitHub에 커밋된 자동 수집 기록 기준이며 VERIFIED_COMPLETE가 아닙니다. 애드센스는 예상 수익(USD), 블로그스팟 PV는 공개 위젯 추정치입니다.</p>
 </main></body></html>"""
 
-    subject = f"[런던 아침보고] {report_date.isoformat()} 💰{money_main} · 챙길 것 {len(todo)}건"
+    subject = f"[런던 아침보고] {report_date.isoformat()} 💰{money_main} · 제안 {len(props[:3])}건 · 챙길 것 {len(todo)}건"
     return {"kakao": kakao, "email_subject": subject, "email_body": text, "html": H}
 
 
@@ -398,11 +471,19 @@ def main():
     ap.add_argument("--date")
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--html-out", help="대시보드 HTML을 이 경로에도 저장")
+    ap.add_argument("--actions", help="morning_actions.py 출력 JSON 경로 (이미 한 일)")
     a = ap.parse_args()
     report_date = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
     if not a.no_fetch:
         ensure_history(a.repo)
-    out = build(a.repo, a.ref, report_date)
+    actions = None
+    if a.actions:
+        try:
+            with open(a.actions, encoding="utf-8") as f:
+                actions = json.load(f)
+        except Exception as exc:
+            actions = {"done": [], "skipped": [f"조치 기록 읽기 실패: {exc}"]}
+    out = build(a.repo, a.ref, report_date, actions)
     if a.html_out:
         with open(a.html_out, "w", encoding="utf-8") as f:
             f.write(out["html"])

@@ -16,3 +16,8 @@
 - 사이트·블로그·채널별 숫자는 모두 많은 순 정렬. "총장이 챙길 것" 목록: 접속 불가 사이트, 만료 도메인, 미발행, 자동화 실패, 오래된 수집값.
 - 2026-12-06 확인: theseouljournal.com, ki-korea.com, sis-korea.com, ksa-korea.org 만료일 경과(domain_billing_snapshot) + DNS 조회 실패. jobkorea365.com SSL 오류.
 - 아침 실행 시 수집 워크플로(daily-google-metrics-snapshot, daily-site-traffic, blogger-total-pageviews-sync)를 먼저 수동 실행해 최신값 확보(정기 cron은 5시간 이상 늦게 도는 날이 있음).
+
+## 비서실장 선제 제안·조치 (2026-12-06 06:00 KST 총장 지시: "시키기 전에 돈 버는 제안, 선제적·공격적 action, 카톡·이메일로")
+- `scripts/morning_report.py`에 "오늘의 돈 버는 제안"(최대 3개, 영향 큰 순)과 "이미 한 일" 섹션 추가. 제안 규칙: 반복 실패로 막힌 발행(로그 원인 1줄 첨부) → 방문 많고 애드센스 0인 사이트 → 유튜브 급성장 채널 증산 → 1천 구독 채널 수익 연결 → 방문 급감 → 만료 도메인.
+- `scripts/morning_actions.py`: 승인 없이 하는 안전 조치. 최근 24h 실패한 WP 단일 발행(daily-network-publish.yml) 실패 job 1회 재실행, 첫 시도만, 최대 5건, 그 사이트 영수증이 이미 PUBLISHED면 건너뜀. 제목·SEO 수정, 외부 게시, 계정 작업, 비용 발생 작업은 제안만.
+- 발견·수정: blogger-single-publish.yml이 `pip install requests`만 해서 2026-12-05 `ModuleNotFoundError: bs4`로 37회 실패(Blogspot 21곳 미발행). blogger-single-publish / publish-blogger-33-now / blogger-33-daily-github에 beautifulsoup4·pillow 추가. 깨끗한 venv에서 bs4 없이 import 실패, 설치 시 import 성공 확인. main 병합 후 효과.
