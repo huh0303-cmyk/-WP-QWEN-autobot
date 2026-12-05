@@ -1755,3 +1755,10 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## all-platform-publishing-recovery-20261205
 - Owner requests all WordPress/Blogger/YouTube/TikTok/Instagram/Threads/Facebook publishing repaired. Current default identity london-web-publisher; verified Pages and scheduled engine remain in -WP-QWEN-autobot. Evidence, exact failures, run IDs and next steps: docs/PUBLISHING_RECOVERY_2026-12-05.md. No publication success inferred from workflow dispatch or token checks.
 
+
+## all-platform-publishing-recovery-20261205 checkpoint
+- Verified default identity london-web-publisher; actual control Pages and scheduled engine remain -WP-QWEN-autobot. Web PR2 and engine PR343/344/345 merged. Node6, focused scheduler60 and Meta23 overlapping suites pass.
+- Independently verified accepted new public posts: WordPress7, Blogger12, Threads3. Existing TikTok TOPIK09:33 publication confirmed through Metricool; not republished. Rejected JobInKorea1716 backed up/held draft; its proper retry published. No new YouTube public upload claimed.
+- Meta auth run47471065608 still has Instagram/Facebook rejected credentials and partial Threads auth; repaired control-status save succeeded and current public dashboard JSON was fetched back. Chrome Meta login form requires owner authentication. YouTube run47470720145 remains in progress; next agent must inspect final receipt before claiming production success. Insurance Gemini429/SEO69 and jobkorea365 connectivity remain unresolved.
+- Canonical report/evidence: docs/PUBLISHING_RECOVERY_2026-12-05.md and docs/evidence/*recovery-2026-12-05.json. No credentials committed.
+

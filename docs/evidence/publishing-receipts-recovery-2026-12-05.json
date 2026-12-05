@@ -252,6 +252,19 @@
       "title_present": true,
       "host_match": true,
       "public_verified": true
+    },
+    {
+      "platform": "wordpress",
+      "site": "https://koreataxnlaw.com",
+      "url": "https://koreataxnlaw.com/korea-non-resident-property-tax-deduction-rules-for-foreign-asset-owners/",
+      "title": "Korea Non-Resident Property Tax Deduction Rules for Foreign Asset Owners",
+      "run_id": "47470109765",
+      "api_receipt_status": "✅ OK",
+      "http": 200,
+      "title_present": true,
+      "host_match": true,
+      "public_verified": true,
+      "checked_at_kst": "2026-12-05T12:04:55.016331+09:00"
     }
   ]
 }
