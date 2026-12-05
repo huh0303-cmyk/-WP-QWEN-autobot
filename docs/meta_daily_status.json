@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-05T12:04:05.476186+09:00",
-  "audit_run_id": "47471065608",
+  "recorded_at_kst": "2026-12-05T16:37:13.807567+09:00",
+  "audit_run_id": "47494893289",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -99,13 +99,13 @@
       "key": "chinese_sos",
       "handle": "chinese.sos1",
       "profile_url": "https://www.threads.com/@chinese.sos1",
-      "identity_status": "MISMATCH_OR_API_ERROR",
-      "identity_verified": false,
-      "http_status": 401,
+      "identity_status": "VERIFIED",
+      "identity_verified": true,
+      "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": null,
-      "last_public_url": null,
-      "receipt_status": "NO_PUBLIC_RECEIPT"
+      "last_published_at_kst": "2026-12-05T13:02:54.670978+09:00",
+      "last_public_url": "https://www.threads.com/@chinese.sos1/post/DgjYD3AG93_",
+      "receipt_status": "PUBLISHED"
     },
     {
       "platform": "instagram",
