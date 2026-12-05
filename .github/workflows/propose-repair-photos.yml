@@ -1,0 +1,26 @@
+name: Propose exact duplicate-photo replacements (free stock only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    environment: blogger
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests pillow beautifulsoup4 -q
+      - env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: python -u scripts/propose_unique_repair_photos.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repair-photo-proposals-${{ github.run_id }}
+          path: artifacts/repair-photo-proposals/
+          if-no-files-found: error
+          retention-days: 30
