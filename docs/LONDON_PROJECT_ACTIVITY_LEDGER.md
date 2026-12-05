@@ -1766,3 +1766,10 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 ## aside-login-routing-20261205
 - Owner assigns login to Aside; prior manual Chrome handoff replaced. Aside session eRjSwiWTJFPUYTZr errored before work with Google model403 service permission denial. No authenticated login or Antigravity instruction is claimed. Current assistant owns the performed URL/title/destination verification; independent comprehensive content-quality review remains unassigned. See docs/PUBLISHING_RECOVERY_2026-12-05.md for exact evidence, blocked state and next action.
 
+
+## publishing-continuity-and-quality-20261205
+- Owner requires work continue through tool failures. Actually attempted existing Antigravity Boss (not found), london-quality-support (command auto-denied; empty response), london-video (credits exhausted429). No accepted/running agent or completed independent QA claimed. Codex continues.
+- Aside model fallback also403, but direct Aside browser reaches the correct existing SEOUL TOPIK app and six-account Threads token generator; owner blank-Chrome-login instruction is superseded. Credential recovery remains in progress, no token values exposed.
+- Codex actual19-article content capture found12 ungrounded historical Blogger verification dates and a factually wrong Kworld2115 original-film upcoming-debut article. Public receipt success is separate from quality acceptance. Official Netflix June2025 premiere/streaming checked directly. Proposed exact backup/hold preserves post/content/media; execution receipt must follow.
+- Removed Blogger instruction to fabricate an As-of date; pre-publication structure gate rejects unsupported verification-date claims, including invented current dates, while preserving ordinary historical/publication dates.22 focused tests pass; compile/YAML/diff checks pass. Other visa/medical/tax claims and image suitability remain NEEDS_REVIEW, not approved.
+- Scheduler47470720145 still running; forensic47473276047 is read-only and confirms History today's row unclaimed at03:27Z. No overlapping upload dispatched. Detailed state: docs/PUBLISHING_RECOVERY_2026-12-05.md.
