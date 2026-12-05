@@ -22,6 +22,7 @@ CONTENT_SCOPE="politics"
 CANONICAL_SEOUL_JOURNAL_CHANNEL_ID="UChRUdHZlXSjftAqBtdDNEWA"
 THUMBNAIL_BENCHMARKS=ROOT/"config"/"seoul_journal_thumbnail_benchmarks.json"
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+COMMONS_UA={"User-Agent":"SeoulJournalEditorialBot/1.0 (https://control.korea365.org; contact@korea365.org)"}
 PRIORITY_FIGURES={
     "이재명":"Lee Jae-myung", "한동훈":"Han Dong-hoon", "김민석":"Kim Min-seok politician",
     "정청래":"Chung Chung-rae", "오세훈":"Oh Se-hoon", "추미애":"Choo Mi-ae",
@@ -57,11 +58,12 @@ def load_thumbnail_benchmark_contract():
     (OUT/"thumbnail-benchmark-receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding="utf-8")
     return receipt
 
-def get_with_retries(url, *, params=None, timeout=40, attempts=5):
+def get_with_retries(url, *, params=None, timeout=40, attempts=5, headers=None):
     last=None
+    req_headers=headers or UA
     for attempt in range(attempts):
         try:
-            response=requests.get(url,params=params,headers=UA,timeout=timeout)
+            response=requests.get(url,params=params,headers=req_headers,timeout=timeout)
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
@@ -752,7 +754,7 @@ def fetch_article_photos(url, lead_url, article_html, meta):
                     "action":"query","generator":"search","gsrsearch":query,"gsrnamespace":6,
                     "gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata|mime",
                     "iiurlwidth":1400,"format":"json",
-                },timeout=20)
+                },timeout=20,headers=COMMONS_UA)
                 pages=response.json().get("query",{}).get("pages",{})
             except Exception as exc:
                 log(f"Commons search skipped for {name}: {type(exc).__name__}")
@@ -777,7 +779,7 @@ def fetch_article_photos(url, lead_url, article_html, meta):
                 if not image_url:
                     continue
                 try:
-                    raw=get_with_retries(image_url,timeout=20,attempts=2).content
+                    raw=get_with_retries(image_url,timeout=20,attempts=2,headers=COMMONS_UA).content
                     im=Image.open(BytesIO(raw)).convert("RGB")
                     if min(im.size)<300:
                         continue

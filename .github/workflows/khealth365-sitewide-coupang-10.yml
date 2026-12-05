@@ -49,9 +49,10 @@ jobs:
           test "$CONFIRM_APPLY" = "APPLY-ALL" || { echo "Apply confirmation missing"; exit 1; }
       - name: Preview or apply ten product cards
         env:
-          MODE: ${{ inputs.mode || 'apply' }}
-          KHEALTH365_WP_USER: ${{ secrets.KHEALTH365_WP_USER }}
-          KHEALTH365_WP_APP_PASSWORD: ${{ secrets.KHEALTH365_WP_APP_PASSWORD }}
+          MODE: ${{ inputs.mode || 'preview' }}
+          KHEALTH365_WP_USER: ${{ secrets.KHEALTH365_WP_USER || 'huh0303@gmail.com' }}
+          KHEALTH365_WP_APP_PASSWORD: ${{ secrets.KHEALTH365COM || secrets.KHEALTH365_WP_APP_PASSWORD }}
+          KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
         run: |
           python scripts/khealth365_sitewide_coupang_10.py --mode "$MODE" --limit "${{ inputs.limit || '0' }}"
       - name: Upload execution report

@@ -46,10 +46,10 @@ def test_footer_replaces_own_marker_without_duplication(monkeypatch):
     assert updated.count(cp.END) == 1
     assert "<p>Article</p>" in updated
     assert updated.count("https://link.coupang.com/a/test") == 20
-    assert updated.index("Coupang Partners") < updated.index("OLIVE YOUNG") < updated.index("Trip.com")
-    assert "https://influencers.coupang.com/logo-black.png" in updated
-    assert "https://dist.oliveyoung.com/fo/fe126e9b35/resources/images/common/logo.svg" in updated
-    assert "https://commons.wikimedia.org/wiki/Special:FilePath/Trip.com_logo.svg" in updated
+    assert updated.index("Coupang company logo") < updated.index("OLIVE YOUNG") < updated.index("Trip.com")
+    assert cp.LOGOS["coupang_partners"] in updated
+    assert cp.LOGOS["olive_young_global"] in updated
+    assert cp.LOGOS["trip_com"] in updated
     assert updated.index(cp.HEADER_START) > updated.index("</p>")
     assert "24 hours" in updated
 

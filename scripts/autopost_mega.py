@@ -2362,7 +2362,11 @@ def estimate_seo_score(title, body, meta, tags, faq, images, keyword):
     blen=len(plain.replace(" ","").replace("\n",""))
     tl=title.lower()
     if kl in tl: score+=10
-    if 20<=len(title)<=65: score+=3
+    else:
+        kw_tokens=[t for t in re.findall(r"[a-z0-9가-힣]{3,}", kl) if t not in {"the","and","for","with","from","guide","korea","korean"}]
+        if kw_tokens and (sum(1 for t in kw_tokens if t in tl) / len(kw_tokens)) >= 0.5:
+            score+=7
+    if 20<=len(title)<=85: score+=3
     if any(c.isdigit() for c in title): score+=2
     if blen>=3000: score+=20
     elif blen>=2500: score+=17
