@@ -17,7 +17,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from history_tv_pipeline import save, validate_package, duration
+from history_tv_pipeline import save, validate_package, duration, duration_bounds, load_policy
 from automation_hub.youtube_registry import load_channels
 from automation_hub.youtube_private_check import authenticate
 
@@ -68,6 +68,9 @@ def verify_video(channel,vid,headers,privacy):
 
 
 def set_thumbnail(folder,vid,headers):
+    if load_policy().get('custom_thumbnail_upload',True) is False:
+        print('CUSTOM_THUMBNAIL_DEFERRED_BY_OWNER: local JPG retained; YouTube automatic thumbnail',flush=True)
+        return 'SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION'
     import requests
     with (folder/'thumbnail.jpg').open('rb') as f:
         r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',params={'videoId':vid,'uploadType':'media'},
@@ -84,6 +87,28 @@ def set_thumbnail(folder,vid,headers):
     return f'FAILED_HTTP_{r.status_code}:{reason}'
 
 
+def release_existing_video(channel,vid,headers):
+    """Change only a stored video's visibility after an explicit release dispatch."""
+    import requests
+    r=requests.get('https://www.googleapis.com/youtube/v3/videos',headers=headers,
+        params={'id':vid,'part':'snippet,status,processingDetails'},timeout=30)
+    r.raise_for_status();items=r.json().get('items',[])
+    if len(items)!=1 or items[0]['snippet']['channelId']!=channel.channel_id:
+        raise RuntimeError('RELEASE_VIDEO_IDENTITY_MISMATCH')
+    video=items[0];current=video['status']['privacyStatus']
+    if current not in {'private','public'}:raise RuntimeError('RELEASE_UNEXPECTED_VISIBILITY')
+    if video.get('processingDetails',{}).get('processingStatus')!='succeeded':
+        raise RuntimeError('RELEASE_PROCESSING_NOT_COMPLETE')
+    if current!='public':
+        writable={'privacyStatus','license','embeddable','publicStatsViewable','selfDeclaredMadeForKids','containsSyntheticMedia'}
+        status={k:v for k,v in video['status'].items() if k in writable}
+        status['privacyStatus']='public'
+        r=requests.put('https://www.googleapis.com/youtube/v3/videos',headers=headers,
+            params={'part':'status'},json={'id':vid,'status':status},timeout=45)
+        r.raise_for_status()
+    return verify_video(channel,vid,headers,'public')
+
+
 def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
     import requests
     previous=state['formats'].get(kind,{})
@@ -91,6 +116,8 @@ def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
         row=verify_video(channel,previous['video_id'],headers,privacy)
         state['formats'][kind]={**previous,**row,'status':'VERIFIED_PRIVATE' if privacy=='private' else 'VERIFIED_PUBLIC'}
         if previous.get('thumbnail_status')!='SET':
+            if str(previous.get('thumbnail_status','')).startswith('FAILED_'):
+                state['formats'][kind]['previous_thumbnail_error']=previous['thumbnail_status']
             state['formats'][kind]['thumbnail_status']=set_thumbnail(folder,previous['video_id'],headers)
         return state,store.write(state,sha)
     if previous:
@@ -144,7 +171,8 @@ def check_review(p,folder):
         if review.get('sha256',{}).get(name)!=actual:raise RuntimeError('WAITING_MATCHING_MEDIA_REVIEW: '+name)
     prod=json.loads((folder/'production.json').read_text())
     if not prod.get('source_rights_gate') or not prod.get('speech_verified'):raise RuntimeError('PRODUCTION_GATE_FAILED')
-    for kind,lo,hi in [('long',60,900),('short',30,60)]:
+    for kind in ('long','short'):
+        lo,hi=duration_bounds(kind)
         if not lo<=duration(folder/f'{kind}.mp4')<=hi:raise RuntimeError('DURATION_GATE_FAILED')
     return review
 
@@ -153,6 +181,7 @@ def main():
     a=argparse.ArgumentParser(); a.add_argument('--date',required=True)
     a.add_argument('--validate-only',action='store_true')
     a.add_argument('--existing-only',action='store_true',help='Verify/repair the two stored IDs; never upload a video')
+    a.add_argument('--release-existing-public',action='store_true',help='Explicit owner-authorized visibility update of both stored IDs; never upload a video')
     args=a.parse_args()
     p=json.loads((ROOT/'config/history_episodes'/f'{args.date}.json').read_text(encoding='utf-8'))
     validate_package(p,args.date)
@@ -161,21 +190,36 @@ def main():
     if args.validate_only:return
     channel=next(c for c in load_channels() if c.channel_key=='history')
     headers=authenticate(channel)
-    privacy='private' if p['review'].get('first_upload_private') else ('private' if os.getenv('YOUTUBE_PRIVATE_ONLY','1')=='1' else 'public')
+    privacy='public' if args.release_existing_public else ('private' if p['review'].get('first_upload_private') else ('private' if os.getenv('YOUTUBE_PRIVATE_ONLY','1')=='1' else 'public'))
     store=ReceiptStore(p['episode_id']); state,sha=store.read()
-    if args.existing_only and not all(state.get('formats',{}).get(kind,{}).get('video_id') for kind in ('long','short')):
+    if (args.existing_only or args.release_existing_public) and not all(state.get('formats',{}).get(kind,{}).get('video_id') for kind in ('long','short')):
         raise RuntimeError('EXISTING_ONLY_REQUIRES_BOTH_STORED_VIDEO_IDS')
     state.update(episode_id=p['episode_id'],episode_date=args.date,channel_id=channel.channel_id,
         actions_url=f'https://github.com/{store.repo}/actions/runs/{os.getenv("GITHUB_RUN_ID","")}',
         media_review=review)
+    if args.release_existing_public:
+        state['release_authorization']='Owner explicitly requested public release in current session, 2026-12-05 KST'
+        sha=store.write(state,sha)
+        for kind in ('long','short'):
+            state['formats'][kind].update(release_existing_video(channel,state['formats'][kind]['video_id'],headers))
+            sha=store.write(state,sha)
     for kind in ('long','short'):
         state,sha=upload_one(channel,folder,p,kind,headers,store,state,sha,privacy)
     save(folder/'upload-receipt.json',state)
     long=state['formats']['long']
     save(ROOT/'artifacts/youtube_curio_result.json',{**long,'artifact_url':long['studio_url'],
         'channel_key':'history','episode_id':p['episode_id'],'formats':state['formats']})
-    if any(r.get('thumbnail_status')!='SET' for r in state['formats'].values()):
+    accepted={'SET'}
+    if load_policy().get('custom_thumbnail_upload',True) is False:
+        accepted.add('SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION')
+    if any(r.get('thumbnail_status') not in accepted for r in state['formats'].values()):
         raise RuntimeError('VIDEOS_VERIFIED_THUMBNAIL_REQUIRES_ATTENTION')
+    from automation_hub.youtube_private_check import StatusStore
+    StatusStore().write('production','history',{'channel_key':'history','channel_id':channel.channel_id,
+        'display_name':channel.official_name or channel.display_name,'stage':'production_finished','status':'verified',
+        'checked_at':dt.datetime.now(dt.timezone.utc).isoformat(),'run_url':state['actions_url'],
+        'video_id':long['video_id'],'privacy_status':privacy,'verified_channel_id':channel.channel_id,
+        'formats':state['formats']})
 
 
 if __name__=='__main__':main()

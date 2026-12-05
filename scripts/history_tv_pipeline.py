@@ -46,6 +46,14 @@ def duration(path):
     return float(probe(path)['format']['duration'])
 
 
+def load_policy():
+    return json.loads((ROOT/'config/history_tv_policy.json').read_text(encoding='utf-8'))
+
+
+def duration_bounds(kind):
+    return load_policy()['longform_seconds' if kind=='long' else 'shorts_seconds']
+
+
 def norm(text):
     return re.findall(r"[a-z0-9]+", unicodedata.normalize('NFKD', text).casefold())
 
@@ -317,7 +325,7 @@ def render(p, rows, folder):
         final=folder/f'{kind}.mp4'
         run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',listing.name,
              '-c','copy','-movflags','+faststart',final.name],cwd=folder)
-        sec=duration(final); low,high=(60,900) if kind=='long' else (30,60)
+        sec=duration(final); low,high=duration_bounds(kind)
         if not low <= sec <= high:
             raise RuntimeError(f'{kind.upper()}_DURATION_REJECTED {sec:.3f} seconds')
         (folder/f'{kind}.srt').write_text('\n\n'.join(f'{i+1}\n{stamp(a)} --> {stamp(b)}\n{t}' for i,(a,b,t) in enumerate(all_caps))+'\n',encoding='utf-8')

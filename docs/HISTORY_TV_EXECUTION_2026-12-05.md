@@ -7,7 +7,7 @@ Task: `history-tv-20261205`. Execution owner: current Codex assistant.
 - Existing operational engine: `huh0303-cmyk/-WP-QWEN-autobot`, not a new repository.
 - History channel: `UCVBvZwodUF4s57KeNicxQ3w`; existing `HISTORY_TODAY_TIMES` OAuth profile.
 - Other channel settings, existing account tokens, unrelated local edits and cost settings preserved.
-- Explicit current authorization: English 1–15 minute longform plus Shorts, Qwen first, thumbnail/captions, randomized daily including weekends, first actual episode private.
+- Explicit current authorization: English longform (latest owner limit:50–840seconds) plus Shorts, Qwen first, thumbnail/captions, randomized daily including weekends, first actual episode private.
 
 ## Evidence before production
 
@@ -19,7 +19,7 @@ Task: `history-tv-20261205`. Execution owner: current Codex assistant.
 
 ## Implementation and checks
 
-- Dated factual/rights packages; source-change gate; measured 60–900s longform/30–60s portrait Short; ASR word checks and timed English captions; standalone SRT; thumbnail.
+- Dated factual/rights packages; source-change gate; measured50–840s longform/30–60s portrait Short; ASR word checks and timed English captions; standalone SRT; thumbnail.
 - Review binds the rendered package and five media hashes. Upload reservation precedes external POST; accepted ID is saved before thumbnail/readback; uncertain state blocks reupload. Existing IDs are reconciled with required privacy and exact channel. Thumbnail can be retried without uploading the video again.
 - Existing randomized daily calendar includes all seven days; remove duplicate fixed09:23 trigger. Select a due channel before installing History-only CPU speech tools. Missing reviewed History package is isolated so healthy channels can continue.
 - Local targeted checks:62 passed,2 Linux-only worker checks skipped on Windows; subsequent private-reconciliation check added and14 History-specific checks pass. Both workflow YAML, compilation and diff checks pass.
@@ -27,11 +27,15 @@ Task: `history-tv-20261205`. Execution owner: current Codex assistant.
 
 ## Actual production status
 
-- Render run [47508690665](https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47508690665) dispatched on the isolated feature branch. CPU speech/model installation in progress at this checkpoint.
-- No new actual episode video ID or upload success claimed yet. Existing four-second private technical diagnostics are not a completed editorial episode.
+- PR351 merged at9c7df5ae; PR353 merged at5c1c3f74. Main worker CI47513305152 and free-TTS47513305285 succeeded.
+- Render47508690665 and corrected rerender47511432461 SUCCESS. Long124.553s, Short41.974s; all9 speech checks pass. Actual frames/thumbnail and corrected caption clearance reviewed. Audio analysis and canonical-source caption reconciliation completed; no human-listening claim.
+- First paired PRIVATE upload47512190659 accepted both actual videos. Long [Hw7WzoIArmY](https://www.youtube.com/watch?v=Hw7WzoIArmY) PT2M5S; Short [vMKLsrH0EoY](https://www.youtube.com/watch?v=vMKLsrH0EoY) PT42S. Both authenticated exact-channel/processing-success/private readbacks verified. No duplicate upload.
+- Upload and existing-only repair47512729610 were red solely because thumbnails/set returned403 forbidden: authenticated user lacks permission to set custom video thumbnails. Actual Studio feature screen requires phone verification. No verification request/SMS submitted.
+- Owner now explicitly defers phone verification, sets regular videos50seconds–14minutes, accepts automatic YouTube thumbnail, then explicitly requests PUBLIC release of both actual HISTORY videos. Standalone reviewed JPG remains archived; old403 receipt remains recorded separately. New explicit release_existing stage changes only stored IDs' status, preserves writable status settings, verifies exact identity and final privacy; it cannot upload another video. Public release run/readback remains pending at this checkpoint.
+- Official length rule checked: https://support.google.com/youtube/answer/71673 : default upload up to15minutes; verification for longer videos.50seconds does not have to be extended to one minute for a landscape regular video.
 
 ## Known limitations
 
 - Installed Pinokio started successfully, but its version lacks the `/pinokio/path/pterm` route (404); configured-home/PATH executable checks also found no pterm. Do not claim working launcher automation or update/install without authorization. This run uses the same official Qwen model on the GitHub CPU runner; does not depend on keeping the PC open.
 - A reviewed package currently exists only for December5. Later daily slots stop with `WAITING_REVIEWED_PACKAGE` until sourced scripts/assets are available. Year-round autonomous research/factual approval is not complete.
-- Actual audio/frame review and authenticated private upload must be appended before reporting first-episode completion.
+- Public release and current final Actions result must be appended before reporting public completion. Future reviewed packages remain outstanding.
