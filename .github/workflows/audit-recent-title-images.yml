@@ -1,0 +1,30 @@
+name: Recent title and editorial photo audit (14 days, read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: recent-title-image-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    environment: blogger
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests pillow beautifulsoup4 -q
+      - env:
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python -u scripts/audit_recent_title_images.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recent-title-image-audit-${{ github.run_id }}
+          path: artifacts/recent-title-image-audit-20261205.json
+          if-no-files-found: error
+          retention-days: 30
