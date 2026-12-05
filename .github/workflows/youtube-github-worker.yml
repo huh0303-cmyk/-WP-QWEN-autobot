@@ -33,7 +33,7 @@ on:
         description: History only — render first; publish requires the reviewed render run
         type: choice
         default: render
-        options: [render, publish_prepared]
+        options: [render, rerender, publish_prepared]
       history_render_run:
         description: Successful History render run ID (publish_prepared only)
         type: string
@@ -152,7 +152,7 @@ jobs:
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
           fi
       - name: Cache free History speech models
-        if: ${{ inputs.channel == 'history' && inputs.history_stage != 'publish_prepared' }}
+        if: ${{ inputs.channel == 'history' && inputs.history_stage == 'render' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -160,13 +160,13 @@ jobs:
             ~/.cache/whisper
           key: history-qwen-06b-whisper-tiny-v1
       - name: Install History CPU speech dependencies
-        if: ${{ inputs.channel == 'history' && inputs.history_stage != 'publish_prepared' }}
+        if: ${{ inputs.channel == 'history' && inputs.history_stage == 'render' }}
         run: |
           python -m pip install torch==2.7.0 torchaudio==2.7.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install qwen-tts==0.1.1 transformers==4.57.3 openai-whisper beautifulsoup4 soundfile num2words
           sudo apt-get install -y -qq sox libsox-fmt-all
       - name: Download reviewed History render
-        if: ${{ inputs.channel == 'history' && inputs.history_stage == 'publish_prepared' }}
+        if: ${{ inputs.channel == 'history' && inputs.history_stage != 'render' }}
         uses: actions/download-artifact@v4
         with:
           name: history-tv-render-${{ inputs.history_render_run }}
@@ -256,7 +256,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          if [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" != "publish_prepared" ]]; then
+          if [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" == "rerender" ]]; then
+            python scripts/history_tv_pipeline.py --render-only
+          elif [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" != "publish_prepared" ]]; then
             python scripts/history_tv_pipeline.py
           else
             python scripts/youtube_github_worker.py --enqueue-channel "$CHANNEL"
