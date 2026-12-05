@@ -1600,7 +1600,9 @@ def fetch_recent_wp_titles(site_url, wp_pass, count=None):
         while True:
             r = requests.get(f"{site_url}/wp-json/wp/v2/posts", auth=(WP_USER, wp_pass),
                              params={"per_page": 100, "page": page, "orderby":"date","order":"desc",
-                                     "_fields":"title,content","status":"publish"}, timeout=15)
+                                     # 2026-12-06: 주간 예약 큐(future/pending)에 쌓인 글끼리도
+                                     # 제목 중복을 막는다. 공개 전 글은 인증 REST로만 읽힌다.
+                                     "_fields":"title,content","status":"publish,future,pending"}, timeout=15)
             if r.status_code != 200: break
             batch = r.json()
             if not isinstance(batch, list) or not batch: break
@@ -3337,6 +3339,12 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
         except ValueError:
             pass
 
+    # 2026-12-06 총장: 주간 큐 "검수대기" 모드. 승인된 발행 건이라도 WP_REVIEW_HOLD=pending이면
+    # status=pending(검토 대기)으로만 저장한다. 예약 시각(위에서 계산)이 있으면 date를 함께 넣어
+    # 총장이 WP 관리자에서 [발행]을 누르면 그 시각으로 예약된다. 공개 전환은 사람만 한다.
+    if os.getenv("WP_REVIEW_HOLD", "").strip().lower() == "pending" and post_status in {"publish", "future"}:
+        post_status = "pending"
+
     data={"title":title,"content":final,"status":post_status,"excerpt":opening(body_html),
           # 즉시발행은 WordPress가 현재 로컬/GMT 시각을 그대로 쓰도록 date를 보내지 않는다.
           # 예약발행(post_status=="future")일 때만 위에서 계산한 미래 시각을 명시적으로 채운다.
@@ -3399,6 +3407,12 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
                 return {"ok":True,"post_id":pid,"url":purl,"status":"draft","title":title,
                         "author":reporter["name"],"category":cat_name,
                         "verification":{"ok":True,"mode":"draft_review"}}
+            if post_status == "pending":
+                # 검수대기: 공개 페이지가 없는 게 정상. 총장 승인 전 공개 검증·IndexNow 금지.
+                return {"ok":True,"post_id":pid,"url":purl,"status":"pending","title":title,
+                        "author":reporter["name"],"category":cat_name,
+                        "scheduled_at":scheduled_date_str,
+                        "verification":{"ok":True,"mode":"pending_review"}}
             if post_status == "future":
                 # 예약 발행: 지정 시각까지 공개 페이지가 존재하지 않는 게 정상이므로
                 # verify_publication(공개 접근 확인)은 건너뛰고 예약 성공만 보고한다.
@@ -4004,7 +4018,10 @@ def process_one(site, keyword):
         title = result.get("title", title)
         is_draft = result.get("status") == "draft"
         is_scheduled = result.get("status") == "future"
-        outcome = "초안 생성" if is_draft else ("예약 발행 (" + str(result.get("scheduled_at", "")) + ")" if is_scheduled else "공개 발행")
+        is_pending = result.get("status") == "pending"
+        outcome = ("초안 생성" if is_draft else
+                   "예약 발행 (" + str(result.get("scheduled_at", "")) + ")" if is_scheduled else
+                   "검수대기 (" + str(result.get("scheduled_at", "")) + ")" if is_pending else "공개 발행")
         log_status = "✅ DRAFT" if is_draft else "✅ OK"
         print(f"  ✅ {outcome}: {result.get('url','')} | {result.get('author','')} | {result.get('category','')}")
         log(url,theme,keyword,title,result.get("url",""),score,len(images),log_status,author=result.get("author",""),category=result.get("category",""))
