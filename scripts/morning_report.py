@@ -207,6 +207,12 @@ def receipts(repo: str, ref: str, day: str):
     return split("wp_"), split("blogger_")
 
 
+def wp_qc(repo: str, ref: str):
+    """WordPress 큐·QC 요약 (PR #364가 매일 06:23 KST 커밋). 파일 없으면 None."""
+    d = show_json(repo, ref, "data/wp_qc/morning_summary.json")
+    return d if isinstance(d, dict) else None
+
+
 def domains_expiring(repo: str, ref: str, today: dt.date, within_days: int = 60):
     data = show_json(repo, ref, "data/domain_billing_snapshot.json") or {}
     rows = []
@@ -318,6 +324,7 @@ def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None
     bs = blogspot(repo, ref, now)
     (wp_n, wp_ok, wp_miss), (bs_n, bs_ok, bs_miss) = receipts(repo, ref, yday)
     exp = domains_expiring(repo, ref, report_date)
+    qc = wp_qc(repo, ref)
     fr = failed_runs(now - dt.timedelta(hours=24))
 
     # ---- 총장이 챙길 것 (중요도 순)
@@ -333,6 +340,8 @@ def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None
         todo.append(f"[수익] 유튜브 수익 미연결: {', '.join(big)} (구독 {YPP_SUBS:,}명 이상). 수익 조회 권한 연결 필요")
     if ad["yesterday"] == 0:
         todo.append("[수익] 애드센스 어제 수익 $0. 광고 노출 상태 확인")
+    if qc and (qc.get("qc") or {}).get("needs_owner"):
+        todo.append(f"[WP 검수] 총장 확인 필요 {qc['qc']['needs_owner']}건 → {qc.get('dashboard_url', '')}")
     if wp_miss:
         todo.append(f"[발행] WordPress 어제 미완료 {len(wp_miss)}/{wp_n}곳")
     if bs_miss:
@@ -366,6 +375,9 @@ def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None
         f"블로그스팟 PV {sg(bs['delta']) or '확인불가'}·발행 {len(bs_ok)}/{bs_n}",
         f"💡제안 {len(props)}·이미 한 일 {len(acts)}·챙길 것 {len(todo)} → 메일",
     ])
+    qc_lines = [str(x) for x in (qc or {}).get("lines") or []]
+    if qc_lines and len(kakao) + len(qc_lines[0]) + 1 <= 185:
+        kakao += "\n" + qc_lines[0]
     if props:
         kakao += "\n1순위: " + props[0].split("]", 1)[0].lstrip("[")
     if len(kakao) > 200:
@@ -387,6 +399,13 @@ def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None
     T += ["", "■ 3. 이미 한 일 (승인 없이 가능한 안전한 조치)"] + ([f"- {x}" for x in acts] or ["- 없음"])
     if act_skips:
         T += [f"  (건너뜀: {'; '.join(act_skips[:5])})"]
+    if qc:
+        q, qq = qc.get("queue") or {}, qc.get("qc") or {}
+        T += ["", "■ WordPress 큐·QC"] + [f"- {x}" for x in qc_lines]
+        T += [f"- 큐 {q.get('filled_slots', '?')}/{q.get('target_slots', '?')} · 평균 QC {qq.get('avg_qc_score', '?')} · 자동수정 {qq.get('auto_fixed', 0)} · 보류 {qq.get('held', 0)} · 총장 확인 {qq.get('needs_owner', 0)}"]
+        T += [f"  · {i.get('site_id')}: {i.get('title')} → {i.get('action')} {i.get('edit_url', '')}" for i in (qc.get("owner_items") or [])[:10]]
+        if qc.get("dashboard_url"):
+            T += [f"- 검수 화면: {qc['dashboard_url']} (수집 {qc.get('generated_at_kst')})"]
     T += ["", "■ 4. 총장이 챙길 것"] + ([f"- {t}" for t in todo] or ["- 없음"])
     T += ["", f"■ 5. WordPress 방문자 ({vd} 하루, 많은 순)"]
     T += [f"  {i}. {d} {v:,} ({sg(v - p) if isinstance(p, int) else '-'})" for i, (d, v, p, _) in enumerate(wp["rows"][:15], 1)]
@@ -418,6 +437,14 @@ def build(repo: str, ref: str, report_date: dt.date, actions: dict | None = None
     else:
         money_main, money_label = usd(ad["ytd_delta"]), "💰 애드센스 하루 변화(누적 차이)"
     gen = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    qc_html = ""
+    if qc:
+        items = "".join(f"<li>{html.escape(x)}</li>" for x in qc_lines)
+        owner = table(["사이트", "글", "할 일"], [(i.get("site_id", ""), i.get("title", ""), i.get("action", "")) for i in (qc.get("owner_items") or [])[:10]])
+        link = html.escape(str(qc.get("dashboard_url") or ""))
+        qc_html = (f"<h2>WordPress 큐·QC</h2><ul class=todo style=\"background:#f5f3ff;border-color:#ddd6fe\">{items or '<li>요약 없음</li>'}</ul>"
+                   + (owner if qc.get("owner_items") else "")
+                   + (f"<div class=meta><a href=\"{link}\">검수 화면 열기</a> · 수집 {html.escape(str(qc.get('generated_at_kst')))}</div>" if link else ""))
     H = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>총장 아침 대시보드</title><style>
 body{{font-family:'Noto Sans KR',system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1f2937;font-size:15px;line-height:1.6}}
@@ -440,6 +467,7 @@ table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e
 </div>
 <h2>💡 오늘의 돈 버는 제안</h2><ol class=todo style="background:#ecfdf5;border-color:#a7f3d0">{''.join(f'<li>{html.escape(p)}</li>' for p in props[:3]) or '<li>없음</li>'}</ol>
 <h2>이미 한 일</h2><ul class=todo style="background:#eff6ff;border-color:#bfdbfe">{''.join(f'<li>{html.escape(x)}</li>' for x in acts) or '<li>없음</li>'}</ul>
+{qc_html}
 <h2>총장이 챙길 것</h2><ul class=todo>{''.join(f'<li>{html.escape(t)}</li>' for t in todo) or '<li>없음</li>'}</ul>
 <h2>💰 애드센스 사이트별 (어제 많은 순)</h2>
 {table(['사이트', '어제', '올해 누적', '누적 하루 변화'], [(d, usd(y) if y is not None else '-', usd(v), usd(dd) if dd is not None else '-') for d, y, v, dd in ad['rows']])}
