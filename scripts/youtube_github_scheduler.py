@@ -69,6 +69,22 @@ def find_due_channel(channel_filter: str = "") -> str:
     seed_playlists(service, spreadsheet_id, enabled)
     from seed_knowledge_calendar import seed
     seed(service, spreadsheet_id, enabled)
+    today = dt.datetime.now(KST).date().isoformat()
+    if 'history' in enabled and not (ROOT / 'config/history_episodes' / f'{today}.json').is_file():
+        # Missing editorial evidence must not monopolize the next-due slot and
+        # starve all the otherwise healthy channels behind History.
+        enabled.remove('history')
+        print('HISTORY_WAITING_REVIEWED_PACKAGE: ' + today + '; other channels remain eligible')
+        if os.environ.get('GITHUB_TOKEN'):
+            from automation_hub.youtube_private_check import StatusStore
+            try:
+                StatusStore().write('production', 'history', {
+                    'channel_key':'history', 'channel_id':channels['history'].channel_id,
+                    'status':'blocked', 'error_code':'WAITING_REVIEWED_PACKAGE', 'episode_date':today,
+                    'checked_at':dt.datetime.now(dt.timezone.utc).isoformat(),
+                    'run_url':f"https://github.com/{os.getenv('GITHUB_REPOSITORY','')}/actions/runs/{os.getenv('GITHUB_RUN_ID','')}"})
+            except Exception:
+                print('HISTORY_BLOCK_DASHBOARD_SYNC_FAILED; local diagnostic preserved')
     if channel_filter:
         if channel_filter not in channels:
             raise ValueError(f"Unknown YouTube channel key: {channel_filter}")
@@ -85,9 +101,17 @@ def find_due_channel(channel_filter: str = "") -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--channel", default="", help="Optionally restrict dispatch to one locked channel key")
+    parser.add_argument("--select-only", action="store_true", help="Select without claiming; emit workflow output")
     args = parser.parse_args()
 
     channel_key = find_due_channel(args.channel)
+    if args.select_only:
+        output = os.environ.get('GITHUB_OUTPUT')
+        if output:
+            with open(output, 'a', encoding='utf-8') as stream:
+                stream.write(f'channel={channel_key}\n')
+        print('SELECTED_CHANNEL=' + (channel_key or 'none'))
+        return 0
     if not channel_key:
         print(f"No due YouTube calendar row for {args.channel or 'enabled channels'}; no job enqueued.")
         return 0

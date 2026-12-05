@@ -1,5 +1,31 @@
 # Today in History — approved production contract
 
+## Current execution override — December 5, 2026
+
+The owner's December 5 instruction supersedes the historical ElevenLabs priority
+below: use Qwen3-TTS first, 60–900 second English longform and a 30–60 second
+Short, matching thumbnail and English SRT/burned captions. The first actual
+episode must be private. Keep the established History channel ID and other
+channels' configuration. Do not pad runtime or substitute unrelated footage.
+
+Active implementation: `scripts/history_tv_pipeline.py`,
+`scripts/history_tv_upload.py`, `config/history_tv_policy.json`, and date-bound
+`config/history_episodes/` packages. Item-level commercial rights and historical
+claims are reviewed before production; source changes block the run. Graphics
+and later-life photographs are labelled rather than passed off as event footage.
+Measured Qwen speech is checked by ASR and aligned to canonical-script captions.
+The initial prepared-upload step requires SHA256 media review, persists upload
+reservations and returned IDs, and verifies exact channel, privacy and processing.
+
+The existing randomized calendar, including weekends, remains the schedule owner;
+the overlapping fixed 09:23 worker trigger is removed. A missing reviewed dated
+package is `WAITING_REVIEWED_PACKAGE`, with unrelated channels still eligible.
+This is a real limitation: no autonomous year-round fact-checked content bank is
+claimed. Code/Actions/render success is distinct from an authenticated upload.
+See the current activity ledger and `docs/HISTORY_TV_EXECUTION_2026-12-05.md` for
+actual run and upload receipts. The older implementation status below is retained
+as historical context, not the current voice-routing decision.
+
 Updated: 2026-10-01. Channel routing key: `history` (`HISTORY_TV_TODAY`, exact UC ID in locked master).
 
 ## Implementation status — do not confuse specification with a working service

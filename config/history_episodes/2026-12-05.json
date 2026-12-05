@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "episode_id": "history-2026-12-05-montgomery",
+  "episode_date": "2026-12-05",
+  "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+  "language": "en",
+  "event_date": "1955-12-05",
+  "title": "December 5: The Bus Boycott That Lasted 381 Days",
+  "short_title": "December 5: One Day Became 381 | Montgomery #Shorts",
+  "thumbnail_hook": "ONE DAY.\n381 DAYS.",
+  "review": {
+    "reviewer": "Codex source-by-source editorial review",
+    "date_kst": "2026-12-05",
+    "status": "SOURCE_CHECKED",
+    "moving_footage": "No event-matched, item-level commercially cleared moving clip was established in the existing Archive search. Use explicitly labelled original explanatory graphics; no unrelated footage.",
+    "conflicts": "NPS article has conflicting MIA formation and district-court dates. Use Stanford/LOC for Dec 5 formation; omit the disputed June court date. Do not misidentify 1956 booking photographs as the Dec 1 1955 arrest.",
+    "first_upload_private": true
+  },
+  "sources": [
+    {
+      "id": "stanford",
+      "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
+      "required_terms": [
+        "5 December 1955",
+        "20 December 1956",
+        "The next morning"
+      ],
+      "claims": "Dec 5 launch; Women's Political Council and Jo Ann Robinson; MIA formation and King; carpools; continuation; integrated buses Dec 21 1956."
+    },
+    {
+      "id": "nara",
+      "url": "https://www.archives.gov/education/lessons/rosa-parks",
+      "required_terms": [
+        "December 1, 1955",
+        "381 days",
+        "November 13, 1956"
+      ],
+      "claims": "Parks arrested Dec 1; segregation; existing NAACP activism; Browder v Gayle separate from Parks's appeal; Supreme Court upheld ruling Nov 13 1956."
+    },
+    {
+      "id": "nps",
+      "url": "https://www.nps.gov/places/bricklayers-hall.htm",
+      "required_terms": [
+        "December 5, 1955",
+        "381"
+      ],
+      "claims": "MIA formed Dec 5; 381-day boycott and wider civil-rights significance."
+    },
+    {
+      "id": "photo",
+      "url": "https://docsteach.org/document/parks-congressional-gold-medal/",
+      "required_terms": [
+        "Public Domain",
+        "P73346-1a",
+        "6/15/1999"
+      ],
+      "claims": "Item-level White House Photograph Office provenance, June 15 1999 date and public-domain declaration."
+    }
+  ],
+  "assets": [
+    {
+      "id": "parks",
+      "url": "https://docsteach.org/wp-content/uploads/documents/141595707430/primary_10854_20180928142501.jpg",
+      "source_id": "photo",
+      "creator": "White House Photograph Office (Clinton Administration)",
+      "identifier": "P73346-1a",
+      "license": "Public Domain",
+      "commercial_use": true,
+      "caption": "Rosa Parks, Congressional Gold Medal ceremony, June 15, 1999. White House Photograph Office / National Archives. Later-life photograph, not boycott footage."
+    }
+  ],
+  "scenes": [
+    {
+      "heading": "ONE DAY BECAME A MOVEMENT",
+      "visual": "bus",
+      "label": "MONTGOMERY, ALABAMA | DECEMBER 5, 1955",
+      "source_ids": [
+        "stanford",
+        "nps"
+      ],
+      "text": "What happens when a city's bus passengers stop riding? On December fifth, nineteen fifty-five, Black residents of Montgomery, Alabama, began a bus boycott. It was planned for one day. It became a protest that lasted three hundred and eighty-one days."
+    },
+    {
+      "heading": "FOUR DAYS EARLIER",
+      "visual": "seats",
+      "label": "EXPLANATORY DIAGRAM | NOT A PHOTOGRAPH",
+      "source_ids": [
+        "nara"
+      ],
+      "text": "Four days earlier, Rosa Parks had been arrested after refusing a driver's order to surrender her seat under Montgomery's segregation system. Parks was already an experienced civil rights activist. Her refusal became a rallying point for a community that had endured years of mistreatment."
+    },
+    {
+      "heading": "THE ORGANIZERS BEHIND THE PROTEST",
+      "visual": "leaflets",
+      "label": "ORIGINAL EXPLANATORY GRAPHIC",
+      "source_ids": [
+        "stanford"
+      ],
+      "text": "The protest did not appear from nowhere. Jo Ann Robinson and the Women's Political Council helped spread the call to stay off the buses. On December fifth, local leaders formed the Montgomery Improvement Association and chose Martin Luther King Junior as its president."
+    },
+    {
+      "heading": "HOW DO YOU KEEP A CITY MOVING?",
+      "visual": "routes",
+      "label": "SCHEMATIC | NOT A HISTORICAL ROUTE MAP",
+      "source_ids": [
+        "stanford"
+      ],
+      "text": "After the first day's success, the boycott continued. People walked, shared rides, and relied on organized carpools. The challenge was practical as well as political: getting to work, reaching shops, and keeping families moving while refusing the buses. Collective organization made sustained protest possible."
+    },
+    {
+      "heading": "A SECOND FRONT: THE COURTS",
+      "visual": "timeline",
+      "label": "BROWDER v. GAYLE | A SEPARATE FEDERAL CASE",
+      "source_ids": [
+        "nara",
+        "stanford"
+      ],
+      "text": "A separate federal lawsuit, Browder versus Gayle, challenged bus segregation in court. In November nineteen fifty-six, the United States Supreme Court upheld the ruling against segregation. The boycott ended in December, and integrated bus service began on December twenty-first. Street protest and legal action worked together."
+    },
+    {
+      "heading": "REMEMBER THE PEOPLE WHO KEPT GOING",
+      "visual": "parks",
+      "label": "LATER-LIFE PHOTO | JUNE 15, 1999",
+      "source_ids": [
+        "nps",
+        "stanford",
+        "photo"
+      ],
+      "text": "A one-day boycott became three hundred and eighty-one days of organized resistance. The lesson is larger than one famous refusal: change depended on the people who kept going. This later photograph shows Parks being honored in nineteen ninety-nine, decades after the boycott that began on December fifth."
+    }
+  ],
+  "short_scene_indexes": [
+    0,
+    2,
+    5
+  ],
+  "short_texts": [
+    "On December fifth, nineteen fifty-five, Montgomery's Black residents began a bus boycott. It was planned for one day. It lasted three hundred and eighty-one days.",
+    "Rosa Parks's arrest helped spark the protest. Jo Ann Robinson, the Women's Political Council, and the Montgomery Improvement Association helped turn refusal into organized action.",
+    "People walked and shared rides while a separate federal lawsuit challenged segregation. Integrated bus service began in December nineteen fifty-six. One day became a movement."
+  ]
+}
