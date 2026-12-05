@@ -18,7 +18,7 @@
       "previous_thumbnail_error": "FAILED_HTTP_403:forbidden"
     },
     "short": {
-      "status": "VERIFIED_PRIVATE",
+      "status": "VERIFIED_PUBLIC",
       "privacy_status": "public",
       "sha256": "a36fb948a47c1aa46b92d7992be6fb464dca36cd817913a04f6b399882d02b37",
       "run_id": "47512190659",
@@ -31,7 +31,8 @@
       "duration": "PT42S",
       "title": "December 5: One Day Became 381 | Montgomery #Shorts",
       "post_upload_verified": true,
-      "thumbnail_status": "FAILED_HTTP_403:forbidden"
+      "thumbnail_status": "SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION",
+      "previous_thumbnail_error": "FAILED_HTTP_403:forbidden"
     }
   },
   "episode_id": "history-2026-12-05-montgomery",
