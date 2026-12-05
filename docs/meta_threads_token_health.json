@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T10:48:42.487411+00:00",
+  "checked_at": "2026-12-05T03:02:16.651505+00:00",
   "publication_attempted": false,
   "write_scope": "NOT_CHECKED",
   "renew_requested": true,
@@ -7,9 +7,9 @@
     {
       "account_key": "english_sos1",
       "expected_handle": "english_sos1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": true,
-      "renewal": "SKIP_YOUNGER_THAN_24H",
+      "renewal": "NOT_DUE",
       "publication_attempted": false,
       "resolved_user_id": "29109087228718891",
       "secret_updated_at": "2026-12-03T19:19:05+00:00",
@@ -18,9 +18,9 @@
     {
       "account_key": "japanese_sos1",
       "expected_handle": "japanese_sos1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": true,
-      "renewal": "SKIP_YOUNGER_THAN_24H",
+      "renewal": "NOT_DUE",
       "publication_attempted": false,
       "resolved_user_id": "29215504688106894",
       "secret_updated_at": "2026-12-03T18:27:31+00:00",
@@ -29,7 +29,7 @@
     {
       "account_key": "chinese_sos1",
       "expected_handle": "chinese.sos1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": false,
       "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
@@ -39,7 +39,7 @@
     {
       "account_key": "korean_sos1",
       "expected_handle": "korean_sos1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": false,
       "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
@@ -49,9 +49,9 @@
     {
       "account_key": "seoul_jisoo1",
       "expected_handle": "seoul_jisoo1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": true,
-      "renewal": "SKIP_YOUNGER_THAN_24H",
+      "renewal": "NOT_DUE",
       "publication_attempted": false,
       "resolved_user_id": "29598479706425784",
       "secret_updated_at": "2026-12-03T18:32:15+00:00",
@@ -60,7 +60,7 @@
     {
       "account_key": "seoul_journal1",
       "expected_handle": "seoul_journal1",
-      "checked_at": "2026-12-04T10:48:42.487411+00:00",
+      "checked_at": "2026-12-05T03:02:16.651505+00:00",
       "identity_verified": false,
       "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
