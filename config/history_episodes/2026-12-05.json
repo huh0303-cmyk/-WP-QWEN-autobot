@@ -138,5 +138,26 @@
     "On December fifth, nineteen fifty-five, Montgomery's Black residents began a bus boycott. It was planned for one day. It lasted three hundred and eighty-one days.",
     "Rosa Parks's arrest helped spark the protest. Jo Ann Robinson, the Women's Political Council, and the Montgomery Improvement Association helped turn refusal into organized action.",
     "People walked and shared rides while a separate federal lawsuit challenged segregation. Integrated bus service began in December nineteen fifty-six. One day became a movement."
-  ]
+  ],
+  "media_review": {
+    "reviewer": "Codex",
+    "render_run_id": "47511432461",
+    "date_kst": "2026-12-05",
+    "frames": "All nine original scene midpoints and thumbnail inspected; corrected landscape two-line subtitle/heading spacing separately inspected on rerender. Date, labelled explanatory graphics and 1999 later-life photo are readable.",
+    "speech": "Waveform/duration and Whisper tiny alignment checked; ASR name/number spelling differences reconciled against canonical source-checked captions. No human-listening claim.",
+    "audio_levels": {
+      "long_mean_db": -23.8,
+      "long_peak_db": -2.2,
+      "short_mean_db": -24.0,
+      "short_peak_db": -2.8,
+      "silence_over_2_seconds": false
+    },
+    "sha256": {
+      "long.mp4": "058e5fd2c642ee2dbe4368c663ff8b300ca6eef75ae328f1de91f43dce556340",
+      "short.mp4": "a36fb948a47c1aa46b92d7992be6fb464dca36cd817913a04f6b399882d02b37",
+      "thumbnail.jpg": "b05605f9165aab7178490fb7216edaea507f89bac335f3fe48c6ef7c8cf0c597",
+      "long.srt": "5c6be40cc506bf85792ac9c89a67aa8b2e20a11cb5af4ee813e1d7bd2312464f",
+      "short.srt": "487e80580cb5f337d78a5cea5551864c945d01b89136230ecee6acc77b392492"
+    }
+  }
 }

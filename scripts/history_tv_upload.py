@@ -70,9 +70,18 @@ def verify_video(channel,vid,headers,privacy):
 def set_thumbnail(folder,vid,headers):
     import requests
     with (folder/'thumbnail.jpg').open('rb') as f:
-        r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',params={'videoId':vid},
+        r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',params={'videoId':vid,'uploadType':'media'},
             headers={**headers,'Content-Type':'image/jpeg'},data=f,timeout=90)
-    return 'SET' if r.ok else f'FAILED_HTTP_{r.status_code}'
+    if r.ok:return 'SET'
+    try:
+        error=r.json().get('error',{})
+        reason=(error.get('errors') or [{}])[0].get('reason','unknown')
+        if reason not in {'forbidden','quotaExceeded','insufficientPermissions','uploadRateLimitExceeded','invalidImage','videoNotFound'}:
+            reason='unknown'
+        message=str(error.get('message',''))[:300]
+    except (ValueError,TypeError,KeyError):reason,message='unknown',''
+    print(f'THUMBNAIL_REJECTED HTTP={r.status_code} reason={reason} message={message}',flush=True)
+    return f'FAILED_HTTP_{r.status_code}:{reason}'
 
 
 def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
@@ -142,7 +151,9 @@ def check_review(p,folder):
 
 def main():
     a=argparse.ArgumentParser(); a.add_argument('--date',required=True)
-    a.add_argument('--validate-only',action='store_true'); args=a.parse_args()
+    a.add_argument('--validate-only',action='store_true')
+    a.add_argument('--existing-only',action='store_true',help='Verify/repair the two stored IDs; never upload a video')
+    args=a.parse_args()
     p=json.loads((ROOT/'config/history_episodes'/f'{args.date}.json').read_text(encoding='utf-8'))
     validate_package(p,args.date)
     folder=ROOT/'artifacts/history_tv'/p['episode_id']
@@ -152,6 +163,8 @@ def main():
     headers=authenticate(channel)
     privacy='private' if p['review'].get('first_upload_private') else ('private' if os.getenv('YOUTUBE_PRIVATE_ONLY','1')=='1' else 'public')
     store=ReceiptStore(p['episode_id']); state,sha=store.read()
+    if args.existing_only and not all(state.get('formats',{}).get(kind,{}).get('video_id') for kind in ('long','short')):
+        raise RuntimeError('EXISTING_ONLY_REQUIRES_BOTH_STORED_VIDEO_IDS')
     state.update(episode_id=p['episode_id'],episode_date=args.date,channel_id=channel.channel_id,
         actions_url=f'https://github.com/{store.repo}/actions/runs/{os.getenv("GITHUB_RUN_ID","")}',
         media_review=review)

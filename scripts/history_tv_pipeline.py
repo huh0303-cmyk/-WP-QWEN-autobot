@@ -226,7 +226,7 @@ def board(p, scene, folder, target, portrait=False):
     w,h = (1080,1920) if portrait else (1280,720)
     im = Image.new('RGB',(w,h),'#111b26'); d=ImageDraw.Draw(im)
     gold='#efc16d'; white='#f7f2e8'; muted='#9aaabb'
-    margin=64; top=310 if portrait else 195; bottom=1390 if portrait else 525
+    margin=64; top=310 if portrait else 195; bottom=1390 if portrait else 495
     d.rectangle((0,0,w,155 if not portrait else 240),fill='#1d2c3d')
     day=dt.date.fromisoformat(p['episode_date'])
     d.text((margin,30 if not portrait else 65),day.strftime('%B %d').upper(),font=font(64 if not portrait else 82,True),fill=gold)
@@ -267,9 +267,9 @@ def board(p, scene, folder, target, portrait=False):
         for (x,y),label in zip(points,['DEC 1955','NOV 1956','DEC 1956']):
             d.ellipse((x-14,y-14,x+14,y+14),fill=white)
             d.text((x,y+50),label,font=font(23,True),fill=white,anchor='mm')
-    heading_y=bottom+32 if portrait else 554
+    heading_y=bottom+32 if portrait else 520
     lines=textwrap.wrap(scene['heading'],width=25 if portrait else 49)
-    for i,line in enumerate(lines):d.text((margin,heading_y+i*48),line,font=font(37 if portrait else 30,True),fill=white)
+    for i,line in enumerate(lines):d.text((margin,heading_y+i*48),line,font=font(37 if portrait else 28,True),fill=white)
     # Shorts keep captions below the illustration, clear of app controls.
     label_y=365 if portrait else 165
     for i,line in enumerate(textwrap.wrap(scene['label'],width=42 if portrait else 95)):
@@ -287,7 +287,7 @@ def thumbnail(p, folder):
     d.text((59,155),p.get('thumbnail_context',p['event_date'][:4]+'  /  MONTGOMERY'),font=font(32,True),fill='#f7f2e8')
     for i,line in enumerate(p['thumbnail_hook'].splitlines()):
         d.text((55,300+i*110),line,font=font(77,True),fill='#f7f2e8')
-    d.text((55,640),p.get('thumbnail_subtitle','THE BOYCOTT THAT CHANGED AMERICA'),font=font(28,True),fill='#efc16d')
+    d.text((55,640),p.get('thumbnail_subtitle','THE BOYCOTT THAT CHANGED AMERICA'),font=font(26,True),fill='#efc16d')
     d.text((670,688),p.get('thumbnail_credit','Parks at a 1999 ceremony | National Archives'),font=font(17),fill='#aebac8')
     im.save(folder/'thumbnail.jpg',quality=94)
 
