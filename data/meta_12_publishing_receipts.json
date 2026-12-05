@@ -286,5 +286,21 @@
     "id": "17919303315567675",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/Dgh2sYzFZYq",
     "published_at_kst": "2026-12-04T22:51:51.065207+09:00"
+  },
+  "2026-12-05:threads:seoul_jisoo1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-05T11:38:24.643581+09:00",
+    "content_sha256": "d0cb395b27a78cdc4a5300175bb99c11271c8c62bbbe979b04cce05ea0b12e8e",
+    "content_model": "original-editorial-2026-12-05",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-05_threads_seoul_jisoo1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-05_threads_seoul_jisoo1_1.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "케이블은 단자 모양만 보고 고르지 마.\n양쪽 단자랑 필요한 길이, 제품 대응표를 같이 봐.\n주로 어디서 충전해?",
+    "card_text": "1. 양쪽 연결 단자 확인\n기기와 충전기 쪽 단자를 각각 살펴봐.\n\n2. 실제 사용 거리 재기\n책상이나 침대에서 필요한 길이를 먼저 재 봐.\n\n3. 제품의 지원 기능 확인\n충전과 데이터 전송 안내를 구분해서 읽어 봐."
   }
 }
