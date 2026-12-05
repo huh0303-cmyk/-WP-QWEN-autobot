@@ -5,7 +5,11 @@
   "scope": {
     "platform": "wordpress",
     "sites": "config/wordpress/wp_site_profiles.json 의 sites (활성 일반 블로그 22개)",
-    "excluded": ["koreanews365.com (뉴스룸, RSS 기반)", "theseouljournal.com (비활성 뉴스룸)", "ksa-korea.org, sis-korea.com, ki-korea.com (은퇴)"],
+    "excluded": [
+      "koreanews365.com (뉴스룸, RSS 기반)",
+      "theseouljournal.com (비활성 뉴스룸)",
+      "ksa-korea.org, sis-korea.com, ki-korea.com (은퇴)"
+    ],
     "other_platforms": "Blogspot·Tistory·YouTube·SNS는 각자 별도 지침. 이 파일을 그 플랫폼에 적용하지 않는다."
   },
   "inherits": [
@@ -16,7 +20,14 @@
     "config/golden_keyword_policy.json"
   ],
   "override_note": "이 파일이 위 공통 정책과 다른 값은 글 길이 하나다(공통 2,500~4,000 → 워드프레스 2,300~4,000, 총장 2026-12-05 지시). 나머지는 공통 정책을 그대로 따른다.",
-  "pipeline_order": ["topic_keyword", "writer", "image", "quality_seo_and_placement", "publish", "public_url_verification"],
+  "pipeline_order": [
+    "topic_keyword",
+    "writer",
+    "image",
+    "quality_seo_and_placement",
+    "publish",
+    "public_url_verification"
+  ],
   "roles": {
     "topic_keyword": {
       "doc": "docs/wordpress/01_TOPIC_KEYWORD_CALENDAR.md",
@@ -25,7 +36,11 @@
       "validator": "scripts/wordpress/validate_wp_calendar.py",
       "rows_per_site_per_year": "365 (윤년 366)",
       "posts_per_site_per_day": 1,
-      "horizon": {"locked_days": 30, "provisional_days": "31~365", "refresh": "매월 1회, 다음 30일을 재검증해 LOCKED로 올림"},
+      "horizon": {
+        "locked_days": 30,
+        "provisional_days": "31~365",
+        "refresh": "매월 1회, 다음 30일을 재검증해 LOCKED로 올림"
+      },
       "keyword_score_min": 70,
       "ymyl_official_sources_min": 2,
       "year_in_keyword_or_title": "forbid",
@@ -33,20 +48,36 @@
       "same_keyword_across_sites_days": 30,
       "max_category_share_per_month": 0.6,
       "slot_time": "정시·30분 정각 금지, 사이트별 무작위 분(예 09:17, 14:43)",
-      "date_bound_issue_lead_days": [14, 28]
+      "date_bound_issue_lead_days": [
+        14,
+        28
+      ]
     },
     "writer": {
       "doc": "docs/wordpress/02_WRITER.md",
       "length": {
         "min_chars": 2300,
         "max_chars": 4000,
-        "recommended_chars": [2800, 3500],
+        "recommended_chars": [
+          2800,
+          3500
+        ],
         "unit": "본문에서 HTML 태그·공백·줄바꿈·제휴 카드·제목·메타를 뺀 보이는 글자 수",
         "english_note": "영어는 같은 글자 수라도 단어 수가 적다(2,300자≈400단어). 영어 사이트는 권장 범위 이상을 기본으로 한다."
       },
       "language": "사이트 language 값과 같은 언어로만 작성(ko 사이트=한국어만, en 사이트=영어만)",
       "engine": "무료 Gemini 체인(LONDON_PROJECT_UNIFIED_CONTENT_POLICY_20261114.json). 유료 엔진 금지. 전부 실패하면 발행 취소.",
-      "structure": ["title", "introduction_answer_in_120_words", "key_takeaways", "h2_3_to_6_with_h3", "table_or_checklist", "tips_warnings", "official_sources_internal_links", "faq_3_to_5", "conclusion"],
+      "structure": [
+        "title",
+        "introduction_answer_in_120_words",
+        "key_takeaways",
+        "h2_3_to_6_with_h3",
+        "table_or_checklist",
+        "tips_warnings",
+        "official_sources_internal_links",
+        "faq_3_to_5",
+        "conclusion"
+      ],
       "ymyl_official_links_min": 2,
       "checked_date_required_for_ymyl": true
     },
@@ -54,13 +85,26 @@
       "doc": "docs/wordpress/03_IMAGE.md",
       "images_per_post": 1,
       "role": "featured_image",
-      "free_sources": ["pexels", "pixabay"],
+      "free_sources": [
+        "pexels",
+        "pixabay"
+      ],
       "free_order": "글마다 둘 중 무작위로 먼저",
       "paid_generation": "금지(총장 승인 전)",
       "duplicate_window_days": 14,
-      "duplicate_keys": ["url", "filename", "sha256"],
+      "duplicate_keys": [
+        "url",
+        "filename",
+        "sha256"
+      ],
       "alt_required": true,
-      "all_failed": "이미지 없이 발행하고 실패 사유 기록(관련 없는 사진으로 채우지 않음)"
+      "all_failed": "이미지 없이 발행하고 실패 사유 기록(관련 없는 사진으로 채우지 않음)",
+      "backfill": {
+        "scope": "기존 글 대표 이미지 누락",
+        "source": "Pixabay/Pexels 1장",
+        "default": "dry-run 목록",
+        "apply_requires": "총장 확인"
+      }
     },
     "quality_seo_and_placement": {
       "doc": "docs/wordpress/04_QUALITY_SEO_GATE.md",
@@ -86,6 +130,86 @@
         "unique_meta_description"
       ],
       "success_definition": "공개 URL이 맞는 도메인에서 HTTP 200으로 열리고 제목이 일치해야 발행 성공. 워크플로 초록불만으로는 성공이 아님."
+    },
+    "duplicate_guard": {
+      "doc": "docs/wordpress/05_DUPLICATE_GUARD.md",
+      "title_jaccard_block": 0.6,
+      "title_prefix_words": 3,
+      "title_prefix_max_in_recent_50": 1,
+      "body_window_chars": [
+        300,
+        600
+      ],
+      "merge_or_unpublish_requires": "총장 확인"
+    },
+    "title_editor": {
+      "doc": "docs/wordpress/06_TITLE_EDITOR.md",
+      "max_len_en": 75,
+      "max_len_ko": 45,
+      "recommended_len_en": [
+        45,
+        65
+      ],
+      "recommended_len_ko": [
+        20,
+        35
+      ],
+      "year_in_title": "forbid",
+      "banned_words_en": [
+        "Navigating",
+        "Regulatory",
+        "Compliance",
+        "Standards",
+        "Framework",
+        "Institutional",
+        "Statutory",
+        "Provisions",
+        "Landscape",
+        "Comprehensive",
+        "Ultimate",
+        "Essential",
+        "Unlocking",
+        "Deep Dive",
+        "Everything You Need",
+        "Complete Guide"
+      ],
+      "banned_words_ko": [
+        "완벽 가이드",
+        "총정리",
+        "모든 것"
+      ],
+      "slug_change": "forbid",
+      "max_title_edits_per_site_per_day": 20
+    },
+    "site_uptime_ads_txt": {
+      "doc": "docs/wordpress/07_SITE_UPTIME_ADS_TXT.md",
+      "ads_txt_line": "google.com, pub-3456727916386941, DIRECT, f08c47fec0942fa0",
+      "ssl_min_days_left": 14,
+      "max_response_seconds": 5,
+      "max_redirects": 1
+    },
+    "low_value_recovery": {
+      "doc": "docs/wordpress/08_LOW_VALUE_RECOVERY.md",
+      "audit_tool": "scripts/wordpress/adsense_value_audit.py",
+      "actions": [
+        "KEEP",
+        "IMPROVE",
+        "MERGE",
+        "UNPUBLISH_CANDIDATE"
+      ],
+      "reapply_min_public_posts": 30,
+      "reapply_min_days_after_cleanup": 14,
+      "max_posts_per_site_per_day": 1,
+      "max_posts_per_site_per_month": 40,
+      "reapply_order": [
+        "koreainsurance365.com",
+        "korea365.org",
+        "oliveyoungkorea.com"
+      ],
+      "on_hold": [
+        "koreanews365.com"
+      ],
+      "irreversible_requires": "총장 확인 (비공개·삭제·리디렉션·사이트 삭제·검토 요청 버튼)"
     }
   },
   "known_code_gaps_2026_12_05": [

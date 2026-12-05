@@ -13,13 +13,21 @@
 - 활성 일반 블로그 **22개**: `config/wordpress/wp_site_profiles.json`의 `sites`.
 - 제외: koreanews365.com(뉴스룸, RSS 기반·길이 예외), theseouljournal.com(비활성), ksa-korea.org·sis-korea.com·ki-korea.com(은퇴).
 
-## 역할 4개와 순서
+## 역할과 순서
 | 순서 | 역할 | 지침 | 산출물 |
 |---|---|---|---|
 | 1 | 황금주제·키워드 담당 | [01_TOPIC_KEYWORD_CALENDAR.md](01_TOPIC_KEYWORD_CALENDAR.md) | 사이트별 365일 캘린더 `config/wordpress/calendar/<site_id>_<연도>.csv` |
 | 2 | 글쓰기 담당 | [02_WRITER.md](02_WRITER.md) | 본문 2,300~4,000자 초안 |
 | 3 | 이미지 담당 | [03_IMAGE.md](03_IMAGE.md) | 대표 이미지 1장 + ALT + 출처 기록 |
 | 4 | 퀄리티 확인 담당 | [04_QUALITY_SEO_GATE.md](04_QUALITY_SEO_GATE.md) | SEO 점수, 통과/차단, 발행 배치 결정, 공개 URL 확인 |
+| 5 | 중복 콘텐츠 담당 | [05_DUPLICATE_GUARD.md](05_DUPLICATE_GUARD.md) | 발행 전 중복 차단, 기존 글 병합 후보표 |
+| 6 | 제목 담당(AI 티 제거) | [06_TITLE_EDITOR.md](06_TITLE_EDITOR.md) | 제목 금지 규칙 검사, 기존 글 제목 교체 목록 |
+| 7 | 사이트 접속·ads.txt 담당 | [07_SITE_UPTIME_ADS_TXT.md](07_SITE_UPTIME_ADS_TXT.md) | 매일 HTTP·SSL·www·ads.txt 점검 |
+| 8 | 가치 없음 복구·재신청 담당 | [08_LOW_VALUE_RECOVERY.md](08_LOW_VALUE_RECOVERY.md) | 글 4분류, 사이트 보강, 재신청 기준·순서 |
+
+이미지 담당(3)은 새 글 1장 규칙에 더해 **기존 글 대표 이미지 누락 백필**도 맡는다(2026-12-06 실측: 가치 없음 판정 사이트 글의 30~39% 누락).
+
+애드센스 현황·원인: [adsense/STATUS_20261206.md](adsense/STATUS_20261206.md) · 담당 분담: [COLLABORATION_AG_ASIDE.md](COLLABORATION_AG_ASIDE.md) · 붙여 넣는 지시서: [어사이드 운영실장](ORDER_ASIDE_OPS_20261206.md), [안티그래비티 기술실장](ORDER_ANTIGRAVITY_TECH_20261206.md)
 
 앞 단계가 통과해야 다음 단계로 넘어간다. 퀄리티 담당이 막은 글은 발행하지 않는다.
 
