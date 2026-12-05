@@ -15,6 +15,13 @@
       "title": "December 5: The Bus Boycott That Lasted 381 Days",
       "post_upload_verified": true,
       "thumbnail_status": "FAILED_HTTP_403"
+    },
+    "short": {
+      "status": "UPLOAD_RESERVED",
+      "privacy_status": "private",
+      "sha256": "a36fb948a47c1aa46b92d7992be6fb464dca36cd817913a04f6b399882d02b37",
+      "run_id": "47512190659",
+      "reserved_at": "2026-12-05T11:01:36.139934+00:00"
     }
   },
   "episode_id": "history-2026-12-05-montgomery",
