@@ -1,49 +1,56 @@
 #!/usr/bin/env python3
-"""런던프로젝트 아침 보고 요약 생성기 (2026-12-06, 런던프로젝트클로드).
+"""런던프로젝트 아침 보고 · 총장 대시보드 생성기 (2026-12-06, 런던프로젝트클로드).
 
-GitHub Actions가 매일 아침 커밋하는 기록만 읽어 짧은 보고를 만든다.
-네트워크로 사이트를 직접 조회하지 않는다(클라우드 세션은 사이트 접속이 막혀 있음).
+총장 요청(2026-12-06): "밤새 돈 얼마 벌었나"를 맨 위에, 통제실 숫자는 내림차순으로,
+총장이 챙겨야 할 것을 한눈에.
 
-데이터 출처 (origin/main 기준):
-- data/daily-publication/{wp,blogger}_*.json : 사이트별 하루 발행 영수증 (day=KST 날짜)
-- daily_site_traffic_result.json            : WordPress 방문자 (07:07 KST 수집, yesterday_visitors=전날 하루)
-- data/blogger_total_pageviews.json          : Blogspot 누적 페이지뷰 위젯값 (07:15 KST 수집, 추정치)
-- GitHub Actions 실패 실행 수 (gh api, 최근 24시간)
+GitHub Actions가 커밋한 기록만 읽는다(클라우드 세션은 사이트 직접 접속이 막혀 있음).
+- data/adsense_revenue_by_domain.json : AdSense 예상 수익 (YTD + periods: TODAY/YESTERDAY/LAST_7_DAYS/MONTH_TO_DATE)
+- data/youtube_public_metrics_history.json : YouTube 채널 공개 조회수·구독자
+- daily_site_traffic_result.json      : WordPress 사이트별 방문자
+- data/blogger_total_pageviews.json    : Blogspot 공개 위젯 누적 PV (추정치)
+- data/daily-publication/*.json        : 전날(KST) 발행 영수증
+- data/domain_billing_snapshot.json    : 도메인 만료일
+- gh api                               : 최근 24시간 실패 Actions
 
-출력: JSON {"kakao": "<=200자", "email_subject": ..., "email_body": ...}
-사용: python3 morning_report.py --repo <저장소 경로> [--ref origin/main] [--date YYYY-MM-DD]
+출력 JSON: kakao(<=200자), email_subject, email_body(텍스트), html(대시보드 전체 문서)
+사용: python3 morning_report.py --repo <저장소> [--ref origin/main] [--date YYYY-MM-DD] [--no-fetch] [--html-out 경로]
 """
 from __future__ import annotations
 
 import argparse
 import collections
 import datetime as dt
+import html
 import json
 import subprocess
 import sys
 
 KST = dt.timezone(dt.timedelta(hours=9))
 REPO_SLUG = "huh0303-cmyk/-WP-QWEN-autobot"
+YPP_SUBS = 1000  # YouTube 파트너 프로그램 광고 수익 기본 조건(구독자)
 
 
+# ---------------------------------------------------------------- git helpers
 def git(repo: str, *args: str) -> str:
     return subprocess.run(["git", "-C", repo, *args], check=True, capture_output=True, text=True).stdout
 
 
-def show_json(repo: str, rev: str, path: str):
+def show_json(repo: str, rev: str | None, path: str):
+    if not rev:
+        return None
     try:
         return json.loads(git(repo, "show", f"{rev}:{path}"))
     except Exception:
         return None
 
 
-def rev_before(repo: str, ref: str, path: str, before_iso: str) -> str | None:
-    out = git(repo, "log", ref, "-1", f"--before={before_iso}", "--format=%H", "--", path).strip()
+def rev_before(repo: str, ref: str, path: str, before: dt.datetime) -> str | None:
+    out = git(repo, "log", ref, "-1", f"--before={before.isoformat()}", "--format=%H", "--", path).strip()
     return out or None
 
 
 def ensure_history(repo: str, days: int = 4) -> None:
-    """클라우드 세션은 얕은 클론이라 전일 비교용 이력을 보충한다."""
     try:
         if git(repo, "rev-parse", "--is-shallow-repository").strip() == "true":
             since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
@@ -54,10 +61,129 @@ def ensure_history(repo: str, days: int = 4) -> None:
         print(f"warning: git fetch 실패: {exc}", file=sys.stderr)
 
 
-def receipts_for_day(repo: str, ref: str, day: str) -> dict:
-    """각 사이트 영수증 파일에서 day와 일치하는 가장 최신 버전을 찾는다."""
+def age_hours(stamp: str | None, now: dt.datetime) -> float | None:
+    if not stamp:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=KST)
+        return (now - t).total_seconds() / 3600
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- collectors
+def adsense(repo: str, ref: str, now: dt.datetime):
+    path = "data/adsense_revenue_by_domain.json"
+    cur = show_json(repo, ref, path) or {}
+    prev = show_json(repo, rev_before(repo, ref, path, now - dt.timedelta(hours=20)), path) or {}
+    ytd = cur.get("domains") or {}
+    pytd = prev.get("domains") or {}
+    periods = cur.get("periods") or {}
+
+    def total(p):
+        v = periods.get(p) or {}
+        return v.get("total") if "error" not in v else None
+
+    ytd_total = round(sum(ytd.values()), 2) if ytd else None
+    same = cur.get("checked_at_kst") == prev.get("checked_at_kst")
+    delta = round(ytd_total - sum(pytd.values()), 2) if ytd and pytd and not same else None
+    by_domain_yday = (periods.get("YESTERDAY") or {}).get("domains") or {}
+    rows = sorted(
+        ((d, by_domain_yday.get(d), v, round(v - pytd.get(d, 0), 2) if pytd and not same else None) for d, v in ytd.items()),
+        key=lambda r: (-(r[1] or 0), -r[2]),
+    )
+    return {
+        "checked_at": cur.get("checked_at_kst"),
+        "prev_checked_at": prev.get("checked_at_kst"),
+        "today": total("TODAY"),
+        "yesterday": total("YESTERDAY"),
+        "last7": total("LAST_7_DAYS"),
+        "month": total("MONTH_TO_DATE"),
+        "ytd": ytd_total,
+        "ytd_delta": delta,
+        "rows": rows,  # (domain, yesterday, ytd, ytd_delta)
+        "has_periods": bool(periods),
+    }
+
+
+def youtube(repo: str, ref: str, now: dt.datetime):
+    hist = show_json(repo, ref, "data/youtube_public_metrics_history.json") or {}
+    snaps = hist.get("snapshots") or []
+    if not snaps:
+        return {"rows": [], "checked_at": None, "prev_checked_at": None, "views_delta": None, "max_subs": None}
+    cur = snaps[-1]
+    cur_t = age_hours(cur.get("checked_at_kst"), now)
+    prev = None
+    for s in reversed(snaps[:-1]):
+        a = age_hours(s.get("checked_at_kst"), now)
+        if a is not None and cur_t is not None and a - cur_t >= 18:
+            prev = s
+            break
+    pch = (prev or {}).get("channels") or {}
+    rows = []
+    for cid, c in (cur.get("channels") or {}).items():
+        if not c.get("connected") or c.get("views") is None:
+            continue
+        p = pch.get(cid) or {}
+        dv = c["views"] - p["views"] if isinstance(p.get("views"), int) else None
+        ds = c["subscribers"] - p["subscribers"] if isinstance(p.get("subscribers"), int) and isinstance(c.get("subscribers"), int) else None
+        rows.append((c.get("name") or cid, dv, c["views"], c.get("subscribers"), ds))
+    rows.sort(key=lambda r: (-(r[1] if r[1] is not None else -1), -r[2]))
+    subs = [r[3] for r in rows if isinstance(r[3], int)]
+    return {
+        "checked_at": cur.get("checked_at_kst"),
+        "prev_checked_at": (prev or {}).get("checked_at_kst"),
+        "rows": rows,  # (name, views_delta, views, subs, subs_delta)
+        "views_delta": sum(r[1] for r in rows if r[1] is not None) if prev else None,
+        "max_subs": max(subs) if subs else None,
+    }
+
+
+def wordpress(repo: str, ref: str):
+    data = show_json(repo, ref, "daily_site_traffic_result.json") or {}
+    recs = [r for r in data.get("records", []) if "blogspot" not in r.get("domain", "") and "tistory" not in r.get("domain", "")]
+    ok = [r for r in recs if isinstance(r.get("yesterday_visitors"), int)]
+    rows = sorted(
+        ((r["domain"], r["yesterday_visitors"], r.get("day_before_yesterday_visitors"), r.get("total_posts")) for r in ok),
+        key=lambda r: -r[1],
+    )
+    dates = sorted({r.get("date") for r in recs if r.get("date")})
+    visit_day = dt.date.fromisoformat(dates[-1]) - dt.timedelta(days=1) if dates else None
+    down = []
+    for r in recs:
+        if r.get("yesterday_visitors") is None:
+            err = " ".join(r.get("errors") or [])
+            kind = "도메인 접속 불가(DNS)" if "NameResolution" in err else "SSL 인증서 오류" if "SSL" in err else "방문자 수집 안 됨"
+            down.append((r["domain"], kind))
+    p = [r[2] for r in rows if isinstance(r[2], int)]
+    return {"checked_at": data.get("checked_at"), "visit_day": visit_day, "rows": rows,
+            "total": sum(r[1] for r in rows) if rows else None, "prev_total": sum(p) if p else None, "down": down}
+
+
+def blogspot(repo: str, ref: str, now: dt.datetime):
+    path = "data/blogger_total_pageviews.json"
+    cur = show_json(repo, ref, path) or {}
+    prev = show_json(repo, rev_before(repo, ref, path, now - dt.timedelta(hours=20)), path) or {}
+    pv = {b["url"]: b["total_pageviews"] for b in prev.get("blogs", []) if isinstance(b.get("total_pageviews"), int)}
+    rows, failed = [], []
+    for b in cur.get("blogs", []):
+        t = b.get("total_pageviews")
+        if not isinstance(t, int):
+            failed.append(b.get("title") or b.get("url"))
+            continue
+        d = t - pv[b["url"]] if b["url"] in pv else None
+        rows.append((b.get("title") or b["url"], d, t))
+    rows.sort(key=lambda r: (-(r[1] if r[1] is not None else -1), -r[2]))
+    return {"checked_at": cur.get("generated_at"), "prev_checked_at": prev.get("generated_at"), "rows": rows,
+            "total": sum(r[2] for r in rows) if rows else None,
+            "delta": sum(r[1] for r in rows if r[1] is not None) if pv else None, "failed": failed}
+
+
+def receipts(repo: str, ref: str, day: str):
     files = [p for p in git(repo, "ls-tree", "--name-only", ref, "data/daily-publication/").split() if p.endswith(".json")]
-    result = {}
+    out = {}
     for path in files:
         key = path.rsplit("/", 1)[-1][:-5]
         found = None
@@ -65,160 +191,222 @@ def receipts_for_day(repo: str, ref: str, day: str) -> dict:
             data = show_json(repo, sha, path)
             if not data:
                 continue
-            d = data.get("day")
-            if d == day:
+            if data.get("day") == day:
                 found = data
                 break
-            if d and d < day:
+            if data.get("day") and data["day"] < day:
                 break
-        result[key] = found
-    return result
+        out[key] = found
+
+    def split(prefix):
+        s = {k[len(prefix):]: v for k, v in out.items() if k.startswith(prefix)}
+        ok = sorted(k for k, v in s.items() if v and v.get("status") == "PUBLISHED")
+        miss = sorted((k, (v or {}).get("status") or "기록 없음") for k, v in s.items() if not v or v.get("status") != "PUBLISHED")
+        return len(s), ok, miss
+
+    return split("wp_"), split("blogger_")
 
 
-def summarize_receipts(receipts: dict, prefix: str):
-    sites = {k: v for k, v in receipts.items() if k.startswith(prefix)}
-    published = sorted(k[len(prefix):] for k, v in sites.items() if v and v.get("status") == "PUBLISHED")
-    missing = sorted(k[len(prefix):] for k, v in sites.items() if not v or v.get("status") != "PUBLISHED")
-    return len(sites), published, missing
+def domains_expiring(repo: str, ref: str, today: dt.date, within_days: int = 60):
+    data = show_json(repo, ref, "data/domain_billing_snapshot.json") or {}
+    rows = []
+    for d, v in (data.get("domains") or {}).items():
+        try:
+            left = (dt.date.fromisoformat(v.get("expiry_date", "")) - today).days
+        except (ValueError, TypeError):
+            continue
+        if left <= within_days:
+            rows.append((d, v.get("expiry_date"), left, v.get("provider")))
+    return sorted(rows, key=lambda r: r[2])
 
 
-def wp_visitors(repo: str, ref: str):
-    data = show_json(repo, ref, "daily_site_traffic_result.json") or {}
-    recs = [r for r in data.get("records", []) if "blogspot" not in r.get("domain", "") and "tistory" not in r.get("domain", "")]
-    y = [r["yesterday_visitors"] for r in recs if isinstance(r.get("yesterday_visitors"), int)]
-    p = [r["day_before_yesterday_visitors"] for r in recs if isinstance(r.get("day_before_yesterday_visitors"), int)]
-    top = sorted((r for r in recs if isinstance(r.get("yesterday_visitors"), int)), key=lambda r: -r["yesterday_visitors"])[:3]
-    errors = [r["domain"] for r in recs if r.get("yesterday_visitors") is None]
-    dates = sorted({r.get("date") for r in recs if r.get("date")})
-    base = dt.date.fromisoformat(dates[-1]) - dt.timedelta(days=1) if dates else None
-    return {
-        "visit_day": base,
-        "checked_at": data.get("checked_at"),
-        "yesterday": sum(y) if y else None,
-        "day_before": sum(p) if p else None,
-        "counted_sites": len(y),
-        "top": [(r["domain"], r["yesterday_visitors"]) for r in top],
-        "no_data": errors,
-    }
-
-
-def blogger_pageviews(repo: str, ref: str, now_utc: dt.datetime):
-    path = "data/blogger_total_pageviews.json"
-    cur = show_json(repo, ref, path) or {}
-    prev_sha = rev_before(repo, ref, path, (now_utc - dt.timedelta(hours=20)).isoformat())
-    prev = show_json(repo, prev_sha, path) if prev_sha else None
-
-    def table(d):
-        return {b["url"]: b["total_pageviews"] for b in (d or {}).get("blogs", []) if isinstance(b.get("total_pageviews"), int)}
-
-    c, p = table(cur), table(prev)
-    common = set(c) & set(p)
-    return {
-        "generated_at": cur.get("generated_at"),
-        "prev_generated_at": (prev or {}).get("generated_at"),
-        "total": sum(c.values()) if c else None,
-        "ok": cur.get("successful"),
-        "all": cur.get("total_blogs"),
-        "delta": (sum(c[u] for u in common) - sum(p[u] for u in common)) if common else None,
-    }
-
-
-def failed_runs(since_utc: dt.datetime):
+def failed_runs(since: dt.datetime):
     try:
         out = subprocess.run(
-            ["gh", "api", f"repos/{REPO_SLUG}/actions/runs?status=failure&per_page=100&created=>={since_utc.strftime('%Y-%m-%dT%H:%M:%SZ')}"],
+            ["gh", "api", f"repos/{REPO_SLUG}/actions/runs?status=failure&per_page=100&created=>={since.strftime('%Y-%m-%dT%H:%M:%SZ')}"],
             check=True, capture_output=True, text=True, timeout=60,
         ).stdout
         data = json.loads(out)
         names = collections.Counter(r["name"] for r in data.get("workflow_runs", []))
-        return {"count": data.get("total_count", 0), "top": names.most_common(3)}
-    except Exception as exc:  # gh 미인증 등
+        return {"count": data.get("total_count", 0), "top": names.most_common(5)}
+    except Exception as exc:
         return {"count": None, "top": [], "error": str(exc)[:120]}
 
 
-def recent_work(repo: str, ref: str, since_utc: dt.datetime):
-    lines = git(repo, "log", ref, f"--since={since_utc.isoformat()}", "--no-merges", "--format=%s").splitlines()
-    return [l for l in lines if "[skip ci]" not in l][:5]
+# ---------------------------------------------------------------- formatting
+def n(v):
+    return "확인불가" if v is None else f"{v:,}"
 
 
-def fmt(n):
-    return "확인불가" if n is None else f"{n:,}"
+def sg(v):
+    return "" if v is None else f"{v:+,}"
 
 
-def signed(n):
-    return "" if n is None else f"{n:+,}"
+def usd(v):
+    if v is None:
+        return "확인불가"
+    return f"-${abs(v):,.2f}" if v < 0 else f"${v:,.2f}"
 
 
 def build(repo: str, ref: str, report_date: dt.date):
-    now_utc = dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.now(dt.timezone.utc)
     yday = (report_date - dt.timedelta(days=1)).isoformat()
-    receipts = receipts_for_day(repo, ref, yday)
-    wp_n, wp_ok, wp_miss = summarize_receipts(receipts, "wp_")
-    bs_n, bs_ok, bs_miss = summarize_receipts(receipts, "blogger_")
-    wv = wp_visitors(repo, ref)
-    bp = blogger_pageviews(repo, ref, now_utc)
-    fr = failed_runs(now_utc - dt.timedelta(hours=24))
-    work = recent_work(repo, ref, now_utc - dt.timedelta(hours=24))
+    ad = adsense(repo, ref, now)
+    yt = youtube(repo, ref, now)
+    wp = wordpress(repo, ref)
+    bs = blogspot(repo, ref, now)
+    (wp_n, wp_ok, wp_miss), (bs_n, bs_ok, bs_miss) = receipts(repo, ref, yday)
+    exp = domains_expiring(repo, ref, report_date)
+    fr = failed_runs(now - dt.timedelta(hours=24))
 
+    # ---- 총장이 챙길 것 (중요도 순)
+    todo: list[str] = []
+    for d, kind in wp["down"]:
+        if kind != "방문자 수집 안 됨":
+            todo.append(f"[사이트] {d}: {kind}. 접속 확인 필요")
+    for d, e, left, prov in exp:
+        state = f"이미 만료, {-left}일 지남" if left < 0 else f"{left}일 남음"
+        todo.append(f"[도메인] {d} 만료일 {e} ({state}, {prov})")
+    big = [r[0] for r in yt["rows"] if isinstance(r[3], int) and r[3] >= YPP_SUBS]
+    if big:
+        todo.append(f"[수익] 유튜브 수익 미연결: {', '.join(big)} (구독 {YPP_SUBS:,}명 이상). 수익 조회 권한 연결 필요")
+    if ad["yesterday"] == 0:
+        todo.append("[수익] 애드센스 어제 수익 $0. 광고 노출 상태 확인")
+    if wp_miss:
+        todo.append(f"[발행] WordPress 어제 미완료 {len(wp_miss)}/{wp_n}곳")
+    if bs_miss:
+        todo.append(f"[발행] Blogspot 어제 미완료 {len(bs_miss)}/{bs_n}곳")
+    if fr["count"]:
+        top = fr["top"][0]
+        todo.append(f"[자동화] 실패 실행 {fr['count']}건 (최다: {top[0]} {top[1]}건)")
+    if bs["failed"]:
+        todo.append(f"[집계] Blogspot 페이지뷰 수집 실패 {len(bs['failed'])}곳")
+    for label, stamp in (("애드센스", ad["checked_at"]), ("WP 방문자", wp["checked_at"]), ("블로그스팟 PV", bs["checked_at"])):
+        a = age_hours(stamp, now)
+        if a is not None and a > 30:
+            todo.append(f"[집계] {label} 데이터가 {int(a)}시간 전 값")
+
+    # ---- 카톡 (200자)
     md = f"{report_date.month}/{report_date.day}"
-    vd = wv["visit_day"]
-    vd_s = f"{vd.month}/{vd.day}" if vd else "?"
-    wp_delta = None if wv["yesterday"] is None or wv["day_before"] is None else wv["yesterday"] - wv["day_before"]
-    kakao_lines = [
+    if ad["yesterday"] is not None:
+        money = f"애드센스 어제 {usd(ad['yesterday'])}·이번달 {usd(ad['month'])}"
+    else:
+        money = f"애드센스 누적 {usd(ad['ytd'])}" + (f"(하루 {usd(ad['ytd_delta'])})" if ad["ytd_delta"] is not None else "")
+    yt_line = f"유튜브 조회 {sg(yt['views_delta']) or '확인불가'}(수익 미연결)"
+    kakao = "\n".join([
         f"[런던 아침보고 {md}]",
-        f"WP 어제발행 {len(wp_ok)}/{wp_n}, {vd_s} 방문 {fmt(wv['yesterday'])}" + (f"({signed(wp_delta)})" if wp_delta is not None else ""),
-        f"블로그스팟 어제발행 {len(bs_ok)}/{bs_n}, 누적PV {fmt(bp['total'])}" + (f"({signed(bp['delta'])})" if bp["delta"] is not None else ""),
-        f"Actions 실패 24h: {fmt(fr['count'])}건",
-        "상세는 메일 확인",
-    ]
-    kakao = "\n".join(kakao_lines)
+        f"💰{money}",
+        yt_line,
+        f"WP 방문 {n(wp['total'])}·발행 {len(wp_ok)}/{wp_n}",
+        f"블로그스팟 PV {sg(bs['delta']) or '확인불가'}·발행 {len(bs_ok)}/{bs_n}",
+        f"챙길 것 {len(todo)}건 → 메일·대시보드",
+    ])
     if len(kakao) > 200:
         kakao = kakao[:199] + "…"
 
-    def join(xs):
-        return ", ".join(xs) if xs else "없음"
+    # ---- 텍스트 메일
+    vd = wp["visit_day"]
+    T = [f"런던프로젝트 아침 보고 {report_date.isoformat()} (발행 기준일 {yday} KST)", ""]
+    T += ["■ 1. 밤새 번 돈",
+          f"- 애드센스 오늘(지금까지) {usd(ad['today'])} / 어제 {usd(ad['yesterday'])} / 최근7일 {usd(ad['last7'])} / 이번달 {usd(ad['month'])} / 올해 {usd(ad['ytd'])}",
+          f"- 올해 누적의 하루 변화: {usd(ad['ytd_delta'])} (수집 {ad['checked_at']} / 비교 {ad['prev_checked_at']})"]
+    if not ad["has_periods"]:
+        T.append("- 오늘·어제·이번달 값은 수익 수집 개선분이 main에 반영된 다음 날부터 표시됩니다")
+    for d, y, v, dd in ad["rows"][:10]:
+        T.append(f"  · {d}: 어제 {usd(y) if y is not None else '-'} / 올해 {usd(v)}")
+    T.append(f"- 유튜브 수익: 아직 연결 안 됨(YouTube Analytics 수익 권한 필요). 구독 {YPP_SUBS:,}명 이상 채널: "
+             + (", ".join(f"{r[0]} {r[3]:,}명" for r in yt["rows"] if isinstance(r[3], int) and r[3] >= YPP_SUBS) or "없음"))
+    T += ["", "■ 2. 총장이 챙길 것"] + ([f"- {t}" for t in todo] or ["- 없음"])
+    T += ["", f"■ 3. WordPress 방문자 ({vd} 하루, 많은 순)"]
+    T += [f"  {i}. {d} {v:,} ({sg(v - p) if isinstance(p, int) else '-'})" for i, (d, v, p, _) in enumerate(wp["rows"][:15], 1)]
+    T += [f"  합계 {n(wp['total'])} (전날 {n(wp['prev_total'])})"]
+    T += ["", "■ 4. Blogspot 하루 페이지뷰 증가 (많은 순, 공개 위젯 추정치)"]
+    T += [f"  {i}. {t} {sg(d) or '-'} (누적 {v:,})" for i, (t, d, v) in enumerate(bs["rows"][:15], 1)]
+    T += ["", "■ 5. 유튜브 채널 하루 조회 증가 (많은 순)"]
+    T += [f"  {i}. {nm} {sg(d) or '-'} (누적 {v:,}, 구독 {n(s)})" for i, (nm, d, v, s, _) in enumerate(yt["rows"][:15], 1)]
+    T += ["", "■ 6. 어제 발행 미완료",
+          "- WP: " + (", ".join(f"{k}({s})" for k, s in wp_miss) or "없음"),
+          "- Blogspot: " + (", ".join(f"{k}({s})" for k, s in bs_miss) or "없음"),
+          "", "■ 7. 자동화 실패 (최근 24시간, 많은 순)"]
+    T += [f"  · {nm} {c}건" for nm, c in fr["top"]] or ["  · 없음"]
+    T += ["", "※ GitHub에 커밋된 자동 수집 기록 기준. VERIFIED_COMPLETE 아님. 애드센스는 예상 수익(USD)."]
+    text = "\n".join(T)
 
-    body = [
-        f"런던프로젝트 아침 보고 ({report_date.isoformat()}, 기준: 어제 {yday} KST)",
-        "",
-        "1. WordPress",
-        f"- 어제 발행 완료(영수증 PUBLISHED): {len(wp_ok)}/{wp_n}",
-        f"- 미완료(발송·대기·실패, PUBLISHED 아님): {join(wp_miss)}",
-        f"- {vd or '?'} 하루 방문자 합계: {fmt(wv['yesterday'])}명 (그 전날 {fmt(wv['day_before'])}명, {signed(wp_delta) or '증감 확인불가'}), 집계 사이트 {wv['counted_sites']}곳",
-        f"- 방문 상위: {join([f'{d} {v:,}' for d, v in wv['top']])}",
-        f"- 방문자 수집 실패: {join(wv['no_data'])}",
-        f"- 수집 시각: {wv['checked_at']}",
-        "",
-        "2. Blogspot",
-        f"- 어제 발행 완료(영수증 PUBLISHED): {len(bs_ok)}/{bs_n}",
-        f"- 미완료(발송·대기·실패, PUBLISHED 아님): {join(bs_miss)}",
-        f"- 누적 페이지뷰(공개 위젯 추정치): {fmt(bp['total'])} (전일 대비 {signed(bp['delta']) or '확인불가'}), 수집 성공 {bp['ok']}/{bp['all']}",
-        f"- 수집 시각: {bp['generated_at']} (비교 기준 {bp['prev_generated_at']})",
-        "",
-        "3. 프로젝트 진행",
-        f"- 최근 24시간 GitHub Actions 실패 실행: {fmt(fr['count'])}건"
-        + (f" (많은 순: {join([f'{n} {c}건' for n, c in fr['top']])})" if fr["top"] else ""),
-        "- 최근 24시간 주요 커밋:",
-        *([f"  · {w}" for w in work] or ["  · 없음"]),
-        "",
-        "※ 숫자는 GitHub에 커밋된 자동 수집 기록 기준이며, 공개 URL 실측 검증(VERIFIED_COMPLETE)이 아닙니다.",
-    ]
-    return {
-        "kakao": kakao,
-        "email_subject": f"[런던 아침보고] {report_date.isoformat()} WP {len(wp_ok)}/{wp_n} · 블로그스팟 {len(bs_ok)}/{bs_n}",
-        "email_body": "\n".join(body),
-    }
+    # ---- HTML 대시보드
+    def table(head, rows):
+        h = "".join(f"<th>{html.escape(str(x))}</th>" for x in head)
+        b = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
+        return f"<table><thead><tr>{h}</tr></thead><tbody>{b or '<tr><td colspan=9>데이터 없음</td></tr>'}</tbody></table>"
+
+    def kpi(label, value, sub="", cls="kpi"):
+        return (f'<div class="{cls}"><div class=l>{html.escape(label)}</div><div class=v>{html.escape(value)}</div>'
+                f"<div class=s>{html.escape(sub)}</div></div>")
+
+    if ad["yesterday"] is not None:
+        money_main, money_label = usd(ad["yesterday"]), "💰 애드센스 어제 예상 수익"
+    else:
+        money_main, money_label = usd(ad["ytd_delta"]), "💰 애드센스 하루 변화(누적 차이)"
+    gen = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    H = f"""<!DOCTYPE html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>총장 아침 대시보드</title><style>
+body{{font-family:'Noto Sans KR',system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1f2937;font-size:15px;line-height:1.6}}
+main{{max-width:880px;margin:0 auto;padding:20px}} h1{{font-size:22px;margin:0 0 4px}} h2{{font-size:17px;margin:28px 0 8px;border-left:4px solid #2563EB;padding-left:8px}}
+.meta{{color:#6b7280;font-size:13px}} .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}}
+.kpi{{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px}} .kpi .l{{font-size:12px;color:#6b7280}} .kpi .v{{font-size:22px;font-weight:700}} .kpi .s{{font-size:12px;color:#6b7280}}
+.money .v{{color:#047857}} ul.todo{{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 12px 12px 30px;margin:0}}
+table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;font-size:14px}} th,td{{padding:6px 10px;border-bottom:1px solid #f0f1f3;text-align:left}} th{{background:#f3f4f6;font-weight:600}}
+.note{{font-size:12px;color:#6b7280;margin-top:24px}}
+</style></head><body><main>
+<h1>총장 아침 대시보드 · {report_date.isoformat()}</h1>
+<div class=meta>발행 기준일 {yday} KST · 생성 {gen} KST</div>
+<div class=kpis>
+{kpi(money_label, money_main, f"이번달 {usd(ad['month'])} · 올해 {usd(ad['ytd'])}", "kpi money")}
+{kpi('유튜브 하루 조회', sg(yt['views_delta']) or '확인불가', "수익 미연결 · 조회수 기준")}
+{kpi(f'WP 방문 ({vd})', n(wp['total']), f"전날 {n(wp['prev_total'])}")}
+{kpi('블로그스팟 하루 PV', sg(bs['delta']) or '확인불가', f"누적 {n(bs['total'])}")}
+{kpi('어제 발행', f"{len(wp_ok) + len(bs_ok)}/{wp_n + bs_n}", f"WP {len(wp_ok)}/{wp_n} · BS {len(bs_ok)}/{bs_n}")}
+{kpi('자동화 실패 24h', n(fr['count']))}
+</div>
+<h2>총장이 챙길 것</h2><ul class=todo>{''.join(f'<li>{html.escape(t)}</li>' for t in todo) or '<li>없음</li>'}</ul>
+<h2>💰 애드센스 사이트별 (어제 많은 순)</h2>
+{table(['사이트', '어제', '올해 누적', '누적 하루 변화'], [(d, usd(y) if y is not None else '-', usd(v), usd(dd) if dd is not None else '-') for d, y, v, dd in ad['rows']])}
+<div class=meta>오늘 {usd(ad['today'])} · 최근 7일 {usd(ad['last7'])} · 수집 {html.escape(str(ad['checked_at']))} · 유튜브 수익은 아직 미연결</div>
+<h2>WordPress 방문자 ({vd}, 많은 순)</h2>
+{table(['#', '사이트', '방문', '전날 대비', '글 수'], [(i, d, f'{v:,}', sg(v - p) if isinstance(p, int) else '-', n(t)) for i, (d, v, p, t) in enumerate(wp['rows'], 1)])}
+<div class=meta>수집 {html.escape(str(wp['checked_at']))}</div>
+<h2>Blogspot 하루 페이지뷰 증가 (많은 순)</h2>
+{table(['#', '블로그', '하루 증가', '누적'], [(i, t, sg(d) or '-', f'{v:,}') for i, (t, d, v) in enumerate(bs['rows'], 1)])}
+<div class=meta>수집 {html.escape(str(bs['checked_at']))} · 비교 {html.escape(str(bs['prev_checked_at']))} · 공개 위젯 추정치</div>
+<h2>유튜브 채널 하루 조회 증가 (많은 순)</h2>
+{table(['#', '채널', '하루 조회', '누적 조회', '구독자', '구독 변화'], [(i, nm, sg(d) or '-', f'{v:,}', n(s), sg(ds) or '-') for i, (nm, d, v, s, ds) in enumerate(yt['rows'], 1)])}
+<div class=meta>수집 {html.escape(str(yt['checked_at']))} · 비교 {html.escape(str(yt['prev_checked_at']))}</div>
+<h2>어제 발행 미완료</h2>
+{table(['구분', '사이트', '상태'], [('WP', k, s) for k, s in wp_miss] + [('Blogspot', k, s) for k, s in bs_miss])}
+<h2>자동화 실패 (최근 24시간, 많은 순)</h2>
+{table(['워크플로', '실패'], fr['top'])}
+<p class=note>GitHub에 커밋된 자동 수집 기록 기준이며 VERIFIED_COMPLETE가 아닙니다. 애드센스는 예상 수익(USD), 블로그스팟 PV는 공개 위젯 추정치입니다.</p>
+</main></body></html>"""
+
+    subject = f"[런던 아침보고] {report_date.isoformat()} 💰{money_main} · 챙길 것 {len(todo)}건"
+    return {"kakao": kakao, "email_subject": subject, "email_body": text, "html": H}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--ref", default="origin/main")
-    ap.add_argument("--date", help="보고 날짜(KST), 기본=오늘")
+    ap.add_argument("--date")
+    ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--html-out", help="대시보드 HTML을 이 경로에도 저장")
     a = ap.parse_args()
     report_date = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
-    ensure_history(a.repo)
-    json.dump(build(a.repo, a.ref, report_date), sys.stdout, ensure_ascii=False, indent=2)
+    if not a.no_fetch:
+        ensure_history(a.repo)
+    out = build(a.repo, a.ref, report_date)
+    if a.html_out:
+        with open(a.html_out, "w", encoding="utf-8") as f:
+            f.write(out["html"])
+    json.dump(out, sys.stdout, ensure_ascii=False, indent=2)
     print()
 
 

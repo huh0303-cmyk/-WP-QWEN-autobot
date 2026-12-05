@@ -9,3 +9,10 @@
   - `gh api` 최근 24시간 실패 Actions 실행 수
 - 테스트: 2026-12-06 05:25 KST 카톡 테스트 1건 성공, Gmail 테스트 1건 발송(id 1a247e2611595813)
 - 한계: 숫자는 자동 수집 기록 기준이며 VERIFIED_COMPLETE 아님. 수집 워크플로가 늦게 돌면 보고에 수집 시각을 그대로 표기.
+
+## 개편 (2026-12-06 05:33 KST 총장 요청: "밤새 돈 얼마 벌었나", 내림차순, 챙길 것 대시보드)
+- 맨 위: 애드센스 예상 수익. `scripts/adsense_revenue_snapshot.py`에 TODAY/YESTERDAY/LAST_7_DAYS/MONTH_TO_DATE(사이트별) 추가 → main 병합 후 다음 수집부터 표시. 그 전에는 올해 누적의 하루 차이로 표시.
+- 유튜브 수익: 수집 경로 없음(YouTube Analytics 수익 권한 미연결). 구독 1,000명 이상 채널은 서울국제대학-TOPIK센터(5,830명) 1곳.
+- 사이트·블로그·채널별 숫자는 모두 많은 순 정렬. "총장이 챙길 것" 목록: 접속 불가 사이트, 만료 도메인, 미발행, 자동화 실패, 오래된 수집값.
+- 2026-12-06 확인: theseouljournal.com, ki-korea.com, sis-korea.com, ksa-korea.org 만료일 경과(domain_billing_snapshot) + DNS 조회 실패. jobkorea365.com SSL 오류.
+- 아침 실행 시 수집 워크플로(daily-google-metrics-snapshot, daily-site-traffic, blogger-total-pageviews-sync)를 먼저 수동 실행해 최신값 확보(정기 cron은 5시간 이상 늦게 도는 날이 있음).
