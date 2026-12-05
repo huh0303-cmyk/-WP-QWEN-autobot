@@ -2,7 +2,7 @@
   "formats": {
     "long": {
       "status": "VERIFIED_PRIVATE",
-      "privacy_status": "private",
+      "privacy_status": "public",
       "sha256": "058e5fd2c642ee2dbe4368c663ff8b300ca6eef75ae328f1de91f43dce556340",
       "run_id": "47512190659",
       "reserved_at": "2026-12-05T11:01:04.291748+00:00",
