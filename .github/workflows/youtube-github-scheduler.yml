@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: youtube-scheduler
@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 180
     env:
       PYTHONUNBUFFERED: "1"
+      GITHUB_TOKEN: ${{ github.token }}
       YOUTUBE_COST_HOLD: ${{ vars.YOUTUBE_COST_HOLD }}
       YOUTUBE_AUTO_PUBLISH_ENABLED: ${{ vars.YOUTUBE_AUTO_PUBLISH_ENABLED }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
