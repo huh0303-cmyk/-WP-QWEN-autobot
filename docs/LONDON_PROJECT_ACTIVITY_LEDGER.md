@@ -1,5 +1,11 @@
 # 런던프로젝트 작업 원장 정책
 
+## 2026-12-05 — 워드프레스 전용 역할별 지침 커밋
+- task_id: `wordpress-role-guidelines-20261205`; 담당: 런던프로젝트클로드. 요청: 총장(워드프레스 별도, 황금주제·키워드 365일 캘린더 / 글쓰기 2,300~4,000자 / 이미지 / 퀄리티 SEO 점수·배치, 사이트별 카테고리·독자·톤앤매너).
+- 추가: `docs/wordpress/`(README + 역할 4개), `config/wordpress/wp_role_policy.json`, `config/wordpress/wp_site_profiles.json`(활성 일반 블로그 22개, `automation_hub_sites.json`과 대조 일치), `config/wordpress/calendar/_TEMPLATE.csv`, 읽기 전용 검사기 `scripts/wordpress/validate_wp_calendar.py`와 테스트 11개(통과).
+- 발행 코드·워크플로는 바꾸지 않았다. 코드와 지침의 차이(SITE_PERSONA 최소 1,800~3,000자, 캘린더 미연결, SEO 점수의 제목 숫자 +2점)는 `wp_role_policy.json`의 `known_code_gaps_2026_12_05`에 기록, 코드 반영은 총장 승인 후.
+- 미해결 결정: korea365 사이트 성격(당일 이슈형 vs 신규 입국자 가이드), k-health365 카테고리 3→2, kieca 독자 정의. 계절 이슈 값은 추정으로 표시.
+
 ## 2026-12-05 — HISTORY 공개 완료·로컬 폴백 실증·음악 요청 정정
 - task_id: `history-router-music-20261205`; 실제 담당: 현재 Codex. HISTORY 기존 두 영상 `Hw7WzoIArmY`, `vMKLsrH0EoY`를 사용자 최신 지시대로 공개 전환했고, 기존 ID 재검증 Actions47518059436 SUCCESS/정확한 채널/processing succeeded/public 영수증을 확인했다. API status403은 보존하고 Studio에서 저장 후 재검증했으며 중복 업로드하지 않았다. 맞춤 썸네일 전화 인증은 계속 유예한다.
 - 후속 실제 응답: 새 체인 저장 후 Aside 작업 `alcNJHdx2Hm7Nie8`가 `ASIDE_FALLBACK_READY`로 완료됐다. 예비 Codex `gpt-6-luna`와 OpenRouter 무료 `particle-ai/particle-1:free`도 각각 HTTP200/READY를 확인했다. 안티그래비티 인증서/주소 변경 승인은 계속 대기 상태로 적용하지 않았다.
