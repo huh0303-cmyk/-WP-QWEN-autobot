@@ -1762,3 +1762,7 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Meta auth run47471065608 still has Instagram/Facebook rejected credentials and partial Threads auth; repaired control-status save succeeded and current public dashboard JSON was fetched back. Chrome Meta login form requires owner authentication. YouTube run47470720145 remains in progress; next agent must inspect final receipt before claiming production success. Insurance Gemini429/SEO69 and jobkorea365 connectivity remain unresolved.
 - Canonical report/evidence: docs/PUBLISHING_RECOVERY_2026-12-05.md and docs/evidence/*recovery-2026-12-05.json. No credentials committed.
 
+
+## aside-login-routing-20261205
+- Owner assigns login to Aside; prior manual Chrome handoff replaced. Aside session eRjSwiWTJFPUYTZr errored before work with Google model403 service permission denial. No authenticated login or Antigravity instruction is claimed. Current assistant owns the performed URL/title/destination verification; independent comprehensive content-quality review remains unassigned. See docs/PUBLISHING_RECOVERY_2026-12-05.md for exact evidence, blocked state and next action.
+
