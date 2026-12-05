@@ -154,7 +154,8 @@ def audit_site(domain: str, profile: dict, policy: dict, session) -> tuple[dict,
             flags.append("WRONG_LANGUAGE_KO_ON_EN")
         elif lang == "en" and hangul > 300:
             flags.append("KOREAN_BLOCK_ON_EN")
-        if lang == "ko" and latin > hangul * 2:
+        # 한국어 글은 출처명·영문 고유명사가 많아 비율 판정이 틀린다(koreanews365 155/161 오탐). 한글 300자 미만만.
+        if lang == "ko" and hangul < 300:
             flags.append("WRONG_LANGUAGE_EN_ON_KO")
         if AFFILIATE_WIDGET.search(body_html):
             flags.append("AFFILIATE_WIDGET")
