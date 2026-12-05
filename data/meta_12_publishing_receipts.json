@@ -365,7 +365,7 @@
     "published_at_kst": "2026-12-05T11:42:01.221904+09:00"
   },
   "2026-12-05:threads:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -388,6 +388,9 @@
     },
     "lesson_number": 3,
     "caption": "📚 오늘의 중국어 초급 · 3강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you."
+    "card_text": "① 你好！ · nǐ hǎo\n니 하오 | 안녕하세요\nHello!\n\n② 我叫克里斯。 · wǒ jiào Kèlǐsī\n워 지아오 커리스 | 제 이름은 크리스입니다\nMy name is Chris.\n\n③ 很高兴认识你。 · hěn gāoxìng rènshi nǐ\n헌 가오싱 런스 니 | 만나서 반갑습니다\nNice to meet you.",
+    "id": "18024514190728984",
+    "public_url": "https://www.threads.com/@chinese.sos1/post/DgjYD3AG93_",
+    "published_at_kst": "2026-12-05T13:02:54.670978+09:00"
   }
 }
