@@ -191,7 +191,16 @@ class GitHub:
     def run(self, run_id):
         r = self.request('GET', 'actions/runs/'+str(int(run_id)))
         r.raise_for_status()
-        return r.json()
+        result = r.json()
+        if result.get('status') == 'completed' and result.get('conclusion') == 'success':
+            # A successful selector/summary must not hide a failed publisher.
+            jobs = self.request('GET', f'actions/runs/{int(run_id)}/jobs?per_page=100')
+            jobs.raise_for_status()
+            failed = {'failure', 'cancelled', 'timed_out', 'startup_failure'}
+            if any(job.get('conclusion') in failed for job in jobs.json().get('jobs', [])):
+                result = dict(result, conclusion='failure', reported_run_conclusion='success',
+                              reconciliation_reason='publisher_job_failed')
+        return result
 
     def handoff(self, run_id, site_id):
         r = self.request('GET', f'actions/runs/{int(run_id)}/artifacts')
