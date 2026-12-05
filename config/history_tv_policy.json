@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "channel_key": "history",
+  "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+  "timezone": "Asia/Seoul",
+  "longform_seconds": [60, 900],
+  "shorts_seconds": [30, 60],
+  "tts_priority": ["qwen3_tts"],
+  "tts_failure": "stop_without_upload",
+  "qwen_model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "qwen_speaker": "Ryan",
+  "daily_including_weekends": true,
+  "schedule": "existing stable randomized calendar slot; never fixed daily cron",
+  "first_episode_privacy": "private",
+  "unreviewed_episode": "WAITING_REVIEWED_PACKAGE",
+  "package_root": "config/history_episodes",
+  "receipt_root": "data/history_tv_receipts",
+  "notes": "Paid generation and silent/stock-footage substitutions are unsupported. Dated source/rights-reviewed packages are required. Existing other-channel settings and OAuth secrets are unchanged."
+}

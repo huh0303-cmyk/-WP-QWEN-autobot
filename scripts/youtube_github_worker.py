@@ -262,12 +262,17 @@ def _knowledge(env: dict[str, str], log_handle) -> str:
     channel = env["CHANNEL_KEY"]
     if channel == "history":
         import datetime as _dt
-        from pick_knowledge_topic import history_today, KST
+        from pick_knowledge_topic import KST
         today = _dt.datetime.now(KST)
         if env.get("EPISODE_DATE") != today.date().isoformat():
             raise RuntimeError("HISTORY_DATE_MISMATCH: History Today must publish an event for today's KST date; do not reuse a past episode")
-        env["TOPIC"] = history_today(today)
-        env["TOPIC_KEYWORD"] = env["TOPIC"]
+        # Source-reviewed dated packages replace the legacy footage-only search.
+        # No arbitrary event, unrelated footage, paid voice or silent fallback.
+        if env.get('HISTORY_PREPARED') != 'true':
+            _run([sys.executable, 'scripts/history_tv_pipeline.py', '--date', env['EPISODE_DATE']], env, log_handle)
+        _run([sys.executable, 'scripts/youtube_calendar_result.py', 'upload-start'], env, log_handle)
+        _run([sys.executable, 'scripts/history_tv_upload.py', '--date', env['EPISODE_DATE']], env, log_handle)
+        return 'artifacts/youtube_curio_result.json'
     output = ROOT / "curio_longform_output" / channel / "en"
     if output.exists():
         shutil.rmtree(output)
