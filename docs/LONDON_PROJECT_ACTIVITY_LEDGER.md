@@ -1,5 +1,13 @@
 # 런던프로젝트 작업 원장 정책
 
+## 2026-12-05 — HISTORY 공개 완료·로컬 폴백 실증·음악 요청 정정
+- task_id: `history-router-music-20261205`; 실제 담당: 현재 Codex. HISTORY 기존 두 영상 `Hw7WzoIArmY`, `vMKLsrH0EoY`를 사용자 최신 지시대로 공개 전환했고, 기존 ID 재검증 Actions47518059436 SUCCESS/정확한 채널/processing succeeded/public 영수증을 확인했다. API status403은 보존하고 Studio에서 저장 후 재검증했으며 중복 업로드하지 않았다. 맞춤 썸네일 전화 인증은 계속 유예한다.
+- 폴백: 기존9Router의 Aside/CLI 연결과 낮은 추론 설정, 시작프로그램을 확인했다. 실제 소진된 Antigravity Claude를 첫 경로로 둔 임시 체인에서 다른 Claude 계정으로 넘어가 HTTP200 `FALLBACK_OK` 및 구조화 도구 호출을 확인했다. 임시 체인은 삭제하고 `london-work`/`london-draft`의 기존 구독→Antigravity→무료 폴백을 저장/재조회했다. 모든 경로 무제한을 보장하지 않는다.
+- 정기 점검 정정: 소유자가 점검용 자동화를 원하지 않는다고 명확히 지시했다. 새 루틴 `g9eenky96LZE5NIB`와 이전 루틴 `5BtRxktwBbU5x1Va` 모두 paused/nextRunAt null 재조회, 내용과 이력 보존. 대체 GitHub 라우터 점검 생성하지 않았다.
+- 네이티브 Antigravity2.36.0은 Gemini/Claude·GPT 주간0%/추가크레딧0을 실제 화면 확인.9Router 공급자 연결과 앱 자체의 요청 연결은 다르다. 네이티브 브리지는 현재 미연결(프록시 정지/인증서 없음/DNS 꺼짐). Windows 루트 인증서 신뢰 및 Google 주소2개 로컬 전달이 필요한9Router 공식 방식의 구체 승인을 요청했고 아직 적용하지 않았다. 상세 범위/복구: `docs/LOCAL_AI_FALLBACK_2026-12-05.md`.
+- 음악: CPU 최소모델 설치와30초4곡/90초2곡 파일 생성은 실재하나 보컬·가사 검증을 하지 않았다. 소유자가 기타만 들린다고 반려했다. 요구는150–180초 일본어/불어 여성 보컬 사랑 노래, 별도 완성 가사이며 아직 미완료. 이전 think:false가 의미 LM 계획을 생략한 것을 소스에서 확인했으나 원인 확정/수정 성공은 주장하지 않는다.
+- 남은 발행: Invention 실제 영상 미검증, healing47515755708은 검증 자연 현장음 필수 게이트에서 실패, NASA 제외, 기존 cafe-jazz 공개2yECC4BktVc 중복 금지. 향후 날짜 HISTORY 검토 패키지는 추가 제작 필요. 실제 글/영상 발행이 우선이며 점검 루틴으로 대체하지 않는다.
+
 ## 2026-11-24 — 활성 WordPress 23개 즉시 발행·공개 검증
 - task_id: `wordpress-23-publish-now-20261124-2200`
 - 요청/승인: 소유자가 2026-11-24 KST에 활성 WordPress 23개 각각 1건의 즉시 공개 발행을 명시적으로 요청했다. 기존 자동화 코드와 설정은 변경하지 않았다.

@@ -38,4 +38,12 @@ Task: `history-tv-20261205`. Execution owner: current Codex assistant.
 
 - Installed Pinokio started successfully, but its version lacks the `/pinokio/path/pterm` route (404); configured-home/PATH executable checks also found no pterm. Do not claim working launcher automation or update/install without authorization. This run uses the same official Qwen model on the GitHub CPU runner; does not depend on keeping the PC open.
 - A reviewed package currently exists only for December5. Later daily slots stop with `WAITING_REVIEWED_PACKAGE` until sourced scripts/assets are available. Year-round autonomous research/factual approval is not complete.
-- Public release and current final Actions result must be appended before reporting public completion. Future reviewed packages remain outstanding.
+- Public release has since completed as recorded below. Future reviewed packages remain outstanding.
+
+## Verified public release (supersedes pending status above)
+
+- Owner explicitly changed the first episode requirement from private to PUBLIC. API-only release run47516204765 failed403 because the current token cannot update status; it did not upload replacement videos.
+- Used the existing signed-in YouTube Studio to save Public on the two stored IDs, then ran existing-ID reconciliation. Final [Actions47518059436](https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47518059436) SUCCESS.
+- Final receipt readback: long `Hw7WzoIArmY` PUBLIC/processing succeeded/PT2M5S and Short `vMKLsrH0EoY` PUBLIC/processing succeeded/PT42S, both exact channel `UCVBvZwodUF4s57KeNicxQ3w`. Receipt: `data/history_tv_receipts/history-2026-12-05-montgomery.json`; workflow dashboard reconciled. No new upload during repair/release.
+- PR354 merged at `fd33b28b37d1db382043bc9cc7cd342311591888`. Custom thumbnail remains explicitly deferred by owner, automatic YouTube thumbnail accepted. Phone verification was not attempted. Daily source-reviewed packages beyond December5 are still outstanding.
+- Additional public cafe-jazz receipt already exists: `2yECC4BktVc`, run47470720145. Avoid duplicate publication. Healing run47515755708 failed before upload: verified natural field recording required. Preserve this gate; no synthetic rain is approved. Invention publication is not yet verified. NASA remains excluded while suspended; owner appeal already submitted, cause not independently established.
