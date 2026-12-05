@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-06T05:46:51.996039+09:00",
+  "checked_at_kst": "2026-12-06T07:34:37.633777+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -103,7 +103,7 @@
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_SOS",
       "handle": "seoul_japanese1",
-      "subscribers": 39,
+      "subscribers": 40,
       "views": 25530,
       "videos": 146,
       "connected": true
