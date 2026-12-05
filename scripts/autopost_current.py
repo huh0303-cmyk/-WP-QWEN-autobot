@@ -76,6 +76,9 @@ _original_wp_post = base.wp_post
 def _readable_wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, reporter, category_hint=""):
     if site.get("url", "").rstrip("/").lower() in {"https://koreanews365.com", "http://koreanews365.com"}:
         return _original_wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, reporter, category_hint)
+    from editorial_topic_scope import foreign_jurisdiction_conflict
+    if foreign_jurisdiction_conflict(site.get("url", ""), title):
+        return {"ok": False, "error": "ARTICLE_TOPIC_BLOCKED: title outside the destination's editorial scope"}
     try:
         count = validate_article_length(body_html)
     except ValueError as exc:

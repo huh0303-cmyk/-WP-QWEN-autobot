@@ -1,0 +1,44 @@
+name: Publishing recovery exact-site verification
+on:
+  workflow_dispatch:
+    inputs:
+      hold_offtopic_post:
+        description: 'Move only verified off-topic JobInKorea post 1716 to draft; backup and readback required'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: publishing-recovery-exact-site
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    environment: social-publish
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests -q
+      - name: Read-only TikTok posting identity check
+        continue-on-error: true
+        env:
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_ACCESS_TOKEN_ENGLISH: ${{ secrets.TIKTOK_ACCESS_TOKEN_ENGLISH }}
+        run: python scripts/tiktok_publishing_preflight.py
+      - name: Backup and hold only the exact wrong-jurisdiction post
+        if: inputs.hold_offtopic_post
+        env:
+          JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
+          WP_USER: ${{ secrets.WP_USER || 'huh0303@gmail.com' }}
+        run: python scripts/hold_offtopic_recovery_post.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publishing-recovery-${{ github.run_id }}
+          path: |
+            reports/tiktok_publishing_preflight.json
+            artifacts/jobinkorea1716-*.json
+          if-no-files-found: warn
+          retention-days: 30

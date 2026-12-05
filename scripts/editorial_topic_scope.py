@@ -123,11 +123,25 @@ DOMAIN_TOPIC_RULES = {
 }
 
 
+def foreign_jurisdiction_conflict(site_url: str, text: str) -> bool:
+    """Foreign-only work/residency subjects do not fit Korea-specific desks."""
+    host = (urlparse(site_url).hostname or "").lower().removeprefix("www.")
+    korea_only = {'jobinkorea365.com', 'jobkorea365.com', 'k-visa365.com',
+                  'kstudy365.com', 'studyinkorea365.com', 'korea365.org'}
+    foreign = r'\b(?:uk|united kingdom|british|us|united states|canada|canadian|australia|australian|new zealand)\b|영국|미국|캐나다|호주|뉴질랜드'
+    korean = r'\bkorea(?:n)?\b|\bseoul\b|\bbusan\b|한국|대한민국|서울|부산'
+    return (host in korea_only and bool(re.search(foreign, text, re.I))
+            and not re.search(korean, text, re.I))
+
+
 def topic_fits(site_url: str, keyword: str) -> bool:
     """Enforce strict topical boundary and reject off-topic trend contamination."""
     host = urlparse(site_url).hostname or ""
     host_clean = host.lower().removeprefix("www.")
     text = str(keyword).casefold()
+
+    if foreign_jurisdiction_conflict(site_url, text):
+        return False
 
     rule = DOMAIN_TOPIC_RULES.get(host_clean)
     if rule:
