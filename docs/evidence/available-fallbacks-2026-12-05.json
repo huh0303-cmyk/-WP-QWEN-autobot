@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-05T13:04:24.820Z",
+  "results": [
+    {
+      "requested": "cx/gpt-6-luna",
+      "status": 200,
+      "actual_model": "gpt-6-luna",
+      "text": "READY"
+    },
+    {
+      "requested": "openrouter/openrouter/free",
+      "status": 200,
+      "actual_model": "particle-ai/particle-1:free",
+      "text": "READY"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ Owner intent: reduce token usage and forced waiting by automatically trying othe
 - Aside default/standard use `9router/london-work`, fast uses `9router/london-draft`; deep stays on work with medium effort. Native Aside work/draft response tests completed.
 - Real exhausted-provider test at2026-12-05T12:54:41.592Z: temporary combo Antigravity Claude → own Claude returned HTTP200, actual response model `claude-sonnet-5-5`, text `FALLBACK_OK`. A second request returned the requested structured `confirm_route` tool call with READY. Temporary combo removed; production chains fetched back. This verifies those fallback hops, not every possible provider outage or every application's stream recovery.
 - No route guarantees unlimited usage. If every connected provider is exhausted or unavailable, requests can still fail. Provider limits remain in effect. Existing conversations that fail during initialization/compaction can require a fresh task; the old history is preserved.
+- After saving the expanded chains, native Aside task `alcNJHdx2Hm7Nie8` completed `ASIDE_FALLBACK_READY`. Additional direct readiness calls returned HTTP200/READY from own `cx/gpt-6-luna` and OpenRouter free (resolved model `particle-ai/particle-1:free`). These are current availability checks, not future capacity guarantees.
 
 ## Aside recurring checks stopped
 

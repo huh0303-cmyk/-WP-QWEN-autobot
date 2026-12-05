@@ -2,6 +2,7 @@
 
 ## 2026-12-05 — HISTORY 공개 완료·로컬 폴백 실증·음악 요청 정정
 - task_id: `history-router-music-20261205`; 실제 담당: 현재 Codex. HISTORY 기존 두 영상 `Hw7WzoIArmY`, `vMKLsrH0EoY`를 사용자 최신 지시대로 공개 전환했고, 기존 ID 재검증 Actions47518059436 SUCCESS/정확한 채널/processing succeeded/public 영수증을 확인했다. API status403은 보존하고 Studio에서 저장 후 재검증했으며 중복 업로드하지 않았다. 맞춤 썸네일 전화 인증은 계속 유예한다.
+- 후속 실제 응답: 새 체인 저장 후 Aside 작업 `alcNJHdx2Hm7Nie8`가 `ASIDE_FALLBACK_READY`로 완료됐다. 예비 Codex `gpt-6-luna`와 OpenRouter 무료 `particle-ai/particle-1:free`도 각각 HTTP200/READY를 확인했다. 안티그래비티 인증서/주소 변경 승인은 계속 대기 상태로 적용하지 않았다.
 - 폴백: 기존9Router의 Aside/CLI 연결과 낮은 추론 설정, 시작프로그램을 확인했다. 실제 소진된 Antigravity Claude를 첫 경로로 둔 임시 체인에서 다른 Claude 계정으로 넘어가 HTTP200 `FALLBACK_OK` 및 구조화 도구 호출을 확인했다. 임시 체인은 삭제하고 `london-work`/`london-draft`의 기존 구독→Antigravity→무료 폴백을 저장/재조회했다. 모든 경로 무제한을 보장하지 않는다.
 - 정기 점검 정정: 소유자가 점검용 자동화를 원하지 않는다고 명확히 지시했다. 새 루틴 `g9eenky96LZE5NIB`와 이전 루틴 `5BtRxktwBbU5x1Va` 모두 paused/nextRunAt null 재조회, 내용과 이력 보존. 대체 GitHub 라우터 점검 생성하지 않았다.
 - 네이티브 Antigravity2.36.0은 Gemini/Claude·GPT 주간0%/추가크레딧0을 실제 화면 확인.9Router 공급자 연결과 앱 자체의 요청 연결은 다르다. 네이티브 브리지는 현재 미연결(프록시 정지/인증서 없음/DNS 꺼짐). Windows 루트 인증서 신뢰 및 Google 주소2개 로컬 전달이 필요한9Router 공식 방식의 구체 승인을 요청했고 아직 적용하지 않았다. 상세 범위/복구: `docs/LOCAL_AI_FALLBACK_2026-12-05.md`.
