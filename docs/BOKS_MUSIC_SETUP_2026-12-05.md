@@ -71,3 +71,12 @@ hardware and sufficient model/project storage. With current-PC-only unchanged,
 do not report Boks local unlimited K-pop generation as available. Existing Suno
 access, credits and any alternate cloud music workflow need their own actual
 verification; they were not consumed by this preflight.
+
+
+## Superseding CPU route and owner steering
+
+The owner explicitly requires the best workable current-PC-only setup for French/Japanese sweet romantic acoustic, Korean K-pop and cafe jazz, and authorizes necessary compression/cleanup without repeated storage questions. The Boks CUDA auto-installer restriction is not a general ban on CPU music generation. Official YuE2 Studio supports processor/Vulkan, and now integrates native ACE-Step.
+
+Installed current YuE2 Studio5.5.0 portable after verifying the release hash above in the session; actual release hash b866b66d0d5a0961054a2b7acf948d0e8e378bf565175c76f6505a400072b431. CPU/Vulkan files178,566,949bytes installed at the standard local app path, only CUDA DLLs omitted. The official MCP service actually responds on loopback; version5.5.0 and CPU backend read back. Native ACE-Step runtime revision5a4759d24d30c6172e19233b5a6c120acae4f6b8 installed and verified by Studio. Profile minimal is3,277,122,816bytes, weights not yet complete and no song/sample/export claimed. CPU speed and French/Japanese/Korean singing remain actual-test items.
+
+Exact browser-cache deletion was blocked by automatic policy despite user approval; no bypass or deletion. Used file-preserving compression and official npm package-download-cache cleaning instead. Stored songs, account configurations and user documents remain available.

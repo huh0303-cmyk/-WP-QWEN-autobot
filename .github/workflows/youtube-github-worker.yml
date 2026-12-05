@@ -148,6 +148,8 @@ jobs:
           if [[ "$CHANNEL" == "globalmusic" ]]; then
             # Playlist-only path: no Gemini, Edge TTS, or paid-generation SDKs are needed.
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib pydub mutagen numpy scipy moviepy
+          elif [[ "$CHANNEL" == "history" ]]; then
+            python -m pip install --disable-pip-version-check requests Pillow beautifulsoup4 google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib
           else
             python -m pip install --disable-pip-version-check requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
           fi
