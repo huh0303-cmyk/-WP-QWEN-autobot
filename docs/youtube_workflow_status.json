@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-05T11:00:52.428362+00:00",
+  "updated_at": "2026-12-05T11:02:15.731069+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -672,10 +672,11 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY_TV_TODAY",
-      "checked_at": "2026-12-05T11:00:52.145592+00:00",
-      "stage": "production_running",
-      "status": "running",
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47512190659"
+      "checked_at": "2026-12-05T11:02:15.499513+00:00",
+      "stage": "production_finished",
+      "status": "blocked",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47512190659",
+      "error_code": "production_failed_review_run"
     },
     "starbucks": {
       "channel_key": "starbucks",
