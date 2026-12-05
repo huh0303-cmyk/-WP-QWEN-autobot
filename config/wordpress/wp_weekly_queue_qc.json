@@ -1,0 +1,56 @@
+{
+  "version": "2026-12-06",
+  "owner_instruction": "총장 2026-12-06: 워드프레스 글을 일주일치 미리 만들어 예약(또는 검수대기)으로 쌓고, 총장이 검수 후 발행. 발행 후 QC 에이전트가 SEO 점수·반복 제목·이미지 등을 확인해 안 맞으면 즉시 바꾼다.",
+  "scope": "config/automation_hub_sites.json 의 활성 WordPress 일반 블로그(content_type=blog). 뉴스룸(koreanews365, RSS 속보)은 미리 쓸 수 없으므로 제외하고 기존 일일 흐름 유지.",
+  "queue": {
+    "enabled": true,
+    "default_mode": "future",
+    "mode_help": {
+      "future": "예약발행. 정해진 시각에 자동 공개. 공개 전 QC가 문제 글을 pending(검수대기)으로 자동 보류. 총장은 대시보드에서 보고 싶은 글만 보류/수정.",
+      "pending": "검수대기. 총장이 WP 관리자에서 [예약/발행]을 눌러야 공개. 승인 안 하면 그날 글은 없음(일일 하한이 대체 글을 만들지 않음)."
+    },
+    "site_modes": {},
+    "days_ahead": 7,
+    "min_lead_hours": 30,
+    "max_dispatch_per_run": 4,
+    "max_attempts_per_slot": 2,
+    "missed_schedule_grace_minutes": 20,
+    "note": "슬롯 시각은 scripts/daily_publication_floor.py daily_slots()와 같은 무작위(정시·5분 배수 회피). 큐 생성은 밤(KST 23~05시)에만 돌아 낮 일일 하한과 Gemini 무료 한도를 나눠 쓰지 않는다."
+  },
+  "qc": {
+    "published_lookback_days": 3,
+    "weekly_sweep_lookback_days": 14,
+    "queue_lookahead_days": 8,
+    "reference_titles_per_site": 100,
+    "seo_score_min": 70,
+    "title_similarity_block": 0.85,
+    "title_jaccard_block": 0.6,
+    "image_duplicate_window_days": 14,
+    "body_chars_min": 2300,
+    "body_chars_max": 4000,
+    "meta_len": [80, 160],
+    "meta_target_len": 150,
+    "hangul_ratio_min_ko": 0.3,
+    "hangul_ratio_max_en": 0.02,
+    "max_inline_images": 1,
+    "ymyl_sites": ["wp_kfinance365", "wp_kinsurance365", "wp_kinvest365", "wp_kcrypto365", "wp_koreataxlaw", "wp_khealth365", "wp_medicaltour", "wp_kvisa365", "wp_krealestate"],
+    "ymyl_official_links_min": 2,
+    "banned_title_words_en": ["Navigating", "Regulatory", "Compliance", "Framework", "Institutional", "Statutory", "Provisions", "Landscape", "Comprehensive", "Ultimate", "Essential", "Unlocking", "Unlock", "Deep Dive", "Everything You Need", "Complete Guide", "Demystif"],
+    "banned_title_words_ko": ["완벽 가이드", "총정리", "모든 것", "알아보자"],
+    "auto_fix": {
+      "meta_description": true,
+      "focus_keyword": true,
+      "featured_image_alt": true,
+      "hold_queued_with_hard_issue": true,
+      "published_title_or_image": false,
+      "max_patches_per_site_per_run": 30
+    },
+    "auto_fix_note": "공개된 글의 제목·이미지 교체, 비공개·삭제는 자동으로 하지 않는다(총장 확인 후). 공개 전(future) 글의 보류(pending 전환)와 메타·포커스키워드·ALT 보강은 되돌릴 수 있어 자동. 바뀌기 전 값은 data/wp_qc/changes/ 에 남긴다."
+  },
+  "report": {
+    "dashboard_path": "docs/wp-review/index.html",
+    "dashboard_url": "https://control.korea365.org/wp-review/",
+    "summary_path": "data/wp_qc/morning_summary.json",
+    "latest_path": "data/wp_qc/latest.json"
+  }
+}

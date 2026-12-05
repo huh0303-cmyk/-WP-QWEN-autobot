@@ -119,7 +119,52 @@ def public_status(site, now):
         if not verified.ok:
             return {'status': 'READ_ERROR', 'reason': verified.error_code}
         return {'status': 'PUBLISHED', 'url': verified.final_url, 'published_at': raw}
+    if site.get('platform') == 'wordpress':
+        queued = queued_today(site, now)
+        if queued:
+            return queued
     return {'status': 'DUE'}
+
+
+def queued_today(site, now):
+    """Weekly queue (config/wordpress/wp_weekly_queue_qc.json): a post already scheduled
+    (or, in pending mode, awaiting owner review) for today means the floor must not
+    write a second one.
+
+    A scheduled post whose time passed without WordPress publishing it (WP-Cron missed
+    schedule) is published as already approved. Any read failure returns None so the
+    floor keeps its existing behaviour instead of silently skipping a day.
+    """
+    try:
+        sys.path.insert(0, str(ROOT / 'scripts' / 'wordpress'))
+        import wp_client
+        policy = wp_client.load_policy()
+        cfg = policy.get('queue', {})
+        if not cfg.get('enabled'):
+            return None
+        mode = wp_client.site_mode(policy, site['site_id'])
+        client = wp_client.WP(site)
+        if not client.has_auth:
+            return None
+        start, end = wp_client.kst_day_bounds(now.date())
+        posts = client.queued_between(start, end, wp_client.filling_statuses(mode))
+    except Exception as exc:  # inventory problems must not block the floor
+        print(f"weekly-queue check skipped for {site.get('site_id')}: {type(exc).__name__}")
+        return None
+    if not posts:
+        return None
+    post = sorted(posts, key=lambda p: p.get('date_gmt') or '')[0]
+    when = wp_client.parse_gmt(post.get('date_gmt'))
+    grace = timedelta(minutes=int(cfg.get('missed_schedule_grace_minutes', 20)))
+    row = {'status': 'QUEUED', 'post_id': post.get('id'), 'queue_status': post.get('status'),
+           'scheduled_kst': when.astimezone(KST).strftime('%H:%M') if when else None, 'mode': mode}
+    if post.get('status') == 'future' and when and when + grace <= now:
+        try:
+            done = client.publish_missed(post)
+            row.update(queue_status='missed_schedule_published', url=done.get('link'))
+        except Exception as exc:
+            row.update(queue_status='missed_schedule_publish_failed', error_type=type(exc).__name__)
+    return row
 
 # --- Randomized per-site daily publication slots ------------------------------
 # One post per site per KST day. Slots are deterministic for (day, site) so every
@@ -343,7 +388,11 @@ def main():
     for site, result in pairs:
         try:
             gate = slot_open(slots[site['site_id']], now) if slots else True
-            row, used = reconcile(site, result, api, now, gate and dispatched < args.max_dispatch)
+            if result.get('status') == 'QUEUED':
+                # Weekly queue already holds today's post; never generate a second one.
+                row, used = {'site_id': site['site_id'], 'url': site['url'], **result}, False
+            else:
+                row, used = reconcile(site, result, api, now, gate and dispatched < args.max_dispatch)
             if slots:
                 row['slot_kst'] = slots[site['site_id']].strftime('%H:%M')
             dispatched += int(used)

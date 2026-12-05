@@ -1,0 +1,98 @@
+name: "WP quality control — QC + review-gate agents"
+# 2026-12-06 총장: 발행 후 SEO 점수·반복 제목·이미지 등을 점검하고 안 맞으면 바로 고친다.
+# Safe reversible fixes only (meta description, focus keyword, image ALT, and moving a
+# not-yet-public scheduled post with a hard problem to pending). Published posts are
+# never unpublished/retitled automatically; they are listed for the owner.
+# 06:23 KST run feeds the 07:21 KST morning report (data/wp_qc/morning_summary.json).
+on:
+  schedule:
+    - cron: '23 21 * * *'   # 06:23 KST
+    - cron: '47 4 * * *'    # 13:47 KST
+    - cron: '17 10 * * *'   # 19:17 KST
+    - cron: '41 19 * * 6'   # Sun 04:41 KST weekly 14-day sweep
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply safe fixes and pre-publication holds (false = read-only)"
+        type: boolean
+        default: false
+      sweep:
+        description: "Check the last 14 days instead of 3"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wp-quality-control
+  cancel-in-progress: false
+
+jobs:
+  qc:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests beautifulsoup4 -q
+      - name: Check recent and queued posts
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
+          KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
+          KOREAINVEST365COM: ${{ secrets.KOREAINVEST365COM }}
+          KIKOREACOM: ${{ secrets.KIKOREACOM }}
+          KOREAINSURANCE365COM: ${{ secrets.KOREAINSURANCE365COM }}
+          KFINANCE365COM: ${{ secrets.KFINANCE365COM }}
+          KOREATAXNLAWCOM: ${{ secrets.KOREATAXNLAWCOM }}
+          KOREACRYPTO365COM: ${{ secrets.KOREACRYPTO365COM }}
+          KREALESTATE365COM: ${{ secrets.KREALESTATE365COM }}
+          KTECH365COM: ${{ secrets.KTECH365COM }}
+          KSKIN365COM: ${{ secrets.KSKIN365COM }}
+          OLIVEYOUNGKOREACOM: ${{ secrets.OLIVEYOUNGKOREACOM }}
+          KWORLD365COM: ${{ secrets.KWORLD365COM }}
+          KTRIP365COM: ${{ secrets.KTRIP365COM }}
+          KVISA365COM: ${{ secrets.KVISA365COM }}
+          KOREAWEDDING365COM: ${{ secrets.KOREAWEDDING365COM }}
+          KSTUDY365COM: ${{ secrets.KSTUDY365COM }}
+          STUDYINKOREA365COM: ${{ secrets.STUDYINKOREA365COM }}
+          KIECAKOREAORG: ${{ secrets.KIECAKOREAORG }}
+          KSAKOREAORG: ${{ secrets.KSAKOREAORG }}
+          SISKOREACOM: ${{ secrets.SISKOREACOM }}
+          JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
+          JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
+          JOBKOREAGLOBALCOM: ${{ secrets.JOBKOREAGLOBALCOM }}
+          KOREA365ORG: ${{ secrets.KOREA365ORG }}
+          KOREANEWS365COM: ${{ secrets.KOREANEWS365COM }}
+        run: |
+          test -n "$WP_USER" || { echo "WP_USER secret missing"; exit 1; }
+          ARGS=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then ARGS="--apply"; fi
+          if [ "${{ github.event.schedule }}" = "41 19 * * 6" ] || [ "${{ inputs.sweep }}" = "true" ]; then ARGS="$ARGS --sweep"; fi
+          python scripts/wordpress/wp_quality_control.py $ARGS --queue-report data/wp_qc/queue_latest.json
+      - name: Persist QC report, change log and review dashboard
+        if: always()
+        run: |
+          git config user.name "korea365-wp-qc-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/wp_qc docs/wp-review/index.html 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "data: WP QC report and review dashboard [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp-quality-control-${{ github.run_id }}
+          path: |
+            data/wp_qc/latest.json
+            data/wp_qc/morning_summary.json
+            docs/wp-review/index.html
+          if-no-files-found: ignore
+          retention-days: 14
