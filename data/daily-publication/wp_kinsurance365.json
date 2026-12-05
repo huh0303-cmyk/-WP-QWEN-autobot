@@ -1,1 +1,1 @@
-{"day": "2026-12-05", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-05-wp_kinsurance365-4114862b", "claimed_at": "2026-12-05T20:47:23.438428+09:00", "run_id": 47516263373, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-05", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/kb-insurance-policies-and-private-protection-standards-for-foreign-residents-in-korea/", "published_at": "2026-12-05T11:50:26Z"}
