@@ -184,11 +184,11 @@ def configure():
     seed = int(hashlib.sha256(token.encode()).hexdigest()[:16], 16)
     rng = random.Random(seed)
     requested = os.environ.get("HEALING_VARIANT", "sequential")
-    mode = choose_mode() if requested == "sequential" else requested
+    mode = CATEGORY_ORDER[(__import__("datetime").date.today().toordinal()) % len(CATEGORY_ORDER)] if requested == "random" else (choose_mode() if requested == "sequential" else requested)
     if mode not in CATEGORY_ORDER:
         raise ValueError(f"Unknown healing preset: {mode}")
 
-    minutes = rng.randint(74, 175)
+    minutes = rng.choice([45, 60, 90, 120, 180, 240])
     job.DURATION = minutes * 60
     job.MARKER = "Review reference: healing-motion-" + token
 
@@ -213,12 +213,19 @@ def configure():
         "birds": "a bundled CC0 forest-bird recording, gently levelled for long listening",
         "temple": "soft, widely spaced original bronze-like chime tones over a quiet bird-and-breeze bed",
     }
-    job.TITLE = titles[mode]
+    alternatives = {
+        "fire": ["Embers After Dark", "A Fireside Evening", "Warmth in the Wilderness"],
+        "rain": ["When the Forest Rains", "A Rainwashed Morning", "Raindrops Among the Leaves"],
+        "wind": ["Where the Trees Whisper", "A Breeze Through the Woodland", "The Forest Breathes"],
+        "birds": ["Morning in the Woods", "A Chorus at Dawn", "Birdsong Beneath the Canopy"],
+        "temple": ["Bells in the Garden", "A Moment at the Temple", "Stillness Among the Trees"],
+    }
+    job.TITLE = rng.choice(alternatives[mode]) + " | " + str(minutes) + " Minutes of Nature Ambience"
     job.DESCRIPTION = f"""Spend {minutes} quiet minutes with {scenes[mode]}. The picture stays simple and uncluttered: one main licensed nature scene, gently joined into a calm continuous view rather than a rapid montage.
 
 The soundscape uses {sound_notes[mode]}. There is no music or narration. Synthesized elements are original sound design, not represented as an uninterrupted field recording. Levels are kept gentle, with no sudden loud effects.
 
-Use this ambience as a quiet background for reading, resting, meditation, or peaceful work. The thumbnail contains no text so the natural scene remains the focus.
+Use this ambience as a quiet background for reading, resting, meditation, or peaceful work. The thumbnail features the CAFE HEALING masthead over the natural scene.
 
 Visual source: Pexels, used under the Pexels License. Bird ambience, when used: bundled Freesound CC0 recording. No competitor footage, audio, title, or thumbnail is reused.
 
@@ -266,6 +273,22 @@ def render():
            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080",
            work / "thumbnail.jpg")
 
+    from PIL import Image, ImageDraw, ImageFont
+    thumb = work / "thumbnail.jpg"
+    image = Image.open(thumb).convert("RGB")
+    draw = ImageDraw.Draw(image)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+    size = 190
+    while size > 40:
+        font = ImageFont.truetype(font_path, size)
+        if draw.textlength("CAFE HEALING", font=font) < 1650:
+            break
+        size -= 5
+    draw.text((960, 120), "CAFE HEALING", font=font, anchor="mt", fill="#fff8e9", stroke_width=2, stroke_fill="#303030")
+    subtitle = ImageFont.truetype(font_path, 65)
+    draw.text((960, 350), job.TITLE.split(" | ")[0], font=subtitle, anchor="mt", fill="#fff8e9", stroke_width=1, stroke_fill="#303030")
+    image.save(thumb, quality=92)
+
     # one main licensed nature scene: one main source clip is looped with a one-second dissolve; no busy montage.
     transition = (
         f"[0:v]fps=24,scale=1920:1080:force_original_aspect_ratio=increase,"
@@ -285,7 +308,7 @@ def render():
             raise RuntimeError("The bundled CC0 forest-bird recording is missing")
         shutil.copyfile(BIRD_ASSET, audio_path)
     else:
-        _make_synthetic_bed(MODE, SEED, audio_path)
+        raise RuntimeError("Publication blocked: verified natural field recording required for this theme")
         if MODE == "temple":
             if not BIRD_ASSET.is_file():
                 raise RuntimeError("The bundled CC0 forest-bird recording is missing for temple ambience")
@@ -306,7 +329,7 @@ def render():
         "visual_license": "https://www.pexels.com/license/",
         "bird_asset": "assets/playlist-review/forest-birds-cc0.mp3" if MODE in ("birds", "temple") else None,
         "audio_strategy": "CC0 birds" if MODE == "birds" else "original local sound design",
-        "thumbnail_text": False,
+        "thumbnail_text": True,
         "paid_generation_apis": False,
     })
 
