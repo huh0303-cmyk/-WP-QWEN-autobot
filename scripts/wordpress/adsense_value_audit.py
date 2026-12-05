@@ -47,6 +47,7 @@ OFFICIAL_LINK = re.compile(
     r"law\.go\.kr|nhis\.or\.kr|hikorea|immigration|fss\.or\.kr|krx\.co\.kr|bok\.or\.kr",
     re.I,
 )
+AFFILIATE_WIDGET = re.compile(r"coupang|london-coupang|seoulmall-widget|link\.coupang\.com", re.I)
 YEAR = re.compile(r"\b20[2-3][0-9]\b|20[2-3][0-9]년")
 HANGUL = re.compile(r"[가-힣]")
 
@@ -138,6 +139,7 @@ def audit_site(domain: str, profile: dict, policy: dict, session) -> tuple[dict,
         body_html = p.get("content", {}).get("rendered", "")
         body = strip_html(body_html)
         hangul = len(HANGUL.findall(body))
+        latin = len(re.findall(r"[A-Za-z]", body))
         links = re.findall(r'href="(https?://[^"]+)"', body_html)
         ext = [u for u in links if domain not in u]
         official = [u for u in ext if OFFICIAL_LINK.search(u)]
@@ -147,10 +149,15 @@ def audit_site(domain: str, profile: dict, policy: dict, session) -> tuple[dict,
             flags.append("NO_FEATURED_IMAGE")
         if len(body) < min_chars:
             flags.append("UNDER_MIN_CHARS")
-        if lang == "en" and hangul > 300:
+        # 언어 판정은 본문 다수 문자 기준. 영어 글 안의 한국어 블록(제휴 위젯 등)은 별도 플래그.
+        if lang == "en" and hangul > latin:
             flags.append("WRONG_LANGUAGE_KO_ON_EN")
-        if lang == "ko" and hangul < 300:
+        elif lang == "en" and hangul > 300:
+            flags.append("KOREAN_BLOCK_ON_EN")
+        if lang == "ko" and latin > hangul * 2:
             flags.append("WRONG_LANGUAGE_EN_ON_KO")
+        if AFFILIATE_WIDGET.search(body_html):
+            flags.append("AFFILIATE_WIDGET")
         if lang == "en" and re.search(r"%[0-9A-F]{2}%[0-9A-F]{2}", p.get("link", "")):
             flags.append("KOREAN_SLUG_ON_EN")
         if YEAR.search(title):
@@ -184,7 +191,9 @@ def audit_site(domain: str, profile: dict, policy: dict, session) -> tuple[dict,
 
         hard = {"WRONG_LANGUAGE_KO_ON_EN", "WRONG_LANGUAGE_EN_ON_KO", "EXACT_DUPLICATE_TITLE",
                 "UNDER_MIN_CHARS"}
-        if hard & set(flags) or ("POSSIBLY_OFF_TOPIC" in flags and len(flags) >= 3):
+        # POSSIBLY_OFF_TOPIC은 카테고리 단어 기반의 거친 신호라 오탐이 많다(2026-12-06 실행에서
+        # k-health365 390/396). 비공개 후보 판단에는 쓰지 않고 사람이 확인할 참고 플래그로만 둔다.
+        if hard & set(flags):
             action = "UNPUBLISH_CANDIDATE"
         elif "NEAR_DUPLICATE_TITLE" in flags:
             action = "MERGE"
@@ -217,6 +226,7 @@ def audit_site(domain: str, profile: dict, policy: dict, session) -> tuple[dict,
             "WRONG_LANGUAGE_EN_ON_KO", "KOREAN_SLUG_ON_EN", "YEAR_IN_TITLE",
             "AI_SOUNDING_TITLE", "TITLE_TOO_LONG", "REPEATED_TITLE_PREFIX",
             "AI_BOILERPLATE_BODY", "YMYL_OFFICIAL_LINKS_LT2", "POSSIBLY_OFF_TOPIC",
+            "KOREAN_BLOCK_ON_EN", "AFFILIATE_WIDGET",
             "EXACT_DUPLICATE_TITLE", "NEAR_DUPLICATE_TITLE"]},
         "actions": {a: sum(1 for r in rows if r["recommended_action"] == a)
                     for a in ["KEEP", "IMPROVE", "MERGE", "UNPUBLISH_CANDIDATE"]},

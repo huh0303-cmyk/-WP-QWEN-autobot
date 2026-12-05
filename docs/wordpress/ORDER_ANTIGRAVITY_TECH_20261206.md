@@ -38,6 +38,10 @@
 8. **캘린더 연결**: `config/wordpress/calendar/<site_id>_<연도>.csv` 가 있으면 그날 행의 키워드를 쓰고, 없으면 기존 키워드 파일. `scripts/wordpress/validate_wp_calendar.py` 를 통과한 파일만.
 9. 대표 이미지 필수 차단(`FEATURED_IMAGE_REQUIRED`, 2026-12-05 반영)은 유지하고 테스트 추가.
 
+## 작업 3-B — 제휴 위젯 정리 (총장 확인 후 실행)
+- 근거: 영어 사이트 글 90% 이상에 한국어 쿠팡·서울몰 위젯(STATUS 문서 "추가 발견").
+- PR로 준비만: ① `affiliate-new-content.yml`, `coupang-weekly-rotation.yml` 의 애드센스 미승인 사이트 제외 목록, ② 기존 글에서 `london-coupang-wrap`·`ktrip365-coupang-recommendations`·`seoulmall-widget` 섹션만 걷어내는 스크립트(기본 dry-run, 글별 전후 해시 기록, 되돌리기용 원본 백업). 실제 실행(`--apply`)은 총장 확인 후.
+
 ## 작업 4 — 검사 에이전트 (정기 워크플로)
 - 중복 감시(05), 제목 감시(06), 이미지 감시(03: 대표 이미지 누락·재사용·출처 기록 누락), 접속·ads.txt 감시(07)를 매일 1회 돌려 `docs/wordpress/adsense/agent_reports/<날짜>.json` 에 기록. 문제가 있으면 요약을 control.korea365.org 대시보드 데이터에 추가.
 - 대표 이미지 백필 스크립트(dry-run 기본): 누락 글마다 Pixabay/Pexels 후보 1장을 찾아 목록만 출력. `--apply` 실행은 총장 확인 후.
