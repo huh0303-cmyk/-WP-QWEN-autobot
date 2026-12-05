@@ -76,8 +76,8 @@
       "group": 0,
       "reason": "broken placeholder card",
       "repair_key": "wp_koreanews:675438",
-      "query": "content creator desk camera",
-      "proposed_alt": "Camera equipment at a content creator workspace"
+      "query": "video camera tripod workspace",
+      "proposed_alt": "A video camera on a tripod at a content workspace"
     },
     {
       "site": "wp_krealestate",
@@ -121,8 +121,8 @@
       "group": 0,
       "reason": "broken placeholder card",
       "repair_key": "wp_medicaltour:2812",
-      "query": "doctor patient consultation",
-      "proposed_alt": "A doctor discussing paperwork with a patient"
+      "query": "doctor patient hospital consultation",
+      "proposed_alt": "A doctor and patient having a consultation"
     },
     {
       "site": "wp_kieca",
@@ -166,8 +166,8 @@
       "group": 1,
       "reason": "visually confirmed duplicate photo reuse",
       "repair_key": "wp_jobinkorea:1652",
-      "query": "employment contract signing",
-      "proposed_alt": "A person reviewing and signing a document"
+      "query": "business person signing blank paperwork",
+      "proposed_alt": "A person signing administrative paperwork at a desk"
     },
     {
       "site": "wp_jobinkorea",
@@ -196,8 +196,8 @@
       "group": 1,
       "reason": "visually confirmed duplicate photo reuse",
       "repair_key": "wp_jobglobal:2752",
-      "query": "factory production workers",
-      "proposed_alt": "Workers at an industrial production facility"
+      "query": "automated factory production line",
+      "proposed_alt": "Industrial equipment inside a production facility"
     },
     {
       "site": "wp_korea365",
@@ -271,8 +271,8 @@
       "group": 4,
       "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
       "repair_key": "wp_koreawedding:2821",
-      "query": "legal documents stamp",
-      "proposed_alt": "Documents prepared for administrative verification"
+      "query": "notary document signature",
+      "proposed_alt": "A person signing documents prepared for verification"
     },
     {
       "site": "wp_krealestate",
@@ -346,8 +346,8 @@
       "group": 7,
       "reason": "visually confirmed duplicate photo reuse",
       "repair_key": "blogger_korea365:1728895978075391529",
-      "query": "person filling application form",
-      "proposed_alt": "A person completing an application form"
+      "query": "person writing blank form desk",
+      "proposed_alt": "A person completing paperwork at a desk"
     },
     {
       "site": "blogger_kcrypto365",
@@ -386,7 +386,7 @@
       "blog_id": "2490110552890683078",
       "id": "4212771396861602932",
       "expected_title": "Korea's Foreign Exchange Bank Designation for International Investors",
-      "new_title": "Foreign Exchange Bank Roles, Eligibility, and Investor Responsibilities",
+      "new_title": "Foreign Exchange Bank Roles and Eligibility in Korea",
       "reason": "Near-title Jaccard0.86 but body similarity0.226; distinguish institution roles from investor procedure without changing body, slug or publication state. Factual review remains separate."
     }
   ],
