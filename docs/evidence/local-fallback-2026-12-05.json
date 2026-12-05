@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-05T12:54:41.592Z",
+  "policies": {
+    "london-work": [
+      "cc/claude-sonnet-5-5",
+      "cx/gpt-6.2-sol",
+      "ag/claude-sonnet-5-5-medium",
+      "ag/gemini-4-carbon-low",
+      "openrouter/openrouter/free"
+    ],
+    "london-draft": [
+      "cc/claude-haiku-5-5",
+      "cx/gpt-6-luna",
+      "ag/gemini-4-carbon-low",
+      "openrouter/openrouter/free"
+    ]
+  },
+  "native_antigravity_connected_to_gateway": false,
+  "aside_recurring_audits": "both paused; no next run",
+  "checks": [
+    {
+      "name": "quota_exhausted_antigravity_then_claude",
+      "status": 200,
+      "model": "claude-sonnet-5-5",
+      "text": "FALLBACK_OK"
+    },
+    {
+      "name": "tool_call_after_fallback",
+      "status": 200,
+      "model": "claude-sonnet-5-5",
+      "tool_calls": [
+        {
+          "name": "confirm_route",
+          "arguments": "{\"state\":\"READY\"}"
+        }
+      ]
+    }
+  ],
+  "temporary_combo_removed": true,
+  "readback": [
+    {
+      "name": "london-draft",
+      "models": [
+        "cc/claude-haiku-5-5",
+        "cx/gpt-6-luna",
+        "ag/gemini-4-carbon-low",
+        "openrouter/openrouter/free"
+      ]
+    },
+    {
+      "name": "london-work",
+      "models": [
+        "cc/claude-sonnet-5-5",
+        "cx/gpt-6.2-sol",
+        "ag/claude-sonnet-5-5-medium",
+        "ag/gemini-4-carbon-low",
+        "openrouter/openrouter/free"
+      ]
+    }
+  ]
+}
