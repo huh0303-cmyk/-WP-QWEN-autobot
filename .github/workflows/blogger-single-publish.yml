@@ -45,7 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests -q
+      - run: pip install requests beautifulsoup4 pillow -q  # bs4: repetition_guard (2026-12-05 ModuleNotFoundError 37회), pillow: editorial_image_guard
       - name: Publish one Blogspot article
         env:
           BLOGGER_REVIEW_DRAFT_MODE: "false"

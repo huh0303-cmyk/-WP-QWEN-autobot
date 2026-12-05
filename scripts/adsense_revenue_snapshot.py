@@ -79,7 +79,31 @@ def main() -> None:
         "date_range": "YEAR_TO_DATE",
         "currency": "USD",
         "domains": domains,
+        # 아침 보고용 기간별 예상 수익 (2026-12-06 추가). 실패해도 기존 YTD 값은 저장한다.
+        "periods": {},
     }
+    for date_range in ("TODAY", "YESTERDAY", "LAST_7_DAYS", "MONTH_TO_DATE"):
+        try:
+            resp = requests.get(
+                f"https://adsense.googleapis.com/v2/{account}/reports:generate",
+                headers=headers,
+                params=[
+                    ("dimensions", "OWNED_SITE_DOMAIN_NAME"),
+                    ("metrics", "ESTIMATED_EARNINGS"),
+                    ("dateRange", date_range),
+                    ("currencyCode", "USD"),
+                    ("reportingTimeZone", "GOOGLE_TIME_ZONE"),
+                ],
+                timeout=60,
+            )
+            resp.raise_for_status()
+            by_domain = parse_domain_report(resp.json())
+            payload["periods"][date_range] = {
+                "total": round(sum(by_domain.values()), 2),
+                "domains": by_domain,
+            }
+        except Exception as exc:  # noqa: BLE001 - 기간 보조값 실패는 기록만
+            payload["periods"][date_range] = {"error": str(exc)[:200]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved cumulative AdSense revenue for {len(domains)} domains")
