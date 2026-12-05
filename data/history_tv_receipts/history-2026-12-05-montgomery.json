@@ -30,7 +30,7 @@
       "duration": "PT42S",
       "title": "December 5: One Day Became 381 | Montgomery #Shorts",
       "post_upload_verified": true,
-      "thumbnail_status": "FAILED_HTTP_403"
+      "thumbnail_status": "FAILED_HTTP_403:forbidden"
     }
   },
   "episode_id": "history-2026-12-05-montgomery",
