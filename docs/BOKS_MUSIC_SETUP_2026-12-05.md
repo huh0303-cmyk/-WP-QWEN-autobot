@@ -1,0 +1,73 @@
+# Boks Music identification and installation preflight — December 5, 2026 KST
+
+Task: `boks-music-kpop-20261205`, additional owner request during HISTORY production.
+
+## Identified program
+
+The owner described Boksajang's downloaded music program and asked to verify
+unlimited song generation/downloads, install it, and support K-pop production.
+Found `Downloads/boks-music-main/boks-music-main`, package version
+`0.1.0-beta.7`, source only. Folder modification timestamp is November28; do not
+claim that an installation happened yesterday. No app-data, node_modules, installed
+Boks Music app or running Boks Music process was found in the checked locations.
+The separately downloaded Boks YouTube Finder is a different product.
+
+Official sources:
+- [Boks Music product page](https://www.boksajang.com/projects/boks-music/)
+- [Source](https://github.com/boksajang/boks-music)
+- [Current portable release](https://github.com/boksajang/boks-music/releases/tag/v0.1.0-beta.7-portable)
+- [YuE2 model license](https://github.com/dsmpd/YuE2/blob/main/MODEL_LICENSE)
+
+Release API readback: asset `Boks.Music-0.1.0-beta.7-portable-win-x64.zip`,
+134,990,350 bytes, declared SHA256
+`7e8935b7691456891bb6fe9a4087d1252f9dca3e7e6fa7a118c8887a3c5ab3be`.
+This is release metadata, not a claimed downloaded/checksummed installation.
+
+## Generation, downloads and commercial use
+
+- Music runs locally through YuE2/yue2.cpp. The application song-count input accepts
+  positive whole numbers without a fixed upper cap; each is a queued local job.
+  No Suno-style service credit purchase is required by that local generation path.
+  Compute time, memory, disk capacity and failures still limit actual throughput.
+- Generated tracks can be exported to files; stems, artwork and subtitles also have
+  export actions. Source UI inspection confirms these actions, but no actual
+  generated song/export is verified on this PC.
+- Optional Claude/Codex lyric/planning agents use subscription login and retain
+  their own usage limits. Local music generation does not make those unlimited.
+- App source is MIT, which does not license every engine/model or input recording.
+- YuE2's September16 individual-creator permission permits personal creators and
+  musicians to generate/publish/sell/license/monetize outputs without model
+  royalties, subject to its terms. Commercial model use by companies needs a
+  separate license. This does not grant rights in third-party input/output music.
+- SheetSage2 cover analysis has separate CC BY-NC terms without the same individual
+  creator exception. Do not equate original-song permission with unrestricted
+  commercial covers, model redistribution, or company use.
+
+## Actual installation preflight
+
+The app's own `inspectHostSystem`, `installationOptions` and
+`installationRecommendation` were run read-only with Node on the existing source.
+
+- Windows x64, Intel i5-1135G7, RAM16GB, Intel Iris Xe; no NVIDIA GPU detected.
+- Only C drive is available. Measured remaining space fluctuated around0.8–1.0GB;
+  the app floors this to `0 GB`.
+- All four bundled music configurations return `supported:false` and
+  `recommendation.available:false`: the current Windows integrated bundle requires
+  NVIDIA CUDA; a complete bundle for this Intel-only PC is not registered.
+- Public README gives35–39GB; the actual downloaded beta7 model catalog is more
+  conservative: Q5/Q6 need47GiB, Q8 needs48GiB, BF16 needs51GiB. The smallest
+  supported Windows configuration also requires at least6GB NVIDIA VRAM under the
+  app's installation policy.
+- Another registered desktop was offline. The owner explicitly answered that
+  only the current PC can be used. No other-device installation is assumed.
+
+Status: `BLOCKED_CURRENT_PC_GPU_AND_STORAGE`. No full engine/model download,
+unsafe disk-filling installation, paid GPU purchase, file cleanup/deletion or
+driver/security bypass was performed. A source folder is not an installed working
+music service. No K-pop track or download receipt is claimed.
+
+Next practical prerequisites for this particular local bundle: supported NVIDIA
+hardware and sufficient model/project storage. With current-PC-only unchanged,
+do not report Boks local unlimited K-pop generation as available. Existing Suno
+access, credits and any alternate cloud music workflow need their own actual
+verification; they were not consumed by this preflight.
