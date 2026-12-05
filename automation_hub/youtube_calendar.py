@@ -93,7 +93,11 @@ def select_due(rows, now, enabled, limit=3):
         if (r["status"] != READY or r["url"] or not r["topic"] or slot in occupied
                 or r["key"] in blocked or r["key"] not in enabled):
             continue
-        if is_current_slot(r["when"], now):
+        # The production scheduler polls hourly. A 30-minute acceptance window
+        # drops e.g. :45 slots at the next :17 tick (32 minutes later).
+        # Keep the window bounded and never recover yesterday's dated content.
+        if (r["when"].date() == now.astimezone(KST).date()
+                and is_current_slot(r["when"], now, window_minutes=60)):
             selected.append(r)
     return sorted(selected, key=lambda r: (r["when"], r["id"]))[:limit], skipped
 

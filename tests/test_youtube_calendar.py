@@ -217,3 +217,20 @@ def test_recent_active_claim_still_blocks_duplicate_channel_work():
     assert not selected
     next_ready, _ = select_next_ready(parsed(active, ready), NOW, {"healing"})
     assert not next_ready
+
+
+def test_hourly_dispatch_accepts_slot_32_minutes_after_previous_tick():
+    now=NOW.replace(hour=13,minute=17)
+    scheduled=parsed(row(when='2026-08-31 12:45 KST'))
+    assert [r['id'] for r in select_due(scheduled,now,{'mbb'})[0]]==['CAL-1']
+
+
+def test_hourly_dispatch_never_recovers_yesterdays_dated_content():
+    now=NOW.replace(day=1,month=9,hour=0,minute=17)
+    scheduled=parsed(row(name='history',when='2026-08-31 23:45 KST',platform='YouTube Knowledge'))
+    assert not select_due(scheduled,now,{'history'})[0]
+
+
+def test_hourly_dispatch_window_remains_bounded_at_sixty_minutes():
+    scheduled=parsed(row(when='2026-08-31 12:17 KST'))
+    assert not select_due(scheduled,NOW.replace(hour=13,minute=17),{'mbb'})[0]

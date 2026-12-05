@@ -65,6 +65,8 @@ def find_due_channel(channel_filter: str = "") -> str:
     enabled -= isolated
     if isolated:
         print("OAuth-isolated channels (others remain enabled): " + ", ".join(sorted(isolated)))
+    from seed_playlist_calendar import seed as seed_playlists
+    seed_playlists(service, spreadsheet_id, enabled)
     from seed_knowledge_calendar import seed
     seed(service, spreadsheet_id, enabled)
     if channel_filter:

@@ -3,6 +3,11 @@
 
 > 모든 작업자는 저장소 전체를 다시 읽지 않는다. 이 파일과 해당 작업의 실제 실행 파일, 최근 커밋/실패 로그만 읽는다. 과거 문서는 이 파일 및 아래 최신 기계판독 정책과 충돌하면 실행 근거로 사용하지 않는다.
 
+## 현재 저장소 역할 확인 — 2026-12-05
+- 사용자 기본 London Project 저장소: `huh0303-cmyk/london-web-publisher` (그 저장소 AGENTS.md의 12월3일 결정).
+- 이 저장소 `-WP-QWEN-autobot`은 실제 control.korea365.org Pages(main:/docs), 정기 발행 Actions와 기존 Secrets를 제공한다. 이름 변경을 배포/인증 이전으로 간주하지 않는다.
+- 최신 복구: `docs/PUBLISHING_RECOVERY_2026-12-05.md`. 두 저장소의 수정·실제 발행·인증 차단을 구분해 기록했다.
+
 ## 0. 읽는 순서 (토큰 절약)
 1. **이 문서** `LONDON_PROJECT_START_HERE.md`
 2. 글/이미지/SEO 작업이면 `config/LONDON_PROJECT_UNIFIED_CONTENT_POLICY_20261114.json` (기계 판독 기준)
