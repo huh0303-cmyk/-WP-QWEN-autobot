@@ -1,6 +1,6 @@
 # Instagram 6개 계정 팔로워 스냅샷 — 2026-12-06 KST
 
-- 조회 시각: 2026-12-06 03:2x KST (공개 프로필 페이지의 og:description 값, 로그인된 브라우저에서 읽음)
+- 조회 시각: 2026-12-06 03:05~03:08 KST (공개 프로필 페이지의 og:description 값, 로그인된 브라우저에서 읽음)
 - 계정 기준: `config/SNS_SIX_BRAND_IDENTITY_LOCK_2026-11-21.json`, `config/SOCIAL_ACCOUNT_MASTER_2026-12-02.json`
 - 공식 API 수집(`data/social_metrics_history/2026-12-05.json`)은 6개 모두 `auth_needed`(토큰 401/누락)라 팔로워가 비어 있음. 아래 값은 공식 인사이트가 아닌 공개 프로필 표시값.
 
