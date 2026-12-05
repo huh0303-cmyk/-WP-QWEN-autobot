@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-05T11:45:39.121582+00:00",
+  "updated_at": "2026-12-05T12:09:15.565512+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -672,11 +672,49 @@
       "channel_key": "history",
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "display_name": "HISTORY_TV_TODAY",
-      "checked_at": "2026-12-05T11:02:15.499513+00:00",
       "stage": "production_finished",
-      "status": "blocked",
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47512190659",
-      "error_code": "production_failed_review_run"
+      "status": "verified",
+      "checked_at": "2026-12-05T12:09:15.311045+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47518059436",
+      "video_id": "Hw7WzoIArmY",
+      "privacy_status": "public",
+      "verified_channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+      "formats": {
+        "long": {
+          "status": "VERIFIED_PUBLIC",
+          "privacy_status": "public",
+          "sha256": "058e5fd2c642ee2dbe4368c663ff8b300ca6eef75ae328f1de91f43dce556340",
+          "run_id": "47512190659",
+          "reserved_at": "2026-12-05T11:01:04.291748+00:00",
+          "video_id": "Hw7WzoIArmY",
+          "video_url": "https://www.youtube.com/watch?v=Hw7WzoIArmY",
+          "studio_url": "https://studio.youtube.com/video/Hw7WzoIArmY/edit",
+          "verified_channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+          "processing_status": "succeeded",
+          "duration": "PT2M5S",
+          "title": "December 5: The Bus Boycott That Lasted 381 Days",
+          "post_upload_verified": true,
+          "thumbnail_status": "SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION",
+          "previous_thumbnail_error": "FAILED_HTTP_403:forbidden"
+        },
+        "short": {
+          "status": "VERIFIED_PUBLIC",
+          "privacy_status": "public",
+          "sha256": "a36fb948a47c1aa46b92d7992be6fb464dca36cd817913a04f6b399882d02b37",
+          "run_id": "47512190659",
+          "reserved_at": "2026-12-05T11:01:36.139934+00:00",
+          "video_id": "vMKLsrH0EoY",
+          "video_url": "https://www.youtube.com/watch?v=vMKLsrH0EoY",
+          "studio_url": "https://studio.youtube.com/video/vMKLsrH0EoY/edit",
+          "verified_channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+          "processing_status": "succeeded",
+          "duration": "PT42S",
+          "title": "December 5: One Day Became 381 | Montgomery #Shorts",
+          "post_upload_verified": true,
+          "thumbnail_status": "SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION",
+          "previous_thumbnail_error": "FAILED_HTTP_403:forbidden"
+        }
+      }
     },
     "starbucks": {
       "channel_key": "starbucks",
