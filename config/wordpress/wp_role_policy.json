@@ -1,0 +1,98 @@
+{
+  "version": "2026-12-05",
+  "status": "WORDPRESS_ONLY_ROLE_POLICY",
+  "owner_instruction": "총장 2026-12-05: 워드프레스 별도. 황금주제·키워드 담당(365일 날짜별 캘린더 미리 만들기) / 글쓰기 담당(2,300~4,000자) / 이미지 담당 / 퀄리티 확인 담당(SEO 점수·배치) 지침으로 커밋. 사이트별 카테고리·독자·톤앤매너.",
+  "scope": {
+    "platform": "wordpress",
+    "sites": "config/wordpress/wp_site_profiles.json 의 sites (활성 일반 블로그 22개)",
+    "excluded": ["koreanews365.com (뉴스룸, RSS 기반)", "theseouljournal.com (비활성 뉴스룸)", "ksa-korea.org, sis-korea.com, ki-korea.com (은퇴)"],
+    "other_platforms": "Blogspot·Tistory·YouTube·SNS는 각자 별도 지침. 이 파일을 그 플랫폼에 적용하지 않는다."
+  },
+  "inherits": [
+    "LONDON_PROJECT_START_HERE.md",
+    "config/LONDON_PROJECT_UNIFIED_CONTENT_POLICY_20261114.json",
+    "config/SITE_EDITORIAL_PLAYBOOKS.md",
+    "config/WP24_CATEGORY_MASTER.json",
+    "config/golden_keyword_policy.json"
+  ],
+  "override_note": "이 파일이 위 공통 정책과 다른 값은 글 길이 하나다(공통 2,500~4,000 → 워드프레스 2,300~4,000, 총장 2026-12-05 지시). 나머지는 공통 정책을 그대로 따른다.",
+  "pipeline_order": ["topic_keyword", "writer", "image", "quality_seo_and_placement", "publish", "public_url_verification"],
+  "roles": {
+    "topic_keyword": {
+      "doc": "docs/wordpress/01_TOPIC_KEYWORD_CALENDAR.md",
+      "output": "config/wordpress/calendar/<site_id>_<YYYY>.csv",
+      "template": "config/wordpress/calendar/_TEMPLATE.csv",
+      "validator": "scripts/wordpress/validate_wp_calendar.py",
+      "rows_per_site_per_year": "365 (윤년 366)",
+      "posts_per_site_per_day": 1,
+      "horizon": {"locked_days": 30, "provisional_days": "31~365", "refresh": "매월 1회, 다음 30일을 재검증해 LOCKED로 올림"},
+      "keyword_score_min": 70,
+      "ymyl_official_sources_min": 2,
+      "year_in_keyword_or_title": "forbid",
+      "duplicate_keyword_within_site_days": 365,
+      "same_keyword_across_sites_days": 30,
+      "max_category_share_per_month": 0.6,
+      "slot_time": "정시·30분 정각 금지, 사이트별 무작위 분(예 09:17, 14:43)",
+      "date_bound_issue_lead_days": [14, 28]
+    },
+    "writer": {
+      "doc": "docs/wordpress/02_WRITER.md",
+      "length": {
+        "min_chars": 2300,
+        "max_chars": 4000,
+        "recommended_chars": [2800, 3500],
+        "unit": "본문에서 HTML 태그·공백·줄바꿈·제휴 카드·제목·메타를 뺀 보이는 글자 수",
+        "english_note": "영어는 같은 글자 수라도 단어 수가 적다(2,300자≈400단어). 영어 사이트는 권장 범위 이상을 기본으로 한다."
+      },
+      "language": "사이트 language 값과 같은 언어로만 작성(ko 사이트=한국어만, en 사이트=영어만)",
+      "engine": "무료 Gemini 체인(LONDON_PROJECT_UNIFIED_CONTENT_POLICY_20261114.json). 유료 엔진 금지. 전부 실패하면 발행 취소.",
+      "structure": ["title", "introduction_answer_in_120_words", "key_takeaways", "h2_3_to_6_with_h3", "table_or_checklist", "tips_warnings", "official_sources_internal_links", "faq_3_to_5", "conclusion"],
+      "ymyl_official_links_min": 2,
+      "checked_date_required_for_ymyl": true
+    },
+    "image": {
+      "doc": "docs/wordpress/03_IMAGE.md",
+      "images_per_post": 1,
+      "role": "featured_image",
+      "free_sources": ["pexels", "pixabay"],
+      "free_order": "글마다 둘 중 무작위로 먼저",
+      "paid_generation": "금지(총장 승인 전)",
+      "duplicate_window_days": 14,
+      "duplicate_keys": ["url", "filename", "sha256"],
+      "alt_required": true,
+      "all_failed": "이미지 없이 발행하고 실패 사유 기록(관련 없는 사진으로 채우지 않음)"
+    },
+    "quality_seo_and_placement": {
+      "doc": "docs/wordpress/04_QUALITY_SEO_GATE.md",
+      "seo_score_min": 70,
+      "seo_score_function": "scripts/autopost_mega.py estimate_seo_score (SEO_TARGET=70)",
+      "placement_bands": {
+        "90_100": "PRIORITY — 그날 슬롯에 즉시 배치",
+        "80_89": "NORMAL — 그날 슬롯에 배치",
+        "70_79": "PASS_WITH_NOTE — 배치하되 보강 항목을 기록",
+        "below_70": "BLOCK — 1회 재생성. 다시 미달이면 HOLD, 다음 빈 날짜로 이월. 대체용 짧은 글로 채우지 않음"
+      },
+      "hard_gates": [
+        "body_length_2300_4000",
+        "language_matches_site",
+        "category_in_allowed_list",
+        "no_year_in_title",
+        "no_template_title_phrases",
+        "title_not_duplicate",
+        "similarity_below_0.85",
+        "ymyl_official_links_2_plus_with_checked_date",
+        "image_max_1_with_alt",
+        "no_fabricated_numbers_quotes_experience",
+        "unique_meta_description"
+      ],
+      "success_definition": "공개 URL이 맞는 도메인에서 HTTP 200으로 열리고 제목이 일치해야 발행 성공. 워크플로 초록불만으로는 성공이 아님."
+    }
+  },
+  "known_code_gaps_2026_12_05": [
+    "scripts/autopost_mega.py SITE_PERSONA 의 사이트별 min_chars가 1,800~3,000 범위라 2,300 미만 글이 나올 수 있다. 코드 수정은 총장 승인 후 별도 PR.",
+    "automation_hub/unified_content_policy.py validate_content 는 min 2,500·공백 포함 길이로 검사하지만 autopost_mega.py에서 호출되지 않는다.",
+    "estimate_seo_score 는 제목에 숫자가 있으면 +2점이라 연도 삽입을 유도할 수 있다. 연도 금지 규칙이 우선한다.",
+    "365일 캘린더 파일은 아직 없다. 현재 발행기는 data/keywords/*.txt에서 무작위로 키워드를 뽑는다.",
+    "london-web-publisher의 lib/claude.js는 영어 사이트에도 한국어를 강제한다. 그 경로로 워드프레스를 발행하면 언어 규칙 위반."
+  ]
+}
