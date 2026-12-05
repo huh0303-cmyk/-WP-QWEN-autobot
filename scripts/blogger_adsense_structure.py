@@ -113,7 +113,8 @@ _RULES_TEMPLATE = """AdSense-ready structure (follow exactly, HTML only, no <h1>
 5. {H_VERIFY}: a <ul> of 2-4 links to official institutions, chosen ONLY from this approved list and written as
    <a href="https://DOMAIN/" rel="noopener" target="_blank">institution name</a> (homepage only, never a deep link, never any other site):
    {SOURCES}
-   Next to each link say in one line what the reader can verify there. End the section with "{AS_OF}".
+   Next to each link say in one line what the reader can verify there. These links are navigation aids, not evidence that a specific claim was checked.
+   No verified review date has been supplied: never invent an "As of", "last checked", "last verified" or Korean verification date. Do not replace an invented date with today's date.
    Do NOT invent statistics, quotes, dates, prices or credentials. Every number must be attributable to a named institution, otherwise describe it qualitatively or say it varies.
 6. Original wording, no copied passages, no keyword stuffing, no clickbait, no promises of income or guaranteed results,
    no adult/violent/illegal/medical-claim content, no affiliate or advertising language.
@@ -122,7 +123,16 @@ _RULES_TEMPLATE = """AdSense-ready structure (follow exactly, HTML only, no <h1>
 8. Never mention AI, models, prompts, or how the article was produced.
 9. Depth over volume: give concrete, checkable specifics a reader cannot get from a generic summary (named programs, eligibility conditions,
    steps in order, common mistakes, what to prepare). No template-style titles ({BAD_TITLE_EXAMPLES}); the title must name the specific question the article answers.
-10. Mention at least once, naturally, who the information is for and when it was last checked; never claim to be a doctor, lawyer, tax accountant or any real person."""
+10. Mention at least once, naturally, who the information is for; do not claim a verification date without an actual source-review receipt; never claim to be a doctor, lawyer, tax accountant or any real person."""
+
+
+def verification_date_issues(body: str) -> list[str]:
+    """Generation has no source-review receipt; never let it invent an audit date."""
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    months = r"January|February|March|April|May|June|July|August|September|October|November|December"
+    english = rf"\b(?:as\s+of|last\s+(?:checked|verified|updated))\s*[:：]?\s*(?:(?:{months})\s+|\d{{1,2}}[ /.-])?\d{{4}}\b"
+    korean = r"(?:기준일|최종\s*(?:확인|검증|업데이트)(?:일)?)\s*[:：]?\s*\d{4}\s*년?"
+    return ["unverified verification date: no source-review receipt supplied"] if re.search(english, visible, re.I) or re.search(korean, visible) else []
 
 
 def structure_issues(body: str, theme: str, language: str) -> list[str]:
@@ -146,6 +156,7 @@ def structure_issues(body: str, theme: str, language: str) -> list[str]:
     if YMYL.search(theme) and not re.search(r"<em>[^<]{20,}</em>", body):
         issues.append("YMYL topic missing disclaimer note")
     issues += source_link_issues(body, theme)
+    issues += verification_date_issues(body)
     # Match the publisher's shared 2500-4500 visible-character contract.
     # An independent 800-word English minimum conflicts with that contract.
     visible = html.unescape(re.sub(r"<[^>]+>", " ", body))
@@ -167,7 +178,6 @@ def rules_for(language: str, theme: str = "") -> str:
     k, f, v = _HEADINGS[key]
     return (_RULES_TEMPLATE.replace("{H_KEY}", k).replace("{H_FAQ}", f).replace("{H_VERIFY}", v)
             .replace("{SOURCES}", ", ".join(official_domains(theme)))
-            .replace("{AS_OF}", "기준일: <확인한 월과 연도>" if key == "ko" else "As of: <verified month and year>")
             .replace("{BAD_TITLE_EXAMPLES}", '"...: 7가지", "...하면 됩니다"' if key == "ko" else '"...: 7 things", "All you need to know about..."'))
 
 

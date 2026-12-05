@@ -1,0 +1,813 @@
+{
+  "task_id": "publishing-continuity-and-quality-20261205",
+  "checked_at_kst": "2026-12-05T12:31:30.920571+09:00",
+  "executor": "Codex",
+  "independent_agent_completed": false,
+  "read_only_capture": true,
+  "public_url_count": 19,
+  "quality_pass_count": 0,
+  "factually_rejected_count": 1,
+  "blogger_unverified_date_count": 12,
+  "limitations": "No full independent factual or image-rights review. NEEDS_REVIEW is not a claim that the article is false. Public HTTP success is not quality acceptance.",
+  "publications": [
+    {
+      "platform": "wordpress",
+      "url": "https://koreainvest365.com/%EB%89%B4%EC%9A%95%EC%A6%9D%EC%8B%9C-%EB%8F%99%EC%A1%B0%ED%99%94%EC%99%80-%ED%95%9C%EA%B5%AD-%EC%A6%9D%EC%8B%9C-%EB%A6%AC%EC%8A%A4%ED%81%AC-%EA%B4%80%EB%A6%AC-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%9E%90/",
+      "body_sha256": "fc1bd67320f7289e8984dc587b9b5eba335ef2e7c61b4bb6ea855fcb9aa614c5",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Investment Guide",
+          "url": "https://koreainvest365.com"
+        },
+        {
+          "text": "ETF",
+          "url": "https://koreainvest365.com/?s=ETF"
+        },
+        {
+          "text": "Crypto",
+          "url": "https://koreainvest365.com/?s=crypto"
+        },
+        {
+          "text": "Crypto",
+          "url": "https://koreacrypto365.com"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Market Speculation and Institutional Sentiment Surrounding Pope Leo Themed Assets in Korean Equities",
+          "url": "https://koreainvest365.com/market-speculation-and-institutional-sentiment-surrounding-pope-leo-themed-assets-in-korean-equities/"
+        },
+        {
+          "text": "KOSPI Valuation Metrics and Official Exchange Data for Cross-Border Allocators",
+          "url": "https://koreainvest365.com/kospi-valuation-metrics-and-official-exchange-data-for-cross-border-allocators/"
+        },
+        {
+          "text": "Third Quarter Capital Flow Trends and Institutional Adjustments in Korean Listed Equities",
+          "url": "https://koreainvest365.com/third-quarter-capital-flow-trends-and-institutional-adjustments-in-korean-listed-equities/"
+        },
+        {
+          "text": "Finance 365",
+          "url": "https://kfinance365.com"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://jobinkorea365.blogspot.com/2026/12/it-product-management-careers-in-seoul.html",
+      "body_sha256": "6474992b9e50124a8bba746542ccd2e806c43b461593625a7841838d473dc2da",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: March 2026"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "moel.go.kr",
+          "url": "https://moel.go.kr/"
+        },
+        {
+          "text": "work.go.kr",
+          "url": "https://work.go.kr/"
+        },
+        {
+          "text": "hrdkorea.or.kr",
+          "url": "https://hrdkorea.or.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://korea-life-support365.blogspot.com/2026/12/24.html",
+      "body_sha256": "bac51afb677e85d8bdab572490cb56662fb5aff75b9b843b92ba99997eb3c08e",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "기준일: 2026년 3월"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 0,
+      "source_links": [
+        {
+          "text": "gov.kr",
+          "url": "https://gov.kr/"
+        },
+        {
+          "text": "korea.kr",
+          "url": "https://korea.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://kworld365.com/k-pop-demon-hunters-agency-production-milestones-confirmed/",
+      "body_sha256": "44c682b3494bb84d35dd30235d5a99591c019ce017500563ffad8939afb3db6e",
+      "http": 200,
+      "status": "FAIL",
+      "issues": [
+        {
+          "code": "FALSE_UPCOMING_DEBUT",
+          "evidence": "Original film described as upcoming despite official June2025 premiere and streaming availability; corporate budgets/filings unidentified.",
+          "source": "https://www.netflix.com/tudum/articles/kpop-demon-hunters-release-date-cast-news",
+          "action": "Exact post2115 backup-and-hold workflow prepared; reconcile actual execution separately."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "https://www.kocca.kr/en",
+          "url": "https://www.kocca.kr/en"
+        },
+        {
+          "text": "BTS",
+          "url": "https://kworld365.com/?s=BTS"
+        },
+        {
+          "text": "K-POP News",
+          "url": "https://kworld365.com"
+        },
+        {
+          "text": "https://www.korea.net",
+          "url": "https://www.korea.net"
+        },
+        {
+          "text": "Concert",
+          "url": "https://kworld365.com/?s=concert"
+        },
+        {
+          "text": "Travel",
+          "url": "https://k-trip365.com"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Official Global Performance Schedules and Agency Touring Protocols for",
+          "url": "https://kworld365.com/official-global-performance-schedules-and-agency-touring-protocols-for-2026/"
+        },
+        {
+          "text": "Agency Performance Roadmaps and Global Touring Milestones for 2026",
+          "url": "https://kworld365.com/agency-performance-roadmaps-and-global-touring-milestones-for-2026/"
+        },
+        {
+          "text": "Agency Confirmed Global KPop Tour Schedules and Album Release Windows for",
+          "url": "https://kworld365.com/agency-confirmed-global-kpop-tour-schedules-and-album-release-windows-for-2026/"
+        },
+        {
+          "text": "Travel",
+          "url": "https://k-trip365.com"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://oliveyoungkorea.com/selecting-low-molecular-hyaluronic-acid-serum-at-olive-young-for-deep-hydration/",
+      "body_sha256": "830d2f5b98b73fd7e66c998e7093d842c5e582a6e4eeba082cf6e6ff99e96ced",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "K-Beauty Reviews",
+          "url": "https://oliveyoungkorea.com"
+        },
+        {
+          "text": "K-Beauty Guide",
+          "url": "https://kskin365.com"
+        },
+        {
+          "text": "Olive Young",
+          "url": "https://oliveyoungkorea.com/?s=olive+young"
+        },
+        {
+          "text": "Skincare Reviews",
+          "url": "https://oliveyoungkorea.com/?s=skincare"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Managing Procurement and Ingredient Safety Standards for International K-Beauty Shipments",
+          "url": "https://oliveyoungkorea.com/managing-procurement-and-ingredient-safety-standards-for-international-k-beauty-shipments/"
+        },
+        {
+          "text": "Analyzing Ingredient Performance and Sourcing Pathways for Popular K-Beauty Sunscreens",
+          "url": "https://oliveyoungkorea.com/analyzing-ingredient-performance-and-sourcing-pathways-for-popular-k-beauty-sunscreens/"
+        },
+        {
+          "text": "Sourcing Active-Ingredient K-Beauty Formulations at Olive Young for Overseas Delivery",
+          "url": "https://oliveyoungkorea.com/sourcing-active-ingredient-k-beauty-formulations-at-olive-young-for-overseas-delivery/"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://jobinkorea365.com/global-demand-for-healthcare-workers-in-2026-creates-new-pathways-for-foreign-professionals/",
+      "body_sha256": "b672b86f383541b7a325756289a53612a6438504c49af03565b87a7cd08055c4",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Developer",
+          "url": "https://jobinkorea365.com/?s=developer"
+        },
+        {
+          "text": "Finance Jobs",
+          "url": "https://jobinkorea365.com/?s=finance"
+        },
+        {
+          "text": "Study and Work",
+          "url": "https://kstudy365.com"
+        },
+        {
+          "text": "Jobs in Korea",
+          "url": "https://jobinkorea365.com"
+        },
+        {
+          "text": "Work24 Korea",
+          "url": "https://www.work24.go.kr"
+        },
+        {
+          "text": "Ministry of Employment and Labor",
+          "url": "https://www.moel.go.kr/english"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Common Questions Asked by Korean Hiring Managers",
+          "url": "https://jobinkorea365.com/korean-company-interview-questions-a-closer-look-at-what-really-matters/"
+        },
+        {
+          "text": "Your Jobs in Korea September 2026 Checklist for Success",
+          "url": "https://jobinkorea365.com/your-jobs-in-korea-september-2026-checklist-for-success/"
+        },
+        {
+          "text": "Preparing for a Korea Job Interview: Three Short Examples to Rehearse",
+          "url": "https://jobinkorea365.com/korea-interview-three-short-examples/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://kieca-korea.blogspot.com/2026/12/blog-post.html",
+      "body_sha256": "5bd5c0ead4dbcc0c59300ab7edfbb33e1cacb795c84ed4ff4e7a6626afb65912",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "기준일: 2024년 5월"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Study in Korea",
+          "url": "https://studyinkorea.go.kr/"
+        },
+        {
+          "text": "국립국제교육원",
+          "url": "https://niied.go.kr/"
+        },
+        {
+          "text": "교육부",
+          "url": "https://moe.go.kr/"
+        },
+        {
+          "text": "정책뉴스",
+          "url": "https://korea.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://jobkoreaglobal.blogspot.com/2026/12/cross-border-onboarding-protocols-and.html",
+      "body_sha256": "969b96ccb91ee39b3e4570ea74000f616ad935949a1b6e8032dd5753387df09b",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: March 2025"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "gov.kr",
+          "url": "https://gov.kr/"
+        },
+        {
+          "text": "korea.kr",
+          "url": "https://korea.kr/"
+        },
+        {
+          "text": "kostat.go.kr",
+          "url": "https://kostat.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://studyinkorea365.blogspot.com/2026/12/national-health-insurance-service.html",
+      "body_sha256": "d36fa770fd6ef762cf302c6beb79937738d8b52a7c9df14f59ac655b34c831bf",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: February 2025"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        },
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "gov.kr",
+          "url": "https://gov.kr/"
+        },
+        {
+          "text": "kostat.go.kr",
+          "url": "https://kostat.go.kr/"
+        },
+        {
+          "text": "kosis.kr",
+          "url": "https://kosis.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://koreacrypto365.blogspot.com/2026/12/virtual-asset-transfer-reporting.html",
+      "body_sha256": "63d8b440df75e0bc90c22845c6d3d9ec2366104581021479b46e066f075aecc0",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: February 2026"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "fsc.go.kr",
+          "url": "https://fsc.go.kr/"
+        },
+        {
+          "text": "fss.or.kr",
+          "url": "https://fss.or.kr/"
+        },
+        {
+          "text": "fiu.go.kr",
+          "url": "https://fiu.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://studyinkorea365.com/first-month-arrival-priorities-for-foreign-students-managing-housing-and-campus-administration-in-korea/",
+      "body_sha256": "a02f5f4dd9d3b36c4afce698e6a1565ec52f9211a45648586eef189de9f09863",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Dormitory",
+          "url": "https://studyinkorea365.com/?s=dormitory"
+        },
+        {
+          "text": "Scholarship",
+          "url": "https://studyinkorea365.com/?s=scholarship"
+        },
+        {
+          "text": "International Students",
+          "url": "https://studyinkorea365.com"
+        },
+        {
+          "text": "Kstudy365",
+          "url": "https://kstudy365.com"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Managing Enrollment Paperwork, Housing Options, and Campus Budgets for New Students in Korea",
+          "url": "https://studyinkorea365.com/managing-enrollment-paperwork-housing-options-and-campus-budgets-for-new-students-in-korea/"
+        },
+        {
+          "text": "Setting Up Your Routine at a Korean University Involves Housing and Administrative Steps",
+          "url": "https://studyinkorea365.com/setting-up-your-routine-at-a-korean-university-involves-housing-and-administrative-steps/"
+        },
+        {
+          "text": "Academic Discourse on Regional Policy and Educational Leadership Involving Figures Like 최교진",
+          "url": "https://studyinkorea365.com/academic-discourse-on-regional-policy-and-educational-leadership-involving-figures-like-%ec%b5%9c%ea%b5%90%ec%a7%84/"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://koreawedding365.com/2026/12/05/f-6-visa-asset-conversion-rules-and-financial-documentation-standards-for-marriage-registration-in-korea/",
+      "body_sha256": "d2746edeb247787555116c0f31f926096d1258b28a0ccd74dd0c56c27a3c1956",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Rank Math SEO",
+          "url": "https://rankmath.com/?utm_source=Plugin&utm_medium=Frontend%20SEO%20score&utm_campaign=WP"
+        },
+        {
+          "text": "Wedding Guide",
+          "url": "https://koreawedding365.com"
+        },
+        {
+          "text": "Korea Culture",
+          "url": "https://korea365.org"
+        },
+        {
+          "text": "Venues",
+          "url": "https://koreawedding365.com/?s=venue"
+        },
+        {
+          "text": "Traditional",
+          "url": "https://koreawedding365.com/?s=traditional"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Administrative Requirements and Ceremony Coordination After Marriage Registration in Korea",
+          "url": "https://koreawedding365.com/2026/10/30/administrative-requirements-and-ceremony-coordination-after-marriage-registration-in-korea/"
+        },
+        {
+          "text": "Coordinating Legal Marriage Registration, Ceremony Venues, and F-6 Visa Documentation for International Couples in Korea",
+          "url": "https://koreawedding365.com/2026/11/14/coordinating-legal-marriage-registration-ceremony-venues-and-f-6-visa-documentation-for-international-couples-in-korea/"
+        },
+        {
+          "text": "Korean Immigration Policy Updates 2026: What International Couples Need to Know for Marriage Registration and Visa Planning",
+          "url": "https://koreawedding365.com/2026/10/31/korean-immigration-policy-updates-2026-what-international-couples-need-to-know-for-marriage-registration-and-visa-planning/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://koreanews365daily.blogspot.com/2026/12/kosis.html",
+      "body_sha256": "148e6b1609ca2784e3214a3b7399a8b2b3c9ce072fe910a69b8fd497056c2a93",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "기준일: 2026년 3월"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 0,
+      "source_links": [
+        {
+          "text": "통계청",
+          "url": "https://kostat.go.kr/"
+        },
+        {
+          "text": "KOSIS 국가통계포털",
+          "url": "https://kosis.kr/"
+        },
+        {
+          "text": "대한민국 정부 대표 포털",
+          "url": "https://korea.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://koreataxnlaw.blogspot.com/2026/12/national-tax-service-transfer-pricing.html",
+      "body_sha256": "9e0d9435f15bee32d25caa1bc85d1d518c6b6f62ec95178f21afebc226bdee7d",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: March 2026"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "nts.go.kr",
+          "url": "https://nts.go.kr/"
+        },
+        {
+          "text": "hometax.go.kr",
+          "url": "https://hometax.go.kr/"
+        },
+        {
+          "text": "law.go.kr",
+          "url": "https://law.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://theseouljournal.blogspot.com/2026/12/cross-referencing-local-media-reports.html",
+      "body_sha256": "397bf747c6e72c2c5201673cba835a70d0ec7a5149b85c9538cfe2e83585eb82",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: March 2025"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "korea.kr",
+          "url": "https://korea.kr/"
+        },
+        {
+          "text": "gov.kr",
+          "url": "https://gov.kr/"
+        },
+        {
+          "text": "kostat.go.kr",
+          "url": "https://kostat.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://job.k-health365.com/2026/12/blog-post.html",
+      "body_sha256": "655c26b542ac95c1738c18324deb39400467932643e1331d4a3ebd879d611f6f",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "기준일: 2024년 5월"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "work.go.kr",
+          "url": "https://work.go.kr/"
+        },
+        {
+          "text": "mohw.go.kr",
+          "url": "https://mohw.go.kr/"
+        },
+        {
+          "text": "hrdkorea.or.kr",
+          "url": "https://hrdkorea.or.kr/"
+        },
+        {
+          "text": "bokjiro.go.kr",
+          "url": "https://bokjiro.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://koreawedding365.blogspot.com/2026/12/understanding-korean-wedding-costs-and.html",
+      "body_sha256": "9a46f1d6a26593bb2303068ab6d2e9dff926ec48c8ec91f919bc5044c6bb05f8",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "As of: October 2023"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Korea.kr",
+          "url": "https://korea.kr/"
+        },
+        {
+          "text": "Kostat.go.kr",
+          "url": "https://kostat.go.kr/"
+        },
+        {
+          "text": "English.visitkorea.or.kr",
+          "url": "https://english.visitkorea.or.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "blogger",
+      "url": "https://glow.k-health365.com/2026/12/blog-post_05.html",
+      "body_sha256": "6a5ae6ac63f102097e888a170283358944297bb0a78803c847416cbf19239f09",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "UNVERIFIED_REVIEW_DATE",
+          "evidence": [
+            "기준일: 2026년 3월"
+          ],
+          "action": "Review actual claims against dated sources; do not merely replace with current date."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "질병관리청",
+          "url": "https://kdca.go.kr/"
+        },
+        {
+          "text": "국민건강보험공단",
+          "url": "https://nhis.or.kr/"
+        },
+        {
+          "text": "보건복지부",
+          "url": "https://mohw.go.kr/"
+        }
+      ]
+    },
+    {
+      "platform": "wordpress",
+      "url": "https://koreataxnlaw.com/korea-non-resident-property-tax-deduction-rules-for-foreign-asset-owners/",
+      "body_sha256": "4b984cd683d0f26f3e5a1441b229451da7d20cf339bc19fcdc2bf83c129e6cda",
+      "http": 200,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        {
+          "code": "CLAIM_SOURCE_REVIEW_REQUIRED",
+          "evidence": "Specific medical/visa/tax/investment assertions; listed generic homepages/network links do not establish claim support.",
+          "action": "Verify each consequential claim against relevant primary guidance; rewrite or hold unsupported specifics."
+        }
+      ],
+      "full_fact_check": false,
+      "visual_image_review_complete": false,
+      "observed_image_count": 1,
+      "source_links": [
+        {
+          "text": "Income Tax",
+          "url": "https://koreataxnlaw.com/?s=income+tax"
+        },
+        {
+          "text": "https://www.nts.go.kr/english",
+          "url": "https://www.nts.go.kr/english"
+        },
+        {
+          "text": "Visa Law",
+          "url": "https://koreataxnlaw.com/?s=visa"
+        },
+        {
+          "text": "https://www.moj.go.kr/moj/index.do",
+          "url": "https://www.moj.go.kr/moj/index.do"
+        },
+        {
+          "text": "Tax Guide",
+          "url": "https://koreataxnlaw.com"
+        },
+        {
+          "text": "Visa",
+          "url": "https://k-visa365.com"
+        },
+        {
+          "text": "Contact Us",
+          "url": "mailto:westlake.ceo@gmail.com"
+        },
+        {
+          "text": "Foreign Investor Incorporation and Corporate Registration Pathways for Setting Up Business Entities in Korea",
+          "url": "https://koreataxnlaw.com/foreign-investor-incorporation-and-corporate-registration-pathways-for-setting-up-business-entities-in-korea/"
+        },
+        {
+          "text": "Regulatory Framework and Compliance Obligations for Foreign-Owned Business Entities in Korea",
+          "url": "https://koreataxnlaw.com/regulatory-framework-and-compliance-obligations-for-foreign-owned-business-entities-in-korea/"
+        },
+        {
+          "text": "Compliance Requirements for Foreign-Owned Businesses Regarding Russia Sanctions and Trade Restrictions",
+          "url": "https://koreataxnlaw.com/compliance-requirements-for-foreign-owned-businesses-regarding-russia-sanctions-and-trade-restrictions/"
+        }
+      ]
+    }
+  ]
+}

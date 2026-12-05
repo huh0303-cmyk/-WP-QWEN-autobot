@@ -1,0 +1,30 @@
+name: Hold exact factually rejected Kworld recovery article
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hold-kworld-recovery-2115
+  cancel-in-progress: false
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    environment: social-publish
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests -q
+      - name: Backup, exact identity hold and authenticated readback
+        env:
+          WP_USER: ${{ secrets.WP_USER || 'huh0303@gmail.com' }}
+          KWORLD365COM: ${{ secrets.KWORLD365COM }}
+        run: python scripts/hold_kworld_recovery_post.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kworld2115-hold-${{ github.run_id }}
+          path: artifacts/kworld2115-*.json
+          if-no-files-found: error
+          retention-days: 30
