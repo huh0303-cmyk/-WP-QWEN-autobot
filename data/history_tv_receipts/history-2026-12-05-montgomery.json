@@ -17,12 +17,19 @@
       "thumbnail_status": "FAILED_HTTP_403"
     },
     "short": {
-      "status": "UPLOADED_PENDING_VERIFICATION",
+      "status": "VERIFIED_PRIVATE",
       "privacy_status": "private",
       "sha256": "a36fb948a47c1aa46b92d7992be6fb464dca36cd817913a04f6b399882d02b37",
       "run_id": "47512190659",
       "reserved_at": "2026-12-05T11:01:36.139934+00:00",
-      "video_id": "vMKLsrH0EoY"
+      "video_id": "vMKLsrH0EoY",
+      "video_url": "https://www.youtube.com/watch?v=vMKLsrH0EoY",
+      "studio_url": "https://studio.youtube.com/video/vMKLsrH0EoY/edit",
+      "verified_channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
+      "processing_status": "succeeded",
+      "duration": "PT42S",
+      "title": "December 5: One Day Became 381 | Montgomery #Shorts",
+      "post_upload_verified": true
     }
   },
   "episode_id": "history-2026-12-05-montgomery",
