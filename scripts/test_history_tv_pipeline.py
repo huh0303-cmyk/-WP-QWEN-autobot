@@ -76,3 +76,68 @@ def test_retry_rechecks_required_private_visibility(monkeypatch,tmp_path):
     with pytest.raises(RuntimeError,match='PRIVACY_MISMATCH'):
         upload_one(None,tmp_path,{},'long',{},None,state,'old','private')
     assert seen==['private']
+
+
+def test_owner_deferred_thumbnail_never_posts_or_requires_image(monkeypatch,tmp_path):
+    import history_tv_upload as mod
+    monkeypatch.setattr(mod,'load_policy',lambda:{'custom_thumbnail_upload':False})
+    assert mod.set_thumbnail(tmp_path,'abcdefghijk',{})=='SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION'
+
+
+def test_existing_ids_keep_thumbnail_error_when_owner_defers(monkeypatch,tmp_path):
+    import history_tv_upload as mod
+    monkeypatch.setattr(mod,'load_policy',lambda:{'custom_thumbnail_upload':False})
+    monkeypatch.setattr(mod,'verify_video',lambda *a:{'video_id':'abcdefghijk','post_upload_verified':True})
+    class Store:
+        def write(self,*a):return 'new-sha'
+    state={'formats':{'long':{'video_id':'abcdefghijk','thumbnail_status':'FAILED_HTTP_403:forbidden'}}}
+    out,sha=mod.upload_one(None,tmp_path,{},'long',{},Store(),state,'old','private')
+    assert out['formats']['long']['previous_thumbnail_error']=='FAILED_HTTP_403:forbidden'
+    assert out['formats']['long']['thumbnail_status']=='SKIPPED_OWNER_DEFERRED_PHONE_VERIFICATION'
+
+
+@pytest.mark.parametrize('seconds,accepted',[(50,True),(840,True),(49.9,False),(840.1,False)])
+def test_current_long_duration_limits_gate_upload(monkeypatch,tmp_path,seconds,accepted):
+    import hashlib
+    import history_tv_upload as mod
+    p=package()
+    for name in ('long.mp4','short.mp4','thumbnail.jpg','long.srt','short.srt'):
+        (tmp_path/name).write_bytes(b'media')
+        p['media_review']['sha256'][name]=hashlib.sha256(b'media').hexdigest()
+    (tmp_path/'package.json').write_text(json.dumps(p),encoding='utf-8')
+    (tmp_path/'production.json').write_text(json.dumps({'source_rights_gate':True,'speech_verified':True}))
+    monkeypatch.setattr(mod,'duration',lambda path:seconds if path.name=='long.mp4' else 42)
+    if accepted:mod.check_review(p,tmp_path)
+    else:
+        with pytest.raises(RuntimeError,match='DURATION_GATE_FAILED'):mod.check_review(p,tmp_path)
+
+
+def test_public_release_preserves_status_and_never_uploads(monkeypatch):
+    from types import SimpleNamespace
+    import requests
+    import history_tv_upload as mod
+    channel=SimpleNamespace(channel_id='UCexpected')
+    class Response:
+        def raise_for_status(self):pass
+        def json(self):return {'items':[{'snippet':{'channelId':'UCexpected'},'processingDetails':{'processingStatus':'succeeded'},'status':{'privacyStatus':'private','license':'creativeCommon','embeddable':False,'publicStatsViewable':False,'selfDeclaredMadeForKids':False,'uploadStatus':'processed'}}]}
+    seen=[]
+    monkeypatch.setattr(requests,'get',lambda *a,**kw:Response())
+    monkeypatch.setattr(requests,'put',lambda *a,**kw:seen.append(kw['json']) or Response())
+    monkeypatch.setattr(requests,'post',lambda *a,**kw:pytest.fail('new upload forbidden'))
+    monkeypatch.setattr(mod,'verify_video',lambda *a:{'video_id':a[1],'privacy_status':a[3]})
+    result=mod.release_existing_video(channel,'abcdefghijk',{})
+    assert result['privacy_status']=='public'
+    assert seen==[{'id':'abcdefghijk','status':{'privacyStatus':'public','license':'creativeCommon','embeddable':False,'publicStatsViewable':False,'selfDeclaredMadeForKids':False}}]
+
+
+def test_public_release_rejects_wrong_channel_before_update(monkeypatch):
+    from types import SimpleNamespace
+    import requests
+    import history_tv_upload as mod
+    class Response:
+        def raise_for_status(self):pass
+        def json(self):return {'items':[{'snippet':{'channelId':'UCwrong'}}]}
+    monkeypatch.setattr(requests,'get',lambda *a,**kw:Response())
+    monkeypatch.setattr(requests,'put',lambda *a,**kw:pytest.fail('wrong channel mutation'))
+    with pytest.raises(RuntimeError,match='RELEASE_VIDEO_IDENTITY_MISMATCH'):
+        mod.release_existing_video(SimpleNamespace(channel_id='UCexpected'),'abcdefghijk',{})

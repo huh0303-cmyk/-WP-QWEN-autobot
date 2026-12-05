@@ -33,7 +33,7 @@ on:
         description: History only — render first; publish requires the reviewed render run
         type: choice
         default: render
-        options: [render, rerender, publish_prepared, repair_existing]
+        options: [render, rerender, publish_prepared, repair_existing, release_existing]
       history_render_run:
         description: Successful History render run ID (publish_prepared only)
         type: string
@@ -258,7 +258,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          if [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" == "repair_existing" ]]; then
+          if [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" == "release_existing" ]]; then
+            if [[ "${{ inputs.upload_privacy }}" != "public" ]]; then
+              echo '::error::Explicit public visibility required for release_existing'
+              exit 1
+            fi
+            python scripts/history_tv_upload.py --date "$(TZ=Asia/Seoul date +%F)" --release-existing-public
+          elif [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" == "repair_existing" ]]; then
             python scripts/history_tv_upload.py --date "$(TZ=Asia/Seoul date +%F)" --existing-only
           elif [[ "$CHANNEL" == "history" && "$HISTORY_STAGE" == "rerender" ]]; then
             python scripts/history_tv_pipeline.py --render-only
