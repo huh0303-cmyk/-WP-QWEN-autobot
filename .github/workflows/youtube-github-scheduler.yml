@@ -105,9 +105,39 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           python -m pip install requests Pillow google-api-python-client google-auth google-auth-httplib2 google-auth-oauthlib google-genai google-generativeai edge-tts pydub mutagen numpy scipy moviepy
-      - name: Process at most one due calendar row
+      - name: Select at most one due calendar row
+        id: selected
         if: ${{ steps.guard.outputs.enabled == 'true' }}
-        run: python scripts/youtube_github_scheduler.py
+        run: python scripts/youtube_github_scheduler.py --select-only
+      - name: Require today's source-reviewed History package
+        if: ${{ steps.selected.outputs.channel == 'history' }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          day = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+          if not Path(f'config/history_episodes/{day}.json').is_file():
+              raise SystemExit('WAITING_REVIEWED_PACKAGE: ' + day)
+          PY
+      - name: Cache History speech models
+        if: ${{ steps.selected.outputs.channel == 'history' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/whisper
+          key: history-qwen-06b-whisper-tiny-v1
+      - name: Install History speech tools only for History
+        if: ${{ steps.selected.outputs.channel == 'history' }}
+        run: |
+          python -m pip install torch==2.7.0 torchaudio==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install qwen-tts==0.1.1 transformers==4.57.3 openai-whisper beautifulsoup4 soundfile num2words
+          sudo apt-get install -y -qq sox libsox-fmt-all
+      - name: Process the selected due channel
+        if: ${{ steps.selected.outputs.channel != '' }}
+        env:
+          SELECTED_CHANNEL: ${{ steps.selected.outputs.channel }}
+        run: python scripts/youtube_github_scheduler.py --channel "$SELECTED_CHANNEL"
       - name: Save sanitized scheduler artifacts
         if: ${{ always() && steps.guard.outputs.enabled == 'true' }}
         uses: actions/upload-artifact@v4
@@ -117,5 +147,6 @@ jobs:
             artifacts/youtube_playlist_result.json
             artifacts/youtube_curio_result.json
             data/youtube_github_queue/logs/
+            artifacts/history_tv/
           if-no-files-found: warn
           retention-days: 30

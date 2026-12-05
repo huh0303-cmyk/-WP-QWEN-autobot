@@ -60,6 +60,6 @@ def test_existing_video_is_verified_without_upload(monkeypatch,tmp_path):
     monkeypatch.setattr(mod,'verify_video',lambda *a:{'video_id':'abcdefghijk','post_upload_verified':True})
     class Store:
         def write(self,*a):return 'new-sha'
-    state={'formats':{'short':{'video_id':'abcdefghijk','privacy_status':'private'}}}
+    state={'formats':{'short':{'video_id':'abcdefghijk','privacy_status':'private','thumbnail_status':'SET'}}}
     out,sha=upload_one(None,tmp_path,{},'short',{},Store(),state,'old','private')
     assert sha=='new-sha' and out['formats']['short']['status']=='VERIFIED_PRIVATE'

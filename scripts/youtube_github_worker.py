@@ -270,6 +270,7 @@ def _knowledge(env: dict[str, str], log_handle) -> str:
         # No arbitrary event, unrelated footage, paid voice or silent fallback.
         if env.get('HISTORY_PREPARED') != 'true':
             _run([sys.executable, 'scripts/history_tv_pipeline.py', '--date', env['EPISODE_DATE']], env, log_handle)
+        _run([sys.executable, 'scripts/history_tv_upload.py', '--date', env['EPISODE_DATE'], '--validate-only'], env, log_handle)
         _run([sys.executable, 'scripts/youtube_calendar_result.py', 'upload-start'], env, log_handle)
         _run([sys.executable, 'scripts/history_tv_upload.py', '--date', env['EPISODE_DATE']], env, log_handle)
         return 'artifacts/youtube_curio_result.json'

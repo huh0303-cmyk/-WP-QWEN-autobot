@@ -67,12 +67,22 @@ def verify_video(channel,vid,headers,privacy):
     raise RuntimeError('PROCESSING_PENDING_RECONCILE_VIDEO_ID')
 
 
+def set_thumbnail(folder,vid,headers):
+    import requests
+    with (folder/'thumbnail.jpg').open('rb') as f:
+        r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',params={'videoId':vid},
+            headers={**headers,'Content-Type':'image/jpeg'},data=f,timeout=90)
+    return 'SET' if r.ok else f'FAILED_HTTP_{r.status_code}'
+
+
 def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
     import requests
     previous=state['formats'].get(kind,{})
     if previous.get('video_id'):
         row=verify_video(channel,previous['video_id'],headers,previous.get('privacy_status',privacy))
         state['formats'][kind]={**previous,**row,'status':'VERIFIED_PRIVATE' if privacy=='private' else 'VERIFIED_PUBLIC'}
+        if previous.get('thumbnail_status')!='SET':
+            state['formats'][kind]['thumbnail_status']=set_thumbnail(folder,previous['video_id'],headers)
         return state,store.write(state,sha)
     if previous:
         raise RuntimeError('UPLOAD_RECONCILIATION_REQUIRED: previous reservation without confirmed ID; do not reupload')
@@ -109,20 +119,16 @@ def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
     state['formats'][kind].update(row,status='VERIFIED_PRIVATE' if privacy=='private' else 'VERIFIED_PUBLIC')
     sha=store.write(state,sha)
     # Thumbnail failures remain visible as errors, never silently ignored.
-    with (folder/'thumbnail.jpg').open('rb') as f:
-        r=requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',params={'videoId':vid},
-            headers={**headers,'Content-Type':'image/jpeg'},data=f,timeout=90)
-    state['formats'][kind]['thumbnail_status']='SET' if r.ok else f'FAILED_HTTP_{r.status_code}'
+    state['formats'][kind]['thumbnail_status']=set_thumbnail(folder,vid,headers)
     sha=store.write(state,sha)
     print(json.dumps(state['formats'][kind]),flush=True)
     return state,sha
 
 
-def main():
-    a=argparse.ArgumentParser(); a.add_argument('--date',required=True); args=a.parse_args()
-    p=json.loads((ROOT/'config/history_episodes'/f'{args.date}.json').read_text(encoding='utf-8'))
-    validate_package(p,args.date)
-    folder=ROOT/'artifacts/history_tv'/p['episode_id']
+def check_review(p,folder):
+    rendered=json.loads((folder/'package.json').read_text(encoding='utf-8'))
+    without_review=lambda x:{k:v for k,v in x.items() if k!='media_review'}
+    if without_review(p)!=without_review(rendered):raise RuntimeError('RENDERED_PACKAGE_CHANGED')
     review=p.get('media_review',{})
     for name in ('long.mp4','short.mp4','thumbnail.jpg','long.srt','short.srt'):
         actual=hashlib.sha256((folder/name).read_bytes()).hexdigest()
@@ -131,6 +137,17 @@ def main():
     if not prod.get('source_rights_gate') or not prod.get('speech_verified'):raise RuntimeError('PRODUCTION_GATE_FAILED')
     for kind,lo,hi in [('long',60,900),('short',30,60)]:
         if not lo<=duration(folder/f'{kind}.mp4')<=hi:raise RuntimeError('DURATION_GATE_FAILED')
+    return review
+
+
+def main():
+    a=argparse.ArgumentParser(); a.add_argument('--date',required=True)
+    a.add_argument('--validate-only',action='store_true'); args=a.parse_args()
+    p=json.loads((ROOT/'config/history_episodes'/f'{args.date}.json').read_text(encoding='utf-8'))
+    validate_package(p,args.date)
+    folder=ROOT/'artifacts/history_tv'/p['episode_id']
+    review=check_review(p,folder)
+    if args.validate_only:return
     channel=next(c for c in load_channels() if c.channel_key=='history')
     headers=authenticate(channel)
     privacy='private' if p['review'].get('first_upload_private') else ('private' if os.getenv('YOUTUBE_PRIVATE_ONLY','1')=='1' else 'public')
