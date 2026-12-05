@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+  "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
   "day_kst": "2026-12-05",
   "publication_attempted": false,
   "cadence": "Policy-defined daily cadence, weekends included",
@@ -7,7 +7,7 @@
     {
       "account_key": "english_sos1",
       "expected_handle": "english_sos1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -33,7 +33,7 @@
     {
       "account_key": "japanese_sos1",
       "expected_handle": "japanese_sos1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -59,7 +59,7 @@
     {
       "account_key": "chinese_sos1",
       "expected_handle": "chinese.sos1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -81,7 +81,7 @@
     {
       "account_key": "korean_sos1",
       "expected_handle": "korean_sos1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -103,7 +103,7 @@
     {
       "account_key": "seoul_jisoo1",
       "expected_handle": "seoul_jisoo1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -131,7 +131,7 @@
     {
       "account_key": "seoul_journal1",
       "expected_handle": "seoul_journal1",
-      "checked_at_kst": "2026-12-05T11:19:18.405928+09:00",
+      "checked_at_kst": "2026-12-05T11:56:29.988800+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
