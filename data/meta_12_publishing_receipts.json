@@ -307,7 +307,7 @@
     "published_at_kst": "2026-12-05T11:38:24.643581+09:00"
   },
   "2026-12-05:threads:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "english_sos1",
     "expected_handle": "english_sos1",
@@ -330,10 +330,13 @@
     },
     "lesson_number": 4,
     "caption": "📚 오늘의 영어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① Thank you. · thank yoo\n땡큐 | 고마워요\nThank you.\n\n② Thanks a lot. · thanks uh lot\n땡스 어 랏 | 정말 고마워요\nThank you very much.\n\n③ Thank you for your help. · thank yoo fer yor help\n땡큐 포 유어 헬프 | 도와줘서 고마워요\nThank you for helping me."
+    "card_text": "① Thank you. · thank yoo\n땡큐 | 고마워요\nThank you.\n\n② Thanks a lot. · thanks uh lot\n땡스 어 랏 | 정말 고마워요\nThank you very much.\n\n③ Thank you for your help. · thank yoo fer yor help\n땡큐 포 유어 헬프 | 도와줘서 고마워요\nThank you for helping me.",
+    "id": "18119131910037816",
+    "public_url": "https://www.threads.com/@english_sos1/post/DgjOzdFERrD",
+    "published_at_kst": "2026-12-05T11:42:01.221904+09:00"
   },
   "2026-12-05:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
@@ -356,6 +359,9 @@
     },
     "lesson_number": 5,
     "caption": "📚 오늘의 일본어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① すみません。 · sumimasen\n스미마센 | 미안합니다\nI am sorry.\n\n② ごめんなさい。 · gomen nasai\n고멘나사이 | 미안해요\nI am sorry.\n\n③ 遅れてすみません。 · okurete sumimasen\n오쿠레테 스미마센 | 늦어서 죄송합니다\nI am sorry I am late."
+    "card_text": "① すみません。 · sumimasen\n스미마센 | 미안합니다\nI am sorry.\n\n② ごめんなさい。 · gomen nasai\n고멘나사이 | 미안해요\nI am sorry.\n\n③ 遅れてすみません。 · okurete sumimasen\n오쿠레테 스미마센 | 늦어서 죄송합니다\nI am sorry I am late.",
+    "id": "17958812670296088",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgjO1AhEb4B",
+    "published_at_kst": "2026-12-05T11:42:01.221904+09:00"
   }
 }
