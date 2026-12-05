@@ -1,1 +1,1 @@
-{"day": "2026-12-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-02-wp_kskin365-3552ac31", "claimed_at": "2026-12-02T08:05:14.015816+09:00", "run_id": 46766356435, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-05", "status": "PUBLISHED", "public_url": "https://kskin365.com/probiotic-ferments-strengthen-skin-barrier-resilience/", "published_at": "2026-12-05T11:52:11Z"}

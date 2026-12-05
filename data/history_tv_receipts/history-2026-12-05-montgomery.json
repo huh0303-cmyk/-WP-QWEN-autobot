@@ -36,7 +36,7 @@
   "episode_id": "history-2026-12-05-montgomery",
   "episode_date": "2026-12-05",
   "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
-  "actions_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47512729610",
+  "actions_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47516204765",
   "media_review": {
     "reviewer": "Codex",
     "render_run_id": "47511432461",
@@ -57,5 +57,6 @@
       "long.srt": "5c6be40cc506bf85792ac9c89a67aa8b2e20a11cb5af4ee813e1d7bd2312464f",
       "short.srt": "487e80580cb5f337d78a5cea5551864c945d01b89136230ecee6acc77b392492"
     }
-  }
+  },
+  "release_authorization": "Owner explicitly requested public release in current session, 2026-12-05 KST"
 }

@@ -392,5 +392,24 @@
     "id": "18024514190728984",
     "public_url": "https://www.threads.com/@chinese.sos1/post/DgjYD3AG93_",
     "published_at_kst": "2026-12-05T13:02:54.670978+09:00"
+  },
+  "2026-12-05:threads:seoul_jisoo1:2": {
+    "status": "PUBLISHED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-05T20:51:15.213853+09:00",
+    "content_sha256": "d6df2e98967149527f2bb0f6b247299955204b166a69e52bad09ea18eb750c89",
+    "content_model": "original-editorial-2026-12-05",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-05_threads_seoul_jisoo1_2.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-05_threads_seoul_jisoo1_2.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "세탁망 고를 땐 넣을 옷의 크기부터 봐.\n너무 꽉 채우지 않게 제품 안내도 확인해.\n어떤 옷을 따로 넣어 세탁해?",
+    "card_text": "1. 넣을 옷 크기 확인\n옷을 접었을 때의 부피와 망 크기를 비교해.\n\n2. 지퍼 마감 살펴보기\n지퍼 덮개와 봉제 상태를 확인해.\n\n3. 세탁 표시 먼저 읽기\n옷과 세탁망의 사용 안내를 함께 확인해.",
+    "id": "18097510532680281",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgkNqFtlRBj",
+    "published_at_kst": "2026-12-05T20:51:15.213853+09:00"
   }
 }
