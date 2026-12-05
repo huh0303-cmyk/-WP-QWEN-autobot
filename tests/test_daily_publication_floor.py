@@ -117,3 +117,27 @@ def test_slot_gate_waits_then_catches_up_late_evening():
     assert floor.slot_open(slot,datetime(2026,10,5,14,18,tzinfo=floor.KST))
     late=datetime(2026,10,5,23,5,tzinfo=floor.KST)
     assert floor.slot_open(datetime(2026,10,5,23,0,tzinfo=floor.KST)+timedelta(minutes=30),late)
+
+
+def test_failed_publisher_job_cannot_hide_behind_successful_run_summary():
+    api=floor.GitHub('fixture','PRIVATE')
+    responses=[Mock(json=lambda:{'status':'completed','conclusion':'success'}),
+               Mock(json=lambda:{'jobs':[{'conclusion':'success'},{'conclusion':'failure'}]})]
+    api.request=Mock(side_effect=responses)
+    result=api.run(123)
+    assert result['conclusion']=='failure'
+    assert result['reconciliation_reason']=='publisher_job_failed'
+
+
+def test_successful_jobs_remain_awaiting_public_verification():
+    api=floor.GitHub('fixture','PRIVATE')
+    api.request=Mock(side_effect=[Mock(json=lambda:{'status':'completed','conclusion':'success'}),
+                                 Mock(json=lambda:{'jobs':[{'conclusion':'success'}]})])
+    assert api.run(123)['conclusion']=='success'
+
+
+def test_active_run_never_needs_completed_job_reconciliation():
+    api=floor.GitHub('fixture','PRIVATE')
+    api.request=Mock(return_value=Mock(json=lambda:{'status':'in_progress','conclusion':None}))
+    assert api.run(123)['status']=='in_progress'
+    assert api.request.call_count==1

@@ -98,3 +98,29 @@ jobs:
           name: daily-floor-blogger-${{ github.run_id }}
           path: artifacts/daily-publication-floor-blogger.json
           retention-days: 7
+
+  continue-due-work:
+    needs: [wordpress, blogger]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests beautifulsoup4 -q
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: daily-floor-*-${{ github.run_id }}
+          path: artifacts/current-floor
+      - name: Continue only current due backlog after a successful bounded dispatch
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_DISPATCH_TOKEN: ${{ github.token }}
+        run: python scripts/continue_publication_floor.py --input artifacts/current-floor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-floor-continuation-${{ github.run_id }}
+          path: artifacts/daily-floor-continuation.json
+          if-no-files-found: ignore

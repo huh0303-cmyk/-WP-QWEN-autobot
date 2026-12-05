@@ -1,0 +1,225 @@
+{
+  "checked_at_kst": "2026-12-05T11:56:16.720633+09:00",
+  "auth_run_id": 47469243758,
+  "meta": {
+    "schema_version": 1,
+    "publication_attempted": false,
+    "targets": [
+      {
+        "platform": "instagram",
+        "account_key": "english_sos1",
+        "expected_handle": "english_sos1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": false,
+        "handle_match": false
+      },
+      {
+        "platform": "threads",
+        "account_key": "english_sos1",
+        "expected_handle": "english_sos1",
+        "identity": "VERIFIED",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 200,
+        "account_id_match": true,
+        "handle_match": true,
+        "resolved_user_id": "29109087228718891"
+      },
+      {
+        "platform": "instagram",
+        "account_key": "japanese_sos1",
+        "expected_handle": "japanese_sos1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": false,
+        "handle_match": false
+      },
+      {
+        "platform": "threads",
+        "account_key": "japanese_sos1",
+        "expected_handle": "japanese_sos1",
+        "identity": "VERIFIED",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 200,
+        "account_id_match": true,
+        "handle_match": true,
+        "resolved_user_id": "29215504688106894"
+      },
+      {
+        "platform": "instagram",
+        "account_key": "chinese_sos1",
+        "expected_handle": "chinese.sos1",
+        "identity": "MISSING_CREDENTIALS",
+        "write_scope": "NOT_CHECKED"
+      },
+      {
+        "platform": "threads",
+        "account_key": "chinese_sos1",
+        "expected_handle": "chinese.sos1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": null,
+        "handle_match": false
+      },
+      {
+        "platform": "instagram",
+        "account_key": "korean_sos1",
+        "expected_handle": "korean_sos1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": false,
+        "handle_match": false
+      },
+      {
+        "platform": "threads",
+        "account_key": "korean_sos1",
+        "expected_handle": "korean_sos1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": null,
+        "handle_match": false
+      },
+      {
+        "platform": "instagram",
+        "account_key": "seoul_jisoo1",
+        "expected_handle": "seoul_jisoo1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": null,
+        "handle_match": false
+      },
+      {
+        "platform": "threads",
+        "account_key": "seoul_jisoo1",
+        "expected_handle": "seoul_jisoo1",
+        "identity": "VERIFIED",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 200,
+        "account_id_match": true,
+        "handle_match": true,
+        "resolved_user_id": "29598479706425784"
+      },
+      {
+        "platform": "instagram",
+        "account_key": "seoul_journal1",
+        "expected_handle": "seoul_journal1",
+        "identity": "MISMATCH_OR_API_ERROR",
+        "write_scope": "NOT_CHECKED",
+        "http_status": 401,
+        "account_id_match": false,
+        "handle_match": false
+      },
+      {
+        "platform": "threads",
+        "account_key": "seoul_journal1",
+        "expected_handle": "seoul_journal1",
+        "identity": "MISSING_CREDENTIALS",
+        "write_scope": "NOT_CHECKED"
+      }
+    ],
+    "identity_verified_count": 3,
+    "identity_target_count": 12,
+    "missing_or_mismatched": [
+      "META_INSTAGRAM_ENGLISH_SOS1",
+      "META_INSTAGRAM_JAPANESE_SOS1",
+      "META_INSTAGRAM_CHINESE_SOS1",
+      "META_THREADS_CHINESE_SOS1",
+      "META_INSTAGRAM_KOREAN_SOS1",
+      "META_THREADS_KOREAN_SOS1",
+      "META_INSTAGRAM_SEOUL_JISOO1",
+      "META_INSTAGRAM_SEOUL_JOURNAL1",
+      "META_THREADS_SEOUL_JOURNAL1"
+    ],
+    "result": "INCOMPLETE"
+  },
+  "facebook": {
+    "expected_connections": 3,
+    "identity_verified_connections": 0,
+    "write_task_verified_connections": 0,
+    "publish_enabled": false,
+    "publication_performed": false,
+    "connections": [
+      {
+        "page_key": "korean_topik",
+        "page_id_present": true,
+        "token_present": true,
+        "publication_performed": false,
+        "http_status": 401,
+        "status": "INVALID_OR_UNAUTHORIZED_PAGE_TOKEN",
+        "error_code": 190,
+        "error_subcode": 460,
+        "error_type": "OAuthException"
+      },
+      {
+        "page_key": "english",
+        "page_id_present": true,
+        "token_present": true,
+        "publication_performed": false,
+        "http_status": 401,
+        "status": "INVALID_OR_UNAUTHORIZED_PAGE_TOKEN",
+        "error_code": 190,
+        "error_subcode": 460,
+        "error_type": "OAuthException"
+      },
+      {
+        "page_key": "language",
+        "page_id_present": true,
+        "token_present": true,
+        "publication_performed": false,
+        "http_status": 401,
+        "status": "INVALID_OR_UNAUTHORIZED_PAGE_TOKEN",
+        "error_code": 190,
+        "error_subcode": 460,
+        "error_type": "OAuthException"
+      }
+    ]
+  },
+  "new_threads_published": [
+    {
+      "account": "seoul_jisoo1",
+      "url": "https://www.threads.com/@seoul_jisoo1/post/DgjOY8MIdaw",
+      "run_id": 47468690135
+    },
+    {
+      "account": "english_sos1",
+      "url": "https://www.threads.com/@english_sos1/post/DgjOzdFERrD",
+      "run_id": 47469032790
+    },
+    {
+      "account": "japanese_sos1",
+      "url": "https://www.threads.com/@japanese_sos1/post/DgjO1AhEb4B",
+      "run_id": 47469032790
+    }
+  ],
+  "tiktok": {
+    "metricool_brand_id": 7080348,
+    "existing_today_post_id": "7715611497778384149",
+    "status": "PUBLISHED",
+    "url": "https://www.tiktok.com/@seoultopik/video/7715611497778384149",
+    "published_kst": "2026-12-05T09:33:00+09:00",
+    "source": "Connected Metricool scheduled-post record, provider status PUBLISHED/Public URL",
+    "new_post_created_by_this_check": false,
+    "direct_api_preflight": {
+      "publication_attempted": false,
+      "destinations": [
+        {
+          "expected_handle": "@seoultopik",
+          "publication_attempted": false,
+          "status": "MISSING_ACCESS_TOKEN"
+        },
+        {
+          "expected_handle": "@sis_languagecenter",
+          "publication_attempted": false,
+          "status": "MISSING_ACCESS_TOKEN"
+        }
+      ],
+      "note": "Metricool authorization is independent; a missing direct token does not prove its connection invalid."
+    }
+  }
+}
