@@ -63,3 +63,16 @@ def test_existing_video_is_verified_without_upload(monkeypatch,tmp_path):
     state={'formats':{'short':{'video_id':'abcdefghijk','privacy_status':'private','thumbnail_status':'SET'}}}
     out,sha=upload_one(None,tmp_path,{},'short',{},Store(),state,'old','private')
     assert sha=='new-sha' and out['formats']['short']['status']=='VERIFIED_PRIVATE'
+
+
+def test_retry_rechecks_required_private_visibility(monkeypatch,tmp_path):
+    import history_tv_upload as mod
+    seen=[]
+    def verify(channel,vid,headers,privacy):
+        seen.append(privacy)
+        raise RuntimeError('VIDEO_IDENTITY_PRIVACY_MISMATCH')
+    monkeypatch.setattr(mod,'verify_video',verify)
+    state={'formats':{'long':{'video_id':'abcdefghijk','privacy_status':'public'}}}
+    with pytest.raises(RuntimeError,match='PRIVACY_MISMATCH'):
+        upload_one(None,tmp_path,{},'long',{},None,state,'old','private')
+    assert seen==['private']

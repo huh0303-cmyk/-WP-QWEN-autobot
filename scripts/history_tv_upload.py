@@ -79,7 +79,7 @@ def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
     import requests
     previous=state['formats'].get(kind,{})
     if previous.get('video_id'):
-        row=verify_video(channel,previous['video_id'],headers,previous.get('privacy_status',privacy))
+        row=verify_video(channel,previous['video_id'],headers,privacy)
         state['formats'][kind]={**previous,**row,'status':'VERIFIED_PRIVATE' if privacy=='private' else 'VERIFIED_PUBLIC'}
         if previous.get('thumbnail_status')!='SET':
             state['formats'][kind]['thumbnail_status']=set_thumbnail(folder,previous['video_id'],headers)
