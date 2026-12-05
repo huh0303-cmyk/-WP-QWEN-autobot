@@ -89,8 +89,8 @@ def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
     path=folder/f'{kind}.mp4'
     title=p['title'] if kind=='long' else p['short_title']
     description=(f"{p['episode_id']} / {kind}\nAn original English history documentary. "
-        "Original explanatory graphics are labelled; the later-life photograph is from June 15, 1999, not 1955. "
-        "Narration: Qwen3-TTS stock Ryan voice. No original archival audio or purported 1955 moving footage.\n\nSources:\n"+
+        "Original explanatory graphics are labelled. Image captions identify the date and context of source photographs. "
+        "Narration: Qwen3-TTS stock Ryan voice. Source images are not presented as moving footage of the episode's event.\n\nSources:\n"+
         '\n'.join(s['url'] for s in p['sources'])+'\n\nImage: '+p['assets'][0]['caption']+
         '\nItem: '+p['assets'][0]['identifier']+'; '+p['assets'][0]['license']+
         '. No endorsement by the National Archives or White House is implied.\n')
@@ -104,7 +104,7 @@ def upload_one(channel,folder,p,kind,headers,store,state,sha,privacy):
         'X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(path.stat().st_size)},
         params={'uploadType':'resumable','part':'snippet,status'},json={
             'snippet':{'title':title,'description':description,'categoryId':'27','defaultLanguage':'en','defaultAudioLanguage':'en',
-                       'tags':['history','Montgomery bus boycott','Rosa Parks','December 5']},
+                       'tags':p.get('tags',['history','documentary',p['event_date']])},
             'status':{'privacyStatus':privacy,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}},timeout=30)
     if not r.ok or not r.headers.get('Location'):raise RuntimeError('UPLOAD_INITIALIZATION_REJECTED_RECONCILE_RESERVATION')
     with path.open('rb') as f:

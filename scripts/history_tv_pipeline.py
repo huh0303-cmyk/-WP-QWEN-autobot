@@ -230,10 +230,10 @@ def board(p, scene, folder, target, portrait=False):
     d.rectangle((0,0,w,155 if not portrait else 240),fill='#1d2c3d')
     day=dt.date.fromisoformat(p['episode_date'])
     d.text((margin,30 if not portrait else 65),day.strftime('%B %d').upper(),font=font(64 if not portrait else 82,True),fill=gold)
-    d.text((margin,108 if not portrait else 173),'HISTORY TV  /  1955',font=font(23 if not portrait else 29),fill=white)
+    d.text((margin,108 if not portrait else 173),'HISTORY TV  /  '+p['event_date'][:4],font=font(23 if not portrait else 29),fill=white)
     visual=scene['visual']; cy=(top+bottom)//2
-    if visual == 'parks':
-        with Image.open(folder/'parks.jpg') as photo:
+    if visual in {a['id'] for a in p['assets']}:
+        with Image.open(folder/(visual+'.jpg')) as photo:
             # Contain, never crop historical subjects out of the credited source.
             photo=ImageOps.contain(photo.convert('RGB'),(w-2*margin,bottom-top))
             im.paste(photo,((w-photo.width)//2,top))
@@ -281,14 +281,14 @@ def board(p, scene, folder, target, portrait=False):
 def thumbnail(p, folder):
     from PIL import Image, ImageDraw, ImageOps
     im=Image.new('RGB',(1280,720),'#111b26'); d=ImageDraw.Draw(im)
-    with Image.open(folder/'parks.jpg') as src:
+    with Image.open(folder/(p['assets'][0]['id']+'.jpg')) as src:
         photo=ImageOps.contain(src.convert('RGB'),(610,425)); im.paste(photo,(650,250))
     d.text((55,30),dt.date.fromisoformat(p['episode_date']).strftime('%B %d').upper(),font=font(100,True),fill='#efc16d')
-    d.text((59,155),'1955  /  MONTGOMERY',font=font(32,True),fill='#f7f2e8')
+    d.text((59,155),p.get('thumbnail_context',p['event_date'][:4]+'  /  MONTGOMERY'),font=font(32,True),fill='#f7f2e8')
     for i,line in enumerate(p['thumbnail_hook'].splitlines()):
         d.text((55,300+i*110),line,font=font(77,True),fill='#f7f2e8')
-    d.text((55,640),'THE BOYCOTT THAT CHANGED AMERICA',font=font(28,True),fill='#efc16d')
-    d.text((670,688),'Parks at a 1999 ceremony | National Archives',font=font(17),fill='#aebac8')
+    d.text((55,640),p.get('thumbnail_subtitle','THE BOYCOTT THAT CHANGED AMERICA'),font=font(28,True),fill='#efc16d')
+    d.text((670,688),p.get('thumbnail_credit','Parks at a 1999 ceremony | National Archives'),font=font(17),fill='#aebac8')
     im.save(folder/'thumbnail.jpg',quality=94)
 
 
