@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
 
 # Newsrooms use GPT-5 mini; ordinary WordPress blogs retain the configured Gemini path.
 # This distinction is necessary because the legacy publisher module has import-time defaults.
@@ -67,24 +69,12 @@ base.PEXELS_KEY = os.getenv("PEXELS_API_KEY") or None
 base.AUTOMATED_IMAGE_PUBLISHING_ENABLED = True
 base.WP_IMAGE_COUNT = 0 if os.environ.get("WP_IMAGE_COUNT", "1").strip() == "0" else 1
 
-# Enforce editorial length and a consistent, site-colored reader layout for all
-# WordPress sites routed through this entrypoint. Commercial footers are excluded
-# from the count because this check runs on the editorial body only.
-from automation_hub.editorial_readability import format_article, validate_article_length
+# Enforce strict WordPress quality gates (>=1,500 chars, H2 structure, non-empty title across
+# all WordPress sites including koreanews365.com), per-site failure isolation, and real
+# post-publish verification (live URL, post ID, published status, featured/body image, and ALT).
+from scripts.wp_publish_hardening import install_wp_hardening
 _original_wp_post = base.wp_post
-
-def _readable_wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, reporter, category_hint=""):
-    if site.get("url", "").rstrip("/").lower() in {"https://koreanews365.com", "http://koreanews365.com"}:
-        return _original_wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, reporter, category_hint)
-    try:
-        count = validate_article_length(body_html)
-    except ValueError as exc:
-        return {"ok": False, "error": str(exc)}
-    print(f"EDITORIAL_LENGTH_OK: {count} characters (accept 2500-4500, target 3000-3500)")
-    body_html = format_article(body_html, site.get("url", ""), include_faq=False)
-    return _original_wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, reporter, category_hint)
-
-base.wp_post = _readable_wp_post
+_readable_wp_post = install_wp_hardening(base)
 
 # kskin365.com was restored to the active 25-blog network. The legacy module still carried
 # a stale 'Retired Site' author label, which must never reach newly published content.
