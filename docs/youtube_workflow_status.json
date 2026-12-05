@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-05T11:44:53.082355+00:00",
+  "updated_at": "2026-12-05T11:45:39.121582+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -696,10 +696,11 @@
       "channel_key": "healing",
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "Cafe healing",
-      "checked_at": "2026-12-05T11:44:52.736336+00:00",
-      "stage": "production_running",
-      "status": "running",
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47515755708"
+      "checked_at": "2026-12-05T11:45:38.761221+00:00",
+      "stage": "production_finished",
+      "status": "blocked",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47515755708",
+      "error_code": "production_failed_review_run"
     }
   }
 }
