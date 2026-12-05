@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from blogger_free_text import blogger_generate_with_fallback  # noqa: E402
 from automation_hub.blogger_search_description import build_search_description, validate_search_description
 from automation_hub.editorial_language_policy import body_cliches, language_mismatch_fields, title_cliches, scrub_body_cliches
+from automation_hub.repetition_guard import repetition_issues
 from automation_hub.kinvest_title_guard import kinvest_title_issues
 from review_sheet import append_review_rows
 from repair_blogger_images import stabilize_html_images
@@ -291,8 +292,9 @@ def main() -> int:
                 try:
                     title, body, labels, description, image_subject, seo_score, seo_failures = generate(site, hint, recent_titles)
                     validate_article_length(body)
-                    if normalize_title(title) in recent_title_keys:
-                        raise RuntimeError("duplicate title gate: exact or normalized duplicate title")
+                    duplicate_issues = repetition_issues(title, body, existing_items)
+                    if normalize_title(title) in recent_title_keys or duplicate_issues:
+                        raise RuntimeError("duplicate title gate: " + ("; ".join(duplicate_issues[:3]) or "exact or normalized duplicate title"))
                     break
                 except (RuntimeError, ValueError) as gate_exc:  # ValueError covers JSONDecodeError (empty/non-JSON model output)
                     retriable = isinstance(gate_exc, ValueError) or any(
@@ -318,7 +320,7 @@ def main() -> int:
                         hint += gate_exc.repair_context()
             try:  # free image chain; failure must never block publication
                 image_policy = os.environ.get("BLOGGER_IMAGE_POLICY", "auto_free").strip().lower()
-                found = None if image_policy == "none" else pick_image(image_subject or site['theme'], alternates=[site['theme']])
+                found = None if image_policy == "none" else pick_image(image_subject or site['theme'], alternates=[site['theme']], publication_key=f"blogger:{site['id']}:{marker}")
                 # Free-only rule: relevant free stock/AI image or no image; never a generic topic card.
                 if found and found.get("url") in recent_image_urls:
                     print(f"duplicate image blocked for {site['key']}; publishing without reused image")

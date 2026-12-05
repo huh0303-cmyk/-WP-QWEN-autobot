@@ -1,0 +1,52 @@
+{
+  "rejections": [
+    {
+      "repair_key": "wp_koreanews:675438",
+      "provider": "Pixabay",
+      "provider_id": "10177665",
+      "reason": "Stock metadata explicitly says generated; use an actual creator-workspace photo.",
+      "retry_query": "video camera tripod workspace",
+      "retry_alt": "A video camera on a tripod at a content workspace"
+    },
+    {
+      "repair_key": "wp_medicaltour:2812",
+      "provider": "Pexels",
+      "provider_id": "7578797",
+      "reason": "Visible Hair Mineral Analysis chart is unsuitable for preoperative consultation guidance.",
+      "retry_query": "doctor patient hospital consultation",
+      "retry_alt": "A doctor and patient having a consultation"
+    },
+    {
+      "repair_key": "wp_jobinkorea:1652",
+      "provider": "Pexels",
+      "provider_id": "7841435",
+      "reason": "Visible US At-Will Employment Agreement would mislead a Korean employment-law article.",
+      "retry_query": "business person signing blank paperwork",
+      "retry_alt": "A person signing administrative paperwork at a desk"
+    },
+    {
+      "repair_key": "wp_jobglobal:2752",
+      "provider": "Pexels",
+      "provider_id": "31212954",
+      "reason": "Visible Indian flag identifies a foreign factory; replace for Korean E-9 employer guidance.",
+      "retry_query": "automated factory production line",
+      "retry_alt": "Industrial equipment inside a production facility"
+    },
+    {
+      "repair_key": "wp_koreawedding:2821",
+      "provider": "Pexels",
+      "provider_id": "9858904",
+      "reason": "Visible German internal accounting verification stamp is not apostille paperwork.",
+      "retry_query": "notary document signature",
+      "retry_alt": "A person signing documents prepared for verification"
+    },
+    {
+      "repair_key": "blogger_korea365:1728895978075391529",
+      "provider": "Pexels",
+      "provider_id": "7979436",
+      "reason": "Visible Report of Adoption/ADOPT forms are unrelated to residence-card issuance.",
+      "retry_query": "person writing blank form desk",
+      "retry_alt": "A person completing paperwork at a desk"
+    }
+  ]
+}

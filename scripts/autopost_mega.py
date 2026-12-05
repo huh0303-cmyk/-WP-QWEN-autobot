@@ -2672,8 +2672,21 @@ def upload_local_image_to_wp(site_url, pw, filepath, filename):
         print(f"  ⚠️ 인포그래픽 업로드 오류: {e}")
     return None
 
+def _wp_photo_key(site_url, title):
+    return 'wordpress:' + site_url.rstrip('/') + ':' + os.environ.get('GITHUB_RUN_ID', 'local') + ':' + hashlib.sha256(title.encode('utf-8')).hexdigest()
+
+
+def _reserve_wp_photo(site_url, title, data, source_url):
+    from editorial_image_guard import fingerprint
+    from global_editorial_image_registry import reserve_photo
+    return reserve_photo(fingerprint(data), _wp_photo_key(site_url, title), source_url)
+
+
 def ensure_featured_media(site_url, pw, image_url, title):
     if image_url in _uploaded_media_ids:
+        from editorial_image_guard import image_fingerprint
+        from global_editorial_image_registry import reserve_photo
+        reserve_photo(image_fingerprint(image_url), _wp_photo_key(site_url, title), image_url)
         return _uploaded_media_ids[image_url]
 
     media_id = 0
@@ -2684,6 +2697,7 @@ def ensure_featured_media(site_url, pw, image_url, title):
             mime = image.headers.get("Content-Type", "image/jpeg").split(";", 1)[0]
             extension = ".png" if "png" in mime else ".webp" if "webp" in mime else ".jpg"
             filename = "news-" + hashlib.md5(image_url.encode()).hexdigest()[:12] + extension
+            _reserve_wp_photo(site_url, title, image.content, image_url)
             uploaded = requests.post(
                 f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
                 headers={"Content-Disposition": f'attachment; filename="{filename}"', "Content-Type": mime},
@@ -2708,6 +2722,7 @@ def ensure_featured_media(site_url, pw, image_url, title):
                     mime = resp.headers.get("Content-Type", "image/jpeg").split(";", 1)[0]
                     ext = ".jpg" if "jpeg" in mime or "jpg" in mime else ".webp" if "webp" in mime else ".png"
                     fname = "news-" + hashlib.md5(fallback_url.encode()).hexdigest()[:12] + ext
+                    _reserve_wp_photo(site_url, title, resp.content, fallback_url)
                     uploaded = requests.post(
                         f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
                         headers={"Content-Disposition": f'attachment; filename="{fname}"', "Content-Type": mime},

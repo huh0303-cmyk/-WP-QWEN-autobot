@@ -1,0 +1,871 @@
+{
+  "reviewer": "Codex",
+  "images": [
+    {
+      "site": "wp_khealth365",
+      "id": 16691,
+      "date": "2026-11-28T13:54:07",
+      "role": "featured",
+      "title": "고령층 노쇠 예방과 관리: 국가 표준 평가체계의 역할과 일상 실천 전략",
+      "link": "https://k-health365.com/%ea%b3%a0%eb%a0%b9%ec%b8%b5-%eb%85%b8%ec%87%a0-%ec%98%88%eb%b0%a9%ea%b3%bc-%ea%b4%80%eb%a6%ac-%ea%b5%ad%ea%b0%80-%ed%91%9c%ec%a4%80-%ed%8f%89%ea%b0%80%ec%b2%b4%ea%b3%84%ec%9d%98-%ec%97%ad%ed%95%a0/",
+      "url": "https://k-health365.com/wp-content/uploads/2026/11/card-f9c3c22b4b8d.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_khealth365:16691",
+      "query": "senior walking park",
+      "proposed_alt": "Older adults walking outdoors",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "16849567",
+        "source_page": "https://www.pexels.com/photo/elderly-man-in-hat-walking-at-park-16849567/",
+        "photographer": "Stuffedbox NG",
+        "description": "Senior man walking with cane in a sunny park in Kitchener, Canada, wearing a blue hat and shirt.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/16849567/pexels-photo-16849567.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "8b2115c94599e267842f7035df6d4e08333e750652143fc4eee021c6f9683903",
+        "dhash": 8590837134069627598,
+        "ahash": 11457420343216373760,
+        "spread": 35.66919411114888
+      },
+      "file": "wp_khealth365-16691-8b2115c94599.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_khealth365-16691-8b2115c94599.jpg",
+      "image_sha256": "8b2115c94599e267842f7035df6d4e08333e750652143fc4eee021c6f9683903",
+      "approved_alt": "Older adults walking outdoors (illustrative stock photo)"
+    },
+    {
+      "site": "wp_khealth365",
+      "id": 16693,
+      "date": "2026-11-28T22:18:09",
+      "role": "featured",
+      "title": "시니어 건강을 위한 홍삼 섭취: 피로회복 효능과 안전 지침",
+      "link": "https://k-health365.com/%ec%8b%9c%eb%8b%88%ec%96%b4-%ea%b1%b4%ea%b0%95%ec%9d%84-%ec%9c%84%ed%95%9c-%ed%99%8d%ec%82%bc-%ec%84%ad%ec%b7%a8-%ed%94%bc%eb%a1%9c%ed%9a%8c%eb%b3%b5-%ed%9a%a8%eb%8a%a5%ea%b3%bc-%ec%95%88%ec%a0%84/",
+      "url": "https://k-health365.com/wp-content/uploads/2026/11/card-ba1428dcedd0.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_khealth365:16693",
+      "query": "ginseng root",
+      "proposed_alt": "Ginseng roots displayed on a surface",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "16122465",
+        "source_page": "https://www.pexels.com/photo/full-plate-of-ginger-roots-16122465/",
+        "photographer": "Ecter",
+        "description": "High angle view of fresh ginseng roots on a black plate on a wooden table, showcasing the natural texture and earthy tone.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/16122465/pexels-photo-16122465.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "dd8486711016e8061f83f189178403412140c0cbedc13f99482923cdd692a33a",
+        "dhash": 2050088791727761183,
+        "ahash": 15829104087273859,
+        "spread": 46.76000477838941
+      },
+      "file": "wp_khealth365-16693-dd8486711016.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_khealth365-16693-dd8486711016.jpg",
+      "image_sha256": "dd8486711016e8061f83f189178403412140c0cbedc13f99482923cdd692a33a",
+      "approved_alt": "Dried ginseng roots on a plate (illustrative ingredient photo)"
+    },
+    {
+      "site": "wp_kfinance365",
+      "id": 5017,
+      "date": "2026-11-30T02:29:39",
+      "role": "featured",
+      "title": "Korea’s 증안펀드: Purpose, Activation, and Market Impact",
+      "link": "https://kfinance365.com/koreas-%ec%a6%9d%ec%95%88%ed%8e%80%eb%93%9c-purpose-activation-and-market-impact/",
+      "url": "https://kfinance365.com/wp-content/uploads/2026/11/card-9da0b7335677.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_kfinance365:5017",
+      "query": "stock market financial screen",
+      "proposed_alt": "Financial market data on a computer screen",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "534216",
+        "source_page": "https://www.pexels.com/photo/numbers-on-monitor-534216/",
+        "photographer": "Pixabay",
+        "description": "Detailed view of a stock market screen showing numbers and data, symbolizing financial trading.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/534216/pexels-photo-534216.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "845c78d3a8578b804957e6e650c892be34d265614a589d8fd034e73662267e67",
+        "dhash": 13311210012282647130,
+        "ahash": 2170240506919788047,
+        "spread": 13.939681733437418
+      },
+      "file": "wp_kfinance365-5017-845c78d3a857.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kfinance365-5017-845c78d3a857.jpg",
+      "image_sha256": "845c78d3a8578b804957e6e650c892be34d265614a589d8fd034e73662267e67",
+      "approved_alt": "Financial market data on a computer screen (illustrative stock photo)"
+    },
+    {
+      "site": "wp_ktech365",
+      "id": 5760,
+      "date": "2026-11-30T02:31:54",
+      "role": "featured",
+      "title": "Korean AI Chatbot Development Drives National AI Infrastructure and Semiconductor Strategy",
+      "link": "https://ktech365.com/korean-ai-chatbot-development-drives-national-ai-infrastructure-and-semiconductor-strategy/",
+      "url": "https://ktech365.com/wp-content/uploads/2026/11/card-492b9f3c40f0.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_ktech365:5760",
+      "query": "computer semiconductor circuit board",
+      "proposed_alt": "Components on an electronic circuit board",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "36169774",
+        "source_page": "https://www.pexels.com/photo/close-up-of-electronic-microchips-on-circuit-board-36169774/",
+        "photographer": "Jakub Pabis",
+        "description": "Detailed close-up of electronic microchips on a circuit board, showcasing technology and engineering intricacies.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/36169774/pexels-photo-36169774.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "8115242ed02393c057ce2bfb8f9d68d6ad88bcc1efac1b0e11c0d2bbb53a761e",
+        "dhash": 18227319362765342828,
+        "ahash": 306033603953795072,
+        "spread": 33.4681810175725
+      },
+      "file": "wp_ktech365-5760-8115242ed023.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_ktech365-5760-8115242ed023.jpg",
+      "image_sha256": "8115242ed02393c057ce2bfb8f9d68d6ad88bcc1efac1b0e11c0d2bbb53a761e",
+      "approved_alt": "Components on an electronic circuit board (illustrative stock photo)"
+    },
+    {
+      "site": "wp_krealestate",
+      "id": 1423,
+      "date": "2026-11-30T02:35:15",
+      "role": "featured",
+      "title": "증안펀드 운용 동향과 연계된 외국인 부동산 매입 및 임대차 계약 절차 검토",
+      "link": "https://krealestate365.com/%ec%a6%9d%ec%95%88%ed%8e%80%eb%93%9c-%ec%9a%b4%ec%9a%a9-%eb%8f%99%ed%96%a5%ea%b3%bc-%ec%97%b0%ea%b3%84%eb%90%9c-%ec%99%b8%ea%b5%ad%ec%9d%b8-%eb%b6%80%eb%8f%99%ec%82%b0-%eb%a7%a4%ec%9e%85-%eb%b0%8f/",
+      "url": "https://krealestate365.com/wp-content/uploads/2026/11/card-bbd4bbfb9a48.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_krealestate:1423",
+      "query": "Seoul apartment buildings",
+      "proposed_alt": "Apartment buildings in an urban residential district",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "36178449",
+        "source_page": "https://www.pexels.com/photo/dense-urban-housing-in-seoul-south-korea-36178449/",
+        "photographer": "wal_ 172619",
+        "description": "Vibrant urban landscape showcasing dense residential buildings in Seoul, South Korea.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/36178449/pexels-photo-36178449.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "b923cceadb3e015fa4414b6f3732b89ed34f4f65375d8046ef11ae26c32ff74f",
+        "dhash": 17899190746546870981,
+        "ahash": 2161940044061539953,
+        "spread": 37.58161198860242
+      },
+      "file": "wp_krealestate-1423-b923cceadb3e.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_krealestate-1423-b923cceadb3e.jpg",
+      "image_sha256": "b923cceadb3e015fa4414b6f3732b89ed34f4f65375d8046ef11ae26c32ff74f",
+      "approved_alt": "Apartment buildings in an urban residential district (illustrative stock photo)"
+    },
+    {
+      "site": "wp_kskin365",
+      "id": 4421,
+      "date": "2026-11-30T02:39:03",
+      "role": "featured",
+      "title": "Arbutin Dark Spot Treatment Mechanics and Safety Standards in Functional K-Beauty",
+      "link": "https://kskin365.com/arbutin-dark-spot-treatment-mechanics-and-safety-standards-in-functional-k-beauty/",
+      "url": "https://kskin365.com/wp-content/uploads/2026/11/card-128b95db462e.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_kskin365:4421",
+      "query": "skincare serum dropper bottle",
+      "proposed_alt": "A skincare serum bottle with a dropper",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "8101534",
+        "source_page": "https://www.pexels.com/photo/cosmetic-containers-on-gray-textile-8101534/",
+        "photographer": "Polina ⠀",
+        "description": "Minimalist still life of a cosmetic serum bottle with a dropper casting artistic shadows.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/8101534/pexels-photo-8101534.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "3f6a3a7f8b3feed2c4e78156165a7b3198d2bac5f304cab7ef1bafdfbaad66e0",
+        "dhash": 1011308856778985652,
+        "ahash": 16424336362542518480,
+        "spread": 50.30811130503543
+      },
+      "file": "wp_kskin365-4421-3f6a3a7f8b3f.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kskin365-4421-3f6a3a7f8b3f.jpg",
+      "image_sha256": "3f6a3a7f8b3feed2c4e78156165a7b3198d2bac5f304cab7ef1bafdfbaad66e0",
+      "approved_alt": "A skincare serum bottle with a dropper (illustrative stock photo)"
+    },
+    {
+      "site": "wp_kieca",
+      "id": 1988,
+      "date": "2026-11-30T13:33:10",
+      "role": "featured",
+      "title": "포천시, 한국 대학 외국인 유학생 유치 및 국제 교육 협력 새 거점 부상",
+      "link": "https://kieca-korea.org/%ed%8f%ac%ec%b2%9c%ec%8b%9c-%ed%95%9c%ea%b5%ad-%eb%8c%80%ed%95%99-%ec%99%b8%ea%b5%ad%ec%9d%b8-%ec%9c%a0%ed%95%99%ec%83%9d-%ec%9c%a0%ec%b9%98-%eb%b0%8f-%ea%b5%ad%ec%a0%9c-%ea%b5%90%ec%9c%a1-%ed%98%91/",
+      "url": "https://kieca-korea.org/wp-content/uploads/2026/11/card-da5ee8d121dd.jpg",
+      "blog_id": "",
+      "group": 0,
+      "reason": "broken placeholder card",
+      "repair_key": "wp_kieca:1988",
+      "query": "university students campus",
+      "proposed_alt": "Students on a university campus",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "7972324",
+        "source_page": "https://www.pexels.com/photo/group-of-people-walking-on-a-sidewalk-7972324/",
+        "photographer": "George Pak",
+        "description": "Group of young students walking on campus sidewalk on a bright day, showcasing casual university life.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/7972324/pexels-photo-7972324.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "191240eeb7ebbbc6f15054a6bf9279c7c1a44b0d868a7f8a5c7fc39be92532c7",
+        "dhash": 13278371755046873379,
+        "ahash": 18446726482388647409,
+        "spread": 47.621032669745404
+      },
+      "file": "wp_kieca-1988-191240eeb7eb.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kieca-1988-191240eeb7eb.jpg",
+      "image_sha256": "191240eeb7ebbbc6f15054a6bf9279c7c1a44b0d868a7f8a5c7fc39be92532c7",
+      "approved_alt": "Students on a university campus (illustrative stock photo)"
+    },
+    {
+      "site": "wp_jobinkorea",
+      "id": 1650,
+      "date": "2026-11-22T11:57:12",
+      "role": "featured",
+      "title": "Foreign Candidates Face Strict Vetting During Korea Job Interview Preparation and Employment Contract Checklist Reviews",
+      "link": "https://jobinkorea365.com/foreign-candidates-face-strict-vetting-during-korea-job-interview-preparation-and-employment-contract-checklist-reviews/",
+      "url": "https://jobinkorea365.com/wp-content/uploads/2026/11/news-1d0b63cb000f-1.jpg",
+      "blog_id": "",
+      "group": 1,
+      "reason": "visually confirmed duplicate photo reuse",
+      "repair_key": "wp_jobinkorea:1650",
+      "query": "job interview office desk",
+      "proposed_alt": "A candidate and interviewer at an office desk",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "7644081",
+        "source_page": "https://www.pexels.com/photo/close-up-shot-of-a-woman-in-a-job-interview-7644081/",
+        "photographer": "MART  PRODUCTION",
+        "description": "Asian woman interview with eyeglasses, business attire and formal setting.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/7644081/pexels-photo-7644081.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "057db35b047397012c2bae867fd568e19a98717da29759548e6e1f44a2e636e6",
+        "dhash": 17569540277098964632,
+        "ahash": 1819525860307238911,
+        "spread": 82.25185580029652
+      },
+      "file": "wp_jobinkorea-1650-057db35b0473.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_jobinkorea-1650-057db35b0473.jpg",
+      "image_sha256": "057db35b047397012c2bae867fd568e19a98717da29759548e6e1f44a2e636e6",
+      "approved_alt": "A candidate and interviewer at an office desk (illustrative stock photo)"
+    },
+    {
+      "site": "wp_jobinkorea",
+      "id": 1654,
+      "date": "2026-11-24T06:00:54",
+      "role": "featured",
+      "title": "Foreign Professional Hiring in Korea: Essential Checklist for Interview Prep and Legal Contract Review",
+      "link": "https://jobinkorea365.com/foreign-professional-hiring-in-korea-essential-checklist-for-interview-prep-and-legal-contract-review/",
+      "url": "https://jobinkorea365.com/wp-content/uploads/2026/11/news-1d0b63cb000f-3.jpg",
+      "blog_id": "",
+      "group": 1,
+      "reason": "visually confirmed duplicate photo reuse",
+      "repair_key": "wp_jobinkorea:1654",
+      "query": "business interview meeting room",
+      "proposed_alt": "A professional discussion in a meeting room",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "7643736",
+        "source_page": "https://www.pexels.com/photo/a-team-in-a-meeting-7643736/",
+        "photographer": "MART  PRODUCTION",
+        "description": "Diverse professionals engaged in a corporate meeting with focus on teamwork and collaboration.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/7643736/pexels-photo-7643736.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "3a6dbeb5683786362a3005a2cb1836387485555525584e01ceb0ebb78641e203",
+        "dhash": 2453554160577636697,
+        "ahash": 9278788388066803199,
+        "spread": 66.5713635484669
+      },
+      "file": "wp_jobinkorea-1654-3a6dbeb56837.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_jobinkorea-1654-3a6dbeb56837.jpg",
+      "image_sha256": "3a6dbeb5683786362a3005a2cb1836387485555525584e01ceb0ebb78641e203",
+      "approved_alt": "A professional discussion in a meeting room (illustrative stock photo)"
+    },
+    {
+      "site": "wp_korea365",
+      "id": 4346,
+      "date": "2026-11-24T13:46:41",
+      "role": "featured",
+      "title": "Jensen Huang and the Global Semiconductor Infrastructure Driving Korean Technology Partnerships",
+      "link": "https://korea365.org/jensen-huang-and-the-global-semiconductor-infrastructure-driving-korean-technology-partnerships/",
+      "url": "https://korea365.org/wp-content/uploads/2026/11/news-f957a59d2ec2.jpg",
+      "blog_id": "",
+      "group": 2,
+      "reason": "visually confirmed duplicate photo reuse",
+      "repair_key": "wp_korea365:4346",
+      "query": "semiconductor chip technology",
+      "proposed_alt": "A computer chip on a circuit board",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "51165",
+        "source_page": "https://www.pexels.com/photo/central-processing-unit-51165/",
+        "photographer": "Pixabay",
+        "description": "Detailed view of a computer processor. Ideal for technology themes.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/51165/cpu-processor-electronics-computer-51165.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "79aa05499a43434d7522cf872a39a2be87cbc90afcd5e5e0df5ef5d8bbbe317d",
+        "dhash": 8478398848434176,
+        "ahash": 18446604987703230463,
+        "spread": 29.6481877453403
+      },
+      "file": "wp_korea365-4346-79aa05499a43.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_korea365-4346-79aa05499a43.jpg",
+      "image_sha256": "79aa05499a43434d7522cf872a39a2be87cbc90afcd5e5e0df5ef5d8bbbe317d",
+      "approved_alt": "A computer chip on a circuit board (illustrative stock photo)"
+    },
+    {
+      "site": "wp_kstudy365",
+      "id": 2284,
+      "date": "2026-12-04T13:52:31",
+      "role": "featured",
+      "title": "Ministry Data Reveals Key Trends in International Enrollment for Korean Higher Education",
+      "link": "https://kstudy365.com/ministry-data-reveals-key-trends-in-international-enrollment-for-korean-higher-education/",
+      "url": "https://kstudy365.com/wp-content/uploads/2026/12/news-6eecf9bd694c.jpg",
+      "blog_id": "",
+      "group": 3,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_kstudy365:2284",
+      "query": "university lecture hall students",
+      "proposed_alt": "Students in a university lecture hall",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "8197508",
+        "source_page": "https://www.pexels.com/photo/woman-going-over-a-table-8197508/",
+        "photographer": "Yan Krukau",
+        "description": "Diverse students interact and study in a university lecture hall.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/8197508/pexels-photo-8197508.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "a59f3b73455d38ae8ec530ed6958a79706178370f4e33d002f519c5ce29bca1e",
+        "dhash": 10419228492015415510,
+        "ahash": 18405359008045064063,
+        "spread": 51.730297373800546
+      },
+      "file": "wp_kstudy365-2284-a59f3b73455d.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kstudy365-2284-a59f3b73455d.jpg",
+      "image_sha256": "a59f3b73455d38ae8ec530ed6958a79706178370f4e33d002f519c5ce29bca1e",
+      "approved_alt": "Students in a university lecture hall (illustrative stock photo)"
+    },
+    {
+      "site": "wp_koreawedding",
+      "id": 2823,
+      "date": "2026-12-04T13:53:55",
+      "role": "featured",
+      "title": "Korean Marriage Report Deadline: Essential Steps for Couples",
+      "link": "https://koreawedding365.com/2026/12/04/korean-marriage-report-deadline-essential-steps-for-couples/",
+      "url": "https://koreawedding365.com/wp-content/uploads/2026/12/news-6eecf9bd694c.jpg",
+      "blog_id": "",
+      "group": 3,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_koreawedding:2823",
+      "query": "wedding rings document",
+      "proposed_alt": "Wedding rings and marriage paperwork",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "30649703",
+        "source_page": "https://www.pexels.com/photo/elegant-wedding-rings-in-open-box-on-table-30649703/",
+        "photographer": "Mai Quin",
+        "description": "A pair of wedding rings in a black box next to important documents, symbolizing commitment.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/30649703/pexels-photo-30649703.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "976758d65f6f0517705a261ae86cdb02e4c1018570a7c7b0c0810565cd3994ae",
+        "dhash": 13597336087735504896,
+        "ahash": 1087927280538877950,
+        "spread": 58.91515155590474
+      },
+      "file": "wp_koreawedding-2823-976758d65f6f.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_koreawedding-2823-976758d65f6f.jpg",
+      "image_sha256": "976758d65f6f0517705a261ae86cdb02e4c1018570a7c7b0c0810565cd3994ae",
+      "approved_alt": "A wedding ring in its box beside paperwork (illustrative stock photo)"
+    },
+    {
+      "site": "wp_kvisa365",
+      "id": 3794,
+      "date": "2026-12-01T16:07:18",
+      "role": "featured",
+      "title": "E-7-1 KCCI Training Waiver: Eligibility and Documentation for Foreign Professionals",
+      "link": "https://k-visa365.com/e-7-1-kcci-training-waiver-eligibility-and-documentation-for-foreign-professionals/",
+      "url": "https://k-visa365.com/wp-content/uploads/2026/12/news-bc263132a3cd.jpg",
+      "blog_id": "",
+      "group": 4,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_kvisa365:3794",
+      "query": "professional training classroom",
+      "proposed_alt": "Adults taking part in a training session",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "39204813",
+        "source_page": "https://www.pexels.com/photo/business-presentation-in-modern-office-setting-39204813/",
+        "photographer": "Vitaly Gariev",
+        "description": "A business professional presenting in a modern, well-lit office environment.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/39204813/pexels-photo-39204813.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "39b5d81ff908e4ab3029be160e7055f837810555eb7326f1861564742962f7a7",
+        "dhash": 10290683575569867751,
+        "ahash": 63051463843708927,
+        "spread": 52.818524575691875
+      },
+      "file": "wp_kvisa365-3794-39b5d81ff908.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kvisa365-3794-39b5d81ff908.jpg",
+      "image_sha256": "39b5d81ff908e4ab3029be160e7055f837810555eb7326f1861564742962f7a7",
+      "approved_alt": "Adults taking part in a training session (illustrative stock photo)"
+    },
+    {
+      "site": "wp_krealestate",
+      "id": 1505,
+      "date": "2026-12-03T06:39:01",
+      "role": "featured",
+      "title": "Essential Housing Contracts, Deposits and Property Acquisition Steps for Foreign Residents in Korea",
+      "link": "https://krealestate365.com/essential-housing-contracts-deposits-and-property-acquisition-steps-for-foreign-residents-in-korea/",
+      "url": "https://krealestate365.com/wp-content/uploads/2026/12/news-88084e3735e1.jpg",
+      "blog_id": "",
+      "group": 5,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_krealestate:1505",
+      "query": "Seoul residential architecture",
+      "proposed_alt": "Residential buildings in an urban neighborhood",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "40591851",
+        "source_page": "https://www.pexels.com/photo/contemporary-urban-architecture-in-seoul-40591851/",
+        "photographer": "Nuray",
+        "description": "Modern buildings and greenery in Seoul, highlighting urban architecture.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/40591851/pexels-photo-40591851.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "303787698be7f27f0286a64e1318932273501883863932f37dae182d465b7967",
+        "dhash": 16389526361556149366,
+        "ahash": 3465556959371771903,
+        "spread": 47.3806153746416
+      },
+      "file": "wp_krealestate-1505-303787698be7.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_krealestate-1505-303787698be7.jpg",
+      "image_sha256": "303787698be7f27f0286a64e1318932273501883863932f37dae182d465b7967",
+      "approved_alt": "Residential buildings in an urban neighborhood (illustrative stock photo)"
+    },
+    {
+      "site": "wp_studyinkorea",
+      "id": 4664,
+      "date": "2026-12-03T08:09:37",
+      "role": "featured",
+      "title": "Korean University: First Month Logistics, Housing, and Admin",
+      "link": "https://studyinkorea365.com/korean-university-first-month-logistics-housing-and-admin/",
+      "url": "https://studyinkorea365.com/wp-content/uploads/2026/12/news-88084e3735e1.jpg",
+      "blog_id": "",
+      "group": 5,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_studyinkorea:4664",
+      "query": "student dormitory room",
+      "proposed_alt": "A furnished student bedroom with a study desk",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "5137980",
+        "source_page": "https://www.pexels.com/photo/a-room-in-a-hostel-5137980/",
+        "photographer": "cottonbro studio",
+        "description": "Comfortable hostel dorm room with clean bunk beds and a cozy ambiance.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/5137980/pexels-photo-5137980.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "cc155d467118b63716816a4318ae0c7379ac36731e92a8708f7cd14642cdb710",
+        "dhash": 18193258683365376963,
+        "ahash": 508652482885091197,
+        "spread": 62.18368046211328
+      },
+      "file": "wp_studyinkorea-4664-cc155d467118.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_studyinkorea-4664-cc155d467118.jpg",
+      "image_sha256": "cc155d467118b63716816a4318ae0c7379ac36731e92a8708f7cd14642cdb710",
+      "approved_alt": "A shared bedroom with bunk beds and a desk (illustrative stock photo)"
+    },
+    {
+      "site": "wp_kcrypto365",
+      "id": 4282,
+      "date": "2026-11-30T02:32:24",
+      "role": "featured",
+      "title": "FSC Enforces Strict Compliance for High-Volume Digital Asset Platforms",
+      "link": "https://koreacrypto365.com/fsc-enforces-strict-compliance-for-high-volume-digital-asset-platforms/",
+      "url": "https://koreacrypto365.com/wp-content/uploads/2026/11/news-ab2b8724434c.jpg",
+      "blog_id": "",
+      "group": 6,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_kcrypto365:4282",
+      "query": "financial compliance computer",
+      "proposed_alt": "Financial information displayed on a computer",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "25589797",
+        "source_page": "https://www.pexels.com/photo/financial-results-stock-market-25589797/",
+        "photographer": "Jakub Zerdzicki",
+        "description": "Close-up view of financial analysis on laptop and screen with calculator for business strategy.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/25589797/pexels-photo-25589797.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "d56824be312219a4af3c9a956deda5de224f32404d4ecedac87eac71967782f2",
+        "dhash": 11298643888117617584,
+        "ahash": 1083107981457913948,
+        "spread": 54.65893994751932
+      },
+      "file": "wp_kcrypto365-4282-d56824be3122.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_kcrypto365-4282-d56824be3122.jpg",
+      "image_sha256": "d56824be312219a4af3c9a956deda5de224f32404d4ecedac87eac71967782f2",
+      "approved_alt": "Financial information displayed on a computer (illustrative stock photo)"
+    },
+    {
+      "site": "wp_koreawedding",
+      "id": 2665,
+      "date": "2026-11-30T02:33:10",
+      "role": "featured",
+      "title": "International Weddings in Korea: More Than Just the Ceremony and Documents",
+      "link": "https://koreawedding365.com/2026/11/30/international-weddings-in-korea-more-than-just-the-ceremony-and-documents/",
+      "url": "https://koreawedding365.com/wp-content/uploads/2026/11/news-ab2b8724434c.jpg",
+      "blog_id": "",
+      "group": 6,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "wp_koreawedding:2665",
+      "query": "wedding ceremony couple",
+      "proposed_alt": "A couple at a wedding ceremony",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "17529847",
+        "source_page": "https://www.pexels.com/photo/priest-and-newlyweds-at-church-17529847/",
+        "photographer": "Kawê  Rodrigues",
+        "description": "A traditional wedding ceremony indoors with a priest officiating the vows of a couple.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/17529847/pexels-photo-17529847.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "afe843d8df1db2152d0e6862bb131c794e91ee5049b25db243d641d44089b314",
+        "dhash": 1518944615745865414,
+        "ahash": 14194498288599884771,
+        "spread": 69.06284421947191
+      },
+      "file": "wp_koreawedding-2665-afe843d8df1d.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/wp_koreawedding-2665-afe843d8df1d.jpg",
+      "image_sha256": "afe843d8df1db2152d0e6862bb131c794e91ee5049b25db243d641d44089b314",
+      "approved_alt": "A couple at a wedding ceremony (illustrative stock photo)"
+    },
+    {
+      "site": "blogger_kcrypto365",
+      "id": "7790867916231441894",
+      "date": "2026-12-03T10:36:52+09:00",
+      "role": "featured",
+      "title": "Virtual Asset Business Registration and Financial Intelligence Unit Oversight Protocols",
+      "link": "https://koreacrypto365.blogspot.com/2026/12/virtual-asset-business-registration-and.html",
+      "url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-seoul-financial-district-modern-office-buildi-eae52e68b3d0-ae2d0597e670ea7c.jpg",
+      "blog_id": "3406327845659558883",
+      "group": 8,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "blogger_kcrypto365:7790867916231441894",
+      "query": "computer financial dashboard",
+      "proposed_alt": "Financial data on a computer dashboard",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "5912324",
+        "source_page": "https://www.pexels.com/photo/close-up-shot-of-a-laptop-on-wooden-table-5912324/",
+        "photographer": "Joshua Mayo",
+        "description": "Close-up of a laptop displaying trading charts on a stylish wooden table, ideal for financial themes.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/5912324/pexels-photo-5912324.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "d1ef69565e1c2fd299347d063aeb72f03142de5786f29ba0db7f1f67a27ec0d3",
+        "dhash": 13898320139908118791,
+        "ahash": 136615129005441,
+        "spread": 61.39412150495347
+      },
+      "file": "blogger_kcrypto365-7790867916231441894-d1ef69565e1c.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/blogger_kcrypto365-7790867916231441894-d1ef69565e1c.jpg",
+      "image_sha256": "d1ef69565e1c2fd299347d063aeb72f03142de5786f29ba0db7f1f67a27ec0d3",
+      "approved_alt": "Financial data on a computer dashboard (illustrative stock photo)"
+    },
+    {
+      "site": "blogger_kikorea",
+      "id": "3769682568727130886",
+      "date": "2026-12-02T17:36:57-08:00",
+      "role": "featured",
+      "title": "Foreign Exchange Bank Designation Procedures for International Investors",
+      "link": "https://ki-korea.blogspot.com/2026/12/foreign-exchange-bank-designation.html",
+      "url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-seoul-financial-district-tower-eae52e68b3d0-ae2d0597e670ea7c.jpg",
+      "blog_id": "2490110552890683078",
+      "group": 8,
+      "reason": "irrelevant/geographically misleading stock image plus duplicate reuse",
+      "repair_key": "blogger_kikorea:3769682568727130886",
+      "query": "bank service counter",
+      "proposed_alt": "A service counter inside a bank",
+      "status": "PROPOSED_REQUIRES_VISUAL_REVIEW",
+      "attempts": [
+        {
+          "provider": "pixabay",
+          "candidate_count": 0
+        },
+        {
+          "provider": "pexels",
+          "candidate_count": 30
+        }
+      ],
+      "candidate": {
+        "provider": "Pexels",
+        "provider_id": "12008066",
+        "source_page": "https://www.pexels.com/photo/a-man-in-black-suit-standing-near-the-glass-window-counter-12008066/",
+        "photographer": "Mathias Reding",
+        "description": "A businessman changes money at a currency exchange counter indoors.",
+        "license_url": "https://www.pexels.com/license/",
+        "url": "https://images.pexels.com/photos/12008066/pexels-photo-12008066.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1080"
+      },
+      "fingerprint": {
+        "sha": "0737caeca160613cf23046169f35be5e7200fd8504e466a6d7b1e3afe0ba0c57",
+        "dhash": 330042655939888276,
+        "ahash": 16340966842051060479,
+        "spread": 49.49143815410422
+      },
+      "file": "blogger_kikorea-3769682568727130886-0737caeca160.jpg",
+      "visually_reviewed": true,
+      "reviewer": "Codex",
+      "reviewed_at_kst": "2026-12-05T13:15:00+09:00",
+      "asset_path": "assets/editorial_repair_20261205/blogger_kikorea-3769682568727130886-0737caeca160.jpg",
+      "image_sha256": "0737caeca160613cf23046169f35be5e7200fd8504e466a6d7b1e3afe0ba0c57",
+      "approved_alt": "A service counter inside a bank (illustrative stock photo)"
+    }
+  ],
+  "remaining_visual_rejections": 6,
+  "production_changes_performed": false
+}

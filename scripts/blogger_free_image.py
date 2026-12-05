@@ -129,13 +129,17 @@ _pexels.accepts_exclude = True
 _pixabay.accepts_exclude = True
 
 
-def pick_image(query: str, alternates=(), *, allow_paid_fallback: bool = True):
+def pick_image(query: str, alternates=(), *, allow_paid_fallback: bool = True, publication_key: str = ""):
     """Use the shared randomized four-provider gateway; permanently host the result."""
     from replicate_image_provider import generate_image_url
+    from global_editorial_image_registry import reserve_url
     import replicate_image_provider as gateway
     from stable_image_hosting import host_permanently
     queries = [q for q in (query, *alternates) if _words(str(q or ""))]
     if not queries:
+        return None
+    if not publication_key:
+        print("image_engine_error=IMAGE_PUBLICATION_KEY_REQUIRED")
         return None
     # The shared gateway randomizes all four engines and logs the actual winner.
     for q in queries:
@@ -143,10 +147,15 @@ def pick_image(query: str, alternates=(), *, allow_paid_fallback: bool = True):
             source_url = generate_image_url(q, theme="Blogger article", mode="auto")
             if not source_url:
                 continue
+            reserve_url(source_url, publication_key)
             provider = gateway.last_image_model
             asset_key = "blogger-" + re.sub(r"[^a-z0-9]+", "-", q.lower())[:45] + "-" + __import__("hashlib").sha256(source_url.encode()).hexdigest()[:12]
             hosted = host_permanently(source_url, asset_key=asset_key, folder="blogger_images")
             if hosted:
+                # Check the actual square/reencoded file as well as its source.
+                from editorial_image_guard import image_fingerprint
+                from global_editorial_image_registry import reserve_photo
+                reserve_photo(image_fingerprint(hosted), publication_key, source_url)
                 print(f"image_engine_used={provider};hosted=true")
                 return {"url": hosted, "provider": provider, "id": asset_key, "desc": q}
         except Exception as exc:
