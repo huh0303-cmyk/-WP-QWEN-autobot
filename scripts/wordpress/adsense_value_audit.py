@@ -261,6 +261,7 @@ def main() -> int:
             w.writeheader()
             w.writerows(rows)
         print(f"[OK] {d}: {s['fetched']} posts, actions={s['actions']}")
+        print(f"     flags={ {k: v for k, v in s['flag_counts'].items() if v} }")
 
     (out / "summary.json").write_text(json.dumps({
         "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
