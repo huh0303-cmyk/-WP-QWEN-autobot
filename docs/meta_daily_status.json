@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-04T10:06:13.510652+09:00",
-  "audit_run_id": "47240045044",
+  "recorded_at_kst": "2026-12-05T12:04:05.476186+09:00",
+  "audit_run_id": "47471065608",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -13,8 +13,8 @@
       "http_status": 401,
       "cadence": "일1회",
       "last_published_at_kst": null,
-      "last_public_url": null,
-      "receipt_status": "NO_PUBLIC_RECEIPT"
+      "last_public_url": "https://www.instagram.com/reel/DgeO9_KtVFJ/",
+      "receipt_status": "PUBLISHED"
     },
     {
       "platform": "threads",
@@ -51,9 +51,9 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": null,
-      "last_public_url": null,
-      "receipt_status": "NO_PUBLIC_RECEIPT"
+      "last_published_at_kst": "2026-12-05T11:42:01.221904+09:00",
+      "last_public_url": "https://www.threads.com/@english_sos1/post/DgjOzdFERrD",
+      "receipt_status": "PUBLISHED"
     },
     {
       "platform": "instagram",
@@ -77,8 +77,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": "2026-12-04T03:33:14.492463+09:00",
-      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgfyEx-CT0h",
+      "last_published_at_kst": "2026-12-05T11:42:01.221904+09:00",
+      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgjO1AhEb4B",
       "receipt_status": "PUBLISHED"
     },
     {
@@ -99,9 +99,9 @@
       "key": "chinese_sos",
       "handle": "chinese.sos1",
       "profile_url": "https://www.threads.com/@chinese.sos1",
-      "identity_status": "MISSING_CREDENTIALS",
+      "identity_status": "MISMATCH_OR_API_ERROR",
       "identity_verified": false,
-      "http_status": null,
+      "http_status": 401,
       "cadence": "일1회",
       "last_published_at_kst": null,
       "last_public_url": null,
@@ -129,8 +129,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일2회",
-      "last_published_at_kst": "2026-12-04T04:22:45.201924+09:00",
-      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/Dgf3wjNFNRA",
+      "last_published_at_kst": "2026-12-05T11:38:24.643581+09:00",
+      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgjOY8MIdaw",
       "receipt_status": "PUBLISHED"
     },
     {
@@ -164,9 +164,9 @@
       "key": "korean_topik",
       "handle": "",
       "profile_url": "https://www.facebook.com/profile.php?id=61588777439380",
-      "identity_status": "VERIFIED",
-      "identity_verified": true,
-      "http_status": 200,
+      "identity_status": "NOT_VERIFIED",
+      "identity_verified": false,
+      "http_status": null,
       "cadence": "일1회 · 외부 예약",
       "last_published_at_kst": null,
       "last_public_url": null,
@@ -177,9 +177,9 @@
       "key": "english",
       "handle": "",
       "profile_url": "https://www.facebook.com/profile.php?id=61592457107609",
-      "identity_status": "VERIFIED",
-      "identity_verified": true,
-      "http_status": 200,
+      "identity_status": "NOT_VERIFIED",
+      "identity_verified": false,
+      "http_status": null,
       "cadence": "일1회",
       "last_published_at_kst": "2026-12-03T09:11:10.262604+09:00",
       "last_public_url": "https://www.facebook.com/122131407963415236/posts/122131407933415236",
@@ -190,9 +190,9 @@
       "key": "sis_language_center",
       "handle": "",
       "profile_url": "https://www.facebook.com/profile.php?id=61593057083167",
-      "identity_status": "VERIFIED",
-      "identity_verified": true,
-      "http_status": 200,
+      "identity_status": "NOT_VERIFIED",
+      "identity_verified": false,
+      "http_status": null,
       "cadence": "일1회",
       "last_published_at_kst": "2026-12-03T09:11:21.597383+09:00",
       "last_public_url": "https://www.facebook.com/122131084941435236/posts/122131084905435236",
