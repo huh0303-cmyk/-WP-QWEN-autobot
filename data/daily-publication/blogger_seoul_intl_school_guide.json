@@ -1,1 +1,1 @@
-{"day": "2026-12-06", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-06-blogger_seoul_intl_school_guide-0c956c6e", "claimed_at": "2026-12-06T20:51:02.969471+09:00", "run_id": 47646015128, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-06", "status": "CLAIMED", "attempts": 2, "claim": "daily-2026-12-06-blogger_seoul_intl_school_guide-b956919e", "claimed_at": "2026-12-06T20:52:21.077437+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
