@@ -49,11 +49,11 @@
       "channel_key": "kpop",
       "channel_id": "UCKZsfAWyCmY0jckf4IWZrqw",
       "display_name": "CAFE_KPOP",
-      "checked_at": "2026-12-06T00:36:06.869640+00:00",
+      "checked_at": "2026-12-06T08:14:46.929090+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47588586734",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47626809842",
       "handle": "@kpop_studio7"
     },
     "nasa": {
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-06T08:14:45.245759+00:00",
+  "updated_at": "2026-12-06T08:14:47.648248+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
