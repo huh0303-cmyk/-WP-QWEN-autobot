@@ -1,0 +1,53 @@
+name: "Blogspot 33 — AdSense required pages (audit / draft / publish)"
+
+# audit = read-only. draft = Blogger draft pages (not public).
+# publish = public pages; run only after owner approval and with an approved public contact email.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "audit | draft | publish"
+        required: true
+        type: choice
+        options: [audit, draft, publish]
+        default: audit
+      sites:
+        description: "Comma-separated blog hosts (blank = all 33), e.g. k-trip365.blogspot.com"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger-required-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Required pages
+        env:
+          BLOGGER_PAGES_MODE: ${{ inputs.mode }}
+          BLOGGER_PAGES_SITES: ${{ inputs.sites }}
+          BLOGGER_CONTACT_EMAIL: ${{ vars.BLOGGER_PUBLIC_CONTACT_EMAIL }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/blogger_required_pages.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blogger-required-pages-${{ github.run_id }}
+          path: data/blogger_required_pages.json
+          if-no-files-found: warn
+          retention-days: 30
