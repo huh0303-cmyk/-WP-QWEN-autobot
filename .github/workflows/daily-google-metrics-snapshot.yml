@@ -31,6 +31,13 @@ jobs:
           GOOGLE_METRICS_CLIENT_SECRET: ${{ secrets.GOOGLE_METRICS_CLIENT_SECRET }}
           GOOGLE_METRICS_REFRESH_TOKEN: ${{ secrets.GOOGLE_METRICS_REFRESH_TOKEN }}
         run: python scripts/gsc_property_snapshot.py
+      - name: Snapshot AdSense site states (read-only, Blogspot/Tistory approval tracking)
+        continue-on-error: true
+        env:
+          GOOGLE_METRICS_CLIENT_ID: ${{ secrets.GOOGLE_METRICS_CLIENT_ID }}
+          GOOGLE_METRICS_CLIENT_SECRET: ${{ secrets.GOOGLE_METRICS_CLIENT_SECRET }}
+          GOOGLE_METRICS_REFRESH_TOKEN: ${{ secrets.GOOGLE_METRICS_REFRESH_TOKEN }}
+        run: python scripts/adsense_sites_status_snapshot.py
       - name: Snapshot cumulative AdSense revenue by domain
         env:
           GOOGLE_METRICS_CLIENT_ID: ${{ secrets.GOOGLE_METRICS_CLIENT_ID }}
@@ -69,7 +76,7 @@ jobs:
         run: |
           git config user.name "korea365-metrics-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/gsc_properties.json data/adsense_revenue_by_domain.json data/core_metrics_latest.json data/core_metrics_history.json data/core_metrics_daily_latest.json data/core_metrics_daily_history.json data/core_metrics_report.html data/opening_recent_snapshot.json data/youtube_public_metrics.json data/youtube_public_metrics_history.json data/domain_billing_snapshot.json
+          git add data/gsc_properties.json data/adsense_revenue_by_domain.json $(ls data/adsense_sites_status.json 2>/dev/null) data/core_metrics_latest.json data/core_metrics_history.json data/core_metrics_daily_latest.json data/core_metrics_daily_history.json data/core_metrics_report.html data/opening_recent_snapshot.json data/youtube_public_metrics.json data/youtube_public_metrics_history.json data/domain_billing_snapshot.json
           if git diff --cached --quiet; then
             echo "No metrics changes"
           else
@@ -84,6 +91,7 @@ jobs:
           path: |
             data/gsc_properties.json
             data/adsense_revenue_by_domain.json
+            data/adsense_sites_status.json
             data/core_metrics_latest.json
             data/core_metrics_daily_latest.json
             data/core_metrics_report.html
