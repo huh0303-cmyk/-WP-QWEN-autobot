@@ -1,0 +1,7 @@
+{
+  "day_kst": "2026-12-06",
+  "audio_status": "BLOCKED_LOCAL_RESOURCES",
+  "float32_failure": "DefaultCPUAllocator: not enough memory; failed allocation1244659712 bytes",
+  "bfloat16_retry": "Model loaded but no completed WAV after more than5 minutes; bounded retry stopped; no shared user app was stopped",
+  "native_publication_attempted": false
+}
