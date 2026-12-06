@@ -519,7 +519,7 @@
     "published_at_kst": "2026-12-06T17:06:46.333635+09:00"
   },
   "2026-12-06:threads:seoul_jisoo1:2": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -532,6 +532,9 @@
     "tts": null,
     "lesson_number": null,
     "caption": "옷걸이는 옷의 어깨 폭에 맞춰 골라 봐.\n옷장 봉이랑 고리 크기도 함께 확인해.\n어떤 옷을 가장 많이 걸어 둬?",
-    "card_text": "1. 옷 어깨 폭 확인\n자주 거는 옷의 폭과 옷걸이 폭을 비교해.\n\n2. 고리와 봉 크기 확인\n옷장 봉에 걸 수 있는 규격인지 확인해.\n\n3. 필요한 보관 간격 확인\n옷의 두께와 옷장 안 공간을 함께 살펴봐."
+    "card_text": "1. 옷 어깨 폭 확인\n자주 거는 옷의 폭과 옷걸이 폭을 비교해.\n\n2. 고리와 봉 크기 확인\n옷장 봉에 걸 수 있는 규격인지 확인해.\n\n3. 필요한 보관 간격 확인\n옷의 두께와 옷장 안 공간을 함께 살펴봐.",
+    "id": "18087541625727651",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgmerdiG_5t",
+    "published_at_kst": "2026-12-06T17:58:27.731074+09:00"
   }
 }
