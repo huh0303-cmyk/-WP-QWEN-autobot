@@ -1,1 +1,1 @@
-{"day": "2026-12-06", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-06-blogger_jobkorea365-1fa25a14", "claimed_at": "2026-12-06T20:56:27.150746+09:00", "run_id": 47646482593, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-06", "status": "CLAIMED", "attempts": 2, "claim": "daily-2026-12-06-blogger_jobkorea365-799abb05", "claimed_at": "2026-12-06T20:57:36.286693+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
