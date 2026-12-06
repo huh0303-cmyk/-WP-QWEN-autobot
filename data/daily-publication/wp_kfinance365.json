@@ -1,1 +1,1 @@
-{"day": "2026-12-06", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-06-wp_kfinance365-cf6c715d", "claimed_at": "2026-12-06T11:40:29.196789+09:00", "run_id": 47599443697, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-06", "status": "PUBLISHED", "public_url": "https://kfinance365.com/resident-rules-for-building-domestic-financial-assets-in-korea/", "published_at": "2026-12-06T02:44:02Z"}
