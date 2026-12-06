@@ -40,6 +40,8 @@ def main():
     parser.add_argument('--output', required=True)
     parser.add_argument('--seed-offset', type=int, default=0,
                         help='Deterministic alternate seed for a reviewed failed phrase retry')
+    parser.add_argument('--precision', choices=('float32', 'bfloat16'), default='float32',
+                        help='Use bfloat16 for a bounded lower-memory CPU retry')
     args = parser.parse_args()
     app = Path(args.app_dir).resolve()
     if not (app/'qwen_tts').is_dir():
@@ -59,7 +61,7 @@ def main():
     if not whisper_path.is_file():
         raise RuntimeError('Cached speech verifier is missing; no download attempted')
     started = time.time()
-    tts = Qwen3TTSModel.from_pretrained(model_path, device_map='cpu', dtype=torch.float32, attn_implementation='sdpa')
+    tts = Qwen3TTSModel.from_pretrained(model_path, device_map='cpu', dtype=getattr(torch, args.precision), attn_implementation='sdpa')
     verifier = whisper.load_model(str(whisper_path), device='cpu')
     manifest = json.loads(Path(args.manifest).read_text(encoding='utf-8'))
     output = Path(args.output).resolve()
@@ -102,6 +104,7 @@ def main():
             results.append(row)
             write_receipt(output/'receipt.json', {'provider':'Pinokio-installed Qwen3-TTS',
                 'day_kst':manifest['day_kst'], 'model':'Qwen3-TTS-12Hz-0.6B-CustomVoice',
+                'precision':args.precision,
                 'paid_calls':0,'remote_downloads':False,'elapsed_seconds':time.time()-started,
                 'verification':'Waveform validation and cached Whisper tiny transcription; not a human listening claim',
                 'phrases':results})
