@@ -40,8 +40,9 @@ FEEDS = [
 WIKI_UA = sjp.UA_WIKIMEDIA
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
-MAX_AGE_HOURS = 36
-MIN_PHOTOS = 5
+MAX_AGE_HOURS = 48
+MIN_PHOTOS = 2      # 본인 단독 사진 최소 장수
+SCENES = 5          # 렌더 최소 장면 수 (모자라면 자체 제작 정보 카드로 채움)
 
 # 사생활·형사·비극 사안은 자동 제작 금지 (사람이 판단해야 함)
 BLOCK_WORDS = (
@@ -327,6 +328,47 @@ def fetch_licensed_photos(person):
     return photos, sources
 
 
+def make_info_cards(meta, person, row, start_index, needed):
+    """본인 사진이 5장 미만이면 기사 사실만 담은 자체 제작 카드로 장면을 채운다(권리 문제 없음)."""
+    font = sjp._font
+    from PIL import ImageDraw
+    import textwrap, hashlib
+    published = row.get("published", "")[:10]
+    texts = [
+        ("오늘의 연예 브리핑", meta.get("headline", "")),
+        (person["ko"], person.get("description", "")),
+        ("기사 핵심", meta.get("youtube_title", "")),
+        ("출처", f"{row['feed']} {published}".strip()),
+        ("여러분의 생각은?", meta.get("poll_question", "")),
+    ]
+    palettes = [((28, 12, 48), (255, 214, 64)), ((8, 24, 52), (0, 226, 255)), ((36, 18, 22), (255, 190, 90)),
+                ((10, 34, 40), (120, 255, 200)), ((22, 14, 46), (255, 120, 190))]
+    cards, sources = [], []
+    for k in range(needed):
+        label, body = texts[k % len(texts)]
+        bg, hi = palettes[k % len(palettes)]
+        im = Image.new("RGB", (1080, 1920), bg)
+        d = ImageDraw.Draw(im)
+        for y in range(1920):  # 은은한 세로 그라데이션
+            shade = int(30 * y / 1920)
+            d.line([(0, y), (1080, y)], fill=tuple(min(255, c + shade) for c in bg))
+        d.rounded_rectangle((90, 430, 990, 1130), radius=40, outline=hi, width=6)
+        d.text((540, 520), label, font=font(64), fill=hi, anchor="mm")
+        y = 640
+        for line in textwrap.wrap(body, width=11)[:5]:
+            d.text((540, y), line, font=font(70), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0))
+            y += 96
+        target = OUT / f"source-photo-{start_index + k:02d}.jpg"
+        im.save(target, quality=92)
+        cards.append(target)
+        sources.append({"figure": "정보 카드", "title": f"서울저널 자체 제작 정보 카드: {label}",
+                        "description_url": "", "license": "서울저널 자체 제작", "license_url": "", "artist": "서울저널",
+                        "credit_url": "", "visual_description": f"글자 카드. 제목 '{label}', 내용 '{body}'. 인물 사진 아님.",
+                        "categories": "", "attribution_required": False,
+                        "sha256": hashlib.sha256(target.read_bytes()).hexdigest(), "usage_note": "자체 제작 그래픽"})
+    return cards, sources
+
+
 # ───────────────────────── 4. 대본 ─────────────────────────
 class SubjectMismatch(RuntimeError):
     pass
@@ -448,8 +490,12 @@ def main():
         if chosen:
             break
     if not chosen:
-        raise RuntimeError(f"라이선스 확인된 인물 사진 {MIN_PHOTOS}장 이상이고 본인 기사로 확인된 연예 기사를 찾지 못해 제작을 멈춥니다.")
+        raise RuntimeError(f"라이선스 확인된 본인 단독 사진 {MIN_PHOTOS}장 이상이고 본인 기사로 확인된 연예 기사를 찾지 못해 제작을 멈춥니다.")
     row, person, photos, sources, title, meta = chosen
+    if len(photos) < SCENES:
+        cards, card_sources = make_info_cards(meta, person, row, len(photos), SCENES - len(photos))
+        log(f"INFO_CARDS_ADDED {len(cards)} (person photos={len(photos)})")
+        photos, sources = photos + cards, sources + card_sources
     (OUT / "photo-sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=2), encoding="utf-8")
     meta.update({
         "source_title": title, "source_url": row["url"], "source_feed": row["feed"],
