@@ -1,1 +1,1 @@
-{"day": "2026-12-06", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-06-wp_korea365-cb497483", "claimed_at": "2026-12-06T20:48:51.931652+09:00", "run_id": 47645822647, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-06", "status": "PUBLISHED", "public_url": "https://korea365.org/setting-up-the-korea-digital-id-application-for-public-services/", "published_at": "2026-12-06T11:52:43Z"}
