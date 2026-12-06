@@ -1,6 +1,6 @@
-# 사이트 건강도 리포트 (2026-12-04 19:40 KST)
+# 사이트 건강도 리포트 (2026-12-06 11:22 KST)
 
-- 점검 57곳 · 정상 34 · 경고 19 · 심각 4
+- 점검 57곳 · 정상 31 · 경고 23 · 심각 3
 - 자동수정 모드: ON
 
 ## 심각
@@ -11,7 +11,6 @@
 - **https://kskin365.com** (wordpress): warn:robots_no_sitemap_line, critical:sitekit_disconnected, warn:zero_impressions_28d
   - 자동수정: {'indexnow_ping': False}
   - 수동 필요: wp-admin > Site Kit > 설정에서 Google 계정으로 재연결(자동 불가: 구글 로그인 필요)
-- **https://jobkorea365.com** (wordpress): critical:home_unreachable_SSLError
 - **https://theseouljournal.com** (newsroom): critical:home_unreachable_ConnectionError
 
 ## 경고
@@ -47,6 +46,8 @@
   - 수동 필요: 중복 제목 그룹 검토 후 대표 1개만 공개(비공개 전환은 승인 후)
 - **https://kieca-korea.org** (wordpress): warn:robots_no_sitemap_line
   - 자동수정: {'indexnow_ping': False}
+- **https://jobkorea365.com** (wordpress): warn:robots_no_sitemap_line, warn:stale_20d
+  - 자동수정: {'indexnow_ping': False}
 - **https://jobinkorea365.com** (wordpress): warn:robots_no_sitemap_line
   - 자동수정: {'indexnow_ping': False}
 - **https://jobkoreaglobal.com** (wordpress): warn:duplicate_titles_2groups
@@ -57,7 +58,10 @@
   - 수동 필요: 중복 제목 그룹 검토 후 대표 1개만 공개(비공개 전환은 승인 후)
 - **https://koreanews365.com** (newsroom): warn:robots_no_sitemap_line, warn:zero_impressions_28d
   - 자동수정: {'indexnow_ping': False}
-- **https://job.k-health365.com** (blogger): warn:stale_5d
+- **https://k-trip365.blogspot.com** (blogger): warn:stale_4d
+- **https://k-visa365.blogspot.com** (blogger): warn:stale_4d
+- **https://ksa-korea.blogspot.com** (blogger): warn:stale_4d
+- **https://lab.k-health365.com** (blogger): warn:stale_5d
 
 ## 사람이 해야 하는 일
 
@@ -71,17 +75,17 @@
 
 ## 최근 28일 검색 클릭 상위
 
-- https://korea365.org: 클릭 20 / 노출 1171
-- https://koreainsurance365.com: 클릭 6 / 노출 465
-- https://koreawedding365.com: 클릭 6 / 노출 655
-- https://kieca-korea.org: 클릭 5 / 노출 95
-- https://jobkoreaglobal.com: 클릭 4 / 노출 453
-- https://oliveyoungkorea.com: 클릭 1 / 노출 892
-- https://k-trip365.com: 클릭 1 / 노출 42
-- https://k-health365.com: 클릭 0 / 노출 2
-- https://koreamedicaltour.com: 클릭 0 / 노출 31
+- https://korea365.org: 클릭 23 / 노출 1182
+- https://koreainsurance365.com: 클릭 6 / 노출 479
+- https://koreawedding365.com: 클릭 6 / 노출 646
+- https://kieca-korea.org: 클릭 4 / 노출 94
+- https://jobkoreaglobal.com: 클릭 3 / 노출 442
+- https://oliveyoungkorea.com: 클릭 1 / 노출 910
+- https://k-trip365.com: 클릭 1 / 노출 43
+- https://k-health365.com: 클릭 0 / 노출 3
+- https://koreamedicaltour.com: 클릭 0 / 노출 29
 - https://koreainvest365.com: 클릭 0 / 노출 0
 
 ## 주간 추이 (최근 7일 vs 직전 7일, 전체 사이트 합계)
 
-- 클릭 12 (직전 12) · 노출 1312 (직전 1001)
+- 클릭 15 (직전 11) · 노출 1168 (직전 1050)

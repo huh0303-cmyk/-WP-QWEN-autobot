@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04 19:40 KST",
+  "generated": "2026-12-06 11:22 KST",
   "fix_mode": true,
   "rows": [
     {
@@ -21,7 +21,7 @@
       "ads_txt_ok": true,
       "public_total": 396,
       "latest_published": "2026-12-04T02:34:24Z",
-      "days_since_last_post": 0.3,
+      "days_since_last_post": 2.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -31,17 +31,17 @@
       "future_overdue": 0,
       "gsc_property": "sc-domain:k-health365.com",
       "gsc_sitemaps": 12,
-      "gsc_submitted": 1017,
+      "gsc_submitted": 1025,
       "gsc_indexed_reported": 0,
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 2
+        "impressions": 3
       },
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 0
+          "impressions": 1
         },
         "prev": {
           "clicks": 0,
@@ -68,9 +68,9 @@
       "sitemap_url": "https://koreamedicaltour.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 109,
-      "latest_published": "2026-12-03T07:40:16Z",
-      "days_since_last_post": 1.1,
+      "public_total": 110,
+      "latest_published": "2026-12-05T12:00:15Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -85,7 +85,7 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 31
+        "impressions": 29
       },
       "gsc_week": {
         "this": {
@@ -118,9 +118,9 @@
       "sitemap_url": "https://koreainvest365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 151,
-      "latest_published": "2026-12-03T06:36:28Z",
-      "days_since_last_post": 1.2,
+      "public_total": 152,
+      "latest_published": "2026-12-05T02:22:48Z",
+      "days_since_last_post": 1.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -167,9 +167,9 @@
       "sitemap_url": "https://koreainsurance365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 121,
-      "latest_published": "2026-12-03T01:12:40Z",
-      "days_since_last_post": 1.4,
+      "public_total": 122,
+      "latest_published": "2026-12-05T11:50:26Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -184,16 +184,16 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 6,
-        "impressions": 465
+        "impressions": 479
       },
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 139
+          "impressions": 130
         },
         "prev": {
           "clicks": 1,
-          "impressions": 114
+          "impressions": 122
         }
       }
     },
@@ -219,9 +219,9 @@
       "sitemap_url": "https://kfinance365.com/sitemap_index.xml",
       "sitemap_index_entries": 2,
       "ads_txt_ok": true,
-      "public_total": 123,
-      "latest_published": "2026-12-03T06:36:05Z",
-      "days_since_last_post": 1.2,
+      "public_total": 124,
+      "latest_published": "2026-12-05T11:53:53Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 1,
       "rankmath": "active",
       "sitekit": "active",
@@ -245,7 +245,7 @@
         },
         "prev": {
           "clicks": 0,
-          "impressions": 1
+          "impressions": 0
         }
       }
     },
@@ -268,9 +268,9 @@
       "sitemap_url": "https://koreataxnlaw.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 89,
-      "latest_published": "2026-12-04T03:10:04Z",
-      "days_since_last_post": 0.3,
+      "public_total": 90,
+      "latest_published": "2026-12-05T02:57:12Z",
+      "days_since_last_post": 1.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -290,11 +290,11 @@
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 2
+          "impressions": 1
         },
         "prev": {
           "clicks": 0,
-          "impressions": 3
+          "impressions": 4
         }
       }
     },
@@ -320,9 +320,9 @@
       "sitemap_url": "https://koreacrypto365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 108,
-      "latest_published": "2026-12-03T06:37:07Z",
-      "days_since_last_post": 1.2,
+      "public_total": 109,
+      "latest_published": "2026-12-05T11:57:54Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -337,7 +337,7 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 5
+        "impressions": 4
       },
       "gsc_week": {
         "this": {
@@ -369,9 +369,9 @@
       "sitemap_url": "https://krealestate365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 81,
-      "latest_published": "2026-12-03T06:39:01Z",
-      "days_since_last_post": 1.2,
+      "public_total": 82,
+      "latest_published": "2026-12-05T11:52:45Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -386,12 +386,12 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 23
+        "impressions": 20
       },
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 5
+          "impressions": 6
         },
         "prev": {
           "clicks": 0,
@@ -418,9 +418,9 @@
       "sitemap_url": "https://ktech365.com/sitemap_index.xml",
       "sitemap_index_entries": 2,
       "ads_txt_ok": true,
-      "public_total": 105,
-      "latest_published": "2026-12-03T01:12:25Z",
-      "days_since_last_post": 1.4,
+      "public_total": 106,
+      "latest_published": "2026-12-05T12:35:17Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -440,11 +440,11 @@
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 12
+          "impressions": 16
         },
         "prev": {
           "clicks": 0,
-          "impressions": 14
+          "impressions": 13
         }
       }
     },
@@ -471,9 +471,9 @@
       "sitemap_url": "https://kskin365.com/sitemap_index.xml",
       "sitemap_index_entries": 2,
       "ads_txt_ok": true,
-      "public_total": 135,
-      "latest_published": "2026-12-01T23:12:11Z",
-      "days_since_last_post": 2.5,
+      "public_total": 137,
+      "latest_published": "2026-12-06T02:22:38Z",
+      "days_since_last_post": 0.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -523,9 +523,9 @@
       "sitemap_url": "https://oliveyoungkorea.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 91,
-      "latest_published": "2026-12-03T06:36:02Z",
-      "days_since_last_post": 1.2,
+      "public_total": 92,
+      "latest_published": "2026-12-05T02:47:28Z",
+      "days_since_last_post": 1.0,
       "duplicate_title_groups": 1,
       "rankmath": "active",
       "sitekit": "active",
@@ -540,16 +540,16 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 1,
-        "impressions": 892
+        "impressions": 910
       },
       "gsc_week": {
         "this": {
           "clicks": 1,
-          "impressions": 360
+          "impressions": 330
         },
         "prev": {
           "clicks": 0,
-          "impressions": 260
+          "impressions": 265
         }
       }
     },
@@ -572,9 +572,9 @@
       "sitemap_url": "https://kworld365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 83,
-      "latest_published": "2026-12-03T06:34:14Z",
-      "days_since_last_post": 1.2,
+      "public_total": 85,
+      "latest_published": "2026-12-06T02:21:19Z",
+      "days_since_last_post": 0.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -584,12 +584,12 @@
       "future_overdue": 0,
       "gsc_property": "sc-domain:kworld365.com",
       "gsc_sitemaps": 4,
-      "gsc_submitted": 153,
+      "gsc_submitted": 164,
       "gsc_indexed_reported": 0,
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 39
+        "impressions": 27
       },
       "gsc_week": {
         "this": {
@@ -619,9 +619,9 @@
       "sitemap_url": "https://k-trip365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 93,
-      "latest_published": "2026-12-03T04:43:10Z",
-      "days_since_last_post": 1.2,
+      "public_total": 94,
+      "latest_published": "2026-12-05T11:56:39Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -636,7 +636,7 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 1,
-        "impressions": 42
+        "impressions": 43
       },
       "gsc_week": {
         "this": {
@@ -645,7 +645,7 @@
         },
         "prev": {
           "clicks": 0,
-          "impressions": 18
+          "impressions": 12
         }
       }
     },
@@ -668,9 +668,9 @@
       "sitemap_url": "https://k-visa365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 66,
-      "latest_published": "2026-12-04T02:34:03Z",
-      "days_since_last_post": 0.3,
+      "public_total": 67,
+      "latest_published": "2026-12-05T07:47:17Z",
+      "days_since_last_post": 0.8,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -717,9 +717,9 @@
       "sitemap_url": "https://koreawedding365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 155,
-      "latest_published": "2026-12-03T04:50:00Z",
-      "days_since_last_post": 1.2,
+      "public_total": 158,
+      "latest_published": "2026-12-06T02:21:53Z",
+      "days_since_last_post": 0.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -734,16 +734,16 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 6,
-        "impressions": 655
+        "impressions": 646
       },
       "gsc_week": {
         "this": {
           "clicks": 3,
-          "impressions": 174
+          "impressions": 146
         },
         "prev": {
           "clicks": 0,
-          "impressions": 170
+          "impressions": 159
         }
       }
     },
@@ -766,9 +766,9 @@
       "sitemap_url": "https://kstudy365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 90,
-      "latest_published": "2026-12-03T06:54:36Z",
-      "days_since_last_post": 1.2,
+      "public_total": 92,
+      "latest_published": "2026-12-05T12:35:42Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -783,7 +783,7 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 4
+        "impressions": 2
       },
       "gsc_week": {
         "this": {
@@ -819,9 +819,9 @@
       "sitemap_url": "https://studyinkorea365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 145,
-      "latest_published": "2026-12-03T08:09:37Z",
-      "days_since_last_post": 1.1,
+      "public_total": 146,
+      "latest_published": "2026-12-05T02:47:41Z",
+      "days_since_last_post": 1.0,
       "duplicate_title_groups": 1,
       "rankmath": "active",
       "sitekit": "active",
@@ -868,9 +868,9 @@
       "sitemap_url": "https://kieca-korea.org/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 106,
-      "latest_published": "2026-12-04T03:09:43Z",
-      "days_since_last_post": 0.3,
+      "public_total": 107,
+      "latest_published": "2026-12-05T11:55:24Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -884,17 +884,17 @@
       "gsc_indexed_reported": 0,
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
-        "clicks": 5,
-        "impressions": 95
+        "clicks": 4,
+        "impressions": 94
       },
       "gsc_week": {
         "this": {
           "clicks": 1,
-          "impressions": 27
+          "impressions": 25
         },
         "prev": {
           "clicks": 1,
-          "impressions": 27
+          "impressions": 26
         }
       }
     },
@@ -902,10 +902,33 @@
       "site": "https://jobkorea365.com",
       "platform": "wordpress",
       "issues": [
-        "critical:home_unreachable_SSLError"
+        "warn:robots_no_sitemap_line",
+        "warn:stale_20d"
       ],
       "manual_actions": [],
-      "fixes": []
+      "fixes": [
+        {
+          "indexnow_ping": false
+        }
+      ],
+      "home_status": 200,
+      "adsense_tag": true,
+      "sitekit_marker": true,
+      "robots_status": 200,
+      "sitemap_url": "https://jobkorea365.com/sitemap_index.xml",
+      "sitemap_index_entries": 3,
+      "ads_txt_ok": true,
+      "public_total": 95,
+      "latest_published": "2026-11-15T17:36:00Z",
+      "days_since_last_post": 20.4,
+      "duplicate_title_groups": 0,
+      "rankmath": "active",
+      "sitekit": "active",
+      "sitekit_connected": true,
+      "sitekit_setup_completed": true,
+      "future_total": 0,
+      "future_overdue": 0,
+      "gsc_property": "https://jobkorea365.com/"
     },
     {
       "site": "https://jobinkorea365.com",
@@ -926,9 +949,9 @@
       "sitemap_url": "https://jobinkorea365.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 57,
-      "latest_published": "2026-12-03T04:50:02Z",
-      "days_since_last_post": 1.2,
+      "public_total": 58,
+      "latest_published": "2026-12-05T02:46:54Z",
+      "days_since_last_post": 1.0,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -943,16 +966,16 @@
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
         "clicks": 0,
-        "impressions": 95
+        "impressions": 103
       },
       "gsc_week": {
         "this": {
           "clicks": 0,
-          "impressions": 37
+          "impressions": 38
         },
         "prev": {
           "clicks": 0,
-          "impressions": 17
+          "impressions": 23
         }
       }
     },
@@ -977,9 +1000,9 @@
       "sitemap_url": "https://jobkoreaglobal.com/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 117,
-      "latest_published": "2026-12-01T11:33:29Z",
-      "days_since_last_post": 3.0,
+      "public_total": 119,
+      "latest_published": "2026-12-05T11:52:01Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 2,
       "rankmath": "active",
       "sitekit": "active",
@@ -993,17 +1016,17 @@
       "gsc_indexed_reported": 0,
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
-        "clicks": 4,
-        "impressions": 453
+        "clicks": 3,
+        "impressions": 442
       },
       "gsc_week": {
         "this": {
           "clicks": 1,
-          "impressions": 107
+          "impressions": 83
         },
         "prev": {
           "clicks": 0,
-          "impressions": 43
+          "impressions": 63
         }
       }
     },
@@ -1029,9 +1052,9 @@
       "sitemap_url": "https://korea365.org/sitemap_index.xml",
       "sitemap_index_entries": 3,
       "ads_txt_ok": true,
-      "public_total": 188,
-      "latest_published": "2026-12-01T05:01:29Z",
-      "days_since_last_post": 3.2,
+      "public_total": 190,
+      "latest_published": "2026-12-05T11:56:12Z",
+      "days_since_last_post": 0.6,
       "duplicate_title_groups": 1,
       "rankmath": "active",
       "sitekit": "active",
@@ -1045,17 +1068,17 @@
       "gsc_indexed_reported": 0,
       "gsc_sitemap_errors": 0,
       "gsc_28d": {
-        "clicks": 20,
-        "impressions": 1171
+        "clicks": 23,
+        "impressions": 1182
       },
       "gsc_week": {
         "this": {
-          "clicks": 6,
-          "impressions": 420
+          "clicks": 9,
+          "impressions": 363
         },
         "prev": {
-          "clicks": 10,
-          "impressions": 317
+          "clicks": 9,
+          "impressions": 346
         }
       }
     },
@@ -1081,7 +1104,7 @@
       "ads_txt_ok": true,
       "public_total": 161,
       "latest_published": "2026-12-03T06:36:18Z",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.8,
       "duplicate_title_groups": 0,
       "rankmath": "active",
       "sitekit": "active",
@@ -1122,13 +1145,15 @@
       "site": "https://k-trip365.blogspot.com",
       "platform": "blogger",
       "title": "K-Trip365",
-      "issues": [],
+      "issues": [
+        "warn:stale_4d"
+      ],
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
       "public_total": 74,
       "latest_published": "2026-12-02T08:06:21.430+09:00",
-      "days_since_last_post": 2.5,
+      "days_since_last_post": 4.1,
       "sitemap_status": 200,
       "gsc_property": "https://k-trip365.blogspot.com/",
       "gsc_week": null
@@ -1143,7 +1168,7 @@
       "feed_status": 200,
       "public_total": 69,
       "latest_published": "2026-12-02T20:53:58.391-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://kworld365seoul.blogspot.com/",
       "gsc_week": null
@@ -1158,7 +1183,7 @@
       "feed_status": 200,
       "public_total": 68,
       "latest_published": "2026-12-03T13:54:04.144+09:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://jobkorea365.blogspot.com/",
       "gsc_week": null
@@ -1173,7 +1198,7 @@
       "feed_status": 200,
       "public_total": 70,
       "latest_published": "2026-12-04T11:31:24.639+09:00",
-      "days_since_last_post": 0.3,
+      "days_since_last_post": 2.0,
       "sitemap_status": 200,
       "gsc_property": "https://kstudy365.blogspot.com/",
       "gsc_week": null
@@ -1188,7 +1213,7 @@
       "feed_status": 200,
       "public_total": 66,
       "latest_published": "2026-12-04T12:06:51.721+09:00",
-      "days_since_last_post": 0.3,
+      "days_since_last_post": 2.0,
       "sitemap_status": 200,
       "gsc_property": "https://koreainsurance365.blogspot.com/",
       "gsc_week": null
@@ -1203,7 +1228,7 @@
       "feed_status": 200,
       "public_total": 67,
       "latest_published": "2026-12-02T20:47:26.776-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://kfinance365.blogspot.com/",
       "gsc_week": null
@@ -1218,7 +1243,7 @@
       "feed_status": 200,
       "public_total": 66,
       "latest_published": "2026-12-03T13:54:08.360+09:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1226,13 +1251,15 @@
       "site": "https://k-visa365.blogspot.com",
       "platform": "blogger",
       "title": "K-Visa365",
-      "issues": [],
+      "issues": [
+        "warn:stale_4d"
+      ],
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
       "public_total": 66,
       "latest_published": "2026-12-01T13:55:25.782+09:00",
-      "days_since_last_post": 3.2,
+      "days_since_last_post": 4.9,
       "sitemap_status": 200,
       "gsc_property": "https://k-visa365.blogspot.com/",
       "gsc_week": null
@@ -1245,9 +1272,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 67,
-      "latest_published": "2026-11-30T10:25:50.000-08:00",
-      "days_since_last_post": 3.7,
+      "public_total": 68,
+      "latest_published": "2026-12-04T18:47:32.787-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://koreanews365daily.blogspot.com/",
       "gsc_week": null
@@ -1262,7 +1289,7 @@
       "feed_status": 200,
       "public_total": 71,
       "latest_published": "2026-12-02T20:47:40.734-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://koreainvest365.blogspot.com/",
       "gsc_week": null
@@ -1275,9 +1302,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 70,
-      "latest_published": "2026-12-03T15:25:02.090+09:00",
-      "days_since_last_post": 1.2,
+      "public_total": 71,
+      "latest_published": "2026-12-04T22:48:08.475+09:00",
+      "days_since_last_post": 1.5,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1289,9 +1316,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 69,
-      "latest_published": "2026-12-03T10:36:52.671+09:00",
-      "days_since_last_post": 1.4,
+      "public_total": 70,
+      "latest_published": "2026-12-05T11:45:09.020+09:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://koreacrypto365.blogspot.com/",
       "gsc_week": null
@@ -1304,9 +1331,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 68,
-      "latest_published": "2026-12-02T20:40:22.566-08:00",
-      "days_since_last_post": 1.3,
+      "public_total": 69,
+      "latest_published": "2026-12-04T18:41:23.753-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://jobinkorea365.blogspot.com/",
       "gsc_week": null
@@ -1319,9 +1346,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 70,
-      "latest_published": "2026-12-03T13:54:03.771+09:00",
-      "days_since_last_post": 1.2,
+      "public_total": 71,
+      "latest_published": "2026-12-05T11:19:51.294+09:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://koreawedding365.blogspot.com/",
       "gsc_week": null
@@ -1334,9 +1361,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 64,
-      "latest_published": "2026-12-02T20:53:51.843-08:00",
-      "days_since_last_post": 1.2,
+      "public_total": 65,
+      "latest_published": "2026-12-04T18:49:35.136-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://theseouljournal.blogspot.com/",
       "gsc_week": null
@@ -1351,7 +1378,7 @@
       "feed_status": 200,
       "public_total": 70,
       "latest_published": "2026-12-02T20:54:02.398-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://ktech365.blogspot.com/",
       "gsc_week": null
@@ -1364,9 +1391,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 69,
-      "latest_published": "2026-11-30T10:20:48.000-08:00",
-      "days_since_last_post": 3.7,
+      "public_total": 70,
+      "latest_published": "2026-12-04T18:44:01.711-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://kieca-korea.blogspot.com/",
       "gsc_week": null
@@ -1381,7 +1408,7 @@
       "feed_status": 200,
       "public_total": 67,
       "latest_published": "2026-12-03T18:31:21.925-08:00",
-      "days_since_last_post": 0.3,
+      "days_since_last_post": 2.0,
       "sitemap_status": 200,
       "gsc_property": "https://ki-korea.blogspot.com/",
       "gsc_week": null
@@ -1390,13 +1417,15 @@
       "site": "https://ksa-korea.blogspot.com",
       "platform": "blogger",
       "title": "KSA Korea",
-      "issues": [],
+      "issues": [
+        "warn:stale_4d"
+      ],
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
       "public_total": 71,
       "latest_published": "2026-12-01T15:06:10.650-08:00",
-      "days_since_last_post": 2.5,
+      "days_since_last_post": 4.1,
       "sitemap_status": 200,
       "gsc_property": "https://ksa-korea.blogspot.com/",
       "gsc_week": null
@@ -1409,9 +1438,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 68,
-      "latest_published": "2026-12-02T20:47:40.727-08:00",
-      "days_since_last_post": 1.2,
+      "public_total": 70,
+      "latest_published": "2026-12-04T18:47:08.019-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://koreataxnlaw.blogspot.com/",
       "gsc_week": null
@@ -1424,9 +1453,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 69,
-      "latest_published": "2026-12-02T20:40:17.011-08:00",
-      "days_since_last_post": 1.3,
+      "public_total": 70,
+      "latest_published": "2026-12-04T18:44:09.473-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://jobkoreaglobal.blogspot.com/",
       "gsc_week": null
@@ -1439,9 +1468,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 69,
-      "latest_published": "2026-12-02T20:54:05.327-08:00",
-      "days_since_last_post": 1.2,
+      "public_total": 70,
+      "latest_published": "2026-12-04T18:45:13.630-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://studyinkorea365.blogspot.com/",
       "gsc_week": null
@@ -1454,9 +1483,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 65,
-      "latest_published": "2026-12-02T20:47:40.880-08:00",
-      "days_since_last_post": 1.2,
+      "public_total": 66,
+      "latest_published": "2026-12-04T05:48:19.304-08:00",
+      "days_since_last_post": 1.5,
       "sitemap_status": 200,
       "gsc_property": "https://korea365guide.blogspot.com/",
       "gsc_week": null
@@ -1471,7 +1500,7 @@
       "feed_status": 200,
       "public_total": 65,
       "latest_published": "2026-12-02T20:54:01.983-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://sis-korea.blogspot.com/",
       "gsc_week": null
@@ -1486,7 +1515,7 @@
       "feed_status": 200,
       "public_total": 69,
       "latest_published": "2026-12-02T20:53:46.379-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://krealestate365.blogspot.com/",
       "gsc_week": null
@@ -1495,13 +1524,15 @@
       "site": "https://lab.k-health365.com",
       "platform": "blogger",
       "title": "K-Health365 연구소",
-      "issues": [],
+      "issues": [
+        "warn:stale_5d"
+      ],
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
       "public_total": 71,
       "latest_published": "2026-12-01T03:20:34.000+09:00",
-      "days_since_last_post": 3.7,
+      "days_since_last_post": 5.3,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1515,7 +1546,7 @@
       "feed_status": 200,
       "public_total": 75,
       "latest_published": "2026-12-02T20:40:12.248-08:00",
-      "days_since_last_post": 1.3,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1527,9 +1558,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 72,
-      "latest_published": "2026-12-01T03:13:20.000+09:00",
-      "days_since_last_post": 3.7,
+      "public_total": 73,
+      "latest_published": "2026-12-05T11:20:28.281+09:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1537,15 +1568,13 @@
       "site": "https://job.k-health365.com",
       "platform": "blogger",
       "title": "K-Medical Job Center",
-      "issues": [
-        "warn:stale_5d"
-      ],
+      "issues": [],
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 70,
-      "latest_published": "2026-11-28T20:46:25.000+09:00",
-      "days_since_last_post": 6.0,
+      "public_total": 71,
+      "latest_published": "2026-12-05T11:49:55.456+09:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": null
     },
@@ -1557,9 +1586,9 @@
       "manual_actions": [],
       "fixes": [],
       "feed_status": 200,
-      "public_total": 69,
-      "latest_published": "2026-11-30T10:24:44.000-08:00",
-      "days_since_last_post": 3.7,
+      "public_total": 70,
+      "latest_published": "2026-12-04T18:41:29.270-08:00",
+      "days_since_last_post": 1.0,
       "sitemap_status": 200,
       "gsc_property": "https://korea-life-support365.blogspot.com/",
       "gsc_week": null
@@ -1574,7 +1603,7 @@
       "feed_status": 200,
       "public_total": 65,
       "latest_published": "2026-12-02T20:47:38.680-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://koreamedicaltour1.blogspot.com/",
       "gsc_week": null
@@ -1589,7 +1618,7 @@
       "feed_status": 200,
       "public_total": 69,
       "latest_published": "2026-12-02T20:53:59.559-08:00",
-      "days_since_last_post": 1.2,
+      "days_since_last_post": 2.9,
       "sitemap_status": 200,
       "gsc_property": "https://kworld365.blogspot.com/",
       "gsc_week": null
@@ -1604,7 +1633,7 @@
       "feed_status": 200,
       "public_total": 68,
       "latest_published": "2026-12-03T19:06:59.686-08:00",
-      "days_since_last_post": 0.3,
+      "days_since_last_post": 2.0,
       "sitemap_status": 200,
       "gsc_property": "https://seoulintlschoolguide.blogspot.com/",
       "gsc_week": null
