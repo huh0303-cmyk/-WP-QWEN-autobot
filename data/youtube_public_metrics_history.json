@@ -6722,7 +6722,7 @@
       }
     },
     {
-      "checked_at_kst": "2026-12-06T07:34:37.633777+09:00",
+      "checked_at_kst": "2026-12-06T12:20:41.502691+09:00",
       "source": "YouTube Data API v3 public statistics",
       "confirmed_channels": 23,
       "connected_channels": 22,
@@ -6739,7 +6739,7 @@
           "name": "CAFE HEALING",
           "handle": "cafe_healing1",
           "subscribers": 13,
-          "views": 527,
+          "views": 529,
           "videos": 33,
           "connected": true
         },
@@ -6747,7 +6747,7 @@
           "name": "CAFE_STARBUCKSVIBES",
           "handle": "Starbucksvibes",
           "subscribers": 4,
-          "views": 67,
+          "views": 70,
           "videos": 6,
           "connected": true
         },
@@ -6763,7 +6763,7 @@
           "name": "CAFE_KPOP",
           "handle": "kpop_studio7",
           "subscribers": 7,
-          "views": 1087,
+          "views": 1088,
           "videos": 13,
           "connected": true
         },
@@ -6811,7 +6811,7 @@
           "name": "서울국제대학-TOPIK센터",
           "handle": "seoul_topik1",
           "subscribers": 5830,
-          "views": 418352,
+          "views": 418402,
           "videos": 1372,
           "connected": true
         },
@@ -6826,7 +6826,7 @@
         "UCOWoNH_d6p45ywQ6W0Z1Jng": {
           "name": "Japanese_SOS",
           "handle": "seoul_japanese1",
-          "subscribers": 40,
+          "subscribers": 41,
           "views": 25530,
           "videos": 146,
           "connected": true
@@ -6891,7 +6891,7 @@
           "name": "German_SOS",
           "handle": "SIS_GermanSurvival",
           "subscribers": 8,
-          "views": 1244,
+          "views": 1248,
           "videos": 22,
           "connected": true
         },

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T22:34:34.469957+00:00",
+  "generated_at": "2026-12-06T03:20:34.607207+00:00",
   "blogs": {
     "https://k-trip365.com": {
-      "opening_date": "2026-02-15",
-      "recent_publish_date": "2026-12-05T20:56"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://k-trip365.blogspot.com": {
       "opening_date": "2026-09-23",
@@ -11,31 +11,31 @@
     },
     "https://kworld365.com": {
       "opening_date": "2026-09-22",
-      "recent_publish_date": "2026-12-05T20:50"
+      "recent_publish_date": "2026-12-06T11:21"
     },
     "https://kworld365seoul.blogspot.com": {
       "opening_date": "2026-09-24",
       "recent_publish_date": "2026-12-03T13:53+09:00"
     },
     "https://jobkorea365.com": {
-      "opening_date": "2026-06-11",
-      "recent_publish_date": "2026-11-16T02:36"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://jobkorea365.blogspot.com": {
       "opening_date": "2026-09-24",
       "recent_publish_date": "2026-12-03T13:54+09:00"
     },
     "https://kstudy365.com": {
-      "opening_date": "2026-06-27",
-      "recent_publish_date": "2026-12-05T21:35"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://kstudy365.blogspot.com": {
       "opening_date": "2026-09-23",
       "recent_publish_date": "2026-12-04T11:31+09:00"
     },
     "https://koreainsurance365.com": {
-      "opening_date": "2026-06-16",
-      "recent_publish_date": "2026-12-05T20:50"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://koreainsurance365.blogspot.com": {
       "opening_date": "2026-09-24",
@@ -43,7 +43,7 @@
     },
     "https://kfinance365.com": {
       "opening_date": "2026-04-10",
-      "recent_publish_date": "2026-12-05T20:53"
+      "recent_publish_date": "2026-12-06T11:44"
     },
     "https://kfinance365.blogspot.com": {
       "opening_date": "2026-09-24",
@@ -82,8 +82,8 @@
       "recent_publish_date": "2026-12-03T13:47+09:00"
     },
     "https://oliveyoungkorea.com": {
-      "opening_date": "2026-10-04",
-      "recent_publish_date": "2026-12-05T11:47"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://oliveyoungkorea.blogspot.com": {
       "opening_date": "2026-09-25",
@@ -98,8 +98,8 @@
       "recent_publish_date": "2026-12-05T11:45+09:00"
     },
     "https://jobinkorea365.com": {
-      "opening_date": "",
-      "recent_publish_date": ""
+      "opening_date": "2026-06-11",
+      "recent_publish_date": "2026-12-05T11:46"
     },
     "https://jobinkorea365.blogspot.com": {
       "opening_date": "2026-09-23",
@@ -107,7 +107,7 @@
     },
     "https://koreawedding365.com": {
       "opening_date": "2026-06-17",
-      "recent_publish_date": "2026-12-05T02:50"
+      "recent_publish_date": "2026-12-06T02:21"
     },
     "https://koreawedding365.blogspot.com": {
       "opening_date": "2026-09-23",
@@ -155,7 +155,7 @@
     },
     "https://koreataxnlaw.com": {
       "opening_date": "2026-04-01",
-      "recent_publish_date": "2026-12-05T11:57"
+      "recent_publish_date": "2026-12-06T11:24"
     },
     "https://koreataxnlaw.blogspot.com": {
       "opening_date": "2026-09-25",
@@ -195,15 +195,15 @@
     },
     "https://krealestate365.com": {
       "opening_date": "2026-09-22",
-      "recent_publish_date": "2026-12-05T20:52"
+      "recent_publish_date": "2026-12-06T11:23"
     },
     "https://krealestate365.blogspot.com": {
       "opening_date": "2026-09-25",
       "recent_publish_date": "2026-12-03T13:53+09:00"
     },
     "https://k-health365.com": {
-      "opening_date": "",
-      "recent_publish_date": ""
+      "opening_date": "2025-08-31",
+      "recent_publish_date": "2026-12-04T11:34"
     },
     "https://k-health365.blogspot.com": {
       "opening_date": "2026-08-28",
@@ -211,7 +211,7 @@
     },
     "https://kskin365.com": {
       "opening_date": "2026-06-11",
-      "recent_publish_date": "2026-12-05T20:52"
+      "recent_publish_date": "2026-12-06T11:22"
     },
     "https://skin.k-health365.com": {
       "opening_date": "2026-09-24",
@@ -251,7 +251,7 @@
     },
     "https://k-healthcare.tistory.com": {
       "opening_date": "2026-02-01",
-      "recent_publish_date": "2026-12-06T04:15+09:00"
+      "recent_publish_date": "2026-12-06T09:16+09:00"
     },
     "https://huh0303.tistory.com": {
       "opening_date": "2026-02-01",
