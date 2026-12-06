@@ -22,6 +22,9 @@ CONTENT_SCOPE="politics"
 CANONICAL_SEOUL_JOURNAL_CHANNEL_ID="UChRUdHZlXSjftAqBtdDNEWA"
 THUMBNAIL_BENCHMARKS=ROOT/"config"/"seoul_journal_thumbnail_benchmarks.json"
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"}
+# Wikimedia rejects generic browser User-Agents from cloud runners (HTTP 403).
+# Its policy asks for a descriptive client name with a contact page.
+UA_WIKIMEDIA={"User-Agent":"SeoulJournalShortsBot/1.1 (https://github.com/huh0303-cmyk; news shorts photo licensing check) python-requests"}
 PRIORITY_FIGURES={
     "이재명":"Lee Jae-myung", "한동훈":"Han Dong-hoon", "김민석":"Kim Min-seok politician",
     "정청래":"Chung Chung-rae", "오세훈":"Oh Se-hoon", "추미애":"Choo Mi-ae",
@@ -57,11 +60,14 @@ def load_thumbnail_benchmark_contract():
     (OUT/"thumbnail-benchmark-receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding="utf-8")
     return receipt
 
-def get_with_retries(url, *, params=None, timeout=40, attempts=5):
+def get_with_retries(url, *, params=None, timeout=40, attempts=5, headers=None):
     last=None
+    if headers is None:
+        host=urlparse(url).netloc.lower()
+        headers=UA_WIKIMEDIA if (host.endswith("wikimedia.org") or host.endswith("wikidata.org") or host.endswith("wikipedia.org")) else UA
     for attempt in range(attempts):
         try:
-            response=requests.get(url,params=params,headers=UA,timeout=timeout)
+            response=requests.get(url,params=params,headers=headers,timeout=timeout)
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
@@ -897,8 +903,12 @@ def upload_private(video,meta,source_url):
     credits=compact_photo_credits(meta.get("photo_sources",[]))
     if credits:
         description+="\n\n"+"\n".join(credits)
-    description+="\n\n#Shorts #서울저널 #정치뉴스\n\n자율 후원\n농협 352-2371-04-7373"
-    body={"snippet":{"title":meta["youtube_title"][:100],"description":description[:4900],"categoryId":"25","tags":["서울저널","정치뉴스","대한민국정치","Shorts"]},
+    for line in meta.get("extra_description_lines",[]):
+        description+="\n"+str(line)
+    description+="\n\n"+meta.get("hashtag_line","#Shorts #서울저널 #정치뉴스")+"\n\n자율 후원\n농협 352-2371-04-7373"
+    body={"snippet":{"title":meta["youtube_title"][:100],"description":description[:4900],
+                     "categoryId":str(meta.get("youtube_category_id","25")),
+                     "tags":list(meta.get("youtube_tags") or ["서울저널","정치뉴스","대한민국정치","Shorts"])},
           "status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}}
     req=yt.videos().insert(part="snippet,status",body=body,media_body=MediaFileUpload(str(video),mimetype="video/mp4",resumable=True,chunksize=5*1024*1024))
     response=None

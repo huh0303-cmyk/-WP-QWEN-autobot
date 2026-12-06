@@ -1,0 +1,118 @@
+name: Seoul Journal Celebrity Shorts (1/day private upload)
+
+# 서울저널 연예 뉴스 쇼츠: 하루 1편, YouTube PRIVATE 업로드 후 사람 검수.
+# 정책: docs/SEOUL_JOURNAL_CELEBRITY_SHORTS_2026-12-06.md
+on:
+  schedule:
+    # 18:43 KST. Political Shorts run at 09:07 / 15:27 / 21:37 KST, so slots do not collide.
+    - cron: "43 9 * * *"
+  workflow_dispatch:
+    inputs:
+      confirm_private_upload:
+        description: "Confirm manual run will upload PRIVATE for review"
+        required: true
+        type: boolean
+        default: false
+      verify_only:
+        description: "Render and verify everything without uploading to YouTube"
+        required: false
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - scripts/seoul_journal_celebrity_shorts.py
+      - .github/workflows/seoul-journal-celebrity-shorts.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seoul-journal-celebrity-shorts
+  cancel-in-progress: false
+
+jobs:
+  build-validate-and-upload-private:
+    environment: FISH_AUDIO_API_KEY
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide upload mode
+        id: mode
+        run: |
+          set -eu
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "verify_only=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "verify_only=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.verify_only }}" = "true" ]; then
+            echo "verify_only=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.confirm_private_upload }}" = "true" ]; then
+            echo "verify_only=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=Confirmation required::Check 'Confirm manual run will upload PRIVATE' or keep verify_only."
+            exit 1
+          fi
+      - name: Validate secrets before spending build time
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_SECRET }}
+          SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          VERIFY_ONLY: ${{ steps.mode.outputs.verify_only }}
+        run: |
+          set -eu
+          need="GEMINI_API_KEY"
+          if [ "$VERIFY_ONLY" != "true" ]; then
+            need="$need YOUTUBE_OAUTH_CLIENT_ID YOUTUBE_OAUTH_CLIENT_SECRET SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN"
+          fi
+          for name in $need; do
+            eval 'value=${'"$name"'-}'
+            if [ -z "$value" ]; then
+              echo "::error title=Missing GitHub secret::$name is not configured. Nothing was generated or uploaded."
+              exit 1
+            fi
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Verify exact Seoul Journal channel before generation
+        if: steps.mode.outputs.verify_only != 'true'
+        env:
+          PROFILE: SEOUL_JOURNAL
+          CLIENT_ID: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          EXPECTED_CHANNEL_ID: UChRUdHZlXSjftAqBtdDNEWA
+        run: |
+          python -m pip install --disable-pip-version-check requests
+          python scripts/youtube_auth_preflight.py
+      - name: Install system fonts and FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests trafilatura beautifulsoup4 Pillow google-generativeai google-api-python-client google-auth google-auth-httplib2 edge-tts
+      - name: Build licensed-photo celebrity news Short (private upload)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}
+          FISH_AUDIO_VOICE_IDS: ${{ secrets.FISH_AUDIO_VOICE_IDS }}
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_CLIENT_SECRET }}
+          SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          SEOUL_JOURNAL_YOUTUBE_CHANNEL_ID: UChRUdHZlXSjftAqBtdDNEWA
+          AUTO_PUBLIC_AFTER_VALIDATION: "false"
+          VERIFY_ONLY: ${{ steps.mode.outputs.verify_only }}
+        run: python scripts/seoul_journal_celebrity_shorts.py
+      - name: Upload package, MP4, photo licenses and receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seoul-journal-celebrity-short-${{ github.run_id }}
+          path: artifacts/seoul-journal-celebrity-short/
+          if-no-files-found: warn
+          retention-days: 14
