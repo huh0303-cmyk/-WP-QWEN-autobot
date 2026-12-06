@@ -104,11 +104,11 @@
       "channel_key": "retro_reels",
       "channel_id": "UCwh49EokdWFJqYFE_zA6XDQ",
       "display_name": "RETRO_USA1",
-      "checked_at": "2026-12-06T08:14:58.253351+00:00",
+      "checked_at": "2026-12-06T20:57:49.172363+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47626809842",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47700802750",
       "handle": "@RETRO_USA1"
     }
   },
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-06T20:57:47.770072+00:00",
+  "updated_at": "2026-12-06T20:57:49.519141+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
