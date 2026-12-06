@@ -13,7 +13,7 @@ import unicodedata
 
 
 def normalized(value):
-    value = unicodedata.normalize('NFKC', value).translate(str.maketrans('興認識', '兴认识'))
+    value = unicodedata.normalize('NFKC', value).translate(str.maketrans('興認識謝幫', '兴认识谢帮'))
     return ''.join(c for c in value.casefold() if c.isalnum())
 
 

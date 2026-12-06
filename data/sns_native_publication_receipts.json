@@ -63,7 +63,7 @@
     "identity_evidence": "Canonical brand 7080348; exact existing Metricool reservation id+uuid; provider public URL"
   },
   "2026-12-05:tiktok:seoultopik:1": {
-    "status": "SCHEDULED",
+    "status": "PUBLISHED",
     "at_kst": "2026-12-05T08:17:37.775665+09:00",
     "publication_key": "2026-12-05:tiktok:seoultopik:1",
     "platform": "tiktok",
@@ -75,10 +75,13 @@
     "media_sha256": "853e9a9e96eefecedb9ab93787db38e2988e9e99b90e95a26c2b3b4d97bb1707",
     "caption": "📚 한국어 초급 4강/100강 · 감사\n감사합니다 / 고맙습니다 / 도와주셔서 감사합니다\n원문을 듣고 각 문장을 세 번씩 따라 해 봐.\n오늘 고마움을 전하고 싶은 사람이 있어?\n#한국어공부 #LearnKorean #TOPIK\nAI 음성 사용",
     "content_sha256": "460408449cf7e08dfcebba2dc1c3b9ac0f83dfcacd1b404083f5635372dd6bfb",
-    "provider_status": "PENDING",
+    "provider_status": "PUBLISHED",
     "metricool_id": 454858429,
     "metricool_uuid": "-6849533288375040883",
     "scheduled_receipt_at_kst": "2026-12-05T08:22:05.382577+09:00",
-    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-6849533288375040883"
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7080348&openWithPostUuid=-6849533288375040883",
+    "post_id": "7715611497778384149",
+    "public_url": "https://www.tiktok.com/@seoultopik/video/7715611497778384149",
+    "verified_day_kst": "2026-12-06"
   }
 }

@@ -10,6 +10,19 @@ import meta_language_course as c
 from meta_12_daily_schedule import plan
 
 
+def test_only_verified_exact_native_topik_receipt_advances_course(tmp_path):
+    folder = tmp_path/'data'; folder.mkdir()
+    base = {'status':'PUBLISHED','platform':'tiktok','brand_id':7080348,
+            'target_handle':'seoultopik','public_url':'https://www.tiktok.com/@seoultopik/video/123','lesson_number':4}
+    (folder/'sns_native_publication_receipts.json').write_text(json.dumps({
+        'good':base, 'pending':dict(base,status='SCHEDULED',lesson_number=5),
+        'wrong':dict(base,target_handle='another'), 'foreign':dict(base,brand_id=1)}))
+    with patch.object(c,'ROOT',tmp_path):
+        rows = c.receipts()
+    assert len(rows) == 1 and rows[0]['account_key'] == 'korean_sos1'
+    assert rows[0]['lesson_number'] == 4
+
+
 def test_language_one_daily_shopping_politics_two():
     slots = plan('2026-12-03')
     for platform in ('threads', 'instagram'):

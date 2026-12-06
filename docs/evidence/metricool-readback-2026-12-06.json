@@ -1,0 +1,19 @@
+{
+  "brand_id": 7080348,
+  "checked_day_kst": "2026-12-06",
+  "id": 454858429,
+  "uuid": "-6849533288375040883",
+  "providers": [
+    {
+      "network": "tiktok",
+      "id": "7715611497778384149",
+      "status": "PUBLISHED",
+      "publicUrl": "https://www.tiktok.com/@seoultopik/video/7715611497778384149",
+      "detailedStatus": "Published"
+    }
+  ],
+  "publicationDate": {
+    "dateTime": "2026-12-05T09:33:00",
+    "timezone": "Asia/Seoul"
+  }
+}
