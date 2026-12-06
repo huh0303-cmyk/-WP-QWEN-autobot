@@ -411,5 +411,99 @@
     "id": "18097510532680281",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgkNqFtlRBj",
     "published_at_kst": "2026-12-05T20:51:15.213853+09:00"
+  },
+  "2026-12-06:threads:seoul_jisoo1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-06T17:06:46.333635+09:00",
+    "content_sha256": "b0f4963c6fe5b524ce733c7b11c643e727d42cd5aa22c532761e0269e2ef0a49",
+    "content_model": "original-editorial-2026-12-06",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-06_threads_seoul_jisoo1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-06_threads_seoul_jisoo1_1.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "헤드폰은 사진만 보고 크기를 가늠하지 마.\n이어패드 치수랑 보관 방식도 같이 확인해 봐.\n주로 집에서 써, 밖에서 써?",
+    "card_text": "1. 이어패드 치수 살펴보기\n제품 안내의 안쪽 공간 크기를 확인해.\n\n2. 조절 범위 확인\n헤드밴드 조절 방식과 제품 치수를 비교해.\n\n3. 보관 공간 확인\n접히는 방식과 케이스 크기도 살펴봐."
+  },
+  "2026-12-06:threads:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese.sos1",
+    "at_kst": "2026-12-06T17:06:46.333635+09:00",
+    "content_sha256": "e04c93048dd02569ac132b12a1e6f96dc690c53bff469f1a34439868deba2636",
+    "content_model": "reviewed-lesson-004-2026-12-06",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-06_threads_chinese_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-06_threads_chinese_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "谢谢。",
+        "非常感谢。",
+        "谢谢你的帮助。"
+      ]
+    },
+    "lesson_number": 4,
+    "caption": "📚 오늘의 중국어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 谢谢。 · xièxie\n시에시에 | 고마워요\nThank you.\n\n② 非常感谢。 · fēicháng gǎnxiè\n페이창 간시에 | 정말 감사합니다\nThank you very much.\n\n③ 谢谢你的帮助。 · xièxie nǐ de bāngzhù\n시에시에 니 더 방주 | 도와줘서 고마워요\nThank you for your help."
+  },
+  "2026-12-06:threads:english_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "english_sos1",
+    "expected_handle": "english_sos1",
+    "at_kst": "2026-12-06T17:06:46.333635+09:00",
+    "content_sha256": "aa85d6683d69ce04431ad4dc869bb62dd3c09ec1687089aa07dfa2f49fea1fed",
+    "content_model": "reviewed-lesson-005-2026-12-06",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-06_threads_english_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-06_threads_english_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "English",
+      "repetitions": 3,
+      "texts": [
+        "I am sorry.",
+        "Excuse me.",
+        "I am sorry for being late."
+      ]
+    },
+    "lesson_number": 5,
+    "caption": "📚 오늘의 영어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① I am sorry. · ai am sor-ee\n아이 앰 쏘리 | 미안합니다\nI am sorry.\n\n② Excuse me. · ik-skyooz mee\n익스큐즈 미 | 실례합니다\nExcuse me.\n\n③ I am sorry for being late. · ai am sor-ee fer bee-ing layt\n아이 앰 쏘리 포 비잉 레이트 | 늦어서 미안합니다\nI apologize for arriving late."
+  },
+  "2026-12-06:threads:japanese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "japanese_sos1",
+    "expected_handle": "japanese_sos1",
+    "at_kst": "2026-12-06T17:06:46.333635+09:00",
+    "content_sha256": "ca2155279d789b857587e178231b863a2c39a6afab4089759bd5c80e4a9bcbda",
+    "content_model": "reviewed-lesson-006-2026-12-06",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-06_threads_japanese_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-06_threads_japanese_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Japanese",
+      "repetitions": 3,
+      "texts": [
+        "さようなら。",
+        "また明日。",
+        "また会いましょう。"
+      ]
+    },
+    "lesson_number": 6,
+    "caption": "📚 오늘의 일본어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① さようなら。 · sayounara\n사요나라 | 안녕히 가세요\nGoodbye.\n\n② また明日。 · mata ashita\n마타 아시타 | 내일 봐요\nSee you tomorrow.\n\n③ また会いましょう。 · mata aimashou\n마타 아이마쇼 | 또 만나요\nLet us meet again."
   }
 }
