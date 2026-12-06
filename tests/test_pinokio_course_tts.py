@@ -9,6 +9,8 @@ def test_script_variants_and_punctuation_preserve_spoken_phrase():
     assert speech_matches('はじめまして', '始めまして。')
     assert speech_matches('よろしくお願いします', '宜しくお願いします。')
     assert speech_matches('I am Chris.', 'I am Chris')
+    assert speech_matches('谢谢你的帮助。', '謝謝你的幫助。')
+    assert not speech_matches('谢谢你的帮助。', '謝謝她的幫助。')
 
 
 def test_changed_words_never_pass_by_fuzzy_similarity():

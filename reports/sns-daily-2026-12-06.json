@@ -10,7 +10,7 @@
       "lesson_number": 5,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "BLOCKED_LOCAL_RESOURCES",
         "language": "English",
         "repetitions": 3,
         "texts": [
@@ -31,7 +31,7 @@
       "lesson_number": 6,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "BLOCKED_LOCAL_RESOURCES",
         "language": "Japanese",
         "repetitions": 3,
         "texts": [
@@ -52,7 +52,7 @@
       "lesson_number": 4,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "BLOCKED_LOCAL_RESOURCES",
         "language": "Chinese",
         "repetitions": 3,
         "texts": [
@@ -73,7 +73,7 @@
       "lesson_number": 5,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "BLOCKED_LOCAL_RESOURCES",
         "language": "Korean",
         "repetitions": 3,
         "texts": [
@@ -232,5 +232,17 @@
       "time_kst": "22:35"
     }
   ],
-  "publication_attempted": false
+  "publication_attempted": false,
+  "audio_status": "BLOCKED_LOCAL_RESOURCES",
+  "float32_failure": "DefaultCPUAllocator: not enough memory; failed allocation1244659712 bytes",
+  "bfloat16_retry": "Model loaded but no completed WAV after more than5 minutes; bounded retry stopped; no shared user app was stopped",
+  "native_publication_attempted": false,
+  "static_preview_run": 47590213468,
+  "static_preview_status": "SUCCESS",
+  "verified_threads": [
+    "english_sos1",
+    "japanese_sos1",
+    "chinese_sos1",
+    "seoul_jisoo1"
+  ]
 }
