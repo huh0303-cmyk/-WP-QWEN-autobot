@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-05T16:37:13.807567+09:00",
-  "audit_run_id": "47494893289",
+  "recorded_at_kst": "2026-12-06T16:24:03.918914+09:00",
+  "audit_run_id": "47622620708",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -129,8 +129,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일2회",
-      "last_published_at_kst": "2026-12-05T11:38:24.643581+09:00",
-      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgjOY8MIdaw",
+      "last_published_at_kst": "2026-12-05T20:51:15.213853+09:00",
+      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgkNqFtlRBj",
       "receipt_status": "PUBLISHED"
     },
     {
