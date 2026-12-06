@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-06T20:58:05.562314+00:00",
+  "updated_at": "2026-12-06T20:58:07.219150+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -615,11 +615,11 @@
       "channel_key": "ja",
       "channel_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
       "display_name": "Japanese_SOS",
-      "checked_at": "2026-12-06T08:15:20.234279+00:00",
+      "checked_at": "2026-12-06T20:58:06.931838+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47626809842",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47700802750",
       "handle": "@japanese_sos"
     },
     "shopping": {
