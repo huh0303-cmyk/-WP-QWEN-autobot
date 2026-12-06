@@ -43,6 +43,13 @@
       "image_title": "감사",
       "image_subtitle": "",
       "model": "reviewed-lesson-004-2026-12-05"
+    },
+    "chinese_sos1": {
+      "card_text": "① 谢谢。 · xièxie\n시에시에 | 고마워요\nThank you.\n\n② 非常感谢。 · fēicháng gǎnxiè\n페이창 간시에 | 정말 감사합니다\nThank you very much.\n\n③ 谢谢你的帮助。 · xièxie nǐ de bāngzhù\n시에시에 니 더 방주 | 도와줘서 고마워요\nThank you for your help.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-004-2026-12-06"
     }
   },
   "5": {
@@ -52,6 +59,29 @@
       "image_title": "사과",
       "image_subtitle": "",
       "model": "reviewed-lesson-005-2026-12-05"
+    },
+    "english_sos1": {
+      "card_text": "① I am sorry. · ai am sor-ee\n아이 앰 쏘리 | 미안합니다\nI am sorry.\n\n② Excuse me. · ik-skyooz mee\n익스큐즈 미 | 실례합니다\nExcuse me.\n\n③ I am sorry for being late. · ai am sor-ee fer bee-ing layt\n아이 앰 쏘리 포 비잉 레이트 | 늦어서 미안합니다\nI apologize for arriving late.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-005-2026-12-06"
+    },
+    "korean_sos1": {
+      "card_text": "① 죄송합니다. · joesonghamnida\n죄송함니다 | 공손하게 사과하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 잘못을 사과하는 말\nI am sorry.\n\n③ 늦어서 죄송합니다. · neujeoseo joesonghamnida\n느저서 죄송함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-005-2026-12-06"
+    }
+  },
+  "6": {
+    "japanese_sos1": {
+      "card_text": "① さようなら。 · sayounara\n사요나라 | 안녕히 가세요\nGoodbye.\n\n② また明日。 · mata ashita\n마타 아시타 | 내일 봐요\nSee you tomorrow.\n\n③ また会いましょう。 · mata aimashou\n마타 아이마쇼 | 또 만나요\nLet us meet again.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-006-2026-12-06"
     }
   }
 }

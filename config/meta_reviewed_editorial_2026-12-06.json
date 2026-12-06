@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-06",
+  "posts": {
+    "2026-12-06:instagram:seoul_jisoo1:1": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "헤드폰은 사진만 보고 크기를 가늠하지 마.\n이어패드 치수랑 보관 방식도 같이 확인해 봐.\n주로 집에서 써, 밖에서 써?\n#쇼핑체크 #서울지수",
+      "card_text": "1. 이어패드 치수 살펴보기\n제품 안내의 안쪽 공간 크기를 확인해.\n\n2. 조절 범위 확인\n헤드밴드 조절 방식과 제품 치수를 비교해.\n\n3. 보관 공간 확인\n접히는 방식과 케이스 크기도 살펴봐.",
+      "image_title": "헤드폰 크기 확인",
+      "image_subtitle": ""
+    },
+    "2026-12-06:instagram:seoul_jisoo1:2": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "옷걸이는 옷의 어깨 폭에 맞춰 골라 봐.\n옷장 봉이랑 고리 크기도 함께 확인해.\n어떤 옷을 가장 많이 걸어 둬?\n#쇼핑체크 #서울지수",
+      "card_text": "1. 옷 어깨 폭 확인\n자주 거는 옷의 폭과 옷걸이 폭을 비교해.\n\n2. 고리와 봉 크기 확인\n옷장 봉에 걸 수 있는 규격인지 확인해.\n\n3. 필요한 보관 간격 확인\n옷의 두께와 옷장 안 공간을 함께 살펴봐.",
+      "image_title": "옷걸이 폭 확인",
+      "image_subtitle": ""
+    },
+    "2026-12-06:threads:seoul_jisoo1:1": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "헤드폰은 사진만 보고 크기를 가늠하지 마.\n이어패드 치수랑 보관 방식도 같이 확인해 봐.\n주로 집에서 써, 밖에서 써?",
+      "card_text": "1. 이어패드 치수 살펴보기\n제품 안내의 안쪽 공간 크기를 확인해.\n\n2. 조절 범위 확인\n헤드밴드 조절 방식과 제품 치수를 비교해.\n\n3. 보관 공간 확인\n접히는 방식과 케이스 크기도 살펴봐.",
+      "image_title": "헤드폰 크기 확인",
+      "image_subtitle": ""
+    },
+    "2026-12-06:threads:seoul_jisoo1:2": {
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true,
+      "caption": "옷걸이는 옷의 어깨 폭에 맞춰 골라 봐.\n옷장 봉이랑 고리 크기도 함께 확인해.\n어떤 옷을 가장 많이 걸어 둬?",
+      "card_text": "1. 옷 어깨 폭 확인\n자주 거는 옷의 폭과 옷걸이 폭을 비교해.\n\n2. 고리와 봉 크기 확인\n옷장 봉에 걸 수 있는 규격인지 확인해.\n\n3. 필요한 보관 간격 확인\n옷의 두께와 옷장 안 공간을 함께 살펴봐.",
+      "image_title": "옷걸이 폭 확인",
+      "image_subtitle": ""
+    }
+  }
+}

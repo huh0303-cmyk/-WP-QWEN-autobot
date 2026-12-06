@@ -16,6 +16,13 @@ def receipts():
         path = ROOT / 'data' / name
         if path.exists():
             rows.extend(json.loads(path.read_text(encoding='utf-8')).values())
+    native = ROOT / 'data/sns_native_publication_receipts.json'
+    if native.exists():
+        for row in json.loads(native.read_text(encoding='utf-8')).values():
+            if (row.get('status') == 'PUBLISHED' and row.get('platform') == 'tiktok'
+                    and row.get('brand_id') == 7080348 and row.get('target_handle') == 'seoultopik'
+                    and str(row.get('public_url', '')).startswith('https://www.tiktok.com/@seoultopik/video/')):
+                rows.append(dict(row, account_key='korean_sos1'))
     return rows
 
 
