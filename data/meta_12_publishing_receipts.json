@@ -413,7 +413,7 @@
     "published_at_kst": "2026-12-05T20:51:15.213853+09:00"
   },
   "2026-12-06:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -426,10 +426,13 @@
     "tts": null,
     "lesson_number": null,
     "caption": "헤드폰은 사진만 보고 크기를 가늠하지 마.\n이어패드 치수랑 보관 방식도 같이 확인해 봐.\n주로 집에서 써, 밖에서 써?",
-    "card_text": "1. 이어패드 치수 살펴보기\n제품 안내의 안쪽 공간 크기를 확인해.\n\n2. 조절 범위 확인\n헤드밴드 조절 방식과 제품 치수를 비교해.\n\n3. 보관 공간 확인\n접히는 방식과 케이스 크기도 살펴봐."
+    "card_text": "1. 이어패드 치수 살펴보기\n제품 안내의 안쪽 공간 크기를 확인해.\n\n2. 조절 범위 확인\n헤드밴드 조절 방식과 제품 치수를 비교해.\n\n3. 보관 공간 확인\n접히는 방식과 케이스 크기도 살펴봐.",
+    "id": "18123405797041412",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgmYxL2FiaY",
+    "published_at_kst": "2026-12-06T17:06:46.333635+09:00"
   },
   "2026-12-06:threads:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -452,10 +455,13 @@
     },
     "lesson_number": 4,
     "caption": "📚 오늘의 중국어 초급 · 4강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 谢谢。 · xièxie\n시에시에 | 고마워요\nThank you.\n\n② 非常感谢。 · fēicháng gǎnxiè\n페이창 간시에 | 정말 감사합니다\nThank you very much.\n\n③ 谢谢你的帮助。 · xièxie nǐ de bāngzhù\n시에시에 니 더 방주 | 도와줘서 고마워요\nThank you for your help."
+    "card_text": "① 谢谢。 · xièxie\n시에시에 | 고마워요\nThank you.\n\n② 非常感谢。 · fēicháng gǎnxiè\n페이창 간시에 | 정말 감사합니다\nThank you very much.\n\n③ 谢谢你的帮助。 · xièxie nǐ de bāngzhù\n시에시에 니 더 방주 | 도와줘서 고마워요\nThank you for your help.",
+    "id": "18043184180702419",
+    "public_url": "https://www.threads.com/@chinese.sos1/post/DgmYydElp2g",
+    "published_at_kst": "2026-12-06T17:06:46.333635+09:00"
   },
   "2026-12-06:threads:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "english_sos1",
     "expected_handle": "english_sos1",
@@ -478,10 +484,13 @@
     },
     "lesson_number": 5,
     "caption": "📚 오늘의 영어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① I am sorry. · ai am sor-ee\n아이 앰 쏘리 | 미안합니다\nI am sorry.\n\n② Excuse me. · ik-skyooz mee\n익스큐즈 미 | 실례합니다\nExcuse me.\n\n③ I am sorry for being late. · ai am sor-ee fer bee-ing layt\n아이 앰 쏘리 포 비잉 레이트 | 늦어서 미안합니다\nI apologize for arriving late."
+    "card_text": "① I am sorry. · ai am sor-ee\n아이 앰 쏘리 | 미안합니다\nI am sorry.\n\n② Excuse me. · ik-skyooz mee\n익스큐즈 미 | 실례합니다\nExcuse me.\n\n③ I am sorry for being late. · ai am sor-ee fer bee-ing layt\n아이 앰 쏘리 포 비잉 레이트 | 늦어서 미안합니다\nI apologize for arriving late.",
+    "id": "17957363973276961",
+    "public_url": "https://www.threads.com/@english_sos1/post/DgmYzynlpbt",
+    "published_at_kst": "2026-12-06T17:06:46.333635+09:00"
   },
   "2026-12-06:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
@@ -504,6 +513,9 @@
     },
     "lesson_number": 6,
     "caption": "📚 오늘의 일본어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① さようなら。 · sayounara\n사요나라 | 안녕히 가세요\nGoodbye.\n\n② また明日。 · mata ashita\n마타 아시타 | 내일 봐요\nSee you tomorrow.\n\n③ また会いましょう。 · mata aimashou\n마타 아이마쇼 | 또 만나요\nLet us meet again."
+    "card_text": "① さようなら。 · sayounara\n사요나라 | 안녕히 가세요\nGoodbye.\n\n② また明日。 · mata ashita\n마타 아시타 | 내일 봐요\nSee you tomorrow.\n\n③ また会いましょう。 · mata aimashou\n마타 아이마쇼 | 또 만나요\nLet us meet again.",
+    "id": "18044362289837925",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgmY1IZFvME",
+    "published_at_kst": "2026-12-06T17:06:46.333635+09:00"
   }
 }
