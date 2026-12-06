@@ -1,0 +1,41 @@
+name: AdSense low-value content audit (read-only)
+# 공개 WordPress REST만 읽는다. 시크릿·발행 권한 없음. 글을 바꾸지 않는다.
+# 결과는 아티팩트(adsense-value-audit)로 받는다. CSV의 recommended_action은 후보일 뿐이며
+# 비공개·삭제·병합은 총장 확인 후에만 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "공백으로 구분한 도메인. 비우면 전체"
+        required: false
+        default: "koreainsurance365.com korea365.org oliveyoungkorea.com koreanews365.com"
+  pull_request:
+    paths:
+      - scripts/wordpress/adsense_value_audit.py
+      - .github/workflows/adsense-value-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Audit
+        env:
+          SITES: ${{ github.event.inputs.sites }}
+        run: |
+          if [ -n "$SITES" ]; then
+            python scripts/wordpress/adsense_value_audit.py --sites $SITES
+          else
+            python scripts/wordpress/adsense_value_audit.py --all
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adsense-value-audit
+          path: reports/adsense-value-audit/
+          retention-days: 30

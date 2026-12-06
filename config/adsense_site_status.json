@@ -88,8 +88,8 @@
       "ads_txt_status": "authorized"
     },
     "sis-korea.com": {
-      "approval_status": "getting_ready",
-      "label": "준비 중",
+      "approval_status": "removed",
+      "label": "삭제됨(총장 결정 2026-12-06)",
       "ads_txt_status": "authorized"
     },
     "studyinkorea365.com": {
@@ -104,8 +104,8 @@
       "ads_txt_status": "authorized"
     },
     "ki-korea.com": {
-      "approval_status": "getting_ready",
-      "label": "준비 중",
+      "approval_status": "removed",
+      "label": "삭제됨(총장 결정 2026-12-06)",
       "ads_txt_status": "authorized"
     },
     "ksa-korea.org": {

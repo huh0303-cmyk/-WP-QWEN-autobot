@@ -115,3 +115,7 @@ Do not say “complete” if external verification is missing.
 ## GitHub durability duty
 
 Every material finding, decision, correction, ID mapping, code/config change, failure, verification result and unresolved next action must be written to GitHub during the same work session. Chat-only state is not authoritative. Before asking the Chairman to repeat prior information, read the latest GitHub canonical records first.
+
+## 워드프레스 애드센스 복구 — 기술실장(안티그래비티) 작업 (2026-12-06)
+- 지시서: `docs/wordpress/ORDER_ANTIGRAVITY_TECH_20261206.md`, 분담: `docs/wordpress/COLLABORATION_AG_ASIDE.md`, 현황: `docs/wordpress/adsense/STATUS_20261206.md`.
+- 브랜치 `ag/<주제>` → 초안 PR. main 직접 푸시·병합 금지(병합은 총장 확인 후). 라이브 설정·글 삭제/비공개는 제안까지만.
