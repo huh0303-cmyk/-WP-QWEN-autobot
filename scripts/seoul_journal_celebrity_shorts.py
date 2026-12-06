@@ -48,7 +48,7 @@ BLOCK_WORDS = (
     "열애", "결별", "이혼", "파경", "불륜", "루머", "지라시", "의혹", "폭로", "사생활", "논란", "해명",
     "학폭", "마약", "음주", "도박", "사망", "별세", "숨져", "숨진", "부고", "빈소", "극단", "자살",
     "투병", "성폭", "성추행", "성범죄", "고소", "피소", "혐의", "구속", "기소", "수사", "재판", "소송",
-    "갑질", "탈세", "병역", "사과문", "저격", "악플", "임신", "출산", "건강 이상", "응급",
+    "갑질", "탈세", "병역", "사과문", "사과", "성희롱", "저격", "악플", "임신", "출산", "건강 이상", "응급",
     "취소", "연기돼", "하차", "중단", "탈퇴", "해체", "계약 해지", "분쟁", "법적", "전속계약", "피해",
 )
 # 공식 활동·성과 중심 소식을 우선
@@ -62,6 +62,7 @@ ENTERTAINMENT_DESC = re.compile(
     r"singer|actor|actress|boy band|girl group|band|rapper|entertainer|comedian|idol|musician|television personality",
     re.I,
 )
+GROUP_DESC = re.compile(r"그룹|밴드|듀오|boy band|girl group|band|duo|musical group", re.I)
 ALLOWED_LICENSE = re.compile(r"^(cc[- ]by(-sa)?[- ]?[0-9. ]*|cc0|public domain|pd\b.*|kogl type 1)", re.I)
 
 session = requests.Session()
@@ -174,7 +175,7 @@ def wikidata_entertainer(name):
             continue
         if not ENTERTAINMENT_DESC.search(hit.get("description", "")):
             continue
-        ent = wiki_get(WIKIDATA, {"action": "wbgetentities", "ids": hit["id"], "props": "claims|labels",
+        ent = wiki_get(WIKIDATA, {"action": "wbgetentities", "ids": hit["id"], "props": "claims|labels|aliases",
                                   "languages": "ko|en", "format": "json"})["entities"][hit["id"]]
         claims = ent.get("claims", {})
         def first(prop):
@@ -184,7 +185,9 @@ def wikidata_entertainer(name):
                 return None
         return {"ko": name, "qid": hit["id"], "description": hit.get("description", ""),
                 "en": ent.get("labels", {}).get("en", {}).get("value", ""),
-                "commons_category": first("P373"), "p18": first("P18")}
+                "commons_category": first("P373"), "p18": first("P18"),
+                "aliases": sorted({a["value"] for lang in ("ko", "en") for a in ent.get("aliases", {}).get(lang, [])}
+                                  | {v["value"] for v in ent.get("labels", {}).values()})}
     return None
 
 
@@ -208,13 +211,70 @@ def category_files(category, depth=1):
     return titles
 
 
+def commons_depicts(titles):
+    """file title -> set of Wikidata QIDs in its 'depicts' (P180) structured data, or None if absent."""
+    out = {}
+    for i in range(0, len(titles), 50):
+        chunk = titles[i:i + 50]
+        pages = wiki_get(COMMONS, {"action": "query", "titles": "|".join(chunk), "format": "json"}).get("query", {}).get("pages", {})
+        mids = {"M" + str(pg["pageid"]): pg["title"] for pg in pages.values() if pg.get("pageid")}
+        if not mids:
+            continue
+        ents = wiki_get(COMMONS, {"action": "wbgetentities", "ids": "|".join(mids), "props": "claims", "format": "json"}).get("entities", {})
+        for mid, ent in ents.items():
+            stmts = (ent.get("statements") or ent.get("claims") or {}) if isinstance(ent, dict) else {}
+            vals = set()
+            for st in stmts.get("P180", []) if isinstance(stmts, dict) else []:
+                try:
+                    vals.add(st["mainsnak"]["datavalue"]["value"]["id"])
+                except Exception:
+                    pass
+            out[mids.get(mid, "")] = vals or None
+    return out
+
+
 def fetch_licensed_photos(person):
     titles = []
     if person.get("p18"):
         titles.append("File:" + person["p18"])
     if person.get("commons_category"):
         titles += category_files(person["commons_category"])
-    titles = list(dict.fromkeys(titles))[:50]
+    titles = list(dict.fromkeys(titles))
+    # 개인(배우·가수)은 본인 단독 사진만 쓴다. 출연진 단체 사진을 쓰면 화면이 다른 사람을
+    # 비추면서 그 사람을 주인공처럼 보이게 만든다(오인·초상 문제).
+    # 1순위: Commons 구조화 데이터 depicts(P180)가 본인 한 명뿐인 파일
+    # 2순위: depicts가 없으면 파일명에 본인 이름/별칭이 있고 단체 표시가 없는 파일
+    is_group = bool(GROUP_DESC.search(person.get("description", "")))
+    titles = [t for t in titles if not any(w in t for w in BLOCK_WORDS)]
+    if not is_group:
+        p18 = "File:" + person["p18"] if person.get("p18") else ""
+        keys = set()
+        for alias in person.get("aliases", []) + [person.get("en", ""), person.get("commons_category", "") or ""]:
+            latin = re.sub(r"[^a-z]", "", alias.casefold())
+            if len(latin) >= 4:
+                keys.add(latin)
+            hangul = re.sub(r"[^가-힣]", "", alias)
+            if len(hangul) >= 2:
+                keys.add(hangul)
+        depicts = commons_depicts(titles)
+        kept = []
+        for t in titles:
+            d = depicts.get(t)
+            if t == p18 or d == {person["qid"]}:
+                kept.append(t)
+            elif d is None:
+                norm = re.sub(r"[^a-z가-힣]", "", t.casefold())
+                if any(k in norm for k in keys) and not re.search(r"cast|members|press conference|with |and |&|, |·", t, re.I):
+                    kept.append(t)
+        titles = kept
+    # 같은 행사 연속 컷(…01.jpg, …02.jpg)은 2장까지만: 같은 장면 반복 방지
+    per_event, varied = {}, []
+    for t in titles:
+        event = re.sub(r"[\s_\-(]*\d{1,3}\)?\.(jpe?g|png)$", "", t, flags=re.I).casefold()
+        per_event[event] = per_event.get(event, 0) + 1
+        if per_event[event] <= 2:
+            varied.append(t)
+    titles = varied[:50]
     photos, sources, hashes = [], [], set()
     for i in range(0, len(titles), 20):
         data = wiki_get(COMMONS, {"action": "query", "titles": "|".join(titles[i:i + 20]), "prop": "imageinfo",
