@@ -27,11 +27,11 @@
       "channel_key": "starbucks",
       "channel_id": "UC_e-sbLkVgwJNYEeobolNog",
       "display_name": "CAFE_STARBUCKSVIBES",
-      "checked_at": "2026-12-05T15:57:16.901096+00:00",
+      "checked_at": "2026-12-06T00:36:02.153132+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47539123976",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47588586734",
       "handle": "@Starbucksvibes"
     },
     "mbb": {
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-06T00:36:00.476278+00:00",
+  "updated_at": "2026-12-06T00:36:02.770731+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
