@@ -1,0 +1,38 @@
+name: Celeb CC honeytem scout (CC BY source only, no publishing)
+
+# 연예인 꿀템 쇼츠: 재사용 허용(CC BY) 영상만 조회수순으로 찾고 원본 클립을 아티팩트로 저장.
+# 발행·업로드 없음. 스크립트: scripts/celeb_cc_honeytem_scout.py
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/celeb-cc-honeytem-sample]
+    paths:
+      - scripts/celeb_cc_honeytem_scout.py
+      - .github/workflows/celeb-cc-honeytem-scout.yml
+
+permissions:
+  contents: read
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests yt-dlp
+      - name: Search CC BY videos and download top usable source
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python scripts/celeb_cc_honeytem_scout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: celeb-cc-honeytem-${{ github.run_id }}
+          path: artifacts/celeb-cc-honeytem/
+          if-no-files-found: warn
+          retention-days: 7
