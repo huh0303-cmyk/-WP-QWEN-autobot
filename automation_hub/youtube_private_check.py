@@ -122,7 +122,9 @@ class StatusStore:
     def write(self, section, key, row):
         if not self.token:
             raise CheckFailure("dashboard_write_token_missing")
-        for _ in range(3):
+        for attempt in range(6):
+            if attempt:
+                time.sleep(2 * attempt)
             state, sha = self.read()
             state.setdefault(section, {})[key] = row
             state["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -133,7 +135,7 @@ class StatusStore:
             response = requests.put(self.url, headers=self.headers(), json=body, timeout=30)
             if response.status_code in {200, 201}:
                 return
-            if response.status_code not in {409, 422}:
+            if response.status_code in {401, 403, 404}:
                 break
         raise CheckFailure("dashboard_write_failed")
 

@@ -159,7 +159,7 @@ def youtube_service():
     from googleapiclient.discovery import build
     token=os.getenv('YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1','')
     pair=[os.getenv('YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1',''),os.getenv('YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1','')]
-    if any(pair) and not all(pair): raise RuntimeError('Incomplete shopping OAuth client pair')
+    if any(pair) and not all(pair): print('WARN: incomplete shopping OAuth client pair; falling back to default YouTube OAuth client', flush=True); pair=['','']
     if not all(pair): pair=[os.getenv('YOUTUBE_OAUTH_CLIENT_ID',''),os.getenv('YOUTUBE_OAUTH_CLIENT_SECRET','')]
     if not token or not all(pair): raise RuntimeError('YouTube OAuth environment variables unavailable; refusing upload')
     creds=Credentials(token=None,refresh_token=token,token_uri='https://oauth2.googleapis.com/token',client_id=pair[0],client_secret=pair[1],scopes=None)
