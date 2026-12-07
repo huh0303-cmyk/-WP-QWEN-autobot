@@ -110,5 +110,13 @@
     "image_subtitle": "",
     "model": "reviewed-lesson-005-2026-12-06",
     "lesson_number": 5
+  },
+  "2026-12-07:chinese_sos1": {
+    "caption": "오늘은 사과에 대해 배워볼까? 🍎 넌 어떤 사과 좋아해? 한번 말해봐!",
+    "card_text": "① 苹果 · píngguǒ\n핑궈 | 사과\nApple\n\n② 这个苹果。 · zhège píngguǒ\n저거 핑궈 | 이 사과\nThis apple.\n\n③ 我想吃一个苹果。 · wǒ xiǎng chī yīgè píngguǒ\n워 시앙 츠 이거 핑궈 | 사과 하나 먹고 싶어\nI want to eat an apple.",
+    "image_title": "Korean Lesson 5",
+    "image_subtitle": "Learning about apples in Korean.",
+    "model": "gemini-2.5-flash-lite",
+    "lesson_number": 5
   }
 }
