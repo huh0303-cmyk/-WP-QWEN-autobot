@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-07T09:00:18.385581+00:00",
+  "updated_at": "2026-12-07T09:00:20.335175+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -626,11 +626,11 @@
       "channel_key": "shopping",
       "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
       "display_name": "Seoul_Jisoo1",
-      "checked_at": "2026-12-06T20:58:08.518127+00:00",
+      "checked_at": "2026-12-07T09:00:19.973129+00:00",
       "stage": "oauth",
       "status": "blocked",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47700802750",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47785420639",
       "handle": "@rosiespicks",
       "error_code": "invalid_client"
     },
