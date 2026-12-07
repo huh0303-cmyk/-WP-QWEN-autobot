@@ -119,3 +119,12 @@ The new implementation is on branch `codex/meta-12-destination-publisher-2026112
 Current readiness: English SOS Instagram has a public test URL; Korean SOS Instagram identity was verified by read-only preflight, but write permission and its public test remain unverified. Other ten destinations remain pending. Do not enable the schedule until every row passes. The Korean token is stored in the GitHub environment secret; its exposed screenshot history means rotation is recommended. Japanese SOS ID remains unresolved; use only the authenticated `/me` response, never the disputed prior ID. Chinese SOS Instagram app connection and Threads per-account authorization remain to be completed.
 
 The branch includes three manual workflows: all-account read-only identity preflight, one selected destination test publish with deduplication/reservation, and a scheduled publisher gated by readiness. Seoul Journal publication requires a reviewed, source-backed queue item. Merge of the branch makes the workflows available in Actions but does not activate scheduled publication while the two repository variables remain false.
+
+## 2026-12-07 11:59 KST — 전 계정 토큰 무효 확인 (런던프로젝트클로드, 읽기 전용 점검)
+
+- 실패: `instagram-three-daily-health.yml` 2026-12-04부터 매일 실패 (최근 run 47737084062).
+- 원인은 코드 아님. Meta가 모든 Instagram/Threads 토큰을 거부(HTTP 401, OAuthException code 190).
+  `ceo-sns-probe` 메시지: "session has been invalidated because the user changed their password or Facebook has changed the session for security reasons".
+- `meta-12-auth-preflight` run 47589574631: english/japanese/korean/seoul_jisoo1/seoul_journal1 모두 instagram_login·facebook_login 두 경로 다 190. 레거시 토큰(IG_ACCESS_TOKEN, *_PICK1, *_SEOUL_TOPIK 등)도 190. chinese_sos1은 자격증명 없음.
+- 자동 갱신(refresh_access_token)은 이미 무효인 토큰에 작동하지 않음 → 소유자 재로그인·토큰 재발급만이 해결책. 발행 시도 0건, 시크릿 변경 0건.
+- 다음 조치: 위 "Step-by-step" 절차로 6개 계정 토큰 재발급 → META-SOCIAL 환경 시크릿 교체 → 헬스 워크플로 workflow_dispatch(renew=true) 재실행.
