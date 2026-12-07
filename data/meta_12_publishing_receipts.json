@@ -647,7 +647,7 @@
     "published_at_kst": "2026-12-07T22:19:34.577674+09:00"
   },
   "2026-12-07:threads:seoul_jisoo1:2": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -660,6 +660,9 @@
     "tts": null,
     "lesson_number": null,
     "caption": "접이식 우산은 접은 길이도 확인해 봐.\n가방 안에 넣을 자리부터 재 보면 편해.\n우산을 어디에 넣어 다녀?",
-    "card_text": "1. 접은 길이 확인\n가방 안의 실제 공간과 비교해.\n\n2. 손잡이 크기 확인\n손잡이 모양과 수납 위치를 살펴봐.\n\n3. 보관 안내 확인\n젖었을 때 건조와 보관 방법도 읽어 봐."
+    "card_text": "1. 접은 길이 확인\n가방 안의 실제 공간과 비교해.\n\n2. 손잡이 크기 확인\n손잡이 모양과 수납 위치를 살펴봐.\n\n3. 보관 안내 확인\n젖었을 때 건조와 보관 방법도 읽어 봐.",
+    "id": "18048315920830182",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgpjYOzES9S",
+    "published_at_kst": "2026-12-07T22:37:31.311983+09:00"
   }
 }
