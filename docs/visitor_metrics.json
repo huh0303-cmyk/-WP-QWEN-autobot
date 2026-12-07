@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 07:22:35",
+  "generated_at": "2026-12-07 12:15:33",
   "reference_date": "2026-12-06",
   "source": "verified previous-day site counters; stale platform snapshots are excluded",
   "sites": {
@@ -8,11 +8,11 @@
       "yesterday_delta": -455,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 32877,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 33734,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.733624+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:36.105001+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -121,11 +121,11 @@
       "yesterday_delta": -54,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 17677,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 17966,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.710157+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:36.978349+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -234,11 +234,11 @@
       "yesterday_delta": -1350,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 29727,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 30027,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.712497+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:35.981009+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -347,11 +347,11 @@
       "yesterday_delta": -1357,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 26559,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 26865,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.730650+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:36.033654+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -460,11 +460,11 @@
       "yesterday_delta": -36,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 31208,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 31540,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.783131+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:36.064044+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -573,11 +573,11 @@
       "yesterday_delta": -14,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 16527,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 16662,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.692161+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:36.920534+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -686,11 +686,11 @@
       "yesterday_delta": -17,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 20972,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 21130,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.704239+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:37.018976+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -799,11 +799,11 @@
       "yesterday_delta": -6,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 14409,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 14538,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:46.764705+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:37.206386+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -912,11 +912,11 @@
       "yesterday_delta": -374,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 25744,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 25945,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:48.339815+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:39.148321+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1025,11 +1025,11 @@
       "yesterday_delta": -67,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 24080,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 24277,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:48.333229+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:39.229372+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1138,11 +1138,11 @@
       "yesterday_delta": 219,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 24033,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 24511,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:49.222715+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:38.330346+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1247,11 +1247,11 @@
       "yesterday_delta": -56,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 26934,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 27064,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:50.153357+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:38.405950+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1356,11 +1356,11 @@
       "yesterday_delta": -8,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 22497,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 22733,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:49.138908+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:38.751095+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1465,11 +1465,11 @@
       "yesterday_delta": 34,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 14750,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 14993,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:49.021986+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:40.017518+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1574,11 +1574,11 @@
       "yesterday_delta": 11,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 32198,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 32361,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:49.136630+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:39.236641+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1683,11 +1683,11 @@
       "yesterday_delta": 12,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 15745,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 15844,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:51.405427+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:40.884093+09:00",
       "daily_history": [
         {
           "date": "2026-11-30",
@@ -1716,11 +1716,11 @@
       "yesterday_delta": -342,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 22332,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 22676,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:51.775495+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:39.774941+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1825,11 +1825,11 @@
       "yesterday_delta": 23,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 14974,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 15116,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:50.711023+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:40.906130+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -1934,11 +1934,11 @@
       "yesterday_delta": 136,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 20101,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 20232,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:50.741495+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:41.476613+09:00",
       "daily_history": [
         {
           "date": "2026-12-06",
@@ -1951,11 +1951,11 @@
       "yesterday_delta": -152,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 15859,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 15989,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:50.711772+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:42.228972+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -2060,11 +2060,11 @@
       "yesterday_delta": -58,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 29507,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 29758,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:50.903332+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:41.575566+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -2169,11 +2169,11 @@
       "yesterday_delta": 98,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 52568,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 52923,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:51.296006+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:41.438541+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
@@ -2278,11 +2278,11 @@
       "yesterday_delta": -148,
       "reference_date": "2026-12-06",
       "source": "verified site visitor counter",
-      "checked_at": "2026-12-07 07:22:35",
-      "total_visitors": 15372,
+      "checked_at": "2026-12-07 12:15:33",
+      "total_visitors": 15703,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-06T12:07:52.044040+09:00",
+      "total_visitors_checked_at": "2026-12-07T07:22:41.828252+09:00",
       "daily_history": [
         {
           "date": "2026-11-08",
