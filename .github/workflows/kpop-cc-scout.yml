@@ -1,0 +1,31 @@
+name: K-pop CC scout (search only, no download/publish)
+
+# 블랙핑크·GD·BTS 재사용 허용(CC) 영상 후보 조회수순 검색. 발행·다운로드 없음.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/kpop-cc-scout]
+    paths: [scripts/kpop_cc_scout.py, .github/workflows/kpop-cc-scout.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: python scripts/kpop_cc_scout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kpop-cc-${{ github.run_id }}
+          path: artifacts/kpop-cc/
+          retention-days: 14
