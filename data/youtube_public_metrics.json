@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-07T12:27:11.148500+09:00",
+  "checked_at_kst": "2026-12-08T07:35:37.109615+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2080,
+      "views": 2096,
       "videos": 40,
       "connected": true
     },
@@ -24,7 +24,7 @@
       "name": "CAFE_STARBUCKSVIBES",
       "handle": "Starbucksvibes",
       "subscribers": 4,
-      "views": 70,
+      "views": 69,
       "videos": 6,
       "connected": true
     },
@@ -41,7 +41,7 @@
       "handle": "kpop_studio7",
       "subscribers": 7,
       "views": 1088,
-      "videos": 13,
+      "videos": 14,
       "connected": true
     },
     "UCtNLZO07Oh3UnXPI2CjOgNg": {
@@ -88,31 +88,31 @@
       "name": "서울국제대학-TOPIK센터",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 418486,
-      "videos": 1372,
+      "views": 418598,
+      "videos": 1374,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English_SOS1",
       "handle": "english_sos1",
       "subscribers": 60,
-      "views": 39395,
-      "videos": 102,
+      "views": 39553,
+      "videos": 104,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_SOS",
       "handle": "seoul_japanese1",
-      "subscribers": 45,
-      "views": 27123,
-      "videos": 146,
+      "subscribers": 46,
+      "views": 27137,
+      "videos": 148,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "Chinese_SOS",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 20,
-      "views": 3175,
+      "views": 3177,
       "videos": 25,
       "connected": true
     },
@@ -120,7 +120,7 @@
       "name": "Portuguese_SOS",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1411,
+      "views": 1412,
       "videos": 26,
       "connected": true
     },
@@ -136,8 +136,8 @@
       "name": "Health Clinic USA",
       "handle": "health_clinic_USA",
       "subscribers": 3,
-      "views": 45,
-      "videos": 33,
+      "views": 48,
+      "videos": 34,
       "connected": true
     },
     "UCAizx0tPkRSol8sIhanN_QQ": {
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 136,
+      "views": 146,
       "videos": 24,
       "connected": true
     },
@@ -168,7 +168,7 @@
       "name": "German_SOS",
       "handle": "SIS_GermanSurvival",
       "subscribers": 8,
-      "views": 1248,
+      "views": 1249,
       "videos": 22,
       "connected": true
     },
@@ -176,7 +176,7 @@
       "name": "Spanish_SOS",
       "handle": "SIS_SpanishSurvival",
       "subscribers": 1,
-      "views": 1282,
+      "views": 1287,
       "videos": 23,
       "connected": true
     },
@@ -184,7 +184,7 @@
       "name": "Italian_SOS",
       "handle": "SIS_ItalianSurvival",
       "subscribers": 3,
-      "views": 1221,
+      "views": 1223,
       "videos": 22,
       "connected": true
     }
