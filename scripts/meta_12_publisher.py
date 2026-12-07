@@ -264,7 +264,7 @@ def selected_slots(slots,state,now,operation,destinations=''):
             if row.get('status') in {'ATTEMPT_RESERVED','NEEDS_RECONCILIATION','SCHEDULED'}:
                 recent.append(now)
             elif row.get('status') == 'PUBLISHED':
-                stamp=row.get('published_at_kst',row.get('at_kst',''))
+                stamp=row.get('readback_observed_at_kst',row.get('published_at_kst',row.get('at_kst','')))
                 if stamp:
                     try:
                         parsed=datetime.fromisoformat(stamp)
@@ -364,7 +364,7 @@ def main():
                 time.sleep(5);result=api(f'{base}/{uid}/threads_publish',token,'POST',{'creation_id':cid});pid=str(result.get('id',''))
                 verified=api(f'{base}/{pid}?fields=id,permalink',token);url=str(verified.get('permalink',''))
             if not pid or str(verified.get('id',''))!=pid or not url.startswith('https://'):raise RuntimeError('Public permalink verification failed')
-            state[slot['slot_id']].update({'status':'PUBLISHED','id':pid,'public_url':url,'published_at_kst':now.isoformat()});print(f"PUBLISHED destination={slot['platform']}:{slot['expected_handle']} url={url}",flush=True)
+            state[slot['slot_id']].update({'status':'PUBLISHED','id':pid,'public_url':url,'published_at_kst':datetime.now(KST).isoformat()});print(f"PUBLISHED destination={slot['platform']}:{slot['expected_handle']} url={url}",flush=True)
         except Exception as e:
             state[slot['slot_id']].update({'status':'NEEDS_RECONCILIATION','error':str(e)[:120]});print(f"NEEDS_RECONCILIATION destination={slot['platform']}:{slot['expected_handle']} error={str(e)[:100]}",flush=True)
         STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');changed=True

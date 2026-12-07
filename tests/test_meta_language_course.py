@@ -27,6 +27,16 @@ def test_rejected_public_topic_does_not_advance_and_cannot_be_reused(tmp_path):
             c.lesson_post({'key':'english_sos1'},'instagram',{'date_kst':'2026-12-08'},generate)
 
 
+def test_actual_apple_generation_is_blocked_before_cache_or_publication(tmp_path):
+    config=tmp_path/'config.json';cache=tmp_path/'lessons.json'
+    config.write_text(json.dumps({'last_verified_lesson':{'chinese_sos1':4}}))
+    apple={'card_text':'苹果 · pingguo\n핑궈 | 사과\nApple\n\n这个苹果 · zhege pingguo\n쩌거 핑궈 | 이 사과\nThis apple\n\n我想吃一个苹果 · wo xiang chi yige pingguo\n워 시앙 츠 이거 핑궈 | 먹고 싶다\nI want an apple','model':'test'}
+    with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',cache),patch.object(c,'receipts',return_value=[]):
+        with pytest.raises(RuntimeError,match='fruit topic'):
+            c.lesson_post({'key':'chinese_sos1'},'threads',{'date_kst':'2026-12-08'},lambda *args:apple)
+    assert not cache.exists()
+
+
 def test_only_verified_exact_native_topik_receipt_advances_course(tmp_path):
     folder = tmp_path/'data'; folder.mkdir()
     base = {'status':'PUBLISHED','platform':'tiktok','brand_id':7080348,
