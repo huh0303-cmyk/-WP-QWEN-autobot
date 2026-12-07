@@ -1,50 +1,52 @@
 {
-  "checked_at": "2026-12-07 12:15:33",
+  "checked_at": "2026-12-08 07:22:17",
   "records": [
     {
       "domain": "k-health365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 543,
-      "visitor_delta": -363,
-      "total_visitors": 33902,
-      "today_live": 543,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 310,
+      "visitor_delta": -616,
+      "total_visitors": 34595,
+      "today_live": 310,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-04",
-      "indexed": 0,
-      "sitemap_indexed": 0,
-      "sitemap_submitted": 1037,
-      "unindexed": 1037,
-      "index_rate": 0.0,
-      "recent_index_increase": 0,
-      "total_posts": 397,
+      "position": 48,
+      "gsc_date": "2026-12-05",
+      "indexed": null,
+      "sitemap_indexed": null,
+      "sitemap_submitted": null,
+      "unindexed": null,
+      "index_rate": null,
+      "recent_index_increase": null,
+      "total_posts": 398,
       "gsc_property": "sc-domain:k-health365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 543,
-      "yesterday_visitors": 906,
-      "day_before_yesterday_visitors": 1361,
-      "yesterday_delta": -455
+      "status": "GSC \uc0c9\uc778 \ucee4\ubc84\ub9ac\uc9c0 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=15)",
+      "errors": [
+        "GSC \uc0c9\uc778 \ucee4\ubc84\ub9ac\uc9c0 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 310,
+      "yesterday_visitors": 926,
+      "day_before_yesterday_visitors": 906,
+      "yesterday_delta": 20
     },
     {
       "domain": "koreamedicaltour.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 203,
-      "visitor_delta": -134,
-      "total_visitors": 18088,
-      "today_live": 203,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 26,
+      "visitor_delta": -348,
+      "total_visitors": 18285,
+      "today_live": 26,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 81.7,
-      "gsc_date": "2026-12-04",
+      "position": 84,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 233,
@@ -55,41 +57,41 @@
       "gsc_property": "sc-domain:koreamedicaltour.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 203,
-      "yesterday_visitors": 337,
-      "day_before_yesterday_visitors": 391,
-      "yesterday_delta": -54
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 26,
+      "yesterday_visitors": 374,
+      "day_before_yesterday_visitors": 337,
+      "yesterday_delta": 37
     },
     {
       "domain": "koreainvest365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 110,
-      "visitor_delta": -439,
-      "total_visitors": 30082,
-      "today_live": 110,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 123,
+      "visitor_delta": -215,
+      "total_visitors": 30433,
+      "today_live": 123,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 315,
       "unindexed": 315,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 154,
+      "total_posts": 155,
       "gsc_property": "sc-domain:koreainvest365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 110,
-      "yesterday_visitors": 549,
-      "day_before_yesterday_visitors": 1899,
-      "yesterday_delta": -1350
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 123,
+      "yesterday_visitors": 338,
+      "day_before_yesterday_visitors": 549,
+      "yesterday_delta": -211
     },
     {
       "domain": "ki-korea.com",
@@ -120,52 +122,52 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ki-korea.com/",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreainsurance365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 226,
-      "visitor_delta": -81,
-      "total_visitors": 26936,
-      "today_live": 226,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 133,
+      "visitor_delta": -250,
+      "total_visitors": 27225,
+      "today_live": 133,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 49,
+      "impressions": 19,
       "ctr": 0,
-      "position": 34.6,
-      "gsc_date": "2026-12-04",
+      "position": 24.8,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 68,
       "unindexed": 68,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 123,
+      "total_posts": 124,
       "gsc_property": "sc-domain:koreainsurance365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 226,
-      "yesterday_visitors": 307,
-      "day_before_yesterday_visitors": 1664,
-      "yesterday_delta": -1357
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 133,
+      "yesterday_visitors": 383,
+      "day_before_yesterday_visitors": 307,
+      "yesterday_delta": 76
     },
     {
       "domain": "kfinance365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 193,
-      "visitor_delta": -225,
-      "total_visitors": 31645,
-      "today_live": 193,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 65,
+      "visitor_delta": -215,
+      "total_visitors": 31797,
+      "today_live": 65,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 259,
@@ -176,86 +178,88 @@
       "gsc_property": "sc-domain:kfinance365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 193,
-      "yesterday_visitors": 418,
-      "day_before_yesterday_visitors": 454,
-      "yesterday_delta": -36
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 65,
+      "yesterday_visitors": 280,
+      "day_before_yesterday_visitors": 418,
+      "yesterday_delta": -138
     },
     {
       "domain": "koreataxnlaw.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 94,
-      "visitor_delta": -154,
-      "total_visitors": 16713,
-      "today_live": 94,
-      "gsc_clicks": 0,
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 73,
-      "gsc_date": "2026-12-04",
-      "indexed": 0,
-      "sitemap_indexed": 0,
-      "sitemap_submitted": 193,
-      "unindexed": 193,
-      "index_rate": 0.0,
-      "recent_index_increase": 0,
-      "total_posts": 91,
-      "gsc_property": "sc-domain:koreataxnlaw.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 94,
-      "yesterday_visitors": 248,
-      "day_before_yesterday_visitors": 262,
-      "yesterday_delta": -14
-    },
-    {
-      "domain": "koreacrypto365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 67,
-      "visitor_delta": -182,
-      "total_visitors": 21159,
-      "today_live": 67,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 66,
+      "visitor_delta": -1755,
+      "total_visitors": 18506,
+      "today_live": 66,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
+      "indexed": null,
+      "sitemap_indexed": null,
+      "sitemap_submitted": null,
+      "unindexed": null,
+      "index_rate": null,
+      "recent_index_increase": null,
+      "total_posts": 92,
+      "gsc_property": "sc-domain:koreataxnlaw.com",
+      "status": "GSC \uc0c9\uc778 \ucee4\ubc84\ub9ac\uc9c0 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=15)",
+      "errors": [
+        "GSC \uc0c9\uc778 \ucee4\ubc84\ub9ac\uc9c0 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=15)"
+      ],
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 66,
+      "yesterday_visitors": 1821,
+      "day_before_yesterday_visitors": 248,
+      "yesterday_delta": 1573
+    },
+    {
+      "domain": "koreacrypto365.com",
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 49,
+      "visitor_delta": -135,
+      "total_visitors": 21325,
+      "today_live": 49,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 124,
       "unindexed": 124,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 110,
+      "total_posts": 111,
       "gsc_property": "sc-domain:koreacrypto365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 67,
-      "yesterday_visitors": 249,
-      "day_before_yesterday_visitors": 266,
-      "yesterday_delta": -17
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 49,
+      "yesterday_visitors": 184,
+      "day_before_yesterday_visitors": 249,
+      "yesterday_delta": -65
     },
     {
       "domain": "krealestate365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 139,
-      "visitor_delta": -66,
-      "total_visitors": 14628,
-      "today_live": 139,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 449,
+      "visitor_delta": 168,
+      "total_visitors": 15219,
+      "today_live": 449,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 2,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-04",
+      "position": 112,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 124,
@@ -266,26 +270,26 @@
       "gsc_property": "sc-domain:krealestate365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 139,
-      "yesterday_visitors": 205,
-      "day_before_yesterday_visitors": 211,
-      "yesterday_delta": -6
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 449,
+      "yesterday_visitors": 281,
+      "day_before_yesterday_visitors": 205,
+      "yesterday_delta": 76
     },
     {
       "domain": "ktech365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 169,
-      "visitor_delta": -98,
-      "total_visitors": 26062,
-      "today_live": 169,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 46,
+      "visitor_delta": -263,
+      "total_visitors": 26248,
+      "today_live": 46,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 1,
       "ctr": 0,
-      "position": 33.8,
-      "gsc_date": "2026-12-04",
+      "position": 10,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 219,
@@ -296,26 +300,26 @@
       "gsc_property": "sc-domain:ktech365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 169,
-      "yesterday_visitors": 267,
-      "day_before_yesterday_visitors": 641,
-      "yesterday_delta": -374
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 46,
+      "yesterday_visitors": 309,
+      "day_before_yesterday_visitors": 267,
+      "yesterday_delta": 42
     },
     {
       "domain": "kskin365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 156,
-      "visitor_delta": -179,
-      "total_visitors": 24375,
-      "today_live": 156,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 55,
+      "visitor_delta": -309,
+      "total_visitors": 24638,
+      "today_live": 55,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 143,
@@ -326,26 +330,26 @@
       "gsc_property": "sc-domain:kskin365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 156,
-      "yesterday_visitors": 335,
-      "day_before_yesterday_visitors": 402,
-      "yesterday_delta": -67
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 55,
+      "yesterday_visitors": 364,
+      "day_before_yesterday_visitors": 335,
+      "yesterday_delta": 29
     },
     {
       "domain": "oliveyoungkorea.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 199,
-      "visitor_delta": -434,
-      "total_visitors": 24627,
-      "today_live": 199,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 76,
+      "visitor_delta": -241,
+      "total_visitors": 24821,
+      "today_live": 76,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 67,
+      "impressions": 53,
       "ctr": 0,
-      "position": 43.6,
-      "gsc_date": "2026-12-04",
+      "position": 59.6,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 106,
@@ -356,146 +360,146 @@
       "gsc_property": "sc-domain:oliveyoungkorea.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 199,
-      "yesterday_visitors": 633,
-      "day_before_yesterday_visitors": 414,
-      "yesterday_delta": 219
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 76,
+      "yesterday_visitors": 317,
+      "day_before_yesterday_visitors": 633,
+      "yesterday_delta": -316
     },
     {
       "domain": "kworld365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 94,
-      "visitor_delta": -221,
-      "total_visitors": 27100,
-      "today_live": 94,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 80,
+      "visitor_delta": -297,
+      "total_visitors": 27463,
+      "today_live": 80,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 76,
-      "gsc_date": "2026-12-04",
+      "position": 8,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 164,
       "unindexed": 164,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 85,
+      "total_posts": 86,
       "gsc_property": "sc-domain:kworld365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 94,
-      "yesterday_visitors": 315,
-      "day_before_yesterday_visitors": 371,
-      "yesterday_delta": -56
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 80,
+      "yesterday_visitors": 377,
+      "day_before_yesterday_visitors": 315,
+      "yesterday_delta": 62
     },
     {
       "domain": "k-trip365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 153,
-      "visitor_delta": -125,
-      "total_visitors": 22792,
-      "today_live": 153,
-      "gsc_clicks": 1,
-      "clicks": 1,
-      "impressions": 2,
-      "ctr": 50.0,
-      "position": 46.5,
-      "gsc_date": "2026-12-04",
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 66,
+      "visitor_delta": -199,
+      "total_visitors": 22970,
+      "today_live": 66,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 199,
       "unindexed": 199,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 95,
+      "total_posts": 96,
       "gsc_property": "sc-domain:k-trip365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 153,
-      "yesterday_visitors": 278,
-      "day_before_yesterday_visitors": 286,
-      "yesterday_delta": -8
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 66,
+      "yesterday_visitors": 265,
+      "day_before_yesterday_visitors": 278,
+      "yesterday_delta": -13
     },
     {
       "domain": "k-visa365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 50,
-      "visitor_delta": -241,
-      "total_visitors": 15011,
-      "today_live": 50,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 76,
+      "visitor_delta": -103,
+      "total_visitors": 15216,
+      "today_live": 76,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 5,
-      "gsc_date": "2026-12-04",
+      "position": 8,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 112,
       "unindexed": 112,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 68,
+      "total_posts": 69,
       "gsc_property": "sc-domain:k-visa365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 50,
-      "yesterday_visitors": 291,
-      "day_before_yesterday_visitors": 257,
-      "yesterday_delta": 34
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 76,
+      "yesterday_visitors": 179,
+      "day_before_yesterday_visitors": 291,
+      "yesterday_delta": -112
     },
     {
       "domain": "koreawedding365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 81,
-      "visitor_delta": -195,
-      "total_visitors": 32405,
-      "today_live": 81,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 76,
+      "visitor_delta": -1525,
+      "total_visitors": 34001,
+      "today_live": 76,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 23,
       "ctr": 0,
-      "position": 14.8,
-      "gsc_date": "2026-12-04",
+      "position": 16.1,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 327,
       "unindexed": 327,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 158,
+      "total_posts": 160,
       "gsc_property": "sc-domain:koreawedding365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 81,
-      "yesterday_visitors": 276,
-      "day_before_yesterday_visitors": 265,
-      "yesterday_delta": 11
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 76,
+      "yesterday_visitors": 1601,
+      "day_before_yesterday_visitors": 276,
+      "yesterday_delta": 1325
     },
     {
       "domain": "kstudy365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 89,
-      "visitor_delta": -50,
-      "total_visitors": 15896,
-      "today_live": 89,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 32,
+      "visitor_delta": -139,
+      "total_visitors": 16010,
+      "today_live": 32,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 196,
@@ -506,26 +510,26 @@
       "gsc_property": "sc-domain:kstudy365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 89,
-      "yesterday_visitors": 139,
-      "day_before_yesterday_visitors": 127,
-      "yesterday_delta": 12
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 32,
+      "yesterday_visitors": 171,
+      "day_before_yesterday_visitors": 139,
+      "yesterday_delta": 32
     },
     {
       "domain": "studyinkorea365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 266,
-      "visitor_delta": -158,
-      "total_visitors": 22791,
-      "today_live": 266,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 162,
+      "visitor_delta": -319,
+      "total_visitors": 23168,
+      "today_live": 162,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 270,
@@ -536,41 +540,41 @@
       "gsc_property": "sc-domain:studyinkorea365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 266,
-      "yesterday_visitors": 424,
-      "day_before_yesterday_visitors": 766,
-      "yesterday_delta": -342
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 162,
+      "yesterday_visitors": 481,
+      "day_before_yesterday_visitors": 424,
+      "yesterday_delta": 57
     },
     {
       "domain": "kieca-korea.org",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 75,
-      "visitor_delta": -128,
-      "total_visitors": 15176,
-      "today_live": 75,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 10,
+      "visitor_delta": -173,
+      "total_visitors": 15294,
+      "today_live": 10,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 0,
       "ctr": 0,
-      "position": 5.7,
-      "gsc_date": "2026-12-04",
+      "position": 0,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 234,
       "unindexed": 234,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 108,
+      "total_posts": 109,
       "gsc_property": "sc-domain:kieca-korea.org",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 75,
-      "yesterday_visitors": 203,
-      "day_before_yesterday_visitors": 180,
-      "yesterday_delta": 23
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 10,
+      "yesterday_visitors": 183,
+      "day_before_yesterday_visitors": 203,
+      "yesterday_delta": -20
     },
     {
       "domain": "ksa-korea.org",
@@ -601,7 +605,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ksa-korea.org",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "sis-korea.com",
@@ -625,23 +629,23 @@
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://sis-korea.com/",
-      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NameResolutionError(\"HTTPSConnect | posts API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NameResolutionError(\"H | GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://sis-korea.com | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NameResolutionError(\"HTTPSConnect | posts API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NameResolutionError(\"H | GSC \uac80\uc0c9\ud1b5\uacc4 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=20) | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
       "errors": [
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NameResolutionError(\"HTTPSConnect",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='sis-korea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NameResolutionError(\"H",
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://sis-korea.com",
+        "GSC \uac80\uc0c9\ud1b5\uacc4 \uc608\uc678: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read timeout=20)",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "jobkorea365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 106,
-      "visitor_delta": -30,
-      "total_visitors": 20297,
-      "today_live": 106,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 61,
+      "visitor_delta": -167,
+      "total_visitors": 20480,
+      "today_live": 61,
       "gsc_clicks": null,
       "clicks": null,
       "impressions": null,
@@ -654,33 +658,33 @@
       "unindexed": null,
       "index_rate": null,
       "recent_index_increase": null,
-      "total_posts": 95,
+      "total_posts": 96,
       "gsc_property": "https://jobkorea365.com/",
       "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
       "errors": [
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 106,
-      "yesterday_visitors": 136,
-      "day_before_yesterday_visitors": 0,
-      "yesterday_delta": 136
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 61,
+      "yesterday_visitors": 228,
+      "day_before_yesterday_visitors": 136,
+      "yesterday_delta": 92
     },
     {
       "domain": "jobinkorea365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 90,
-      "visitor_delta": -114,
-      "total_visitors": 16037,
-      "today_live": 90,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 75,
+      "visitor_delta": -138,
+      "total_visitors": 16235,
+      "today_live": 75,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 6,
       "ctr": 0,
-      "position": 33.5,
-      "gsc_date": "2026-12-04",
+      "position": 48.3,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 92,
@@ -691,86 +695,86 @@
       "gsc_property": "sc-domain:jobinkorea365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 90,
-      "yesterday_visitors": 204,
-      "day_before_yesterday_visitors": 356,
-      "yesterday_delta": -152
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 75,
+      "yesterday_visitors": 213,
+      "day_before_yesterday_visitors": 204,
+      "yesterday_delta": 9
     },
     {
       "domain": "jobkoreaglobal.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 118,
-      "visitor_delta": -187,
-      "total_visitors": 29807,
-      "today_live": 118,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 159,
+      "visitor_delta": -168,
+      "total_visitors": 30175,
+      "today_live": 159,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 12,
       "ctr": 0,
-      "position": 63.4,
-      "gsc_date": "2026-12-04",
+      "position": 67.2,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 257,
       "unindexed": 257,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 120,
+      "total_posts": 121,
       "gsc_property": "sc-domain:jobkoreaglobal.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 118,
-      "yesterday_visitors": 305,
-      "day_before_yesterday_visitors": 363,
-      "yesterday_delta": -58
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 159,
+      "yesterday_visitors": 327,
+      "day_before_yesterday_visitors": 305,
+      "yesterday_delta": 22
     },
     {
       "domain": "korea365.org",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 234,
-      "visitor_delta": -214,
-      "total_visitors": 53021,
-      "today_live": 234,
-      "gsc_clicks": 1,
-      "clicks": 1,
-      "impressions": 53,
-      "ctr": 1.89,
-      "position": 19.7,
-      "gsc_date": "2026-12-04",
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 122,
+      "visitor_delta": -406,
+      "total_visitors": 53437,
+      "today_live": 122,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 37,
+      "ctr": 0,
+      "position": 15.1,
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 334,
       "unindexed": 334,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 191,
+      "total_posts": 192,
       "gsc_property": "sc-domain:korea365.org",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 234,
-      "yesterday_visitors": 448,
-      "day_before_yesterday_visitors": 350,
-      "yesterday_delta": 98
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 122,
+      "yesterday_visitors": 528,
+      "day_before_yesterday_visitors": 448,
+      "yesterday_delta": 80
     },
     {
       "domain": "koreanews365.com",
-      "date": "2026-12-07",
-      "weekday": "\uc6d4",
-      "daily_visitors": 468,
-      "visitor_delta": -409,
-      "total_visitors": 16058,
-      "today_live": 468,
+      "date": "2026-12-08",
+      "weekday": "\ud654",
+      "daily_visitors": 41,
+      "visitor_delta": -1101,
+      "total_visitors": 16773,
+      "today_live": 41,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-04",
+      "gsc_date": "2026-12-05",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 397,
@@ -781,11 +785,11 @@
       "gsc_property": "sc-domain:koreanews365.com",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-07 12:15:33",
-      "total_delta": 468,
-      "yesterday_visitors": 877,
-      "day_before_yesterday_visitors": 1025,
-      "yesterday_delta": -148
+      "checked_at": "2026-12-08 07:22:17",
+      "total_delta": 41,
+      "yesterday_visitors": 1142,
+      "day_before_yesterday_visitors": 877,
+      "yesterday_delta": 265
     },
     {
       "domain": "theseouljournal.com",
@@ -816,7 +820,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'sc-domain:theseouljou",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-insight-vietnam.tistory.com",
@@ -844,7 +848,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-vietnam.tistory.com",
@@ -872,7 +876,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-healthcare.tistory.com",
@@ -900,7 +904,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "huh0303.tistory.com",
@@ -928,7 +932,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-trip365.tistory.com",
@@ -956,7 +960,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-trip365.blogspot.com",
@@ -985,7 +989,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-trip365.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "kworld365seoul.blogspot.com",
@@ -1014,7 +1018,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365seou",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "jobkorea365.blogspot.com",
@@ -1043,7 +1047,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.b",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "kstudy365.blogspot.com",
@@ -1072,7 +1076,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kstudy365.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreainsurance365.blogspot.com",
@@ -1101,7 +1105,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainsuranc",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "kfinance365.blogspot.com",
@@ -1130,7 +1134,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kfinance365.b",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreamedicaltour365.blogspot.com",
@@ -1159,7 +1163,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-visa365.blogspot.com",
@@ -1188,7 +1192,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-visa365.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreanews365daily.blogspot.com",
@@ -1217,7 +1221,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreanews365d",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreainvest365.blogspot.com",
@@ -1246,7 +1250,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainvest36",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "oliveyoungkorea.blogspot.com",
@@ -1275,7 +1279,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://oliveyoungkor",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreacrypto365.blogspot.com",
@@ -1304,7 +1308,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreacrypto36",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "jobinkorea365.blogspot.com",
@@ -1333,7 +1337,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobinkorea365",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreawedding365.blogspot.com",
@@ -1362,7 +1366,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreawedding3",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "theseouljournal.blogspot.com",
@@ -1391,7 +1395,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://theseouljourn",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "ktech365.blogspot.com",
@@ -1420,7 +1424,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ktech365.blog",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "kieca-korea.blogspot.com",
@@ -1449,7 +1453,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kieca-korea.b",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "ki-korea.blogspot.com",
@@ -1478,7 +1482,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ki-korea.blog",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "ksa-korea.blogspot.com",
@@ -1507,7 +1511,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ksa-korea.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreataxnlaw.blogspot.com",
@@ -1536,7 +1540,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreataxnlaw.",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "jobkoreaglobal.blogspot.com",
@@ -1565,7 +1569,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkoreagloba",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "studyinkorea365.blogspot.com",
@@ -1594,7 +1598,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://studyinkorea3",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "korea365guide.blogspot.com",
@@ -1623,7 +1627,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea365guide",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "sis-korea.blogspot.com",
@@ -1652,7 +1656,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://sis-korea.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "krealestate365.blogspot.com",
@@ -1681,7 +1685,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://krealestate36",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-health365.blogspot.com",
@@ -1710,7 +1714,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365.b",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "skin.k-health365.com",
@@ -1738,7 +1742,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "glow.k-health365.com",
@@ -1766,7 +1770,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "k-health365-edu.blogspot.com",
@@ -1795,7 +1799,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365-e",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "korea-life-support365.blogspot.com",
@@ -1824,7 +1828,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea-life-su",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "koreamedicaltour1.blogspot.com",
@@ -1853,7 +1857,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "kworld365.blogspot.com",
@@ -1882,7 +1886,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365.blo",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     },
     {
       "domain": "seoulintlschoolguide.blogspot.com",
@@ -1911,7 +1915,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://seoulintlscho",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-07 12:15:33"
+      "checked_at": "2026-12-08 07:22:17"
     }
   ],
   "partial": false
