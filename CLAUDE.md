@@ -130,3 +130,15 @@ Every material finding, decision, correction, ID mapping, code/config change, fa
 | 8 | `zizi-skills:monitoring` | 사이트 무발행 감지, 로그·헬스체크 추가 |
 | 9 | `marketing:seo-audit` | 애드센스 승인·색인·GSC 문제 진단 |
 | 10 | `anthropic-skills:skill-creator` | 반복되는 규칙을 새 스킬로 만들 때 |
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+- 이 저장소에서는 그래프를 커밋하지 않는다(graphify-out/ 는 .gitignore, 16MB+). 새 세션에서 그래프가 없으면 코드 질문 전에 `pip install graphifyy && graphify update .` 한 번 실행(무료, AST만, 약 20초). 제외 경로는 `.graphifyignore`. graphify가 없는 환경에서는 훅이 아무 일도 하지 않는다.
