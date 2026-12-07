@@ -39,9 +39,33 @@ def secs(d):
     return 0 if not m else int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0)
 
 
+OFFICIAL_HANDLES = [  # 연예인 본인/소속사 공식 채널 (2026-12-07 Chairman: 재업로드 채널 말고 원본 공식 채널)
+    "@BLACKPINK", "@BANGTANTV", "@NewJeans_official", "@IVEstarship", "@aespa", "@LESSERAFIM_official",
+    "@ILLIT_official", "@BABYMONSTER", "@TWICE", "@pledis17", "@straykids", "@ITZY", "@NMIXX_official",
+    "@marieclairekorea", "@ELLEKOREA", "@voguekorea", "@harpersbazaarkorea", "@Cosmopolitan_korea"]
+
+
+def resolve_channel(handle):
+    items = yt("channels", {"part": "id,snippet,statistics", "forHandle": handle}).get("items", [])
+    return (items[0]["id"], items[0]["snippet"]["title"]) if items else (None, None)
+
+
 def scout(a):
     ids = {}
-    for q in QUERIES:
+    if a.official:
+        report = []
+        for h in OFFICIAL_HANDLES:
+            cid, name = resolve_channel(h)
+            if not cid:
+                report.append({"handle": h, "status": "handle_not_found"}); continue
+            found = yt("search", {"part": "snippet", "channelId": cid, "type": "video", "videoLicense": "creativeCommon",
+                                  "order": "viewCount", "maxResults": 25}).get("items", [])
+            report.append({"handle": h, "channel": name, "channel_id": cid, "cc_videos": len(found)})
+            log(f"OFFICIAL {h} {name}: CC BY {len(found)}")
+            for it in found:
+                ids.setdefault(it["id"]["videoId"], "official:" + h)
+        Path("official_channels.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    for q in ([] if a.official else QUERIES):
         for it in yt("search", {"part": "snippet", "q": q, "type": "video", "videoLicense": "creativeCommon",
                                 "order": "viewCount", "regionCode": "KR", "relevanceLanguage": "ko",
                                 "maxResults": 25}).get("items", []):
@@ -123,6 +147,19 @@ def download(a):
 
 
 # ---------- build ----------
+def tts_edge(lines, work, speed):
+    """무료 edge-tts (Microsoft 공개 음성). 속도는 rate로 직접 반영."""
+    durs = []
+    for i, line in enumerate(lines):
+        fast = work / f"l{i:02d}f.wav"; mp3 = work / f"l{i:02d}.mp3"
+        subprocess.run(["edge-tts", "--voice", "ko-KR-SunHiNeural", f"--rate=+{round((speed - 1) * 100)}%",
+                        "--text", line, "--write-media", str(mp3)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "44100", str(fast)], check=True)
+        durs.append(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                                   "-of", "csv=p=0", str(fast)]).decode()))
+    return durs
+
+
 def tts(lines, work, speed):
     import numpy as np, soundfile as sf, torch
     from qwen_tts import Qwen3TTSModel
@@ -155,10 +192,13 @@ def wrap(d, text, f, mw):
 
 def frame(path, title, sub_title, sub, card, credit):
     from PIL import Image, ImageDraw
-    im = Image.new("RGBA", (W, H), (18, 18, 24, 255)); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 330], fill=(255, 77, 141))
-    d.text((W / 2, 120), title, font=font(FONT_B, 80), fill="white", anchor="mm")
-    d.text((W / 2, 235), sub_title, font=font(FONT_R, 56), fill=(255, 240, 120), anchor="mm")
+    GOLD, INK = (255, 205, 60), (30, 25, 20)  # 서울지수 gold_frame 팔레트
+    im = Image.new("RGBA", (W, H), (*INK, 255)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 330], fill=INK); d.rectangle([0, 322, W, 330], fill=GOLD)
+    d.rounded_rectangle([40, 36, 300, 104], 14, fill=GOLD)
+    d.text((170, 70), "서울지수 꿀템", font=font(FONT_B, 36), fill=INK, anchor="mm")
+    d.text((W / 2, 175), title, font=font(FONT_B, 76), fill="white", anchor="mm")
+    d.text((W / 2, 265), sub_title, font=font(FONT_R, 52), fill=GOLD, anchor="mm")
     d.rectangle([0, VY, W, VY + VH], fill=(0, 0, 0, 0))  # 영상이 비치는 구멍
     d.rectangle([0, VY + VH - 50, W, VY + VH], fill=(0, 0, 0, 140))
     d.text((24, VY + VH - 25), credit, font=font(FONT_R, 28), fill=(235, 235, 235), anchor="lm")
@@ -170,7 +210,7 @@ def frame(path, title, sub_title, sub, card, credit):
         d.rounded_rectangle([60, 1540, W - 60, 1770], 30, fill=(255, 255, 255))
         nf = font(FONT_B, 46); name = wrap(d, card["label"], nf, W - 220)[0]
         d.text((110, 1605), name, font=nf, fill=(30, 30, 30), anchor="lm")
-        d.text((110, 1690), card["price"], font=font(FONT_B, 50), fill=(255, 77, 141), anchor="lm")
+        d.text((110, 1690), card["price"], font=font(FONT_B, 50), fill=(200, 140, 0), anchor="lm")
         d.text((W - 110, 1690), "고정댓글·설명란 링크 ›", font=font(FONT_R, 34), fill=(90, 90, 100), anchor="rm")
     d.text((W / 2, 1850), "쿠팡 파트너스 활동으로 수수료를 받을 수 있음 · AI 음성", font=font(FONT_R, 28),
            fill=(150, 150, 160), anchor="mm")
@@ -183,12 +223,12 @@ def build(a):
     prods = json.loads((work / "products.json").read_text(encoding="utf-8"))
     has_src = (work / "source.mp4").exists()
     person = a.person
-    lines = [f"{person}이 직접 공개한 러닝템, 가격까지 정리했어요."]
+    lines = [a.intro or f"{person}이 직접 공개한 애정템, 가격까지 정리했어요."]
     for p in prods:
         nm = p['name'].split('(')[0].strip()
         lines.append(f"{p['brand']} {nm}, 쿠팡에서 {p['price']:,}원대예요." if p.get("price") else f"{p['brand']} {nm}, 영상에서 바로 확인해 보세요.")
     lines.append("제품 링크는 고정 댓글과 설명란에 모아 뒀어요.")
-    durs = tts(lines, work, a.speed)
+    durs = (tts_edge if a.tts == "edge" else tts)(lines, work, a.speed)
     segs = []
     for i, (line, dur) in enumerate(zip(lines, durs)):
         p = prods[i - 1] if 1 <= i <= len(prods) else None
@@ -198,6 +238,7 @@ def build(a):
         start = p["t"] + 2 if p else (8 if i == 0 else max(0, src["seconds"] - 20))
         seg = work / f"s{i:02d}.mp4"; dur_v = dur + 0.25
         vin = (["-ss", str(start), "-t", f"{dur_v:.3f}", "-i", str(work / "source.mp4")] if has_src else
+               ["-loop", "1", "-framerate", "30", "-t", f"{dur_v:.3f}", "-i", a.still] if a.still else
                ["-f", "lavfi", "-t", f"{dur_v:.3f}", "-i", f"color=c=0x2d2d37:s={W}x{VH}:r=30"])
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *vin, "-loop", "1", "-t", f"{dur_v:.3f}", "-i", str(png),
                         "-i", str(work / f"l{i:02d}f.wav"), "-filter_complex",
@@ -211,24 +252,26 @@ def build(a):
     out = work / a.out
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(work / "concat.txt"),
                     "-c", "copy", str(out)], check=True)
-    desc = [f"{person} 러닝템, 쿠팡 가격 정리 (3만~30만 원대)", "", DISCLOSURE, ""]
+    desc = [f"{person} 애정템, 쿠팡 가격 정리 (3만~30만 원대)", "", DISCLOSURE, ""]
     desc += [f"▶ {p['brand']} {p['name']} — " + (f"{p['price']:,}원" if p.get("price") else "가격 미확인") + "\n" + (p.get("link") or "(쿠팡 파트너스 키 연동 후 자동 삽입)") for p in prods]
     desc += ["", f"원본 영상: {src['title']} / {src['channel']}", src["url"],
              "라이선스: 크리에이티브 커먼즈 저작자 표시(CC BY) — 원본 일부를 인용했습니다.",
-             "가격은 제작 시점 쿠팡 기준이며 변동될 수 있습니다. 음성은 AI 내레이션입니다.", "", "#Shorts #러닝템 #꿀템"]
+             "가격은 제작 시점 쿠팡 기준이며 변동될 수 있습니다. 음성은 AI 내레이션입니다.", "", "#Shorts #서울지수 #꿀템"]
     (work / "description.txt").write_text("\n".join(desc), encoding="utf-8")
     log("BUILT", out, "source_clip" if has_src else "PLACEHOLDER(no source.mp4)")
 
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    s = sp.add_parser("scout"); s.add_argument("--min-views", type=int, default=500000); s.add_argument("--out", default="candidates.json")
+    s = sp.add_parser("scout"); s.add_argument("--min-views", type=int, default=100000); s.add_argument("--official", action="store_true"); s.add_argument("--out", default="candidates.json")
     s = sp.add_parser("products"); s.add_argument("--source", required=True); s.add_argument("--min", type=int, default=30000)
     s.add_argument("--max", type=int, default=300000); s.add_argument("--top", type=int, default=4); s.add_argument("--out", default="products.json")
     s = sp.add_parser("download"); s.add_argument("--source", required=True); s.add_argument("--work", default=".")
     s = sp.add_parser("build"); s.add_argument("--work", default="."); s.add_argument("--speed", type=float, default=1.2)
     s.add_argument("--person", required=True); s.add_argument("--title", default="연예인 내돈내산 꿀템")
-    s.add_argument("--subtitle", default="가격까지 한 번에 정리!"); s.add_argument("--out", default="final.mp4")
+    s.add_argument("--subtitle", default="가격까지 한 번에 정리!"); s.add_argument("--tts", choices=["qwen", "edge"], default="qwen")
+    s.add_argument("--intro", default="")
+    s.add_argument("--still", default="", help="source.mp4가 없을 때 영상 칸에 쓸 이미지(원본 썸네일)"); s.add_argument("--out", default="final.mp4")
     a = ap.parse_args()
     {"scout": scout, "products": products, "download": download, "build": build}[a.cmd](a)
 

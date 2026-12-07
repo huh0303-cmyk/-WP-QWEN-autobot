@@ -8,6 +8,7 @@ on:
     branches: [claude/celeb-cc-honeytem-sample]
     paths:
       - scripts/celeb_cc_honeytem_scout.py
+      - scripts/celeb_cc_honeytem/honeytem.py
       - .github/workflows/celeb-cc-honeytem-scout.yml
 
 permissions:
@@ -29,6 +30,13 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: python scripts/celeb_cc_honeytem_scout.py
+      - name: Official celeb/agency channel CC check (100k+)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p artifacts/celeb-cc-honeytem
+          cd artifacts/celeb-cc-honeytem && python ../../scripts/celeb_cc_honeytem/honeytem.py scout --official --min-views 100000 --out official_candidates.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
