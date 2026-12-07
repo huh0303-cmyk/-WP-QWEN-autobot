@@ -73,6 +73,13 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-005-2026-12-06"
+    },
+    "chinese_sos1": {
+      "card_text": "① 对不起。 · duìbuqǐ\n뚜이부치 | 미안합니다\nI am sorry.\n\n② 不好意思。 · bù hǎoyìsi\n부 하오이스 | 실례합니다\nExcuse me.\n\n③ 对不起，我迟到了。 · duìbuqǐ, wǒ chídào le\n뚜이부치 워 츠다오 러 | 늦어서 미안합니다\nI am sorry I am late.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-005-2026-12-07"
     }
   },
   "6": {
@@ -82,6 +89,22 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-006-2026-12-06"
+    },
+    "english_sos1": {
+      "card_text": "① Goodbye. · good-bai\n굿바이 | 안녕히 가세요\nGoodbye.\n\n② See you tomorrow. · see yoo tuh-mor-oh\n씨 유 투모로 | 내일 만나요\nSee you tomorrow.\n\n③ See you next week. · see yoo nekst week\n씨 유 넥스트 위크 | 다음 주에 만나요\nSee you next week.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-006-2026-12-07"
+    }
+  },
+  "7": {
+    "japanese_sos1": {
+      "card_text": "① 大丈夫です。 · daijoubu desu\n다이조부 데스 | 괜찮습니다\nIt is all right.\n\n② 心配しないで。 · shinpai shinaide\n신파이 시나이데 | 걱정하지 마세요\nDo not worry.\n\n③ ゆっくりで大丈夫です。 · yukkuri de daijoubu desu\n윳쿠리데 다이조부 데스 | 천천히 해도 괜찮습니다\nIt is fine to take your time.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-007-2026-12-07"
     }
   }
 }

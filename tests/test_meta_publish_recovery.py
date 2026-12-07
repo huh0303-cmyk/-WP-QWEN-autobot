@@ -4,6 +4,22 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock
 
+
+def test_delayed_shopping_keeps_gap_and_holds_uncertain_destination(publisher):
+    from meta_12_daily_schedule import plan
+    from datetime import timedelta
+    slots=[s for s in plan('2026-12-07') if s['platform']=='threads' and s['account_key']=='seoul_jisoo1']
+    now=datetime(2026,12,7,22,15,tzinfo=publisher.KST)
+    selected=publisher.selected_slots(slots,{},now,'due')
+    assert len(selected)==1
+    assert publisher.selected_slots(slots,{},now.replace(hour=22,minute=51),'due')==[]
+    row={'platform':'threads','account_key':'seoul_jisoo1','status':'PUBLISHED','published_at_kst':now.isoformat()}
+    state={selected[0]['slot_id']:row}
+    assert publisher.selected_slots(slots,state,now+timedelta(minutes=14),'due')==[]
+    assert len(publisher.selected_slots(slots,state,now+timedelta(minutes=16),'due'))==1
+    row['status']='NEEDS_RECONCILIATION'
+    assert publisher.selected_slots(slots,state,now+timedelta(hours=1),'due')==[]
+
 import pytest
 
 

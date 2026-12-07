@@ -94,7 +94,7 @@ def generate_unsequenced(account,platform,slot,source,previous_captions=()):
         content_rule='Use only the listed verified facts. Include the source URL. Do not add claims.'
     elif account['key'] in ('english_sos1','japanese_sos1','chinese_sos1','korean_sos1'):
         brief='Put exactly three short practical beginner phrases: first two very simple, third a useful daily-life sentence. Use numbered blocks ① ② ③. Choose a coherent new beginner theme. Put these phrases in '+account['language']+' on card_text. Include original script, Latin romanization, Korean phonetic reading, Korean meaning and English meaning. Use three short blocks of three lines each, at most 15 lines and 650 characters total.'
-        content_rule='Educational content only; do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
+        content_rule='Educational content only; follow the exact requested numbered course topic, never choose a different theme. Do not invent facts or reuse a prior phrase. Use a short title in the language of the lesson.'
     elif account['key']=='seoul_jisoo1':
         brief='Create one concrete, useful shopping checklist in Korean about checking product sizes, options, packaging or preparing a return. Avoid generic hidden-shop exploration advice.'
         content_rule='No current prices, health treatment promises, fake rankings, or invented links. Do not assert legal return/refund rights or say a receipt is always mandatory. Recommend checking the seller instructions and keeping order records.'
@@ -250,13 +250,34 @@ def selected_slots(slots,state,now,operation,destinations=''):
             result.append(group[0])
         return result
     result=[]
+    selected_destinations=set()
+    end=POLICY['daily_cadence']['random_window_kst']['end']
+    if now.strftime('%H:%M') > end:return result
+    gap=timedelta(minutes=POLICY['daily_cadence'].get('minimum_gap_minutes_per_destination',15))
     for slot in slots:
         if slot['slot_id'] in state:continue
+        destination=(slot['platform'],slot['account_key'])
+        if destination in selected_destinations:continue
+        recent=[]
+        for row in state.values():
+            if (row.get('platform'),row.get('account_key')) != destination:continue
+            if row.get('status') in {'ATTEMPT_RESERVED','NEEDS_RECONCILIATION','SCHEDULED'}:
+                recent.append(now)
+            elif row.get('status') == 'PUBLISHED':
+                stamp=row.get('published_at_kst',row.get('at_kst',''))
+                if stamp:
+                    try:
+                        parsed=datetime.fromisoformat(stamp)
+                        recent.append(parsed if parsed.tzinfo is not None else now)
+                    except ValueError:recent.append(now)
+        if any(now < stamp+gap for stamp in recent):continue
         hh,mm=map(int,slot['time_kst'].split(':'))
         target=now.replace(hour=hh,minute=mm,second=0,microsecond=0)
         # Recover delayed runners/repaired credentials throughout the same KST day.
         # Existing receipts still prevent replay, including uncertain writes.
-        if now>=target:result.append(slot)
+        if now>=target:
+            result.append(slot)
+            selected_destinations.add(destination)
     return result
 
 

@@ -117,6 +117,31 @@
     "image_title": "Korean Lesson 5",
     "image_subtitle": "Learning about apples in Korean.",
     "model": "gemini-2.5-flash-lite",
+    "lesson_number": 5,
+    "quality_status": "REJECTED_TOPIC_MISMATCH"
+  },
+  "2026-12-07:english_sos1": {
+    "card_text": "① Goodbye. · good-bai\n굿바이 | 안녕히 가세요\nGoodbye.\n\n② See you tomorrow. · see yoo tuh-mor-oh\n씨 유 투모로 | 내일 만나요\nSee you tomorrow.\n\n③ See you next week. · see yoo nekst week\n씨 유 넥스트 위크 | 다음 주에 만나요\nSee you next week.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-006-2026-12-07",
+    "lesson_number": 6
+  },
+  "2026-12-07:japanese_sos1": {
+    "card_text": "① 大丈夫です。 · daijoubu desu\n다이조부 데스 | 괜찮습니다\nIt is all right.\n\n② 心配しないで。 · shinpai shinaide\n신파이 시나이데 | 걱정하지 마세요\nDo not worry.\n\n③ ゆっくりで大丈夫です。 · yukkuri de daijoubu desu\n윳쿠리데 다이조부 데스 | 천천히 해도 괜찮습니다\nIt is fine to take your time.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-007-2026-12-07",
+    "lesson_number": 7
+  },
+  "2026-12-07:korean_sos1": {
+    "card_text": "① 죄송합니다. · joesonghamnida\n죄송함니다 | 공손하게 사과하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 잘못을 사과하는 말\nI am sorry.\n\n③ 늦어서 죄송합니다. · neujeoseo joesonghamnida\n느저서 죄송함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-06",
     "lesson_number": 5
   }
 }
