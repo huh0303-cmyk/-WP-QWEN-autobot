@@ -569,7 +569,7 @@
     "quality_reason": "Course5 is apologizing, but published lesson teaches apples; public receipt preserved, no duplicate or deletion"
   },
   "2026-12-07:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -582,10 +582,13 @@
     "tts": null,
     "lesson_number": null,
     "caption": "텀블러는 크기만 보지 말고 세척 구조도 살펴봐.\n뚜껑이랑 패킹 분리 안내를 확인해 봐.\n손이 닿는 세척이 편한 게 좋아?",
-    "card_text": "1. 입구 크기 확인\n쓰는 세척 도구가 들어갈 크기인지 살펴봐.\n\n2. 뚜껑 구조 살펴보기\n분리 가능한 부품과 세척 안내를 읽어 봐.\n\n3. 건조와 보관 방식 확인\n부품을 말릴 공간도 함께 생각해 봐."
+    "card_text": "1. 입구 크기 확인\n쓰는 세척 도구가 들어갈 크기인지 살펴봐.\n\n2. 뚜껑 구조 살펴보기\n분리 가능한 부품과 세척 안내를 읽어 봐.\n\n3. 건조와 보관 방식 확인\n부품을 말릴 공간도 함께 생각해 봐.",
+    "id": "17918467767281945",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgphXNsIK9g",
+    "published_at_kst": "2026-12-07T22:19:34.577674+09:00"
   },
   "2026-12-07:threads:japanese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "japanese_sos1",
     "expected_handle": "japanese_sos1",
@@ -608,10 +611,13 @@
     },
     "lesson_number": 7,
     "caption": "📚 오늘의 일본어 초급 · 7강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 大丈夫です。 · daijoubu desu\n다이조부 데스 | 괜찮습니다\nIt is all right.\n\n② 心配しないで。 · shinpai shinaide\n신파이 시나이데 | 걱정하지 마세요\nDo not worry.\n\n③ ゆっくりで大丈夫です。 · yukkuri de daijoubu desu\n윳쿠리데 다이조부 데스 | 천천히 해도 괜찮습니다\nIt is fine to take your time."
+    "card_text": "① 大丈夫です。 · daijoubu desu\n다이조부 데스 | 괜찮습니다\nIt is all right.\n\n② 心配しないで。 · shinpai shinaide\n신파이 시나이데 | 걱정하지 마세요\nDo not worry.\n\n③ ゆっくりで大丈夫です。 · yukkuri de daijoubu desu\n윳쿠리데 다이조부 데스 | 천천히 해도 괜찮습니다\nIt is fine to take your time.",
+    "id": "18156764560552789",
+    "public_url": "https://www.threads.com/@japanese_sos1/post/DgphYzcIN3a",
+    "published_at_kst": "2026-12-07T22:19:34.577674+09:00"
   },
   "2026-12-07:threads:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "english_sos1",
     "expected_handle": "english_sos1",
@@ -634,6 +640,9 @@
     },
     "lesson_number": 6,
     "caption": "📚 오늘의 영어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① Goodbye. · good-bai\n굿바이 | 안녕히 가세요\nGoodbye.\n\n② See you tomorrow. · see yoo tuh-mor-oh\n씨 유 투모로 | 내일 만나요\nSee you tomorrow.\n\n③ See you next week. · see yoo nekst week\n씨 유 넥스트 위크 | 다음 주에 만나요\nSee you next week."
+    "card_text": "① Goodbye. · good-bai\n굿바이 | 안녕히 가세요\nGoodbye.\n\n② See you tomorrow. · see yoo tuh-mor-oh\n씨 유 투모로 | 내일 만나요\nSee you tomorrow.\n\n③ See you next week. · see yoo nekst week\n씨 유 넥스트 위크 | 다음 주에 만나요\nSee you next week.",
+    "id": "18108071630344627",
+    "public_url": "https://www.threads.com/@english_sos1/post/DgphaZmoO_3",
+    "published_at_kst": "2026-12-07T22:19:34.577674+09:00"
   }
 }
