@@ -143,5 +143,37 @@
     "image_subtitle": "",
     "model": "reviewed-lesson-005-2026-12-06",
     "lesson_number": 5
+  },
+  "2026-12-08:english_sos1": {
+    "card_text": "① It is okay. · it iz oh-kay\n잇 이즈 오케이 | 괜찮아요\nIt is all right.\n\n② No problem. · noh prob-lem\n노 프라블럼 | 문제없어요\nNo problem.\n\n③ Take your time. · tayk yor taim\n테이크 유어 타임 | 천천히 해도 돼요\nThere is no need to hurry.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-007-2026-12-08",
+    "lesson_number": 7
+  },
+  "2026-12-08:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-08:chinese_sos1": {
+    "card_text": "① 对不起。 · duìbuqǐ\n뚜이부치 | 미안합니다\nI am sorry.\n\n② 不好意思。 · bù hǎoyìsi\n부 하오이스 | 실례합니다\nExcuse me.\n\n③ 对不起，我迟到了。 · duìbuqǐ, wǒ chídào le\n뚜이부치 워 츠다오 러 | 늦어서 미안합니다\nI am sorry I am late.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-07",
+    "lesson_number": 5
+  },
+  "2026-12-08:korean_sos1": {
+    "card_text": "① 죄송합니다. · joesonghamnida\n죄송함니다 | 공손하게 사과하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 잘못을 사과하는 말\nI am sorry.\n\n③ 늦어서 죄송합니다. · neujeoseo joesonghamnida\n느저서 죄송함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-06",
+    "lesson_number": 5
   }
 }
