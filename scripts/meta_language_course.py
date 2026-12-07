@@ -63,6 +63,8 @@ def lesson_post(account, platform, slot, generator):
         blocks = post.get('card_text', '').strip().split('\n\n')
         if len(blocks) != 3 or any(len(block.splitlines()) < 3 for block in blocks):
             raise RuntimeError('Lesson requires three phrase blocks with pronunciation and meanings')
+        if number == 5 and re.search(r'苹果|蘋果|\bapples?\b',post['card_text'],re.IGNORECASE):
+            raise RuntimeError('Apology lesson contains fruit topic; editorial review required')
         lessons[cache_key] = dict(post, lesson_number=number)
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps(lessons, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

@@ -17,6 +17,8 @@ def test_delayed_shopping_keeps_gap_and_holds_uncertain_destination(publisher):
     state={selected[0]['slot_id']:row}
     assert publisher.selected_slots(slots,state,now+timedelta(minutes=14),'due')==[]
     assert len(publisher.selected_slots(slots,state,now+timedelta(minutes=16),'due'))==1
+    row['readback_observed_at_kst']=(now+timedelta(minutes=3)).isoformat()
+    assert publisher.selected_slots(slots,state,now+timedelta(minutes=16),'due')==[]
     row['status']='NEEDS_RECONCILIATION'
     assert publisher.selected_slots(slots,state,now+timedelta(hours=1),'due')==[]
 
