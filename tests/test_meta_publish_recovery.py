@@ -12,6 +12,7 @@ def test_delayed_shopping_keeps_gap_and_holds_uncertain_destination(publisher):
     now=datetime(2026,12,7,22,15,tzinfo=publisher.KST)
     selected=publisher.selected_slots(slots,{},now,'due')
     assert len(selected)==1
+    assert publisher.selected_slots(slots,{},now.replace(hour=22,minute=51),'due')==[]
     row={'platform':'threads','account_key':'seoul_jisoo1','status':'PUBLISHED','published_at_kst':now.isoformat()}
     state={selected[0]['slot_id']:row}
     assert publisher.selected_slots(slots,state,now+timedelta(minutes=14),'due')==[]

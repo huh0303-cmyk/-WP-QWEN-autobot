@@ -251,6 +251,8 @@ def selected_slots(slots,state,now,operation,destinations=''):
         return result
     result=[]
     selected_destinations=set()
+    end=POLICY['daily_cadence']['random_window_kst']['end']
+    if now.strftime('%H:%M') > end:return result
     gap=timedelta(minutes=POLICY['daily_cadence'].get('minimum_gap_minutes_per_destination',15))
     for slot in slots:
         if slot['slot_id'] in state:continue
