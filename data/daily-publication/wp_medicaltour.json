@@ -1,1 +1,1 @@
-{"day": "2026-12-07", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-07-wp_medicaltour-c88a458d", "claimed_at": "2026-12-07T11:30:19.976593+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-07", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-07-wp_medicaltour-c88a458d", "claimed_at": "2026-12-07T11:30:19.976593+09:00", "run_id": 47736068395, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
