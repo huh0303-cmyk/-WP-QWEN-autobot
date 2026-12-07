@@ -132,4 +132,3 @@ Every material finding, decision, correction, ID mapping, code/config change, fa
 | 10 | `anthropic-skills:skill-creator` | 반복되는 규칙을 새 스킬로 만들 때 |
 | 11 | `watch` (저장소 내장 `.claude/skills/watch`) | 쇼핑 쇼츠 원본 영상 분석, 영상 내용 확인 |
 | 12 | `hyperframes` / `hyperframes-cli` / `media-use` (저장소 내장) | 자막·상품카드 애니메이션 쇼츠 렌더링 |
-| 13 | `geo` / `geo-*` (저장소 내장) | AI 검색 노출(GEO) 점검, llms.txt·스키마 |
