@@ -1,1 +1,1 @@
-{"day": "2026-12-06", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-06-wp_kstudy365-be7e186d", "claimed_at": "2026-12-06T20:45:34.716055+09:00", "run_id": 47645530425, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-07", "status": "PUBLISHED", "public_url": "https://kstudy365.com/spring-2027-admissions-guide-for-international-degree-seekers-at-korean-universities/", "published_at": "2026-12-06T22:39:34Z"}
