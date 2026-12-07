@@ -46,11 +46,14 @@ def lesson_post(account, platform, slot, generator):
     cache_key = f'{day}:{key}'
     if cache_key not in lessons:
         completed = [r.get('lesson_number', baseline) for r in receipts()
-                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED' and isinstance(r.get('lesson_number', baseline), int)]
+                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED' and r.get('quality_status') != 'REJECTED_TOPIC_MISMATCH' and isinstance(r.get('lesson_number', baseline), int)]
         number = max([baseline] + completed) + 1
         if number > 100:
             raise RuntimeError('100 lessons completed; no automatic restart')
-        lesson_account = dict(account, topic=f"Beginner lesson {number}/100: {config.get('topics', ['Basic practical conversation'] * 100)[number - 1]}")
+        topic = config.get('topics', ['Basic practical conversation'] * 100)[number - 1]
+        if number == 5:
+            topic = 'Apologizing: saying sorry; not apples or fruit'
+        lesson_account = dict(account, topic=f"Beginner lesson {number}/100: {topic}")
         prior = tuple(r.get('card_text', r.get('caption', '')) for r in receipts() if r.get('account_key') == key)
         reviewed_path = CONFIG.with_name('meta_language_reviewed_lessons.json')
         reviewed = json.loads(reviewed_path.read_text(encoding='utf-8')) if reviewed_path.exists() else {}
@@ -64,6 +67,8 @@ def lesson_post(account, platform, slot, generator):
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps(lessons, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     post = dict(lessons[cache_key])
+    if post.get('quality_status') == 'REJECTED_TOPIC_MISMATCH':
+        raise RuntimeError('Existing daily lesson rejected for topic mismatch; no cross-platform reuse')
     number = post['lesson_number']
     post['image_title'] = f'오늘의 {LANGUAGES[key]} 초급'
     post['image_subtitle'] = f'{number}강/100강 · 하루 3문장'

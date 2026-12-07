@@ -10,6 +10,23 @@ import meta_language_course as c
 from meta_12_daily_schedule import plan
 
 
+def test_rejected_public_topic_does_not_advance_and_cannot_be_reused(tmp_path):
+    config=tmp_path/'config.json';cache=tmp_path/'lessons.json'
+    config.write_text(json.dumps({'last_verified_lesson':{'english_sos1':4}}))
+    bad={'account_key':'english_sos1','status':'PUBLISHED','lesson_number':5,'quality_status':'REJECTED_TOPIC_MISMATCH'}
+    seen=[]
+    def generate(account,*args):
+        seen.append(account['topic'])
+        return {'card_text':'Sorry · sorry\n쏘리 | 미안\nSorry\n\nExcuse me · excuse me\n익스큐즈 미 | 실례\nExcuse me\n\nI am late · ai am layt\n아이 앰 레이트 | 늦었어\nI am late','model':'test'}
+    with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',cache),patch.object(c,'receipts',return_value=[bad]):
+        post=c.lesson_post({'key':'english_sos1'},'threads',{'date_kst':'2026-12-08'},generate)
+        assert post['lesson_number']==5 and 'Apologizing' in seen[0]
+        d=json.loads(cache.read_text(encoding='utf-8'));d['2026-12-08:english_sos1']['quality_status']='REJECTED_TOPIC_MISMATCH'
+        cache.write_text(json.dumps(d),encoding='utf-8')
+        with pytest.raises(RuntimeError,match='topic mismatch'):
+            c.lesson_post({'key':'english_sos1'},'instagram',{'date_kst':'2026-12-08'},generate)
+
+
 def test_only_verified_exact_native_topik_receipt_advances_course(tmp_path):
     folder = tmp_path/'data'; folder.mkdir()
     base = {'status':'PUBLISHED','platform':'tiktok','brand_id':7080348,
