@@ -1,1 +1,1 @@
-{"day": "2026-12-07", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-07-wp_jobinkorea-ef3ae40c", "claimed_at": "2026-12-07T11:48:57.676403+09:00", "run_id": 47738153840, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-07", "status": "PUBLISHED", "public_url": "https://jobinkorea365.com/foreign-candidate-risks-in-short-term-korean-employment-contracts/", "published_at": "2026-12-07T02:52:28Z"}
