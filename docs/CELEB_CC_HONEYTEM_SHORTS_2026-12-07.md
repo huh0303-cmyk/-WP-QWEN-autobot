@@ -15,3 +15,9 @@
 1. PC 연결 후 yt-dlp로 원본 받기 → 자리표시를 실제 클립으로 교체.
 2. 쇼핑 채널(YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1)에 비공개 업로드 — 채널은 Chairman 확인 후.
 3. 인스타·페북은 Meta 토큰 재발급 후, 틱톡은 별도 연동 필요.
+
+## 12:32 KST 업데이트 — 조건: 조회수 50만+, 상품 3만~30만 원, 쿠팡 링크, TTS 1.2배
+- 파이프라인: `scripts/celeb_cc_honeytem/honeytem.py` (scout / products / download / build), 스킬 문서 `SKILL.md`.
+- 50만+ CC 후보 2개: 포렌코즈 립틴트(93.7만, 가격대 3만 미만 추정이라 보류), 힙으뜸(심으뜸) 러닝템 Tf96pP4ZNAQ(59.6만, 설명란 제품 타임스탬프 35개) → 선택.
+- 미리보기 렌더 완료(36.5초, Qwen3-TTS sohee 1.2배). 영상 구간 자리표시, 가격·링크 미확인 표시.
+- 막힘: ① 쿠팡 파트너스 오픈 API 키 없음(COUPANG_ACCESS_KEY/SECRET_KEY), coupang.com은 403 ② 원본 다운로드는 사용자 PC 필요.
