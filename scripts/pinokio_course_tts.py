@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import threading
 import unicodedata
 
 
@@ -33,6 +34,18 @@ def write_receipt(path, receipt):
         temporary.unlink(missing_ok=True)
 
 
+def start_runtime_deadline(seconds):
+    """Bound model loading/inference even when native code stops responding."""
+    def expired():
+        sys.stderr.write('Pinokio speech runtime budget exhausted; saved checkpoints preserved.\n')
+        sys.stderr.flush()
+        os._exit(124)
+    timer=threading.Timer(seconds,expired)
+    timer.daemon=True
+    timer.start()
+    return timer
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app-dir', required=True)
@@ -42,7 +55,10 @@ def main():
                         help='Deterministic alternate seed for a reviewed failed phrase retry')
     parser.add_argument('--precision', choices=('float32', 'bfloat16'), default='float32',
                         help='Use bfloat16 for a bounded lower-memory CPU retry')
+    parser.add_argument('--max-runtime-seconds', type=int, default=600)
     args = parser.parse_args()
+    if args.max_runtime_seconds<=0:parser.error('Runtime budget must be positive')
+    start_runtime_deadline(args.max_runtime_seconds)
     app = Path(args.app_dir).resolve()
     if not (app/'qwen_tts').is_dir():
         raise RuntimeError('Verified Pinokio Qwen app directory is required')

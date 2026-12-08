@@ -4,6 +4,15 @@ from pathlib import Path
 import pytest
 
 
+def test_native_inference_hang_has_a_hard_process_deadline():
+    import subprocess,sys
+    root=Path(__file__).resolve().parents[1]
+    code='from scripts.pinokio_course_tts import start_runtime_deadline; import time; start_runtime_deadline(0.1); time.sleep(20)'
+    result=subprocess.run([sys.executable,'-c',code],cwd=root,capture_output=True,text=True,timeout=5)
+    assert result.returncode==124
+    assert 'runtime budget exhausted' in result.stderr
+
+
 def test_script_variants_and_punctuation_preserve_spoken_phrase():
     assert speech_matches('很高兴认识你。', '很高興認識你')
     assert speech_matches('はじめまして', '始めまして。')

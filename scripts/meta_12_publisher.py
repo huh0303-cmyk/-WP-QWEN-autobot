@@ -55,6 +55,23 @@ def caption_matches_platform(caption,platform):
     return True
 
 
+def duplicate_content(account_key, platform, post, state):
+    digest=hashlib.sha256(post['caption'].encode()).hexdigest()
+    for row in state.values():
+        if row.get('platform')!=platform or row.get('account_key')!=account_key:continue
+        if row.get('content_sha256')!=digest:continue
+        # A rejected lesson may share its numbered caption with a reviewed
+        # correction on a later day. The actual card must be different.
+        correction=(row.get('status')=='PUBLISHED'
+                    and row.get('quality_status')=='REJECTED_TOPIC_MISMATCH'
+                    and row.get('lesson_number')==post.get('lesson_number')
+                    and str(post.get('model','')).startswith('reviewed-lesson-')
+                    and bool(row.get('card_text')) and bool(post.get('card_text'))
+                    and row['card_text']!=post['card_text'])
+        if not correction:return True
+    return False
+
+
 def reviewed_editorial_post(account, platform, slot, previous_captions=()):
     """Use only an exact-slot original editorial item; never synthesize news facts."""
     day = slot.get('date_kst', '')
@@ -326,7 +343,7 @@ def main():
             if not caption_matches_platform(post['caption'],slot['platform']):
                 raise RuntimeError('Final caption style gate failed; Threads requires short Korean banmal')
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
-            if any(r.get('content_sha256')==digest and r.get('platform')==slot['platform'] and r.get('account_key')==account['key'] for r in state.values()):raise RuntimeError('Duplicate content blocked')
+            if duplicate_content(account['key'],slot['platform'],post,state):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
             if slot['platform'] in ('instagram','threads'):
                 extension='jpg' if slot['platform']=='instagram' else 'png'
