@@ -1,5 +1,15 @@
 import pytest
+from datetime import datetime as real_datetime
 import automation_hub.coupang_partners as cp
+
+class FrozenDatetime(real_datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return real_datetime(2026, 11, 10, 12, 0, tzinfo=tz)
+
+@pytest.fixture(autouse=True)
+def frozen_weekly_lock_window(monkeypatch):
+    monkeypatch.setattr(cp, "datetime", FrozenDatetime)
 
 def fake_pool(count=10):
     rows = []

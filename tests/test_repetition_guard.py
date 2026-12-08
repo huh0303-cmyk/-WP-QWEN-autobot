@@ -130,7 +130,8 @@ def test_blogger_english_structure_prompt_has_no_hangul(language, theme):
     from scripts.blogger_adsense_structure import rules_for
     prompt = rules_for(language, theme)
     assert not re.search(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]", prompt)
-    assert "As of: <verified month and year>" in prompt
+    assert "As of: <verified month and year>" not in prompt
+    assert "never invent an \"As of\"" in prompt
     assert "기준일" not in prompt
     assert "<h2>Key takeaways</h2>" in prompt
     assert "<h2>Frequently asked questions</h2>" in prompt
@@ -141,7 +142,8 @@ def test_blogger_english_structure_prompt_has_no_hangul(language, theme):
 def test_blogger_korean_structure_prompt_preserves_localized_examples():
     from scripts.blogger_adsense_structure import rules_for
     prompt = rules_for("ko-KR", "finance")
-    assert "기준일: <확인한 월과 연도>" in prompt
+    assert "기준일: <확인한 월과 연도>" not in prompt
+    assert "never invent an \"As of\"" in prompt
     assert "...: 7가지" in prompt
     assert "<h2>핵심 요약</h2>" in prompt
     assert "<h2>자주 묻는 질문</h2>" in prompt
