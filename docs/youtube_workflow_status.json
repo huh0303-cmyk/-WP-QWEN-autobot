@@ -16,11 +16,11 @@
       "channel_key": "healing",
       "channel_id": "UC7yEsLM-HoXudngrD-4FIqg",
       "display_name": "CAFE HEALING",
-      "checked_at": "2026-12-08T02:37:51.947270+00:00",
+      "checked_at": "2026-12-08T19:07:46.576739+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47972317947",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48138246104",
       "handle": "@cafe_healing1"
     },
     "starbucks": {
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-08T19:07:44.784234+00:00",
+  "updated_at": "2026-12-08T19:07:47.028060+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
