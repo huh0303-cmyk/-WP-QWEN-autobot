@@ -237,5 +237,36 @@
   "free_physical_memory_kib": 1297796,
   "tts_attempted": false,
   "chinese_lesson5_corrected_source": true,
-  "schedule_rearm_status": "NATURAL_RUN_NOT_YET_VERIFIED"
+  "schedule_rearm_status": "NATURAL_RUN_NOT_YET_VERIFIED",
+  "authentication_recovery": {
+    "date_kst": "2026-12-09",
+    "authentication_status": "BLOCKED_NOT_REAUTHORIZED",
+    "newly_rejected_threads": [
+      "japanese_sos1",
+      "chinese.sos1",
+      "seoul_jisoo1"
+    ],
+    "verified_threads": [
+      "english_sos1"
+    ],
+    "aside_update": {
+      "from_version": "1.26.1126.1735",
+      "offered_version": "2.26.1208.708",
+      "status": "FAILED",
+      "error": "Aside CLI install.ps1 supports Windows only; installer exited 1 on Windows host"
+    },
+    "browser_inventory": {
+      "local_browser_access": "unavailable for this chat",
+      "native_facebook_window_present": true
+    },
+    "fallback_attempt": {
+      "status": "STOPPED_BY_BROWSER_URL_CHECK",
+      "error": "Computer Use has been stopped for this turn because it could not verify whether the current browser URL is allowed."
+    },
+    "credentials_changed": false,
+    "owner_consent_screen_reached": false,
+    "preview_run": "48184566016",
+    "preview_status": "IN_PROGRESS",
+    "natural_schedule_recovery": "UNVERIFIED"
+  }
 }
