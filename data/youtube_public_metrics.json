@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-08T16:43:55.482912+09:00",
+  "checked_at_kst": "2026-12-09T07:35:33.784636+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2101,
+      "views": 2103,
       "videos": 40,
       "connected": true
     },
@@ -37,10 +37,10 @@
       "connected": true
     },
     "UCKZsfAWyCmY0jckf4IWZrqw": {
-      "name": "CAFE_KPOP",
+      "name": "CAFE_KPOP1",
       "handle": "kpop_studio7",
       "subscribers": 7,
-      "views": 1088,
+      "views": 1089,
       "videos": 14,
       "connected": true
     },
@@ -88,31 +88,31 @@
       "name": "서울국제대학-TOPIK센터",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 418598,
-      "videos": 1374,
+      "views": 419054,
+      "videos": 1376,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English_SOS1",
       "handle": "english_sos1",
-      "subscribers": 60,
-      "views": 40172,
-      "videos": 104,
+      "subscribers": 64,
+      "views": 41292,
+      "videos": 106,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_SOS",
       "handle": "seoul_japanese1",
-      "subscribers": 46,
-      "views": 27249,
-      "videos": 148,
+      "subscribers": 48,
+      "views": 27308,
+      "videos": 150,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "Chinese_SOS",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 20,
-      "views": 3177,
+      "views": 3178,
       "videos": 25,
       "connected": true
     },
@@ -120,7 +120,7 @@
       "name": "Portuguese_SOS",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1412,
+      "views": 1413,
       "videos": 26,
       "connected": true
     },
@@ -137,14 +137,14 @@
       "handle": "health_clinic_USA",
       "subscribers": 3,
       "views": 48,
-      "videos": 34,
+      "videos": 35,
       "connected": true
     },
     "UCAizx0tPkRSol8sIhanN_QQ": {
       "name": "Seoul Jisoo",
       "handle": "jisoopicks",
       "subscribers": 4,
-      "views": 5005,
+      "views": 5006,
       "videos": 6,
       "connected": true
     },
