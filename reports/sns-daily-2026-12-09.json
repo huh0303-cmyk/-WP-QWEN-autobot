@@ -1,0 +1,241 @@
+{
+  "day_kst": "2026-12-09",
+  "prepared_lessons": [
+    {
+      "card_text": "① Again, please. · uh-gen pleez\n어게인 플리즈 | 다시 부탁해요\nAgain, please.\n\n② More slowly, please. · mor sloh-lee pleez\n모어 슬로울리 플리즈 | 더 천천히 부탁해요\nMore slowly, please.\n\n③ Could you say that again? · kood yoo say that uh-gen\n쿠드 유 세이 댓 어게인 | 다시 말해 주시겠어요\nCould you repeat that?",
+      "caption": "📚 오늘의 영어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 영어 초급",
+      "image_subtitle": "8강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-008-2026-12-09",
+      "lesson_number": 8,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Again, please.",
+          "More slowly, please.",
+          "Could you say that again?"
+        ]
+      },
+      "account_key": "english_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-09-english_sos1-008.png"
+    },
+    {
+      "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+      "caption": "📚 오늘의 일본어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 일본어 초급",
+      "image_subtitle": "8강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-008-2026-12-08",
+      "lesson_number": 8,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Japanese",
+        "repetitions": 3,
+        "texts": [
+          "もう一度お願いします。",
+          "ゆっくりお願いします。",
+          "もう一度言ってください。"
+        ]
+      },
+      "account_key": "japanese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-09-japanese_sos1-008.png"
+    },
+    {
+      "card_text": "① 对不起。 · duìbuqǐ\n뚜이부치 | 미안합니다\nI am sorry.\n\n② 不好意思。 · bù hǎoyìsi\n부 하오이스 | 실례합니다\nExcuse me.\n\n③ 对不起，我迟到了。 · duìbuqǐ, wǒ chídào le\n뚜이부치 워 츠다오 러 | 늦어서 미안합니다\nI am sorry I am late.",
+      "caption": "📚 오늘의 중국어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 중국어 초급",
+      "image_subtitle": "5강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-005-2026-12-07",
+      "lesson_number": 5,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "对不起。",
+          "不好意思。",
+          "对不起，我迟到了。"
+        ]
+      },
+      "account_key": "chinese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-09-chinese_sos1-005.png"
+    },
+    {
+      "card_text": "① 미안해요. · mianhaeyo\n미안해요 | 미안한 마음을 전하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 공손하게 사과하는 말\nI am sorry.\n\n③ 늦어서 미안합니다. · neujeoseo mianhamnida\n느저서 미안함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+      "caption": "📚 오늘의 한국어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 한국어 초급",
+      "image_subtitle": "5강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-005-2026-12-09",
+      "lesson_number": 5,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "미안해요.",
+          "미안합니다.",
+          "늦어서 미안합니다."
+        ]
+      },
+      "account_key": "korean_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-09-korean_sos1-005.png"
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "2026-12-09:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "08:20"
+    },
+    {
+      "slot_id": "2026-12-09:threads:seoul_journal1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "09:19"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "10:29"
+    },
+    {
+      "slot_id": "2026-12-09:threads:english_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "10:40"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "10:51"
+    },
+    {
+      "slot_id": "2026-12-09:threads:chinese_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "11:28"
+    },
+    {
+      "slot_id": "2026-12-09:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "11:39"
+    },
+    {
+      "slot_id": "2026-12-09:threads:japanese_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "12:30"
+    },
+    {
+      "slot_id": "2026-12-09:threads:korean_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "16:41"
+    },
+    {
+      "slot_id": "2026-12-09:threads:seoul_journal1:2",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "18:34"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:korean_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "18:44"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "19:59"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "20:01"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "20:15"
+    },
+    {
+      "slot_id": "2026-12-09:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-09",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "20:19"
+    },
+    {
+      "slot_id": "2026-12-09:instagram:english_sos1:1",
+      "date_kst": "2026-12-09",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "22:45"
+    }
+  ],
+  "publication_attempted": false,
+  "native_status": "BLOCKED_EXISTING_RESOURCE_AND_ASR_LIMIT",
+  "free_physical_memory_kib": 1297796,
+  "tts_attempted": false,
+  "chinese_lesson5_corrected_source": true,
+  "schedule_rearm_status": "NATURAL_RUN_NOT_YET_VERIFIED"
+}

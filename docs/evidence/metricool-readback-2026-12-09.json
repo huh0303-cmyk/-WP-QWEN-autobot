@@ -1,0 +1,25 @@
+{
+  "day_kst": "2026-12-09",
+  "brands": [
+    {
+      "id": 7080348,
+      "label": "Korean SOS | TOPIK",
+      "timezone": "Asia/Seoul",
+      "networksData": {
+        "tiktokData": "seoultopik",
+        "youtubeData": "UCdA24IuR-JE7qButWv5jLqA"
+      }
+    }
+  ],
+  "posts": [],
+  "brand_info": {
+    "rows": [
+      [
+        "Korean SOS | TOPIK",
+        "",
+        "",
+        "seoultopik"
+      ]
+    ]
+  }
+}

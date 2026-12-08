@@ -1,7 +1,9 @@
 name: Meta 12 destination randomized publisher
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Same ten-minute polling cadence, offset from the top of the hour.
+    # Publication slots, daily caps, minimum gaps and cutoff stay in the worker.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
     inputs:
       operation:
