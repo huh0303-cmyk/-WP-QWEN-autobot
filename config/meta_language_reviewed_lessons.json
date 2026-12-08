@@ -68,11 +68,11 @@
       "model": "reviewed-lesson-005-2026-12-06"
     },
     "korean_sos1": {
-      "card_text": "① 죄송합니다. · joesonghamnida\n죄송함니다 | 공손하게 사과하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 잘못을 사과하는 말\nI am sorry.\n\n③ 늦어서 죄송합니다. · neujeoseo joesonghamnida\n느저서 죄송함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+      "card_text": "① 미안해요. · mianhaeyo\n미안해요 | 미안한 마음을 전하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 공손하게 사과하는 말\nI am sorry.\n\n③ 늦어서 미안합니다. · neujeoseo mianhamnida\n느저서 미안함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
       "caption": "오늘의 초급 표현",
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
-      "model": "reviewed-lesson-005-2026-12-06"
+      "model": "reviewed-lesson-005-2026-12-09"
     },
     "chinese_sos1": {
       "card_text": "① 对不起。 · duìbuqǐ\n뚜이부치 | 미안합니다\nI am sorry.\n\n② 不好意思。 · bù hǎoyìsi\n부 하오이스 | 실례합니다\nExcuse me.\n\n③ 对不起，我迟到了。 · duìbuqǐ, wǒ chídào le\n뚜이부치 워 츠다오 러 | 늦어서 미안합니다\nI am sorry I am late.",
@@ -121,6 +121,13 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-008-2026-12-08"
+    },
+    "english_sos1": {
+      "card_text": "① Again, please. · uh-gen pleez\n어게인 플리즈 | 다시 부탁해요\nAgain, please.\n\n② More slowly, please. · mor sloh-lee pleez\n모어 슬로울리 플리즈 | 더 천천히 부탁해요\nMore slowly, please.\n\n③ Could you say that again? · kood yoo say that uh-gen\n쿠드 유 세이 댓 어게인 | 다시 말해 주시겠어요\nCould you repeat that?",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-008-2026-12-09"
     }
   }
 }
