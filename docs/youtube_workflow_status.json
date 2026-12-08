@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-07T11:41:45.448513+00:00",
+  "updated_at": "2026-12-08T02:10:15.320994+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -674,9 +674,9 @@
       "channel_id": "UCVBvZwodUF4s57KeNicxQ3w",
       "status": "blocked",
       "error_code": "WAITING_REVIEWED_PACKAGE",
-      "episode_date": "2026-12-07",
-      "checked_at": "2026-12-07T11:41:45.245978+00:00",
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47812117091"
+      "episode_date": "2026-12-08",
+      "checked_at": "2026-12-08T02:10:15.099549+00:00",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47968013448"
     },
     "starbucks": {
       "channel_key": "starbucks",
