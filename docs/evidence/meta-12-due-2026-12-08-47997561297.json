@@ -1,0 +1,31 @@
+{
+  "checked_at_kst": "2026-12-08T14:52:30.370257+09:00",
+  "operation": "due",
+  "destinations": [
+    {
+      "slot_id": "2026-12-08:instagram:seoul_journal1:1",
+      "status": "PREPARATION_FAILED",
+      "error": "Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-08:instagram:seoul_jisoo1:1",
+      "status": "PREPARATION_FAILED",
+      "error": "Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-08:threads:seoul_journal1:1",
+      "status": "MISSING_CREDENTIALS"
+    },
+    {
+      "slot_id": "2026-12-08:instagram:english_sos1:1",
+      "status": "PREPARATION_FAILED",
+      "error": "Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-08:threads:seoul_jisoo1:2",
+      "status": "PUBLISHED",
+      "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrS_QJEZpe"
+    }
+  ],
+  "blocked_or_failed": 4
+}

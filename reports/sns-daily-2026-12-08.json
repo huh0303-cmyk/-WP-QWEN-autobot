@@ -244,5 +244,33 @@
   "native_publication_attempted": false,
   "speech_run_status": "STOPPED_RUNTIME_OVERRUN",
   "speech_verified_phrase_count": 5,
-  "speech_rejected_phrase_count": 2
+  "speech_rejected_phrase_count": 2,
+  "corrected_preview_run": 47997261489,
+  "corrected_preview_status": "SUCCESS",
+  "due_run": 47997561297,
+  "today_publications": [
+    {
+      "publication_key": "2026-12-08:threads:seoul_jisoo1:1",
+      "status": "PUBLISHED",
+      "lesson_number": null,
+      "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrKpkHEd5v"
+    },
+    {
+      "publication_key": "2026-12-08:threads:english_sos1:1",
+      "status": "PUBLISHED",
+      "lesson_number": 7,
+      "public_url": "https://www.threads.com/@english_sos1/post/DgrKrI4ES7u"
+    },
+    {
+      "publication_key": "2026-12-08:threads:seoul_jisoo1:2",
+      "status": "PUBLISHED",
+      "lesson_number": null,
+      "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrS_QJEZpe"
+    }
+  ],
+  "chinese_corrected_public_post": false,
+  "future_valid_threads": {
+    "chinese_sos1": "18:55",
+    "japanese_sos1": "22:03"
+  }
 }
