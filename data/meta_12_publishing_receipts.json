@@ -712,5 +712,21 @@
     "id": "17915249610483379",
     "public_url": "https://www.threads.com/@english_sos1/post/DgrKrI4ES7u",
     "published_at_kst": "2026-12-08T13:40:06.865129+09:00"
+  },
+  "2026-12-08:threads:seoul_jisoo1:2": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "seoul_jisoo1",
+    "expected_handle": "seoul_jisoo1",
+    "at_kst": "2026-12-08T14:52:30.370257+09:00",
+    "content_sha256": "643ddb7169836a6d3a05437523d97963fd1d9a9c089f67e2350324dbdcec4e99",
+    "content_model": "original-editorial-2026-12-08",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-08_threads_seoul_jisoo1_2.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-08_threads_seoul_jisoo1_2.png",
+    "tts": null,
+    "lesson_number": null,
+    "caption": "도시락통은 칸이 어떻게 나뉘는지도 살펴봐.\n분리 가능한 부품과 세척 안내를 같이 확인해.\n어떤 음식을 주로 담아 다녀?",
+    "card_text": "1. 내부 칸 구조 확인\n칸막이와 용기의 내부 치수를 살펴봐.\n\n2. 세척 안내 읽기\n분리 가능한 부품과 관리 방법을 확인해.\n\n3. 사용 조건 확인\n가열이나 보관은 제품별 안내를 따라 확인해."
   }
 }
