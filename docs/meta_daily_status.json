@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-07T16:57:56.707230+09:00",
-  "audit_run_id": "47776052889",
+  "recorded_at_kst": "2026-12-08T19:53:02.855468+09:00",
+  "audit_run_id": "48044046644",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -51,8 +51,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": "2026-12-06T17:06:46.333635+09:00",
-      "last_public_url": "https://www.threads.com/@english_sos1/post/DgmYzynlpbt",
+      "last_published_at_kst": "2026-12-08T13:40:06.865129+09:00",
+      "last_public_url": "https://www.threads.com/@english_sos1/post/DgrKrI4ES7u",
       "receipt_status": "PUBLISHED"
     },
     {
@@ -77,8 +77,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일1회",
-      "last_published_at_kst": "2026-12-06T17:06:46.333635+09:00",
-      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgmY1IZFvME",
+      "last_published_at_kst": "2026-12-07T22:19:34.577674+09:00",
+      "last_public_url": "https://www.threads.com/@japanese_sos1/post/DgphYzcIN3a",
       "receipt_status": "PUBLISHED"
     },
     {
@@ -129,8 +129,8 @@
       "identity_verified": true,
       "http_status": 200,
       "cadence": "일2회",
-      "last_published_at_kst": "2026-12-06T17:58:27.731074+09:00",
-      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgmerdiG_5t",
+      "last_published_at_kst": "2026-12-08T14:52:46.313600+09:00",
+      "last_public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrS_QJEZpe",
       "receipt_status": "PUBLISHED"
     },
     {
