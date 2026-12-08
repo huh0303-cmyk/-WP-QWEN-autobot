@@ -10,7 +10,7 @@
       "lesson_number": 5,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "AUDIO_REVIEW_NEEDED",
         "language": "Korean",
         "repetitions": 3,
         "texts": [
@@ -31,7 +31,7 @@
       "lesson_number": 7,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "ASR_VERIFIED",
         "language": "English",
         "repetitions": 3,
         "texts": [
@@ -41,7 +41,8 @@
         ]
       },
       "account_key": "english_sos1",
-      "card_path": "demo_assets/meta_12/course-2026-12-08-english_sos1-007.png"
+      "card_path": "demo_assets/meta_12/course-2026-12-08-english_sos1-007.png",
+      "video_path": "artifacts\\pinokio-course-2026-12-08\\english_sos1-lesson-007.mp4"
     },
     {
       "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
@@ -52,7 +53,7 @@
       "lesson_number": 8,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "INCOMPLETE_NOT_RELEASED",
         "language": "Japanese",
         "repetitions": 3,
         "texts": [
@@ -73,7 +74,7 @@
       "lesson_number": 5,
       "tts": {
         "requested_provider": "Pinokio-installed TTS",
-        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "status": "INCOMPLETE_NOT_RELEASED",
         "language": "Chinese",
         "repetitions": 3,
         "texts": [
@@ -238,5 +239,10 @@
     "precision": "bfloat16",
     "bounded_attempt": "At most one retry on improved memory; stop if no verified WAV after five minutes"
   },
-  "chinese_lesson5_corrected_source": true
+  "chinese_lesson5_corrected_source": true,
+  "native_status": "BLOCKED_KOREAN_ASR_MISMATCH",
+  "native_publication_attempted": false,
+  "speech_run_status": "STOPPED_RUNTIME_OVERRUN",
+  "speech_verified_phrase_count": 5,
+  "speech_rejected_phrase_count": 2
 }

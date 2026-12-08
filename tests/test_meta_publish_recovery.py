@@ -25,6 +25,20 @@ def test_delayed_shopping_keeps_gap_and_holds_uncertain_destination(publisher):
 import pytest
 
 
+def test_reviewed_rejected_lesson_correction_uses_card_content(publisher):
+    import hashlib
+    post={'caption':'Chinese lesson5','card_text':'对不起。','lesson_number':5,'model':'reviewed-lesson-005'}
+    row={'platform':'threads','account_key':'chinese_sos1','status':'PUBLISHED','quality_status':'REJECTED_TOPIC_MISMATCH','lesson_number':5,'card_text':'苹果','content_sha256':hashlib.sha256(post['caption'].encode()).hexdigest()}
+    check=lambda p:publisher.duplicate_content('chinese_sos1','threads',p,{'prior':row})
+    assert not check(post)
+    assert check(dict(post,card_text='苹果'))
+    assert check(dict(post,model='unreviewed-model'))
+    row['quality_status']='ACCEPTED'
+    assert check(post)
+    row['quality_status']='REJECTED_TOPIC_MISMATCH';row['status']='ATTEMPT_RESERVED'
+    assert check(post)
+
+
 @pytest.fixture
 def publisher(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
