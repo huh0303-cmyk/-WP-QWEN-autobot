@@ -666,7 +666,7 @@
     "published_at_kst": "2026-12-07T22:37:31.311983+09:00"
   },
   "2026-12-08:threads:seoul_jisoo1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "seoul_jisoo1",
     "expected_handle": "seoul_jisoo1",
@@ -679,10 +679,13 @@
     "tts": null,
     "lesson_number": null,
     "caption": "마우스는 사진만 보고 크기를 고르지 마.\n손에 놓을 길이랑 연결 방식을 함께 확인해 봐.\n작은 마우스가 편해, 큰 게 편해?",
-    "card_text": "1. 제품 치수 확인\n가로·세로·높이를 제품 안내에서 찾아봐.\n\n2. 연결 방식 확인\n쓰는 기기의 단자와 연결 안내를 비교해.\n\n3. 보관과 이동 고려\n자주 들고 다니면 가방 안 자리도 확인해."
+    "card_text": "1. 제품 치수 확인\n가로·세로·높이를 제품 안내에서 찾아봐.\n\n2. 연결 방식 확인\n쓰는 기기의 단자와 연결 안내를 비교해.\n\n3. 보관과 이동 고려\n자주 들고 다니면 가방 안 자리도 확인해.",
+    "id": "18102232685113014",
+    "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrKpkHEd5v",
+    "published_at_kst": "2026-12-08T13:39:54.507392+09:00"
   },
   "2026-12-08:threads:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "threads",
     "account_key": "english_sos1",
     "expected_handle": "english_sos1",
@@ -705,6 +708,9 @@
     },
     "lesson_number": 7,
     "caption": "📚 오늘의 영어 초급 · 7강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① It is okay. · it iz oh-kay\n잇 이즈 오케이 | 괜찮아요\nIt is all right.\n\n② No problem. · noh prob-lem\n노 프라블럼 | 문제없어요\nNo problem.\n\n③ Take your time. · tayk yor taim\n테이크 유어 타임 | 천천히 해도 돼요\nThere is no need to hurry."
+    "card_text": "① It is okay. · it iz oh-kay\n잇 이즈 오케이 | 괜찮아요\nIt is all right.\n\n② No problem. · noh prob-lem\n노 프라블럼 | 문제없어요\nNo problem.\n\n③ Take your time. · tayk yor taim\n테이크 유어 타임 | 천천히 해도 돼요\nThere is no need to hurry.",
+    "id": "17915249610483379",
+    "public_url": "https://www.threads.com/@english_sos1/post/DgrKrI4ES7u",
+    "published_at_kst": "2026-12-08T13:40:06.865129+09:00"
   }
 }
