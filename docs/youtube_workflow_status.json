@@ -93,11 +93,11 @@
       "channel_key": "silent_era",
       "channel_id": "UCLvy6kSpC8-7o3hnSrfQ47g",
       "display_name": "CINEMA_TV3",
-      "checked_at": "2026-12-08T02:38:06.539640+00:00",
+      "checked_at": "2026-12-08T19:08:02.466863+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/47972317947",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48138246104",
       "handle": "@OLD_HOLLYWOOD1"
     },
     "retro_reels": {
@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-08T19:08:00.665901+00:00",
+  "updated_at": "2026-12-08T19:08:02.866656+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
