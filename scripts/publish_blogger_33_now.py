@@ -130,10 +130,10 @@ class RejectedBloggerDraft(RuntimeError):
 def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None) -> tuple[str, str, list[str], str, str, int, list[str]]:
     if str(site["language"]).lower().startswith("ko"):
         lang_rule = ("반드시 한국어로만 작성하세요. 제목·본문·소제목·라벨 전부 한글이어야 하며 영어 문장은 절대 쓰지 않습니다 "
-                     "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~3500자를 목표로 하고, 2500자 미만이나 4500자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
+                     "(고유명사·약어만 예외). 본문 분량은 HTML 태그와 공백을 제외한 한글 3000~3500자를 목표로 하되 3800자를 절대 넘기지 마세요(섹션당 2~3개 짧은 문단). 2500자 미만이나 4500자 초과는 폐기됩니다. 영어로 쓰면 폐기됩니다. "
                      "image_subject 만 영어 단어 2~5개로 씁니다.")
     else:
-        lang_rule = ("English: write 580-640 words TOTAL across headings and body, aiming for 3000-3500 visible characters excluding spaces and HTML tags; under 2500 or over 4500 is rejected. Keep every required H2 section, including the three-question FAQ, key takeaways and verification sources, concise. The word budget includes ALL sections, lists and the closing note. Count words before returning JSON. For English articles use Latin script only: "
+        lang_rule = ("English: write 480-540 words TOTAL across headings and body, aiming for 3000-3500 visible characters excluding spaces and HTML tags and never above 3800; under 2500 or over 4500 is rejected. Keep every required H2 section, including the three-question FAQ, key takeaways and verification sources, concise. The word budget includes ALL sections, lists and the closing note. Count words before returning JSON. For English articles use Latin script only: "
                      "write Korean names and terms in romanization (e.g. Gyeongbokgung), with no Hangul characters anywhere in title, body or labels.")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
     topic = requested_topic or site["theme"]
@@ -310,9 +310,10 @@ def main() -> int:
                                 "of 3000-3500 visible characters (excluding spaces and HTML) in either language, "
                                 "with fuller paragraphs of practical detail under every heading.")
                     elif ("ARTICLE_LENGTH_BLOCKED" in _msg or "length quality gate" in _msg) and _n > 4500:
-                        hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, far too long. Rewrite it TIGHTER at "
+                        _cut = max(1, round((_n - 3300) * 100 / _n))
+                        hint = (f"\nIMPORTANT: your previous draft had {_n} visible characters, far too long (limit 4500, target 3300). Cut roughly {_cut}% of the text: shorten every paragraph, merge or trim sections and drop examples. Rewrite it TIGHTER at "
                                 "3000-3500 visible characters (excluding spaces and HTML): fewer sections, no repetition, no filler. "
-                                "Never exceed 4500. For English, use only 520-580 words TOTAL including headings and lists; "
+                                "Never exceed 3800. For English, use only 480-540 words TOTAL including headings and lists; "
                                 "Keep the required FAQ and all required headings concise, not omitted. Preserve required sources and practical details.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
