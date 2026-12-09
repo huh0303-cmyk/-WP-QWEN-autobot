@@ -1,1 +1,1 @@
-{"day": "2026-12-09", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-09-blogger_seoul_intl_school_guide-58c784bd", "claimed_at": "2026-12-09T14:48:02.616668+09:00", "run_id": 48238783193, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-09", "status": "PUBLISHED", "public_url": "https://seoulintlschoolguide.blogspot.com/2026/12/online-topik-classes-and-virtual-study.html", "published_at": "2026-12-08T21:48:43.771-08:00"}
