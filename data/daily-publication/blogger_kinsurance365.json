@@ -1,1 +1,1 @@
-{"day": "2026-12-09", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-09-blogger_kinsurance365-554d81bd", "claimed_at": "2026-12-09T14:41:13.623011+09:00", "run_id": 48237911633, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-09", "status": "PUBLISHED", "public_url": "https://koreainsurance365.blogspot.com/2026/12/what-to-consider-before-buying-private.html", "published_at": "2026-12-09T14:42:01.342+09:00"}
