@@ -1,1 +1,1 @@
-{"day": "2026-12-09", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-09-blogger_koreawedding-f536d7b2", "claimed_at": "2026-12-09T14:51:29.216301+09:00", "run_id": 48239227676, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-09", "status": "PUBLISHED", "public_url": "https://koreawedding365.blogspot.com/2026/12/dual-language-relationship.html", "published_at": "2026-12-09T14:52:11.111+09:00"}
