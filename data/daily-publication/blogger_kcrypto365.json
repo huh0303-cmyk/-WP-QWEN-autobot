@@ -1,1 +1,1 @@
-{"day": "2026-12-07", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-07-blogger_kcrypto365-f27e13a6", "claimed_at": "2026-12-07T22:32:41.587021+09:00", "run_id": 47831755976, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-09", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-09-blogger_kcrypto365-ba1ed9ee", "claimed_at": "2026-12-09T14:43:59.638020+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
