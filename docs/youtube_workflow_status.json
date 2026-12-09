@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-09T12:00:53.862294+00:00",
+  "updated_at": "2026-12-09T12:00:55.940671+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -649,11 +649,11 @@
       "channel_key": "seoul_journal",
       "channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
       "display_name": "SEOUL JOURNAL",
-      "checked_at": "2026-12-08T19:07:38.182885+00:00",
+      "checked_at": "2026-12-09T12:00:51.900880+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48138246104"
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48297138921"
     },
     "health_usa": {
       "channel_key": "health_usa",
