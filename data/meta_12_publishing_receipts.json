@@ -731,5 +731,31 @@
     "id": "18030492449869398",
     "public_url": "https://www.threads.com/@seoul_jisoo1/post/DgrS_QJEZpe",
     "published_at_kst": "2026-12-08T14:52:46.313600+09:00"
+  },
+  "2026-12-09:threads:english_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "threads",
+    "account_key": "english_sos1",
+    "expected_handle": "english_sos1",
+    "at_kst": "2026-12-09T11:06:38.961866+09:00",
+    "content_sha256": "9eb6a0a153217918e2f1b43160b245c13ce01f5cc31432abd7542988d2839f8e",
+    "content_model": "reviewed-lesson-008-2026-12-09",
+    "operation": "due",
+    "image_path": "demo_assets/meta_12/2026-12-09_threads_english_sos1_1.png",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-09_threads_english_sos1_1.png",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "English",
+      "repetitions": 3,
+      "texts": [
+        "Again, please.",
+        "More slowly, please.",
+        "Could you say that again?"
+      ]
+    },
+    "lesson_number": 8,
+    "caption": "📚 오늘의 영어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① Again, please. · uh-gen pleez\n어게인 플리즈 | 다시 부탁해요\nAgain, please.\n\n② More slowly, please. · mor sloh-lee pleez\n모어 슬로울리 플리즈 | 더 천천히 부탁해요\nMore slowly, please.\n\n③ Could you say that again? · kood yoo say that uh-gen\n쿠드 유 세이 댓 어게인 | 다시 말해 주시겠어요\nCould you repeat that?"
   }
 }
