@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-09T12:01:22.375880+00:00",
+  "updated_at": "2026-12-09T12:01:24.580634+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -536,11 +536,11 @@
       "channel_key": "language_vi",
       "channel_id": "UCRZ0uc_bxKDMwz3noBBi9KQ",
       "display_name": "Vietnamese_SOS",
-      "checked_at": "2026-12-08T19:08:10.858087+00:00",
+      "checked_at": "2026-12-09T12:01:24.135782+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48138246104",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48297138921",
       "handle": "@Vietnamese_SOS"
     },
     "language_es": {
