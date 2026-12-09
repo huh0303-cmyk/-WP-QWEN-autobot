@@ -129,5 +129,14 @@
       "image_subtitle": "",
       "model": "reviewed-lesson-008-2026-12-09"
     }
+  },
+  "9": {
+    "english_sos1": {
+      "card_text": "① What does this mean? · wut duz this meen\n왓 더즈 디스 민 | 이것은 무슨 뜻인가요\nWhat is the meaning of this?\n\n② What does that word mean? · wut duz that werd meen\n왓 더즈 댓 워드 민 | 그 단어는 무슨 뜻인가요\nWhat is the meaning of that word?\n\n③ Does this mean thank you? · duz this meen thank yoo\n더즈 디스 민 땡큐 | 이것은 고맙다는 뜻인가요\nIs this a way to say thank you?",
+      "caption": "뜻 묻기 세 문장",
+      "image_title": "뜻 묻기",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-009-2026-12-10"
+    }
   }
 }

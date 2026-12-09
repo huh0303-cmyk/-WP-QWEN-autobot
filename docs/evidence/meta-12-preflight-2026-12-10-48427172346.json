@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "publication_attempted": false,
+  "targets": [
+    {
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "identity": "VERIFIED",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 200,
+      "account_id_match": true,
+      "handle_match": true,
+      "resolved_user_id": "29109087228718891"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "japanese_sos1",
+      "expected_handle": "japanese_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "japanese_sos1",
+      "expected_handle": "japanese_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "identity": "MISSING_CREDENTIALS",
+      "write_scope": "NOT_CHECKED"
+    },
+    {
+      "platform": "threads",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": null,
+      "handle_match": false
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_jisoo1",
+      "expected_handle": "seoul_jisoo1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": null,
+      "handle_match": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_jisoo1",
+      "expected_handle": "seoul_jisoo1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "instagram",
+      "account_key": "seoul_journal1",
+      "expected_handle": "seoul_journal1",
+      "identity": "MISMATCH_OR_API_ERROR",
+      "write_scope": "NOT_CHECKED",
+      "http_status": 401,
+      "account_id_match": false,
+      "handle_match": false
+    },
+    {
+      "platform": "threads",
+      "account_key": "seoul_journal1",
+      "expected_handle": "seoul_journal1",
+      "identity": "MISSING_CREDENTIALS",
+      "write_scope": "NOT_CHECKED"
+    }
+  ],
+  "identity_verified_count": 1,
+  "identity_target_count": 12,
+  "missing_or_mismatched": [
+    "META_INSTAGRAM_ENGLISH_SOS1",
+    "META_INSTAGRAM_JAPANESE_SOS1",
+    "META_THREADS_JAPANESE_SOS1",
+    "META_INSTAGRAM_CHINESE_SOS1",
+    "META_THREADS_CHINESE_SOS1",
+    "META_INSTAGRAM_KOREAN_SOS1",
+    "META_THREADS_KOREAN_SOS1",
+    "META_INSTAGRAM_SEOUL_JISOO1",
+    "META_THREADS_SEOUL_JISOO1",
+    "META_INSTAGRAM_SEOUL_JOURNAL1",
+    "META_THREADS_SEOUL_JOURNAL1"
+  ],
+  "result": "INCOMPLETE"
+}
