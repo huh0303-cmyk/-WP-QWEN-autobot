@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T15:34:14.711737+09:00",
-  "count": 119,
+  "generated_at": "2026-12-10T07:22:33.522101+09:00",
+  "count": 121,
   "properties": [
     {
       "siteUrl": "https://beauty.k-health365.com/",
@@ -365,6 +365,22 @@
     {
       "siteUrl": "https://www.kworld365.com/",
       "permissionLevel": "siteOwner"
+    },
+    {
+      "siteUrl": "sc-creator-profile:tiktok.com/user/chriskec8",
+      "permissionLevel": "siteOwner",
+      "platformProperty": {
+        "platform": "tiktok",
+        "handle": "chriskec8"
+      }
+    },
+    {
+      "siteUrl": "sc-creator-profile:youtube.com/channel/da24iur-je7qbutwv5jlqa",
+      "permissionLevel": "siteOwner",
+      "platformProperty": {
+        "platform": "youtube",
+        "handle": "seoultopik"
+      }
     },
     {
       "siteUrl": "sc-domain:jobinkorea365.com",
