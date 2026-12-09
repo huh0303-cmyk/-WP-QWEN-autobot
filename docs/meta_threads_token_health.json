@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T07:16:53.103970+00:00",
+  "checked_at": "2026-12-09T06:06:50.500248+00:00",
   "publication_attempted": false,
   "write_scope": "NOT_CHECKED",
   "renew_requested": true,
@@ -7,7 +7,7 @@
     {
       "account_key": "english_sos1",
       "expected_handle": "english_sos1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
       "identity_verified": true,
       "renewal": "NOT_DUE",
       "publication_attempted": false,
@@ -18,29 +18,27 @@
     {
       "account_key": "japanese_sos1",
       "expected_handle": "japanese_sos1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
-      "identity_verified": true,
-      "renewal": "NOT_DUE",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
+      "identity_verified": false,
+      "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
-      "resolved_user_id": "29215504688106894",
-      "secret_updated_at": "2026-12-03T18:27:31+00:00",
-      "status": "IDENTITY_VERIFIED"
+      "status": "AUTH_OR_IDENTITY_FAILED",
+      "error": "HTTP_401"
     },
     {
       "account_key": "chinese_sos1",
       "expected_handle": "chinese.sos1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
-      "identity_verified": true,
-      "renewal": "NOT_DUE",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
+      "identity_verified": false,
+      "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
-      "resolved_user_id": "29914022278201637",
-      "secret_updated_at": "2026-12-05T03:51:37+00:00",
-      "status": "IDENTITY_VERIFIED"
+      "status": "AUTH_OR_IDENTITY_FAILED",
+      "error": "HTTP_401"
     },
     {
       "account_key": "korean_sos1",
       "expected_handle": "korean_sos1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
       "identity_verified": false,
       "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
@@ -50,18 +48,17 @@
     {
       "account_key": "seoul_jisoo1",
       "expected_handle": "seoul_jisoo1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
-      "identity_verified": true,
-      "renewal": "NOT_DUE",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
+      "identity_verified": false,
+      "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
-      "resolved_user_id": "29598479706425784",
-      "secret_updated_at": "2026-12-03T18:32:15+00:00",
-      "status": "IDENTITY_VERIFIED"
+      "status": "AUTH_OR_IDENTITY_FAILED",
+      "error": "HTTP_401"
     },
     {
       "account_key": "seoul_journal1",
       "expected_handle": "seoul_journal1",
-      "checked_at": "2026-12-08T07:16:53.103970+00:00",
+      "checked_at": "2026-12-09T06:06:50.500248+00:00",
       "identity_verified": false,
       "renewal": "NOT_ATTEMPTED",
       "publication_attempted": false,
