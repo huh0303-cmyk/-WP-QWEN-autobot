@@ -1,1 +1,1 @@
-{"day": "2026-12-09", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-09-wp_ktech365-e1175355", "claimed_at": "2026-12-09T14:38:45.934081+09:00", "run_id": 48237605477, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-09", "status": "PUBLISHED", "public_url": "https://ktech365.com/ministry-confirms-scale-and-target-sectors-for-korea-2027-ai-budget-allocation/", "published_at": "2026-12-09T05:42:26Z"}
