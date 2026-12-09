@@ -1,0 +1,32 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-10:threads:english_sos1:1",
+      "status": "PREVIEW",
+      "platform": "threads",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "at_kst": "2026-12-10T08:10:19.199018+09:00",
+      "content_sha256": "b54c5a8d42cb7043a3162d4bc1439a4b286d89fe5f167c86221221d83debaff2",
+      "content_model": "reviewed-lesson-009-2026-12-10",
+      "operation": "preview",
+      "image_path": "demo_assets/meta_12/2026-12-10_threads_english_sos1_1.png",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-10_threads_english_sos1_1.png",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "What does this mean?",
+          "What does that word mean?",
+          "Does this mean thank you?"
+        ]
+      },
+      "lesson_number": 9,
+      "caption": "📚 오늘의 영어 초급 · 9강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① What does this mean? · wut duz this meen\n왓 더즈 디스 민 | 이것은 무슨 뜻인가요\nWhat is the meaning of this?\n\n② What does that word mean? · wut duz that werd meen\n왓 더즈 댓 워드 민 | 그 단어는 무슨 뜻인가요\nWhat is the meaning of that word?\n\n③ Does this mean thank you? · duz this meen thank yoo\n더즈 디스 민 땡큐 | 이것은 고맙다는 뜻인가요\nIs this a way to say thank you?"
+    }
+  ]
+}
