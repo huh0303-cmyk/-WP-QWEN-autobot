@@ -252,5 +252,14 @@
   "static_cards_visually_checked": 6,
   "native_queue_pending_count": 0,
   "editorial_journal_status": "BLOCKED_NO_REVIEWED_SOURCE_QUEUE",
-  "unchanged_auth_recovery_hold": "Existing Aside updater failure / unsupported local browser; no owner-consent screen pending, no repeated stale handoff"
+  "unchanged_auth_recovery_hold": "Existing Aside updater failure / unsupported local browser; no owner-consent screen pending, no repeated stale handoff",
+  "preview": {
+    "run_id": "48427714006",
+    "status": "SUCCESS",
+    "verified_destinations": [
+      "threads:english_sos1"
+    ],
+    "lesson_number": 9,
+    "publication_attempted": false
+  }
 }
