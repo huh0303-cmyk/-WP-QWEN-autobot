@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-10-wp_kfinance365-e47cd04f", "claimed_at": "2026-12-10T18:34:12.088746+09:00", "run_id": 48515926981, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-10", "status": "PUBLISHED", "public_url": "https://kfinance365.com/digital-banking-security-protocols-and-technology-finance-tools-for-expatriates-in-korea/", "published_at": "2026-12-10T09:37:50Z"}
