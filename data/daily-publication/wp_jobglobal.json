@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-10-wp_jobglobal-c68e52b4", "claimed_at": "2026-12-10T06:35:56.149073+09:00", "run_id": 48410957631, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-10", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.com/connecting-corporate-hiring-needs-with-global-talent-fair-korea-employers-for-streamlined-recruitment/", "published_at": "2026-12-09T22:42:56Z"}
