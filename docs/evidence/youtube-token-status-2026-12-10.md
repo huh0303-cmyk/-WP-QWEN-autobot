@@ -101,7 +101,7 @@ Chairman direction (19:45 KST): Korean viewers first, Coupang Partners links fir
 
 | Channel | Content | KST upload | Coupang links used (repo-verified only) |
 |---|---|---|---|
-| Global Pick | 외국인이 놀란 한국 (foreigners' reactions, news cards) | 08:47 | Coupang Home link |
+| Global Pick | 외국인이 놀란 한국 (foreigners' reactions, news cards) | 08:47 | SEOULMALL only |
 | K-life | 요즘 한국에서 잘 팔리는 핫템 | 11:23 | beauty + health weekly set, Coupang Home |
 | K-health | 건강기능식품 이야기 (+ MFDS/KDCA links, not-a-medicine notice) | 13:41 | health weekly set (5) |
 | K-trip | 호텔·여행 | 16:17 | ktrip365 travel items, Coupang Home |
@@ -113,3 +113,4 @@ Chairman direction (19:45 KST): Korean viewers first, Coupang Partners links fir
 - Old `seoul-jisoo-daily-shorts.yml` schedule retired (every run failed: old youtube-channels credentials invalid_client); manual run kept.
 - Gaps: no fashion or hotel Coupang links in the repo yet (Coupang Home link used instead). Global Pick reaction-video remake (CC BY source clips) stays on the PC pipeline; GitHub runners make card versions.
 - Not yet verified: a real private upload per channel (needs this workflow on main for schedule/dispatch).
+- 2026-12-10 20:00 KST: Chairman supplied store link SEOULMALL = https://influencers.coupang.com/s/seoulshop. It now replaces the Coupang Home link and appears on every channel's description and recommendation card (config `shared_store_link`).

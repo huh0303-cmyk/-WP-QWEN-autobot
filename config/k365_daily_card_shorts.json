@@ -34,14 +34,7 @@
       ],
       "category_id": "19",
       "disclaimer": "",
-      "affiliate": [
-        {
-          "source": "data/affiliate/coupang-links.json",
-          "ids": [
-            "coupang_home_recommended_20261031"
-          ]
-        }
-      ],
+      "affiliate": [],
       "affiliate_picks_per_day": 2
     },
     {
@@ -76,12 +69,6 @@
         {
           "source": "config/affiliate/global-weekly-10.json",
           "category": "health_functional_foods"
-        },
-        {
-          "source": "data/affiliate/coupang-links.json",
-          "ids": [
-            "coupang_home_recommended_20261031"
-          ]
         }
       ],
       "affiliate_picks_per_day": 2
@@ -146,12 +133,6 @@
         {
           "source": "data/affiliate/ktrip365-products.json",
           "category_prefix": "korea_"
-        },
-        {
-          "source": "data/affiliate/coupang-links.json",
-          "ids": [
-            "coupang_home_recommended_20261031"
-          ]
         }
       ],
       "affiliate_picks_per_day": 2
@@ -215,17 +196,18 @@
         {
           "source": "config/affiliate/global-weekly-10.json",
           "category": "k_beauty_skincare"
-        },
-        {
-          "source": "data/affiliate/coupang-links.json",
-          "ids": [
-            "coupang_home_recommended_20261031"
-          ]
         }
       ],
       "affiliate_picks_per_day": 2
     }
   ],
   "direction_confirmed": "2026-12-10 19:45 KST Chairman: Korean viewers first; every channel carries Coupang Partners links first. Seoul Jisoo=celebrity shopping, K-health=health functional foods, K-trip=hotels/travel booking (domestic first), K-Beauty=cosmetics, Global Pick=foreigners' reactions to Korea, K-life=Korea best-selling hot items.",
-  "affiliate_sources_note": "Only account-generated Coupang Partners URLs already stored in the repo are used; never invent URLs. Missing categories (fashion, hotels) fall back to the Coupang Home link until real links are added."
+  "affiliate_sources_note": "SEOULMALL store link goes on every channel. Product picks use only account-generated Coupang Partners URLs already stored in the repo; never invent URLs.",
+  "shared_store_link": {
+    "name": "SEOULMALL",
+    "url": "https://influencers.coupang.com/s/seoulshop",
+    "program": "Coupang (influencer storefront)",
+    "supplied_by": "Chairman 2026-12-10 20:00 KST",
+    "applies_to": "all channels"
+  }
 }

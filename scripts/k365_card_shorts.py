@@ -144,6 +144,14 @@ def _affiliate_rows(spec):
     return out
 
 
+def shared_store(data):
+    link = data.get("shared_store_link") or {}
+    url = link.get("url", "")
+    if not url.startswith("https://influencers.coupang.com/") and not url.startswith("https://link.coupang.com/"):
+        raise RuntimeError("shared store link missing or not a Coupang URL")
+    return {"title": link.get("name", "SEOULMALL"), "url": url}
+
+
 def affiliate_picks(channel, day):
     """Rotate verified account-generated Coupang links by KST day. Never invent links."""
     pool, seen = [], set()
@@ -153,7 +161,7 @@ def affiliate_picks(channel, day):
                 seen.add(r["url"])
                 pool.append(r)
     if not pool:
-        raise RuntimeError(f"no verified Coupang Partners link for {channel['key']}; no publication")
+        return []
     n = min(channel.get("affiliate_picks_per_day", 2), len(pool))
     start = dt.date(int(day[:4]), int(day[4:6]), int(day[6:])).toordinal() % len(pool)
     return [pool[(start + i) % len(pool)] for i in range(n)]
@@ -171,11 +179,14 @@ def narration(channel, items):
     return " ".join(parts)
 
 
-def build_description(channel, items, day, picks):
+def build_description(channel, items, day, picks, store=None):
     lines = [f"{channel['headline']} ({day[:4]}.{day[4:6]}.{day[6:]}) - {channel['display_name']} 자체 제작 카드뉴스", ""]
+    if store:
+        lines.append(f"🛒 {store['title']} 쇼핑몰: {store['url']}")
     if picks:
         lines.append("오늘의 추천템 (쿠팡):")
         lines += [f"- {p['title']}\n  {p['url']}" for p in picks]
+    if store or picks:
         lines += [AD_DISCLOSURE, ""]
     lines.append("출처 (보도 원문):")
     for i, it in enumerate(items, 1):
@@ -221,7 +232,7 @@ def _draw_wrapped(d, text, font, box, fill, width_chars, max_lines, stroke=0):
         y += h + gap
 
 
-def render_cards(channel, items, day, out_dir, picks=()):
+def render_cards(channel, items, day, out_dir, picks=(), store=None):
     from PIL import Image, ImageDraw
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -256,13 +267,13 @@ def render_cards(channel, items, day, out_dir, picks=()):
         _draw_wrapped(d, "출처: " + it["source"], small, (60, 1440, W - 60, 1520), accent, 30, 1)
         cards.append(img)
 
-    if picks:
+    if picks or store:
         img, d = base()
-        _draw_wrapped(d, "오늘의 추천템", big, (60, 260, W - 60, 460), accent, 10, 1, stroke=3)
+        _draw_wrapped(d, "오늘의 추천템" if picks else "SEOULMALL", big, (60, 260, W - 60, 460), accent, 10, 1, stroke=3)
         y = 560
-        for p in picks:
+        for p in (picks or [{"title": "설명란 SEOULMALL에서 오늘의 핫템 보기"}]):
             d.rounded_rectangle((60, y, W - 60, y + 380), radius=30, fill=(255, 255, 255))
-            _draw_wrapped(d, p["title"], mid, (100, y + 20, W - 100, y + 360), (20, 20, 20), 13, 4)
+            _draw_wrapped(d, p["title"].split(",")[0][:36], mid, (100, y + 20, W - 100, y + 360), (20, 20, 20), 13, 4)
             y += 430
         _draw_wrapped(d, "링크는 설명란 · 쿠팡 파트너스 광고 포함", small, (60, 1520, W - 60, 1600), (255, 255, 255), 30, 1)
         cards.append(img)
@@ -400,16 +411,17 @@ def main(argv=None):
             print("SKIP already uploaded today", tag, flush=True)
             return 0
 
+    store = shared_store(data)
     picks = affiliate_picks(channel, day)
     items = fetch_items(channel)
     print("SOURCES_OK", json.dumps(items, ensure_ascii=False), flush=True)
-    cards = render_cards(channel, items, day, out, picks)
+    cards = render_cards(channel, items, day, out, picks, store)
     audio = out / "voice.mp3"
     tts(narration(channel, items), audio, data["tts"]["voice"], data["tts"]["rate"])
     video, seconds = assemble(cards, audio, out)
     title = build_title(channel, items)
-    description = build_description(channel, items, day, picks)
-    manifest.update(status="PREPARED", items=items, affiliate=picks, title=title, seconds=round(seconds, 1), video=str(video))
+    description = build_description(channel, items, day, picks, store)
+    manifest.update(status="PREPARED", items=items, affiliate=picks, store=store, title=title, seconds=round(seconds, 1), video=str(video))
     if args.upload:
         receipt = upload(svc, channel, video, title, description)
         manifest.update(status="VERIFIED_PRIVATE", receipt=receipt)

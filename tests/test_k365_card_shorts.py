@@ -67,10 +67,20 @@ def test_old_seoul_jisoo_schedule_retired():
     assert "schedule:" not in text
 
 
+def test_seoulmall_store_link_on_every_channel():
+    data = k.load_config()
+    store = k.shared_store(data)
+    assert store == {"title": "SEOULMALL", "url": "https://influencers.coupang.com/s/seoulshop"}
+    items = [{"title": "기사 제목", "source": "연합뉴스", "link": "https://n/1"}] * 3
+    for c in data["channels"]:
+        desc = k.build_description(c, items, "20261210", k.affiliate_picks(c, "20261210"), store)
+        assert store["url"] in desc and k.AD_DISCLOSURE in desc
+
+
 def test_affiliate_links_are_verified_coupang_for_every_channel():
     for c in k.load_config()["channels"]:
         picks = k.affiliate_picks(c, "20261210")
-        assert picks, c["key"]
+        assert picks or c["key"] == "globalpick", c["key"]
         assert all(p["url"].startswith("https://link.coupang.com/a/") for p in picks)
         assert len({p["url"] for p in picks}) == len(picks)
 
