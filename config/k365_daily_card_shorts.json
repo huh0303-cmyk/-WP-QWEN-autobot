@@ -20,7 +20,6 @@
       "cron_utc": "47 23 * * *",
       "scheduled": true,
       "headline": "외국인이 놀란 한국",
-      "query": "(외국인 OR 외신 OR 해외 반응 OR 관광객) 한국 (감탄 OR 놀란 OR 열풍 OR 화제) when:2d",
       "palette": [
         "#0b3d91",
         "#ffd23f"
@@ -35,7 +34,39 @@
       "category_id": "19",
       "disclaimer": "",
       "affiliate": [],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "외국인 한국 반응 when:2d",
+        "외국인 관광객 한국 when:2d",
+        "해외 반응 한국 when:2d",
+        "외신 한국 열풍 when:2d",
+        "K컬처 해외 인기 when:2d"
+      ],
+      "must_include_any": [
+        "외국인",
+        "외신",
+        "해외",
+        "관광객",
+        "K-",
+        "K팝",
+        "한류",
+        "세계"
+      ],
+      "must_include_any_2": [
+        "한국",
+        "K-",
+        "K팝",
+        "한류",
+        "서울",
+        "BTS",
+        "블랙핑크",
+        "아이돌",
+        "케이팝",
+        "한식",
+        "김치",
+        "부산",
+        "제주"
+      ]
     },
     {
       "key": "klife",
@@ -46,7 +77,6 @@
       "cron_utc": "23 2 * * *",
       "scheduled": true,
       "headline": "요즘 한국에서 제일 잘 팔리는 핫템",
-      "query": "(품절 대란 OR 완판 OR 인기 상품 OR 판매량 1위 OR 다이소 OR 올리브영 OR 편의점 신상) when:2d",
       "palette": [
         "#e63946",
         "#f1faee"
@@ -71,7 +101,29 @@
           "category": "health_functional_foods"
         }
       ],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "품절 대란 when:2d",
+        "완판 인기 상품 when:2d",
+        "다이소 인기 when:2d",
+        "올리브영 인기 when:2d",
+        "편의점 신상 when:2d",
+        "판매량 1위 when:2d",
+        "쿠팡 인기 when:2d"
+      ],
+      "must_include_any": [
+        "품절",
+        "완판",
+        "인기",
+        "신상",
+        "1위",
+        "대란",
+        "다이소",
+        "올리브영",
+        "편의점",
+        "출시",
+        "판매"
+      ]
     },
     {
       "key": "khealth",
@@ -82,7 +134,6 @@
       "cron_utc": "41 4 * * *",
       "scheduled": true,
       "headline": "오늘의 건강기능식품 이야기",
-      "query": "(건강기능식품 OR 영양제 OR 유산균 OR 오메가3 OR 비타민 OR 콜라겐) when:2d",
       "palette": [
         "#2a9d8f",
         "#ffffff"
@@ -103,7 +154,26 @@
           "category": "health_functional_foods"
         }
       ],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "건강기능식품 when:2d",
+        "영양제 효과 when:2d",
+        "유산균 when:2d",
+        "오메가3 when:2d",
+        "비타민D when:2d",
+        "콜라겐 when:2d"
+      ],
+      "must_include_any": [
+        "건강기능식품",
+        "영양제",
+        "유산균",
+        "오메가3",
+        "비타민",
+        "콜라겐",
+        "루테인",
+        "단백질",
+        "건강"
+      ]
     },
     {
       "key": "ktrip",
@@ -114,7 +184,6 @@
       "cron_utc": "17 7 * * *",
       "scheduled": true,
       "headline": "지금 뜨는 호텔·여행",
-      "query": "(호텔 OR 리조트 OR 호캉스 OR 국내 여행 OR 해외여행 인기) when:2d",
       "palette": [
         "#1d3557",
         "#a8dadc"
@@ -135,7 +204,24 @@
           "category_prefix": "korea_"
         }
       ],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "호텔 패키지 when:2d",
+        "리조트 인기 when:2d",
+        "호캉스 when:2d",
+        "국내 여행지 추천 when:2d",
+        "겨울 여행지 when:2d",
+        "해외여행 인기 여행지 when:2d"
+      ],
+      "must_include_any": [
+        "호텔",
+        "리조트",
+        "호캉스",
+        "여행",
+        "숙박",
+        "관광",
+        "항공"
+      ]
     },
     {
       "key": "kbeauty",
@@ -146,7 +232,6 @@
       "cron_utc": "53 10 * * *",
       "scheduled": true,
       "headline": "오늘의 K뷰티 핫템",
-      "query": "(K뷰티 OR 화장품 OR 스킨케어 OR 올리브영 OR 선크림 OR 토너) 인기 when:2d",
       "palette": [
         "#ff6f91",
         "#fff0f5"
@@ -167,7 +252,27 @@
           "category": "k_beauty_skincare"
         }
       ],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "K뷰티 인기 when:2d",
+        "올리브영 화장품 when:2d",
+        "스킨케어 신제품 when:2d",
+        "선크림 인기 when:2d",
+        "화장품 수출 when:2d",
+        "뷰티 브랜드 신제품 when:2d"
+      ],
+      "must_include_any": [
+        "뷰티",
+        "화장품",
+        "스킨케어",
+        "올리브영",
+        "선크림",
+        "토너",
+        "세럼",
+        "립",
+        "쿠션",
+        "K-뷰티"
+      ]
     },
     {
       "key": "seoul_jisoo",
@@ -178,7 +283,6 @@
       "cron_utc": "29 12 * * *",
       "scheduled": true,
       "headline": "스타가 쓴 그 아이템",
-      "query": "(공항패션 OR 연예인 패션 OR 아이돌 패션 OR 스타 착용 OR 연예인 화장품) when:2d",
       "palette": [
         "#111111",
         "#ffcc00"
@@ -198,7 +302,26 @@
           "category": "k_beauty_skincare"
         }
       ],
-      "affiliate_picks_per_day": 2
+      "affiliate_picks_per_day": 2,
+      "queries": [
+        "공항패션 when:2d",
+        "연예인 패션 when:2d",
+        "아이돌 패션 when:2d",
+        "스타 착용 when:2d",
+        "연예인 화장품 when:2d",
+        "셀럽 패션 when:2d"
+      ],
+      "must_include_any": [
+        "패션",
+        "착용",
+        "룩",
+        "공항",
+        "스타일",
+        "화장품",
+        "뷰티",
+        "가방",
+        "코트"
+      ]
     }
   ],
   "direction_confirmed": "2026-12-10 19:45 KST Chairman: Korean viewers first; every channel carries Coupang Partners links first. Seoul Jisoo=celebrity shopping, K-health=health functional foods, K-trip=hotels/travel booking (domestic first), K-Beauty=cosmetics, Global Pick=foreigners' reactions to Korea, K-life=Korea best-selling hot items.",
@@ -209,5 +332,17 @@
     "program": "Coupang (influencer storefront)",
     "supplied_by": "Chairman 2026-12-10 20:00 KST",
     "applies_to": "all channels"
-  }
+  },
+  "exclude_words": [
+    "[포토]",
+    "[사설]",
+    "[칼럼]",
+    "[부고]",
+    "[인사]",
+    "[광고]",
+    "대상 수상",
+    "존경받는",
+    "브랜드 대상",
+    "소비자 만족"
+  ]
 }
