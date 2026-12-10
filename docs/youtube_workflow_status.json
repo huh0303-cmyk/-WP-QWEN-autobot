@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-10T23:36:03.042782+00:00",
+  "updated_at": "2026-12-10T23:36:04.871170+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -525,11 +525,11 @@
       "channel_key": "language_zh",
       "channel_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
       "display_name": "Chinese_SOS",
-      "checked_at": "2026-12-10T03:43:55.699299+00:00",
+      "checked_at": "2026-12-10T23:36:04.496913+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48466490163",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48673804966",
       "handle": "@Chinese_SOS"
     },
     "language_vi": {
