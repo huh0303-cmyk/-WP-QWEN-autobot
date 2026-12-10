@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-10-blogger_kvisa365-2fffbe0b", "claimed_at": "2026-12-10T18:40:17.185772+09:00", "run_id": 48516951801, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-10", "status": "PUBLISHED", "public_url": "https://k-visa365.blogspot.com/2026/12/korea-f-3-dependent-visa-eligibility.html", "published_at": "2026-12-10T18:41:11.016+09:00"}
