@@ -508,7 +508,7 @@
       "processing_status": "succeeded"
     }
   },
-  "updated_at": "2026-12-10T03:44:06.989033+00:00",
+  "updated_at": "2026-12-10T03:44:08.739233+00:00",
   "language_channels": {
     "language_en": {
       "channel_key": "language_en",
@@ -604,11 +604,11 @@
       "channel_key": "ko",
       "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
       "display_name": "서울국제대학-TOPIK센터",
-      "checked_at": "2026-12-09T12:01:36.120205+00:00",
+      "checked_at": "2026-12-10T03:44:08.388698+00:00",
       "stage": "identity_verified",
       "status": "verified",
       "private_only": true,
-      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48297138921",
+      "run_url": "https://github.com/huh0303-cmyk/-WP-QWEN-autobot/actions/runs/48466490163",
       "handle": "@seoul_topik1"
     },
     "ja": {
