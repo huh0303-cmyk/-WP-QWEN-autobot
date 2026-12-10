@@ -1,9 +1,8 @@
 name: Seoul Jisoo daily issue card Shorts
+# 2026-12-10: schedule retired. Chairman set Seoul Jisoo = celebrity shopping + Coupang links;
+# daily upload moved to k365-daily-card-shorts.yml (youtube-channels-2 credentials).
+# The old youtube-channels credentials for this channel are invalid_client; manual run kept for audit.
 on:
-  schedule:
-    - cron: "17 1 * * *"
-    - cron: "47 9 * * *"
-    - cron: "23 13 * * *"
   workflow_dispatch:
     inputs:
       category:

@@ -1,0 +1,99 @@
+name: K365 daily card Shorts (6 channels, youtube-channels-2)
+
+# One private card-news Short per channel per KST day (Chairman, 2026-12-10).
+# Credentials: GitHub environment youtube-channels-2 (youtube-channels is at the 100-secret limit).
+# Free stack only: Google News RSS + Pillow + edge-tts + ffmpeg. Upload is private-first;
+# public transition needs Chairman approval. Channel map: config/k365_daily_card_shorts.json.
+on:
+  schedule:
+    - cron: "47 23 * * *"  # 08:47 KST Global Pick
+    - cron: "23 2 * * *"   # 11:23 KST K-life
+    - cron: "41 4 * * *"   # 13:41 KST K-health
+    - cron: "17 7 * * *"   # 16:17 KST K-trip
+    - cron: "53 10 * * *"  # 19:53 KST K-Beauty
+    - cron: "29 12 * * *"  # 21:29 KST Seoul Jisoo
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel
+        required: true
+        type: choice
+        options: [globalpick, klife, khealth, ktrip, kbeauty, seoul_jisoo]
+      upload:
+        description: Upload as private after the exact channel check (false = build only)
+        required: true
+        default: true
+        type: boolean
+      force:
+        description: Ignore the once-per-KST-day guard
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k365-card-shorts-${{ github.event_name == 'schedule' && github.event.schedule || inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: youtube-channels-2
+    env:
+      PYTHONUTF8: "1"
+      YOUTUBE_OAUTH_CLIENT_ID_GLOBALPICK365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_GLOBALPICK365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_GLOBALPICK365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_GLOBALPICK365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALPICK365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALPICK365 }}
+      YOUTUBE_OAUTH_CLIENT_ID_KLIFE365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KLIFE365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KLIFE365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KLIFE365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KLIFE365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KLIFE365 }}
+      YOUTUBE_OAUTH_CLIENT_ID_KHEALTH365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KHEALTH365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KHEALTH365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KHEALTH365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KHEALTH365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KHEALTH365 }}
+      YOUTUBE_OAUTH_CLIENT_ID_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KTRIP365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KTRIP365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KTRIP365 }}
+      YOUTUBE_OAUTH_CLIENT_ID_KBEAUTY365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KBEAUTY365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KBEAUTY365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KBEAUTY365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KBEAUTY365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KBEAUTY365 }}
+      YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SHOPPING_SEOUL_JISOO1 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_SHOPPING_SEOUL_JISOO1 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free render stack
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-nanum
+          python -m pip install --quiet pillow edge-tts google-api-python-client google-auth
+      - name: Build and upload (private)
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          CHANNEL: ${{ inputs.channel }}
+          UPLOAD: ${{ inputs.upload }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "schedule" ]; then
+            python scripts/k365_card_shorts.py --cron "$CRON" --upload
+          else
+            args=(--channel "$CHANNEL")
+            [ "$UPLOAD" = "true" ] && args+=(--upload)
+            [ "$FORCE" = "true" ] && args+=(--force)
+            python scripts/k365_card_shorts.py "${args[@]}"
+          fi
+      - name: Keep receipt and video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k365-card-shorts-${{ github.run_id }}
+          path: artifacts/k365-card-shorts
+          if-no-files-found: ignore
+          retention-days: 14

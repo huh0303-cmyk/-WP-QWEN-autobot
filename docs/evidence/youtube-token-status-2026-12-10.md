@@ -94,3 +94,22 @@ Seoul Jisoo(@seoul_jisoo, 재발급), Global Pick(@globalpick365), K-life(@korea
 - 못 찾은 것: K-life 운영 방식, 쇼츠 채널의 발행 빈도·시각, 로컬 예약 작업의 실행 시각(클라우드 예약 목록에 없음 — 데스크톱 앱 로컬 예약으로 추정).
 - 충돌: 저장소 `config/seoul_jisoo_daily_politics_sports_affiliate_policy.json`은 Seoul Jisoo를 "정치·시사 + 스포츠 쇼츠 + 건강/K-뷰티 쿠팡 링크"로 정의 → PC 도구의 "연예인 패션 쇼핑"과 다름.
 - 보안: PC 도구의 토큰·클라이언트 파일이 구글 드라이브 동기화 폴더에 평문으로 올라가 있음(값은 기록하지 않음).
+
+## Daily auto-upload for the 6 env-2 channels (2026-12-10, ~20:10 KST)
+
+Chairman direction (19:45 KST): Korean viewers first, Coupang Partners links first on every channel.
+
+| Channel | Content | KST upload | Coupang links used (repo-verified only) |
+|---|---|---|---|
+| Global Pick | 외국인이 놀란 한국 (foreigners' reactions, news cards) | 08:47 | Coupang Home link |
+| K-life | 요즘 한국에서 잘 팔리는 핫템 | 11:23 | beauty + health weekly set, Coupang Home |
+| K-health | 건강기능식품 이야기 (+ MFDS/KDCA links, not-a-medicine notice) | 13:41 | health weekly set (5) |
+| K-trip | 호텔·여행 | 16:17 | ktrip365 travel items, Coupang Home |
+| K-Beauty | K뷰티 핫템 | 19:53 | beauty weekly set (5) |
+| Seoul Jisoo | 스타가 쓴 그 아이템 (celebrity shopping) | 21:29 | beauty weekly set, Coupang Home |
+
+- Workflow `.github/workflows/k365-daily-card-shorts.yml`, environment `youtube-channels-2`, script `scripts/k365_card_shorts.py`, map `config/k365_daily_card_shorts.json`.
+- Each run: channels?mine=true must equal the locked channel_id → Google News RSS (3 recent items, distinct outlets) → 6 original Pillow cards → edge-tts SunHi +20% → ffmpeg 9:16 → upload **private** → re-read video: same channel_id + privacyStatus=private. Once per KST day (tag `[K365-KEY-YYYYMMDD]` in description).
+- Old `seoul-jisoo-daily-shorts.yml` schedule retired (every run failed: old youtube-channels credentials invalid_client); manual run kept.
+- Gaps: no fashion or hotel Coupang links in the repo yet (Coupang Home link used instead). Global Pick reaction-video remake (CC BY source clips) stays on the PC pipeline; GitHub runners make card versions.
+- Not yet verified: a real private upload per channel (needs this workflow on main for schedule/dispatch).
