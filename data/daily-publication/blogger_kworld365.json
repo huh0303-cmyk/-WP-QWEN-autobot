@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-10-blogger_kworld365-e3878f03", "claimed_at": "2026-12-10T18:42:55.324743+09:00", "run_id": 48517426633, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-10", "status": "PUBLISHED", "public_url": "https://kworld365seoul.blogspot.com/2026/12/seoul-pop-up-store-culture-and-brand.html", "published_at": "2026-12-10T01:43:47.531-08:00"}
