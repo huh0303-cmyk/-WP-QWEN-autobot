@@ -1,1 +1,1 @@
-{"day": "2026-12-07", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-07-blogger_kmedical_job_center-e95be31f", "claimed_at": "2026-12-07T22:08:12.234779+09:00", "run_id": 47827275882, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-10", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-10-blogger_kmedical_job_center-9602b3ae", "claimed_at": "2026-12-10T18:45:23.240336+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
