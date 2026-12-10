@@ -84,3 +84,16 @@ def test_token_only_channels_are_authorizable_with_own_profiles_and_not_publishe
     assert not {'globalpick', 'klife', 'khealth', 'ktrip', 'kbeauty'} & published
     ids = [t.channel_id for t in targets.values()]
     assert len(ids) == len(set(ids))
+
+
+def test_token_only_channel_secrets_go_to_second_environment():
+    channel = authorization_targets()['klife']
+    service = Mock()
+    service.channels.return_value.list.return_value.execute.return_value = {'items': [{'id': channel.channel_id}]}
+    with patch('googleapiclient.discovery.build', return_value=service), patch('scripts.interactive_oauth_refresh.subprocess.run', return_value=SimpleNamespace(returncode=0)) as run:
+        save_verified_credentials(channel, CREDS)
+    assert len(run.call_args_list) == 3
+    for call in run.call_args_list:
+        args = call.args[0]
+        assert args[args.index('--env') + 1] == 'youtube-channels-2'
+        assert args[3].endswith('_KLIFE365')

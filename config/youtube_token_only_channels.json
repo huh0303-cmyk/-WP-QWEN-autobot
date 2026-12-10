@@ -4,10 +4,46 @@
   "added_on_kst": "2026-12-10",
   "evidence": "docs/evidence/youtube-token-status-2026-12-10.md (public page handle -> channel_id, 2026-12-10)",
   "channels": [
-    {"key": "globalpick", "display_name": "Global Pick", "handle": "globalpick365", "channel_id": "UCDzwab28u621kYJ2AfBKOQQ", "secret_profile": "GLOBALPICK365"},
-    {"key": "klife", "display_name": "K-life", "handle": "korealife365", "channel_id": "UCH1NozWpSV5fHiEK3hAhhgA", "secret_profile": "KLIFE365"},
-    {"key": "khealth", "display_name": "K-health", "handle": "khealth365", "channel_id": "UCDEOzxqqeGxJTHKm9KTK4HQ", "secret_profile": "KHEALTH365"},
-    {"key": "ktrip", "display_name": "K-trip", "handle": "Ktrip365", "channel_id": "UCiZ3ICOVk7W7p5vWeX9OJ7A", "secret_profile": "KTRIP365"},
-    {"key": "kbeauty", "display_name": "K-Beauty", "handle": "Kbeauty365", "channel_id": "UCqxL3ZXZzOpVYaGQj8CUqMQ", "secret_profile": "KBEAUTY365"}
-  ]
+    {
+      "key": "globalpick",
+      "display_name": "Global Pick",
+      "handle": "globalpick365",
+      "channel_id": "UCDzwab28u621kYJ2AfBKOQQ",
+      "secret_profile": "GLOBALPICK365",
+      "environment": "youtube-channels-2"
+    },
+    {
+      "key": "klife",
+      "display_name": "K-life",
+      "handle": "korealife365",
+      "channel_id": "UCH1NozWpSV5fHiEK3hAhhgA",
+      "secret_profile": "KLIFE365",
+      "environment": "youtube-channels-2"
+    },
+    {
+      "key": "khealth",
+      "display_name": "K-health",
+      "handle": "khealth365",
+      "channel_id": "UCDEOzxqqeGxJTHKm9KTK4HQ",
+      "secret_profile": "KHEALTH365",
+      "environment": "youtube-channels-2"
+    },
+    {
+      "key": "ktrip",
+      "display_name": "K-trip",
+      "handle": "Ktrip365",
+      "channel_id": "UCiZ3ICOVk7W7p5vWeX9OJ7A",
+      "secret_profile": "KTRIP365",
+      "environment": "youtube-channels-2"
+    },
+    {
+      "key": "kbeauty",
+      "display_name": "K-Beauty",
+      "handle": "Kbeauty365",
+      "channel_id": "UCqxL3ZXZzOpVYaGQj8CUqMQ",
+      "secret_profile": "KBEAUTY365",
+      "environment": "youtube-channels-2"
+    }
+  ],
+  "environment_note": "youtube-channels hit GitHub's 100-secret limit on 2026-12-10; these channels store secrets in the youtube-channels-2 environment."
 }
