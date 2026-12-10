@@ -68,3 +68,16 @@ Seoul Jisoo(@seoul_jisoo, 재발급), Global Pick(@globalpick365), K-life(@korea
 
 ## 다음 단계
 총장님이 6개 채널 토큰을 발급하면, 신규 5개는 채널 등록(config)과 시크릿 이름 연결, 점검 대상 추가가 필요함. 발급·시크릿 저장은 이 점검 범위 밖.
+
+## 갱신 — 2026-12-10 19:31~19:37 KST: 6개 채널 토큰 발급 완료
+- `youtube-channels` 환경이 GitHub 시크릿 100개 한도에 도달 → 총장님 승인으로 새 환경 `youtube-channels-2` 생성. 기존 시크릿은 삭제·변경 없음.
+- 총장님 PC에서 `scripts/interactive_oauth_refresh.py`로 채널별 동의 → `channels?mine=true` 결과가 정확한 channel_id와 일치한 경우에만 저장.
+- 저장(youtube-channels-2, 채널마다 CLIENT_ID/CLIENT_SECRET/REFRESH_TOKEN):
+  Global Pick 19:31(GLOBALPICK365), K-life 19:33(KLIFE365), K-health 19:34(KHEALTH365), K-trip 19:35(KTRIP365), K-Beauty 19:36(KBEAUTY365), Seoul Jisoo 19:37(SHOPPING_SEOUL_JISOO1). 총 18개.
+- 첫 시도에서 Seoul Jisoo 대신 서울저널이 선택됨 → channel_id 불일치로 저장 안 됨(안전장치 정상 작동).
+- youtube-channels의 Seoul Jisoo 옛 시크릿 2개(CLIENT_SECRET 없음)는 그대로 남아 있음.
+
+## 남은 일 (미검증)
+- 발행·점검 워크플로가 youtube-channels-2를 읽도록 연결. Seoul Jisoo는 새 환경 값을 쓰도록 변경.
+- 신규 5개 채널을 점검·발행 대상에 등록(채널별 콘텐츠 방향 결정 필요).
+- 연결 후 점검 run에서 6개 채널 identity_verified 확인 전까지는 "토큰 저장됨"일 뿐 업로드 검증 아님.
