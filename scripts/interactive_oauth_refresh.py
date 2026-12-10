@@ -37,6 +37,13 @@ def authorization_targets():
                     secret_profile='LANGUAGE_' + key.upper() if key in LANGUAGE_ALIASES else 'SHOPPING_SEOUL_JISOO1',
                     secret_alias_profiles=[LANGUAGE_ALIASES[key]] if key in LANGUAGE_ALIASES else [],
                     handle=row['handle'])
+    token_only = ROOT / 'config/youtube_token_only_channels.json'
+    if token_only.is_file():
+        for row in json.loads(token_only.read_text(encoding='utf-8')).get('channels', []):
+            if row['key'] in targets or any(t.channel_id == row['channel_id'] for t in targets.values()):
+                raise RuntimeError('token_only_channel_duplicates_existing_target')
+            targets[row['key']] = SimpleNamespace(channel_key=row['key'], channel_id=row['channel_id'],
+                secret_profile=row['secret_profile'], secret_alias_profiles=[], handle=row['handle'])
     public_path = ROOT / 'config/youtube_public_identities_2026-12-01.json'
     if public_path.is_file():
         for row in json.loads(public_path.read_text(encoding='utf-8')).get('channels', []):

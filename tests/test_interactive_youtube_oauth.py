@@ -43,7 +43,7 @@ def test_unknown_identity_never_updates_secrets():
 
 def test_language_and_shopping_targets_use_locked_ids_and_separate_profiles():
     targets = authorization_targets()
-    assert len(targets) == 21
+    assert len(targets) == 26
     assert targets['ko'].channel_id == 'UCdA24IuR-JE7qButWv5jLqA'
     assert targets['ko'].secret_profile == 'LANGUAGE_KO'
     assert targets['ko'].secret_alias_profiles == ['SEOUL_TOPIK']
@@ -73,3 +73,14 @@ def test_identity_http_errors_expose_only_safe_reason_and_save_nothing():
             save_verified_credentials(CHANNEL, CREDS)
     assert 'SENSITIVE' not in str(exc.value)
     run.assert_not_called()
+
+
+def test_token_only_channels_are_authorizable_with_own_profiles_and_not_published():
+    targets = authorization_targets()
+    assert targets['klife'].channel_id == 'UCH1NozWpSV5fHiEK3hAhhgA'
+    assert targets['kbeauty'].secret_profile == 'KBEAUTY365'
+    assert targets['globalpick'].secret_alias_profiles == []
+    published = {c.channel_key for c in load_channels()}
+    assert not {'globalpick', 'klife', 'khealth', 'ktrip', 'kbeauty'} & published
+    ids = [t.channel_id for t in targets.values()]
+    assert len(ids) == len(set(ids))
