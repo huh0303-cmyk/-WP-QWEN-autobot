@@ -81,3 +81,16 @@ Seoul Jisoo(@seoul_jisoo, 재발급), Global Pick(@globalpick365), K-life(@korea
 - 발행·점검 워크플로가 youtube-channels-2를 읽도록 연결. Seoul Jisoo는 새 환경 값을 쓰도록 변경.
 - 신규 5개 채널을 점검·발행 대상에 등록(채널별 콘텐츠 방향 결정 필요).
 - 연결 후 점검 run에서 6개 채널 identity_verified 확인 전까지는 "토큰 저장됨"일 뿐 업로드 검증 아님.
+
+## 신규 채널 운영 방식 — 이미 정해진 것 (2026-12-10 확인, 출처: 총장님 PC `바탕화면\클로드\korea-reaction`, 구글 드라이브 동기화본)
+- `channels.json`, `daily.py`, `shorts.py`, `youtube_upload.py`, `사용법.md`, `유튜브_업로드_설정.md` (2026-12-10 오전 작성).
+- Global Pick: "외국인 한국 반응" 롱폼. CC BY 원본(조회수 10만+), 한국어 자막 교체 + 원문 자막, 출처 표기, 썸네일, 비공개 업로드. 하루 1편(Claude 예약 작업이 pick→apply→finish 순서로 실행).
+- K-health / K-trip / K-Beauty (+ Seoul Jisoo): 9:16 쇼츠. CC BY 원본(조회수 1만+) 장면 + Edge TTS(선희, 1.2배) 나레이션 + 자막, 원본 소리 미사용, 쿠팡 파트너스 고지, 비공개 업로드.
+  - K-health: 연예인·전문가 건강 루틴과 건강기능식품
+  - K-trip: 국내외 호텔·리조트, 쿠팡트래블 예약 추천
+  - K-Beauty: 연예인·아이돌 화장품·스킨케어 루틴, 비슷한 제품 추천
+  - Seoul Jisoo: 연예인·아이돌 패션과 비슷한 아이템 쇼핑
+- 업로드는 PC 로컬 도구가 별도 구글 클라우드 클라이언트와 로컬 토큰 파일로 수행(GitHub Actions 아님).
+- 못 찾은 것: K-life 운영 방식, 쇼츠 채널의 발행 빈도·시각, 로컬 예약 작업의 실행 시각(클라우드 예약 목록에 없음 — 데스크톱 앱 로컬 예약으로 추정).
+- 충돌: 저장소 `config/seoul_jisoo_daily_politics_sports_affiliate_policy.json`은 Seoul Jisoo를 "정치·시사 + 스포츠 쇼츠 + 건강/K-뷰티 쿠팡 링크"로 정의 → PC 도구의 "연예인 패션 쇼핑"과 다름.
+- 보안: PC 도구의 토큰·클라이언트 파일이 구글 드라이브 동기화 폴더에 평문으로 올라가 있음(값은 기록하지 않음).
