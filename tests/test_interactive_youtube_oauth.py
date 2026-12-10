@@ -43,7 +43,7 @@ def test_unknown_identity_never_updates_secrets():
 
 def test_language_and_shopping_targets_use_locked_ids_and_separate_profiles():
     targets = authorization_targets()
-    assert len(targets) == 21
+    assert len(targets) == 26
     assert targets['ko'].channel_id == 'UCdA24IuR-JE7qButWv5jLqA'
     assert targets['ko'].secret_profile == 'LANGUAGE_KO'
     assert targets['ko'].secret_alias_profiles == ['SEOUL_TOPIK']
@@ -73,3 +73,34 @@ def test_identity_http_errors_expose_only_safe_reason_and_save_nothing():
             save_verified_credentials(CHANNEL, CREDS)
     assert 'SENSITIVE' not in str(exc.value)
     run.assert_not_called()
+
+
+def test_token_only_channels_are_authorizable_with_own_profiles_and_not_published():
+    targets = authorization_targets()
+    assert targets['klife'].channel_id == 'UCH1NozWpSV5fHiEK3hAhhgA'
+    assert targets['kbeauty'].secret_profile == 'KBEAUTY365'
+    assert targets['globalpick'].secret_alias_profiles == []
+    published = {c.channel_key for c in load_channels()}
+    assert not {'globalpick', 'klife', 'khealth', 'ktrip', 'kbeauty'} & published
+    ids = [t.channel_id for t in targets.values()]
+    assert len(ids) == len(set(ids))
+
+
+def test_token_only_channel_secrets_go_to_second_environment():
+    channel = authorization_targets()['klife']
+    service = Mock()
+    service.channels.return_value.list.return_value.execute.return_value = {'items': [{'id': channel.channel_id}]}
+    with patch('googleapiclient.discovery.build', return_value=service), patch('scripts.interactive_oauth_refresh.subprocess.run', return_value=SimpleNamespace(returncode=0)) as run:
+        save_verified_credentials(channel, CREDS)
+    assert len(run.call_args_list) == 3
+    for call in run.call_args_list:
+        args = call.args[0]
+        assert args[args.index('--env') + 1] == 'youtube-channels-2'
+        assert args[3].endswith('_KLIFE365')
+
+
+def test_shopping_reissue_goes_to_second_environment_and_others_stay():
+    targets = authorization_targets()
+    assert targets['shopping'].secret_environment == 'youtube-channels-2'
+    assert getattr(targets['fr'], 'secret_environment', 'youtube-channels') == 'youtube-channels'
+    assert getattr(targets['history'], 'secret_environment', 'youtube-channels') == 'youtube-channels'

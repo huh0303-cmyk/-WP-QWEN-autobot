@@ -37,6 +37,17 @@ def authorization_targets():
                     secret_profile='LANGUAGE_' + key.upper() if key in LANGUAGE_ALIASES else 'SHOPPING_SEOUL_JISOO1',
                     secret_alias_profiles=[LANGUAGE_ALIASES[key]] if key in LANGUAGE_ALIASES else [],
                     handle=row['handle'])
+    token_only = ROOT / 'config/youtube_token_only_channels.json'
+    if token_only.is_file():
+        for row in json.loads(token_only.read_text(encoding='utf-8')).get('channels', []):
+            if row['key'] in targets or any(t.channel_id == row['channel_id'] for t in targets.values()):
+                raise RuntimeError('token_only_channel_duplicates_existing_target')
+            targets[row['key']] = SimpleNamespace(channel_key=row['key'], channel_id=row['channel_id'],
+                secret_profile=row['secret_profile'], secret_alias_profiles=[], handle=row['handle'],
+                secret_environment=row.get('environment', 'youtube-channels'))
+        for key, environment in json.loads(token_only.read_text(encoding='utf-8')).get('environment_overrides', {}).items():
+            if key in targets:
+                targets[key].secret_environment = environment
     public_path = ROOT / 'config/youtube_public_identities_2026-12-01.json'
     if public_path.is_file():
         for row in json.loads(public_path.read_text(encoding='utf-8')).get('channels', []):
@@ -66,7 +77,8 @@ def save_verified_credentials(channel, creds):
     for profile in [channel.secret_profile, *getattr(channel, 'secret_alias_profiles', [])]:
         for suffix, value in (("CLIENT_ID", creds.client_id), ("CLIENT_SECRET", creds.client_secret), ("REFRESH_TOKEN", creds.refresh_token)):
             name = f"YOUTUBE_OAUTH_{suffix}_{profile}"
-            result = subprocess.run(["gh", "secret", "set", name, "--env", "youtube-channels", "--repo", REPO],
+            environment = getattr(channel, 'secret_environment', 'youtube-channels')
+            result = subprocess.run(["gh", "secret", "set", name, "--env", environment, "--repo", REPO],
                                     input=value, text=True, capture_output=True, timeout=30)
             if result.returncode:
                 raise RuntimeError("github_secret_write_failed_check_partial_update")
@@ -114,7 +126,7 @@ def authorize_channel(channel, config_path=CLIENT_CONFIG_PATH, timeout=1200):
     flow.fetch_token(code=captured["code"])
     save_verified_credentials(channel, flow.credentials)
     return {"channel_key": channel.channel_key, "channel_id": channel.channel_id, "status": "verified_and_saved",
-            "environment": "youtube-channels", "checked_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+            "environment": getattr(channel, 'secret_environment', 'youtube-channels'), "checked_at": dt.datetime.now(dt.timezone.utc).isoformat()}
 
 
 def main():

@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "purpose": "Daily private card-news Shorts for the 6 channels whose OAuth credentials live in GitHub environment youtube-channels-2. One upload per channel per KST day. Free stack only: Google News RSS + Pillow cards + edge-tts + ffmpeg.",
+  "added_on_kst": "2026-12-10",
+  "approved_by": "Chairman (2026-12-10 thread: make the 6 channels upload automatically, K-life = Korea hot items / shopping lists, card news OK)",
+  "environment": "youtube-channels-2",
+  "privacy": "private",
+  "tts": {
+    "provider": "edge-tts",
+    "voice": "ko-KR-SunHiNeural",
+    "rate": "+20%"
+  },
+  "channels": [
+    {
+      "key": "globalpick",
+      "display_name": "Global Pick",
+      "channel_id": "UCDzwab28u621kYJ2AfBKOQQ",
+      "secret_profile": "GLOBALPICK365",
+      "kst_time": "08:47",
+      "cron_utc": "47 23 * * *",
+      "scheduled": true,
+      "headline": "외국인이 놀란 한국",
+      "query": "(외국인 OR 외신 OR 해외 반응 OR 관광객) 한국 (감탄 OR 놀란 OR 열풍 OR 화제) when:2d",
+      "palette": [
+        "#0b3d91",
+        "#ffd23f"
+      ],
+      "tags": [
+        "글로벌픽",
+        "해외반응",
+        "한국",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "19",
+      "disclaimer": "",
+      "affiliate": [],
+      "affiliate_picks_per_day": 2
+    },
+    {
+      "key": "klife",
+      "display_name": "K-life",
+      "channel_id": "UCH1NozWpSV5fHiEK3hAhhgA",
+      "secret_profile": "KLIFE365",
+      "kst_time": "11:23",
+      "cron_utc": "23 2 * * *",
+      "scheduled": true,
+      "headline": "요즘 한국에서 제일 잘 팔리는 핫템",
+      "query": "(품절 대란 OR 완판 OR 인기 상품 OR 판매량 1위 OR 다이소 OR 올리브영 OR 편의점 신상) when:2d",
+      "palette": [
+        "#e63946",
+        "#f1faee"
+      ],
+      "tags": [
+        "K라이프",
+        "한국쇼핑",
+        "핫템",
+        "쇼핑리스트",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "22",
+      "disclaimer": "",
+      "affiliate": [
+        {
+          "source": "config/affiliate/global-weekly-10.json",
+          "category": "k_beauty_skincare"
+        },
+        {
+          "source": "config/affiliate/global-weekly-10.json",
+          "category": "health_functional_foods"
+        }
+      ],
+      "affiliate_picks_per_day": 2
+    },
+    {
+      "key": "khealth",
+      "display_name": "K-health",
+      "channel_id": "UCDEOzxqqeGxJTHKm9KTK4HQ",
+      "secret_profile": "KHEALTH365",
+      "kst_time": "13:41",
+      "cron_utc": "41 4 * * *",
+      "scheduled": true,
+      "headline": "오늘의 건강기능식품 이야기",
+      "query": "(건강기능식품 OR 영양제 OR 유산균 OR 오메가3 OR 비타민 OR 콜라겐) when:2d",
+      "palette": [
+        "#2a9d8f",
+        "#ffffff"
+      ],
+      "tags": [
+        "K헬스",
+        "건강",
+        "영양제",
+        "건강습관",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "26",
+      "disclaimer": "건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다. 이 영상은 보도 내용을 요약한 정보이며, 복용 전 전문가와 상담하세요.\n공식 정보: 식품의약품안전처 https://www.mfds.go.kr / 질병관리청 https://www.kdca.go.kr",
+      "affiliate": [
+        {
+          "source": "config/affiliate/global-weekly-10.json",
+          "category": "health_functional_foods"
+        }
+      ],
+      "affiliate_picks_per_day": 2
+    },
+    {
+      "key": "ktrip",
+      "display_name": "K-trip",
+      "channel_id": "UCiZ3ICOVk7W7p5vWeX9OJ7A",
+      "secret_profile": "KTRIP365",
+      "kst_time": "16:17",
+      "cron_utc": "17 7 * * *",
+      "scheduled": true,
+      "headline": "지금 뜨는 호텔·여행",
+      "query": "(호텔 OR 리조트 OR 호캉스 OR 국내 여행 OR 해외여행 인기) when:2d",
+      "palette": [
+        "#1d3557",
+        "#a8dadc"
+      ],
+      "tags": [
+        "K트립",
+        "국내여행",
+        "여행지추천",
+        "호텔",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "19",
+      "disclaimer": "",
+      "affiliate": [
+        {
+          "source": "data/affiliate/ktrip365-products.json",
+          "category_prefix": "korea_"
+        }
+      ],
+      "affiliate_picks_per_day": 2
+    },
+    {
+      "key": "kbeauty",
+      "display_name": "K-Beauty",
+      "channel_id": "UCqxL3ZXZzOpVYaGQj8CUqMQ",
+      "secret_profile": "KBEAUTY365",
+      "kst_time": "19:53",
+      "cron_utc": "53 10 * * *",
+      "scheduled": true,
+      "headline": "오늘의 K뷰티 핫템",
+      "query": "(K뷰티 OR 화장품 OR 스킨케어 OR 올리브영 OR 선크림 OR 토너) 인기 when:2d",
+      "palette": [
+        "#ff6f91",
+        "#fff0f5"
+      ],
+      "tags": [
+        "K뷰티",
+        "화장품",
+        "스킨케어",
+        "올리브영",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "26",
+      "disclaimer": "",
+      "affiliate": [
+        {
+          "source": "config/affiliate/global-weekly-10.json",
+          "category": "k_beauty_skincare"
+        }
+      ],
+      "affiliate_picks_per_day": 2
+    },
+    {
+      "key": "seoul_jisoo",
+      "display_name": "Seoul Jisoo",
+      "channel_id": "UCAizx0tPkRSol8sIhanN_QQ",
+      "secret_profile": "SHOPPING_SEOUL_JISOO1",
+      "kst_time": "21:29",
+      "cron_utc": "29 12 * * *",
+      "scheduled": true,
+      "headline": "스타가 쓴 그 아이템",
+      "query": "(공항패션 OR 연예인 패션 OR 아이돌 패션 OR 스타 착용 OR 연예인 화장품) when:2d",
+      "palette": [
+        "#111111",
+        "#ffcc00"
+      ],
+      "tags": [
+        "서울지수",
+        "연예인쇼핑",
+        "스타패션",
+        "카드뉴스",
+        "Shorts"
+      ],
+      "category_id": "26",
+      "disclaimer": "",
+      "affiliate": [
+        {
+          "source": "config/affiliate/global-weekly-10.json",
+          "category": "k_beauty_skincare"
+        }
+      ],
+      "affiliate_picks_per_day": 2
+    }
+  ],
+  "direction_confirmed": "2026-12-10 19:45 KST Chairman: Korean viewers first; every channel carries Coupang Partners links first. Seoul Jisoo=celebrity shopping, K-health=health functional foods, K-trip=hotels/travel booking (domestic first), K-Beauty=cosmetics, Global Pick=foreigners' reactions to Korea, K-life=Korea best-selling hot items.",
+  "affiliate_sources_note": "SEOULMALL store link goes on every channel. Product picks use only account-generated Coupang Partners URLs already stored in the repo; never invent URLs.",
+  "shared_store_link": {
+    "name": "SEOULMALL",
+    "url": "https://influencers.coupang.com/s/seoulshop",
+    "program": "Coupang (influencer storefront)",
+    "supplied_by": "Chairman 2026-12-10 20:00 KST",
+    "applies_to": "all channels"
+  }
+}
