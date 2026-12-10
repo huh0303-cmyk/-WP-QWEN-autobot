@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-10-blogger_kstudy365-37e18f19", "claimed_at": "2026-12-10T18:32:54.460514+09:00", "run_id": 48515687733, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-10", "status": "PUBLISHED", "public_url": "https://kstudy365.blogspot.com/2026/12/document-authentication-pathways-for.html", "published_at": "2026-12-10T18:33:38.072+09:00"}
