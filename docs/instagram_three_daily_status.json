@@ -1,13 +1,13 @@
 {
-  "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
-  "day_kst": "2026-12-09",
+  "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
+  "day_kst": "2026-12-10",
   "publication_attempted": false,
   "cadence": "Policy-defined daily cadence, weekends included",
   "accounts": [
     {
       "account_key": "english_sos1",
       "expected_handle": "english_sos1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -17,13 +17,13 @@
       "error_type": "OAuthException",
       "status": "AUTH_REJECTED",
       "next_action": "OWNER_RECONNECT_REQUIRED",
-      "slot_kst": "22:45",
+      "slot_kst": "10:47",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:english_sos1:1",
-          "slot_kst": "22:45",
+          "slot_id": "2026-12-10:instagram:english_sos1:1",
+          "slot_kst": "10:47",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
@@ -33,7 +33,7 @@
     {
       "account_key": "japanese_sos1",
       "expected_handle": "japanese_sos1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
@@ -43,13 +43,13 @@
       "error_type": "OAuthException",
       "status": "AUTH_REJECTED",
       "next_action": "OWNER_RECONNECT_REQUIRED",
-      "slot_kst": "19:59",
+      "slot_kst": "08:13",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:japanese_sos1:1",
-          "slot_kst": "19:59",
+          "slot_id": "2026-12-10:instagram:japanese_sos1:1",
+          "slot_kst": "08:13",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
@@ -59,19 +59,19 @@
     {
       "account_key": "chinese_sos1",
       "expected_handle": "chinese.sos1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
       "status": "MISSING_CREDENTIALS",
       "next_action": "CONNECT_EXACT_INSTAGRAM_ACCOUNT",
-      "slot_kst": "10:29",
+      "slot_kst": "18:42",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:chinese_sos1:1",
-          "slot_kst": "10:29",
+          "slot_id": "2026-12-10:instagram:chinese_sos1:1",
+          "slot_kst": "18:42",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
@@ -81,19 +81,19 @@
     {
       "account_key": "korean_sos1",
       "expected_handle": "korean_sos1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
       "status": "MISSING_CREDENTIALS",
       "next_action": "CONNECT_EXACT_INSTAGRAM_ACCOUNT",
-      "slot_kst": "18:44",
+      "slot_kst": "11:18",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:korean_sos1:1",
-          "slot_kst": "18:44",
+          "slot_id": "2026-12-10:instagram:korean_sos1:1",
+          "slot_kst": "11:18",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
@@ -103,25 +103,25 @@
     {
       "account_key": "seoul_jisoo1",
       "expected_handle": "seoul_jisoo1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
       "status": "MISSING_CREDENTIALS",
       "next_action": "CONNECT_EXACT_INSTAGRAM_ACCOUNT",
-      "slot_kst": "08:20, 20:15",
+      "slot_kst": "09:59, 17:16",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:seoul_jisoo1:1",
-          "slot_kst": "08:20",
+          "slot_id": "2026-12-10:instagram:seoul_jisoo1:1",
+          "slot_kst": "09:59",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         },
         {
-          "slot_id": "2026-12-09:instagram:seoul_jisoo1:2",
-          "slot_kst": "20:15",
+          "slot_id": "2026-12-10:instagram:seoul_jisoo1:2",
+          "slot_kst": "17:16",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
@@ -131,25 +131,25 @@
     {
       "account_key": "seoul_journal1",
       "expected_handle": "seoul_journal1",
-      "checked_at_kst": "2026-12-09T14:54:34.971553+09:00",
+      "checked_at_kst": "2026-12-10T18:46:23.250803+09:00",
       "identity_verified": false,
       "write_scope": "NOT_CHECKED",
       "token_renewal": "NOT_ATTEMPTED",
       "status": "MISSING_CREDENTIALS",
       "next_action": "CONNECT_EXACT_INSTAGRAM_ACCOUNT",
-      "slot_kst": "10:51, 20:01",
+      "slot_kst": "10:22, 15:17",
       "publication_status": "NO_PUBLICATION_RECEIPT",
       "public_url": "",
       "daily_receipts": [
         {
-          "slot_id": "2026-12-09:instagram:seoul_journal1:1",
-          "slot_kst": "10:51",
+          "slot_id": "2026-12-10:instagram:seoul_journal1:1",
+          "slot_kst": "10:22",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         },
         {
-          "slot_id": "2026-12-09:instagram:seoul_journal1:2",
-          "slot_kst": "20:01",
+          "slot_id": "2026-12-10:instagram:seoul_journal1:2",
+          "slot_kst": "15:17",
           "status": "NO_PUBLICATION_RECEIPT",
           "public_url": ""
         }
