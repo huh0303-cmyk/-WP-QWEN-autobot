@@ -97,3 +97,10 @@ def test_token_only_channel_secrets_go_to_second_environment():
         args = call.args[0]
         assert args[args.index('--env') + 1] == 'youtube-channels-2'
         assert args[3].endswith('_KLIFE365')
+
+
+def test_shopping_reissue_goes_to_second_environment_and_others_stay():
+    targets = authorization_targets()
+    assert targets['shopping'].secret_environment == 'youtube-channels-2'
+    assert getattr(targets['fr'], 'secret_environment', 'youtube-channels') == 'youtube-channels'
+    assert getattr(targets['history'], 'secret_environment', 'youtube-channels') == 'youtube-channels'

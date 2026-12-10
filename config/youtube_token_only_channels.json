@@ -45,5 +45,9 @@
       "environment": "youtube-channels-2"
     }
   ],
-  "environment_note": "youtube-channels hit GitHub's 100-secret limit on 2026-12-10; these channels store secrets in the youtube-channels-2 environment."
+  "environment_note": "youtube-channels hit GitHub's 100-secret limit on 2026-12-10; these channels store secrets in the youtube-channels-2 environment.",
+  "environment_overrides": {
+    "shopping": "youtube-channels-2"
+  },
+  "environment_overrides_note": "Seoul Jisoo (shopping) lacks a CLIENT_SECRET in youtube-channels, which is full; its full credential set is re-issued into youtube-channels-2 (2026-12-10)."
 }

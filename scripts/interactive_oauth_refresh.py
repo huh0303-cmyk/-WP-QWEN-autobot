@@ -45,6 +45,9 @@ def authorization_targets():
             targets[row['key']] = SimpleNamespace(channel_key=row['key'], channel_id=row['channel_id'],
                 secret_profile=row['secret_profile'], secret_alias_profiles=[], handle=row['handle'],
                 secret_environment=row.get('environment', 'youtube-channels'))
+        for key, environment in json.loads(token_only.read_text(encoding='utf-8')).get('environment_overrides', {}).items():
+            if key in targets:
+                targets[key].secret_environment = environment
     public_path = ROOT / 'config/youtube_public_identities_2026-12-01.json'
     if public_path.is_file():
         for row in json.loads(public_path.read_text(encoding='utf-8')).get('channels', []):
