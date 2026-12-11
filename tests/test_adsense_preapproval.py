@@ -23,3 +23,12 @@ def test_new_posts_on_preapproval_sites_get_no_product_box():
     assert is_preapproval("https://korea365.org") and not is_preapproval("https://k-health365.com")
     assert "coupang" not in apply_footer("<p>Body</p>", "Title", "https://korea365.org", "en")
     assert append_card_safe("<p>Body</p>", "k-visa365.com", force=True) == "<p>Body</p>"
+
+
+def test_older_card_formats_are_removed_too():
+    v1 = ('<p><!-- seoulmall-store-widget:v1 --></p>\n<section class="seoulmall-widget">'
+          '<a href="https://influencers.coupang.com/s/seoulshop">s</a></section>')
+    fleet = ('<!-- LONDON_COUPANG_PARTNERS_FLEET_START --><section class="lp-coupang-wrap">'
+             '<a href="https://link.coupang.com/a/y">p</a></section><!-- LONDON_COUPANG_PARTNERS_FLEET_END -->')
+    clean, _ = strip_affiliate("<p>Body</p>" + v1 + fleet + "<p>End</p>")
+    assert clean == "<p>Body</p><p>End</p>"

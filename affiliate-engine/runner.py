@@ -125,6 +125,10 @@ def wordpress(dest,since,block_for,write,scope,batch_size):
                 try: block=block_for(post["title"]["rendered"],content,dest["site_key"])
                 except ValueError as exc: result.update(action="blocked",reason=str(exc))
                 else:
+                    if not block:  # AdSense pre-approval site: never write
+                        result["reason"]="adsense_preapproval_no_affiliate"; rows.append(result)
+                        if len(rows)>=batch_size: break
+                        continue
                     result["action"]="would_append"
                     if write:
                         if not password: result.update(action="blocked",reason="missing_wordpress_secret")

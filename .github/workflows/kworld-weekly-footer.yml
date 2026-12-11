@@ -1,8 +1,7 @@
 name: Kworld365 - apply weekly SeoulMall and Coupang 10 to all posts
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '20 16 * * 3'
+  # Weekly schedule paused until kworld365.com has AdSense approval.
 permissions:
   contents: read
 jobs:
