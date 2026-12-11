@@ -1,6 +1,6 @@
 {
-  "recorded_at_kst": "2026-12-10T23:22:00.637227+09:00",
-  "audit_run_id": "48566750071",
+  "recorded_at_kst": "2026-12-11T23:57:33.555764+09:00",
+  "audit_run_id": "48807899627",
   "scope": "Identity and publication receipts; not analytics collection status",
   "accounts": [
     {
@@ -47,9 +47,9 @@
       "key": "english_sos",
       "handle": "english_sos1",
       "profile_url": "https://www.threads.com/@english_sos1",
-      "identity_status": "VERIFIED",
-      "identity_verified": true,
-      "http_status": 200,
+      "identity_status": "MISMATCH_OR_API_ERROR",
+      "identity_verified": false,
+      "http_status": 401,
       "cadence": "일1회",
       "last_published_at_kst": "2026-12-09T11:06:52.613705+09:00",
       "last_public_url": "https://www.threads.com/@english_sos1/post/Dgtd7vdjQ55",
