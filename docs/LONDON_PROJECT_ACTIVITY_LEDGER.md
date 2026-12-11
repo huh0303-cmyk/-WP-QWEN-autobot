@@ -1942,3 +1942,10 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Verification: publisher modules compiled, both K-Health365 affiliate-policy tests passed, and the December 11 publication receipt URL returned HTTP 200 with zero tracked Coupang partner anchors and no SeoulMall v2 marker when read. The public post was checked read-only. A new public publication was not triggered.
 
 - 2026-12-11 KST — Owner confirmed the sole SeoulMall storefront is https://influencers.coupang.com/s/seoulshop. The display name is SeoulMall (서울몰). The /s/seoulmall path is unavailable. Corrected current rollout and rotation docs, made the catalog rotation reject alternate storefront URLs, and pinned generated widgets to the owner-confirmed route. Verified generated subId URL, Python compilation, and 2 K-Health policy tests. Dec 10 inventory snapshot recorded in the rollout doc. No live storefront or WordPress content was edited.
+
+
+## 2026-12-11 23:53 KST — Blogger33 daily audit blocked by unverified SSH host key
+
+- `task_id=blogger33-daily-audit-20261211-2350-kst`; strict read-only SSH to `root@187.127.121.57` rejected the server identity before remote commands. Presented ED25519 fingerprint `SHA256:xGz5BAS5YPG5zrRx8d/ugCTdNg10MhDFavjKmUrXGQg`, unchanged from prior unverified checks; offending ECDSA key at `known_hosts:3`. No host-key bypass or known_hosts edit.
+- December 11 timer, exact 33-target schedule, transient services, publication-key duplicates, OAuth/API errors and shared results artifact remain unverified; failed blog keys cannot be identified.
+- No Actions dispatch, retry or publication. Dated audit: `docs/BLOGGER33_DAILY_AUDIT_2026-12-11.md`. Next: independently verify VPS fingerprint through trusted provider console, restore strict SSH, repeat read-only audit, then check markers and public URLs before recovery.
