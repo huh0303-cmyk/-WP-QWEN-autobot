@@ -1,1 +1,1 @@
-{"day": "2026-12-11", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-11-blogger_kworld365_kpop-06ce76ea", "claimed_at": "2026-12-11T12:21:41.994479+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-11", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-11-blogger_kworld365_kpop-06ce76ea", "claimed_at": "2026-12-11T12:21:41.994479+09:00", "run_id": 48705215820, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
