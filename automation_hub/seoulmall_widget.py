@@ -232,6 +232,10 @@ def append_card_safe(
     if MARKER in content or any(m in content for m in LEGACY_MARKERS):
         return content
 
+    from .adsense_preapproval import is_preapproval
+    if is_preapproval(domain):
+        return content
+
     if not force and not should_render_for_domain(domain):
         # Gatekeeper policy: deferred on unapproved AdSense sites to prevent thin-affiliate flags
         return content

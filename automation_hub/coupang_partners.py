@@ -430,6 +430,9 @@ def apply_footer(content, title, site_id="", lang="en"):
     marker_pairs = ((HEADER_START, HEADER_END), (START, END), *LEGACY_MARKERS[1:])
     for old_start, old_end in marker_pairs:
         clean = re.sub(re.escape(old_start) + r".*?" + re.escape(old_end), "", clean, flags=re.S)
+    from .adsense_preapproval import is_preapproval, strip_affiliate
+    if is_preapproval(site_id):
+        return strip_affiliate(clean)[0].rstrip()
     if _resolve_site_key(site_id) in KHEALTH_WP_KEYS:
         text = str(title or "")
         if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
