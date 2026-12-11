@@ -3215,13 +3215,8 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
 
     related_html = "" if is_newsroom else build_related_links_html(url, pw, site.get("lang","ko"), exclude_title=title)
     final += related_html
-    # Mandatory affiliate header + fixed ten-product footer. K-Health365 resolves
-    # missing official product images once and persists them before the first publish;
-    # later articles reuse the same locked catalog without searching or rotating.
+    # The shared affiliate policy decides which modules each site can use.
     from automation_hub.coupang_partners import apply_footer
-    if url.rstrip("/").lower() == "https://k-health365.com":
-        from scripts.khealth365_sitewide_coupang_10 import load_products as load_khealth_fixed_products
-        load_khealth_fixed_products()
     try:
         final = apply_footer(final, title, site.get("site_id", url), site.get("lang", "ko"))
     except RuntimeError as exc:
@@ -3243,17 +3238,10 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
         else:
             final = yt_container + "\n\n" + final
 
-    # Append the SeoulMall store CTA card
-    if url.rstrip("/").lower() in ("https://k-visa365.com", "https://k-health365.com"):
+    # K-Health365 gets its title-gated SeoulMall card from apply_footer above.
+    if url.rstrip("/").lower() == "https://k-visa365.com":
         from automation_hub.seoulmall_widget import append_card_safe
-        final = append_card_safe(
-            final,
-            url,
-            vertical="health" if "k-health365" in url else "general",
-            sub_id="wp_khealth_seoulmall" if "k-health365" in url else "wp_kvisa_seoulmall",
-            force=True
-        )
-
+        final = append_card_safe(final, url, vertical="general", sub_id="wp_kvisa_seoulmall", force=True)
 
     # Hard reader-visible provenance gate. Stock provider/license details belong
     # in internal receipts only; if any legacy/model path leaks them, block the
