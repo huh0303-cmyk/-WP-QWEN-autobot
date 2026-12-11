@@ -7,7 +7,7 @@ To activate selection, provide `config/affiliate/next-weekly-10-verified.json` a
 ```json
 {
   "source": "seoulmall_verified_popularity_export",
-  "storefront_url": "https://influencers.coupang.com/s/seoulmall",
+  "storefront_url": "https://influencers.coupang.com/s/seoulshop",
   "source_of_truth": true,
   "owner_approved": true,
   "items": [

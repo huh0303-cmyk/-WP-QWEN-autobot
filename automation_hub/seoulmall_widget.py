@@ -13,12 +13,10 @@ Standardized for WP25 and Blogger33 fleets with:
 from __future__ import annotations
 import html
 import json
-import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 CANONICAL_HUB = "https://influencers.coupang.com/s/seoulshop"
-STORE_URL = os.getenv("SEOULMALL_STORE_URL", CANONICAL_HUB).strip()
 MARKER = "<!-- seoulmall-store-widget:v2 -->"
 LEGACY_MARKERS = ("<!-- seoulmall-store-widget:v1 -->", "<!-- seoulmall-widget -->")
 
@@ -46,15 +44,14 @@ def load_curated_catalog() -> Optional[Dict[str, Any]]:
 
 
 def render_card(
-    store_url: str = STORE_URL,
+    store_url: str = CANONICAL_HUB,
     vertical: str = "general",
     sub_id: str = "",
     title_override: Optional[str] = None,
     include_product_pills: bool = True,
 ) -> str:
     """Render a responsive, accessible SEOULMALL footer card with nofollow sponsored links."""
-    base_url = store_url if store_url.startswith("https://") else CANONICAL_HUB
-    target_url = base_url
+    target_url = store_url if store_url == CANONICAL_HUB else CANONICAL_HUB
     if sub_id:
         sep = "&" if "?" in target_url else "?"
         target_url = f"{target_url}{sep}subId={html.escape(sub_id, quote=True)}"
