@@ -1,0 +1,25 @@
+from automation_hub.adsense_preapproval import is_preapproval, strip_affiliate
+from automation_hub.coupang_partners import apply_footer
+from automation_hub.seoulmall_widget import append_card_safe
+
+BOX = ('<!-- LONDON-COUPANG-PARTNERS-START --><section class="london-coupang-wrap">'
+       '<a href="https://link.coupang.com/a/x">p</a></section><!-- LONDON-COUPANG-PARTNERS-END -->')
+CARD = ('<!-- seoulmall-store-widget:v2 --><section class="seoulmall-card-container">'
+        '<a href="https://influencers.coupang.com/s/seoulshop">s</a></section>')
+RELATED = '<div class="kh-related"><a href="https://korea365.org/a/">a</a></div>'
+
+
+def test_strip_removes_boxes_and_keeps_article_and_related_links():
+    clean, removed = strip_affiliate("<h2>T</h2><p>Body</p>" + BOX + CARD + RELATED)
+    assert clean == "<h2>T</h2><p>Body</p>" + RELATED
+    assert len(removed) == 2
+
+
+def test_untouched_content_is_returned_unchanged():
+    assert strip_affiliate("<p>Body</p>\n") == ("<p>Body</p>\n", [])
+
+
+def test_new_posts_on_preapproval_sites_get_no_product_box():
+    assert is_preapproval("https://korea365.org") and not is_preapproval("https://k-health365.com")
+    assert "coupang" not in apply_footer("<p>Body</p>", "Title", "https://korea365.org", "en")
+    assert append_card_safe("<p>Body</p>", "k-visa365.com", force=True) == "<p>Body</p>"
