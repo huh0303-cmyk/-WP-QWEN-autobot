@@ -32,7 +32,7 @@ IMAGES = ROOT / "assets" / "tistory_images" / "week"
 RAW = "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/"
 PER_DAY = 3
 WINDOWS = ((7, 9), (12, 14), (18, 21))
-MIN_CHARS, MIN_CHARS_EN = 1700, 2800
+MIN_CHARS, MIN_CHARS_EN = 1400, 2600
 
 ACCENT = {"k-insight-vietnam": "#2563eb", "huh0303": "#c2410c", "k-healthcare": "#0f766e",
           "k-vietnam": "#1d4ed8", "k-trip365": "#d97706"}
@@ -87,7 +87,7 @@ def is_english(row: dict) -> bool:
 def prompt_for(row: dict, issues: list[str]) -> str:
     english = is_english(row)
     lang = "English" if english else "자연스러운 한국어"
-    size = "3,200-4,200 characters" if english else "공백 제외 2,000~2,800자"
+    size = "3,200-4,200 characters" if english else "공백 제외 1,800~2,600자"
     return (
         "You are an experienced blog editor. Write one original search-friendly article.\n"
         f"Language: {lang}\nTopic and search keyword: {row['topic']}\nLength of body text: {size}\n"
