@@ -2566,7 +2566,19 @@
         "spread": 34.112083813290575
       },
       "run_id": "48708503295"
+    },
+    {
+      "owner_key": "3b71224fa7d227d4d39ee4e433d1ebfdc0bfcacd2b38a63687f21bb63f729dd6",
+      "source_key": "6feb6a12c435526df0fb9f74aecaba96646c5a50fa4b0fe3ebc990411cd291b6",
+      "reserved_at": "2026-12-11T03:52:35.692092+00:00",
+      "fingerprint": {
+        "sha": "9b72b4198b18fca6ecb8deda06a5e3a0a75fbc78e46145670ef3fdc58c8d81ed",
+        "dhash": 3901292250783205812,
+        "ahash": 1357447146829279454,
+        "spread": 35.86432500844624
+      },
+      "run_id": "48708380074"
     }
   ],
-  "updated_at": "2026-12-11T03:51:00.831680+00:00"
+  "updated_at": "2026-12-11T03:52:35.692092+00:00"
 }
