@@ -64,12 +64,28 @@
   "image": "assets/tistory_images/week/huh0303-2026-12-12-2.jpg"
  },
  {
+  "file": "k-healthcare-2026-12-12-2.json",
+  "blog": "k-healthcare",
+  "scheduled_at_kst": "2026-12-12 14:19",
+  "title": "노로바이러스 증상과 가족 전염 예방 수칙",
+  "cat": "질병별 대처법",
+  "image": "assets/tistory_images/week/k-healthcare-2026-12-12-2.jpg"
+ },
+ {
   "file": "k-vietnam-2026-12-12-2.json",
   "blog": "k-vietnam",
   "scheduled_at_kst": "2026-12-12 14:40",
   "title": "주택청약 소득공제 연말 납입과 무주택확인서 조건",
   "cat": "청약·주택구입",
   "image": "assets/tistory_images/week/k-vietnam-2026-12-12-2.jpg"
+ },
+ {
+  "file": "k-healthcare-2026-12-12-3.json",
+  "blog": "k-healthcare",
+  "scheduled_at_kst": "2026-12-12 18:06",
+  "title": "겨울 비타민D 부족 확인과 섭취 방법",
+  "cat": "건강·영양성분",
+  "image": "assets/tistory_images/week/k-healthcare-2026-12-12-3.jpg"
  },
  {
   "file": "k-trip365-2026-12-12-3.json",
