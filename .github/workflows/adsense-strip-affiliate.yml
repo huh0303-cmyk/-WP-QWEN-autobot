@@ -23,6 +23,7 @@ concurrency:
 jobs:
   strip:
     runs-on: ubuntu-latest
+    environment: youtube-channels  # same environment the WordPress footer writer uses
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
