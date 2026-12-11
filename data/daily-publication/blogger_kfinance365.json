@@ -1,1 +1,1 @@
-{"day": "2026-12-11", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-11-blogger_kfinance365-0c7f9819", "claimed_at": "2026-12-11T12:26:32.732587+09:00", "run_id": 48705821640, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-11", "status": "PUBLISHED", "public_url": "https://kfinance365.blogspot.com/2026/12/jeonse-deposit-non-payment-recovery.html", "published_at": "2026-12-10T19:27:17.901-08:00"}
