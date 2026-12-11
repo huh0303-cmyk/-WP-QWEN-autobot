@@ -47,3 +47,12 @@ def test_end_to_end_writes_and_resumes(tmp_path, monkeypatch):
     assert batch.main() == 0
     assert batch.main() == 0
     assert len(json.loads((tmp_path / "SCHEDULE.json").read_text(encoding="utf-8"))) == 2
+
+
+def test_invented_year_and_phone_are_rejected():
+    row = {"topic": "건강검진", "facts": "고객센터 1577-1000, 2026년 12월 31일까지", "blog": "huh0303"}
+    art = good()
+    art["closing"] = "2026년 12월 31일 전에 1577-1000에 확인하세요."
+    assert batch.check(art, row, []) == []
+    art["closing"] = "2024년 대상은 1544-3771로 확인하세요."
+    assert any("not in FACTS" in i for i in batch.check(art, row, []))

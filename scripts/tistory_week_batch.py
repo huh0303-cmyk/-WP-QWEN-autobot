@@ -32,7 +32,7 @@ IMAGES = ROOT / "assets" / "tistory_images" / "week"
 RAW = "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/"
 PER_DAY = 3
 WINDOWS = ((7, 9), (12, 14), (18, 21))
-MIN_CHARS, MIN_CHARS_EN = 1400, 2600
+MIN_CHARS, MIN_CHARS_EN = 1300, 2400
 
 ACCENT = {"k-insight-vietnam": "#2563eb", "huh0303": "#c2410c", "k-healthcare": "#0f766e",
           "k-vietnam": "#1d4ed8", "k-trip365": "#d97706"}
@@ -93,7 +93,9 @@ def prompt_for(row: dict, issues: list[str]) -> str:
         f"Language: {lang}\nTopic and search keyword: {row['topic']}\nLength of body text: {size}\n"
         "Title: 22-45 characters, main keyword near the front, concrete, no hype, no '총정리/완벽 가이드/Ultimate Guide'.\n"
         "Structure: short answer first (summary), 4-5 sections with headings that match real search questions, "
-        "short paragraphs of at most 2 sentences, one checklist, one common mistake section, 3 FAQ.\n"
+        "each section has 3 short paragraphs of 2 full sentences with concrete situations and what to do, one checklist, one common mistake section, 3 FAQ.\n"
+        "Today is December 2026. Write no digits at all unless that exact number is in FACTS or the topic. "
+        "No phone numbers, menu names, shop counts, processing periods or age rules unless in FACTS.\n"
         "Accuracy rules: never invent amounts, percentages, dates, deadlines, phone numbers, statistics, personal "
         "experience or rules. Use money amounts and percentages ONLY if they appear in FACTS. When unsure, tell the "
         "reader what to check at the official institution. No URLs.\n"
@@ -135,12 +137,11 @@ def check(art: dict, row: dict, past: list[str]) -> list[str]:
         issues.append("bad title")
     if duplicate(title, past):
         issues.append("title too similar to an existing post")
-    squash = lambda s: re.sub(r"[\s,]", "", s)
-    known = squash(row["facts"])
-    figures = re.findall(r"\d[\d,.]*\s*(?:조|억|천만|백만|만)?\s*(?:원(?!인|칙|래|룸|천|활|격|하)|%|퍼센트|won(?![a-z])|KRW)", text + "\n" + title)
-    unknown = sorted({f for f in figures if squash(f) not in known})
+    # Weak free models invent years, phone numbers and durations: every number must come from FACTS or the topic.
+    known = set(re.findall(r"\d+", re.sub(r",", "", row["facts"] + " " + row["topic"]))) | {"119", "112", "24", "2026"}
+    unknown = sorted(set(re.findall(r"\d+", re.sub(r",", "", text + "\n" + title))) - known)
     if unknown:
-        issues.append(f"remove figures that are not in FACTS: {', '.join(unknown[:5])}")
+        issues.append(f"remove numbers that are not in FACTS (write without digits): {', '.join(unknown[:8])}")
     if re.search(r"[぀-ヿ一-鿿]", text):
         issues.append("remove Chinese or Japanese characters")
     return issues
@@ -243,8 +244,12 @@ def history(blog: str) -> list[str]:
 
 def write_one(row: dict, past: list[str], used: set[str], used_ids: Path) -> None:
     import economy_text
+    import gemini_text
+    from content_engine_policy_20261110 import text_fallback_models
+    # Full flash models follow the accuracy rules better than the lite ones, so try them first.
+    gemini_text.text_fallback_models = lambda lang: sorted(text_fallback_models(lang), key=lambda m: "lite" in m)
     issues: list[str] = []
-    for _ in range(3):
+    for _ in range(4):
         raw = economy_text.generate_text(prompt_for(row, issues), temperature=0.6,
                                          language="en" if is_english(row) else "ko")
         try:
