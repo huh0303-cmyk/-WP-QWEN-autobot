@@ -1,1 +1,1 @@
-{"day": "2026-12-11", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-11-blogger_kinvest365-b96155c0", "claimed_at": "2026-12-11T12:25:27.038939+09:00", "run_id": 48705693667, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-11", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2026/12/treasury-bond-futures-settlement.html", "published_at": "2026-12-10T19:26:17.287-08:00"}
