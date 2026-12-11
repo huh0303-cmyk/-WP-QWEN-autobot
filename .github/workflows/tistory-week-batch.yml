@@ -1,0 +1,57 @@
+name: Tistory Week Batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Write at most N missing posts (0 = all)
+        default: '0'
+  push:
+    branches: [main]
+    paths: ['data/tistory-week/plan/*.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tistory-week-batch
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+      CONTENT_LANGUAGE: ko
+      LIMIT: ${{ inputs.limit || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime
+        run: pip install -r requirements-control-center.txt requests pillow beautifulsoup4
+      - name: Write the week
+        run: python scripts/tistory_week_batch.py --limit "$LIMIT"
+      - name: Commit drafts and images
+        if: always()
+        run: |
+          git config user.name "tistory-week-batch"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/tistory-week
+          if [ -d assets/tistory_images/week ]; then git add assets/tistory_images/week; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Tistory week batch drafts [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
