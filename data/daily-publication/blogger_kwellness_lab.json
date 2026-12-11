@@ -1,1 +1,1 @@
-{"day": "2026-12-11", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-11-blogger_kwellness_lab-9f274244", "claimed_at": "2026-12-11T12:28:55.316914+09:00", "run_id": 48706113712, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-11", "status": "PUBLISHED", "public_url": "https://glow.k-health365.com/2026/12/x.html", "published_at": "2026-12-11T12:29:52.692+09:00"}
