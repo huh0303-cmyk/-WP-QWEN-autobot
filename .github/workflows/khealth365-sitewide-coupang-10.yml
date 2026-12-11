@@ -1,8 +1,6 @@
 name: K-Health365 Sitewide Coupang 10 Products
 
 on:
-  schedule:
-    - cron: "0 3 * * *" # 12:00 KST daily; maintain the ten-card footer for new posts
   workflow_dispatch:
     inputs:
       mode:

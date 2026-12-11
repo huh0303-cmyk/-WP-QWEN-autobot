@@ -408,6 +408,13 @@ def _remove_legacy_provider_and_product_shelf(content):
         return content[:start.start()] + tail[boundary.start():]
     return content
 
+# K-Health365 (WordPress): no partner-link header/footer. The SeoulMall card is
+# added here only for supplement articles, not for disease articles.
+KHEALTH_WP_KEYS = {"khealth365", "k-health365.com", "www.k-health365.com"}
+_SUPPLEMENT_TITLE = re.compile(r"영양제|영양 ?보충|건강기능식품|비타민|미네랄|오메가|홍삼|유산균|프로바이오틱|마그네슘|루테인|콜라겐|보충제")
+_DISEASE_TITLE = re.compile(r"질환|질병|증상|치료|진단|수술")
+
+
 def apply_footer(content, title, site_id="", lang="en"):
     """Render one idempotent commerce footer followed by the SeoulMall storefront CTA.
 
@@ -423,6 +430,12 @@ def apply_footer(content, title, site_id="", lang="en"):
     marker_pairs = ((HEADER_START, HEADER_END), (START, END), *LEGACY_MARKERS[1:])
     for old_start, old_end in marker_pairs:
         clean = re.sub(re.escape(old_start) + r".*?" + re.escape(old_end), "", clean, flags=re.S)
+    if _resolve_site_key(site_id) in KHEALTH_WP_KEYS:
+        text = str(title or "")
+        if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
+            return clean.rstrip()
+        from .seoulmall_widget import append_widget
+        return append_widget(clean.rstrip(), vertical="health", sub_id="wp_khealth_seoulmall")
     footer = render_footer(title, clean, site_id, lang)
     from .seoulmall_widget import append_widget
     rendered = clean.rstrip() + ("\n" if clean.strip() else "") + footer
