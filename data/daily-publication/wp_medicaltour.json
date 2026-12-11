@@ -1,1 +1,1 @@
-{"day": "2026-12-10", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-10-wp_medicaltour-42fe84ad", "claimed_at": "2026-12-10T18:57:17.475020+09:00", "run_id": 48519930304, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-11", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/practical-logistics-and-clinical-selection-standards-for-korean-natural-aesthetic-surgery/", "published_at": "2026-12-10T22:47:26Z"}
