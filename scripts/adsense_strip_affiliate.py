@@ -4,7 +4,9 @@ import os
 import re
 import sys
 import time
+from html import unescape
 from pathlib import Path
+from urllib.parse import unquote
 
 import requests
 
@@ -45,21 +47,72 @@ while True:
         break
     page += 1
 
+
+
+def norm(url):
+    url = unescape(url).split("#")[0].split("?")[0]
+    return unquote(url).rstrip("/").lower().replace("http://", "https://").replace("://www.", "://")
+
+
+def public_links(kind):
+    found, page = set(), 1
+    while True:
+        r = requests.get(f"https://{domain}/wp-json/wp/v2/{kind}",
+                         params={"per_page": 100, "page": page, "_fields": "link"}, timeout=90)
+        r.raise_for_status()
+        found |= {norm(x["link"]) for x in r.json()}
+        if page >= int(r.headers.get("X-WP-TotalPages", 1)):
+            return found
+        page += 1
+
+
+known = {norm(p["link"]) for p in posts} | {norm(f"https://{domain}")}
+for kind in ("pages", "categories", "tags"):
+    known |= public_links(kind)
+internal = re.compile(r"https?://(?:www\.)?" + re.escape(domain) + r"(?:/|$)")
+anchor = re.compile(r"""<a\b[^>]*?\bhref=(["'])(.*?)\1[^>]*>(.*?)</a>""", re.I | re.S)
+status = {}
+
+
+def is_broken(href):
+    url = unescape(href)
+    if not internal.match(url) or norm(url) in known:
+        return False
+    if url not in status:
+        try:
+            status[url] = requests.get(url, timeout=60).status_code
+        except requests.RequestException:
+            status[url] = 0
+        time.sleep(0.3)
+    return status[url] in (404, 410)
+
+
 plan, skipped = [], []
 for p in posts:
     raw = p["content"]["raw"]
     new, removed = strip_affiliate(raw)
-    if not removed:
+    if removed and visible(new) < 800:
+        skipped.append({"id": p["id"], "reason": "boxes kept: remaining text too short", "chars": visible(new)})
+        new, removed = raw, []
+    dead = []
+
+    def unlink(match):
+        if not is_broken(match.group(2)):
+            return match.group(0)
+        dead.append(match.group(2))
+        return match.group(3)
+
+    new = anchor.sub(unlink, new)
+    if not removed and not dead:
         continue
-    if visible(new) < 800:
-        skipped.append({"id": p["id"], "reason": "remaining text too short", "chars": visible(new)})
-        continue
-    plan.append({"id": p["id"], "link": p["link"], "before": raw, "after": new})
+    plan.append({"id": p["id"], "link": p["link"], "before": raw, "after": new,
+                 "boxes": bool(removed), "dead": dead})
 
 (out / f"backup_{domain}.json").write_text(
     json.dumps([{"id": x["id"], "link": x["link"], "content": x["before"]} for x in plan], ensure_ascii=False),
     encoding="utf-8")
 summary = {"site": domain, "mode": mode, "published": len(posts), "to_change": len(plan), "skipped": skipped,
+           "box_posts": sum(x["boxes"] for x in plan), "broken_links_removed": sum(len(x["dead"]) for x in plan),
            "coupang_links_before": sum(links(x["before"]) for x in plan),
            "coupang_links_after": sum(links(x["after"]) for x in plan),
            "min_chars_after": min((visible(x["after"]) for x in plan), default=None), "updated": 0, "failed": []}
