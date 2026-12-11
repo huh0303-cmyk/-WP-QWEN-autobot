@@ -7682,7 +7682,7 @@
       }
     },
     {
-      "checked_at_kst": "2026-12-11T07:35:37.768587+09:00",
+      "checked_at_kst": "2026-12-11T20:42:45.686683+09:00",
       "source": "YouTube Data API v3 public statistics",
       "confirmed_channels": 23,
       "connected_channels": 22,
@@ -7691,7 +7691,7 @@
           "name": "CAFE_ROMANTIC",
           "handle": "cafe_romantic",
           "subscribers": 12,
-          "views": 2116,
+          "views": 2118,
           "videos": 40,
           "connected": true
         },
@@ -7707,7 +7707,7 @@
           "name": "CAFE_STARBUCKSVIBES",
           "handle": "Starbucksvibes",
           "subscribers": 4,
-          "views": 125,
+          "views": 126,
           "videos": 7,
           "connected": true
         },
@@ -7723,7 +7723,7 @@
           "name": "CAFE_KPOP1",
           "handle": "kpop_studio7",
           "subscribers": 7,
-          "views": 1093,
+          "views": 1099,
           "videos": 14,
           "connected": true
         },
@@ -7755,7 +7755,7 @@
           "name": "CINEMA_TV7",
           "handle": "OLD_HOLLYWOOD1",
           "subscribers": 1,
-          "views": 38,
+          "views": 39,
           "videos": 6,
           "connected": true
         },
@@ -7771,24 +7771,24 @@
           "name": "서울국제대학-TOPIK센터",
           "handle": "seoul_topik1",
           "subscribers": 5830,
-          "views": 419652,
-          "videos": 1379,
+          "views": 420058,
+          "videos": 1380,
           "connected": true
         },
         "UCrjkKWMHzAAvpLIFgHnwcWg": {
           "name": "English_SOS1",
           "handle": "english_sos1",
-          "subscribers": 69,
-          "views": 44721,
-          "videos": 110,
+          "subscribers": 70,
+          "views": 45990,
+          "videos": 111,
           "connected": true
         },
         "UCOWoNH_d6p45ywQ6W0Z1Jng": {
           "name": "Japanese_SOS",
           "handle": "seoul_japanese1",
           "subscribers": 50,
-          "views": 28732,
-          "videos": 154,
+          "views": 30081,
+          "videos": 155,
           "connected": true
         },
         "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -7851,7 +7851,7 @@
           "name": "German_SOS",
           "handle": "SIS_GermanSurvival",
           "subscribers": 8,
-          "views": 1257,
+          "views": 1258,
           "videos": 22,
           "connected": true
         },
