@@ -1933,3 +1933,10 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Today's sole currently-authenticated destination is EnglishThreads12:46KST, still future; no early bootstrap or whole12account readiness claim. Next: verify current preview, save/fetch GitHub checkpoint; natural scheduling remains an explicit operational risk until an actual due run and public receipt verify it.
 
 - Current branch preview48680552514 completedSUCCESS with actual downloaded exactEnglish9/daily slot2026-12-11 evidence, publication_attempted=false. No environment approval/login prompt was needed. Final direct progression/duplicate/banmal/three-panel/Chinese apology checks pass, no required PR checks configured. This confirms preparation/manual execution only; no new natural scheduled run or public post yet and no claim of scheduler recovery. Dated sources, six inspected cards, precise auth/Metricool/schedule evidence and report are saved in PR387.
+
+## 2026-12-11 KST — K-Health365 task A (khealth-task-a-20261211)
+
+- Scope: stop the obsolete affiliate block in the WordPress publication template for K-Health365. The existing PR #388 shared policy suppresses the partner header and product footer and allows the SeoulMall card only for eligible supplement titles.
+- Root cause: the scheduled publisher imports autopost_mega through autopost_current. The publisher still called the obsolete fixed-product loader and forced the SeoulMall CTA for every K-Health365 article after applying the shared policy.
+- Fix: remove those two K-Health365 overrides. The shared footer policy now controls this site. The existing K-Visa CTA path remains in place.
+- Verification: publisher modules compiled, both K-Health365 affiliate-policy tests passed, and the December 11 publication receipt URL returned HTTP 200 with zero tracked Coupang partner anchors and no SeoulMall v2 marker when read. The public post was checked read-only. A new public publication was not triggered.
