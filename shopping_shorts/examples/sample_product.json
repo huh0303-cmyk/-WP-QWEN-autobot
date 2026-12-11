@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "id": "sample-steel-tumbler",
+      "name": "데일리 스테인리스 진공 텀블러 500ml",
+      "short_name": "진공 텀블러 500ml",
+      "category": "living",
+      "target": "출퇴근길 커피를 챙기는 분",
+      "features": [
+        "이중 진공 구조라 보온과 보냉이 오래 유지돼요",
+        "500ml 용량이라 커피 한 잔이 넉넉하게 들어가요",
+        "뚜껑을 분리해서 구석까지 세척할 수 있어요",
+        "가방에 쏙 들어가는 슬림한 원통형이에요"
+      ],
+      "price": "",
+      "show_price": false,
+      "affiliate_url": "https://link.coupang.com/a/EXAMPLE",
+      "images": ["sample_tumbler_1.png", "sample_tumbler_2.png"],
+      "hashtags": ["텀블러", "출근템"]
+    }
+  ]
+}
