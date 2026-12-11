@@ -1,1 +1,1 @@
-{"day": "2026-12-11", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-11-wp_ktech365-ae8fe4b6", "claimed_at": "2026-12-11T12:46:45.528205+09:00", "run_id": 48708371549, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-11", "status": "PUBLISHED", "public_url": "https://ktech365.com/semiconductor-outbound-shipments-drive-korean-chip-export-records-august-2026/", "published_at": "2026-12-11T03:50:30Z"}
