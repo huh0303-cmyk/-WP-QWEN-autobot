@@ -14,7 +14,7 @@ PLAN = ROOT / "data" / "tistory-week" / "plan" / "2026-12-12.txt"
 def good(title="전입신고 처리가 멈췄을 때 확인 순서"):
     body = "확인 순서를 차분히 설명합니다. " * 40
     return {"title": title, "summary": ["a", "b", "c"], "closing": "끝", "tags": ["전입신고"],
-            "sections": [{"h2": f"h{i}", "paragraphs": [body], "bullets": ["x"]} for i in range(4)],
+            "sections": [{"h2": "소제목" + "가나다라"[i], "paragraphs": [body], "bullets": ["x"]} for i in range(4)],
             "faq": [{"q": "q", "a": "a"}] * 3}
 
 
