@@ -239,5 +239,37 @@
     "image_subtitle": "",
     "model": "reviewed-lesson-005-2026-12-09",
     "lesson_number": 5
+  },
+  "2026-12-11:english_sos1": {
+    "card_text": "① What does this mean? · wut duz this meen\n왓 더즈 디스 민 | 이것은 무슨 뜻인가요\nWhat is the meaning of this?\n\n② What does that word mean? · wut duz that werd meen\n왓 더즈 댓 워드 민 | 그 단어는 무슨 뜻인가요\nWhat is the meaning of that word?\n\n③ Does this mean thank you? · duz this meen thank yoo\n더즈 디스 민 땡큐 | 이것은 고맙다는 뜻인가요\nIs this a way to say thank you?",
+    "caption": "뜻 묻기 세 문장",
+    "image_title": "뜻 묻기",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-009-2026-12-10",
+    "lesson_number": 9
+  },
+  "2026-12-11:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-11:chinese_sos1": {
+    "card_text": "① 对不起。 · duìbuqǐ\n뚜이부치 | 미안합니다\nI am sorry.\n\n② 不好意思。 · bù hǎoyìsi\n부 하오이스 | 실례합니다\nExcuse me.\n\n③ 对不起，我迟到了。 · duìbuqǐ, wǒ chídào le\n뚜이부치 워 츠다오 러 | 늦어서 미안합니다\nI am sorry I am late.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-07",
+    "lesson_number": 5
+  },
+  "2026-12-11:korean_sos1": {
+    "card_text": "① 미안해요. · mianhaeyo\n미안해요 | 미안한 마음을 전하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 공손하게 사과하는 말\nI am sorry.\n\n③ 늦어서 미안합니다. · neujeoseo mianhamnida\n느저서 미안함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-005-2026-12-09",
+    "lesson_number": 5
   }
 }

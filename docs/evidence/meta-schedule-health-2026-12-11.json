@@ -1,0 +1,66 @@
+{
+  "checked_day_kst": "2026-12-11",
+  "prior_day_last_observed_due_run": 48531213670,
+  "prior_day_run": {
+    "checked_at_kst": "2026-12-10T20:02:52.072872+09:00",
+    "operation": "due",
+    "destinations": [
+      {
+        "slot_id": "2026-12-10:instagram:japanese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:threads:korean_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:instagram:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:instagram:seoul_journal1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:threads:chinese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:threads:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:threads:seoul_journal1:1",
+        "status": "MISSING_CREDENTIALS"
+      },
+      {
+        "slot_id": "2026-12-10:instagram:english_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:instagram:korean_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-10:instagram:chinese_sos1:1",
+        "status": "MISSING_CREDENTIALS"
+      }
+    ],
+    "blocked_or_failed": 10
+  },
+  "prior_day_english9_public_receipt": false,
+  "prior_day_english_slot": "22:09",
+  "workflow_state_before": "active",
+  "recovery_attempt": "one official API disable/enable cycle; finally enable succeeded",
+  "workflow_state_after": "active",
+  "recovery_status": "NATURAL_TRIGGER_AND_COVERAGE_UNVERIFIED",
+  "source": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+}
