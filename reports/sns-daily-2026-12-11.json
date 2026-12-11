@@ -245,5 +245,15 @@
   "previous_day_english9_missed": true,
   "schedule_recovery": "ACTIVATION_CYCLE_DONE_NOT_VERIFIED",
   "visually_checked_cards": 6,
-  "validation": "PASS: exact accepted progression, Threads banmal, normal duplicates, three phrase panels, font glyphs, Chinese apology"
+  "validation": "PASS: exact accepted progression, Threads banmal, normal duplicates, three phrase panels, font glyphs, Chinese apology",
+  "preview": {
+    "run_id": "48680552514",
+    "status": "SUCCESS",
+    "branch": "codex/sns-daily-20261211",
+    "verified_destinations": [
+      "threads:english_sos1"
+    ],
+    "lesson_number": 9,
+    "publication_attempted": false
+  }
 }
