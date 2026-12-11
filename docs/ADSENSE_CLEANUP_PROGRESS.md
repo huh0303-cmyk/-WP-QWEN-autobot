@@ -26,3 +26,9 @@ krealestate365 → k-visa365 → kstudy365 → kieca-korea.org → koreanews365
 - `affiliate-engine/runner.py` 등을 push 하면 "Affiliate Engine — new WordPress and Blogger content" 가 **쓰기 모드**로 바로 실행된다(PR 브랜치 포함). PR #389 병합 때도 실행된다.
 - 이번 실행(run 48779843128): WordPress 는 104개 처리, 덧붙임 0. Blogger 는 약 25초 뒤 취소, 공개 피드 33개 확인 결과 그 시간대에 바뀐 글 0.
 - PR #389 의 "test" 실패 2건은 main 에서도 같은 실패(이번 변경과 무관).
+
+## 사이트별 수정안 22/22 작성 완료 (2026-12-11 22:30 KST) — docs/adsense/
+- 글 2568개, 깨진 내부 링크 426개(표본 20개 GET 재확인: {404: 20}), 비슷한 제목 174쌍
+- 대표 이미지 없음 860개, 태그 30000개 중 글 1개 이하 26563개
+- YMYL 13곳에서 공식기관 도메인 링크 2개 미만 963개
+- 남은 것: 실제 반영(승인 필요), 주제 이탈 글 검토(미검토)
