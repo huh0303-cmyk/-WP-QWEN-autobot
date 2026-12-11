@@ -1,0 +1,71 @@
+name: RETRO_USA1 Nostalgia Daily
+
+# Free-only daily nostalgia short for @RETRO_USA1 (public-domain footage + edge-tts).
+# Independent of youtube-github-worker.yml (that workflow's cost-hold guard blocked retro_reels).
+# Uploads PRIVATE only; owner reviews before any public transition.
+
+on:
+  schedule:
+    - cron: "37 10 * * *"   # 19:37 KST daily (off the hour on purpose)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-produce even if today's receipt exists"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Render only, do not upload"
+        type: boolean
+        default: false
+      episode_date:
+        description: "Override episode date (YYYY-MM-DD, KST)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retro-nostalgia-daily
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FORCE: ${{ inputs.force && 'true' || 'false' }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      EPISODE_DATE: ${{ inputs.episode_date }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_OAUTH_CLIENT_ID_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_RETRO_REELS_TIMES }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_RETRO_REELS_TIMES }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_RETRO_REELS_TIMES: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_RETRO_REELS_TIMES }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q requests pillow edge-tts google-api-python-client google-auth
+      - name: Produce and upload (private)
+        run: python scripts/retro_nostalgia_daily.py
+      - name: Save receipt
+        if: success() && inputs.dry_run != true
+        run: |
+          git config user.name "retro-nostalgia-bot"
+          git config user.email "retro-nostalgia-bot@users.noreply.github.com"
+          git add data/retro_nostalgia/receipts || true
+          if git diff --cached --quiet; then echo "no receipt change"; else
+            git commit -m "retro-usa1: daily receipt"
+            for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done
+          fi
+      - name: Upload dry-run video
+        if: inputs.dry_run == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: retro-dry-run
+          path: retro_dry_run.mp4
+          if-no-files-found: ignore
