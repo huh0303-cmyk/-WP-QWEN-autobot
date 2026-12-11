@@ -1,14 +1,14 @@
 # Seoulmall Store Setup & Product Rotation — 2026-11-04
 
-## Store profile
-- Store name: Seoulmall
-- Public storefront URL to use: https://influencers.coupang.com/s/seoulmall
-- Previous URL (legacy only): https://influencers.coupang.com/s/seoulshop
-- Description: Beyond BTS, discover Korea
+## Store profile (owner verified 2026-12-10 KST)
+- Store name: SeoulMall – Beyond BTS, Discover Korea
+- Sole public storefront URL: https://influencers.coupang.com/s/seoulshop
+- The /s/seoulmall path is unavailable. The display name is SeoulMall (서울몰).
 - Connected YouTube: @seoul_topik1
 
-## Storefront URL
-The requested public slug is `seoulmall`, replacing the old `seoulshop` slug. The authenticated Coupang Influencer portal must be used for the account-side slug change. A repository/configuration edit does not change the public route. Verify that https://influencers.coupang.com/s/seoulmall resolves to this Seoulmall storefront before publishing it as a live destination. Keep the old URL only as a legacy reference.
+Collection counts: K-Beauty Skincare 33, K-Health Supplements 44, K-Digitals 13, K-Trip package 12, K-Hotels 18, and K-Life 37. The owner reported no sales as of the snapshot.
+
+Channel attribution uses ?subId=... on the storefront URL. The 딸깍 preset is https://influencers.coupang.com/s/seoulshop?subId=viral_trap01. Individual product affiliate links use https://link.coupang.com/a/....
 
 ## Six existing collections (categories)
 The user has already renamed/configured the six collections in Coupang Influencer. Do not recreate them or rename them again. Populate each collection with approximately 20 relevant products (target 20–25 products per collection):

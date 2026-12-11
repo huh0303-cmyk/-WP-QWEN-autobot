@@ -26,10 +26,7 @@ next_set = json.loads(candidate_path.read_text(encoding="utf-8"))
 # SeoulMall categories; never fabricate popularity or product links.
 if next_set.get("source") not in ("seoulmall_verified_popularity_export", "seoulmall_verified_product_export"):
     raise SystemExit("ROTATION_BLOCKED: require an authenticated SeoulMall product export")
-if next_set.get("storefront_url") not in (
-    "https://influencers.coupang.com/s/seoulmall",
-    "https://influencers.coupang.com/s/seoulshop",
-):
+if next_set.get("storefront_url") != "https://influencers.coupang.com/s/seoulshop":
     raise SystemExit("ROTATION_BLOCKED: unknown SeoulMall storefront URL")
 if next_set.get("owner_approved") is not True or next_set.get("source_of_truth") is not True:
     raise SystemExit("ROTATION_BLOCKED: next set not approved")
