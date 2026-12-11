@@ -7,6 +7,7 @@
 - 사용자 기본 London Project 저장소: `huh0303-cmyk/london-web-publisher` (그 저장소 AGENTS.md의 12월3일 결정).
 - 이 저장소 `-WP-QWEN-autobot`은 실제 control.korea365.org Pages(main:/docs), 정기 발행 Actions와 기존 Secrets를 제공한다. 이름 변경을 배포/인증 이전으로 간주하지 않는다.
 - 최신 복구: `docs/PUBLISHING_RECOVERY_2026-12-05.md`. 두 저장소의 수정·실제 발행·인증 차단을 구분해 기록했다.
+- **워드프레스 전용 역할 지침(2026-12-05, 총장)**: `docs/wordpress/README.md`. 황금주제·키워드(365일 캘린더) / 글쓰기(본문 2,300~4,000자, 워드프레스만 공통 2,500자 기준을 대체) / 이미지(대표 1장) / 퀄리티(SEO 70점·배치). 사이트별 카테고리·독자·톤앤매너는 `config/wordpress/wp_site_profiles.json`. 블로그스팟·티스토리·유튜브·SNS에는 적용하지 않는다.
 
 ## 0. 읽는 순서 (토큰 절약)
 1. **이 문서** `LONDON_PROJECT_START_HERE.md`

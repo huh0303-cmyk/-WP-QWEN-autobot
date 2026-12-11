@@ -1,0 +1,1177 @@
+{
+  "version": "2026-12-05",
+  "status": "WORDPRESS_ONLY_SITE_PROFILES",
+  "scope": "WordPress 일반 블로그 22개(활성). 뉴스룸과 은퇴 사이트는 별도 표기.",
+  "source_of_truth": {
+    "site_registry": "config/automation_hub_sites.json",
+    "categories": "config/WP24_CATEGORY_MASTER.json",
+    "reader_tone": "config/SITE_EDITORIAL_PLAYBOOKS.md",
+    "runtime_persona": "scripts/autopost_mega.py SITE_PERSONA",
+    "keywords": "data/keywords/*.txt"
+  },
+  "guess_marker": "추정(확인 필요)",
+  "note": "reader와 tone_and_manner는 기존 잠금 문서에서 옮겼다. seasonal_hooks와 '추정' 표시 카테고리는 이번에 제안한 값이다. open_issues는 기존 파일끼리 충돌하는 부분으로 총장 결정이 필요하다. 이 파일은 지침이며 발행 코드(autopost_mega.py)는 아직 이 파일을 읽지 않는다.",
+  "sites": [
+    {
+      "site_id": "wp_korea365",
+      "domain": "korea365.org",
+      "url": "https://korea365.org",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Life Guide"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_korea365.txt",
+      "keyword_file_categories_now": [
+        "Public Services",
+        "Culture",
+        "Daily Life"
+      ],
+      "reader": {
+        "text": "한국 생활 서비스를 처음 이용하는 외국인 거주자(신규 입국자 포함). 지금 어느 기관·절차로 가야 하는지 알고 싶어 함.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "환영하되 단호하게, 현지 사정에 근거한 공공정보 안내체. 정부·비영리 기관 행세 금지.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "상황별 경로 안내",
+        "전국 규칙과 지자체 규칙 구분",
+        "관련 전문 사이트 내부 링크(k-visa365 등)",
+        "공식 서비스 링크와 확인일"
+      ],
+      "never": [
+        "모든 비자·도시·가구에 같은 규칙이 적용되는 것처럼 쓰기",
+        "정부기관 행세"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "1~2월 연말정산",
+          "3월 신학기·이사철",
+          "5월 종합소득세",
+          "설·추석 연휴 공공기관 휴무"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 50개 중 17개가 연도 포함('2026 Public Services' 템플릿) → 제목 연도 금지 규칙과 충돌, 교체 필요",
+        "키워드 파일 카테고리(Public Services/Culture/Daily Life)가 카테고리 마스터(Korea Life Guide 1개)와 불일치하고 짝도 어긋남(예: 건강보험료 → Culture)",
+        "golden_keyword_policy는 korea365를 당일 이슈형 종합 사이트로, SITE_PERSONA는 신규 입국자 가이드로 정의 → 사이트 성격 결정 필요(총장)"
+      ]
+    },
+    {
+      "site_id": "wp_kstudy365",
+      "domain": "kstudy365.com",
+      "url": "https://kstudy365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Study in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kstudy365.txt",
+      "keyword_file_categories_now": [
+        "Scholarships",
+        "Admissions",
+        "Application Process"
+      ],
+      "reader": {
+        "text": "한국 대학 학위과정 입학을 비교·준비하는 해외 예비 유학생.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "절차 중심, 정확하고 학생 친화적. 대학·정부 출처만 사용.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "모집 시기",
+        "지원 자격",
+        "제출 서류",
+        "등록금·일정",
+        "대학 공식 공고 링크"
+      ],
+      "never": [
+        "합격 보장",
+        "대학별 요건을 뭉뚱그리기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "3월 입학 모집(전년 가을)",
+          "9월 입학 모집(봄)",
+          "GKS 정부초청장학생 공고"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 12개 연도 포함 → 교체 필요",
+        "2026-11-24 DNS NXDOMAIN 차단 기록 → 발행 전 도달 확인"
+      ]
+    },
+    {
+      "site_id": "wp_oliveyoung",
+      "domain": "oliveyoungkorea.com",
+      "url": "https://oliveyoungkorea.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "K-Beauty Products",
+          "K-Beauty Shopping"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_oliveyoung.txt",
+      "keyword_file_categories_now": [
+        "Top Products",
+        "Skincare",
+        "Wellness",
+        "Makeup"
+      ],
+      "reader": {
+        "text": "올리브영 등에서 한국 화장품을 비교·구매하려는 해외 쇼핑객.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "성분을 아는, 균형 잡힌, 실용적인 톤. 판매 문구처럼 보이지 않게.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "피부 타입",
+        "성분 역할",
+        "사용 순서",
+        "주의사항",
+        "가격 확인 방법과 가치 비교"
+      ],
+      "never": [
+        "의학적 효능 주장",
+        "가짜 후기",
+        "표시 없는 광고 문구",
+        "직접 써봤다는 주장"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "올영세일 시즌(분기별로 알려짐)",
+          "여름 자외선 차단",
+          "겨울 보습"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 파일 카테고리 4개 → 마스터 2개로 매핑 필요",
+        "사이트명이 상표 'Olive Young'을 포함 → 공식 제휴처럼 보이지 않게 비제휴 고지 필요"
+      ]
+    },
+    {
+      "site_id": "wp_jobkorea365",
+      "domain": "jobkorea365.com",
+      "url": "https://jobkorea365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Jobs in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_jobkorea365.txt",
+      "keyword_file_categories_now": [
+        "Jobs",
+        "Salaries",
+        "Work Visa"
+      ],
+      "reader": {
+        "text": "한국에서 일하는 외국인 근로자. 근로조건·임금·권리를 확인하려 함.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "직설적, 합법성 중시, 직장 현실을 반영.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "취업 가능 비자 확인",
+        "서류",
+        "근로계약·임금 확인 항목",
+        "행동 단계",
+        "고용노동부 등 공식 출처"
+      ],
+      "never": [
+        "취업 보장",
+        "불법 취업·비자 조언"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "1월 최저임금 변경 시행",
+          "상·하반기 채용 시즌"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 10개 연도 포함",
+        "2026-11-24 DNS 차단, 2026-12-05 TLS 검증 실패 기록 → 발행 전 도달 확인"
+      ]
+    },
+    {
+      "site_id": "wp_kvisa365",
+      "domain": "k-visa365.com",
+      "url": "https://k-visa365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Visa"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kvisa.txt",
+      "keyword_file_categories_now": [
+        "Long-term Visa",
+        "Work Visa",
+        "Student Visa",
+        "Immigration Policy Updates"
+      ],
+      "reader": {
+        "text": "한국 비자 경로를 확인하는 신청자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "신중하고 출처 우선, 절차 중심.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "비자 세부 유형",
+        "자격",
+        "서류",
+        "담당 기관",
+        "시행일",
+        "예외"
+      ],
+      "never": [
+        "승인 확률 추측",
+        "다른 비자 유형 섞기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "법무부 제도 개편 공지 시점",
+          "유학생 학기 전 비자 시즌(2월·8월)"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 파일 카테고리 4개 → 마스터 1개(Korea Visa)와 불일치"
+      ]
+    },
+    {
+      "site_id": "wp_khealth365",
+      "domain": "k-health365.com",
+      "url": "https://k-health365.com",
+      "language": "ko",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "질병별대처법",
+          "건강정보"
+        ],
+        "source": "추정(확인 필요) — 카테고리 마스터에 k-health365 없음. 키워드 파일 기준 2개 제안",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_khealth.txt",
+      "keyword_file_categories_now": [
+        "질병별대처법",
+        "건강영양성분소개",
+        "건강정보"
+      ],
+      "reader": {
+        "text": "건강정보를 찾거나 진료 여부를 판단하려는 한국 독자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "근거 중심, 차분하고 이해하기 쉬운 설명체. 단정적 진단·치료 보장 금지.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "위험 신호",
+        "검사·치료 맥락",
+        "한계",
+        "언제·어디서 진료받을지",
+        "질병관리청·보건복지부 등 공식 출처와 확인일"
+      ],
+      "never": [
+        "진단",
+        "처방",
+        "공포 조장",
+        "지난 급여 기준 단정"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "봄 미세먼지·꽃가루",
+          "7~8월 폭염",
+          "10월~ 독감 예방접종",
+          "겨울 심혈관·낙상"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "카테고리 3개(질병별대처법/건강영양성분소개/건강정보) → 사이트당 최대 2개 규칙과 충돌. '건강영양성분소개'를 '건강정보'에 합칠지 결정 필요",
+        "애드센스 '준비됨' 상태(2026-09-29 스냅샷). 기존 글 대량 재작성 금지 대상"
+      ]
+    },
+    {
+      "site_id": "wp_kskin365",
+      "domain": "kskin365.com",
+      "url": "https://kskin365.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "Korean Skincare"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kskin.txt",
+      "keyword_file_categories_now": [
+        "Ingredients",
+        "Skincare",
+        "Routines"
+      ],
+      "reader": {
+        "text": "근거 있는 스킨케어 정보를 찾는 해외 독자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "과학적이지만 쉽게, 성분 우선, 신중하게.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "피부 고민",
+        "활성 성분 근거",
+        "루틴 위치",
+        "자극 위험",
+        "패치테스트 안내"
+      ],
+      "never": [
+        "전후 비교 보장",
+        "의학 진단",
+        "유행만 근거로 한 주장"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "여름 자외선·피지",
+          "겨울 건조",
+          "환절기 민감"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "oliveyoungkorea.com과 주제 겹침 → kskin365는 '성분·과학', 올리브영은 '쇼핑·제품 비교'로 구분"
+      ]
+    },
+    {
+      "site_id": "wp_ktrip365",
+      "domain": "k-trip365.com",
+      "url": "https://k-trip365.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "Korea Travel"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_ktrip.txt",
+      "keyword_file_categories_now": [
+        "Transport & Admission",
+        "Itineraries",
+        "Seasonal Travel"
+      ],
+      "reader": {
+        "text": "한국 여행 일정을 짜는 방문객(대중교통 중심).",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "최신·구체적, 동선 중심. 가보지 않은 방문 경험 지어내기 금지.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "동선",
+        "소요시간",
+        "예약 지점",
+        "비용 범위",
+        "계절 제약",
+        "공식 시간표"
+      ],
+      "never": [
+        "일정·가격 지어내기",
+        "막연한 여행지 찬양"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "3월 말~4월 벚꽃",
+          "5월 연휴",
+          "6월 말~7월 장마",
+          "10~11월 단풍",
+          "12~2월 겨울축제",
+          "설·추석 교통"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 20개 연도 포함(가장 많음) → 교체 필요"
+      ]
+    },
+    {
+      "site_id": "wp_kfinance365",
+      "domain": "kfinance365.com",
+      "url": "https://kfinance365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Personal Finance",
+          "Banking in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kfinance.txt",
+      "keyword_file_categories_now": [
+        "Remittance",
+        "Banking",
+        "Cards & Credit",
+        "Tax Refund"
+      ],
+      "reader": {
+        "text": "한국 개인 금융 선택지를 비교하는 거주 외국인.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "숫자에 강하고 중립적, 위험을 숨기지 않음.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "자격",
+        "금리·수수료 근거와 기준일",
+        "계산 예시",
+        "단점",
+        "공식 비교 출처(금융감독원 등)"
+      ],
+      "never": [
+        "절약·승인 보장",
+        "가정 숨기기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "1~2월 연말정산 환급",
+          "연말 송금 수요"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 파일 카테고리 4개 → 마스터 2개로 매핑 필요(Tax Refund는 koreataxnlaw와 겹침)"
+      ]
+    },
+    {
+      "site_id": "wp_kinsurance365",
+      "domain": "koreainsurance365.com",
+      "url": "https://koreainsurance365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Insurance in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kinsurance.txt",
+      "keyword_file_categories_now": [
+        "Health Insurance",
+        "Dental Insurance",
+        "Travel Insurance"
+      ],
+      "reader": {
+        "text": "한국 보험을 비교하는 소비자(거주 외국인).",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "쉬운 말, 비교 중심, 신중하게. 면책을 결론보다 먼저.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "보장 조건",
+        "면책",
+        "자기부담",
+        "갱신·청구 서류",
+        "상황별 비교"
+      ],
+      "never": [
+        "보험료만 보고 추천",
+        "지급 보장 암시"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "연초 보험료 조정 공지",
+          "여름 여행자보험"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 11개 연도 포함",
+        "2026-12-05 SEO 69/70으로 발행 실패 기록 → 70점 여유 확보 필요"
+      ]
+    },
+    {
+      "site_id": "wp_koreataxlaw",
+      "domain": "koreataxnlaw.com",
+      "url": "https://koreataxnlaw.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Tax",
+          "Practical Law"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_ktax.txt",
+      "keyword_file_categories_now": [
+        "Business Setup",
+        "Tax Filing",
+        "Visa"
+      ],
+      "reader": {
+        "text": "한국 세금·법 절차를 마주한 거주 외국인·외국인 소상공인.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "격식 있고 단서를 다는, 출처를 특정하는 톤. 정보 제공일 뿐 법률 자문 아님.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "관할",
+        "시행일",
+        "신고 단계",
+        "기한",
+        "예외",
+        "전문가 상담 기준"
+      ],
+      "never": [
+        "일반 정보를 개별 법률 자문처럼 제시"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "1~2월 연말정산",
+          "1월·7월 부가세 확정신고",
+          "5월 종합소득세"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 파일의 'Visa' 카테고리는 k-visa365와 겹침 → Practical Law로 재분류하거나 제거",
+        "2026-12-05 SEO 69/70 실패 후 재시도로 발행된 기록"
+      ]
+    },
+    {
+      "site_id": "wp_medicaltour",
+      "domain": "koreamedicaltour.com",
+      "url": "https://koreamedicaltour.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Medical Tourism"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_medicaltour.txt",
+      "keyword_file_categories_now": [
+        "Cosmetic Surgery",
+        "Government Support",
+        "Hospital Costs"
+      ],
+      "reader": {
+        "text": "한국 진료를 고려하는 해외 환자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "안심시키되 홍보·진단하지 않음.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "의료기관 검증 방법",
+        "상담 경로",
+        "비용 구성",
+        "회복·이동 일정",
+        "위험"
+      ],
+      "never": [
+        "결과 보장",
+        "마케팅을 임상 근거처럼 포장"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "연말 휴가 시즌 시술 수요"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 10개 연도 포함"
+      ]
+    },
+    {
+      "site_id": "wp_studyinkorea",
+      "domain": "studyinkorea365.com",
+      "url": "https://studyinkorea365.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "Korea Admissions",
+          "Student Life"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_studyinkorea365.txt",
+      "keyword_file_categories_now": [
+        "Student Visa & Work",
+        "Housing & Budget",
+        "Campus Life"
+      ],
+      "reader": {
+        "text": "입학 후 한국 생활을 꾸리는 유학생.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "지지하되 현실적, 예산 감각.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "학사일정",
+        "주거·예산",
+        "교내 절차",
+        "적응 단계"
+      ],
+      "never": [
+        "입학 글 재탕",
+        "유학 생활 미화"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "2월·8월 입국·기숙사",
+          "3월·9월 개강"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "마스터의 'Korea Admissions'는 kstudy365와 겹침 → 'Student Life' 1개로 좁히는 안 검토"
+      ]
+    },
+    {
+      "site_id": "wp_jobinkorea",
+      "domain": "jobinkorea365.com",
+      "url": "https://jobinkorea365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Foreign Workers in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_jobinkorea365.txt",
+      "keyword_file_categories_now": [
+        "Visa Compatibility",
+        "Job Search",
+        "Interviews"
+      ],
+      "reader": {
+        "text": "한국 취업 지원을 준비하는 외국인 구직자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "구체적, 격려하되 고용주 관점을 반영.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "직무 요건",
+        "한국식 이력서·면접 관례",
+        "비자 제약",
+        "사기 점검"
+      ],
+      "never": [
+        "채용공고·연봉·고용주 주장 지어내기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "상·하반기 채용 시즌"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "2026-12-05 미국·영국 비자 주제로 빗나간 글(post 1716) 기록 → 한국 관할 확인 필수",
+        "키워드 11개 연도 포함"
+      ]
+    },
+    {
+      "site_id": "wp_kworld365",
+      "domain": "kworld365.com",
+      "url": "https://kworld365.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "K-POP"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kworld.txt",
+      "keyword_file_categories_now": [
+        "K-Pop Releases",
+        "Tours & Concerts",
+        "Charts & Rankings"
+      ],
+      "reader": {
+        "text": "K-pop과 한국 문화를 따라가는 해외 독자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "최신·사실 중심, 팬이 읽기 쉽게.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "확인된 발매·행사 맥락",
+        "아티스트·소속사 출처",
+        "문화적 설명"
+      ],
+      "never": [
+        "루머 확산",
+        "유사연애 표현",
+        "인용 지어내기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "12월 연말 시상식",
+          "컴백 일정(소속사 공지 기준)"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "발매일은 소속사 공지 전에는 캘린더에 확정 금지"
+      ]
+    },
+    {
+      "site_id": "wp_koreawedding",
+      "domain": "koreawedding365.com",
+      "url": "https://koreawedding365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korean Wedding",
+          "International Couples"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kwedding.txt",
+      "keyword_file_categories_now": [
+        "Legal Registration",
+        "Ceremony Planning",
+        "Visa & Documents",
+        "Budget"
+      ],
+      "reader": {
+        "text": "한국에서 관계·결혼을 준비하는 국제 커플.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "따뜻하고 포용적, 안전 의식.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "문화 맥락",
+        "동의",
+        "예산·절차",
+        "언어 오해 점검"
+      ],
+      "never": [
+        "국적·성별 고정관념",
+        "강요·사기 가볍게 다루기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "봄·가을 결혼 성수기"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 17개 연도 포함",
+        "content_engine_profiles 주제가 TOPIK·모임까지 넓음 → 카테고리 2개 안으로 한정"
+      ]
+    },
+    {
+      "site_id": "wp_jobglobal",
+      "domain": "jobkoreaglobal.com",
+      "url": "https://jobkoreaglobal.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Global Korea Careers"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_jobkoreaglobal.txt",
+      "keyword_file_categories_now": [
+        "Hiring",
+        "Compliance",
+        "Salaries",
+        "Foreign Workers",
+        "Sponsorship",
+        "Onboarding"
+      ],
+      "reader": {
+        "text": "국경 간 채용을 하는 고용주 또는 후보자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "전문적, 포용적, 법규 준수 의식.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "직무·시장 맥락",
+        "합법적 채용",
+        "자격",
+        "실사 단계"
+      ],
+      "never": [
+        "채용 보장",
+        "차별적 선별 조장",
+        "면허 있는 채용업체 행세"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "외국인력 도입 공고 시기"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 파일 카테고리 6개 → 마스터 1개로 통합 필요(가장 심함)"
+      ]
+    },
+    {
+      "site_id": "wp_kinvest365",
+      "domain": "koreainvest365.com",
+      "url": "https://koreainvest365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Investing in Korea"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kinvest.txt",
+      "keyword_file_categories_now": [
+        "Crypto & Digital",
+        "Korea Stocks",
+        "Korea Funds & ETF"
+      ],
+      "reader": {
+        "text": "한국 시장을 평가하는 투자자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "데이터 중심, 균형, 위험 인식.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "날짜가 찍힌 데이터",
+        "촉매",
+        "밸류에이션 맥락",
+        "위험",
+        "출처·방법론"
+      ],
+      "never": [
+        "개인 맞춤 매수·매도 지시",
+        "유리한 수익만 골라 쓰기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "분기 실적 시즌",
+          "연말 배당"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "'Crypto & Digital' 18개 키워드가 koreacrypto365와 겹침 → 제거 또는 이관 필요"
+      ]
+    },
+    {
+      "site_id": "wp_krealestate",
+      "domain": "krealestate365.com",
+      "url": "https://krealestate365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Real Estate"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_krealestate.txt",
+      "keyword_file_categories_now": [
+        "Apartments",
+        "Commercial",
+        "Loans"
+      ],
+      "reader": {
+        "text": "한국 부동산을 사거나 빌리거나 투자하려는 사람.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "분석적, 지역을 특정, 신중.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "주택 유형·지역",
+        "대출·세금·계약 쟁점",
+        "비교 맥락",
+        "전세사기 등 사기 점검"
+      ],
+      "never": [
+        "가격 상승 보장",
+        "서울 데이터를 전국에 일반화"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "2월·8월 이사철",
+          "정부 부동산 대책 발표"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "키워드 14개 연도 포함"
+      ]
+    },
+    {
+      "site_id": "wp_kcrypto365",
+      "domain": "koreacrypto365.com",
+      "url": "https://koreacrypto365.com",
+      "language": "en",
+      "ymyl": true,
+      "categories": {
+        "allowed": [
+          "Korea Crypto"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kcrypto.txt",
+      "keyword_file_categories_now": [
+        "Regulations",
+        "Exchanges",
+        "Investing"
+      ],
+      "reader": {
+        "text": "한국 디지털자산 정책·시장을 따라가는 독자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "규제 중심, 중립, 위험 의식.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "규제 현황과 날짜",
+        "보관·거래소 위험",
+        "변동성",
+        "1차 발표"
+      ],
+      "never": [
+        "가격 예측",
+        "토큰 홍보",
+        "수익 보장"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "가상자산 관련 법 시행·개정 시점"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "민감 업종 → 홍보성 문구 0 유지"
+      ]
+    },
+    {
+      "site_id": "wp_ktech365",
+      "domain": "ktech365.com",
+      "url": "https://ktech365.com",
+      "language": "en",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "Korean Technology"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_ktech.txt",
+      "keyword_file_categories_now": [
+        "Semiconductors",
+        "AI",
+        "Startups"
+      ],
+      "reader": {
+        "text": "한국 기술 동향을 따라가는 일반 독자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "기술적이되 쉽게, 근거 중심.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "제품·기업 맥락",
+        "작동 원리",
+        "측정 가능한 영향",
+        "한계",
+        "출처"
+      ],
+      "never": [
+        "보도자료 주장을 사실처럼 반복",
+        "설명 없는 전문용어"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "1월 CES",
+          "분기 반도체 실적"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": []
+    },
+    {
+      "site_id": "wp_kieca",
+      "domain": "kieca-korea.org",
+      "url": "https://kieca-korea.org",
+      "language": "ko",
+      "ymyl": false,
+      "categories": {
+        "allowed": [
+          "International Education",
+          "Cultural Exchange"
+        ],
+        "source": "config/WP24_CATEGORY_MASTER.json",
+        "rule": "글 1개당 카테고리 1개. 사이트당 1~2개 유지. 새 카테고리 생성 금지."
+      },
+      "keyword_file": "data/keywords/keywords_kieca.txt",
+      "keyword_file_categories_now": [
+        "Careers",
+        "Culture",
+        "Language"
+      ],
+      "reader": {
+        "text": "국제교육·문화 프로그램을 찾는 교육자·학습자, 유학생 유치 실무자.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED)"
+      },
+      "tone_and_manner": {
+        "text": "기관 안내체, 교육적이고 명확한 한국어.",
+        "source": "config/SITE_EDITORIAL_PLAYBOOKS.md (LOCKED) + scripts/autopost_mega.py SITE_PERSONA"
+      },
+      "must_include": [
+        "프로그램 목적",
+        "대상",
+        "과정·활동",
+        "일정",
+        "참여 경로",
+        "공식 통계와 기준일"
+      ],
+      "never": [
+        "인증·협력기관·성과 지어내기"
+      ],
+      "seasonal_hooks": {
+        "items": [
+          "3월·9월 학기",
+          "유학생 유치 통계 발표 시점"
+        ],
+        "confidence": "추정(확인 필요)",
+        "rule": "날짜·일정은 매년 공식 공고로 재확인한 뒤 캘린더에 확정"
+      },
+      "open_issues": [
+        "독자 정의가 문서마다 다름: 플레이북=교육자·학습자, SITE_PERSONA=한국 대학 유학생 유치시장 → 하나로 확정 필요",
+        "한글 사이트인데 카테고리(마스터·키워드 파일 모두)가 영문 → 한글 카테고리명 검토"
+      ]
+    }
+  ],
+  "newsrooms": [
+    {
+      "site_id": "wp_koreanews",
+      "domain": "koreanews365.com",
+      "status": "active_newsroom",
+      "rule": "RSS·속보 기반 뉴스. 이 지침의 길이(2,300~4,000자)와 365일 캘린더 대상이 아님. 기존 뉴스룸 규칙(config/SITE_EDITORIAL_PLAYBOOKS.md Newsrooms) 유지."
+    },
+    {
+      "site_id": "wp_seouljournal",
+      "domain": "theseouljournal.com",
+      "status": "disabled_newsroom",
+      "rule": "enabled=false. 재가동 결정 전까지 계획 없음."
+    }
+  ],
+  "retired": [
+    {
+      "site_id": "wp_ksa",
+      "domain": "ksa-korea.org",
+      "status": "retired"
+    },
+    {
+      "site_id": "wp_sis",
+      "domain": "sis-korea.com",
+      "status": "retired"
+    },
+    {
+      "site_id": "wp_kikorea",
+      "domain": "ki-korea.com",
+      "status": "retired"
+    }
+  ]
+}
