@@ -37,7 +37,13 @@
     inputs[0].files = dt.files;
     inputs[0].dispatchEvent(new Event('change', { bubbles: true }));
     const body = ed.getBody();
-    const uploaded = () => ed.getContent().includes('##_Image') && body.querySelector('img') && !/^(blob|data):/.test(body.querySelector('img').src);
+    // getContent() throws while Tistory is still uploading the photo.
+    const uploaded = () => {
+      try {
+        const i = body.querySelector('img');
+        return !!i && !/^(blob|data):/.test(i.src) && ed.getContent().includes('##_Image');
+      } catch (e) { return false; }
+    };
     for (let i = 0; i < 40 && !uploaded(); i++) await sleep(500);
     await sleep(2000);
     const img = body.querySelector('img');
