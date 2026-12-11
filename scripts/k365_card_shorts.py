@@ -66,7 +66,7 @@ def clean_title(title, source):
     return re.sub(r"\s+", " ", headline).strip()
 
 
-def parse_feed(xml_bytes, now=None, max_age_hours=60):
+def parse_feed(xml_bytes, now=None, max_age_hours=60, limit=ITEMS):
     now = now or dt.datetime.now(dt.timezone.utc)
     root = ET.fromstring(xml_bytes)
     rows, seen = [], set()
@@ -93,6 +93,13 @@ def parse_feed(xml_bytes, now=None, max_age_hours=60):
         seen.add(key)
         rows.append({"title": headline, "source": source, "link": link, "published_at": stamp.isoformat()})
     rows.sort(key=lambda r: r["published_at"], reverse=True)
+    if limit != ITEMS:
+        return rows[:limit]
+    return pick_distinct(rows)
+
+
+def pick_distinct(rows):
+    rows = sorted(rows, key=lambda r: r["published_at"], reverse=True)
     # Prefer distinct outlets so one publisher does not fill the whole card set.
     picked, outlets = [], set()
     for r in rows:
@@ -109,15 +116,37 @@ def parse_feed(xml_bytes, now=None, max_age_hours=60):
     return picked
 
 
-def fetch_items(channel):
-    url = "https://news.google.com/rss/search?" + urlencode(
-        {"q": channel["query"], "hl": "ko", "gl": "KR", "ceid": "KR:ko"}
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": "K365CardShorts/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as res:
-        items = parse_feed(res.read())
+def relevant(channel, row, exclude=()):
+    t = row["title"]
+    if any(w in t for w in exclude):
+        return False
+    if channel.get("must_include_any") and not any(w in t for w in channel["must_include_any"]):
+        return False
+    if channel.get("must_include_any_2") and not any(w in t for w in channel["must_include_any_2"]):
+        return False
+    return True
+
+
+def fetch_items(channel, exclude=()):
+    """Try each query in order; keep only on-topic, attributed, recent items."""
+    pool, seen = [], set()
+    for q in channel.get("queries") or [channel["query"]]:
+        url = "https://news.google.com/rss/search?" + urlencode({"q": q, "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
+        req = urllib.request.Request(url, headers={"User-Agent": "K365CardShorts/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as res:
+                rows = parse_feed(res.read(), limit=12)
+        except Exception as exc:  # one bad query must not stop the others
+            print("QUERY_FAILED", q, exc, flush=True)
+            continue
+        for r in rows:
+            key = re.sub(r"[^0-9A-Za-z가-힣]", "", r["title"])[:18]
+            if key not in seen and relevant(channel, r, exclude):
+                seen.add(key)
+                pool.append(r)
+    items = pick_distinct(pool)
     if len(items) < ITEMS:
-        raise RuntimeError(f"only {len(items)} recent attributed items for {channel['key']}; no publication")
+        raise RuntimeError(f"only {len(items)} on-topic recent items for {channel['key']}; no publication")
     return items
 
 
@@ -413,7 +442,7 @@ def main(argv=None):
 
     store = shared_store(data)
     picks = affiliate_picks(channel, day)
-    items = fetch_items(channel)
+    items = fetch_items(channel, data.get("exclude_words", ()))
     print("SOURCES_OK", json.dumps(items, ensure_ascii=False), flush=True)
     cards = render_cards(channel, items, day, out, picks, store)
     audio = out / "voice.mp3"
