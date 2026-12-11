@@ -21,3 +21,8 @@ krealestate365 → k-visa365 → kstudy365 → kieca-korea.org → koreanews365
 
 ## 미확인
 - 메인 자동발행 스크립트의 새 글 경로가 미승인 사이트에 박스를 붙이는지
+
+## 주의: push 만으로 실제 글을 쓰는 워크플로 (2026-12-11 21:10 KST)
+- `affiliate-engine/runner.py` 등을 push 하면 "Affiliate Engine — new WordPress and Blogger content" 가 **쓰기 모드**로 바로 실행된다(PR 브랜치 포함). PR #389 병합 때도 실행된다.
+- 이번 실행(run 48779843128): WordPress 는 104개 처리, 덧붙임 0. Blogger 는 약 25초 뒤 취소, 공개 피드 33개 확인 결과 그 시간대에 바뀐 글 0.
+- PR #389 의 "test" 실패 2건은 main 에서도 같은 실패(이번 변경과 무관).
