@@ -1,0 +1,55 @@
+name: "Blogger — fix duplicate titles (title only, posts stay live)"
+# 2026-12-12: newer posts that repeat an older title get a new title written from their own text.
+on:
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "false = dry run list only"
+        type: boolean
+        default: false
+      limit:
+        description: "max posts to change (0 = all)"
+        type: string
+        default: "3"
+      site_key:
+        description: "optional single Blogger site key, e.g. koreawedding"
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: blogger-fix-duplicate-titles
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 -q
+      - env:
+          APPLY_CHANGES: ${{ inputs.apply_changes }}
+          LIMIT: ${{ inputs.limit }}
+          SITE_KEY: ${{ inputs.site_key }}
+          LOCAL_TEXT_FALLBACK_ENABLED: "false"
+          RUNNER_OLLAMA_BOOTSTRAP: "false"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python -u scripts/blogger_fix_duplicate_titles.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-duplicate-title-fix-${{ github.run_id }}
+          path: artifacts/blogger-duplicate-title-fix.json
+          retention-days: 90

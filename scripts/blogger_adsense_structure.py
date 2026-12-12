@@ -143,11 +143,11 @@ def structure_issues(body: str, theme: str, language: str) -> list[str]:
     if len(re.findall(r"<h2[\s>]", low)) < 6:
         issues.append("fewer than 6 <h2> sections")
     ko = language.lower().startswith("ko")
-    if not re.search(r"<h2[^>]*>\s*(핵심 요약|key takeaways)", body, re.I):
+    if not re.search(r"<h2[^>]*>\s*(" + _alts(0) + ")", body, re.I):
         issues.append("missing key takeaways section")
-    if not re.search(r"<h2[^>]*>\s*(자주 묻는 질문|frequently asked questions|faq)", body, re.I):
+    if not re.search(r"<h2[^>]*>\s*(" + _alts(1) + "|faq)", body, re.I):
         issues.append("missing FAQ section")
-    if not re.search(r"<h2[^>]*>\s*(확인할 사항|before you decide)", body, re.I):
+    if not re.search(r"<h2[^>]*>\s*(" + _alts(2) + ")", body, re.I):
         issues.append("missing verification/sources section")
     if not re.search(r"<(ul|ol|table)[\s>]", low):
         issues.append("no list or table")
@@ -166,16 +166,42 @@ def structure_issues(body: str, theme: str, language: str) -> list[str]:
     return issues
 
 
-_HEADINGS = {
-    "en": ("<h2>Key takeaways</h2>", "<h2>Frequently asked questions</h2>", "<h2>Before you decide</h2>"),
-    "ko": ("<h2>핵심 요약</h2>", "<h2>자주 묻는 질문</h2>", "<h2>확인할 사항</h2>"),
+# 2026-12-12: identical section names on every post of 32 blogs read as a template
+# footprint (scaled content). Variant 0 keeps the original names; the publisher
+# picks a variant per post so the network does not repeat one skeleton.
+_HEADING_VARIANTS = {
+    "en": [
+        ("Key takeaways", "Frequently asked questions", "Before you decide"),
+        ("The short version", "Common questions", "Where to check"),
+        ("What matters most", "Questions readers ask", "Official sources to confirm"),
+        ("Quick summary", "Reader questions", "Check these first"),
+    ],
+    "ko": [
+        ("핵심 요약", "자주 묻는 질문", "확인할 사항"),
+        ("한눈에 보기", "많이 묻는 질문", "직접 확인할 곳"),
+        ("먼저 알아둘 점", "궁금한 점 정리", "공식 정보 확인"),
+        ("요점 정리", "질문과 답", "결정 전에 확인할 것"),
+    ],
 }
+_HEADINGS = {k: tuple(f"<h2>{h}</h2>" for h in v[0]) for k, v in _HEADING_VARIANTS.items()}
+HEADING_VARIANT_COUNT = 4
 
 
-def rules_for(language: str, theme: str = "") -> str:
+def _alts(index: int) -> str:
+    names = {v[index] for rows in _HEADING_VARIANTS.values() for v in rows}
+    return "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+
+
+def headings_for(language: str, variant: int = 0) -> tuple[str, str, str]:
+    key = "ko" if str(language).lower().startswith("ko") else "en"
+    rows = _HEADING_VARIANTS[key]
+    return tuple(f"<h2>{h}</h2>" for h in rows[int(variant) % len(rows)])
+
+
+def rules_for(language: str, theme: str = "", variant: int = 0) -> str:
     """Language-specific rules so English prompts never contain Hangul (models copy it into the article)."""
     key = "ko" if str(language).lower().startswith("ko") else "en"
-    k, f, v = _HEADINGS[key]
+    k, f, v = headings_for(language, variant)
     return (_RULES_TEMPLATE.replace("{H_KEY}", k).replace("{H_FAQ}", f).replace("{H_VERIFY}", v)
             .replace("{SOURCES}", ", ".join(official_domains(theme)))
             .replace("{BAD_TITLE_EXAMPLES}", '"...: 7가지", "...하면 됩니다"' if key == "ko" else '"...: 7 things", "All you need to know about..."'))
