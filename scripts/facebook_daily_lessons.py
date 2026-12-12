@@ -14,6 +14,7 @@ from PIL import Image
 from facebook_page_preflight import inspect_page
 from meta_12_publisher import ROOT, POLICY, KST, api, generate, commit
 from meta_language_card import render_language_card
+from meta_system_user import page_token, system_token
 
 STATE=ROOT/'data/facebook_daily_receipts.json'
 
@@ -76,6 +77,8 @@ def main():
         key=day+':facebook:'+page['key'];row={'page_key':page['key'],'page_id':page['page_asset_id']}
         try:
             page_id=page['page_asset_id'];token=os.getenv('FB_PAGE_ACCESS_TOKEN'+page['suffix'],'').strip()
+            # Prefer the Page token derived from the non-expiring system-user token.
+            if system_token():token=page_token(system_token(),page_id) or token
             configured=os.getenv('FB_PAGE_ID'+page['suffix'],'').strip()
             if configured and configured!=page_id:raise RuntimeError('Configured Facebook Page differs from canonical registry')
             identity=inspect_page(page['key'],page_id,token)
