@@ -96,6 +96,20 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-006-2026-12-07"
+    },
+    "korean_sos1": {
+      "card_text": "① 안녕히 가세요. · annyeonghi gaseyo\n안녕히 가세요 | 떠나는 사람에게 하는 인사\nGoodbye (to someone leaving).\n\n② 안녕히 계세요. · annyeonghi gyeseyo\n안녕히 게세요 | 남아 있는 사람에게 하는 인사\nGoodbye (to someone staying).\n\n③ 내일 또 만나요. · naeil tto mannayo\n내일 또 만나요 | 다음 만남을 약속하는 말\nSee you again tomorrow.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-006-2026-12-12"
+    },
+    "chinese_sos1": {
+      "card_text": "① 再见。 · zàijiàn\n짜이찌엔 | 안녕히 가세요\nGoodbye.\n\n② 明天见。 · míngtiān jiàn\n밍티엔 찌엔 | 내일 만나요\nSee you tomorrow.\n\n③ 我先走了，明天见。 · wǒ xiān zǒu le, míngtiān jiàn\n워 시엔 저우 러 밍티엔 찌엔 | 먼저 갈게요, 내일 만나요\nI am leaving now, see you tomorrow.",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-006-2026-12-12"
     }
   },
   "7": {
@@ -137,6 +151,22 @@
       "image_title": "뜻 묻기",
       "image_subtitle": "",
       "model": "reviewed-lesson-009-2026-12-10"
+    },
+    "japanese_sos1": {
+      "card_text": "① 意味は何ですか。 · imi wa nan desu ka\n이미와 난 데스카 | 뜻이 무엇입니까\nWhat is the meaning?\n\n② どういう意味ですか。 · dou iu imi desu ka\n도-이우 이미 데스카 | 어떤 뜻입니까\nWhat do you mean?\n\n③ この言葉はどういう意味ですか。 · kono kotoba wa dou iu imi desu ka\n코노 코토바와 도-이우 이미 데스카 | 이 단어는 무슨 뜻입니까\nWhat does this word mean?",
+      "caption": "오늘의 초급 표현",
+      "image_title": "오늘의 초급 표현",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-009-2026-12-12"
+    }
+  },
+  "10": {
+    "english_sos1": {
+      "card_text": "① Hello, I am Chris. · heh-loh, ai am kris\n헬로, 아이 앰 크리스 | 안녕하세요, 저는 크리스입니다\nA greeting with your name.\n\n② Thank you, see you tomorrow. · thank yoo, see yoo tuh-mor-oh\n땡큐, 씨 유 투모로 | 고마워요, 내일 만나요\nThanks and goodbye together.\n\n③ Sorry, what does that mean? · sor-ee, wut duz that meen\n쏘리, 왓 더즈 댓 민 | 미안하지만 그게 무슨 뜻이에요\nAsking for the meaning politely.",
+      "caption": "첫 복습 세 문장",
+      "image_title": "첫 복습",
+      "image_subtitle": "",
+      "model": "reviewed-lesson-010-2026-12-12"
     }
   }
 }
