@@ -1,0 +1,66 @@
+name: Meta 12 batch check (never publishes)
+# 6 Instagram + 6 Threads: identity, publishing limit and an UNPUBLISHED
+# container per account. Nothing becomes public: the *_publish endpoints are
+# blocked inside scripts/meta_12_check.py.
+on:
+  schedule:
+    - cron: '35 22 * * *'  # 07:35 KST daily, before the first publishing window
+  workflow_dispatch:
+    inputs:
+      create_containers:
+        description: "Also create one unpublished container per account (never shown publicly)"
+        type: boolean
+        default: true
+  push:
+    branches: [meta/system-user-token]
+    paths: ['.github/workflows/meta-12-batch-check.yml', 'scripts/meta_12_check.py']
+permissions:
+  contents: read
+concurrency:
+  group: meta-12-batch-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: META-SOCIAL
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check 12 destinations (no publishing)
+        env:
+          CREATE_CONTAINERS: ${{ github.event_name == 'schedule' && 'false' || (github.event_name == 'push' && 'true') || inputs.create_containers }}
+          META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
+          META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_ENGLISH_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_ENGLISH_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_ENGLISH_SOS1_USER_ID }}
+          META_INSTAGRAM_JAPANESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_JAPANESE_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_JAPANESE_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_JAPANESE_SOS1_USER_ID }}
+          META_INSTAGRAM_CHINESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_CHINESE_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_CHINESE_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_CHINESE_SOS1_USER_ID }}
+          META_INSTAGRAM_KOREAN_SOS1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_KOREAN_SOS1_ACCESS_TOKEN }}
+          META_INSTAGRAM_KOREAN_SOS1_USER_ID: ${{ vars.META_INSTAGRAM_KOREAN_SOS1_USER_ID }}
+          META_INSTAGRAM_SEOUL_JISOO1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_SEOUL_JISOO1_ACCESS_TOKEN || secrets.META_INSTAGRAM_SEOUL_JISOO_ACCESS_TOKEN }}
+          META_INSTAGRAM_SEOUL_JISOO1_USER_ID: ${{ vars.META_INSTAGRAM_SEOUL_JISOO1_USER_ID }}
+          META_INSTAGRAM_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_INSTAGRAM_SEOUL_JOURNAL1_ACCESS_TOKEN }}
+          META_INSTAGRAM_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_INSTAGRAM_SEOUL_JOURNAL1_USER_ID }}
+          META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_ENGLISH_SOS1_ACCESS_TOKEN || secrets.META_THREADS_ENGLISH_PICK1_ACCESS_TOKEN }}
+          META_THREADS_ENGLISH_SOS1_USER_ID: ${{ vars.META_THREADS_ENGLISH_SOS1_USER_ID }}
+          META_THREADS_JAPANESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_JAPANESE_SOS1_ACCESS_TOKEN }}
+          META_THREADS_JAPANESE_SOS1_USER_ID: ${{ vars.META_THREADS_JAPANESE_SOS1_USER_ID }}
+          META_THREADS_CHINESE_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_CHINESE_SOS1_ACCESS_TOKEN }}
+          META_THREADS_CHINESE_SOS1_USER_ID: ${{ vars.META_THREADS_CHINESE_SOS1_USER_ID }}
+          META_THREADS_KOREAN_SOS1_ACCESS_TOKEN: ${{ secrets.META_THREADS_KOREAN_SOS1_ACCESS_TOKEN || secrets.META_THREADS_SEOUL_TOPIK_ACCESS_TOKEN }}
+          META_THREADS_KOREAN_SOS1_USER_ID: ${{ vars.META_THREADS_KOREAN_SOS1_USER_ID }}
+          META_THREADS_SEOUL_JISOO1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JISOO1_ACCESS_TOKEN || secrets.META_THREADS_SEOUL_JISOO_ACCESS_TOKEN }}
+          META_THREADS_SEOUL_JISOO1_USER_ID: ${{ vars.META_THREADS_SEOUL_JISOO1_USER_ID }}
+          META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN: ${{ secrets.META_THREADS_SEOUL_JOURNAL1_ACCESS_TOKEN }}
+          META_THREADS_SEOUL_JOURNAL1_USER_ID: ${{ vars.META_THREADS_SEOUL_JOURNAL1_USER_ID }}
+        run: python scripts/meta_12_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meta-12-check-${{ github.run_id }}
+          path: reports/meta_12_check.json
+          if-no-files-found: ignore
