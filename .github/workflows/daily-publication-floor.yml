@@ -103,7 +103,9 @@ jobs:
     needs: [wordpress, blogger]
     if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    # 2026-12-12: waits for the next due slot itself (cron ticks are mostly
+    # dropped), then hands off to one successor run. See continue_publication_floor.py.
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

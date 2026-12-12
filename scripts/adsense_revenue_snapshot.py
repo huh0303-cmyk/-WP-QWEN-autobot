@@ -80,6 +80,32 @@ def main() -> None:
         "currency": "USD",
         "domains": domains,
     }
+    # 2026-12-12: also record each site's AdSense review state (read-only), so the
+    # approval work can see READY / GETTING_READY / NEEDS_ATTENTION per domain.
+    try:
+        sites, page_token = [], None
+        while True:
+            params = {"pageSize": 200, **({"pageToken": page_token} if page_token else {})}
+            sites_response = requests.get(
+                f"https://adsense.googleapis.com/v2/{account}/sites",
+                headers=headers, params=params, timeout=30,
+            )
+            sites_response.raise_for_status()
+            body = sites_response.json()
+            sites += [
+                {"domain": str(x.get("domain") or "").lower(), "state": x.get("state"),
+                 "auto_ads_enabled": x.get("autoAdsEnabled")}
+                for x in body.get("sites") or []
+            ]
+            page_token = body.get("nextPageToken")
+            if not page_token:
+                break
+        payload["sites"] = sorted(sites, key=lambda x: x["domain"])
+        print(f"Saved AdSense review state for {len(sites)} sites")
+    except requests.RequestException as exc:
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        payload["sites_error"] = f"{type(exc).__name__} http_status={status}"
+        print("AdSense site state unavailable:", payload["sites_error"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved cumulative AdSense revenue for {len(domains)} domains")
