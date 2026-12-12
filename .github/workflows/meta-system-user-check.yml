@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '29 22 * * *'  # 07:29 KST
   workflow_dispatch:
+  push:
+    branches: [meta/system-user-token]  # one read-only run before merge
+    paths: ['.github/workflows/meta-system-user-check.yml', 'scripts/meta_system_user*.py']
 permissions:
   contents: read
 jobs:
