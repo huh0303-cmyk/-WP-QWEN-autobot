@@ -61,10 +61,22 @@ def recent_live(h, blog_id):
     return r.json().get("items", [])
 
 
-def query_for(title: str, lang: str, theme: str) -> list[str]:
+# Korean blogs have Korean themes, which the stock search can't use (it matches Latin words).
+KO_QUERIES = {
+    "koreanews": ["Seoul city news", "Korea city street"],
+    "kieca": ["university campus students", "international education"],
+    "ksa": ["international students campus", "university students studying"],
+    "khealth365": ["healthy food nutrition", "balanced meal vegetables"],
+    "kwellness_lab": ["morning exercise wellness", "healthy sleep relaxation"],
+    "kmedical_job_center": ["nurse hospital training", "medical education"],
+    "korea_life_support365": ["family home budget", "community support"],
+}
+
+
+def query_for(title: str, lang: str, theme: str, site: str = "") -> list[str]:
     words = re.findall(r"[A-Za-z][A-Za-z\-]{2,}", title)
     q = [" ".join(words[:5])] if lang == "en" and words else []
-    return q + [str(theme)]
+    return q + KO_QUERIES.get(site, []) + [str(theme), "Korea lifestyle"]
 
 
 def main():
@@ -86,7 +98,7 @@ def main():
                 rec["status"] = "not_reached_limit"
                 log.append(rec)
                 continue
-            qs = query_for(title, lang, theme)
+            qs = query_for(title, lang, theme, site)
             found = pick_image(qs[0], alternates=qs[1:], allow_paid_fallback=False,
                                publication_key=f"blogger:{bid}:fill-{post['id']}") if APPLY else {"url": "dry-run", "desc": qs[0]}
             if not found or not found.get("url"):
