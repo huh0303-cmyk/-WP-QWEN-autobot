@@ -63,3 +63,9 @@ task_id: `claude-20261125-publishing-heartbeat`
   - Blogger 2건: 워커 비활성으로 run 생성 안 됨 (위 표 참조).
 - 추가 차단: `REPLICATE_API_TOKEN` 401 → AI 이미지 대체 경로 전부 실패. 무료 이미지가 없을 때 이미지 없이 발행됨. Chairman: 토큰 갱신 또는 무료 전용 유지 결정.
 - VERIFIED_COMPLETE 아님. 공개 URL 확인은 floor 리포트·감사 엔진 기준.
+
+## 2026-12-12 업데이트
+- PR #296은 2026-12-12T08:12:28Z에 저장소 소유자 계정이 **병합 없이 닫았다**. 댓글으로 남긴 이유는 없다.
+- 그 결과 main에는 `publishing-heartbeat.yml`이 없고(404), floor의 WORKER_DISABLED 가드도 반영되지 않았다.
+- 확인 시점에 `blogger-single-publish.yml`의 상태는 `active`다. 다시 켜진 것으로 보인다.
+- 다음 단계: 회장님이 다른 방향을 지시하기 전까지 이 브랜치의 변경은 보관만 하고 재제출하지 않는다.
