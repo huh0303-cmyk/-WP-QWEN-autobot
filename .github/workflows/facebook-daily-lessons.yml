@@ -17,7 +17,7 @@ jobs:
   lessons:
     if: github.ref == 'refs/heads/main' || inputs.operation == 'preview'
     runs-on: ubuntu-latest
-    environment: social-publish
+    environment: META-SOCIAL  # holds META_SYSTEM_USER_TOKEN (repo secret limit reached)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

@@ -10,6 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    environment: META-SOCIAL  # META_SYSTEM_USER_TOKEN is an environment secret here
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
