@@ -69,6 +69,13 @@ def main():
     result={'due_platforms':sorted(due),'successor_run_id':None,'publication_claimed':False}
     api=GitHub(os.environ['GITHUB_REPOSITORY'],os.environ['GH_DISPATCH_TOKEN'])
     if due:
+        # 2026-12-12 owner: never fire the backlog all at once. Space each
+        # catch-up publication by a random 9-23 minutes so days never look alike.
+        import random
+        gap=random.randint(9*60, 23*60)
+        result['spread_wait_seconds']=gap
+        print(json.dumps({'spread_wait_seconds': gap}), flush=True)
+        time.sleep(gap)
         platform=next(iter(due)) if len(due)==1 else ''
         result['successor_run_id']=api.dispatch('daily-publication-floor.yml',{'platform':platform})
     elif os.getenv('FLOOR_SELF_SCHEDULE', 'true').lower() == 'true':
