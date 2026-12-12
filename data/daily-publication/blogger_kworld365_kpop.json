@@ -1,1 +1,1 @@
-{"day": "2026-12-12", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-12-blogger_kworld365_kpop-3ae53358", "claimed_at": "2026-12-12T20:19:25.339483+09:00", "run_id": 48967953929, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-12", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/decoding-k-pop-comebacks-fans-guide-to.html", "published_at": "2026-12-12T03:20:06.097-08:00"}
