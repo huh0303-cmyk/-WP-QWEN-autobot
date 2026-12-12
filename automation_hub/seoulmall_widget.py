@@ -2,7 +2,7 @@
 """SeoulMall standardized responsive end-of-post card for WordPress and Blogger.
 
 Standardized for WP25 and Blogger33 fleets with:
-- Canonical Hub: https://influencers.coupang.com/s/seoulmall
+- Canonical Hub: https://influencers.coupang.com/s/seoulshop
 - rel="nofollow sponsored" link attributes
 - Statutory FTC compliance notices (KR + EN)
 - Mobile-first responsive flex/grid layouts
@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-CANONICAL_HUB = "https://influencers.coupang.com/s/seoulmall"
+CANONICAL_HUB = "https://influencers.coupang.com/s/seoulshop"
 MARKER = "<!-- seoulmall-store-widget:v2 -->"
 LEGACY_MARKERS = ("<!-- seoulmall-store-widget:v1 -->", "<!-- seoulmall-widget -->")
 
