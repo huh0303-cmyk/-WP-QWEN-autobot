@@ -1,1 +1,1 @@
-{"day": "2026-12-07", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-07-blogger_seouljournal-54dc122b", "claimed_at": "2026-12-07T11:34:34.680500+09:00", "run_id": 47736537035, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-12", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/trump-administration-intelligence.html", "published_at": "2026-12-12T04:36:21.793-08:00"}
