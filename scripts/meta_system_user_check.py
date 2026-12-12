@@ -7,6 +7,18 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 from meta_system_user import FB_BASE, _get, assigned_pages, system_token  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+LOCK = Path(__file__).resolve().parents[1] / "config/SNS_SIX_BRAND_IDENTITY_LOCK_2026-11-21.json"
+
+
+def known_ids():
+    """Instagram profile IDs recorded in the identity lock (handle -> id)."""
+    try:
+        data = json.loads(LOCK.read_text(encoding="utf-8"))
+        return {b["instagram"]["handle"].lower(): str(b["instagram"].get("profile_id", "")) for b in data["brands"]}
+    except Exception:
+        return {}
 
 EXPECTED_IG = ["korean_sos1", "english_sos1", "japanese_sos1", "chinese.sos1", "seoul_jisoo1", "seoul_journal1"]
 NEEDED = ["instagram_basic", "instagram_content_publish", "pages_show_list",
@@ -36,11 +48,25 @@ def main():
     linked = {str((p.get("instagram_business_account") or {}).get("username", "")).lower():
               (p.get("instagram_business_account") or {}).get("id") for p in pages}
     rows = []
+    ids = known_ids()
     for h in EXPECTED_IG:
         row = {"instagram": h, "linked_to_page": h in linked}
-        if h in linked:
+        ig_id = linked.get(h)
+        if not ig_id and ids.get(h):
+            # Assigned to the system user without a Page link: try the recorded profile ID.
             try:
-                _get(f"/{linked[h]}/content_publishing_limit", token, fields="quota_usage")
+                found = _get(f"/{ids[h]}", token, fields="id,username")
+                row["direct_access"] = str(found.get("username", "")).lower() == h
+                if row["direct_access"]:
+                    ig_id = ids[h]
+                else:
+                    row["direct_username"] = found.get("username")
+            except RuntimeError as e:
+                row["direct_access"] = False
+                row["direct_error"] = str(e)
+        if ig_id:
+            try:
+                _get(f"/{ig_id}/content_publishing_limit", token, fields="quota_usage")
                 row["can_publish"] = True
             except RuntimeError as e:
                 row["can_publish"] = False
@@ -62,7 +88,7 @@ def finish(report, code):
             for p in report.get("pages", []):
                 f.write(f"- 페이지 {p['page']} → 인스타 {p['instagram'] or '연결 없음'}\n")
             for r in report.get("instagram", []):
-                f.write(f"- @{r['instagram']}: {'발행 가능' if r.get('can_publish') else ('페이지 연결 없음' if not r['linked_to_page'] else '권한 오류')}\n")
+                f.write(f"- @{r['instagram']}: {'발행 가능' if r.get('can_publish') else ('페이지 연결 없음' if not r['linked_to_page'] and not r.get('direct_access') else '권한 오류')}\n")
     return code
 
 

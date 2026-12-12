@@ -344,7 +344,7 @@ def main():
             continue
         try:
             if slot['platform']=='instagram' and token==system_token():
-                ig_id=sys_ig.get(slot['expected_handle'].lower(),'')
+                ig_id=sys_ig.get(slot['expected_handle'].lower(),'') or uid
                 if not ig_id:raise RuntimeError('Instagram account not linked to a Page assigned to the system user')
                 found=api(f'{FB_BASE}/{ig_id}?fields=id,username',token);me={'user_id':found.get('id',''),'username':found.get('username','')}
             else:
