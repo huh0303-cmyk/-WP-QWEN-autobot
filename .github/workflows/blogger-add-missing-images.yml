@@ -1,0 +1,62 @@
+name: "Blogger — add a free photo to recent posts that have none"
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "true = edit posts (default dry run)"
+        type: boolean
+        default: false
+      since_kst:
+        description: "Posts published on/after this KST date (YYYY-MM-DD). Blank = today."
+        type: string
+        default: ""
+      site_key:
+        description: "One site_key, blank = all"
+        type: string
+        default: ""
+      limit:
+        description: "Max posts to change (0 = all)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blogger-add-missing-images
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 pillow -q
+      - name: Add free photos (Pexels/Pixabay only)
+        env:
+          APPLY_CHANGES: ${{ inputs.apply_changes }}
+          SINCE_KST: ${{ inputs.since_kst }}
+          SITE_KEY: ${{ inputs.site_key }}
+          LIMIT: ${{ inputs.limit }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN || github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/blogger_add_missing_images.py
+      - name: Save backup and log (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-add-missing-images-${{ github.run_id }}
+          path: artifacts/blogger-add-missing-images/
+          retention-days: 90
+          if-no-files-found: warn
