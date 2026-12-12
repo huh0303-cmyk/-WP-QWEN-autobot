@@ -56,7 +56,7 @@ jobs:
       - name: Detect and process newly published content
         env:
           WP_USER: ${{ secrets.WP_USER }}
-          AFFILIATE_WRITE_ENABLED: 'true'
+          AFFILIATE_WRITE_ENABLED: 'false'  # 2026-12-12 owner: no product boxes on new posts (7,000+ clicks, 0 sales); SeoulShop one-line footer replaces them
           KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
           KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
           KOREAINVEST365COM: ${{ secrets.KOREAINVEST365COM }}

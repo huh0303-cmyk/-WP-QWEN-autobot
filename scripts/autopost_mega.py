@@ -3239,9 +3239,8 @@ def wp_post(site, title, body_html, meta, tags, faq, images, keyword, score, rep
             final = yt_container + "\n\n" + final
 
     # K-Health365 gets its title-gated SeoulMall card from apply_footer above.
-    if url.rstrip("/").lower() == "https://k-visa365.com":
-        from automation_hub.seoulmall_widget import append_card_safe
-        final = append_card_safe(final, url, vertical="general", sub_id="wp_kvisa_seoulmall", force=True)
+    # 2026-12-12: the K-Visa365 SeoulMall card was removed; apply_footer above
+    # now adds the single SeoulShop line for every site.
 
     # Hard reader-visible provenance gate. Stock provider/license details belong
     # in internal receipts only; if any legacy/model path leaks them, block the
