@@ -1,0 +1,45 @@
+name: Blogger - remove product boxes from live posts
+# 2026-12-12 owner decision: old posts keep their text and stay public; only the
+# Coupang/SeoulMall product boxes are removed. Originals are kept as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      site_key:
+        description: Blogger site_key from content_engine_profiles.json (blank = all)
+        required: false
+        type: string
+        default: ''
+      mode:
+        required: true
+        type: choice
+        options: [preview, apply]
+        default: preview
+permissions:
+  contents: read
+concurrency:
+  group: blogger-strip-affiliate
+  cancel-in-progress: false
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python scripts/blogger_strip_affiliate.py
+        env:
+          MODE: ${{ inputs.mode }}
+          SITE_KEY: ${{ inputs.site_key }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blogger-strip-backup-${{ inputs.site_key || 'all' }}-${{ github.run_id }}
+          path: artifacts/
+          retention-days: 90
