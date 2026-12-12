@@ -1,1 +1,1 @@
-{"day": "2026-12-13", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-13-blogger_korea365-03546978", "claimed_at": "2026-12-13T06:47:22.334439+09:00", "run_id": 49030405452, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-13", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2026/12/first-four-steps-to-establish-essential.html", "published_at": "2026-12-12T13:47:59.843-08:00"}
