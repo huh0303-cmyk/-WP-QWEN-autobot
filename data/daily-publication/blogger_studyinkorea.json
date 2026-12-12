@@ -1,1 +1,1 @@
-{"day": "2026-12-12", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-12-blogger_studyinkorea-1229ea58", "claimed_at": "2026-12-12T19:42:57.325959+09:00", "run_id": 48964640908, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-12", "status": "PUBLISHED", "public_url": "https://studyinkorea365.blogspot.com/2026/12/public-health-center-free-tuberculosis.html", "published_at": "2026-12-12T02:43:27.680-08:00"}
