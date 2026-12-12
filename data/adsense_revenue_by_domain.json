@@ -1,8 +1,125 @@
 {
-  "checked_at_kst": "2026-12-12T07:22:46.860272+09:00",
+  "checked_at_kst": "2026-12-12T19:24:57.538442+09:00",
   "date_range": "YEAR_TO_DATE",
   "currency": "USD",
   "domains": {
     "k-health365.com": 7.39
-  }
+  },
+  "sites": [
+    {
+      "domain": "jobinkorea365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "jobkorea365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "jobkoreaglobal.com",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "k-health365.com",
+      "state": "READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "k-trip365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "k-visa365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "kfinance365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "kieca-korea.org",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "korea365.org",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "koreacrypto365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "koreainsurance365.com",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "koreainvest365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "koreamedicaltour.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "koreanews365.com",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "koreataxnlaw.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "koreawedding365.com",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "krealestate365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "kskin365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "kstudy365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "ktech365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "kworld365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    },
+    {
+      "domain": "oliveyoungkorea.com",
+      "state": "NEEDS_ATTENTION",
+      "auto_ads_enabled": true
+    },
+    {
+      "domain": "studyinkorea365.com",
+      "state": "GETTING_READY",
+      "auto_ads_enabled": null
+    }
+  ]
 }
