@@ -67,5 +67,6 @@ def test_unknown_legacy_affiliate_markup_is_preserved(monkeypatch):
     monkeypatch.setattr(cp, "load_candidates", lambda site_id="": fake_pool(10))
     monkeypatch.setattr(cp, "load_header_buttons", lambda site_id="": None)
     original = '<p><a href="https://link.coupang.com/a/example">old</a></p>'
-    with pytest.raises(RuntimeError, match="Affiliate header requires"):
-        cp.apply_footer(original, "Article", "testsite")
+    # 2026-12-12 policy: footer is one SeoulShop line; unknown markup is kept as is.
+    out = cp.apply_footer(original, "Article", "testsite")
+    assert out.startswith(original) and out.count(cp.SEOULSHOP_START) == 1

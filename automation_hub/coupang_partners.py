@@ -415,6 +415,24 @@ _SUPPLEMENT_TITLE = re.compile(r"영양제|영양 ?보충|건강기능식품|비
 _DISEASE_TITLE = re.compile(r"질환|질병|증상|치료|진단|수술")
 
 
+SEOULSHOP_URL = "https://influencers.coupang.com/s/seoulshop"
+SEOULSHOP_START = "<!-- SEOULSHOP-LINE-START -->"
+SEOULSHOP_END = "<!-- SEOULSHOP-LINE-END -->"
+
+
+def render_seoulshop_line(lang="en"):
+    """One plain storefront link and the required Coupang Partners notice."""
+    if str(lang or "").lower().startswith("ko"):
+        label = "서울샵에서 관련 상품 둘러보기"
+        notice = "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    else:
+        label = "Browse related products at SeoulShop"
+        notice = "※ This post contains a Coupang Partners link. We may earn a commission at no extra cost to you."
+    return (f'{SEOULSHOP_START}<p class="seoulshop-line"><a href="{SEOULSHOP_URL}" '
+            f'target="_blank" rel="sponsored nofollow noopener">{label}</a></p>'
+            f'<p class="coupang-disclosure" style="font-size:.85em;color:#666">{notice}</p>{SEOULSHOP_END}')
+
+
 def apply_footer(content, title, site_id="", lang="en"):
     """Render one idempotent commerce footer followed by the SeoulMall storefront CTA.
 
@@ -430,16 +448,16 @@ def apply_footer(content, title, site_id="", lang="en"):
     marker_pairs = ((HEADER_START, HEADER_END), (START, END), *LEGACY_MARKERS[1:])
     for old_start, old_end in marker_pairs:
         clean = re.sub(re.escape(old_start) + r".*?" + re.escape(old_end), "", clean, flags=re.S)
-    from .adsense_preapproval import is_preapproval, strip_affiliate
-    if is_preapproval(site_id):
-        return strip_affiliate(clean)[0].rstrip()
+    # 2026-12-12 owner decision: product boxes drew 7,000+ Coupang clicks and no
+    # sales while weighing on AdSense review, so every WordPress and Blogger post
+    # now ends with one plain SeoulShop link plus the Coupang Partners notice
+    # instead of product cards/widgets. K-Health365 keeps its rule: no link on
+    # disease/treatment posts, only on supplement-type titles.
+    from .adsense_preapproval import strip_affiliate
+    clean = re.sub(re.escape(SEOULSHOP_START) + r".*?" + re.escape(SEOULSHOP_END), "", clean, flags=re.S)
+    clean = strip_affiliate(clean)[0].rstrip()
     if _resolve_site_key(site_id) in KHEALTH_WP_KEYS:
         text = str(title or "")
         if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
-            return clean.rstrip()
-        from .seoulmall_widget import append_widget
-        return append_widget(clean.rstrip(), vertical="health", sub_id="wp_khealth_seoulmall")
-    footer = render_footer(title, clean, site_id, lang)
-    from .seoulmall_widget import append_widget
-    rendered = clean.rstrip() + ("\n" if clean.strip() else "") + footer
-    return append_widget(rendered)
+            return clean
+    return clean + ("\n" if clean else "") + render_seoulshop_line(lang)

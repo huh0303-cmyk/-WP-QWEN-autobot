@@ -21,7 +21,9 @@ def test_untouched_content_is_returned_unchanged():
 
 def test_new_posts_on_preapproval_sites_get_no_product_box():
     assert is_preapproval("https://korea365.org") and not is_preapproval("https://k-health365.com")
-    assert "coupang" not in apply_footer("<p>Body</p>", "Title", "https://korea365.org", "en")
+    out = apply_footer("<p>Body</p>", "Title", "https://korea365.org", "en")
+    # 2026-12-12 policy: no product boxes anywhere; one plain SeoulShop line only.
+    assert "link.coupang.com" not in out and out.count("SEOULSHOP-LINE-START") == 1
     assert append_card_safe("<p>Body</p>", "k-visa365.com", force=True) == "<p>Body</p>"
 
 
