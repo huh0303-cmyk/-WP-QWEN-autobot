@@ -11,6 +11,22 @@ import urllib.parse
 import urllib.request
 
 FB_BASE = "https://graph.facebook.com/v25.0"
+LOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "SNS_SIX_BRAND_IDENTITY_LOCK_2026-11-21.json")
+
+
+def known_ids():
+    """Instagram profile IDs recorded in the identity lock (lower-case handle -> id).
+
+    Used when an account is assigned to the system user without a Page link.
+    Callers must still verify the username behind the ID before publishing.
+    """
+    try:
+        with open(LOCK, encoding="utf-8") as f:
+            data = json.load(f)
+        return {b["instagram"]["handle"].lower(): str(b["instagram"].get("profile_id", ""))
+                for b in data["brands"] if b.get("instagram", {}).get("profile_id")}
+    except Exception:
+        return {}
 
 
 def system_token():

@@ -6,20 +6,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
-from meta_system_user import FB_BASE, _get, assigned_pages, system_token  # noqa: E402
-from pathlib import Path  # noqa: E402
-
-LOCK = Path(__file__).resolve().parents[1] / "config/SNS_SIX_BRAND_IDENTITY_LOCK_2026-11-21.json"
-
-
-def known_ids():
-    """Instagram profile IDs recorded in the identity lock (handle -> id)."""
-    try:
-        data = json.loads(LOCK.read_text(encoding="utf-8"))
-        return {b["instagram"]["handle"].lower(): str(b["instagram"].get("profile_id", "")) for b in data["brands"]}
-    except Exception:
-        return {}
-
+from meta_system_user import FB_BASE, _get, assigned_pages, known_ids, system_token  # noqa: E402
 EXPECTED_IG = ["korean_sos1", "english_sos1", "japanese_sos1", "chinese.sos1", "seoul_jisoo1", "seoul_journal1"]
 NEEDED = ["instagram_basic", "instagram_content_publish", "pages_show_list",
           "pages_read_engagement", "pages_manage_posts", "business_management"]

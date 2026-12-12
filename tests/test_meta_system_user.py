@@ -51,3 +51,9 @@ def test_check_never_prints_token(monkeypatch, capsys):
     assert "secret-value-xyz" not in out and "page-tok" not in out
     report = json.loads(out)
     assert report["expires"] == "NEVER" and code == 1  # five accounts not linked yet
+
+
+def test_known_ids_cover_all_six_handles():
+    ids = msu.known_ids()
+    for h in ["korean_sos1", "english_sos1", "japanese_sos1", "chinese.sos1", "seoul_jisoo1", "seoul_journal1"]:
+        assert ids.get(h, "").isdigit()

@@ -4,7 +4,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from meta_12_identity import validated_user_id
-from meta_system_user import FB_BASE,instagram_ids,system_token
+from meta_system_user import FB_BASE,instagram_ids,known_ids,system_token
 ROOT=Path(__file__).resolve().parents[1];POLICY=json.loads((ROOT/'config/meta_12_account_daily_policy.json').read_text(encoding='utf-8'))
 STATE=ROOT/'data/meta_12_publishing_receipts.json';READINESS=ROOT/'data/meta_12_destination_readiness.json';QUEUE=ROOT/'data/meta_12_seoul_journal_queue.json';KST=timezone(timedelta(hours=9));REPO='huh0303-cmyk/-WP-QWEN-autobot'
 
@@ -391,8 +391,8 @@ def main():
             continue
         try:
             if slot['platform']=='instagram' and token==system_token():
-                ig_id=sys_ig.get(slot['expected_handle'].lower(),'') or uid
-                if not ig_id:raise RuntimeError('Instagram account not linked to a Page assigned to the system user')
+                ig_id=sys_ig.get(slot['expected_handle'].lower(),'') or uid or known_ids().get(slot['expected_handle'].lower(),'')
+                if not ig_id:raise RuntimeError('Instagram account has no known ID for the system user')
                 found=api(f'{FB_BASE}/{ig_id}?fields=id,username',token);me={'user_id':found.get('id',''),'username':found.get('username','')}
             else:
                 endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
