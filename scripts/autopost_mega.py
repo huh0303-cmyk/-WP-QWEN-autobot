@@ -3684,6 +3684,33 @@ def process_one(site, keyword):
             print("REWRITE_REQUIRED " + "; ".join(repeat_errors))
             prompt = (base_prompt + "\nMANDATORY HEADLINE REPAIR: Start TITLE: with a specific subject relevant to this site's theme and the verified keyword, followed by a concrete outcome or comparison. Do not begin with How, Understanding, Managing, Navigating, Saving, Choosing, or any generic gerund. Do not copy the previous title structure. Preserve verifiable facts and write a fresh opening.\n" + "\n".join(repeat_errors))
             continue
+        # 2026-12-12: estimate_seo_score() gives 10 of the 70 gate points only when
+        # the exact keyword is in the headline, and the model/headline rewrite
+        # usually paraphrases it (e.g. keyword "Apostille marriage certificate F-6
+        # visa" -> "Gu-Cheong Marriage Registration ..."), so finished articles
+        # stalled at 67-69/70 and every site stopped publishing. Ask once for a
+        # headline that keeps the keyword verbatim; keep the old title if the new
+        # one fails any existing headline check.
+        if (mode not in ("news", "news_en") and title and keyword
+                and 3 <= len(keyword.strip()) <= 60 and keyword.lower().strip() not in title.lower()):
+            try:
+                _kw = keyword.strip()
+                _ask_kw = ("Rewrite ONLY the headline of the article below. Output exactly one line: the new headline, nothing else. "
+                           f"It MUST contain this exact phrase, unchanged: \"{_kw}\". "
+                           "Keep it specific to the article's real subject, 40-65 characters, same language as the current headline, "
+                           "no stock formula (Ultimate/Complete Guide, Everything You Need to Know, Top N tips), "
+                           "and do not start with How/Understanding/Navigating/Managing/A Guide to.\n"
+                           f"Current headline: {title}\nArticle opening: {_plain_text(body)[:600]}")
+                _kw_title = (generate_content_gemini(_ask_kw) or "").strip().splitlines()[0].strip().strip('"“”\'')
+                _kw_title = re.sub(r"^(?:TITLE|Headline)\s*:\s*", "", _kw_title, flags=re.I).strip()
+                if (_kw.lower() in _kw_title.lower() and 15 <= len(_kw_title) <= 110
+                        and not _title_cliches(_kw_title) and not repetition_issues(_kw_title, body, history)):
+                    print(f"  🔑 키워드 포함 제목으로 교체: {title!r} → {_kw_title!r}")
+                    title = _kw_title
+                else:
+                    print("  ⚠️ 키워드 포함 제목 재작성이 검사를 통과하지 못해 기존 제목 유지")
+            except Exception as _kw_exc:
+                print(f"  ⚠️ 키워드 포함 제목 재작성 실패({type(_kw_exc).__name__}) — 기존 제목 유지")
         pre=None
         print(f"  📝 {attempt+1}회차 작성 완료")
 

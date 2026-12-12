@@ -100,6 +100,15 @@ def query_variants(query):
     for n in (3, 2, 1):
         if len(words) > n:
             out.append(" ".join(words[:n]))
+    # 2026-12-12: prefix-only variants keep the rare place/name word ("Seoul
+    # Yeouido", "legal document") that photo alt text almost never contains, so
+    # both free providers returned nothing and articles lost the 10 image points
+    # of the 70-point gate. Also try other two-word pairs of the query; each pair
+    # is still matched strictly on both of its words, so no off-subject photos.
+    keep = [w for w in words if len(w) > 2 and w.lower() not in STOP]
+    pairs = [f"{a} {b}" for i, a in enumerate(keep[:6]) for b in keep[i + 1:6]]
+    for pair in pairs[:15]:
+        out.insert(len(out) - 1 if len(words) > 1 else len(out), pair)
     return list(dict.fromkeys(out))
 
 

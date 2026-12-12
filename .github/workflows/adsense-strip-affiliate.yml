@@ -34,7 +34,7 @@ jobs:
         env:
           SITE: ${{ inputs.site }}
           MODE: ${{ inputs.mode }}
-          WP_USER: ${{ secrets.WP_USER }}
+          WP_USER: ${{ secrets.WP_USER || 'huh0303@gmail.com' }}  # 2026-12-12: WP_USER secret does not exist; every other WP workflow uses this login
           WP_PASS: ${{ secrets[inputs.secret_name] }}
       - uses: actions/upload-artifact@v4
         if: always()
