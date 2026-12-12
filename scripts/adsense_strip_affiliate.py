@@ -117,15 +117,26 @@ summary = {"site": domain, "mode": mode, "published": len(posts), "to_change": l
            "coupang_links_after": sum(links(x["after"]) for x in plan),
            "min_chars_after": min((visible(x["after"]) for x in plan), default=None), "updated": 0, "failed": []}
 if mode == "apply":
+    # 2026-12-12: the host dropped the connection partway through korea365's
+    # 189 writes. Retry each write with backoff and pace writes more slowly;
+    # a re-run is safe because only posts that still carry boxes are planned.
     for x in plan:
-        r = session.post(f"{base}/{x['id']}", json={"content": x["after"]}, timeout=90)
-        if r.ok:
+        r = None
+        for attempt in range(4):
+            try:
+                r = session.post(f"{base}/{x['id']}", json={"content": x["after"]}, timeout=90)
+                if r.status_code < 500 and r.status_code != 429:
+                    break
+            except requests.RequestException:
+                r = None
+            time.sleep(10 * (attempt + 1))
+        if r is not None and r.ok:
             summary["updated"] += 1
         else:
-            summary["failed"].append({"id": x["id"], "status": r.status_code})
+            summary["failed"].append({"id": x["id"], "status": getattr(r, "status_code", "connection")})
         if len(summary["failed"]) >= 5:
             break
-        time.sleep(0.5)
+        time.sleep(2)
 print("SUMMARY " + json.dumps(summary, ensure_ascii=False))
 if summary["failed"]:
     raise SystemExit(1)
