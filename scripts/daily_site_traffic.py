@@ -30,7 +30,7 @@ WORDPRESS_SITES = [
     "https://k-health365.com/",
     "https://koreamedicaltour.com/",
     "https://koreainvest365.com/",
-    "https://ki-korea.com/",
+    # "https://ki-korea.com/",  # retired 2026-12-12: domain expired, owner will not renew (WordPress only; Blogspot kept)
     "https://koreainsurance365.com/",
     "https://kfinance365.com/",
     "https://koreataxnlaw.com/",
@@ -46,14 +46,14 @@ WORDPRESS_SITES = [
     "https://kstudy365.com/",
     "https://studyinkorea365.com/",
     "https://kieca-korea.org/",
-    "https://ksa-korea.org/",
-    "https://sis-korea.com/",
+    # "https://ksa-korea.org/",  # retired 2026-12-12: domain expired, owner will not renew (WordPress only; Blogspot kept)
+    # "https://sis-korea.com/",  # retired 2026-12-12: domain expired, owner will not renew (WordPress only; Blogspot kept)
     "https://jobkorea365.com/",
     "https://jobinkorea365.com/",
     "https://jobkoreaglobal.com/",
     "https://korea365.org/",
     "https://koreanews365.com/",
-    "https://theseouljournal.com/",
+    # "https://theseouljournal.com/",  # retired 2026-12-12: domain expired, owner will not renew (WordPress only; Blogspot kept)
 ]
 
 # URL-prefix Search Console properties. Visitor and post metrics for these
