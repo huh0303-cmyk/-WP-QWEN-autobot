@@ -114,8 +114,10 @@ def main():
                                    headers=h, json={"content": new}, timeout=60)
                 ok = False
                 if r.ok:
+                    # view=ADMIN: the default reader view omits "status", which made every
+                    # successful update read as failed on the first pilot (2026-12-12).
                     v = requests.get(f"https://www.googleapis.com/blogger/v3/blogs/{bid}/posts/{post['id']}",
-                                     headers=h, timeout=40).json()
+                                     headers=h, params={"view": "ADMIN"}, timeout=40).json()
                     ok = (v.get("title") == post.get("title") and str(v.get("status", "")).upper() == "LIVE"
                           and not BOX_SIGNS.search(v.get("content", "")))
                 rec["status"] = "updated" if ok else f"failed HTTP {r.status_code}"
