@@ -4,6 +4,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from meta_12_identity import validated_user_id
+from meta_system_user import FB_BASE,instagram_ids,system_token
 ROOT=Path(__file__).resolve().parents[1];POLICY=json.loads((ROOT/'config/meta_12_account_daily_policy.json').read_text(encoding='utf-8'))
 STATE=ROOT/'data/meta_12_publishing_receipts.json';READINESS=ROOT/'data/meta_12_destination_readiness.json';QUEUE=ROOT/'data/meta_12_seoul_journal_queue.json';KST=timezone(timedelta(hours=9));REPO='huh0303-cmyk/-WP-QWEN-autobot'
 
@@ -29,6 +30,8 @@ def credentials():
     for a in POLICY['accounts']:
         for p in POLICY['platforms']:
             prefix=f"META_{p.upper()}_{a['key'].upper()}";token=os.environ.get(prefix+'_ACCESS_TOKEN','').strip();uid=os.environ.get(prefix+'_USER_ID','').strip()
+            # One non-expiring Business system-user token serves every Instagram account.
+            if p=='instagram' and system_token():token=system_token()
             if not token:missing.append(prefix)
             found[(p,a['key'])]=(token,uid)
     return found,missing
@@ -320,6 +323,10 @@ def main():
         requested={(p,a[p].lower().lstrip('@')) for a in POLICY['accounts'] for p in POLICY['platforms']}
         if approved!=requested:raise RuntimeError('Current SNS account master mismatch; publication blocked')
     creds,missing=credentials()
+    sys_ig={}
+    if system_token():
+        try:sys_ig=instagram_ids(system_token())
+        except Exception as e:print('SYSTEM_USER_LOOKUP_FAILED '+str(e)[:80],flush=True)
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
@@ -336,8 +343,14 @@ def main():
             outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
             continue
         try:
-            endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
-            me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
+            if slot['platform']=='instagram' and token==system_token():
+                ig_id=sys_ig.get(slot['expected_handle'].lower(),'') or uid
+                if not ig_id:raise RuntimeError('Instagram account not linked to a Page assigned to the system user')
+                found=api(f'{FB_BASE}/{ig_id}?fields=id,username',token);me={'user_id':found.get('id',''),'username':found.get('username','')}
+            else:
+                endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
+                me=api(endpoint,token)
+            uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
@@ -365,7 +378,7 @@ def main():
     for slot,token,uid,row in due:
         try:
             if slot['platform']=='instagram':
-                base='https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
+                base=FB_BASE if token==system_token() else 'https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
                 if not cid:raise RuntimeError('Instagram container missing')
                 for _ in range(36):
                     status=api(f'{base}/{cid}?fields=status_code',token).get('status_code')
