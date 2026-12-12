@@ -155,6 +155,22 @@ def daily_slots(site_ids, day, namespace='wordpress'):
     return slots
 
 
+def is_rest_day(site_key, day):
+    """2026-12-12 owner request: Blogspot blogs do not all publish every single day.
+    Each blog rests 0-2 weekdays per ISO week (config/blogspot_editorial_plan.json
+    'rest_days'), chosen at random per blog and per week, so the fleet has no fixed rhythm."""
+    try:
+        plan = json.loads((ROOT / 'config/blogspot_editorial_plan.json').read_text(encoding='utf-8'))
+        rest = int(plan.get('blogs', {}).get(site_key, {}).get('rest_days', 0))
+    except (OSError, ValueError, TypeError):
+        return False
+    if rest <= 0 or not site_key:
+        return False
+    year, week, weekday = day.isocalendar()
+    rng = random.Random(f'blogger-rest:{year}-{week}:{site_key}')
+    return weekday in set(rng.sample(range(1, 8), min(rest, 6)))
+
+
 def slot_open(slot, now):
     """True once the site's slot has arrived, or once the catch-up window starts."""
     catch_up = datetime(now.year, now.month, now.day, tzinfo=KST) + timedelta(minutes=SLOT_END_MIN)
@@ -341,6 +357,10 @@ def main():
     pairs.sort(key=lambda pair: slots[pair[0]['site_id']])
     rows, dispatched = [], 0
     for site, result in pairs:
+        if args.platform == 'blogger' and is_rest_day(site.get('site_key', ''), now.date()) and result.get('status') != 'PUBLISHED':
+            rows.append({'site_id': site['site_id'], 'url': site['url'], 'status': 'REST_DAY',
+                         'slot_kst': slots[site['site_id']].strftime('%H:%M') if slots else ''})
+            continue
         try:
             gate = slot_open(slots[site['site_id']], now) if slots else True
             row, used = reconcile(site, result, api, now, gate and dispatched < args.max_dispatch)
