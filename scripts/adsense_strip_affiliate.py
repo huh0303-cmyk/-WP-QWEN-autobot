@@ -15,8 +15,10 @@ from automation_hub.adsense_preapproval import PREAPPROVAL_DOMAINS, strip_affili
 
 domain = os.environ["SITE"].strip().lower()
 mode = os.environ.get("MODE", "preview")
-if domain not in PREAPPROVAL_DOMAINS:
-    raise SystemExit(f"{domain} is not a pre-approval site")
+# 2026-12-12 owner decision: product boxes come off every WordPress site,
+# including the already-approved K-Health365.
+if domain not in PREAPPROVAL_DOMAINS and domain != "k-health365.com":
+    raise SystemExit(f"{domain} is not a WordPress site covered by the product-box cleanup")
 if not os.environ.get("WP_USER") or not os.environ.get("WP_PASS"):
     raise SystemExit("WP_USER or the site password secret is missing")
 base = f"https://{domain}/wp-json/wp/v2/posts"
