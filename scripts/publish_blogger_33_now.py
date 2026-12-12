@@ -129,6 +129,44 @@ class RejectedBloggerDraft(RuntimeError):
                 + json.dumps(self.draft, ensure_ascii=False))
 
 
+_PLAN_CACHE: dict = {}
+
+
+def editorial_plan(site_key: str) -> tuple[dict, dict]:
+    """2026-12-12: per-blog angle, reader, format, length and rest days (config/blogspot_editorial_plan.json)."""
+    if not _PLAN_CACHE:
+        try:
+            _PLAN_CACHE.update(json.loads((ROOT / "config/blogspot_editorial_plan.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            _PLAN_CACHE.update({"formats": {}, "blogs": {}})
+    return _PLAN_CACHE.get("blogs", {}).get(site_key, {}), _PLAN_CACHE.get("formats", {})
+
+
+NEWS_BRIEF = ("A fast, sharp Korea news brief in the style of a wire-service explainer: open with the news itself in the first "
+              "sentence (who, what, when), then why it matters, the background in two short paragraphs, what happens next, "
+              "and how readers abroad are affected. Attribute every fact to the outlet or institution that reported it "
+              "(for example 'Yonhap reported', 'the Ministry said'); never invent quotes, numbers or reactions; no opinion "
+              "dressed as fact; no sensational words. Use the exact news event given as the topic.")
+
+
+def news_topic(site: dict) -> str:
+    """Pick today's most-covered Korea headline for a news-brief blog; '' if none can be verified."""
+    try:
+        from automation_hub.blogger_topic_router import fetch_today_headlines, rank_topics
+        heads = fetch_today_headlines()
+        profile = {"site_key": site["key"], "language": site["language"],
+                   "blogspot": {"theme": site["theme"], "persona": site["persona"]}}
+        ranked = rank_topics(heads, profile=profile)
+        for cand in ranked[:5]:
+            items = [f"{o}: {t}" for (o, t, u) in getattr(cand, "evidence_items", ())[:3]] or [cand.evidence_text[:300]]
+            if cand.outlet_count >= 2 or cand.mention_count >= 2:
+                return (f"Today's Korea news event: {cand.keyword}. Reported by: " + " | ".join(items)
+                        + ". Write about this event only, using only what these reports support.")
+    except Exception as exc:  # noqa: BLE001 - a failed news fetch falls back to the evergreen theme
+        print(f"news topic unavailable: {type(exc).__name__}: {str(exc)[:120]}")
+    return ""
+
+
 def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None) -> tuple[str, str, list[str], str, str, int, list[str]]:
     if str(site["language"]).lower().startswith("ko"):
         lang_rule = ("반드시 한국어로만 작성하세요. 제목·본문·소제목·라벨 전부 한글이어야 하며 영어 문장은 절대 쓰지 않습니다 "
@@ -137,8 +175,21 @@ def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None)
     else:
         lang_rule = ("English: write 480-540 words TOTAL across headings and body, aiming for 3000-3500 visible characters excluding spaces and HTML tags and never above 3800; under 2500 or over 4500 is rejected. Keep every required H2 section, including the three-question FAQ, key takeaways and verification sources, concise. The word budget includes ALL sections, lists and the closing note. Count words before returning JSON. For English articles use Latin script only: "
                      "write Korean names and terms in romanization (e.g. Gyeongbokgung), with no Hangul characters anywhere in title, body or labels.")
+    plan, formats = editorial_plan(site["key"])
+    lo, hi = (plan.get("chars") or [3000, 3500])[:2]
+    cap = min(4400, max(3800, hi + 400))
+    lang_rule = (lang_rule.replace("3000-3500", f"{lo}-{hi}").replace("3000~3500", f"{lo}~{hi}")
+                 .replace("3800", str(cap)).replace("480-540 words", f"{int(lo / 6.3)}-{int(hi / 6.3)} words"))
+    fmt = plan.get("format", "")
+    fmt_rule = NEWS_BRIEF if fmt == "news_brief" else formats.get(fmt, "")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
-    topic = requested_topic or site["theme"]
+    if not requested_topic and fmt == "news_brief":
+        requested_topic = news_topic(site)
+    topic = requested_topic or plan.get("angle") or site["theme"]
+    if plan:
+        hint = (f"\nThis blog's own angle: {plan.get('angle', site['theme'])}. Reader: {plan.get('reader', '')}. "
+                f"Article format for this blog: {fmt_rule} Write for that reader in that format, so this blog reads "
+                f"differently from other sites on similar subjects.") + hint
     prompt = f"""Write one original evergreen article for {site['url']}.
 Topic: {topic}. Site theme: {site['theme']}. Persona: {site['persona']}. Tone: {site['tone']}.
 Language: {site['language']}. Return JSON only with title, content_html, labels, image_subject (2-5 plain English words describing one concrete photographable subject for the article, e.g. 'Seoul palace autumn').
