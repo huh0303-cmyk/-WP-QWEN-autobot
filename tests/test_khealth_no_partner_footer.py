@@ -9,5 +9,5 @@ def test_disease_article_gets_no_commerce_links():
 
 def test_supplement_article_gets_only_store_card():
     out = apply_footer("<p>본문</p>", "비타민 선택 기준", "wp_khealth365", "ko")
-    assert "influencers.coupang.com/s/seoulshop" in out
+    assert "influencers.coupang.com/s/seoulmall" in out
     assert "link.coupang.com" not in out

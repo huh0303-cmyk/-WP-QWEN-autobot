@@ -24,7 +24,9 @@ from automation_hub.kinvest_title_guard import kinvest_title_issues
 from review_sheet import append_review_rows
 from repair_blogger_images import stabilize_html_images
 from blogger_free_image import pick_image, insert_image
-from blogger_adsense_structure import repair_official_source_links, rules_for, structure_issues
+from blogger_adsense_structure import repair_official_source_links, rules_for, structure_issues, HEADING_VARIANT_COUNT
+from automation_hub.blogspot_format import add_toc, related_block, image_alt, pick_labels
+import random
 from automation_hub.editorial_readability import format_article, validate_article_length
 
 RESULT = ROOT / "artifacts" / "blogger-33-public-results.json"
@@ -140,7 +142,7 @@ def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None)
     prompt = f"""Write one original evergreen article for {site['url']}.
 Topic: {topic}. Site theme: {site['theme']}. Persona: {site['persona']}. Tone: {site['tone']}.
 Language: {site['language']}. Return JSON only with title, content_html, labels, image_subject (2-5 plain English words describing one concrete photographable subject for the article, e.g. 'Seoul palace autumn').
-{rules_for(site['language'], site['theme'])}
+{rules_for(site['language'], site['theme'], variant=random.randrange(HEADING_VARIANT_COUNT))}
 Cautious source-aware wording and no invented facts.
 Never start titles with generic gerunds such as Understanding, Navigating, Managing, Preparing, Exploring, Discovering, Learning, Choosing, Building, Improving, Protecting, Avoiding, Comparing, Using, Making, Handling, Planning, Creating, Developing, Evaluating, Addressing, Maintaining, Reducing, Preventing, Traveling, Living, Working, Investing, Saving, Applying, or Starting. Lead with the concrete subject, finding, decision, or reader outcome. Vary headline structures across articles.
 Never begin any English title with the generic country-first phrase “South Korean”. Lead with the actual company, market instrument, policy, event, data point, or reader decision; mention South Korea later only when it adds necessary context.
@@ -175,6 +177,8 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     if not isinstance(raw_labels, list) or not raw_labels:
         raw_labels = [site["theme"]]
     labels = [str(x).strip()[:80] for x in raw_labels if str(x).strip()][:3]
+    # 2026-12-12 format v2: one stable category label per blog + topic labels (max 3)
+    labels = pick_labels(site.get("key", ""), title, body, labels) or labels
     if str(site["language"]).lower().startswith("en"):
         title, body = strip_hangul_parentheticals(title), strip_hangul_parentheticals(body)
         labels = [strip_hangul_parentheticals(x) for x in labels]
@@ -327,10 +331,19 @@ def main() -> int:
                     print(f"duplicate image blocked for {site['key']}; publishing without reused image")
                     found = None
                 if found and found.get("url"):
-                    body = insert_image(body, found, title)
+                    _lang = "ko" if str(site["language"]).lower().startswith("ko") else "en"
+                    body = insert_image(body, found, image_alt(image_subject or site["theme"], title, _lang))
             except Exception as exc:
                 print(f"image step skipped: {type(exc).__name__}")
             body = format_article(body, site["url"])
+            # 2026-12-12 format v2: linked table of contents + 3 internal links to earlier live posts
+            _lang = "ko" if str(site["language"]).lower().startswith("ko") else "en"
+            body = add_toc(body, _lang)
+            _live = [{"title": str(p.get("title", "")), "url": str(p.get("url", ""))}
+                     for p in existing_items if str(p.get("status", "LIVE")).upper() == "LIVE" and p.get("url")]
+            _rel = related_block(_live, title, _lang)
+            if _rel:
+                body = body + "\n" + _rel
             body = f"<!-- {marker} -->\n{body}"
             schedule_at_raw = os.environ.get("BLOGGER_SCHEDULE_AT", "").strip()
             scheduled_kst = None

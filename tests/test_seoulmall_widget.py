@@ -7,7 +7,7 @@ class SeoulMallWidgetTests(unittest.TestCase):
         old = "<p>Article body</p>"
         new = append_widget(old)
         self.assertTrue(new.startswith(old))
-        self.assertIn("https://influencers.coupang.com/s/seoulshop", new)
+        self.assertIn("https://influencers.coupang.com/s/seoulmall", new)
         self.assertTrue(has_widget(new))
     def test_is_idempotent(self):
         once = append_widget("<p>Article</p>")
