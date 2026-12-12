@@ -79,9 +79,13 @@ def render_language_card(path, account, slot, post):
         text(100, top+126, lines[1], 28, '#364250', max_width=875)
         text(100, top+170, lines[2], 25, '#68717C', max_width=875)
 
-    d.line((64, 1214, 1016, 1214), fill='#D6D5CF', width=2)
-    text(64, 1240, '@'+account[slot['platform']], 26, ink, True, max_width=540)
-    text(680, 1244, 'SAVE · PRACTICE · REPEAT', 21, '#68717C', max_width=335)
+    from meta_card_design import draw_seoulmall_band
+    if draw_seoulmall_band(d, regular, bold, 1186, ink, accent):
+        text(800, 1286, '@'+account[slot['platform']], 22, ink, True, max_width=216)
+    else:
+        d.line((64, 1214, 1016, 1214), fill='#D6D5CF', width=2)
+        text(64, 1240, '@'+account[slot['platform']], 26, ink, True, max_width=540)
+        text(680, 1244, 'SAVE · PRACTICE · REPEAT', 21, '#68717C', max_width=335)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, format='PNG', optimize=True)

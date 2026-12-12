@@ -186,45 +186,8 @@ def make_image(path,account,slot,post):
                 image=source.convert('RGB')
             image.save(path,format='JPEG',quality=95,subsampling=0)
         return
-    w,h=1080,1350;colors={'english_sos1':(18,38,74),'japanese_sos1':(106,29,51),'chinese_sos1':(120,36,33),'korean_sos1':(24,72,104),'seoul_jisoo1':(102,53,119),'seoul_journal1':(45,55,69)}
-    im=Image.new('RGB',(w,h),colors[account['key']]);d=ImageDraw.Draw(im)
-    font_path=next((p for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','C:/Windows/Fonts/malgun.ttf'] if Path(p).is_file()),None)
-    if not font_path:raise RuntimeError('Multilingual card font missing; publication blocked')
-    font=ImageFont.truetype(font_path,40);big=ImageFont.truetype(font_path,60);small=ImageFont.truetype(font_path,28)
-    d.rounded_rectangle((70,75,1010,1275),radius=46,outline=(255,255,255),width=4)
-    brand=account['key'].replace('_',' ').upper();d.text((115,145),brand,font=font,fill=(255,255,255))
-    d.line((115,220,965,220),fill=(255,255,255),width=3)
-    title=post['image_title'].strip() or account['topic']
-    for index,line in enumerate(wrap_card_text(title,big,840)[:2]):
-        d.text((115,270+index*80),line,font=big,fill=(255,224,105))
-    if post.get('lesson_number'):
-        blocks = re.split(r'\n\s*\n', post['card_text'].strip())
-        if len(blocks) != 3:
-            raise RuntimeError('Language card requires exactly three separated phrase blocks')
-        d.text((115,405),post['image_subtitle'],font=font,fill=(255,224,105))
-        for index, block in enumerate(blocks):
-            top = 490 + index * 225
-            d.rounded_rectangle((100,top,980,top+205),radius=22,fill=(246,248,255))
-            for size in range(32,21,-2):
-                body_font=ImageFont.truetype(font_path,size)
-                lines=wrap_card_text(block,body_font,810)
-                if len(lines)*(size+10)<=180:break
-            else:raise RuntimeError('Phrase block does not fit')
-            for line_index,line in enumerate(lines):
-                d.text((130,top+12+line_index*(size+10)),line,font=body_font,fill=(25,40,65))
-    else:
-        for size in range(38,23,-2):
-            body_font=ImageFont.truetype(font_path,size)
-            lines=wrap_card_text(post.get('card_text') or post['caption'],body_font,840)
-            step=size+14
-            if len(lines)*step<=690:break
-        else:raise RuntimeError('Card text does not fit; publication blocked')
-        y=470
-        for line in lines:d.text((120,y),line,font=body_font,fill=(255,255,255));y+=step
-    d.text((115,1200),'@'+account[slot['platform']]+'  |  '+slot['date_kst'],font=small,fill=(205,218,238))
-    path.parent.mkdir(parents=True,exist_ok=True)
-    if slot['platform']=='instagram':im.save(path,format='JPEG',quality=95,subsampling=0)
-    else:im.save(path,format='PNG',optimize=True)
+    from meta_card_design import render_editorial_card
+    render_editorial_card(path,account,slot,post)
 
 def commit(paths,message):
     if not paths:return
@@ -338,10 +301,15 @@ def main():
         try:
             endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
             me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
-            previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
+            from meta_card_design import strip_seoulmall,with_seoulmall
+            previous=[strip_seoulmall(r.get('caption','')) for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
                 raise RuntimeError('Final caption style gate failed; Threads requires short Korean banmal')
+            # Owner request 2026-12-12: SeoulMall link + Coupang Partners disclosure,
+            # appended after the body gate so the gate still checks only the body.
+            post['caption']=with_seoulmall(post['caption'],slot['platform'])
+            if len(post['caption'])>(500 if slot['platform']=='threads' else 2200):raise RuntimeError('Caption exceeds platform limit after SeoulMall footer')
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
             if duplicate_content(account['key'],slot['platform'],post,state):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
