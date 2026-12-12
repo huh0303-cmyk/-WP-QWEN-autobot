@@ -37,7 +37,8 @@ FORBIDDEN_PATHS = ("media_publish", "threads_publish")
 
 
 def call(url, token, method="GET", form=None):
-    if any(p in url for p in FORBIDDEN_PATHS):
+    path = urllib.parse.urlparse(url).path.rstrip("/")
+    if path.split("/")[-1] in FORBIDDEN_PATHS:
         raise RuntimeError("publish endpoint is not allowed in the check")
     body = urllib.parse.urlencode(form).encode() if form is not None else None
     headers = {"Authorization": "Bearer " + token, "User-Agent": "LondonProject-Meta12-Check/1.0"}
