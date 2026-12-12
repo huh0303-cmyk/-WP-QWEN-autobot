@@ -25,7 +25,12 @@ def _get(path, token, **params):
         with urllib.request.urlopen(req, timeout=40) as r:
             return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        raise RuntimeError("Meta API HTTP " + str(e.code)) from None
+        try:
+            err = json.loads(e.read().decode("utf-8")).get("error", {})
+            detail = f" code={err.get('code')} subcode={err.get('error_subcode')} {str(err.get('message', ''))[:160]}"
+        except Exception:
+            detail = ""
+        raise RuntimeError("Meta API HTTP " + str(e.code) + detail) from None
     except Exception as e:
         raise RuntimeError("Meta API request failed: " + type(e).__name__) from None
 
