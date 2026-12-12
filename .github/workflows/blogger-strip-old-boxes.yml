@@ -1,0 +1,47 @@
+name: "Blogger — remove product boxes from old posts (posts stay live)"
+# 2026-12-12 owner decision: old posts lose the Coupang/SeoulMall boxes; originals kept 90 days.
+on:
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "false = dry run only"
+        type: boolean
+        default: false
+      site_key:
+        description: "optional single Blogger site key, e.g. kvisa365 (blank = all)"
+        type: string
+        default: ""
+      limit:
+        description: "max posts to change (0 = all)"
+        type: string
+        default: "0"
+permissions:
+  contents: read
+concurrency:
+  group: blogger-strip-old-boxes
+  cancel-in-progress: false
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - env:
+          APPLY_CHANGES: ${{ inputs.apply_changes }}
+          SITE_KEY: ${{ inputs.site_key }}
+          LIMIT: ${{ inputs.limit }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python -u scripts/blogger_strip_old_boxes.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-strip-old-boxes-${{ github.run_id }}
+          path: artifacts/blogger-strip-old-boxes/
+          retention-days: 90
