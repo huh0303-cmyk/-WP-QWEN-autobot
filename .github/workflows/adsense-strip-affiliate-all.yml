@@ -1,0 +1,67 @@
+name: AdSense cleanup - remove product boxes (all WordPress sites)
+# 2026-12-12 owner decision: remove Coupang/SeoulMall product boxes from every
+# WordPress site's old posts (7,000+ clicks, no sales). Text stays public;
+# originals are kept as 90-day artifacts. Two sites at a time to spare the host.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        required: true
+        type: choice
+        options: [preview, apply]
+        default: preview
+permissions:
+  contents: read
+concurrency:
+  group: adsense-strip-all
+  cancel-in-progress: false
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {site: jobinkorea365.com, secret: JOBINKOREA365COM}
+          - {site: jobkorea365.com, secret: JOBKOREA365COM}
+          - {site: jobkoreaglobal.com, secret: JOBKOREAGLOBALCOM}
+          - {site: k-health365.com, secret: KHEALTH365COM}
+          - {site: k-trip365.com, secret: KTRIP365COM}
+          - {site: k-visa365.com, secret: KVISA365COM}
+          - {site: kfinance365.com, secret: KFINANCE365COM}
+          - {site: kieca-korea.org, secret: KIECAKOREAORG}
+          - {site: korea365.org, secret: KOREA365ORG}
+          - {site: koreacrypto365.com, secret: KOREACRYPTO365COM}
+          - {site: koreainsurance365.com, secret: KOREAINSURANCE365COM}
+          - {site: koreainvest365.com, secret: KOREAINVEST365COM}
+          - {site: koreamedicaltour.com, secret: KOREAMEDICALTOURCOM}
+          - {site: koreanews365.com, secret: KOREANEWS365COM}
+          - {site: koreataxnlaw.com, secret: KOREATAXNLAWCOM}
+          - {site: koreawedding365.com, secret: KOREAWEDDING365COM}
+          - {site: krealestate365.com, secret: KREALESTATE365COM}
+          - {site: kskin365.com, secret: KSKIN365COM}
+          - {site: kstudy365.com, secret: KSTUDY365COM}
+          - {site: ktech365.com, secret: KTECH365COM}
+          - {site: kworld365.com, secret: KWORLD365COM}
+          - {site: oliveyoungkorea.com, secret: OLIVEYOUNGKOREACOM}
+          - {site: studyinkorea365.com, secret: STUDYINKOREA365COM}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python scripts/adsense_strip_affiliate.py
+        env:
+          SITE: ${{ matrix.site }}
+          MODE: ${{ inputs.mode }}
+          WP_USER: ${{ secrets.WP_USER || 'huh0303@gmail.com' }}
+          WP_PASS: ${{ secrets[matrix.secret] }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adsense-backup-${{ matrix.site }}-${{ github.run_id }}
+          path: artifacts/
+          retention-days: 90
