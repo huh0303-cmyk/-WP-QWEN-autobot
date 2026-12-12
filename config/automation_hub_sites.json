@@ -708,7 +708,10 @@
         "max_age_hours": 72
       },
       "image_min": 0,
-      "image_max": 1
+      "image_max": 1,
+      "status": "retired",
+      "retired_at": "2026-12-12",
+      "retirement_reason": "Domain expired; owner will not renew. WordPress only; theseouljournal.blogspot.com stays."
     },
     {
       "site_id": "blogger_ktrip365",
