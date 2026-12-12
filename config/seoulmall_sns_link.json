@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "owner_request": "총장 2026-12-12: 발행 카드에 서울몰 링크 삽입",
+  "url": "https://influencers.coupang.com/s/seoulshop",
+  "display_url": "influencers.coupang.com/s/seoulshop",
+  "brand": "서울몰 SeoulMall",
+  "card_cta": "프로필 링크에서 바로 가기",
+  "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "card_disclosure": "쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.",
+  "instagram_caption_footer": "🛍 서울몰 SeoulMall 추천템은 프로필 링크에서!\n{display_url}\n\n{disclosure}",
+  "threads_caption_footer": "🛍 서울몰: {url}\n{disclosure}",
+  "notes": "Instagram captions are not clickable: the card shows the address and the caption points to the profile link. Threads auto-links URLs in text. The footer is appended after the Threads banmal/length gate so the gate still checks only the original body."
+}
