@@ -3615,10 +3615,33 @@ def process_one(site, keyword):
     from editorial_brief import editorial_brief
     base_prompt += editorial_brief(base_prompt)
     if mode not in ("news", "news_en") and url.rstrip("/").lower() not in _KOREANEWS_URLS:
+        # 2026-12-12 owner: posts across 23 sites must not look mass-produced
+        # (Google scaled-content signals hurt indexing and AdSense). Each post
+        # gets its own structure, length band and section count, picked per
+        # site + keyword + day, so no two sites share one template.
+        _var = random.Random(f"{url}|{keyword}|{datetime.now(KST).date().isoformat()}")
+        _formats = [
+            "a practical step-by-step guide with numbered steps and one short real-world example",
+            "a question-and-answer explainer where each H2 is a question a reader would actually search",
+            "a comparison piece built around one HTML table of options, followed by who each option suits",
+            "a checklist-style article: a short context section, then a detailed checklist with reasons for each item",
+            "a common-mistakes article: what people get wrong, why it happens, and what to do instead",
+            "a scenario walkthrough following one typical reader's situation from start to finish",
+            "a myth-versus-fact article that corrects frequent misunderstandings with sourced facts",
+            "a decision guide: the key factors, how to weigh them, and a short recommendation for each reader type",
+        ]
+        _fmt = _var.choice(_formats)
+        _lo, _hi = _var.choice([(2600, 3100), (3000, 3500), (3400, 4100)])
+        _lo, _hi = max(_lo, WP_ACCEPT_MIN), min(_hi, WP_ACCEPT_MAX)
+        _h2 = _var.choice(["4-5", "5-6", "6-7"])
+        print(f"  🧩 article shape: {_fmt[:48]}... | {_lo}-{_hi} chars | {_h2} H2")
         base_prompt += (
+            f"\n\nARTICLE SHAPE FOR THIS POST (overrides any earlier structure template): write it as {_fmt}. "
+            "Open with the specific answer or situation, not a generic definition. Vary sentence length naturally, "
+            "write from this site's own editorial voice, and do not reuse stock phrases or a fixed section order."
             f"\n\nFINAL LENGTH RULE (overrides any earlier length instruction): the article body must be about "
-            f"{WP_TARGET_MIN}-{WP_TARGET_MAX} visible characters (HTML tags and spaces excluded). Under {WP_ACCEPT_MIN} or over "
-            f"{WP_ACCEPT_MAX} is rejected. Keep it to 5-6 focused H2 sections, no repetition, no filler, no recap of earlier sections."
+            f"{_lo}-{_hi} visible characters (HTML tags and spaces excluded). Under {WP_ACCEPT_MIN} or over "
+            f"{WP_ACCEPT_MAX} is rejected. Keep it to {_h2} focused H2 sections, no repetition, no filler, no recap of earlier sections."
         )
     prompt=base_prompt
     best_score=0; best_result=None; best_length_valid=False
