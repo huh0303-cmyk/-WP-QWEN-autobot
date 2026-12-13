@@ -1,0 +1,187 @@
+{
+ "id": "ch_globalpick_cvs5",
+ "category": "global",
+ "badge": "글로벌 픽",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560,
+  "badge_color": "4FC3F7"
+ },
+ "title": {
+  "line1": "미국인이 한국 편의점에서",
+  "line2": "처음 놀라는 5가지",
+  "en": "5 things Americans don't expect at a Korean convenience store"
+ },
+ "products_shown": [],
+ "cta_line": "댓글로 번호를 남겨 주세요",
+ "cta_line_en": "Which number surprised you? Comment below!",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Small_Note_Boogaloo_-_Airmen_of_Note_-_United_States_Air_Force_Band.mp3",
+ "bgm_credit": "Small Note Boogaloo - Airmen of Note, U.S. Air Force Band, Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.13,
+ "scenes": [
+  {
+   "text": "미국인들이 한국 편의점에서 자주 놀라는 5가지.",
+   "en": "5 things Americans don't expect at a Korean convenience store.",
+   "role": "hook",
+   "visual": [
+    "korean convenience store",
+    "convenience store seoul night"
+   ],
+   "must": [
+    "convenience",
+    "store",
+    "korea",
+    "seoul"
+   ],
+   "emphasis": [
+    "5가지"
+   ],
+   "sfx": "whoosh",
+   "tts_text": "미국인들이 한국 편의점에서 자주 놀라는 다섯 가지."
+  },
+  {
+   "text": "하나, 삼각김밥은 번호 순서대로 뜯어요.",
+   "en": "1. Triangle kimbap opens in numbered steps.",
+   "role": "body",
+   "visual": [
+    "onigiri rice ball",
+    "rice ball seaweed"
+   ],
+   "must": [
+    "onigiri",
+    "rice",
+    "seaweed"
+   ],
+   "emphasis": [
+    "번호 순서"
+   ],
+   "sfx": "pop",
+   "image_prompt": "close-up of a triangle kimbap rice ball wrapped in clear plastic film with dark seaweed visible, held in a hand at a bright Korean convenience store counter, shallow depth of field, no text, no logo"
+  },
+  {
+   "text": "둘, 매장 안에서 라면을 바로 끓여 먹어요.",
+   "en": "2. You can cook instant ramen right in the store.",
+   "role": "body",
+   "visual": [
+    "instant noodles cooking",
+    "ramen noodles steam"
+   ],
+   "must": [
+    "noodle",
+    "ramen"
+   ],
+   "emphasis": [
+    "라면"
+   ],
+   "sfx": "pop",
+   "image_prompt": "steaming paper bowl of spicy instant ramen on a stainless counter next to an automatic ramen cooking machine inside a Korean convenience store at night, warm light, no text, no brand logos"
+  },
+  {
+   "text": "셋, 1+1, 2+1 행사가 늘 있어요.",
+   "en": "3. Buy-one-get-one deals are everywhere.",
+   "role": "body",
+   "visual": [
+    "convenience store shelves drinks",
+    "store refrigerator drinks"
+   ],
+   "must": [
+    "store",
+    "shelf",
+    "drink",
+    "refrigerator"
+   ],
+   "emphasis": [
+    "1+1",
+    "2+1"
+   ],
+   "sfx": "pop",
+   "tts_text": "셋, 원 플러스 원, 투 플러스 원 행사가 늘 있어요."
+  },
+  {
+   "text": "넷, 바나나맛 우유는 거의 필수 코스예요.",
+   "en": "4. Banana milk is basically a must-try.",
+   "role": "body",
+   "visual": [
+    "banana milk",
+    "banana smoothie glass"
+   ],
+   "must": [
+    "banana",
+    "milk",
+    "smoothie"
+   ],
+   "emphasis": [
+    "바나나맛 우유"
+   ],
+   "sfx": "pop",
+   "image_prompt": "a tall glass of pale yellow banana milk with a paper straw beside fresh bananas on a light wooden table, soft daylight, cute and clean, no text, no logo"
+  },
+  {
+   "text": "다섯, 도시락이 싸고 반찬 구성이 알차요.",
+   "en": "5. Lunch boxes are cheap and packed with side dishes.",
+   "role": "body",
+   "visual": [
+    "bento lunch box",
+    "lunch box rice"
+   ],
+   "must": [
+    "bento",
+    "lunch",
+    "box",
+    "rice"
+   ],
+   "emphasis": [
+    "도시락"
+   ],
+   "sfx": "pop",
+   "image_prompt": "Korean convenience store lunch box with rice, fried chicken, kimchi, egg roll and side dishes in neat compartments, top-down view on a counter, bright light, no text, no logo"
+  },
+  {
+   "text": "밤에도 환한 편의점, 여행 첫날 꼭 들러 보세요.",
+   "en": "Open late and always bright: visit one on day one.",
+   "role": "body",
+   "visual": [
+    "seoul night street",
+    "seoul neon night"
+   ],
+   "must": [
+    "seoul",
+    "night",
+    "neon",
+    "street"
+   ],
+   "emphasis": [
+    "여행 첫날"
+   ]
+  },
+  {
+   "text": "여러분이 제일 놀란 건 몇 번인가요?",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "seoul night street",
+    "seoul city lights"
+   ],
+   "must": [
+    "seoul",
+    "night",
+    "city"
+   ],
+   "emphasis": [
+    "몇 번"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "upload_title": "미국인이 한국 편의점에서 처음 놀라는 5가지 | 5 things Americans don't expect at a Korean convenience store",
+ "upload_summary": "삼각김밥 뜯는 법, 매장 라면, 1+1·2+1 행사, 바나나맛 우유, 편의점 도시락까지. 한국 편의점에서 미국인들이 자주 놀라는 다섯 가지를 모았어요. 여러분이 제일 놀란 건 몇 번인가요?",
+ "upload_summary_en": "Numbered triangle kimbap, in-store ramen, buy-one-get-one deals, banana milk and lunch boxes: 5 things Americans don't expect at a Korean convenience store. Which one surprised you?",
+ "hashtags": [
+  "#외국인반응",
+  "#한국편의점",
+  "#KoreaTravel",
+  "#글로벌픽",
+  "#쇼츠"
+ ]
+}

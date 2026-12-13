@@ -56,6 +56,8 @@ def validate(script):
             problems.append(f"장면 {i} 화면 검색어 없음")
     banned = ["100%", "완치", "치료", "부작용 없", "무조건 효과", "의학적", "최저가 보장", "1위"]
     full = " ".join(s.get("text", "") for s in sc)
+    if script.get("sources"):  # 출처가 적힌 공식 판매 순위는 허용 (설명란에 출처 표기)
+        banned = [b for b in banned if b != "1위"]
     for b in banned:
         if b in full:
             problems.append(f"과장·금지 표현: '{b}'")
