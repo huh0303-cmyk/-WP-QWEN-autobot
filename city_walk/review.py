@@ -67,7 +67,7 @@ def harvest(city, cfg):
             if k in out:
                 continue
             title = slug_title(v.get("url"))
-            if v["id"] < MIN_PEXELS_ID: drop["old"] += 1; continue
+            if v["id"] < cfg.get("min_pexels_id", MIN_PEXELS_ID): drop["old"] += 1; continue
             if v["duration"] < 8: drop["short"] += 1; continue
             if BAD.search(title): drop["bad"] += 1; continue
             if not named(title): drop["unnamed"] += 1; continue
