@@ -1,0 +1,6 @@
+{
+ "daily": false,
+ "daily_note": "false until the Chairman approves the samples. When true, the scheduled run builds one video per day (city rotation) and uploads it PRIVATE to @Ktrip365.",
+ "minutes": 10,
+ "rotation": ["seoul", "london", "paris", "newyork", "bangkok"]
+}
