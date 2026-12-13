@@ -33,6 +33,9 @@ def parse_html(html):
     widgets = []
     parts = re.split(r'<div class="widget" data-widget-id="(\d+)"', html)
     # parts = [head, id1, body1, id2, body2, ...]
+    head = list(dict.fromkeys(html_unescape(x.strip()) for x in re.findall(r'lines="2">([^<]+)</div>', parts[0])))
+    if head:  # 묶음 위에 따로 보이는 대표 상품들
+        widgets.append({"widget_id": "featured", "title": "K-Beauty 대표 상품", "items": [{"name": n} for n in head if n]})
     for i in range(1, len(parts) - 1, 2):
         wid, body = parts[i], parts[i + 1]
         m = re.search(r'widget__title[^>]*>(?:<[^>]+>)*([^<]+)<', body)
