@@ -1,0 +1,121 @@
+name: City walk long-form (K-trip, private only)
+
+# Long city-walk videos (Seoul, London, Paris, New York, Bangkok) from free recent stock clips + public-domain/CC0 music.
+# Chairman 2026-12-13: upload everything to @Ktrip365 as PRIVATE; the Chairman reviews and makes videos public himself.
+# review = search + contact sheets for curation (draft release, nothing published)
+# build  = one video from curated, never-reused clips -> private upload -> receipt + used.json committed
+# The daily schedule only acts when city_walk/config.json has "daily": true.
+on:
+  schedule:
+    - cron: "37 18 * * *"   # 03:37 KST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: review or build
+        required: true
+        default: build
+        type: choice
+        options: [build, review]
+      city:
+        description: City (auto = rotation)
+        required: true
+        default: auto
+        type: choice
+        options: [auto, seoul, london, paris, newyork, bangkok]
+      upload:
+        description: Upload PRIVATE to @Ktrip365 after build
+        required: true
+        default: true
+        type: boolean
+      review_copy:
+        description: Also attach a 720p preview + thumbnail to a draft release (for chat review)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city-walk
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: youtube-channels-2
+    env:
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      YOUTUBE_OAUTH_CLIENT_ID_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KTRIP365 }}
+      YOUTUBE_OAUTH_CLIENT_SECRET_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KTRIP365 }}
+      YOUTUBE_OAUTH_REFRESH_TOKEN_KTRIP365: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KTRIP365 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free render stack
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet pillow google-api-python-client google-auth
+      - name: Decide what to do
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          CITY: ${{ inputs.city }}
+          UPLOAD: ${{ inputs.upload }}
+          COPY: ${{ inputs.review_copy }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            daily=$(python -c "import json;print(str(json.load(open('city_walk/config.json'))['daily']).lower())")
+            if [ "$daily" != "true" ]; then echo "daily production is off (config.json)"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            MODE=build; CITY=auto; UPLOAD=true; COPY=false
+          fi
+          if [ "$CITY" = "auto" ]; then CITY=$(python city_walk/pick_city.py); fi
+          if [ "$CITY" = "NONE" ]; then echo "no city has enough unused approved clips; curation needed"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "city=$CITY" >> "$GITHUB_OUTPUT"
+          echo "upload=$UPLOAD" >> "$GITHUB_OUTPUT"; echo "copy=$COPY" >> "$GITHUB_OUTPUT"
+          echo "plan: $MODE $CITY upload=$UPLOAD copy=$COPY"
+      - name: Review (search + contact sheets)
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'review'
+        env:
+          CITY: ${{ steps.plan.outputs.city }}
+        run: |
+          python city_walk/review.py "$CITY" out/review
+          cd out && zip -qr "review_${CITY}.zip" review
+          gh release create "citywalk-review-${CITY}-${{ github.run_id }}" "review_${CITY}.zip" --draft \
+            --title "city walk review ${CITY} (draft, internal)" --notes "Curation sheets. Draft only, never published."
+      - name: Build
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'build'
+        env:
+          CITY: ${{ steps.plan.outputs.city }}
+        run: |
+          mins=$(python -c "import json;print(json.load(open('city_walk/config.json'))['minutes'])")
+          python city_walk/build.py "$CITY" out/build --minutes "$mins"
+      - name: Upload PRIVATE to @Ktrip365
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'build' && steps.plan.outputs.upload == 'true'
+        env:
+          CITY: ${{ steps.plan.outputs.city }}
+        run: python city_walk/upload.py "$CITY" out/build
+      - name: Commit receipt and used clips
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'build' && steps.plan.outputs.upload == 'true'
+        run: |
+          git config user.name "city-walk-bot"
+          git config user.email "city-walk-bot@users.noreply.github.com"
+          git add city_walk/receipts city_walk/used.json
+          git commit -m "data: city walk private upload ${{ steps.plan.outputs.city }} [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*10)); done
+      - name: Review copy (draft release)
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode == 'build' && steps.plan.outputs.copy == 'true'
+        env:
+          CITY: ${{ steps.plan.outputs.city }}
+        run: |
+          cd out/build
+          gh release create "citywalk-sample-${CITY}-${{ github.run_id }}" preview_720p.mp4 thumbnail.jpg thumbnail_1920.jpg credits.txt meta.json \
+            --draft --title "city walk sample ${CITY} (draft, internal)" --notes "Internal review copy. Draft only, never published."
