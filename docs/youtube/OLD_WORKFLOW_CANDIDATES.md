@@ -1,4 +1,16 @@
-# 옛 유튜브 워크플로 정리 후보 (2026-12-13)
+# 옛 유튜브 워크플로 정리 (2026-12-13)
+
+## 처리 결과 (2026-12-13, 총장님 지시 "Edge 쓰는 것·말한 것과 어긋나는 것 싹 다 바꿔")
+
+- **끔(GitHub에서 disable, 파일은 그대로):** k365-daily-card-shorts.yml(쇼핑 6채널, Edge), youtube-github-scheduler.yml(매시간, Edge), history-six-stage-private.yml(Edge 설치 + 옛 날짜별 형식). 셋 다 Qwen3-TTS로 다시 만들기 전에는 켜지 않음.
+- **Qwen3-TTS로 전환:** youtube-health-shopping-daily.yml + scripts/channel_long_video.py — 작업 안에서 무료 Qwen3-TTS 서버(scripts/tts/qwen3_local_server.py)를 띄워 사용. Edge 완전 제거. ElevenLabs는 ALLOW_ELEVENLABS=1일 때만(유료라 총장님 승인 필요). Fish Audio는 ALLOW_FISH_AUDIO=1일 때만.
+- **규칙 맞춤:** 건강 채널 업로드는 비공개만(수동 실행의 public 선택지 제거), 매일 → 약 2~3일에 한 번 랜덤.
+- **공용 TTS 모듈:** scripts/tts_provider_priority.py에서 Edge 제거.
+- **검사 뒤집기:** tts-free-policy.yml — 이제 Edge를 설치하는 워크플로가 있으면 실패.
+- **보관:** 아래 C·D 목록 48개를 `archive/youtube-workflows-2026-12-13/`로 옮김(삭제 아님, 그 폴더에서는 실행되지 않음). 테스트 3개의 경로도 보관 폴더로 바꿈.
+- **서울몰 링크:** 실제 링크는 전부 서울샵(…/s/seoulshop). 'seoulmall'은 코드 안 변수 이름으로만 남아 있음.
+
+---
 
 새 기준: [CURRENT.md](CURRENT.md) (29개 채널, 2026-12-13 통화 확정).
 **이 목록은 후보일 뿐입니다. 총장님이 목록을 보고 "지워"라고 하시기 전에는 아무것도 지우거나 끄지 않았습니다.**

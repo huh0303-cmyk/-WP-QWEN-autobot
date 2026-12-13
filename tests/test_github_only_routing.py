@@ -51,7 +51,7 @@ def test_pipeline_workflow_is_manual_and_cost_hold_gated():
 
 
 def test_cafe_healing_has_a_channel_scoped_free_only_scheduler():
-    workflow = (ROOT / ".github/workflows/cafe-healing-github-scheduler.yml").read_text(encoding="utf-8")
+    workflow = (ROOT / "archive/youtube-workflows-2026-12-13/cafe-healing-github-scheduler.yml").read_text(encoding="utf-8")
     runtime = (ROOT / "automation_hub/youtube_github_runtime.py").read_text(encoding="utf-8")
     scheduler = (ROOT / "scripts/youtube_github_scheduler.py").read_text(encoding="utf-8")
     assert any(cron in workflow for cron in ('cron: "17 * * * *"', 'cron: "3,19,37,53 * * * *"'))

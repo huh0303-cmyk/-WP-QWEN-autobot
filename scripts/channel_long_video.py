@@ -545,16 +545,19 @@ def _run_qwen_command(text: str, out: Path, lang: str) -> bool:
 
 
 async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, narrator_profile: dict | None = None) -> tuple[str, list[dict] | None]:
-    """3-Tier Free-Only TTS Engine in strict order:
-    1. Fish Audio (s2.1-pro-free)
-    2. Qwen3-TTS (HTTP Endpoint or local CLI)
-    3. Edge TTS (calibrated rate/prosody + WordBoundary timing capture)
+    """TTS engine, Chairman rule 2026-12-13: Qwen3-TTS first, then ElevenLabs, NEVER Edge TTS.
+    1. Qwen3-TTS (HTTP endpoint, e.g. the local server scripts/tts/qwen3_local_server.py, or CLI)
+    2. ElevenLabs only when ELEVENLABS_API_KEY is set AND ALLOW_ELEVENLABS=1 (paid credits: Chairman opt-in)
+    Fish Audio runs first only when ALLOW_FISH_AUDIO=1. If nothing works the run fails; nothing is uploaded.
     """
     lang = "ja" if require_fish else "en"
     errors = []
 
     # 1. Fish Audio
     api_key = os.getenv("FISH_AUDIO_API_KEY", "").strip()
+    if api_key and os.getenv("ALLOW_FISH_AUDIO", "").strip() != "1":
+        api_key = ""
+        errors.append("fish_audio_off_by_policy")
     if api_key:
         try:
             fish_payload = {"text": text, "format": "mp3"}
@@ -576,7 +579,7 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
             errors.append(f"fish_audio_http_{response.status_code}")
         except Exception as exc:
             errors.append(f"fish_audio_{type(exc).__name__}")
-    else:
+    elif "fish_audio_off_by_policy" not in errors:
         errors.append("fish_audio_key_missing")
 
     # 2. Qwen3-TTS
@@ -603,7 +606,7 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
                 ),
                 "response_format": "mp3",
             }
-            response = requests.post(qwen_url, headers=headers, json=payload, timeout=180)
+            response = requests.post(qwen_url, headers=headers, json=payload, timeout=int(os.getenv("QWEN3_TTS_TIMEOUT", "900")))
             if response.ok and len(response.content) > 2000 and not response.content.lstrip().startswith(b"{"):
                 out.write_bytes(response.content)
                 _trim_silence(out)
@@ -624,62 +627,28 @@ async def _tts(text: str, voice: str, out: Path, *, require_fish: bool = False, 
     elif not qwen_url:
         errors.append("qwen3_tts_not_configured")
 
-    # 3. Edge TTS
-    primary_voice = voice
-    if not primary_voice or (lang == "ja" and not primary_voice.startswith("ja-")) or (lang == "en" and not primary_voice.startswith("en-")):
-        primary_voice = "ja-JP-KeitaNeural" if lang == "ja" else "en-US-GuyNeural"
-    fallback_voices = (
-        ("ja-JP-NanamiNeural", "ja-JP-KeitaNeural")
-        if lang == "ja"
-        else ("en-US-AriaNeural", "en-US-GuyNeural", "en-US-JennyNeural", "en-US-AndrewNeural")
-    )
-    edge_candidates = list(dict.fromkeys([primary_voice, *fallback_voices]))
-    try:
-        import edge_tts
-    except Exception as exc:
-        errors.append(f"edge_tts_{type(exc).__name__}")
-        edge_candidates = []
-    edge_rate = (narrator_profile or {}).get("edge_rate", "-5%")
-    edge_pitch = (narrator_profile or {}).get("edge_pitch", "+0Hz")
-    for edge_voice in edge_candidates:
-        out.unlink(missing_ok=True)
-        word_timings: list[dict] = []
+    # 3. ElevenLabs (paid credits) - only with explicit Chairman opt-in. Edge TTS is banned and never used.
+    el_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    el_voice = os.getenv("ELEVENLABS_VOICE_ID_JA" if lang == "ja" else "ELEVENLABS_VOICE_ID_EN", "").strip()
+    if el_key and el_voice and os.getenv("ALLOW_ELEVENLABS", "").strip() == "1":
         try:
-            try:
-                comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, pitch=edge_pitch, boundary="WordBoundary")
-            except TypeError:
-                try:
-                    comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate, pitch=edge_pitch)
-                except TypeError:
-                    comm = edge_tts.Communicate(text, edge_voice, rate=edge_rate)
-            if hasattr(comm, "stream"):
-                with out.open("wb") as fh:
-                    async for chunk in comm.stream():
-                        ctype = chunk.get("type")
-                        if ctype == "audio" and chunk.get("data"):
-                            fh.write(chunk["data"])
-                        elif ctype == "WordBoundary":
-                            start_s = chunk.get("offset", 0) / 10_000_000.0
-                            dur_s = chunk.get("duration", 0) / 10_000_000.0
-                            word_timings.append({"text": chunk.get("text", ""), "start": start_s, "end": start_s + dur_s})
-            else:
-                await comm.save(str(out))
-            if out.exists() and out.stat().st_size > 2000:
-                lead_removed = _trim_silence(out)
-                shifted_timings = []
-                for wt in word_timings:
-                    st = max(0.0, wt["start"] - lead_removed)
-                    en = max(st + 0.02, wt["end"] - lead_removed)
-                    if wt["end"] > lead_removed:
-                        shifted_timings.append({"text": wt["text"], "start": st, "end": en})
-                print(f"TTS_ENGINE=edge_tts voice={edge_voice} rate={edge_rate} bytes={out.stat().st_size}", flush=True)
-                return "edge_tts", (shifted_timings or None)
-            out.unlink(missing_ok=True)
-            errors.append(f"edge_tts_empty_audio({edge_voice})")
+            response = requests.post(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{el_voice}",
+                headers={"xi-api-key": el_key, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+                json={"text": text, "model_id": os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")},
+                timeout=180,
+            )
+            if response.ok and len(response.content) > 2000:
+                out.write_bytes(response.content)
+                _trim_silence(out)
+                print(f"TTS_ENGINE=elevenlabs bytes={out.stat().st_size}", flush=True)
+                return "elevenlabs", None
+            errors.append(f"elevenlabs_http_{response.status_code}")
         except Exception as exc:
-            out.unlink(missing_ok=True)
-            errors.append(f"edge_tts_{type(exc).__name__}({edge_voice})")
-    raise RuntimeError("TTS providers exhausted in required order Fish Audio -> Qwen3-TTS -> Edge TTS: " + ", ".join(errors))
+            errors.append(f"elevenlabs_{type(exc).__name__}")
+    else:
+        errors.append("elevenlabs_not_enabled")
+    raise RuntimeError("TTS failed (Qwen3-TTS -> ElevenLabs opt-in; Edge TTS is banned): " + ", ".join(errors))
 
 
 def choose_health_narrator(channel: str) -> dict:

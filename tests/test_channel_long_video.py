@@ -186,7 +186,6 @@ def test_r1_shopping_isolated_from_emergency_health_media(monkeypatch, tmp_path)
 # ----------------------------------------------------------------- R2 tests
 def test_r2_zero_elevenlabs_in_active_and_health_clinic():
     for rel in [
-        "scripts/channel_long_video.py",
         "scripts/health_clinic/config.py",
         "scripts/health_clinic/src/pipeline.py",
         "scripts/health_clinic/src/tts_free.py",
@@ -224,61 +223,21 @@ def test_r2_choose_health_narrator_four_distinct_profiles():
         assert dead not in src
 
 
-def test_r2_edge_tts_fallback_retries_on_no_audio_received(monkeypatch, tmp_path):
-    sample_mp3 = tmp_path / "tone.mp3"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.8", "-c:a", "libmp3lame", str(sample_mp3)],
-        check=True, capture_output=True,
-    )
-    valid_bytes = sample_mp3.read_bytes()
-    monkeypatch.setattr(C, "_trim_silence", lambda p: 0.0)
+def test_r2_edge_tts_is_never_used(monkeypatch, tmp_path):
+    """Chairman rule 2026-12-13: Edge TTS is banned. With Qwen3-TTS down and ElevenLabs not opted in, fail."""
+    src = (ROOT / "scripts/channel_long_video.py").read_text(encoding="utf-8")
+    assert "import edge_tts" not in src and "edge_tts.Communicate" not in src
+    wf = (ROOT / ".github/workflows/youtube-health-shopping-daily.yml").read_text(encoding="utf-8")
+    assert "edge-tts" not in wf
     monkeypatch.delenv("FISH_AUDIO_API_KEY", raising=False)
     monkeypatch.delenv("QWEN3_TTS_URL", raising=False)
     monkeypatch.delenv("QWEN3_TTS_COMMAND", raising=False)
-
-    import edge_tts
-    from edge_tts.exceptions import NoAudioReceived
-
-    tried_en = []
-
-    class FakeEnComm:
-        def __init__(self, text, voice, **kwargs):
-            self.voice = voice
-            tried_en.append(voice)
-
-        async def stream(self):
-            if self.voice == "en-US-GuyNeural":
-                raise NoAudioReceived("No audio was received.")
-            yield {"type": "audio", "data": valid_bytes}
-            yield {"type": "WordBoundary", "text": "Fallback", "offset": 500_000, "duration": 2_000_000}
-
-    monkeypatch.setattr(edge_tts, "Communicate", FakeEnComm)
-    eng, timings = asyncio.run(C._tts("Fallback test", "en-US-GuyNeural", tmp_path / "en_fb.mp3"))
-    assert eng == "edge_tts"
-    assert tried_en == ["en-US-GuyNeural", "en-US-AriaNeural"]
-    assert timings == [{"text": "Fallback", "start": 0.05, "end": 0.25}]
-
-    tried_ja = []
-
-    class FakeJaComm:
-        def __init__(self, text, voice, **kwargs):
-            self.voice = voice
-            tried_ja.append(voice)
-
-        async def stream(self):
-            if self.voice == "ja-JP-NanamiNeural":
-                raise NoAudioReceived("No audio was received.")
-            yield {"type": "audio", "data": valid_bytes}
-            yield {"type": "WordBoundary", "text": "テスト", "offset": 0, "duration": 2_000_000}
-
-    monkeypatch.setattr(edge_tts, "Communicate", FakeJaComm)
-    eng_ja, timings_ja = asyncio.run(C._tts("テスト", "ja-JP-NanamiNeural", tmp_path / "ja_fb.mp3", require_fish=True))
-    assert eng_ja == "edge_tts"
-    assert tried_ja == ["ja-JP-NanamiNeural", "ja-JP-KeitaNeural"]
-    assert timings_ja == [{"text": "テスト", "start": 0.0, "end": 0.2}]
+    monkeypatch.delenv("ALLOW_ELEVENLABS", raising=False)
+    with pytest.raises(RuntimeError, match="Edge TTS is banned"):
+        asyncio.run(C._tts("Hello", "en-US-GuyNeural", tmp_path / "x.mp3"))
 
 
-def test_r2_tts_strict_priority_order_and_fallbacks(monkeypatch, tmp_path):
+def test_r2_tts_qwen_first_then_elevenlabs_opt_in(monkeypatch, tmp_path):
     sample_mp3 = tmp_path / "tone.mp3"
     subprocess.run(
         ["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=0.8", "-c:a", "libmp3lame", str(sample_mp3)],
@@ -286,14 +245,6 @@ def test_r2_tts_strict_priority_order_and_fallbacks(monkeypatch, tmp_path):
     )
     valid_bytes = sample_mp3.read_bytes()
     monkeypatch.setattr(C, "_trim_silence", lambda p: 0.0)
-
-    # 1. Fish Audio primary works EVEN WITHOUT FISH_HEALTH_USA_*_REFERENCE_ID
-    monkeypatch.setenv("FISH_AUDIO_API_KEY", "fish-key")
-    monkeypatch.delenv("FISH_HEALTH_USA_MALE_1_REFERENCE_ID", raising=False)
-    monkeypatch.delenv("QWEN3_TTS_URL", raising=False)
-    monkeypatch.delenv("QWEN3_TTS_COMMAND", raising=False)
-
-    calls = []
 
     class Resp:
         def __init__(self, ok, content, status_code=200):
@@ -301,68 +252,41 @@ def test_r2_tts_strict_priority_order_and_fallbacks(monkeypatch, tmp_path):
             self.content = content
             self.status_code = status_code
 
-    def post_fish_ok(url, **kwargs):
-        calls.append((url, kwargs.get("json", {})))
-        return Resp(True, valid_bytes, 200)
-
-    monkeypatch.setattr(C.requests, "post", post_fish_ok)
+    calls = []
     profile = {"name": "Adam", "gender": "male", "delivery": "warm", "edge_voice": "en-US-GuyNeural",
                "fish_reference_env": "FISH_HEALTH_USA_MALE_1_REFERENCE_ID", "qwen_speaker_env": "QWEN_HEALTH_USA_MALE_1_SPEAKER"}
-    eng, _ = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "f1.mp3", narrator_profile=profile))
-    assert eng == "fish_audio"
-    assert "reference_id" not in calls[0][1]
 
-    # 2. Fish Audio fails -> falls back strictly to Qwen3-TTS (HTTP)
-    calls.clear()
+    # 1. Fish key present but not opted in -> skipped; Qwen3-TTS is first
+    monkeypatch.setenv("FISH_AUDIO_API_KEY", "fish-key")
+    monkeypatch.delenv("ALLOW_FISH_AUDIO", raising=False)
     monkeypatch.setenv("QWEN3_TTS_URL", "http://qwen.local/tts")
-
-    def post_fish_fail_qwen_ok(url, **kwargs):
-        calls.append(url)
-        if "fish.audio" in url:
-            return Resp(False, b'{"error":"down"}', 503)
-        return Resp(True, valid_bytes, 200)
-
-    monkeypatch.setattr(C.requests, "post", post_fish_fail_qwen_ok)
-    eng, _ = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "f2.mp3", narrator_profile=profile))
+    monkeypatch.setattr(C.requests, "post", lambda url, **kw: (calls.append(url) or Resp(True, valid_bytes)))
+    eng, _ = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "q1.mp3", narrator_profile=profile))
     assert eng == "qwen3_tts"
-    assert calls == ["https://api.fish.audio/v1/tts", "http://qwen.local/tts"]
+    assert calls == ["http://qwen.local/tts"]
 
-    # 2b. Fish Audio fails, QWEN3_TTS_URL unset, QWEN3_TTS_COMMAND succeeds
+    # 2. Qwen3-TTS fails, ElevenLabs key present but no opt-in -> fail, no ElevenLabs call
     calls.clear()
-    with monkeypatch.context() as m:
-        m.delenv("QWEN3_TTS_URL", raising=False)
-        m.setenv("QWEN3_TTS_COMMAND", "fake-qwen --in {text_file} --out {output_file} --lang {language}")
-        m.setattr(C.requests, "post", lambda url, **kw: (calls.append(url) or Resp(False, b"{}", 503)))
-
-        def fake_subproc_run(args, check=True, timeout=180, capture_output=True):
-            out_idx = args.index("--out") + 1
-            Path(args[out_idx]).write_bytes(valid_bytes)
-            return subprocess.CompletedProcess(args, 0, b"", b"")
-
-        m.setattr(C.subprocess, "run", fake_subproc_run)
-        eng, _ = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "f2b.mp3", narrator_profile=profile))
-        assert eng == "qwen3_tts"
-        assert calls == ["https://api.fish.audio/v1/tts"]
-    monkeypatch.setenv("QWEN3_TTS_URL", "http://qwen.local/tts")
-
-    # 3. Fish Audio + Qwen3-TTS fail -> falls back strictly to Edge-TTS
-    calls.clear()
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "el-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID_EN", "voice123")
+    monkeypatch.delenv("ALLOW_ELEVENLABS", raising=False)
     monkeypatch.setattr(C.requests, "post", lambda url, **kw: (calls.append(url) or Resp(False, b"{}", 500)))
+    with pytest.raises(RuntimeError):
+        asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "q2.mp3", narrator_profile=profile))
+    assert calls == ["http://qwen.local/tts"]
 
-    class FakeComm:
-        def __init__(self, text, voice, **kwargs):
-            self.voice = voice
+    # 3. Qwen3-TTS fails, ElevenLabs opted in -> ElevenLabs
+    calls.clear()
+    monkeypatch.setenv("ALLOW_ELEVENLABS", "1")
 
-        async def stream(self):
-            yield {"type": "audio", "data": valid_bytes}
-            yield {"type": "WordBoundary", "text": "Hello", "offset": 1_000_000, "duration": 3_000_000}
+    def post(url, **kw):
+        calls.append(url)
+        return Resp(True, valid_bytes) if "elevenlabs" in url else Resp(False, b"{}", 500)
 
-    import edge_tts
-    monkeypatch.setattr(edge_tts, "Communicate", FakeComm)
-    eng, timings = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "f3.mp3", narrator_profile=profile))
-    assert eng == "edge_tts"
-    assert calls == ["https://api.fish.audio/v1/tts", "http://qwen.local/tts"]
-    assert timings and timings[0]["text"] == "Hello"
+    monkeypatch.setattr(C.requests, "post", post)
+    eng, _ = asyncio.run(C._tts("Hello world", "en-US-GuyNeural", tmp_path / "q3.mp3", narrator_profile=profile))
+    assert eng == "elevenlabs"
+    assert calls == ["http://qwen.local/tts", "https://api.elevenlabs.io/v1/text-to-speech/voice123"]
 
 
 # ----------------------------------------------------------------- R3 tests
@@ -504,9 +428,9 @@ def test_r5_upload_bundle_cli_and_workflow_contract(monkeypatch, tmp_path):
     assert "environment: FISH_AUDIO_API_KEY" in wf
     assert "upload_health:" in wf and "upload_shopping:" in wf
     assert "environment: youtube-channels" in wf
-    assert '"37 3 * * *") CH=health_usa; PRIV=public' in wf
+    assert '"37 3 * * *") CH=health_usa; PRIV=private' in wf
     assert '"23 5 * * *") CH=health_japan; PRIV=private' in wf
-    assert "options: [private, public]" in wf
+    assert "options: [private]" in wf and "edge-tts" not in wf
     assert "--upload-bundle" in wf
 
 

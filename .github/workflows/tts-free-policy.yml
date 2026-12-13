@@ -1,174 +1,47 @@
-name: London Project - Free-only TTS Policy Check
+name: London Project - No Edge TTS policy check
+# Chairman rule 2026-12-13 (docs/youtube/CURRENT.md): never Edge TTS. Qwen3-TTS first, ElevenLabs only with opt-in.
+# Fails if any workflow installs edge-tts or any shared TTS module still imports edge_tts.
+# The three files in ALLOW are DISABLED in GitHub and wait for a Qwen3-TTS rebuild; they must not be re-enabled as is.
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'docs/TTS_PROVIDER_PRIORITY.md'
-      - 'scripts/tts_provider_priority.py'
-      - 'scripts/seoul_journal_shorts_pipeline.py'
-      - 'scripts/voice_rotation.py'
-      - 'scripts/economy_text.py'
+      - '.github/workflows/**'
       - 'scripts/channel_long_video.py'
-      - 'scripts/publish_survival_adjective_shorts.py'
-      - '.github/workflows/seoul-journal-daily-shorts.yml'
-      - '.github/workflows/seoul-journal-auto-publish.yml'
-      - 'scripts/classic_reads_longform.py'
-      - 'scripts/survival_adjective_short.py'
-      - 'scripts/topik_quiz_shorts.py'
-      - 'scripts/topik_quiz_longform.py'
-      - 'scripts/health_clinic/src/tts_free.py'
-      - 'scripts/youtube_video_pipeline_legacy.py'
-      - 'scripts/youtube_github_worker.py'
-      - '.github/workflows/youtube-language-adjectives-daily.yml'
-      - 'scripts/elevenlabs_voice_audit.py'
-      - 'multilang_quiz/scripts/make_quiz_short_multi.py'
-      - '.github/workflows/youtube-language-adjectives-daily.yml'
-      - '.github/workflows/topik-quiz-daily.yml'
-      - 'scripts/archive_footage_longform.py'
-      - 'scripts/nasa_archive_longform.py'
-      - '.github/workflows/youtube-github-worker.yml'
-      - '.github/workflows/seoul-journal-political-shorts.yml'
-      - '.github/workflows/tts-free-policy.yml'
+      - 'scripts/tts_provider_priority.py'
+      - 'scripts/tts/**'
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'scripts/channel_long_video.py'
+      - 'scripts/tts_provider_priority.py'
+      - 'scripts/tts/**'
 permissions:
   contents: read
 jobs:
-  verify-free-tts-policy:
+  no-edge-tts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Compile shared TTS helper
-        run: python -m py_compile scripts/tts_provider_priority.py
-      - name: Compile Seoul Journal Shorts pipeline
-        run: python -m py_compile scripts/seoul_journal_shorts_pipeline.py
-      - name: Compile knowledge documentary TTS pipeline
-        run: python -m py_compile scripts/classic_reads_longform.py scripts/archive_footage_longform.py scripts/nasa_archive_longform.py
-      - name: Compile all migrated production TTS paths
+      - name: Check
+        shell: python
         run: |
-          python -m py_compile scripts/survival_adjective_short.py scripts/topik_quiz_shorts.py scripts/topik_quiz_longform.py scripts/health_clinic/src/tts_free.py scripts/youtube_video_pipeline_legacy.py scripts/youtube_github_worker.py scripts/elevenlabs_voice_audit.py multilang_quiz/scripts/make_quiz_short_multi.py
-      - name: Verify all migrated TTS paths prefer Fish Audio and avoid paid endpoints
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          paths = [
-              'scripts/survival_adjective_short.py',
-              'scripts/topik_quiz_shorts.py',
-              'scripts/topik_quiz_longform.py',
-              'scripts/health_clinic/src/tts_free.py',
-              'scripts/youtube_video_pipeline_legacy.py',
-              'scripts/elevenlabs_voice_audit.py',
-              'multilang_quiz/scripts/make_quiz_short_multi.py',
-              'scripts/channel_long_video.py',
-              'scripts/health_longform.py',
-              'scripts/curio_longform.py',
-          ]
-          for path in paths:
-              source = Path(path).read_text(encoding='utf-8').lower()
-              assert 'api.fish.audio/v1/tts' in source, f'{path}: Fish Audio endpoint missing'
-              assert 's2.1-pro-free' in source, f'{path}: Fish Audio Free model missing'
-              assert 'api.elevenlabs.io/v1/text-to-speech' not in source, f'{path}: paid TTS endpoint still present'
-          print(f'PASS: {len(paths)} production TTS paths prefer Fish Audio Free and contain no direct paid ElevenLabs endpoint.')
-          PY
-      - name: Verify split Fish Audio build and YouTube publishing environments
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          workflow = Path('.github/workflows/youtube-language-adjectives-daily.yml').read_text(encoding='utf-8')
-          worker = Path('scripts/youtube_github_worker.py').read_text(encoding='utf-8')
-          assert 'environment: FISH_AUDIO_API_KEY' in workflow
-          assert 'environment: youtube-channels' in workflow
-          assert 'needs: build' in workflow
-          assert 'def _knowledge(env: dict[str, str], log_handle) -> str:' in worker
-          assert 'Fish is preferred, not mandatory' in worker
-          assert 'falls' in worker and 'Edge TTS' in worker
-          assert 'api.elevenlabs.io/v1/text-to-speech' not in worker.lower()
-          print('PASS: Fish rendering and YouTube publishing use their correct secret scopes; knowledge worker retains free-provider fallback without paid TTS.')
-          PY
-      - name: Verify Seoul Journal Shorts uses free-only TTS
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          pipeline = Path('scripts/seoul_journal_shorts_pipeline.py').read_text(encoding='utf-8').lower()
-          workflow = Path('.github/workflows/seoul-journal-political-shorts.yml').read_text(encoding='utf-8').lower()
-          tts = pipeline[pipeline.index('def tts(text):'):pipeline.index('def fetch_photo')]
-          assert 'api.fish.audio/v1/tts' in tts
-          assert 's2.1-pro-free' in tts
-          assert 'edge_tts' in tts
-          assert 'elevenlabs' not in tts
-          assert 'elevenlabs' not in workflow
-          assert '"privacystatus":"private"' in pipeline
-          print('PASS: Seoul Journal Shorts TTS is free-only and upload remains private.')
-          PY
-      - name: Verify knowledge documentary narration uses free-only TTS
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          source = Path('scripts/classic_reads_longform.py').read_text(encoding='utf-8')
-          start = source.index('def elevenlabs_tts_voice(')
-          end = source.index('def _normalize_audio', start)
-          tts = source[start:end].lower()
-          assert 'from tts_provider_priority import generate_tts' in tts
-          assert 's2.1-pro-free' in source or 'fish_audio_free' in tts
-          assert 'api.elevenlabs.io' not in tts
-          assert 'raise runtimeerror' not in tts or 'all configured free tts providers failed' in Path('scripts/tts_provider_priority.py').read_text(encoding='utf-8').lower()
-          worker = Path('.github/workflows/youtube-github-worker.yml').read_text(encoding='utf-8')
-          assert 'FISH_AUDIO_API_KEY: ${{ secrets.FISH_AUDIO_API_KEY }}' in worker
-          assert 'edge-tts' in worker
-          print('PASS: knowledge narration is routed through free-only Fish Audio -> Edge TTS; no paid TTS endpoint in narration adapter.')
-          print('NOTE: Fish Audio still requires the FISH_AUDIO_API_KEY GitHub Actions secret to be configured.')
-          PY
-      - name: Verify bounded Gemini output and retry limits
-        run: |
-          python -m py_compile scripts/economy_text.py
-          python - <<'PY'
-          from pathlib import Path
-          source = Path("scripts/economy_text.py").read_text(encoding="utf-8")
-          assert 'os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "8192")' in source
-          assert 'os.getenv("WRITER_TRIES_PER_ENGINE", "2")' in source
-          assert 'os.getenv("WRITER_429_COOLDOWN", "1800")' in source
-          print("PASS: default Gemini output is capped at 8192 tokens; transient retries are bounded; 429 cooldown is 30 minutes.")
-          PY
-      - name: Verify Health Clinic randomized narrator pools and failure isolation
-        run: |
-          python -m pip install --disable-pip-version-check requests
-          python -m py_compile scripts/voice_rotation.py scripts/channel_long_video.py scripts/publish_survival_adjective_shorts.py
-          python - <<'PY'
-          import random
-          import scripts.channel_long_video as channel
-          publisher = open("scripts/publish_survival_adjective_shorts.py", encoding="utf-8").read()
-          assert "PUBLISH_FAILED" in publisher
-          assert "failed_count" in publisher
-          for key in ("health_usa", "health_japan"):
-              pool = channel.choose_health_narrator.__globals__  # ensure helper is present in the active worker
-              assert callable(channel.choose_health_narrator)
-              random.seed(7)
-              voice = channel.choose_health_narrator(key)
-              assert voice["gender"] in ("male", "female")
-              assert voice["edge_voice"].startswith("en-US-") if key == "health_usa" else voice["edge_voice"].startswith("ja-JP-")
-          source = open("scripts/channel_long_video.py", encoding="utf-8").read()
-          assert source.index("# 1. Fish Audio") < source.index("# 2. Qwen3-TTS") < source.index("# 3. Edge TTS")
-          print("PASS: both Health Clinic locales use the ordered free TTS chain and a four-profile narrator pool; language failures remain isolated.")
-          PY
-      - name: Verify provider order and paid-fallback guard
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import importlib.util
-          source = Path('scripts/tts_provider_priority.py').read_text(encoding='utf-8')
-          spec = importlib.util.spec_from_file_location('tts_provider_priority', 'scripts/tts_provider_priority.py')
-          module = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(module)
-          expected = ('fish_audio', 'qwen3_tts', 'edge_tts')
-          assert module.TTS_PRIORITY == expected, module.TTS_PRIORITY
-          assert callable(module.local_qwen3_tts)
-          assert 'QWEN3_TTS_COMMAND' in source
-          assert 'subprocess.run(args, check=True, timeout=180, capture_output=True)' in source
-          assert 'elevenlabs_generator' not in source.lower()
-          assert 's2.1-pro-free' in source
-          policy = Path('docs/TTS_PROVIDER_PRIORITY.md').read_text(encoding='utf-8')
-          assert 'Paid TTS is prohibited as an automatic fallback' in policy
-          print('PASS: free-only TTS priority and paid fallback guard verified.')
-          print('NOTE: This validates the policy/helper only; it does not prove every channel is migrated.')
-          PY
+          import pathlib, re, sys
+          ALLOW = {"k365-daily-card-shorts.yml", "youtube-github-scheduler.yml", "history-six-stage-private.yml", "tts-free-policy.yml"}
+          bad = []
+          for wf in sorted(pathlib.Path(".github/workflows").glob("*.y*ml")):
+              if wf.name in ALLOW:
+                  continue
+              text = wf.read_text(encoding="utf-8")
+              if re.search(r"pip install[^\n]*\bedge[-_]tts\b", text) or "import edge_tts" in text:
+                  bad.append(str(wf))
+          for mod in ("scripts/channel_long_video.py", "scripts/tts_provider_priority.py"):
+              if re.search(r"^\s*import edge_tts|edge_tts\.Communicate", pathlib.Path(mod).read_text(encoding="utf-8"), re.M):
+                  bad.append(mod)
+          health = pathlib.Path(".github/workflows/youtube-health-shopping-daily.yml").read_text(encoding="utf-8")
+          if "options: [private, public]" in health or "PRIV=public" in health:
+              bad.append("youtube-health-shopping-daily.yml offers public upload")
+          if bad:
+              print("Edge TTS / public-upload policy violations:\n" + "\n".join(bad))
+              sys.exit(1)
+          print("OK: no workflow installs edge-tts; shared TTS modules do not use Edge; health uploads private only.")

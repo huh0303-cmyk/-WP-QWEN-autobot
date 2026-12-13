@@ -1,13 +1,14 @@
 name: Daily long videos - Health Clinic USA / Japan + Seoul_Jisoo1 shopping
 
-# One narrated 3-5 minute video per channel per KST day.
-# Health Clinic USA (health_usa) scheduled daily cron publishes PUBLIC; Health_Clinic_Japan remains PRIVATE.
-# Health TTS policy: Fish Audio -> Qwen3-TTS -> Edge TTS; free-only TTS providers.
+# Health Clinic USA / Japan long-form. Chairman rules 2026-12-13 (docs/youtube/CURRENT.md):
+# - every upload PRIVATE; the Chairman makes videos public himself
+# - about every 2-3 days at random (scheduled runs skip other days with a read-only channel check)
+# - TTS: Qwen3-TTS (local CPU server in this job) first, ElevenLabs only with opt-in, NEVER Edge TTS
 # Build runs in environment FISH_AUDIO_API_KEY (for FISH_AUDIO_API_KEY), while upload runs without
 # environment override for health channels (repo-level OAuth) and in youtube-channels for shopping.
 on:
   schedule:
-    - cron: "37 3 * * *"   # 12:37 KST  Health Clinic USA (English, public)
+    - cron: "37 3 * * *"   # 12:37 KST  Health Clinic USA (English, private)
     - cron: "23 5 * * *"   # 14:23 KST  Health_Clinic_Japan (Japanese, private)
   workflow_dispatch:
     inputs:
@@ -31,7 +32,7 @@ on:
         required: true
         default: private
         type: choice
-        options: [private, public]
+        options: [private]
       preflight_only:
         description: Only verify the exact channel / write access (no script, no render, no upload)
         required: true
@@ -53,7 +54,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     environment: FISH_AUDIO_API_KEY
     outputs:
       channel: ${{ steps.pick.outputs.channel }}
@@ -122,9 +123,17 @@ jobs:
             SHOULD_UPLOAD=true
             PREFLIGHT=false
             FORCE=false
+            # 2-3 day random cadence: produce on ~40% of days (stable per date+channel), else only a read-only check
+            KST_DATE=$(TZ=Asia/Seoul date +%F)
+            ROLL=$(( 0x$(printf '%s' "$KST_DATE-$CH" | sha256sum | cut -c1-6) % 5 ))
+            if [ "$ROLL" -ge 2 ]; then
+              echo "Cadence skip for $CH on $KST_DATE (roll=$ROLL): no video today."
+              SHOULD_UPLOAD=false
+              PREFLIGHT=true
+            fi
           else
             CH="$INPUT_CHANNEL"
-            PRIV="${INPUT_PRIVACY:-private}"
+            PRIV=private
             SHOULD_UPLOAD="${INPUT_UPLOAD:-false}"
             PREFLIGHT="${INPUT_PREFLIGHT:-false}"
             FORCE="${INPUT_FORCE:-false}"
@@ -147,17 +156,37 @@ jobs:
           if [ ! -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ]; then
             sudo apt-get install -y -qq fonts-noto-cjk
           fi
-          python -m pip install --disable-pip-version-check requests pillow edge-tts
+          python -m pip install --disable-pip-version-check requests pillow
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile numpy
+      - name: Cache Qwen3-TTS model and pip downloads
+        if: ${{ steps.pick.outputs.preflight_only != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: health-longform-qwen3tts-v1
+      - name: Start local Qwen3-TTS server (free, CPU)
+        if: ${{ steps.pick.outputs.preflight_only != 'true' }}
+        run: |
+          nohup python -u scripts/tts/qwen3_local_server.py --port 8765 > qwen3_server.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl -fs http://127.0.0.1:8765/health >/dev/null; then echo "Qwen3-TTS ready"; exit 0; fi
+            sleep 5
+          done
+          tail -n 40 qwen3_server.log; echo "::error::Qwen3-TTS server did not start"; exit 1
       - name: Report health TTS fallback readiness
         if: ${{ startsWith(steps.pick.outputs.channel, 'health_') && steps.pick.outputs.preflight_only != 'true' }}
         run: |
-          if [ -z "${FISH_AUDIO_API_KEY:-}" ]; then echo "::warning title=Fish Audio key missing::Fish Audio unavailable; Qwen3-TTS/Edge TTS fallback will be used."; else echo "Fish Audio key is available to the build job."; fi
-          if [ -z "${QWEN3_TTS_URL:-}" ]; then echo "QWEN3_TTS_URL unset; fallback after Fish Audio goes to Edge TTS."; fi
+          echo "TTS order: Qwen3-TTS local server -> ElevenLabs only if ALLOW_ELEVENLABS=1. Edge TTS is banned."
           echo "Credential values are never printed."
       - name: Write script, narrate, render bundle
         if: ${{ steps.pick.outputs.preflight_only != 'true' }}
         env:
           INPUT_TOPIC: ${{ inputs.topic }}
+          QWEN3_TTS_URL: http://127.0.0.1:8765/
+          QWEN3_TTS_TIMEOUT: "900"
         run: |
           ARGS=(--channel "${{ steps.pick.outputs.channel }}" --outdir "${{ steps.pick.outputs.bundle_dir }}" --privacy "${{ steps.pick.outputs.privacy }}")
           [ -n "${INPUT_TOPIC:-}" ] && ARGS+=(--topic "$INPUT_TOPIC")
