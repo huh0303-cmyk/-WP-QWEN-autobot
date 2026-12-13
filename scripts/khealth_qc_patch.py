@@ -172,7 +172,19 @@ def main() -> int:
                 leftovers.append(f"meta:{key}")
             else:
                 meta_updates[key] = nv
+        meta_updates.update(patch.get("meta_set") or {})
         row["meta_updates"] = meta_updates
+        drop = patch.get("drop_tags_matching") or []
+        new_tags = None
+        if drop and post.get("tags"):
+            names = {}
+            for tid in post["tags"]:
+                tr = _get(s, f"{site}/wp-json/wp/v2/tags/{tid}")
+                names[tid] = tr.json().get("name", "") if tr.status_code == 200 else ""
+            new_tags = [t for t in post["tags"] if not any(d in names[t] for d in drop)]
+            row["tags_dropped"] = [names[t] for t in post["tags"] if t not in new_tags]
+            if new_tags == post["tags"]:
+                new_tags = None
         row["leftovers"] = leftovers
         if missing or leftovers:
             row["error"] = "pair not found or leftovers; not written"
@@ -184,6 +196,8 @@ def main() -> int:
         body = {"title": title, "content": content}
         if meta_updates:
             body["meta"] = meta_updates
+        if new_tags is not None:
+            body["tags"] = new_tags
         if excerpt != ((post.get("excerpt") or {}).get("raw", "") or ""):
             body["excerpt"] = excerpt
         if patch.get("slug"):
@@ -197,6 +211,9 @@ def main() -> int:
         ok = (back.get("status") == "publish" and back["title"]["raw"] == title
               and not any(w in back["content"]["raw"] or w in back["title"]["raw"] for w in must_absent))
         row["link"] = back.get("link")
+        if patch.get("media_alt") and back.get("featured_media"):
+            mr = _post(s, f"{site}/wp-json/wp/v2/media/{back['featured_media']}", {"alt_text": title})
+            row["media_alt"] = mr.status_code
         live = _get(requests, back.get("link") or "")
         row["live_http"] = live.status_code
         row["result"] = "fixed" if ok and live.status_code == 200 else "check"
