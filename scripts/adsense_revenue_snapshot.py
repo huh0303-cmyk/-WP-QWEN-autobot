@@ -50,6 +50,35 @@ def parse_daily_report(payload: dict) -> dict[str, dict[str, float]]:
     return dict(sorted(days.items()))
 
 
+TRAFFIC_METRICS = ("PAGE_VIEWS", "AD_REQUESTS", "IMPRESSIONS", "CLICKS")
+
+
+def parse_traffic_report(payload: dict) -> dict[str, dict[str, dict[str, int]]]:
+    """Rows of DATE x DOMAIN x TRAFFIC_METRICS -> {date: {domain: {metric: n}}}."""
+    out: dict[str, dict[str, dict[str, int]]] = {}
+    for row in payload.get("rows") or []:
+        cells = row.get("cells") or []
+        if len(cells) < 2 + len(TRAFFIC_METRICS):
+            continue
+        day = str(cells[0].get("value") or "").strip()
+        domain = str(cells[1].get("value") or "").strip().lower().removeprefix("www.") or "(unknown)"
+        values = {}
+        for i, name in enumerate(TRAFFIC_METRICS):
+            try:
+                values[name.lower()] = int(float(cells[2 + i].get("value") or 0))
+            except (TypeError, ValueError):
+                values[name.lower()] = None
+        if len(day) == 10:
+            out.setdefault(day, {})[domain] = values
+    return dict(sorted(out.items()))
+
+
+def fetch_list(url: str, headers: dict, key: str) -> list:
+    response = requests.get(url, headers=headers, timeout=30)
+    response.raise_for_status()
+    return response.json().get(key) or []
+
+
 def fetch_daily(account: str, headers: dict) -> dict:
     """Read-only: daily estimated earnings for the last DAILY_DAYS days (same OAuth, no new scope)."""
     today = datetime.now(KST).date()
@@ -70,13 +99,40 @@ def fetch_daily(account: str, headers: dict) -> dict:
         timeout=60,
     )
     response.raise_for_status()
+    earnings = parse_daily_report(response.json())
+    extra: dict = {}
+    # Diagnostics (read-only): page views and ad requests per day show whether ads load at all.
+    try:
+        traffic = requests.get(
+            f"https://adsense.googleapis.com/v2/{account}/reports:generate",
+            headers=headers,
+            params=[("dimensions", "DATE"), ("dimensions", "OWNED_SITE_DOMAIN_NAME")]
+            + [("metrics", m) for m in TRAFFIC_METRICS]
+            + [
+                ("dateRange", "CUSTOM"),
+                ("startDate.year", start.year), ("startDate.month", start.month), ("startDate.day", start.day),
+                ("endDate.year", today.year), ("endDate.month", today.month), ("endDate.day", today.day),
+                ("reportingTimeZone", "GOOGLE_TIME_ZONE"),
+            ],
+            timeout=60,
+        )
+        traffic.raise_for_status()
+        extra["traffic"] = parse_traffic_report(traffic.json())
+    except requests.RequestException as exc:
+        extra["traffic_error"] = f"{type(exc).__name__} http_status={getattr(getattr(exc, 'response', None), 'status_code', None)}"
+    for key, path in (("alerts", "alerts"), ("policy_issues", "policyIssues")):
+        try:
+            extra[key] = fetch_list(f"https://adsense.googleapis.com/v2/{account}/{path}", headers, path)
+        except requests.RequestException as exc:
+            extra[f"{key}_error"] = f"{type(exc).__name__} http_status={getattr(getattr(exc, 'response', None), 'status_code', None)}"
     return {
+        **extra,
         "checked_at_kst": datetime.now(KST).isoformat(),
         "currency": "USD",
         "start_date": start.isoformat(),
         "end_date": today.isoformat(),
         "note": "Days with no row had no recorded earnings. Today's value is still moving.",
-        "days": parse_daily_report(response.json()),
+        "days": earnings,
     }
 
 
