@@ -96,6 +96,21 @@ add_action('rest_api_init', function () {
 """
 
 
+DELAY_OFF_NAME = "k365: 테마의 중복 애드센스 3초 지연 로더 끄기"
+DELAY_OFF_PHP = "add_action('init', function () { remove_action('wp_footer', 'delay_ads_loading'); }, 20);"
+
+
+def ensure_delay_off():
+    """The theme's functions.php adds a second, delayed AdSense loader. Switch it off with a snippet (reversible)."""
+    for s in snippets():
+        if s.get("name") == DELAY_OFF_NAME:
+            print("delay-off snippet already exists:", s.get("id"), "active:", s.get("active"))
+            return
+    r = api("POST", "code-snippets/v1/snippets", json={"name": DELAY_OFF_NAME, "code": DELAY_OFF_PHP, "scope": "global", "active": True})
+    print("delay-off snippet create:", r.status_code, r.json().get("id") if r.ok else r.text[:200])
+    r.raise_for_status()
+
+
 def with_helper(fn):
     """Install a temporary admin-only REST helper via Code Snippets, run fn, then delete the helper."""
     r = api("POST", "code-snippets/v1/snippets", json={"name": HELPER_NAME, "code": HELPER_PHP.strip(), "scope": "global", "active": True})
@@ -105,8 +120,10 @@ def with_helper(fn):
     try:
         return fn()
     finally:
-        d = api("DELETE", f"code-snippets/v1/snippets/{hid}")
-        print("helper delete:", d.status_code)
+        for s in snippets():
+            if s.get("name") == HELPER_NAME:
+                d = api("DELETE", f"code-snippets/v1/snippets/{s.get('id')}", params={"force": "true"})
+                print("helper delete:", s.get("id"), d.status_code)
 
 
 def main():
@@ -203,14 +220,20 @@ def main():
         for k in ("ihaf_insert_body", "ihaf_insert_footer"):
             if (data["options"].get(k) or "").strip() and (data["options"].get(k) or "").strip() == head.strip():
                 opts[k] = ""
+        if any("3초 지연" in (f.get("excerpt") or "") for f in data.get("files") or []):
+            ensure_delay_off()
         print("\nchanges:", list(opts), list(posts))
         if not opts and not posts:
+            r = api("POST", "k365/v1/adsense-dedupe", json={})  # purge page cache
+            print("cache purge:", r.status_code)
             return
         r = api("POST", "k365/v1/adsense-dedupe", json={"options": opts, "posts": posts})
         print("apply:", r.status_code, r.json().get("changed") if r.ok else r.text[:300])
         r.raise_for_status()
 
     with_helper(probe_and_maybe_apply)
+    import time
+    time.sleep(5)
     print("live adsbygoogle.js count after:", live_count())
 
 
