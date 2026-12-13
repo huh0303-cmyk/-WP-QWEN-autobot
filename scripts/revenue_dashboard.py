@@ -27,6 +27,7 @@ OUT = ROOT / "docs" / "revenue_dashboard.json"
 YPP_SUBS = 1000          # YouTube Partner Program (plus 4,000 watch hours or 10M Shorts views)
 TIKTOK_REWARDS_FOLLOWERS = 10000  # TikTok Creator Rewards (plus 100k views in 30 days)
 APPROVED_ADSENSE_ROOT = "k-health365.com"
+LOW_RPM_USD = 0.5  # below $0.50 per 1,000 visitors the ads are almost surely not showing or not earning
 
 
 def load(rel: str) -> dict:
@@ -251,7 +252,13 @@ def focus_actions(s: list, a: list) -> list[str]:
     for item in sorted(s, key=lambda i: i["platform"] != "WordPress"):
         vis = (item.get("visitors") or {}).get("yesterday")
         seen = f"어제 방문자 {vis:,}명인데 " if isinstance(vis, int) else ""
-        if item["platform"] == "WordPress" and item.get("last7") == 0:
+        avg7 = (item.get("visitors") or {}).get("avg7")
+        week_visits = avg7 * 7 if isinstance(avg7, (int, float)) else None
+        low_rpm = (item.get("last7") is not None and week_visits and week_visits >= 700
+                   and item["last7"] < week_visits / 1000 * LOW_RPM_USD)
+        if item["platform"] == "WordPress" and low_rpm:
+            actions.append(f"{item['name']}: 최근 7일 방문자 약 {week_visits:,}명인데 애드센스 ${item['last7']:.2f} — 광고 노출·자동광고 점검")
+        elif item["platform"] == "WordPress" and item.get("last7") == 0:
             actions.append(f"{item['name']}: {seen}최근 7일 애드센스 수익 $0 — 광고 노출·자동광고 점검")
         elif item["platform"] == "WordPress" and item.get("latest_day") is None:
             actions.append(f"{item['name']}: {seen}애드센스 누적이 ${item.get('cumulative')}에서 멈춤 — 광고 노출 점검")

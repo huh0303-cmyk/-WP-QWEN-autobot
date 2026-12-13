@@ -32,3 +32,9 @@ def test_build_groups_every_item_once():
     assert len(keys) == len(set(keys))
     assert payload["counts"] == {g: len(payload[g]) for g in ("S", "A", "B")}
     assert len(payload["focus_today"]) <= 3
+
+
+def test_focus_flags_site_with_visitors_but_almost_no_adsense():
+    s = [{"platform": "WordPress", "name": "k-health365.com", "last7": 0.01, "visitors": {"avg7": 900, "yesterday": 913}}]
+    actions = rd.focus_actions(s, [])
+    assert actions and "애드센스" in actions[0] and "6,300" in actions[0]
