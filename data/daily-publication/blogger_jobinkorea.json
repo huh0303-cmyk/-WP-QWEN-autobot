@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-14-blogger_jobinkorea-2ad191f2", "claimed_at": "2026-12-14T07:48:28.883448+09:00", "run_id": 49174734657, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://jobinkorea365.blogspot.com/2026/12/foreign-staff-overtime-tracking-and.html", "published_at": "2026-12-13T14:49:43.239-08:00"}
