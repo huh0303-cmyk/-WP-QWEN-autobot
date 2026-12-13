@@ -18,7 +18,7 @@ def main():
         mime = item.get("mime", "image")
         params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": "6", "gsrlimit": str(item.get("n", 4)*3),
                   "gsrsearch": item["q"] + (" filemime:audio" if mime == "audio" else " filetype:bitmap"),
-                  "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "2400"}
+                  "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1920"}
         raw = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params))
         if not raw: continue
         pages = sorted(json.loads(raw).get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
