@@ -1,0 +1,23 @@
+{
+  "run_id": "49094901511",
+  "operation": "preview",
+  "publication_attempted": false,
+  "prepared": 0,
+  "missing": [
+    "instagram:chinese_sos1",
+    "threads:seoul_journal1"
+  ],
+  "http_401": [
+    "instagram:english_sos1",
+    "instagram:japanese_sos1",
+    "instagram:korean_sos1",
+    "instagram:seoul_jisoo1",
+    "instagram:seoul_journal1",
+    "threads:english_sos1",
+    "threads:japanese_sos1",
+    "threads:chinese_sos1",
+    "threads:korean_sos1",
+    "threads:seoul_jisoo1"
+  ],
+  "old_preflight_dispatch_error": "422 disabled_manually; preserved"
+}
