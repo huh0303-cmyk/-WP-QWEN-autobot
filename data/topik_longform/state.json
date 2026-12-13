@@ -1,7 +1,48 @@
 {
-  "schema": 1,
-  "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
-  "next_lesson": {"12": 31, "34": 31, "56": 31},
-  "used_words": {"12": [], "34": [], "56": []},
-  "receipts": []
+ "schema": 1,
+ "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
+ "next_lesson": {
+  "12": 32,
+  "34": 31,
+  "56": 31
+ },
+ "used_words": {
+  "12": [
+   "식당",
+   "메뉴",
+   "물",
+   "고기",
+   "김치",
+   "숟가락",
+   "젓가락",
+   "컵",
+   "주문하다",
+   "매다",
+   "달다",
+   "짜다",
+   "차다",
+   "뜨겁다",
+   "계산하다",
+   "돈"
+  ],
+  "34": [],
+  "56": []
+ },
+ "receipts": [
+  {
+   "id": "topik12_vocab_031",
+   "series": "12",
+   "lesson": 31,
+   "title": "[TOPIK1급-2급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn sơ cấp bài 31",
+   "theme": "식당에서 주문하기",
+   "video_id": "Myg2ubRLskY",
+   "privacy": "private",
+   "uploaded_at_kst": "2026-12-13T12:16:08.797263+09:00",
+   "studio_url": "https://studio.youtube.com/video/Myg2ubRLskY/edit",
+   "thumbnail": "set",
+   "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_vi": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff"
+  }
+ ]
 }

@@ -1,0 +1,312 @@
+{
+ "id": "topik12_vocab_031",
+ "series_key": "12",
+ "lesson": 31,
+ "channel": "서울국제대학-TOPIK센터",
+ "series": "[TOPIK 1급-2급] 어휘",
+ "episode_label": "어휘 31강 · Lesson 31",
+ "thumb_label": "[TOPIK 1급-2급] 어휘 31강",
+ "title_ko": "식당에서 주문하기",
+ "title_en": "Ordering food at a restaurant",
+ "title_vi": "Từ vựng tiếng Hàn sơ cấp bài 31",
+ "theme_vi": "Gọi món tại nhà hàng",
+ "youtube_title": "[TOPIK1급-2급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn sơ cấp bài 31",
+ "quiz_label": "TOPIK I 듣기 유형",
+ "next_title": "다음 시간: 어휘 32강 · 카페에서 음료 주문하기",
+ "voices": {
+  "teacher": "sohee",
+  "staff": "sohee",
+  "guest": "ryan"
+ },
+ "intro": {
+  "voice": "teacher",
+  "text": "안녕하세요. 서울국제대학 토픽센터입니다. 토픽 일급 이급 어휘 삼십일 강. 오늘의 주제는 식당에서 주문하기입니다."
+ },
+ "words": [
+  {
+   "ko": "식당",
+   "rom": "sik-dang",
+   "en": "restaurant",
+   "vi": "nhà hàng",
+   "example": "여기는 식당입니다.",
+   "highlight": "식당",
+   "example_en": "This is a restaurant.",
+   "example_vi": "Đây là nhà hàng."
+  },
+  {
+   "ko": "메뉴",
+   "rom": "me-nyu",
+   "en": "menu",
+   "vi": "thực đơn",
+   "example": "메뉴를 주세요.",
+   "highlight": "메뉴",
+   "example_en": "Please give me the menu.",
+   "example_vi": "Cho tôi xin thực đơn."
+  },
+  {
+   "ko": "물",
+   "rom": "mul",
+   "en": "water",
+   "vi": "nước",
+   "example": "물을 마셔요.",
+   "highlight": "물",
+   "example_en": "I drink water.",
+   "example_vi": "Tôi uống nước."
+  },
+  {
+   "ko": "고기",
+   "rom": "go-gi",
+   "en": "meat",
+   "vi": "thịt",
+   "example": "고기를 구워요.",
+   "highlight": "고기",
+   "example_en": "I grill meat.",
+   "example_vi": "Tôi nướng thịt."
+  },
+  {
+   "ko": "김치",
+   "rom": "gim-chi",
+   "en": "kimchi",
+   "vi": "kim chi",
+   "example": "김치가 맛있어요.",
+   "highlight": "김치",
+   "example_en": "Kimchi is delicious.",
+   "example_vi": "Kim chi rất ngon."
+  },
+  {
+   "ko": "숟가락",
+   "rom": "sut-ga-rak",
+   "en": "spoon",
+   "vi": "thìa",
+   "example": "숟가락을 놓아요.",
+   "highlight": "숟가락",
+   "example_en": "I place the spoon.",
+   "example_vi": "Tôi đặt thìa xuống."
+  },
+  {
+   "ko": "젓가락",
+   "rom": "jeot-ga-rak",
+   "en": "chopsticks",
+   "vi": "đũa",
+   "example": "젓가락을 써요.",
+   "highlight": "젓가락",
+   "example_en": "I use chopsticks.",
+   "example_vi": "Tôi dùng đũa."
+  },
+  {
+   "ko": "컵",
+   "rom": "keop",
+   "en": "cup",
+   "vi": "cốc",
+   "example": "컵에 물을 따라요.",
+   "highlight": "컵",
+   "example_en": "I pour water into a cup.",
+   "example_vi": "Tôi rót nước vào cốc."
+  },
+  {
+   "ko": "주문하다",
+   "rom": "ju-mun-ha-da",
+   "en": "to order",
+   "vi": "gọi món",
+   "example": "음식을 주문해요.",
+   "highlight": "주문해요",
+   "example_en": "I order food.",
+   "example_vi": "Tôi gọi món ăn."
+  },
+  {
+   "ko": "매다",
+   "rom": "mae-da",
+   "en": "spicy",
+   "vi": "cay",
+   "example": "음식이 매워요.",
+   "highlight": "매워요",
+   "example_en": "The food is spicy.",
+   "example_vi": "Món ăn cay."
+  },
+  {
+   "ko": "달다",
+   "rom": "dal-da",
+   "en": "sweet",
+   "vi": "ngọt",
+   "example": "사탕이 달아요.",
+   "highlight": "달아요",
+   "example_en": "The candy is sweet.",
+   "example_vi": "Kẹo ngọt."
+  },
+  {
+   "ko": "짜다",
+   "rom": "jja-da",
+   "en": "salty",
+   "vi": "mặn",
+   "example": "국이 짜요.",
+   "highlight": "짜요",
+   "example_en": "The soup is salty.",
+   "example_vi": "Canh mặn."
+  },
+  {
+   "ko": "차다",
+   "rom": "cha-da",
+   "en": "cold",
+   "vi": "lạnh",
+   "example": "물이 차가워요.",
+   "highlight": "차가워요",
+   "example_en": "The water is cold.",
+   "example_vi": "Nước lạnh."
+  },
+  {
+   "ko": "뜨겁다",
+   "rom": "뜨겁다",
+   "en": "hot",
+   "vi": "nóng",
+   "example": "국이 뜨거워요.",
+   "highlight": "뜨거워요",
+   "example_en": "The soup is hot.",
+   "example_vi": "Canh nóng."
+  },
+  {
+   "ko": "계산하다",
+   "rom": "gye-san-ha-da",
+   "en": "to pay",
+   "vi": "thanh toán",
+   "example": "카드로 계산해요.",
+   "highlight": "계산해요",
+   "example_en": "I pay by card.",
+   "example_vi": "Tôi thanh toán bằng thẻ."
+  },
+  {
+   "ko": "돈",
+   "rom": "don",
+   "en": "money",
+   "vi": "tiền",
+   "example": "돈을 내요.",
+   "highlight": "돈",
+   "example_en": "I pay money.",
+   "example_vi": "Tôi đưa tiền."
+  }
+ ],
+ "dialogue": {
+  "title": "식당에서",
+  "title_en": "At the restaurant",
+  "lines": [
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "어서 오세요. 무엇을 드릴까요?",
+    "en": "Welcome. What would you like?",
+    "vi": "Xin chào quý khách. Quý khách dùng gì ạ?"
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "김치찌개 하나 주세요.",
+    "en": "One kimchi stew, please.",
+    "vi": "Cho tôi một canh kim chi nhé."
+   },
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "네, 잠시만 기다리세요.",
+    "en": "Yes, please wait a moment.",
+    "vi": "Vâng, xin vui lòng đợi một lát."
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "여기 물 좀 주세요.",
+    "en": "Some water here, please.",
+    "vi": "Cho tôi xin ít nước ở đây."
+   },
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "물과 컵 여기 있습니다.",
+    "en": "Here is the water and cup.",
+    "vi": "Nước và cốc ở đây ạ."
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "감사합니다. 계산은 어디예요?",
+    "en": "Thank you. Where do I pay?",
+    "vi": "Cảm ơn bạn. Tính tiền ở đâu vậy?"
+   }
+  ]
+ },
+ "sentence_drill": true,
+ "review": true,
+ "quiz": [
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "무엇을 드릴까요?",
+   "prompt_voice": "staff",
+   "options": [
+    "네, 물 주세요.",
+    "아니요, 안 가요.",
+    "좋아요, 가세요.",
+    "아니요, 책이에요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 네, 물 주세요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "김치찌개가 어때요?",
+   "prompt_voice": "staff",
+   "options": [
+    "아주 맛있어요.",
+    "저는 학생이에요.",
+    "여기는 학교예요.",
+    "책을 읽어요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 아주 맛있어요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "계산은 어떻게 할까요?",
+   "prompt_voice": "staff",
+   "options": [
+    "카드로 계산해요.",
+    "밥을 먹어요.",
+    "한국어를 배워요.",
+    "친구를 만나요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 카드로 계산해요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "물이 차가워요?",
+   "prompt_voice": "staff",
+   "options": [
+    "아니요, 뜨거워요.",
+    "아니요, 책이에요.",
+    "아니요, 학생이에요.",
+    "아니요, 집이에요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 아니요, 뜨거워요."
+  }
+ ],
+ "outro": {
+  "voice": "teacher",
+  "text": "오늘 배운 단어, 꼭 소리 내어 따라 해 보세요. 다음 시간에 또 만나요."
+ },
+ "written_at_kst": "2026-12-13T11:31:50.283821+09:00"
+}
