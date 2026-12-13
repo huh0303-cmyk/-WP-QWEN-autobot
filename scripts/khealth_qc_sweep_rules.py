@@ -13,10 +13,11 @@ from __future__ import annotations
 import re
 
 PERSONA = re.compile(
-    r"\d+\s?년(?:차|째|간|여\s?년간|동안)?\s?(?:동안\s)?(?:임상\s?)?(?:경력|경험)"
+    r"\d+\s?(?:여\s?)?년(?:차|째|간|동안)?(?:의)?\s?(?:동안\s)?(?:임상\s?)?(?:경력|경험)|\d+\s?년간 수많은 환자"
+    r"|최고 권위의|의학 저널리스트|[가-힣]{2,3} 기자입니다"
     r"|임상\s?(?:경력\s?)?\d+\s?년|\d+\s?년(?:째|동안)\s?환자|수십\s?년간의 임상"
     r"|의학\s?박사|한의학 박사|의학 전문가이자|임상 전문의로서|임상 전문의의"
-    r"|SEO|콘텐츠\s?(?:라이터|마스터|전문가|작성 경험)|프로라이터|공인 전문위원"
+    r"|SEO(?![A-Za-z])|콘텐츠\s?(?:라이터|마스터|전문가|작성 경험)|프로라이터|공인 전문위원"
     r"|전문의\s?[가-힣]{2,3}입니다|내과 전문의입니다|본 전문의|김○○|K-Doctor|닥터 K"
     r"|E-E-A-T|운영자님|블로그 운영자|전문 블로거|건강/의료 전문 작가|여러분의 건강 길잡이"
     r"|C-Rank|RPM|CTR|무효 클릭|애드센스|고단가|광고 주변|내부 링크 전략|체류 시간 극대화|상위 노출"
@@ -31,6 +32,8 @@ CLAUSE = re.compile(
 )
 FIRST_PERSON = re.compile(r"저는|제가|저의|우리는|환자분들|환자들을|진료하며|진료할 때|수많은 환자")
 PHRASES = [
+    ("사랑하는 환자 여러분, ", ""),
+    ("안녕하세요, 환자 여러분.", "안녕하세요."),
     ("전문적인 심층 분석 및 C-Rank 회복을 위한 혈당 관리 전략", "인슐린 저항성 이해와 혈당 관리 전략"),
     ("C-Rank 회복을 위한 전문 식단 가이드", "혈당 관리 식단 가이드"),
     ("실전 최적화 팁 및 내부 링크를 통한 체류 시간 극대화", "생활 속 혈당 관리 실천법"),
@@ -59,7 +62,8 @@ BLOCK_LEAK = re.compile(
     r"|상위 노출|블로그 복귀|블로그 공백기|블로그를 (?:다시|장기간)|SEO 최적화|검색설명:"
     r"|\[고혈압 관리 비법\]|\[효과적인 비만 탈출 가이드\]|알고리즘 메커니즘|알고리즘의 신뢰"
 )
-BLOCK = re.compile(r"<(p|li|h[2-6]|blockquote)(\s[^>]*)?>(.*?)</\1>", re.S)
+BLOCK = re.compile(r"<(p|li|h[2-6]|blockquote|td)(\s[^>]*)?>((?:(?!<(?:p|li|h[2-6]|ul|ol|div|table|blockquote|section|figure|td|tr)[\s>/]).)*?)</\1>", re.S)
+SENT_HTML = re.compile(r"(?:<[^>]*>|[^<.?!。])+(?:[.?!。]+[\"'”’)]*\s*|$)|[.?!。]+\s*")
 SENT = re.compile(r"[^.?!。]*[.?!。]+[\"'”’)]*\s*|[^.?!。]+$")
 
 
@@ -82,17 +86,34 @@ def clean_text(text: str) -> str:
     return "".join(clean_sentence(s) for s in SENT.findall(text))
 
 
+def _plain(fragment: str) -> str:
+    return re.sub(r"<[^>]+>", "", fragment)
+
+
+def clean_block_inner(inner: str) -> str:
+    """Sentence-level cleanup inside one paragraph/list item, inline tags kept."""
+    out = []
+    for sent in SENT_HTML.findall(inner):
+        plain = _plain(sent)
+        if not PERSONA.search(plain):
+            out.append(sent)
+            continue
+        m = CLAUSE.match(sent)
+        if m and PERSONA.search(_plain(m.group("clause"))) and "<" not in m.group("clause"):
+            rest = m.group("rest")
+            rp = _plain(rest)
+            if not PERSONA.search(rp) and not FIRST_PERSON.search(rp) and len(rp.strip()) >= 15:
+                lead = m.group("lead")
+                out.append((lead + rest) if lead.strip() else rest)
+                continue
+        trail = re.search(r"\s*$", sent).group(0)
+        out.append(trail if out else "")
+    return re.sub(r" {2,}", " ", "".join(out)).strip() if out else ""
+
+
 def sweep_html(html: str, title_map: dict[str, str]) -> tuple[str, list[tuple[str, str]]]:
-    """Clean raw post HTML. Returns (new_html, [(old_sentence_text, new_text)])."""
+    """Clean raw post HTML. Returns (new_html, [(old_text, new_text)])."""
     changes: list[tuple[str, str]] = []
-
-    def _drop_leak(m):
-        text = re.sub(r"<[^>]+>", "", m.group(3))
-        if "<a " in m.group(3) or not BLOCK_LEAK.search(text):
-            return m.group(0)
-        changes.append((text.strip()[:300], "[문단 삭제]"))
-        return ""
-
     for old, new in title_map.items():
         if old in html:
             html = html.replace(old, new)
@@ -101,29 +122,20 @@ def sweep_html(html: str, title_map: dict[str, str]) -> tuple[str, list[tuple[st
         if old in html:
             html = html.replace(old, rep)
             changes.append((old, rep))
-    html = BLOCK.sub(_drop_leak, html)
-    parts = re.split(r"(<[^>]+>)", html)
-    out, in_a, in_skip = [], 0, 0
-    for part in parts:
-        if part.startswith("<"):
-            low = part[:10].lower()
-            if re.match(r"<a[\s>]", low):
-                in_a += 1
-            elif low.startswith("</a"):
-                in_a = max(0, in_a - 1)
-            elif re.match(r"<(script|style)[\s>]", low):
-                in_skip += 1
-            elif re.match(r"</(script|style)", low):
-                in_skip = max(0, in_skip - 1)
-            out.append(part)
-            continue
-        new = part
-        if not in_a and not in_skip and PERSONA.search(new):
-            new = clean_text(new)
-        if new != part:
-            changes.append((part.strip()[:300], new.strip()[:300]))
-        out.append(new)
-    result = "".join(out)
-    # Paragraphs/list items/headings emptied by the cleanup.
-    result = re.sub(r"<(p|li|h[2-4])(\s[^>]*)?>\s*</\1>", "", result)
-    return result, changes
+
+    def _block(m):
+        inner = m.group(3)
+        text = _plain(inner)
+        if BLOCK_LEAK.search(text) and "<a " not in inner:
+            changes.append((text.strip()[:300], "[문단 삭제]"))
+            return ""
+        if not PERSONA.search(text):
+            return m.group(0)
+        new_inner = clean_block_inner(inner)
+        changes.append((text.strip()[:300], _plain(new_inner).strip()[:300] or "[문단 삭제]"))
+        if not _plain(new_inner).strip():
+            return ""
+        return m.group(0).replace(inner, new_inner, 1)
+
+    html = BLOCK.sub(_block, html)
+    return html, changes
