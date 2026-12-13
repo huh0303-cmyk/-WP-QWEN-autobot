@@ -8,11 +8,13 @@ from automation_hub.youtube_calendar import KST, TAB, READY, channel_key
 HEADERS = ['schedule_id','planned_at_kst','platform','channel_site','destination_url',
            'language','golden_keyword_candidate','planned_title_direction','content_format',
            'source_asset_plan','dependency','quality_gate','current_status','review_or_output_url','notes']
-TOPICS = {'globalmusic':'Owner-approved multilingual acoustic love songs',
-          'healing':'Natural rain and forest ambience using approved owner audio',
-          'starbucks':'Owner-approved warm cafe jazz playlist',
-          'mbb':'Owner-approved classical music for a calm listening session',
-          'kpop':'Owner-approved Korean pop discovery playlist'}
+# These strings become the public video title/description topic, so they must
+# read naturally to viewers (no internal words such as "owner-approved").
+TOPICS = {'globalmusic':'Multilingual acoustic love songs',
+          'healing':'Natural rain and forest ambience',
+          'starbucks':'Warm cafe jazz playlist',
+          'mbb':'Calm classical music for a quiet evening',
+          'kpop':'Korean pop discovery playlist'}
 
 
 def planned_rows(existing, today, channels):

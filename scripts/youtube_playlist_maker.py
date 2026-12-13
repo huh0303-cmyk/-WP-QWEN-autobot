@@ -111,12 +111,35 @@ REQUEST_HEADERS = {
 }
 
 
+# Content ID claims (WMG, Sony, UMG, Naxos, Pantheon Classics ...) hit 23 of 27
+# CAFE_CLASSIC1 uploads (Studio check 2026-12-13): random archive.org uploads that
+# *call themselves* public domain are usually commercial recordings (the
+# composition is public domain, the performance is not). Only recordings
+# released by their own performers/producers as CC0 or Public Domain Mark are
+# allowed now. If these do not fill the runtime, fail closed: no upload.
+MBB_TRUSTED_IDENTIFIER_PREFIXES = (
+    "musopen",                       # Musopen's own CC0 / PD recordings
+    "opengoldbergvariations",        # Kimiko Ishizaka, CC0
+    "the_open_goldberg_variations",  # same release, CC0
+    "j.s.-bach-open-goldberg",       # same release, CC0
+)
+MBB_TRUSTED_LICENSE_MARKERS = ("publicdomain/zero", "publicdomain/mark")
+
+
+def mbb_source_is_trusted(doc):
+    identifier = str(doc.get("identifier") or "").lower()
+    license_url = str(doc.get("licenseurl") or "").lower()
+    return (identifier.startswith(MBB_TRUSTED_IDENTIFIER_PREFIXES)
+            and any(marker in license_url for marker in MBB_TRUSTED_LICENSE_MARKERS))
+
+
 def _search_pd_classical(query, count):
+    trusted = " OR ".join(f"identifier:({prefix}*)" for prefix in MBB_TRUSTED_IDENTIFIER_PREFIXES)
     response = requests.get(
         "https://archive.org/advancedsearch.php",
         params={
-            "q": f"title:({query}) AND mediatype:(audio) AND licenseurl:(*publicdomain*)",
-            "fl[]": ["identifier", "title"],
+            "q": f"({query}) AND mediatype:(audio) AND licenseurl:(*publicdomain*) AND ({trusted})",
+            "fl[]": ["identifier", "title", "licenseurl"],
             "rows": count,
             "output": "json",
         },
@@ -124,7 +147,8 @@ def _search_pd_classical(query, count):
         timeout=30,
     )
     response.raise_for_status()
-    return response.json().get("response", {}).get("docs", [])
+    docs = response.json().get("response", {}).get("docs", [])
+    return [doc for doc in docs if mbb_source_is_trusted(doc)]
 
 
 def _pd_mp3_url(identifier):
@@ -139,6 +163,7 @@ def _pd_mp3_url(identifier):
 def fetch_mbb_tracks(workdir, n_target, minimum_seconds):
     tracks, total, seen = [], 0.0, set()
     queries = [f"{composer} {form}" for composer in MBB_COMPOSERS for form in MBB_FORMS]
+    queries += list(MBB_COMPOSERS)
     random.shuffle(queries)
     for query in queries * 3:
         if len(tracks) >= n_target and total >= minimum_seconds:
@@ -180,7 +205,9 @@ def fetch_mbb_tracks(workdir, n_target, minimum_seconds):
             total += duration
             base.log(f"   MBB 실연주 확보 {len(tracks)}/{n_target}: {doc.get('title', identifier)}")
     if total < minimum_seconds:
-        raise RuntimeError(f"Public-domain MBB recordings only totaled {total / 60:.1f} minutes")
+        raise RuntimeError(
+            f"WAITING_CLEAN_MBB_AUDIO: trusted CC0/public-domain recordings only totaled {total / 60:.1f} minutes; "
+            "not uploading claimed commercial recordings")
     return tracks
 
 
