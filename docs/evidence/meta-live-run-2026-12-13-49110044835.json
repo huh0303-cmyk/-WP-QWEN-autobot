@@ -1,0 +1,96 @@
+{
+  "run_id": "49110044835",
+  "report": {
+    "checked_at_kst": "2026-12-13T21:34:01.185634+09:00",
+    "operation": "due",
+    "destinations": [
+      {
+        "slot_id": "2026-12-13:threads:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:threads:korean_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:seoul_journal1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "source-backed reviewed queue item required"
+      },
+      {
+        "slot_id": "2026-12-13:threads:seoul_journal1:1",
+        "status": "MISSING_CREDENTIALS"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "identity mismatch"
+      },
+      {
+        "slot_id": "2026-12-13:threads:chinese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:threads:english_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:threads:japanese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:english_sos1:1",
+        "status": "PUBLISHED",
+        "public_url": "https://www.instagram.com/p/Dg446gqDHCS/"
+      }
+    ],
+    "blocked_or_failed": 8
+  },
+  "verified_public_receipts": [
+    {
+      "status": "PUBLISHED",
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "at_kst": "2026-12-13T21:34:01.185634+09:00",
+      "content_sha256": "b54c5a8d42cb7043a3162d4bc1439a4b286d89fe5f167c86221221d83debaff2",
+      "content_model": "reviewed-lesson-009-2026-12-10",
+      "operation": "due",
+      "account_id": "17841441355349874",
+      "image_path": "demo_assets/meta_12/2026-12-13_instagram_english_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-13_instagram_english_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "What does this mean?",
+          "What does that word mean?",
+          "Does this mean thank you?"
+        ]
+      },
+      "lesson_number": 9,
+      "caption": "📚 오늘의 영어 초급 · 9강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① What does this mean? · wut duz this meen\n왓 더즈 디스 민 | 이것은 무슨 뜻인가요\nWhat is the meaning of this?\n\n② What does that word mean? · wut duz that werd meen\n왓 더즈 댓 워드 민 | 그 단어는 무슨 뜻인가요\nWhat is the meaning of that word?\n\n③ Does this mean thank you? · duz this meen thank yoo\n더즈 디스 민 땡큐 | 이것은 고맙다는 뜻인가요\nIs this a way to say thank you?",
+      "id": "17884702635548936",
+      "public_url": "https://www.instagram.com/p/Dg446gqDHCS/",
+      "published_at_kst": "2026-12-13T21:34:18.206640+09:00"
+    }
+  ],
+  "preserved_earlier_post_ids": [
+    "17933539728431057",
+    "18134159737763082"
+  ],
+  "temporary_automation": {
+    "automation_id": "cdf78e1c-0d78-4825-92fe-a93d42d9f375",
+    "deleteStatus": "deleted",
+    "reason": "Both approved remaining slots are PUBLISHED; second and final check completed"
+  },
+  "daily_sns12_unchanged": true
+}
