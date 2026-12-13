@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-13T18:42:34+09:00",
+ "generated_at_kst": "2026-12-13T18:46:06+09:00",
  "stale_after_days": 3,
  "rules": {
   "S": "지금 돈이 들어오는 곳",
@@ -67,7 +67,7 @@
   }
  },
  "focus_today": [
-  "k-health365.com: 애드센스가 센 실제 페이지뷰는 7일 162회뿐 (사이트 카운터 6,594) — 구글 검색 유입 늘리기가 먼저",
+  "k-health365.com: 애드센스가 센 실제 페이지뷰는 7일 130회뿐 (사이트 카운터 6,594) — 구글 검색 유입 늘리기가 먼저",
   "서울국제대학-TOPIK센터: 매일 쇼츠 + 주 1~2회 롱폼으로 시청 시간 늘리기",
   "@seoultopik: 틱톡 앱 > 크리에이터 도구에서 보상 프로그램 가입 확인"
  ],
@@ -142,7 +142,7 @@
    "cumulative": 7.39,
    "cumulative_label": "올해 누적",
    "source": "AdSense API (매일 07:00 자동)",
-   "read_at": "2026-12-13T14:13:43.963547+09:00",
+   "read_at": "2026-12-13T18:32:16.689213+09:00",
    "auto_ads": true,
    "visitors": {
     "yesterday": 913,
@@ -171,14 +171,14 @@
     "live_url": "https://k-health365.com/wp-json/site-stats/v1/visitors"
    },
    "adsense_traffic": {
-    "last_day": "2026-12-12",
-    "last_day_page_views": 20,
-    "last_day_ad_requests": 79,
-    "last_day_impressions": 3,
+    "last_day": "2026-12-13",
+    "last_day_page_views": 2,
+    "last_day_ad_requests": 8,
+    "last_day_impressions": 1,
     "last_day_clicks": 0,
-    "week_page_views": 162,
-    "week_ad_requests": 763,
-    "week_impressions": 61,
+    "week_page_views": 130,
+    "week_ad_requests": 561,
+    "week_impressions": 44,
     "week_clicks": 0
    },
    "adsense_alerts": [
@@ -336,7 +336,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|jobkorea365.com",
@@ -346,7 +346,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|k-trip365.com",
@@ -356,7 +356,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|k-visa365.com",
@@ -366,7 +366,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|kfinance365.com",
@@ -376,7 +376,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|kieca-korea.org",
@@ -386,7 +386,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreacrypto365.com",
@@ -396,7 +396,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreainvest365.com",
@@ -406,7 +406,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreamedicaltour.com",
@@ -416,7 +416,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreataxnlaw.com",
@@ -426,7 +426,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|krealestate365.com",
@@ -436,7 +436,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|kskin365.com",
@@ -446,7 +446,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|kstudy365.com",
@@ -456,7 +456,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|ktech365.com",
@@ -466,7 +466,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|kworld365.com",
@@ -476,7 +476,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|studyinkorea365.com",
@@ -486,7 +486,7 @@
    "progress": 0.6,
    "gap": "승인만 남음",
    "next_action": "글 품질·색인 유지하며 승인 대기",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "youtube|https://www.youtube.com/channel/uchrudhzlxsjftaqbtddnewa",
@@ -509,7 +509,7 @@
    "name": "jobkoreaglobal.com",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|korea365.org",
@@ -517,7 +517,7 @@
    "name": "korea365.org",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreainsurance365.com",
@@ -525,7 +525,7 @@
    "name": "koreainsurance365.com",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreanews365.com",
@@ -533,7 +533,7 @@
    "name": "koreanews365.com",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|koreawedding365.com",
@@ -541,7 +541,7 @@
    "name": "koreawedding365.com",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "adsense|oliveyoungkorea.com",
@@ -549,7 +549,7 @@
    "name": "oliveyoungkorea.com",
    "status": "애드센스 주의 필요",
    "next_action": "지적 사항 고친 뒤 다시 검토 요청",
-   "read_at": "2026-12-13T14:13:43.963547+09:00"
+   "read_at": "2026-12-13T18:32:16.689213+09:00"
   },
   {
    "key": "youtube|cafe_romantic",
@@ -1273,7 +1273,7 @@
   }
  ],
  "sources": {
-  "adsense_checked_at": "2026-12-13T14:13:43.963547+09:00",
-  "adsense_daily_checked_at": "2026-12-13T14:14:04.679253+09:00"
+  "adsense_checked_at": "2026-12-13T18:32:16.689213+09:00",
+  "adsense_daily_checked_at": "2026-12-13T18:32:37.112967+09:00"
  }
 }
