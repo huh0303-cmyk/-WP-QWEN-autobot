@@ -1,0 +1,374 @@
+{
+  "id": "sample_travel_liquids",
+  "category": "travel",
+  "badge": "여행 꿀템",
+  "title": {
+    "line1": "기내 반입 액체",
+    "line2": "100ml 넘으면 못 가요"
+  },
+  "products_shown": [
+    {
+      "name": "마녀공장 퓨어 클렌징 오일 여행용",
+      "short": "마녀공장 클렌징 오일 여행용"
+    },
+    {
+      "name": "[본사 정품] 스킨1004 스킨 1004 센텔라 앰플여행용 미니어처 증정) #강력한 진정 케어 마다가스카르산 병풀추출물, 예민해진 피부를 진정시키고 피부 본연의 힘을 길러줍니다.",
+      "short": "스킨1004 센텔라 앰플"
+    }
+  ],
+  "scenes": [
+    {
+      "text": "국제선 기내에 화장품 들고 탈 때, 이거 모르면 버려요.",
+      "emphasis": [
+        "버려요"
+      ],
+      "role": "hook",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/whoosh.wav",
+      "visual": [
+        "airport security check bag",
+        "airport security tray luggage"
+      ],
+      "must": [
+        "airport",
+        "security",
+        "luggage"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_32654547.mp4",
+      "clip_key": "pexels_32654547",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "K",
+        "page": "https://www.pexels.com/video/busy-airport-terminal-security-checkpoint-scene-32654547/",
+        "query": "airport security check bag",
+        "w": 3840,
+        "h": 2160
+      },
+      "audio": "audio/s01_8e86217a.wav",
+      "duration": 4.229,
+      "tts_check": {
+        "heard": "국제선 기내 화장품 들고 탈 때 이거 모르면 버려요",
+        "match": 0.976,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 0.0,
+      "t_end": 4.379
+    },
+    {
+      "text": "용기 하나당 100ml까지만 돼요.",
+      "tts_text": "용기 하나당 백 밀리리터까지만 돼요.",
+      "emphasis": [
+        "100ml"
+      ],
+      "role": "body",
+      "visual": [
+        "small travel bottles toiletries",
+        "travel size cosmetic bottles",
+        "mini bottles cosmetics"
+      ],
+      "must": [
+        "bottle",
+        "toiletr",
+        "cosmetic"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_7250828.mp4",
+      "clip_key": "pexels_7250828",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Sarah  Chai",
+        "page": "https://www.pexels.com/video/pumping-liquid-soap-on-a-smaller-glass-bottle-7250828/",
+        "query": "small travel bottles toiletries",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s02_d02abb71.wav",
+      "duration": 3.723,
+      "tts_check": {
+        "heard": "휴… 용기 하나당 백 밀리 리터까지만 돼요",
+        "match": 0.968,
+        "why": "ok",
+        "attempt": 4
+      },
+      "t_start": 4.379,
+      "t_end": 8.252
+    },
+    {
+      "text": "내용물이 조금 남아도 큰 통은 안 됩니다.",
+      "emphasis": [
+        "큰 통"
+      ],
+      "role": "body",
+      "visual": [
+        "shampoo bottle bathroom shelf",
+        "large lotion bottle",
+        "cosmetic bottles bathroom"
+      ],
+      "must": [
+        "bottle",
+        "shampoo",
+        "lotion"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_7250666.mp4",
+      "clip_key": "pexels_7250666",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Sarah  Chai",
+        "page": "https://www.pexels.com/video/refilling-a-glass-bottle-with-shampoo-7250666/",
+        "query": "shampoo bottle bathroom shelf",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s03_500327b1.wav",
+      "duration": 2.383,
+      "tts_check": {
+        "heard": "내용물이 조금 남아도 큰 통은 안됩니다",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 8.252,
+      "t_end": 10.785
+    },
+    {
+      "text": "전부 1리터 투명 지퍼백 하나에 넣어야 해요.",
+      "tts_text": "전부 일 리터 투명 지퍼백 하나에 넣어야 해요.",
+      "emphasis": [
+        "지퍼백"
+      ],
+      "role": "body",
+      "visual": [
+        "packing toiletries bag",
+        "cosmetic bag packing",
+        "toiletry bag suitcase"
+      ],
+      "must": [
+        "toiletr",
+        "cosmetic",
+        "bag",
+        "packing"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_4407764.mp4",
+      "clip_key": "pexels_4407764",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Pavel Danilyuk",
+        "page": "https://www.pexels.com/video/a-shot-of-a-woman-packing-her-bag-4407764/",
+        "query": "packing toiletries bag",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s04_e22d871b.wav",
+      "duration": 3.86,
+      "tts_check": {
+        "heard": "전부 1L 투명 지퍼백 하나에 넣어야 해요",
+        "match": 0.857,
+        "why": "발음 불일치",
+        "attempt": 2
+      },
+      "t_start": 10.785,
+      "t_end": 14.795
+    },
+    {
+      "text": "그래서 여행엔 미니어처가 정답이에요.",
+      "emphasis": [
+        "미니어처"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "packing suitcase travel",
+        "travel cosmetics pouch packing"
+      ],
+      "must": [
+        "packing",
+        "suitcase",
+        "pouch",
+        "luggage"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_9141840.mp4",
+      "clip_key": "pexels_9141840",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Timur Weber",
+        "page": "https://www.pexels.com/video/folded-clothes-in-a-suitcase-9141840/",
+        "query": "packing suitcase travel",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s05_790f1644.wav",
+      "duration": 2.746,
+      "tts_check": {
+        "heard": "그래서 여행의 미니어처가 정답이에요.",
+        "match": 0.938,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 14.795,
+      "t_end": 17.691
+    },
+    {
+      "text": "마녀공장 퓨어 클렌징 오일은 여행용이 따로 있고,",
+      "emphasis": [
+        "여행용"
+      ],
+      "role": "body",
+      "visual": [
+        "cleansing oil bottle skincare",
+        "face cleansing oil pump"
+      ],
+      "must": [
+        "oil",
+        "cleans",
+        "bottle"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_15698755.mp4",
+      "clip_key": "pexels_15698755",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "hello aesthe",
+        "page": "https://www.pexels.com/video/a-person-pouring-oil-into-a-bottle-15698755/",
+        "query": "cleansing oil bottle skincare",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s06_52ece9a0.wav",
+      "duration": 2.889,
+      "tts_check": {
+        "heard": "마녀공장 퓨어 클렌징 오일은 여행용이 따로 있고",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 17.691,
+      "t_end": 20.73
+    },
+    {
+      "text": "스킨1004 센텔라 앰플은 미니어처 증정 구성이에요.",
+      "tts_text": "스킨 천사 센텔라 앰플은 미니어처 증정 구성이에요.",
+      "emphasis": [
+        "미니어처 증정"
+      ],
+      "role": "body",
+      "visual": [
+        "serum dropper bottle skincare",
+        "ampoule serum bottle"
+      ],
+      "must": [
+        "serum",
+        "ampoule",
+        "dropper"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pixabay_210846.mp4",
+      "clip_key": "pixabay_210846",
+      "clip_info": {
+        "src": "pixabay",
+        "credit": "u_qtg17dbg65",
+        "page": "https://pixabay.com/videos/id-210846/",
+        "query": "serum dropper bottle skincare",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s07_f7ca0efa.wav",
+      "duration": 4.193,
+      "tts_check": {
+        "heard": "스킨 천사 센텔라 앰플은 미니어처 증정 구성이에요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 20.73,
+      "t_end": 25.073
+    },
+    {
+      "text": "둘 다 서울샵에 있어요. 출발 전에 챙기세요.",
+      "emphasis": [
+        "서울샵"
+      ],
+      "role": "cta",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/ding.wav",
+      "visual": [
+        "airplane takeoff window view",
+        "airplane wing sky"
+      ],
+      "must": [
+        "airplane",
+        "plane",
+        "wing",
+        "flight"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_travel_liquids/clips/pexels_32064798.mp4",
+      "clip_key": "pexels_32064798",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Airam Dato-on",
+        "page": "https://www.pexels.com/video/view-from-airplane-window-during-takeoff-32064798/",
+        "query": "airplane takeoff window view",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s08_69eb8847.wav",
+      "duration": 3.709,
+      "tts_check": {
+        "heard": "둘 다 서울 샵에 있어요 출발 전에 챙기세요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 25.073,
+      "t_end": 28.932
+    }
+  ],
+  "upload_summary": "국제선 기내 액체는 용기당 100ml, 1리터 투명 지퍼백 1개. 여행용 미니어처로 챙기세요.",
+  "hashtags": [
+    "#여행꿀템",
+    "#기내반입",
+    "#여행준비",
+    "#서울샵",
+    "#쇼츠"
+  ],
+  "disclosure_short": "쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다",
+  "credits": [
+    "pexels:K",
+    "pexels:Sarah  Chai",
+    "pexels:Sarah  Chai",
+    "pexels:Pavel Danilyuk",
+    "pexels:Timur Weber",
+    "pexels:hello aesthe",
+    "pixabay:u_qtg17dbg65",
+    "pexels:Airam Dato-on"
+  ],
+  "voice_used": {
+    "engine": "qwen",
+    "speaker": "sohee",
+    "speed": 1.12
+  },
+  "length": 28.93,
+  "qc": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+      "장면 4 음성 확인 필요: '전부 1리터 투명 지퍼백 하나에 넣어야 해요.' → 들린 말 '전부 1L 투명 지퍼백 하나에 넣어야 해요' (0.857)"
+    ],
+    "length": 28.93,
+    "lufs": -14.6
+  },
+  "upload_pack": {
+    "title": "기내 반입 액체 100ml 넘으면 못 가요",
+    "description": "국제선 기내 액체는 용기당 100ml, 1리터 투명 지퍼백 1개. 여행용 미니어처로 챙기세요.\n\n영상 속 상품\n- 마녀공장 퓨어 클렌징 오일 여행용\n- [본사 정품] 스킨1004 스킨 1004 센텔라 앰플여행용 미니어처 증정) #강력한 진정 케어 마다가스카르산 병풀추출물, 예민해진 피부를 진정시키고 피부 본연의 힘을 길러줍니다.\n\n링크\n- 서울샵 (전체 상품): https://influencers.coupang.com/s/seoulshop\n\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n영상 소스: pexels:Airam Dato-on, pexels:K, pexels:Pavel Danilyuk, pexels:Sarah  Chai, pexels:Timur Weber, pexels:hello aesthe, pixabay:u_qtg17dbg65\n\n#여행꿀템 #기내반입 #여행준비 #서울샵 #쇼츠",
+    "pinned_comment": "영상 속 상품은 서울샵에 모아 뒀어요 → https://influencers.coupang.com/s/seoulshop\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "hashtags": [
+      "#여행꿀템",
+      "#기내반입",
+      "#여행준비",
+      "#서울샵",
+      "#쇼츠"
+    ],
+    "links": [
+      {
+        "label": "서울샵 (전체 상품)",
+        "url": "https://influencers.coupang.com/s/seoulshop"
+      }
+    ]
+  },
+  "made_seconds": 633
+}

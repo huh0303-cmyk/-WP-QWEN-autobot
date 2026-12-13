@@ -1,0 +1,80 @@
+[
+  {
+    "job": "sample_travel_liquids.json",
+    "pass": true,
+    "qc": {
+      "pass": true,
+      "problems": [],
+      "notes": [
+        "장면 4 음성 확인 필요: '전부 1리터 투명 지퍼백 하나에 넣어야 해요.' → 들린 말 '전부 1L 투명 지퍼백 하나에 넣어야 해요' (0.857)"
+      ],
+      "length": 28.93,
+      "lufs": -14.6
+    },
+    "voice": {
+      "engine": "qwen",
+      "speaker": "sohee",
+      "speed": 1.12
+    },
+    "seconds": 633
+  },
+  {
+    "job": "sample_celeb_airport.json",
+    "pass": true,
+    "qc": {
+      "pass": true,
+      "problems": [],
+      "notes": [
+        "장면 2 음성 확인 필요: '기내 습도는 20% 아래로 떨어지기 쉬워서' → 들린 말 '기내 습도는 20% 아래로 떨어지기 쉬워서' (0.811)",
+        "장면 7 음성 확인 필요: '메디힐 마스크는 한 장씩 뽑아 쓰는 타입이에요.' → 들린 말 '메딜 마스크는 한 장씩 뽑아 쓰는 타입이에요.' (0.919)",
+        "장면 9 음성 확인 필요: '비플레인 녹두 선크림은 SPF50+ 세트예요.' → 들린 말 '비플레인 녹두 선크림은 SPF50 플러스 세트예요.' (0.739)"
+      ],
+      "length": 32.63,
+      "lufs": -14.8
+    },
+    "voice": {
+      "engine": "qwen",
+      "speaker": "sohee",
+      "speed": 1.12
+    },
+    "seconds": 957
+  },
+  {
+    "job": "sample_health_label.json",
+    "pass": true,
+    "qc": {
+      "pass": true,
+      "problems": [],
+      "notes": [
+        "영상에 이름이 나온 상품이 없어 서울샵 전체 링크만 붙였습니다"
+      ],
+      "length": 26.5,
+      "lufs": -14.9
+    },
+    "voice": {
+      "engine": "qwen",
+      "speaker": "sohee",
+      "speed": 1.12
+    },
+    "seconds": 379
+  },
+  {
+    "job": "sample_hotel_booking.json",
+    "pass": true,
+    "qc": {
+      "pass": true,
+      "problems": [],
+      "notes": [
+        "영상에 이름이 나온 상품이 없어 서울샵 전체 링크만 붙였습니다"
+      ],
+      "length": 24.61,
+      "lufs": -14.9
+    },
+    "voice": {
+      "engine": "qwen",
+      "speaker": "sohee",
+      "speed": 1.12
+    },
+    "seconds": 380
+  }
+]

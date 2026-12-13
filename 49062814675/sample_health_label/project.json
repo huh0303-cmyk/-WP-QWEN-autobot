@@ -1,0 +1,363 @@
+{
+  "id": "sample_health_label",
+  "category": "health",
+  "badge": "건강 꿀팁",
+  "title": {
+    "line1": "영양제 고를 때",
+    "line2": "이 마크부터 보세요"
+  },
+  "products_shown": [],
+  "scenes": [
+    {
+      "text": "영양제 살 때, 이 마크 하나부터 보세요.",
+      "emphasis": [
+        "마크"
+      ],
+      "role": "hook",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/whoosh.wav",
+      "visual": [
+        "vitamin supplement bottles pharmacy",
+        "supplement pills bottle"
+      ],
+      "must": [
+        "vitamin",
+        "supplement",
+        "pill",
+        "capsule"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pixabay_40948.mp4",
+      "clip_key": "pixabay_40948",
+      "clip_info": {
+        "src": "pixabay",
+        "credit": "MarandaP",
+        "page": "https://pixabay.com/videos/id-40948/",
+        "query": "vitamin supplement bottles pharmacy",
+        "w": 3840,
+        "h": 2160
+      },
+      "audio": "audio/s01_bddf35c1.wav",
+      "duration": 2.635,
+      "tts_check": {
+        "heard": "영양제 살 때 이 마크 하나부터 보세요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 0.0,
+      "t_end": 2.8
+    },
+    {
+      "text": "'건강기능식품' 문구와 인정 마크예요.",
+      "emphasis": [
+        "건강기능식품"
+      ],
+      "role": "body",
+      "visual": [
+        "reading supplement bottle label",
+        "vitamin bottle label hand",
+        "supplement bottle hand"
+      ],
+      "must": [
+        "label",
+        "bottle",
+        "supplement",
+        "vitamin"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_5697643.mp4",
+      "clip_key": "pexels_5697643",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Alex Green",
+        "page": "https://www.pexels.com/video/medicine-tablets-from-a-bottle-5697643/",
+        "query": "reading supplement bottle label",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s02_180f021b.wav",
+      "duration": 2.395,
+      "tts_check": {
+        "heard": "건강 기능식품 문구와 인정 마크예요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 2.8,
+      "t_end": 5.345
+    },
+    {
+      "text": "식약처가 기능성을 인정한 제품에 붙어요.",
+      "emphasis": [
+        "식약처"
+      ],
+      "role": "body",
+      "visual": [
+        "vitamin capsules close up",
+        "supplement capsules spilling"
+      ],
+      "must": [
+        "capsule",
+        "pill",
+        "vitamin",
+        "supplement"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_7615545.mp4",
+      "clip_key": "pexels_7615545",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Nataliya Vaitkevich",
+        "page": "https://www.pexels.com/video/segregating-the-bowl-of-capsules-7615545/",
+        "query": "vitamin capsules close up",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s03_dbe60cf1.wav",
+      "duration": 3.105,
+      "tts_check": {
+        "heard": "식약처가 기능성을 인정한 제품에 붙어요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 5.345,
+      "t_end": 8.6
+    },
+    {
+      "text": "마크가 없으면 일반 식품이에요.",
+      "emphasis": [
+        "일반 식품"
+      ],
+      "role": "body",
+      "visual": [
+        "grocery store shelf products",
+        "supermarket aisle shopping"
+      ],
+      "must": [
+        "grocery",
+        "supermarket",
+        "store",
+        "food"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_31858797.mp4",
+      "clip_key": "pexels_31858797",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Sarah O'Shea",
+        "page": "https://www.pexels.com/video/fresh-produce-display-in-modern-grocery-store-31858797/",
+        "query": "grocery store shelf products",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s04_dc9b8dbf.wav",
+      "duration": 2.481,
+      "tts_check": {
+        "heard": "마크가 없으면 일반 식품이에요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 8.6,
+      "t_end": 11.231
+    },
+    {
+      "text": "두 번째, 하루 섭취량을 꼭 확인하세요.",
+      "emphasis": [
+        "섭취량"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "pills in hand glass of water",
+        "taking vitamin pill water"
+      ],
+      "must": [
+        "pill",
+        "vitamin",
+        "supplement",
+        "capsule"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_6808122.mp4",
+      "clip_key": "pexels_6808122",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Michelle Leman",
+        "page": "https://www.pexels.com/video/woman-pouring-pills-on-hands-6808122/",
+        "query": "pills in hand glass of water",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s05_c23cebd9.wav",
+      "duration": 3.562,
+      "tts_check": {
+        "heard": "두 번째, 하루 섭취량을 꼭 확인하세요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 11.231,
+      "t_end": 14.943
+    },
+    {
+      "text": "같은 성분을 여러 제품으로 겹쳐 먹기 쉬워요.",
+      "emphasis": [
+        "겹쳐"
+      ],
+      "role": "body",
+      "visual": [
+        "many supplement bottles table",
+        "pill organizer weekly"
+      ],
+      "must": [
+        "pill",
+        "vitamin",
+        "supplement",
+        "bottle"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_7526202.mp4",
+      "clip_key": "pexels_7526202",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Nataliya Vaitkevich",
+        "page": "https://www.pexels.com/video/bottles-on-the-table-7526202/",
+        "query": "many supplement bottles table",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s06_255cc25c.wav",
+      "duration": 2.813,
+      "tts_check": {
+        "heard": "같은 성분을 여러 제품으로 겹쳐 먹기 쉬워요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 14.943,
+      "t_end": 17.906
+    },
+    {
+      "text": "세 번째, 먹는 약이 있다면 약사와 먼저 상담하세요.",
+      "emphasis": [
+        "약사"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "pharmacist talking customer",
+        "pharmacy counter pharmacist"
+      ],
+      "must": [
+        "pharmac",
+        "drugstore"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_8657330.mp4",
+      "clip_key": "pexels_8657330",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "cottonbro studio",
+        "page": "https://www.pexels.com/video/pharmacist-talking-on-the-phone-while-looking-at-a-medicine-bottle-8657330/",
+        "query": "pharmacist talking customer",
+        "w": 1080,
+        "h": 2048
+      },
+      "audio": "audio/s07_48a36d98.wav",
+      "duration": 5.124,
+      "tts_check": {
+        "heard": "세 번째, 먹는 약이 있다면 약사와 먼저 상담하세요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 17.906,
+      "t_end": 23.18
+    },
+    {
+      "text": "서울샵 건강 코너에서 라벨까지 비교해 보세요.",
+      "emphasis": [
+        "라벨"
+      ],
+      "role": "cta",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/ding.wav",
+      "visual": [
+        "online shopping phone supplements",
+        "woman shopping phone"
+      ],
+      "must": [
+        "phone",
+        "shopping",
+        "online"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_health_label/clips/pexels_6214214.mp4",
+      "clip_key": "pexels_6214214",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Nataliya Vaitkevich",
+        "page": "https://www.pexels.com/video/online-shopping-text-6214214/",
+        "query": "online shopping phone supplements",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s08_a90f1cc9.wav",
+      "duration": 3.147,
+      "tts_check": {
+        "heard": "서울샵 건강코너에서 라벨까지 비교해 보세요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 23.18,
+      "t_end": 26.48
+    }
+  ],
+  "upload_summary": "영양제 고를 때 건강기능식품 인정 마크, 하루 섭취량, 복용 중인 약을 먼저 확인하세요.",
+  "hashtags": [
+    "#영양제",
+    "#건강기능식품",
+    "#건강꿀팁",
+    "#서울샵",
+    "#쇼츠"
+  ],
+  "disclosure_short": "쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다",
+  "credits": [
+    "pixabay:MarandaP",
+    "pexels:Alex Green",
+    "pexels:Nataliya Vaitkevich",
+    "pexels:Sarah O'Shea",
+    "pexels:Michelle Leman",
+    "pexels:Nataliya Vaitkevich",
+    "pexels:cottonbro studio",
+    "pexels:Nataliya Vaitkevich"
+  ],
+  "voice_used": {
+    "engine": "qwen",
+    "speaker": "sohee",
+    "speed": 1.12
+  },
+  "length": 26.48,
+  "qc": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+      "영상에 이름이 나온 상품이 없어 서울샵 전체 링크만 붙였습니다"
+    ],
+    "length": 26.5,
+    "lufs": -14.9
+  },
+  "upload_pack": {
+    "title": "영양제 고를 때 이 마크부터 보세요",
+    "description": "영양제 고를 때 건강기능식품 인정 마크, 하루 섭취량, 복용 중인 약을 먼저 확인하세요.\n\n링크\n- 서울샵 (전체 상품): https://influencers.coupang.com/s/seoulshop\n\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n영상 소스: pexels:Alex Green, pexels:Michelle Leman, pexels:Nataliya Vaitkevich, pexels:Sarah O'Shea, pexels:cottonbro studio, pixabay:MarandaP\n\n#영양제 #건강기능식품 #건강꿀팁 #서울샵 #쇼츠",
+    "pinned_comment": "영상 속 상품은 서울샵에 모아 뒀어요 → https://influencers.coupang.com/s/seoulshop\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "hashtags": [
+      "#영양제",
+      "#건강기능식품",
+      "#건강꿀팁",
+      "#서울샵",
+      "#쇼츠"
+    ],
+    "links": [
+      {
+        "label": "서울샵 (전체 상품)",
+        "url": "https://influencers.coupang.com/s/seoulshop"
+      }
+    ]
+  },
+  "made_seconds": 379
+}
