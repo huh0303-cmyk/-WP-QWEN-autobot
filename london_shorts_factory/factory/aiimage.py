@@ -54,6 +54,8 @@ def pollinations(prompt, out: Path, seed=7, w=1088, h=1920):
             print(f"    [AI 이미지] 크기·형식 이상 (시도 {k + 1})")
         except Exception as e:
             print(f"    [AI 이미지] pollinations 실패 {k + 1}: {str(e)[:120]}")
+            if "402" in str(e) or "401" in str(e):  # 무료로 안 됨 → 바로 포기
+                return None
         time.sleep(15 + 10 * k)
     return None
 

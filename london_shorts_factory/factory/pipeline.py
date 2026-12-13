@@ -89,7 +89,7 @@ def produce(script, settings, out_root: Path = None):
     for i, sc in enumerate(project["scenes"], 1):
         if sc.get("clip") and Path(sc["clip"]).exists():
             continue
-        if sc.get("image_prompt"):  # AI 연출 이미지 (실패하면 무료 스톡으로)
+        if sc.get("image_prompt") and settings.get("ai_images", False):  # AI 연출 이미지 (실패하면 무료 스톡으로)
             img = aiimage.make(sc["image_prompt"], pdir / "clips" / f"ai_{i:02d}.jpg",
                                seed=zlib.crc32(f"{pid}{i}".encode()) % 100000)
             if img:
