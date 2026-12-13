@@ -8066,7 +8066,7 @@
       }
     },
     {
-      "checked_at_kst": "2026-12-13T07:35:25.530969+09:00",
+      "checked_at_kst": "2026-12-13T14:08:54.226990+09:00",
       "source": "YouTube Data API v3 public statistics",
       "confirmed_channels": 23,
       "connected_channels": 22,
@@ -8075,7 +8075,7 @@
           "name": "CAFE_ROMANTIC",
           "handle": "cafe_romantic",
           "subscribers": 12,
-          "views": 2117,
+          "views": 2118,
           "videos": 40,
           "connected": true
         },
@@ -8091,7 +8091,7 @@
           "name": "CAFE_STARBUCKSVIBES",
           "handle": "Starbucksvibes",
           "subscribers": 4,
-          "views": 133,
+          "views": 138,
           "videos": 7,
           "connected": true
         },
@@ -8123,7 +8123,7 @@
           "name": "HISTORY._TV2",
           "handle": "HISTORY_TV_TODAY",
           "subscribers": 2,
-          "views": 54,
+          "views": 55,
           "videos": 10,
           "connected": true
         },
@@ -8155,7 +8155,7 @@
           "name": "서울국제대학-TOPIK센터",
           "handle": "seoul_topik1",
           "subscribers": 5830,
-          "views": 420752,
+          "views": 420938,
           "videos": 1382,
           "connected": true
         },
@@ -8163,7 +8163,7 @@
           "name": "English_SOS1",
           "handle": "english_sos1",
           "subscribers": 76,
-          "views": 48562,
+          "views": 50956,
           "videos": 114,
           "connected": true
         },
@@ -8171,7 +8171,7 @@
           "name": "Japanese_SOS",
           "handle": "seoul_japanese1",
           "subscribers": 51,
-          "views": 31169,
+          "views": 33365,
           "videos": 157,
           "connected": true
         },
@@ -8219,7 +8219,7 @@
           "name": "Health_Clinic_Japan",
           "handle": "Health_Clinic_Japan",
           "subscribers": 4,
-          "views": 159,
+          "views": 161,
           "videos": 24,
           "connected": true
         },
