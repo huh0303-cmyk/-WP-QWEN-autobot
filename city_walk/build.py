@@ -81,12 +81,13 @@ def plan_clips(lib, used, minutes, rng):
     return plan, avail
 
 
-def xfade_graph(labels, lens):
+def xfade_graph(labels, lens, trans=None):
     fil, prev, t = [], labels[0], lens[0]
     for i in range(1, len(lens)):
         off = t - XF
         out = "x%d" % i
-        fil.append("[%s][%s]xfade=transition=fade:duration=%.2f:offset=%.3f[%s]" % (prev, labels[i], XF, off, out))
+        tr = trans[i - 1] if trans else "fade"
+        fil.append("[%s][%s]xfade=transition=%s:duration=%.2f:offset=%.3f[%s]" % (prev, labels[i], tr, XF, off, out))
         prev, t = out, off + lens[i]
     return fil, prev, t
 
@@ -141,6 +142,21 @@ def main():
             need -= probe(p) - 3
     print("music", [m["title"] for m in tracks], flush=True)
 
+    # opening title card with HyperFrames (falls back to the PNG cover overlay if it cannot render)
+    intro = None
+    kicker = cfg.get("kicker", "CITY WALK  ·  2026")
+    if os.environ.get("CITY_WALK_HF", "1") == "1":
+        import hf_intro
+        h0 = plan[0]
+        intro = hf_intro.render(work, h0["raw"], h0.get("start", 0.5), cfg["title"], cfg["country"], kicker, cfg["font"])
+        if intro:
+            shift = hf_intro.DUR - XF
+            h0["start"] = h0.get("start", 0.5) + shift
+            h0["L"] = round(max(SEG_MIN, h0["L"] - shift + 2.0), 2)
+            if h0["start"] + h0["L"] > probe(h0["raw"]) - 0.1:
+                h0["L"] = round(probe(h0["raw"]) - h0["start"] - 0.15, 2)
+    print("intro:", "hyperframes" if intro else "png cover fallback", flush=True)
+
     # stage 1: chunks of up to 8 clips, normalised to 1080p30, graded, crossfaded (near-lossless intermediate)
     chunk_files, chunk_lens = [], []
     for ci in range(0, len(plan), 8):
@@ -148,10 +164,15 @@ def main():
         a, fil = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"], []
         for i, c in enumerate(ch):
             a += ["-ss", "%.3f" % c.get("start", 0.5), "-t", "%.3f" % (c["L"] + 0.05), "-i", c["raw"]]
-            fil.append(("[%d:v]scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30,"
-                        "setsar=1," % i) + GRADE % c.get("sat", 0.95)
+            dirn = 1 if (ci + i) % 2 == 0 else -1          # slow lateral drift, alternating direction
+            fil.append(("[%d:v]scale=2112:1188:force_original_aspect_ratio=increase:flags=lanczos,crop=2112:1188,fps=30,"
+                        "setsar=1,crop=1920:1080:x='(iw-ow)*(0.5+%.2f*(t/%.3f-0.5))':y='(ih-oh)/2'," % (i, 0.9 * dirn, c["L"]))
+                       + GRADE % c.get("sat", 0.95)
                        + ",trim=duration=%.3f,setpts=PTS-STARTPTS,format=yuv420p[v%d]" % (c["L"], i))
-        xf, last, tl = xfade_graph(["v%d" % i for i in range(len(ch))], [c["L"] for c in ch])
+        trans = []
+        for i in range(1, len(ch)):
+            trans.append("fadeblack" if ch[i].get("light", "day") != ch[i - 1].get("light", "day") else "fade")
+        xf, last, tl = xfade_graph(["v%d" % i for i in range(len(ch))], [c["L"] for c in ch], trans)
         out = os.path.join(work, "chunk_%02d.mp4" % (ci // 8))
         a += ["-filter_complex", ";".join(fil + xf), "-map", "[%s]" % last, "-c:v", "libx264", "-preset", "veryfast",
               "-crf", "24" if preview else "14", "-pix_fmt", "yuv420p", "-an", out]
@@ -160,7 +181,10 @@ def main():
         chunk_lens.append(tl)
         print("chunk", ci // 8, round(tl, 1), "s", flush=True)
 
-    starts, t = [], 0.0
+    if intro:
+        chunk_files.insert(0, intro)
+        chunk_lens.insert(0, probe(intro))
+    starts, t = [], (chunk_lens[0] - XF if intro else 0.0)
     for c in plan:
         starts.append(t)
         t += c["L"] - XF
@@ -169,11 +193,13 @@ def main():
     # overlays: centre cover, verified small location labels, big ending
     cap = os.path.join(work, "caps")
     os.makedirs(cap, exist_ok=True)
-    kicker = cfg.get("kicker", "CITY WALK  ·  2026")
     # Opening title card (Chairman 2026-12-13): the cover is fully on screen from frame 0 so YouTube's auto thumbnail
     # can be picked from it (the channel cannot upload custom thumbnails); held HOLD s, then a ~3.5 s push-in fade-out.
     caps = [dict(png=OV.cover(os.path.join(cap, "cover.png"), cfg["title"], cfg["country"], kicker, cfg["font"]),
                  start=0.0, end=COVER_HOLD + COVER_OUT, kind="cover")]
+    cover_png = caps[0]["png"]
+    if intro:
+        caps = []                       # the HyperFrames intro already carries the title card
     last_lab, last_txt = -99.0, None
     for i, c in enumerate(plan):
         lab = c.get("loc")
@@ -208,7 +234,7 @@ def main():
         a += ["-i", p]
     xf, last, _ = xfade_graph(["%d:v" % i for i in range(len(chunk_files))], chunk_lens)
     fil += xf
-    fil.append("[%s]vignette=angle=PI/7,fade=t=out:st=%.2f:d=2.5[base]" % (last, total - 2.5))
+    fil.append("[%s]vignette=angle=PI/7,noise=alls=4:allf=t,fade=t=out:st=%.2f:d=2.5[base]" % (last, total - 2.5))
     n, cur = len(chunk_files), "base"
     for j, c in enumerate(caps):
         D = c["end"] - c["start"]
@@ -258,7 +284,7 @@ def main():
          "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,"
          + GRADE % h.get("sat", 0.95) + ",vignette=angle=PI/7", fr])
     im = Image.open(fr).convert("RGBA")
-    im.alpha_composite(Image.open(caps[0]["png"]).convert("RGBA"))
+    im.alpha_composite(Image.open(cover_png).convert("RGBA"))
     im = im.convert("RGB")
     im.save(os.path.join(outd, "thumbnail_1920.jpg"), quality=93)
     im.resize((1280, 720), Image.LANCZOS).save(os.path.join(outd, "thumbnail.jpg"), quality=90)

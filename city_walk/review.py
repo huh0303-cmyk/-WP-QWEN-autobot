@@ -80,6 +80,22 @@ def harvest(city, cfg):
                           h=best["height"], fps=best.get("fps"), dl=best["link"], page=v["url"],
                           user=v["user"]["name"], pics=[pics[i] for i in (0, len(pics) // 2, -1)] if pics else [v["image"]])
         time.sleep(1.0)
+    for vid in cfg.get("extra_pexels_ids", []):      # clips already checked by eye in an earlier project
+        try:
+            v = get("https://api.pexels.com/videos/videos/%d" % vid, {"Authorization": key})
+        except Exception as e:
+            print("pexels id err", vid, e, flush=True)
+            continue
+        files = [f for f in v["video_files"] if (f.get("width") or 0) >= 1920 and f.get("file_type") == "video/mp4"]
+        if not files:
+            continue
+        best = sorted(files, key=lambda f: (abs(f["width"] - 2560), -(f.get("fps") or 0)))[0]
+        pics = [p["picture"] for p in sorted(v.get("video_pictures", []), key=lambda p: p["nr"])]
+        out["pexels_%d" % vid] = dict(key="pexels_%d" % vid, src="pexels", id=vid, title=slug_title(v.get("url")) or "(checked earlier)",
+                                      dur=v["duration"], w=best["width"], h=best["height"], fps=best.get("fps"), dl=best["link"],
+                                      page=v["url"], user=v["user"]["name"],
+                                      pics=[pics[i] for i in (0, len(pics) // 2, -1)] if pics else [v["image"]])
+        time.sleep(0.5)
     pkey = os.environ.get("PIXABAY_KEY") or os.environ.get("PIXABAY_API_KEY", "")
     for q in cfg["px_queries"]:
         try:
