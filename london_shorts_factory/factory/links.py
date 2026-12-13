@@ -36,7 +36,7 @@ def links_for(project):
 def upload_pack(project):
     """플랫폼 공통 업로드 문구 (업로드 자체는 하지 않는다)."""
     links = links_for(project)
-    names = [p["name"] for p in project.get("products_shown", [])]
+    names = [p.get("short") or p["name"] for p in project.get("products_shown", [])]
     tags = project.get("hashtags", [])
     title = project.get("upload_title") or f"{project['title']['line1']} {project['title']['line2']}"
     desc = [project.get("upload_summary", "").strip(), ""]
