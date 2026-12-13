@@ -80,7 +80,8 @@ def texts(cfg, meta):
             "%s city walk" % en, "walking tour", "%s travel" % en, "K트립365", "Ktrip365"]
     if dec and winter:
         tags += ["연말", "%s 연말" % ko]
-    return title[:100], "\n".join(d)[:4900], tags
+    clean = lambda x: x.replace("<", "").replace(">", "")
+    return clean(title)[:100], clean("\n".join(d))[:4900], [clean(t)[:30] for t in tags]
 
 
 def main():
@@ -94,7 +95,7 @@ def main():
     title, desc, tags = texts(cfg, meta)
     svc = service()
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "19",
-                        "defaultLanguage": "ko", "defaultAudioLanguage": "zxx"},
+                        "defaultLanguage": "ko"},
             "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
     req = svc.videos().insert(part="snippet,status", body=body,
                               media_body=MediaFileUpload(os.path.join(outd, "video.mp4"), mimetype="video/mp4",
