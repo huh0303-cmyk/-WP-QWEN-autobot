@@ -58,11 +58,15 @@ PHRASES = [
 # Whole paragraphs written as blogging/SEO advice to the "operator" (prompt
 # leaks). These carry no health content, so the block is removed.
 BLOCK_LEAK = re.compile(
-    r"운영자님|RPM|C-Rank|CTR|애드센스|무효 클릭|고단가|구글 검색 엔진|체류 시간|내부 링크"
+    r"운영자님|RPM|C-Rank|CTR|애드센스|무효 클릭|고단가|구글 검색 엔진|체류 시간 극대화|체류 시간이 비약|내부 링크 전략|내부 링크 연결용|내부 링크를 통한"
     r"|상위 노출|블로그 복귀|블로그 공백기|블로그를 (?:다시|장기간)|SEO 최적화|검색설명:"
     r"|\[고혈압 관리 비법\]|\[효과적인 비만 탈출 가이드\]|알고리즘 메커니즘|알고리즘의 신뢰"
 )
 BLOCK = re.compile(r"<(p|li|h[2-6]|blockquote|td)(\s[^>]*)?>((?:(?!<(?:p|li|h[2-6]|ul|ol|div|table|blockquote|section|figure|td|tr)[\s>/]).)*?)</\1>", re.S)
+# Leaked editing placeholders such as "(내부 링크: 야간뇨의 원인과 치료법)".
+REGEX_PHRASES = [
+    (re.compile(r"\s?\((?:내부|외부) 링크:[^)<]{0,80}\)"), ""),
+]
 SENT_HTML = re.compile(r"(?:<[^>]*>|[^<.?!。])+(?:[.?!。]+[\"'”’)]*\s*|$)|[.?!。]+\s*")
 SENT = re.compile(r"[^.?!。]*[.?!。]+[\"'”’)]*\s*|[^.?!。]+$")
 
@@ -123,8 +127,16 @@ def sweep_html(html: str, title_map: dict[str, str]) -> tuple[str, list[tuple[st
             html = html.replace(old, rep)
             changes.append((old, rep))
 
+    for rx, rep in REGEX_PHRASES:
+        found = rx.findall(html)
+        if found:
+            html = rx.sub(rep, html)
+            changes.extend((f.strip(), rep) for f in found)
+
     def _block(m):
         inner = m.group(3)
+        if "<script" in inner or "<style" in inner:
+            return m.group(0)
         text = _plain(inner)
         if BLOCK_LEAK.search(text) and "<a " not in inner:
             changes.append((text.strip()[:300], "[문단 삭제]"))

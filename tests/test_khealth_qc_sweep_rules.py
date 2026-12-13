@@ -35,3 +35,15 @@ def test_clean_post_unchanged():
     html = "<p>혈압은 정기적으로 측정하세요. 이상하면 진료를 받으세요.</p>"
     out, changes = sweep_html(html, {})
     assert out == html and not changes
+
+
+def test_internal_link_placeholder_removed_paragraph_kept():
+    html = "<p>야간뇨는 숙면을 방해합니다. (내부 링크: 야간뇨의 원인과 치료법)</p><p>위 체류 시간을 늘리는 고지방 음식</p>"
+    out, _ = sweep_html(html, {})
+    assert out == "<p>야간뇨는 숙면을 방해합니다.</p><p>위 체류 시간을 늘리는 고지방 음식</p>"
+
+
+def test_json_ld_left_alone():
+    html = '<p><script type="application/ld+json">{"text":"20년 경력의 내과 전문의입니다."}</script></p>'
+    out, _ = sweep_html(html, {})
+    assert out == html
