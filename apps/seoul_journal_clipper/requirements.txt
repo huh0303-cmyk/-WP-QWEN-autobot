@@ -1,0 +1,7 @@
+flask
+pillow
+yt-dlp
+faster-whisper
+opencv-python-headless<5
+google-api-python-client
+google-auth-oauthlib

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울저널 쇼츠 제작실</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#16181d;--sub:#667;--line:#dde0e6;--red:#c22033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Malgun Gothic",system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:12px 20px;font-weight:700;font-size:18px}
+main{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px;max-width:1400px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px}
+input,textarea,select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:inherit}
+textarea{resize:vertical}
+button{padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;cursor:pointer}
+button.p{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.item{padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.item.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:#eceef2;margin-right:3px;color:#778}
+.tag.ok{background:#d9f3e3;color:#14663a}
+.warn{background:#fff4d6;border:1px solid #f0d58a;padding:8px 10px;border-radius:8px;margin-bottom:10px}
+.err{background:#fde8e8;border:1px solid #f2b8b8;padding:8px 10px;border-radius:8px;margin-bottom:10px;white-space:pre-wrap;word-break:break-all}
+.cue{display:grid;grid-template-columns:62px 1fr 110px;gap:8px;align-items:center;margin-bottom:5px;font-size:13px}
+video{width:100%;max-width:320px;border-radius:10px;background:#000}
+.small{font-size:12px;color:var(--sub)}a{color:var(--red)}
+</style>
+</head>
+<body>
+<header>서울저널 쇼츠 제작실 · 원음 + 자막</header>
+<main>
+<div>
+  <section>
+    <h2>영상 담기</h2>
+    <label>YouTube 주소<input id="newUrl" placeholder="https://www.youtube.com/watch?v=..."></label>
+    <div class="row"><select id="newSlot" style="width:auto"></select><button class="p" id="add">담기</button></div>
+  </section>
+  <section><h2>오늘 작업</h2><div id="slots" class="small"></div><div id="list"></div></section>
+  <section>
+    <h2>소재 찾기</h2>
+    <div class="row"><button id="news">정치면 기사</button></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="q" placeholder="예: 정청래 발언"><button id="search">영상검색</button></div>
+    <div id="found" class="small" style="margin-top:8px"></div>
+  </section>
+</div>
+<div id="editor"><section>왼쪽에서 작업을 고르세요.</section></div>
+</main>
+<script>
+const SLOTS=["① 대통령","② 여권","③ 야권","④ 국회·행정","⑤ 추가"];
+let jobs=[],sel=null,shown="";
+const $=id=>document.getElementById(id);
+function el(tag,props={},...kids){const e=document.createElement(tag);Object.assign(e,props);e.append(...kids.filter(k=>k!==null&&k!==undefined));return e}
+async function api(path,body){
+  const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-SJ":"1"},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({error:"서버 오류 "+r.status}));
+  if(!r.ok)throw new Error(d.error||r.status);return d;
+}
+const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){alert(e.message)}};
+const slotKey=s=>(s||"").slice(0,1);
+SLOTS.forEach(s=>$("newSlot").append(el("option",{value:s,textContent:s})));
+$("newSlot").value=SLOTS[3];
+
+async function refresh(force){
+  jobs=await api("/api/jobs");
+  renderList();
+  const j=jobs.find(x=>x.id===sel);
+  const key=j?JSON.stringify(j):"";
+  const typing=$("editor").contains(document.activeElement)&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName);
+  if(j&&(force||(key!==shown&&!typing&&!dirty))){shown=key;renderEditor(j)}
+}
+function tags(j){return [["link","링크"],["file","파일"],["mp4","MP4"],["upload","비공개"]].map(([k,n])=>el("span",{className:"tag"+(j.status[k]?" ok":""),textContent:n}))}
+function renderList(){
+  const d=new Date(),today=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $("slots").textContent=SLOTS.slice(0,4).map(s=>s+(jobs.some(j=>slotKey(j.slot)===slotKey(s)&&j.created.startsWith(today)&&j.status.mp4)?" ✔":" 비어 있음")).join(" / ");
+  $("list").replaceChildren(...jobs.map(j=>el("div",{className:"item"+(j.id===sel?" on":""),onclick:()=>{sel=j.id;dirty=false;refresh(true)}},
+    el("div",{textContent:slotKey(j.slot)+" "+(j.title.replace(/\n/g," ")||j.url)}),
+    el("div",{},...tags(j),el("span",{className:"small",textContent:j.busy?" ⏳ "+j.busy:""})))));
+}
+let dirty=false;
+const F=[["title","상단 제목 (두 줄까지)","area"],["question","마지막 화면: 무엇에 찬반을 묻나"],["speaker","발언자"],["speech_date","실제 발언일 (YYYY-MM-DD)"],
+  ["in","시작 타임코드 (예 4:12:45.0)"],["out","끝 타임코드"],["source_name","출처 이름"],["keywords","노란색 강조 단어"],["context","설명란 첫 줄 (사실관계)","area"],["rights","권리 상태"]];
+function fmt(s){if(s===null||s===undefined)return"";const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=(s%60).toFixed(1).padStart(4,"0");return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`}
+function renderEditor(j){
+  dirty=false;
+  const inputs={};
+  const field=([k,n,type])=>{const i=el(type?"textarea":"input",{rows:2});i.value=(k==="in"||k==="out")?fmt(j[k]):(j[k]||"");i.oninput=()=>dirty=true;inputs[k]=i;return el("label",{},n,i)};
+  const style=el("select",{onchange:()=>dirty=true},...[["A","A 얼굴 클로즈업"],["B","B 질문·답변 넓은 구도"],["C","C 인물 중심"]].map(([v,t])=>el("option",{value:v,textContent:t})));style.value=j.style;
+  const slot=el("select",{onchange:()=>dirty=true},...SLOTS.map(s=>el("option",{value:s,textContent:s})));slot.value=SLOTS.find(s=>slotKey(s)===slotKey(j.slot))||SLOTS[3];
+  const focus=el("input",{type:"range",min:0,max:1,step:0.01,value:j.focus_x??0.5});let focusTouched=false;focus.oninput=()=>{focusTouched=true;dirty=true};
+  const caps=j.cues.map((c,n)=>{const i=el("input",{value:c.text});i.oninput=()=>dirty=true;return {i,row:el("div",{className:"cue"},el("span",{textContent:fmt(c.s)}),i,el("span",{className:"small",textContent:j.flags[n].join(", ")}))}});
+  const collect=()=>{const d={style:style.value,slot:slot.value};for(const k in inputs)d[k]=inputs[k].value;if(focusTouched)d.focus_x=+focus.value;if(caps.length)d.captions=caps.map(c=>c.i.value);return d};
+  const saveIt=async()=>{await api("/api/jobs/"+j.id,collect());dirty=false};
+  const step=name=>guard(async()=>{if(dirty)await saveIt();await api(`/api/jobs/${j.id}/${name}`,{reviewed:reviewed.checked});await refresh(true)});
+  const btn=(text,fn,cls,off)=>el("button",{textContent:text,onclick:fn,className:cls||"",disabled:!!(off||j.busy)});
+  const reviewed=el("input",{type:"checkbox",style:"width:auto"});
+  const up=btn("서울저널에 비공개 업로드",step("upload"),"p",true);
+  reviewed.onchange=()=>up.disabled=!(reviewed.checked&&j.status.mp4&&!j.video_id&&!j.busy);
+  const words=el("input",{placeholder:"찾을 말: 투포환, 정정"}),hits=el("div",{className:"small"});
+  const locate=guard(async()=>{hits.textContent="자막 읽는 중…";const r=await api("/api/locate",{url:j.url,words:words.value});
+    hits.replaceChildren(...(r.length?r.map(h=>el("div",{className:"item",onclick:()=>{inputs.in.value=fmt(h.start);inputs.out.value=fmt(h.end);dirty=true}},`${fmt(h.start)} ${h.text}`)):["찾는 말이 없습니다."]))});
+  $("editor").replaceChildren(
+    j.busy?el("div",{className:"warn",textContent:"⏳ "+j.busy+" … 몇 분 걸릴 수 있습니다."}):"",
+    j.old?el("div",{className:"warn",textContent:"발언일이 이틀보다 지났습니다. 화면과 설명에 '자료화면'이 표시됩니다."}):"",
+    ...Object.entries(j.errors).map(([k,v])=>el("div",{className:"err",textContent:`막힌 단계(${k}): ${v}`})),
+    el("section",{},el("h2",{textContent:"1. 구간과 정보"}),
+      el("div",{className:"small"},el("a",{href:j.url,target:"_blank",rel:"noreferrer",textContent:j.url}),` · 게시일 ${j.upload_date||"미확인"}`),
+      el("div",{className:"row",style:"margin:8px 0;flex-wrap:nowrap"},words,el("button",{textContent:"발언 위치 찾기",onclick:locate})),hits,
+      el("div",{className:"grid"},...F.map(field),el("label",{},"칸",slot),el("label",{},"구도",style),el("label",{},"얼굴 가로 위치 (자동, 필요하면 조정)",focus)),
+      el("div",{className:"row"},btn("저장",guard(async()=>{await saveIt();await refresh(true)})),btn("원본 받고 MP4까지 만들기",step("make"),"p"))),
+    el("section",{},el("h2",{textContent:"2. 자막 대조 (숫자·이름·부정어는 꼭 원음과)"}),...(caps.length?caps.map(c=>c.row):[el("div",{className:"small",textContent:"아직 자막이 없습니다."})]),
+      caps.length?el("div",{className:"row"},btn("고친 자막으로 다시 만들기",step("mp4"),"p")):""),
+    el("section",{},el("h2",{textContent:"3. 검수와 비공개 업로드"}),
+      j.status.mp4?el("video",{controls:true,src:`/api/jobs/${j.id}/video?t=${Date.now()}`}):el("div",{className:"small",textContent:"MP4가 완성되면 여기서 재생합니다."}),
+      el("label",{},reviewed," 끝까지 재생했고, 자막을 원음과 대조했고, 재게시 권리를 확인했습니다."),
+      el("div",{className:"row"},up,j.video_id?el("a",{href:j.studio_url,target:"_blank",textContent:"Studio에서 열기"}):"",
+        j.video_id&&!j.status.upload?btn("비공개 상태 다시 확인",step("confirm")):"")));
+}
+$("add").onclick=guard(async()=>{const j=await api("/api/jobs",{url:$("newUrl").value,slot:$("newSlot").value});$("newUrl").value="";sel=j.id;await refresh(true)});
+$("news").onclick=guard(async()=>{$("found").textContent="불러오는 중…";const r=await api("/api/headlines");
+  $("found").replaceChildren(el("b",{textContent:r.source}),...r.items.map(([t,u])=>el("div",{},el("a",{href:/^https?:/.test(u)?u:"#",target:"_blank",rel:"noreferrer",textContent:t}))))});
+$("search").onclick=guard(async()=>{$("found").textContent="공식·방송 채널 검색 중… (1분쯤)";const r=await api("/api/search?q="+encodeURIComponent($("q").value));
+  $("found").replaceChildren(...(r.length?r.map(v=>el("div",{className:"item",onclick:guard(async()=>{const j=await api("/api/jobs",{url:v.url,slot:$("newSlot").value,upload_date:v.upload_date,speech_date:v.speech_date,source_name:v.channel});sel=j.id;await refresh(true)})},
+    `[${v.upload_date}] ${v.channel} · ${v.title}`)):["최근 2일 영상이 없습니다."]))});
+refresh();setInterval(()=>refresh().catch(()=>{}),3000);
+</script>
+</body>
+</html>
