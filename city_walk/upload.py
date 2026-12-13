@@ -38,29 +38,43 @@ def service():
     return svc
 
 
+KO = {"SEOUL": ("서울", "한국"), "LONDON": ("런던", "영국"), "PARIS": ("파리", "프랑스"),
+      "NEW YORK": ("뉴욕", "미국"), "BANGKOK": ("방콕", "태국")}
+
+
 def texts(cfg, meta):
-    name = cfg["title"].title() if cfg["title"] != "NEW YORK" else "New York"
+    """Korean first (main audience), English alongside for foreign viewers."""
+    en = "New York" if cfg["title"] == "NEW YORK" else cfg["title"].title()
+    ko, ko_country = KO[cfg["title"]]
     mins = round(meta["seconds"] / 60)
-    season = "Winter " if cfg.get("season") == "winter" else ""
-    title = "%s %sCity Walk 2026 | %d-Minute Relaxing Street Walk with Music" % (name, season, mins)
-    d = ["A calm %d-minute walk through %s, %s, with music and no talking." % (mins, name, cfg["country"].title()),
-         "Recent high-quality street footage, edited into one relaxing city walk.", ""]
+    dec = meta["date_kst"][4:6] == "12"
+    winter = cfg.get("season") == "winter"
+    ko_mood = "겨울 " if winter else ""
+    en_mood = "Winter " if winter else ""
+    title = "%s %s거리 걷기 %d분 | %s %sCity Walk 2026" % (ko, ko_mood, mins, en, en_mood)
+    d = ["%s(%s) %s거리를 %d분 동안 천천히 걷는 영상이에요. 말소리 없이 음악만 깔았어요." % (ko, ko_country, ko_mood, mins),
+         "최근에 촬영된 고화질 거리 영상만 골라 한 편으로 이었어요. 여행 전 미리 걸어 보기, 공부·휴식 배경으로 좋아요.", "",
+         "A calm %d-minute %swalk through %s, %s. Music only, no talking. Recent high-quality street footage."
+         % (mins, en_mood.lower(), en, cfg["country"].title()), ""]
     if meta.get("chapters") and len(meta["chapters"]) >= 3:
-        d.append("Places")
+        d.append("장소 Places")
         d += ["%s %s" % (t, loc) for t, loc in meta["chapters"]]
         d.append("")
-    d.append("Music")
-    d += ["- %s - %s (%s, via Wikimedia Commons)" % (m["title"], m["artist"], m["license"]) for m in meta["music"]]
-    d += ["", "Video footage (free stock, used under their licenses)"]
+    d.append("음악 Music")
+    d += ["- %s - %s (%s, Wikimedia Commons)" % (m["title"], m["artist"], m["license"]) for m in meta["music"]]
+    d += ["", "영상 출처 Video footage (Pexels / Pixabay free licenses)"]
     users = []
     for c in meta["clip_credits"]:
         tag = "%s (%s)" % (c["user"], "Pexels" if "Pexels" in c["license"] else "Pixabay")
         if tag not in users:
             users.append(tag)
-    d.append("Filmed by " + ", ".join(users) + ".")
-    d += ["", "#%scitywalk #citywalk #walkingtour #travel #%s" % (name.replace(" ", "").lower(), name.replace(" ", "").lower())]
-    tags = [name, "%s walk" % name, "city walk", "walking tour", "%s travel" % name, "relaxing walk",
-            "%s street" % name, "travel video", "Ktrip365"]
+    d.append(", ".join(users))
+    slug = en.replace(" ", "").lower()
+    d += ["", "#%s여행 #%s걷기 #%s #citywalk #walkingtour #%s #K트립365" % (ko, ko, ko, slug)]
+    tags = ["%s 여행" % ko, "%s 걷기" % ko, "%s 거리" % ko, "해외여행", "도시 걷기", "산책 영상", "%s walk" % en,
+            "%s city walk" % en, "walking tour", "%s travel" % en, "K트립365", "Ktrip365"]
+    if dec and winter:
+        tags += ["연말", "%s 연말" % ko]
     return title[:100], "\n".join(d)[:4900], tags
 
 
@@ -75,7 +89,7 @@ def main():
     title, desc, tags = texts(cfg, meta)
     svc = service()
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "19",
-                        "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},
+                        "defaultLanguage": "ko", "defaultAudioLanguage": "zxx"},
             "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
     req = svc.videos().insert(part="snippet,status", body=body,
                               media_body=MediaFileUpload(os.path.join(outd, "video.mp4"), mimetype="video/mp4",
