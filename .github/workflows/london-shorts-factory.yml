@@ -85,8 +85,8 @@ jobs:
         run: |
           set -e
           [ -d out ] || { echo "no output"; exit 0; }
-          git config user.name "london-shorts-bot"
-          git config user.email "london-shorts-bot@users.noreply.github.com"
+          git config --global user.name "london-shorts-bot"
+          git config --global user.email "london-shorts-bot@users.noreply.github.com"
           dest="$RUNNER_TEMP/samples"
           if git ls-remote --exit-code --heads origin london-shorts/samples >/dev/null; then
             git clone -q --depth 1 --branch london-shorts/samples "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$dest"

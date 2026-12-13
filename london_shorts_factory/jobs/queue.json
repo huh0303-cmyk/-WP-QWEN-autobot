@@ -1,1 +1,1 @@
-{"probe": true, "jobs": []}
+{"probe": false, "jobs": ["sample_travel_liquids.json", "sample_celeb_airport.json", "sample_health_label.json", "sample_hotel_booking.json"], "write_test": ["health"]}

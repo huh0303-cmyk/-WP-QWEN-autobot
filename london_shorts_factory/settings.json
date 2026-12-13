@@ -1,0 +1,16 @@
+{
+  "tts": {
+    "engine": "qwen",
+    "speaker": "sohee",
+    "size": "0.6B",
+    "speed": 1.12,
+    "qc": true,
+    "attempts": 5,
+    "allow_paid": false,
+    "elevenlabs_voice_id": "",
+    "hf_home": ""
+  },
+  "length_limits": [18, 50],
+  "daily": {"celeb": 1, "health": 1, "travel": 1, "hotel": 1},
+  "upload": {"auto_upload": false, "note": "업로드는 사람이 검토 후 결정. 이 공장은 업로드대기 폴더까지만 만든다."}
+}

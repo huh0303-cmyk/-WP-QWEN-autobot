@@ -1,0 +1,150 @@
+{
+ "id": "sample_celeb_airport",
+ "category": "celeb",
+ "badge": "연예인 꿀템",
+ "title": {
+  "line1": "공항패션 완성은",
+  "line2": "비행기 피부템 3개"
+ },
+ "products_shown": [
+  {
+   "name": "라네즈 워터뱅크 블루 히알루로닉 크림 중건성용",
+   "short": "라네즈 워터뱅크 크림"
+  },
+  {
+   "name": "메디힐 더마365 마데카소사이드 뽑아쓰는 마스크",
+   "short": "메디힐 뽑아쓰는 마스크"
+  },
+  {
+   "name": "비플레인 녹두 쿨링 수분 선크림 50ml + 25ml 세트 SPF50+ PA++++",
+   "short": "비플레인 녹두 선크림"
+  }
+ ],
+ "scenes": [
+  {
+   "text": "공항패션, 옷보다 먼저 보이는 건 피부예요.",
+   "emphasis": [
+    "피부"
+   ],
+   "role": "hook",
+   "sfx": "whoosh",
+   "visual": [
+    "airport fashion woman walking",
+    "woman airport terminal suitcase walking"
+   ]
+  },
+  {
+   "text": "기내 습도는 20% 아래로 떨어지기 쉬워서",
+   "tts_text": "기내 습도는 이십 퍼센트 아래로 떨어지기 쉬워서",
+   "emphasis": [
+    "20%"
+   ],
+   "role": "body",
+   "visual": [
+    "airplane cabin window seat",
+    "airplane interior passengers"
+   ]
+  },
+  {
+   "text": "내리자마자 화장이 들뜨기 쉬워요.",
+   "emphasis": [
+    "들뜨기"
+   ],
+   "role": "body",
+   "visual": [
+    "woman looking mirror makeup",
+    "woman checking face mirror"
+   ]
+  },
+  {
+   "text": "첫 번째, 탑승 전엔 수분크림을 넉넉히.",
+   "emphasis": [
+    "수분크림"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "applying face cream close up",
+    "moisturizer cream jar hand"
+   ]
+  },
+  {
+   "text": "서울샵 추천은 라네즈 워터뱅크 크림이에요.",
+   "emphasis": [
+    "라네즈"
+   ],
+   "role": "body",
+   "visual": [
+    "blue cream jar skincare",
+    "skincare cream product blue"
+   ]
+  },
+  {
+   "text": "두 번째, 기내에선 시트 마스크 한 장.",
+   "emphasis": [
+    "마스크"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "woman sheet mask relaxing",
+    "face sheet mask woman"
+   ]
+  },
+  {
+   "text": "메디힐 마스크는 한 장씩 뽑아 쓰는 타입이에요.",
+   "emphasis": [
+    "뽑아 쓰는"
+   ],
+   "role": "body",
+   "visual": [
+    "sheet mask package skincare",
+    "facial mask pack skincare product"
+   ]
+  },
+  {
+   "text": "세 번째, 착륙 전엔 선크림까지.",
+   "emphasis": [
+    "선크림"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "applying sunscreen face woman",
+    "sunscreen cream hand"
+   ]
+  },
+  {
+   "text": "비플레인 녹두 선크림은 SPF50+ 세트예요.",
+   "tts_text": "비플레인 녹두 선크림은 에스피에프 오십 플러스 세트예요.",
+   "emphasis": [
+    "SPF50+"
+   ],
+   "role": "body",
+   "visual": [
+    "sunscreen tube skincare product",
+    "sun cream bottle beach"
+   ]
+  },
+  {
+   "text": "세 가지 모두 서울샵에 모아 뒀어요.",
+   "emphasis": [
+    "서울샵"
+   ],
+   "role": "cta",
+   "sfx": "ding",
+   "visual": [
+    "skincare products flat lay",
+    "cosmetics products table"
+   ]
+  }
+ ],
+ "upload_summary": "공항패션은 피부 컨디션에서 완성돼요. 비행 전·기내·착륙 전에 챙기는 서울샵 피부템 3가지.",
+ "hashtags": [
+  "#공항패션",
+  "#기내뷰티",
+  "#여행템",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}
