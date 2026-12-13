@@ -1,1 +1,1 @@
-{"day": "2026-12-13", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-13-wp_medicaltour-dc2364ea", "claimed_at": "2026-12-13T18:48:33.618770+09:00", "run_id": 49094707523, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-13", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/laser-treatment-prices-seoul-costs-for-foreign-patients/", "published_at": "2026-12-13T09:52:47Z"}
