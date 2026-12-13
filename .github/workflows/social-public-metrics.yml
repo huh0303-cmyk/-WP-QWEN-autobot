@@ -41,11 +41,13 @@ jobs:
           SOCIAL_METRICS_AUTH_JSON: ${{ secrets.SOCIAL_METRICS_AUTH_JSON }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
         run: python scripts/social_public_snapshot.py
+      - name: Rebuild revenue S/A/B dashboard with fresh social numbers (read-only)
+        run: python scripts/revenue_dashboard.py
       - name: Commit daily metrics and history
         run: |
           git config user.name "korea365-social-metrics-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/social_metrics.json data/social_metrics_history/
+          git add docs/social_metrics.json data/social_metrics_history/ docs/revenue_dashboard.json
           if git diff --cached --quiet; then
             echo "No social metrics changes"
           else
