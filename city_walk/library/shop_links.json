@@ -1,16 +1,54 @@
 {
  "_note": "Only Coupang Partners links that already exist (made by the Chairman in the Partners portal; host link.coupang.com) and the Seoul Shop storefront. No API key exists in the repo, so new links (e.g. Coupang Travel hotel pages per city) must be added here by hand once created in the portal.",
- "disclosure": "이 영상 설명의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "seoulshop": {"label": "서울샵 (여행 추천템 모음)", "card": "서울샵 추천템", "url": "https://influencers.coupang.com/s/seoulshop"},
+ "disclosure": "이 영상 설명의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\nAs a Coupang Partners affiliate, we may earn a commission from links in this description.",
+ "seoulshop": {
+  "label": "서울샵 · 여행 추천템 / Seoul Shop · Travel Picks",
+  "card": "서울샵 추천템",
+  "url": "https://influencers.coupang.com/s/seoulshop"
+ },
  "common": [
-  {"label": "정동진 여행 상품", "card": "정동진 여행", "url": "https://link.coupang.com/a/ihLBBmIfU4", "source": "Chairman's existing Partners link (relayed by the main chat 2026-12-13)"},
-  {"label": "여행용 멀티 어댑터 (전세계 콘센트)", "card": "여행용 멀티 어댑터", "url": "https://link.coupang.com/a/imOi7CHG2u", "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"},
-  {"label": "고속충전 보조배터리 20000mAh", "card": "보조배터리 20000mAh", "url": "https://link.coupang.com/a/imOpuSDPz2", "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"},
-  {"label": "캐리어 공간 70% 줄이는 압축 파우치", "card": "여행 압축 파우치", "url": "https://link.coupang.com/a/imOqO5qtcO", "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"},
-  {"label": "기내용 메모리폼 목베개", "card": "기내 목베개", "url": "https://link.coupang.com/a/imOCJ13HUG", "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"},
-  {"label": "캐리어 수화물 디지털 저울", "card": "수화물 저울", "url": "https://link.coupang.com/a/imOr5nW5FQ", "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"}
+  {
+   "label": "정동진 여행 상품 · Jeongdongjin Trip (Korea)",
+   "card": "정동진 여행",
+   "url": "https://link.coupang.com/a/ihLBBmIfU4",
+   "source": "Chairman's existing Partners link (relayed by the main chat 2026-12-13)"
+  },
+  {
+   "label": "여행용 멀티 어댑터 · Universal Travel Adapter",
+   "card": "여행용 멀티 어댑터",
+   "url": "https://link.coupang.com/a/imOi7CHG2u",
+   "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"
+  },
+  {
+   "label": "고속충전 보조배터리 20000mAh · 20000mAh Power Bank",
+   "card": "보조배터리 20000mAh",
+   "url": "https://link.coupang.com/a/imOpuSDPz2",
+   "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"
+  },
+  {
+   "label": "캐리어 압축 파우치 · Compression Packing Pouches",
+   "card": "여행 압축 파우치",
+   "url": "https://link.coupang.com/a/imOqO5qtcO",
+   "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"
+  },
+  {
+   "label": "기내용 메모리폼 목베개 · Memory Foam Neck Pillow",
+   "card": "기내 목베개",
+   "url": "https://link.coupang.com/a/imOCJ13HUG",
+   "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"
+  },
+  {
+   "label": "수화물 디지털 저울 · Digital Luggage Scale",
+   "card": "수화물 저울",
+   "url": "https://link.coupang.com/a/imOr5nW5FQ",
+   "source": "data/affiliate/ktrip365-10-slot-catalog.json (verified)"
+  }
  ],
  "city": {
-  "newyork": [], "london": [], "paris": [], "seoul": [], "bangkok": []
+  "newyork": [],
+  "london": [],
+  "paris": [],
+  "seoul": [],
+  "bangkok": []
  }
 }
