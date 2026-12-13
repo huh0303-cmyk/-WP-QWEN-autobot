@@ -184,6 +184,21 @@ def main():
             continue
         caps.append(dict(png=OV.label(os.path.join(cap, "lab_%02d.png" % i), lab.upper()), start=s, end=s + 4.6))
         last_lab, last_txt = s, lab
+    # shop cards (lower right) pointing to the description links; YouTube cards cannot carry shopping links
+    shop = json.load(open(os.path.join(HERE, "library", "shop_links.json"), encoding="utf-8"))
+    common = shop["common"][:]
+    fixed = [c for c in common if "정동진" in c["label"]]
+    others = [c for c in common if c not in fixed]
+    rng.shuffle(others)
+    picks = shop["city"].get(city, [])[:1] + fixed + others[:2] + [shop["seoulshop"]]
+    t_card, k = 32.0, 0
+    while t_card + 7 < total - 20:
+        it = picks[k % len(picks)]
+        caps.append(dict(png=OV.shop_card(os.path.join(cap, "card_%02d.png" % k),
+                                          "여행 준비 추천  ·  TRAVEL PICK" if it is not shop["seoulshop"] else "SEOUL SHOP",
+                                          it["card"]), start=t_card, end=t_card + 6.5))
+        t_card += 115.0
+        k += 1
     caps.append(dict(png=OV.ending(os.path.join(cap, "ending.png"), cfg.get("ending", "SEE YOU IN " + cfg["title"]),
                                    cfg["country"], cfg["font"]), start=total - 8.5, end=total - 0.4))
 
@@ -263,7 +278,8 @@ def main():
     meta = dict(city=city, date_kst=today, seconds=round(got, 1), clips=[c["key"] for c in plan],
                 music=[dict(title=m["title"], artist=m["artist"], license=m["license"], source=m["source"]) for m in tracks],
                 clip_credits=[dict(key=c["key"], page=c["page"], user=c.get("user", ""), license=lic[c["src"]]) for c in plan],
-                chapters=chapters, preview=preview)
+                chapters=chapters, preview=preview,
+                shop=[dict(label=c["label"], url=c["url"]) for c in picks], disclosure=shop["disclosure"])
     json.dump(meta, open(os.path.join(outd, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shutil.rmtree(work, ignore_errors=True)
     print("DONE", outd, flush=True)

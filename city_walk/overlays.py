@@ -149,3 +149,33 @@ def ending(path, big, small, title_font):
     d.line([((W - 90) / 2, bottom + 36), ((W + 90) / 2, bottom + 36)], fill=GOLD + (255,), width=2)
     spaced(d, ((W - ws) / 2, bottom + 64), small, g, GOLD + (255,), 22)
     return finish(L, path, (patch_ellipse((140, H / 2 - 330, W - 140, H / 2 + 300), 120, 90),), shadow=0.6, blur=10, offset=4)
+
+
+KR = "NotoSansKR.ttf@Bold"
+KR_LIGHT = "NotoSansKR.ttf@Medium"
+
+
+def shop_card(path, kicker, name, hint="설명란 링크  ↓  LINK IN DESCRIPTION"):
+    """Small lower-right card that looks like a product card (YouTube cards cannot carry shopping links)."""
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    fk, fn, fh = font(KR_LIGHT, 24), font(KR, 38), font(KR_LIGHT, 22)
+    wk, wn, wh = d.textlength(kicker, font=fk), d.textlength(name, font=fn), d.textlength(hint, font=fh)
+    bw = int(max(wk, wn, wh) + 2 * 34 + 14)
+    bh = 150
+    x1, y1 = W - 96, H - 96
+    x0, y0 = x1 - bw, y1 - bh
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle((x0 + 4, y0 + 8, x1 + 4, y1 + 8), 22, fill=(0, 0, 0, 120))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(12))
+    d.rounded_rectangle((x0, y0, x1, y1), 22, fill=(14, 18, 30, 215), outline=GOLD + (230,), width=2)
+    d.rectangle((x0 + 22, y0 + 26, x0 + 28, y1 - 26), fill=GOLD + (255,))
+    tx = x0 + 48
+    d.text((tx, y0 + 18), kicker, font=fk, fill=GOLD + (255,))
+    d.text((tx, y0 + 50), name, font=fn, fill=WHITE + (255,))
+    d.text((tx, y0 + 108), hint, font=fh, fill=CREAM + (220,))
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(shadow)
+    out.alpha_composite(L)
+    out.save(path)
+    return path
