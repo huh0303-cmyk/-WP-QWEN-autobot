@@ -1,0 +1,81 @@
+{
+  "run_id": "49095791579",
+  "report": {
+    "checked_at_kst": "2026-12-13T19:01:17.412721+09:00",
+    "operation": "due",
+    "destinations": [
+      {
+        "slot_id": "2026-12-13:threads:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:threads:korean_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:seoul_journal1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "source-backed reviewed queue item required"
+      },
+      {
+        "slot_id": "2026-12-13:threads:seoul_journal1:1",
+        "status": "MISSING_CREDENTIALS"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "identity mismatch"
+      },
+      {
+        "slot_id": "2026-12-13:threads:chinese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:threads:english_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-13:instagram:korean_sos1:1",
+        "status": "PUBLISHED",
+        "public_url": "https://www.instagram.com/p/Dg4nb94DKVD/"
+      }
+    ],
+    "blocked_or_failed": 7
+  },
+  "verified_public_receipts": [
+    {
+      "status": "PUBLISHED",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "at_kst": "2026-12-13T19:01:17.412721+09:00",
+      "content_sha256": "4048c894b68c4e2fa2a37c1894afd676bac68d1354c3daf4622a9749271a5ad6",
+      "content_model": "reviewed-lesson-005-2026-12-09",
+      "operation": "due",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-13_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-13_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "미안해요.",
+          "미안합니다.",
+          "늦어서 미안합니다."
+        ]
+      },
+      "lesson_number": 5,
+      "caption": "📚 오늘의 한국어 초급 · 5강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 미안해요. · mianhaeyo\n미안해요 | 미안한 마음을 전하는 말\nI am sorry.\n\n② 미안합니다. · mianhamnida\n미안함니다 | 공손하게 사과하는 말\nI am sorry.\n\n③ 늦어서 미안합니다. · neujeoseo mianhamnida\n느저서 미안함니다 | 늦게 도착해 사과하는 말\nI am sorry I am late.",
+      "id": "17933539728431057",
+      "public_url": "https://www.instagram.com/p/Dg4nb94DKVD/",
+      "published_at_kst": "2026-12-13T19:01:35.872167+09:00"
+    }
+  ]
+}
