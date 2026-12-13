@@ -115,7 +115,7 @@ function sitePanel(r){var v=r.visitors||{};var id='live-'+String(r.name).replace
  return '<div class="site"><div class="nm">'+link(r)+' <span class="badge bS">S</span></div>'+
  '<div class="big">'+
   '<div><div class="l">오늘 방문자 (지금까지)</div><div class="v" id="'+id+'">불러오는 중</div></div>'+
-  '<div><div class="l">어제 방문자'+(v.reference_date?' ('+day(v.reference_date)+')':'')+'</div><div class="v">'+num(v.yesterday)+'</div><div class="cmp">'+dtxt+'</div></div>'+
+  '<div><div class="l">어제 방문자 (사이트 카운터)'+(v.reference_date?' ('+day(v.reference_date)+')':'')+'</div><div class="v">'+num(v.yesterday)+'</div><div class="cmp">'+dtxt+'</div></div>'+
   '<div><div class="l">애드센스 어제</div><div class="v">'+money(r.latest_day_value)+'</div><div class="cmp">'+(r.daily_missing?'<span class="na">일별은 다음 07:00부터</span>':'이번 달 '+money(r.month_to_date))+'</div></div>'+
   '<div><div class="l">애드센스 올해 누적</div><div class="v">'+money(r.cumulative)+'</div><div class="cmp">누적 방문자 '+num(v.total)+'</div></div>'+
  '</div><div class="note">'+[avg,rpm,diag].filter(Boolean).join(' · ')+'</div>'+(warn.length?'<div class="note" style="color:#b91c1c;font-weight:700">애드센스 알림: '+warn.map(esc).join(' / ')+'</div>':'')+'</div>'}
