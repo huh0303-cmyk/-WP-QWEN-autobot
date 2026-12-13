@@ -1,0 +1,102 @@
+name: London AI Shorts Factory (samples, no upload)
+
+# 런던 AI 쇼츠 공장: 사람이 검토할 샘플 MP4만 만든다. 어떤 플랫폼에도 업로드하지 않는다.
+# Free stack: Pexels/Pixabay stock -> Qwen3-TTS 0.6B (CPU) + Whisper listening check -> ffmpeg 1080x1920.
+# Trigger: push of london_shorts_factory/jobs/queue.json on this branch, or manual run.
+# Output: branch london-shorts/samples, folder <run id>/ (MP4 + upload text + QC report).
+on:
+  push:
+    branches: [claude/project-thread-mcpac6]
+    paths: [london_shorts_factory/jobs/queue.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: london-shorts-factory
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      PYTHONUNBUFFERED: "1"
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PIXABAY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: read queue
+        id: q
+        run: |
+          python - <<'PY'
+          import json, os
+          q = json.load(open("london_shorts_factory/jobs/queue.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"probe={'true' if q.get('probe') else 'false'}\n")
+              f.write(f"jobs={'true' if q.get('jobs') else 'false'}\n")
+          print(q)
+          PY
+      - name: system packages
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg sox libsndfile1 fonts-noto-cjk
+          nproc; free -g
+      - uses: actions/cache@v4
+        if: steps.q.outputs.jobs == 'true'
+        with:
+          path: |
+            ~/.cache/pip
+            .hf
+          key: london-shorts-qwen3tts-v1
+          restore-keys: topik-longform-qwen3tts-v2
+      - name: python packages (CPU torch)
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile pillow numpy requests faster-whisper
+      - name: fonts
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          mkdir -p london_shorts_factory/fonts
+          cd london_shorts_factory/fonts
+          curl -sSL -o BlackHanSans-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf
+          curl -sSL -o NotoSansKR.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          ls -la
+      - name: store probe
+        if: steps.q.outputs.probe == 'true'
+        run: python london_shorts_factory/tools/probe_store.py out/store_probe || true
+      - name: make shorts
+        if: steps.q.outputs.jobs == 'true'
+        working-directory: london_shorts_factory
+        run: time python ci_run.py jobs/queue.json ../out
+      - name: publish samples to branch london-shorts/samples
+        if: always()
+        run: |
+          set -e
+          [ -d out ] || { echo "no output"; exit 0; }
+          git config user.name "london-shorts-bot"
+          git config user.email "london-shorts-bot@users.noreply.github.com"
+          dest="$RUNNER_TEMP/samples"
+          if git ls-remote --exit-code --heads origin london-shorts/samples >/dev/null; then
+            git clone -q --depth 1 --branch london-shorts/samples "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$dest"
+          else
+            mkdir -p "$dest"; cd "$dest"; git init -q; git checkout -q -b london-shorts/samples
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; cd -
+          fi
+          mkdir -p "$dest/${{ github.run_id }}"
+          cp -r out/. "$dest/${{ github.run_id }}/"
+          cd "$dest"
+          git add -A
+          git commit -q -m "london shorts samples run ${{ github.run_id }} [skip ci]" || exit 0
+          git push -q origin london-shorts/samples
