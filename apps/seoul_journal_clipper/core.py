@@ -463,7 +463,7 @@ def render(job, end_seconds=3.5):
         f"color=c=0x10131A:s={W}x{H}:r=30:d={dur}[bg];"
         f"[0:v]fps=30,crop={cw}:{ch}:{x}:{y},scale={W}:{st['h']},setsar=1[v];"
         f"[bg][v]overlay=0:{st['y']}:shortest=1[a];[a][1:v]overlay=0:0,ass=captions.ass,format=yuv420p[main];"
-        f"[0:a]aresample=48000,aformat=channel_layouts=stereo[ma];"
+        f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo[ma];"  # 음량만 맞춤(원음 유지)
         f"[2:v]fps=30,format=yuv420p,setsar=1,trim=duration={end_seconds}[end];"
         f"[3:a]atrim=duration={end_seconds}[ea];"
         f"[main][ma][end][ea]concat=n=2:v=1:a=1[outv][outa]"
