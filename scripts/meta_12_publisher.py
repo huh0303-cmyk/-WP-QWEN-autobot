@@ -4,6 +4,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from meta_12_identity import validated_user_id
+from meta_system_user import FB_BASE,instagram_ids,known_ids,system_token
 ROOT=Path(__file__).resolve().parents[1];POLICY=json.loads((ROOT/'config/meta_12_account_daily_policy.json').read_text(encoding='utf-8'))
 STATE=ROOT/'data/meta_12_publishing_receipts.json';READINESS=ROOT/'data/meta_12_destination_readiness.json';QUEUE=ROOT/'data/meta_12_seoul_journal_queue.json';KST=timezone(timedelta(hours=9));REPO='huh0303-cmyk/-WP-QWEN-autobot'
 
@@ -13,7 +14,12 @@ def api(url,token,method='GET',form=None):
     if body:headers['Content-Type']='application/x-www-form-urlencoded'
     try:
         with urllib.request.urlopen(urllib.request.Request(url,data=body,headers=headers,method=method),timeout=40) as r:return json.loads(r.read().decode('utf-8'))
-    except urllib.error.HTTPError as e:raise RuntimeError('Meta API HTTP '+str(e.code)) from None
+    except urllib.error.HTTPError as e:
+        # Keep Meta's own error code and short message for diagnosis; never the token.
+        try:
+            err=json.loads(e.read().decode('utf-8')).get('error',{});detail=f" code={err.get('code')} {str(err.get('message',''))[:100]}"
+        except Exception:detail=''
+        raise RuntimeError('Meta API HTTP '+str(e.code)+detail) from None
     except Exception as e:raise RuntimeError('Meta API request failed: '+type(e).__name__) from None
 
 def ready_gate():
@@ -29,6 +35,8 @@ def credentials():
     for a in POLICY['accounts']:
         for p in POLICY['platforms']:
             prefix=f"META_{p.upper()}_{a['key'].upper()}";token=os.environ.get(prefix+'_ACCESS_TOKEN','').strip();uid=os.environ.get(prefix+'_USER_ID','').strip()
+            # One non-expiring Business system-user token serves every Instagram account.
+            if p=='instagram' and system_token():token=system_token()
             if not token:missing.append(prefix)
             found[(p,a['key'])]=(token,uid)
     return found,missing
@@ -298,6 +306,46 @@ def selected_slots(slots,state,now,operation,destinations=''):
     return result
 
 
+def reconcile(state,creds,now):
+    """Safe retry: finish a failed publish only from its own saved container.
+
+    A container that Meta already shows as PUBLISHED is recorded, never posted
+    again. A FINISHED (ready, unpublished) container from today is published
+    once more. Anything else stays for a person to look at. One retry per slot.
+    """
+    changed=False;today=now.date().isoformat()
+    for slot_id,row in state.items():
+        if row.get('status')!='NEEDS_RECONCILIATION' or not row.get('container_id') or row.get('retries',0)>=1:continue
+        if not slot_id.startswith(today):continue
+        token,_=creds.get((row.get('platform'),row.get('account_key')),('',''))
+        uid=row.get('account_id','')
+        if not token or not uid:continue
+        row['retries']=row.get('retries',0)+1;changed=True
+        try:
+            if row['platform']=='instagram':
+                base=FB_BASE if token==system_token() else 'https://graph.instagram.com/v25.0'
+                status=api(f"{base}/{row['container_id']}?fields=status_code",token).get('status_code')
+                if status=='PUBLISHED':
+                    row.update({'status':'PUBLISHED','reconciled':True,'published_at_kst':now.isoformat()});continue
+                if status!='FINISHED':row['error']=f'container {status}';continue
+                pid=str(api(f'{base}/{uid}/media_publish',token,'POST',{'creation_id':row['container_id']}).get('id',''))
+                url=str(api(f'{base}/{pid}?fields=id,permalink',token).get('permalink',''))
+            else:
+                base='https://graph.threads.net/v1.0'
+                status=api(f"{base}/{row['container_id']}?fields=status",token).get('status')
+                if status=='PUBLISHED':
+                    row.update({'status':'PUBLISHED','reconciled':True,'published_at_kst':now.isoformat()});continue
+                if status!='FINISHED':row['error']=f'container {status}';continue
+                pid=str(api(f'{base}/{uid}/threads_publish',token,'POST',{'creation_id':row['container_id']}).get('id',''))
+                url=str(api(f'{base}/{pid}?fields=id,permalink',token).get('permalink',''))
+            if pid and url.startswith('https://'):
+                row.update({'status':'PUBLISHED','id':pid,'public_url':url,'published_at_kst':datetime.now(KST).isoformat(),'retried':True})
+                print(f"PUBLISHED_ON_RETRY destination={row['platform']}:{row.get('expected_handle')} url={url}",flush=True)
+        except Exception as e:
+            row['error']=('retry: '+str(e))[:120]
+    return changed
+
+
 def save_run_report(now, operation, outcomes):
     path=ROOT/'reports/meta_12_publish_run.json';path.parent.mkdir(exist_ok=True)
     report={'checked_at_kst':now.isoformat(),'operation':operation,'destinations':outcomes,
@@ -320,10 +368,16 @@ def main():
         requested={(p,a[p].lower().lstrip('@')) for a in POLICY['accounts'] for p in POLICY['platforms']}
         if approved!=requested:raise RuntimeError('Current SNS account master mismatch; publication blocked')
     creds,missing=credentials()
+    sys_ig={}
+    if system_token():
+        try:sys_ig=instagram_ids(system_token())
+        except Exception as e:print('SYSTEM_USER_LOOKUP_FAILED '+str(e)[:80],flush=True)
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     due=[];assets=[];changed=False;outcomes=[]
+    if operation!='preview' and reconcile(state,creds,now):
+        STATE.parent.mkdir(parents=True,exist_ok=True);STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit([str(STATE.relative_to(ROOT))],'meta: safe retry of failed 12-target publications')
     slots=selected_slots(plan(today),state,now,operation,os.environ.get('META_BOOTSTRAP_DESTINATIONS',''))
     for slot in slots:
         if os.environ.get('META_PUBLISH_PLATFORM') and slot['platform'] != os.environ['META_PUBLISH_PLATFORM']:continue
@@ -336,15 +390,21 @@ def main():
             outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
             continue
         try:
-            endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
-            me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
+            if slot['platform']=='instagram' and token==system_token():
+                ig_id=sys_ig.get(slot['expected_handle'].lower(),'') or uid or known_ids().get(slot['expected_handle'].lower(),'')
+                if not ig_id:raise RuntimeError('Instagram account has no known ID for the system user')
+                found=api(f'{FB_BASE}/{ig_id}?fields=id,username',token);me={'user_id':found.get('id',''),'username':found.get('username','')}
+            else:
+                endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
+                me=api(endpoint,token)
+            uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
                 raise RuntimeError('Final caption style gate failed; Threads requires short Korean banmal')
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
             if duplicate_content(account['key'],slot['platform'],post,state):raise RuntimeError('Duplicate content blocked')
-            row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
+            row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation,'account_id':uid}
             if slot['platform'] in ('instagram','threads'):
                 extension='jpg' if slot['platform']=='instagram' else 'png'
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.{extension}";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
@@ -365,8 +425,9 @@ def main():
     for slot,token,uid,row in due:
         try:
             if slot['platform']=='instagram':
-                base='https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
+                base=FB_BASE if token==system_token() else 'https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
                 if not cid:raise RuntimeError('Instagram container missing')
+                row['container_id']=cid
                 for _ in range(36):
                     status=api(f'{base}/{cid}?fields=status_code',token).get('status_code')
                     if status=='FINISHED':break
@@ -378,6 +439,7 @@ def main():
             else:
                 base='https://graph.threads.net/v1.0';container=api(f'{base}/{uid}/threads',token,'POST',{'media_type':'IMAGE','image_url':row['image_url'],'text':row['caption']});cid=str(container.get('id',''))
                 if not cid:raise RuntimeError('Threads container missing')
+                row['container_id']=cid
                 time.sleep(5);result=api(f'{base}/{uid}/threads_publish',token,'POST',{'creation_id':cid});pid=str(result.get('id',''))
                 verified=api(f'{base}/{pid}?fields=id,permalink',token);url=str(verified.get('permalink',''))
             if not pid or str(verified.get('id',''))!=pid or not url.startswith('https://'):raise RuntimeError('Public permalink verification failed')
