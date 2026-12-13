@@ -1,1 +1,1 @@
-{"day": "2026-12-13", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-13-wp_korea365-75c3fb66", "claimed_at": "2026-12-13T08:50:25.177242+09:00", "run_id": 49042357890, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-13", "status": "PUBLISHED", "public_url": "https://korea365.org/new-residents-must-complete-korea-digital-id-application-for-2026-public-services/", "published_at": "2026-12-12T23:54:11Z"}
