@@ -38,6 +38,58 @@ def live_count():
     return len(re.findall(r"adsbygoogle\.js", h))
 
 
+HELPER_NAME = "k365 temp: AdSense dedupe helper (auto-removed)"
+HELPER_PHP = r"""
+add_action('rest_api_init', function () {
+  register_rest_route('k365/v1', '/adsense-dedupe', array(
+    'methods' => array('GET', 'POST'),
+    'permission_callback' => function () { return current_user_can('manage_options'); },
+    'callback' => function ($req) {
+      $keys = array('ihaf_insert_header', 'ihaf_insert_body', 'ihaf_insert_footer');
+      $out = array('options' => array(), 'posts' => array(), 'changed' => array());
+      if ($req->get_method() === 'POST') {
+        $body = $req->get_json_params();
+        foreach ((array) ($body['options'] ?? array()) as $k => $v) {
+          if (in_array($k, $keys, true)) { update_option($k, $v); $out['changed'][] = $k; }
+        }
+        foreach ((array) ($body['posts'] ?? array()) as $pid => $content) {
+          wp_update_post(array('ID' => intval($pid), 'post_content' => $content));
+          $out['changed'][] = 'post:' . intval($pid);
+        }
+        if (function_exists('wpcode') && isset(wpcode()->cache)) { wpcode()->cache->cache_all_loaded_snippets(); }
+        if (function_exists('wp_cache_flush')) { wp_cache_flush(); }
+        do_action('litespeed_purge_all');
+      }
+      foreach ($keys as $k) { $out['options'][$k] = get_option($k, ''); }
+      $posts = get_posts(array('post_type' => array('wpcode', 'gp_elements'), 'post_status' => 'any', 'numberposts' => 300));
+      foreach ($posts as $p) {
+        if (strpos($p->post_content, 'adsbygoogle') !== false) {
+          $out['posts'][] = array('id' => $p->ID, 'type' => $p->post_type, 'title' => $p->post_title,
+            'status' => $p->post_status, 'content' => $p->post_content,
+            'location' => get_post_meta($p->ID, '_wpcode_location', true),
+            'hook' => get_post_meta($p->ID, '_generate_hook', true));
+        }
+      }
+      return $out;
+    },
+  ));
+});
+"""
+
+
+def with_helper(fn):
+    """Install a temporary admin-only REST helper via Code Snippets, run fn, then delete the helper."""
+    r = api("POST", "code-snippets/v1/snippets", json={"name": HELPER_NAME, "code": HELPER_PHP.strip(), "scope": "global", "active": True})
+    print("helper create:", r.status_code)
+    r.raise_for_status()
+    hid = r.json().get("id")
+    try:
+        return fn()
+    finally:
+        d = api("DELETE", f"code-snippets/v1/snippets/{hid}")
+        print("helper delete:", d.status_code)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -87,30 +139,47 @@ def main():
     if st.ok:
         hits = {k: str(v)[:300] for k, v in st.json().items() if "adsbygoogle" in str(v) or "ca-pub" in str(v)}
         print("\nsettings with ca-pub:", hits)
-    if not a.apply:
-        return
-    strip = {int(x) for x in a.strip_ids.split(",") if x.strip()}
-    strip_delayed = {int(x) for x in a.strip_delayed_ids.split(",") if x.strip()}
-    backup = {"site": SITE, "snippets": [s for s in hits if int(s.get("id")) in strip | strip_delayed]}
-    BACKUP.parent.mkdir(parents=True, exist_ok=True)
-    BACKUP.write_text(json.dumps(backup, ensure_ascii=False, indent=1), encoding="utf-8")
-    for s in hits:
-        sid = int(s.get("id"))
-        if sid not in strip | strip_delayed:
-            continue
-        code = s.get("code") or ""
-        new = code
-        if sid in strip:
-            new = LOADER.sub("", new)
-        if sid in strip_delayed:
-            new = DELAYED.sub("", new)
-        if new == code:
-            print(f"id={sid}: nothing to change")
-            continue
-        payload = {"name": s.get("name"), "code": new, "scope": s.get("scope"), "active": s.get("active"), "priority": s.get("priority")}
-        r = api("POST", f"code-snippets/v1/snippets/{sid}", json=payload)
-        print(f"id={sid}: saved HTTP {r.status_code}")
+    def probe_and_maybe_apply():
+        r = api("GET", "k365/v1/adsense-dedupe")
+        print("probe:", r.status_code)
         r.raise_for_status()
+        data = r.json()
+        for k, v in data["options"].items():
+            print(f"\n[{k}] loaders={len(LOADER.findall(v or ''))} delayed={len(DELAYED.findall(v or ''))}\n{(v or '')[:1200]}")
+        for p in data["posts"]:
+            c = p.get("content") or ""
+            print(f"\n[post {p['id']} {p['type']} {p['title']!r} {p['status']} loc={p.get('location')} hook={p.get('hook')}] loaders={len(LOADER.findall(c))} delayed={len(DELAYED.findall(c))}\n{c[:1200]}")
+        if not a.apply:
+            return
+        BACKUP.parent.mkdir(parents=True, exist_ok=True)
+        BACKUP.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        opts, posts = {}, {}
+        # Keep the one loader in the header; drop loader copies in body/footer and every 3-second delayed loader.
+        head = data["options"].get("ihaf_insert_header") or ""
+        keep_in_head = bool(LOADER.search(head))
+        for k, v in data["options"].items():
+            v = v or ""
+            new = DELAYED.sub("", v)
+            if k != "ihaf_insert_header" or not keep_in_head:
+                if k != "ihaf_insert_header":
+                    new = LOADER.sub("", new)
+            if new != v:
+                opts[k] = new
+        for p in data["posts"]:
+            c = p.get("content") or ""
+            new = DELAYED.sub("", c)
+            if keep_in_head:
+                new = LOADER.sub("", new)
+            if new != c:
+                posts[str(p["id"])] = new
+        print("\nchanges:", list(opts), list(posts))
+        if not opts and not posts:
+            return
+        r = api("POST", "k365/v1/adsense-dedupe", json={"options": opts, "posts": posts})
+        print("apply:", r.status_code, r.json().get("changed") if r.ok else r.text[:300])
+        r.raise_for_status()
+
+    with_helper(probe_and_maybe_apply)
     print("live adsbygoogle.js count after:", live_count())
 
 
