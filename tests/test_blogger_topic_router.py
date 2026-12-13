@@ -171,3 +171,27 @@ def test_public_source_fetch_stops_after_three_network_failures():
     with pytest.raises(requests.ConnectTimeout):
         fetch_public_wp_posts("https://example.com", session=session)
     assert session.get.call_count == 3
+
+
+def test_outlet_section_label_is_not_a_keyword():
+    from automation_hub.blogger_topic_router import _headline_phrases, is_outlet_fragment
+
+    assert is_outlet_fragment("건강한겨레")
+    assert is_outlet_fragment("한겨레 건강")
+    assert not is_outlet_fragment("독감 예방접종")
+    assert not is_outlet_fragment("비만 경향")
+    phrases = _headline_phrases("[건강한겨레] 겨울철 독감 예방접종 시기 - 한겨레")
+    assert not any("겨레" in phrase for phrase in phrases)
+    assert "독감 예방접종" in phrases
+
+
+def test_rank_topics_drops_outlet_section_label():
+    from automation_hub.blogger_topic_router import rank_topics
+
+    rows = [
+        {"title": "[건강한겨레] 겨울 독감 예방", "url": "https://a.example/1", "outlet": "Hankyoreh", "surface": "newspaper"},
+        {"title": "[건강한겨레] 관절 통증 관리", "url": "https://a.example/2", "outlet": "Google", "surface": "google"},
+        {"title": "건강한겨레 무릎 건강", "url": "https://a.example/3", "outlet": "Hankyoreh", "surface": "newspaper"},
+    ]
+    profile = {"site_key": "korea365"}
+    assert all("겨레" not in item.keyword for item in rank_topics(rows, profile=profile))
