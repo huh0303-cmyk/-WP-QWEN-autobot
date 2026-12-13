@@ -6,8 +6,13 @@ name: SeoulTopik long-form daily (Qwen3-TTS, PRIVATE upload)
 # Upload is PRIVATE only; making a video public is done by the owner.
 # Stop switch: repository variable TOPIK_LONGFORM_DISABLED=true.
 on:
+  # GitHub sometimes drops or delays scheduled runs (12-13 19:07 KST never fired),
+  # so the evening has four chances; the gate job lets only the first one build.
   schedule:
-    - cron: "7 10 * * *"   # 19:07 KST every day
+    - cron: "7 10 * * *"    # 19:07 KST
+    - cron: "17 11 * * *"   # 20:17 KST retry
+    - cron: "47 12 * * *"   # 21:47 KST retry
+    - cron: "7 14 * * *"    # 23:07 KST retry
   workflow_dispatch:
     inputs:
       series:
@@ -32,8 +37,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: g
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime as dt
+          st = json.load(open("data/topik_longform/state.json", encoding="utf-8"))
+          go = "true"
+          if os.environ["EVENT"] == "schedule" and st["receipts"]:
+              last = dt.datetime.fromisoformat(st["receipts"][-1]["uploaded_at_kst"])
+              hours = (dt.datetime.now(dt.timezone.utc) - last).total_seconds() / 3600
+              if hours < 12:
+                  go = "false"
+              print(f"last upload {hours:.1f} h ago")
+          print("go =", go)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={go}\n")
+          PY
+
   build:
-    if: ${{ vars.TOPIK_LONGFORM_DISABLED != 'true' && inputs.from_run == '' }}
+    needs: gate
+    if: ${{ vars.TOPIK_LONGFORM_DISABLED != 'true' && inputs.from_run == '' && needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -91,7 +123,7 @@ jobs:
           retention-days: 14
 
   upload:
-    needs: build
+    needs: [gate, build]
     if: ${{ always() && vars.TOPIK_LONGFORM_DISABLED != 'true' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.from_run != '')) && (github.event_name == 'schedule' || inputs.upload) }}
     runs-on: ubuntu-latest
     environment: youtube-channels

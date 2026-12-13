@@ -1,0 +1,52 @@
+name: SeoulTopik long-form - make one lesson PUBLIC (owner only)
+
+# Run by hand after the owner has watched the private video.
+# Only videos uploaded by topik-longform-daily.yml can be changed.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video id of the private lesson"
+        required: true
+      owner_confirmed:
+        description: "The owner watched it and wants it public"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: topik-longform-daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.owner_confirmed }}
+    runs-on: ubuntu-latest
+    environment: youtube-channels
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q google-api-python-client google-auth
+      - name: make public
+        working-directory: scripts/topik_longform_v2
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO }}
+          YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+        run: python make_public.py "${{ inputs.video_id }}" ../../data/topik_longform/state.json
+      - name: save
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/topik_longform/state.json
+          git commit -m "TOPIK long-form: lesson made public by owner [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
+          exit 1
