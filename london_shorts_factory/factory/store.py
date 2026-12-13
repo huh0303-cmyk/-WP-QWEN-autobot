@@ -50,6 +50,21 @@ def parse_html(html):
     return widgets
 
 
+def merge_payload(html, widgets):
+    """페이지 안 데이터(JSON)의 title 순서로 묶음별 상품을 보충 (HTML에 덜 그려진 상품까지)."""
+    t = html.replace('\\"', '"')
+    titles = [html_unescape(x) for x in re.findall(r'"title":"([^"]{2,300})"', t)]
+    names = {w["title"]: w for w in widgets}
+    cur = None
+    for x in titles:
+        if x in names:
+            cur = names[x]
+            continue
+        if cur is not None and x not in {i["name"] for i in cur["items"]}:
+            cur["items"].append({"name": x})
+    return [w for w in widgets if w["widget_id"] != "featured" or w["items"]]
+
+
 def fetch_catalog():
     html = _get(STORE_URL)
     widgets = parse_html(html)
