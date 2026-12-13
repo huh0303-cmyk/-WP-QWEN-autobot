@@ -70,6 +70,25 @@ add_action('rest_api_init', function () {
             'hook' => get_post_meta($p->ID, '_generate_hook', true));
         }
       }
+      $gh = get_option('generate_hooks', array());
+      $out['generate_hooks'] = array();
+      foreach ((array) $gh as $hk => $hv) { if (is_string($hv) && strpos($hv, 'adsbygoogle') !== false) { $out['generate_hooks'][$hk] = $hv; } }
+      $out['files'] = array();
+      $dirs = array(WPMU_PLUGIN_DIR, get_stylesheet_directory(), get_template_directory(), WP_PLUGIN_DIR);
+      foreach ($dirs as $dir) {
+        if (!is_dir($dir)) { continue; }
+        $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+        $n = 0;
+        foreach ($it as $f) {
+          if (++$n > 20000) { break; }
+          if (substr($f->getFilename(), -4) !== '.php' || $f->getSize() > 400000) { continue; }
+          $c = @file_get_contents($f->getPathname());
+          if ($c !== false && strpos($c, '3초 지연') !== false) {
+            $pos = strpos($c, 'adsbygoogle');
+            $out['files'][] = array('path' => str_replace(ABSPATH, '', $f->getPathname()), 'excerpt' => substr($c, max(0, $pos - 600), 900));
+          }
+        }
+      }
       return $out;
     },
   ));
@@ -149,6 +168,10 @@ def main():
         for p in data["posts"]:
             c = p.get("content") or ""
             print(f"\n[post {p['id']} {p['type']} {p['title']!r} {p['status']} loc={p.get('location')} hook={p.get('hook')}] loaders={len(LOADER.findall(c))} delayed={len(DELAYED.findall(c))}\n{c[:1200]}")
+        for hk, hv in (data.get("generate_hooks") or {}).items():
+            print(f"\n[generate_hooks {hk}]\n{hv[:800]}")
+        for f in data.get("files") or []:
+            print(f"\n[file {f['path']}]\n{f['excerpt']}")
         if not a.apply:
             return
         BACKUP.parent.mkdir(parents=True, exist_ok=True)
@@ -172,6 +195,14 @@ def main():
                 new = LOADER.sub("", new)
             if new != c:
                 posts[str(p["id"])] = new
+        for hk, hv in (data.get("generate_hooks") or {}).items():
+            print(f"\n[generate_hooks {hk}]\n{hv[:800]}")
+        for f in data.get("files") or []:
+            print(f"\n[file {f['path']}]\n{f['excerpt']}")
+        # Body and footer hold an exact copy of the header block: clear the copies.
+        for k in ("ihaf_insert_body", "ihaf_insert_footer"):
+            if (data["options"].get(k) or "").strip() and (data["options"].get(k) or "").strip() == head.strip():
+                opts[k] = ""
         print("\nchanges:", list(opts), list(posts))
         if not opts and not posts:
             return
