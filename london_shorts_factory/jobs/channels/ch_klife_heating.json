@@ -1,0 +1,221 @@
+{
+ "id": "ch_klife_heating",
+ "category": "life",
+ "badge": "K라이프",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "난방비 줄이는",
+  "line2": "겨울 생활 꿀팁 3",
+  "en": "3 easy ways to cut winter heating bills"
+ },
+ "products_shown": [],
+ "cta_chips": [
+  "난방 20도",
+  "내복·수면양말",
+  "뽁뽁이(에어캡)",
+  "가습기"
+ ],
+ "cta_line": "서울샵 생활 코너 · 링크는 고정댓글",
+ "cta_line_en": "Winter essentials at Seoul Shop (pinned comment)",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Joy_to_the_World_-_Diplomats_-_United_States_Air_Force_Band.mp3",
+ "bgm_credit": "Joy to the World (jazz) - The Diplomats, U.S. Air Force Band, Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.14,
+ "scenes": [
+  {
+   "text": "난방비 줄이는 법, 정부가 권하는 3가지예요.",
+   "en": "3 tips the government recommends to cut heating bills.",
+   "role": "hook",
+   "visual": [
+    "cozy apartment winter window snow",
+    "snow window cozy home"
+   ],
+   "must": [
+    "winter",
+    "snow",
+    "window",
+    "cozy",
+    "home"
+   ],
+   "emphasis": [
+    "3가지"
+   ],
+   "sfx": "whoosh",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "첫째, 난방 온도는 20도로 맞추세요.",
+   "en": "1. Set the heating to 20°C.",
+   "role": "body",
+   "visual": [
+    "thermostat adjusting temperature",
+    "smart thermostat hand"
+   ],
+   "must": [
+    "thermostat",
+    "temperature",
+    "heating"
+   ],
+   "emphasis": [
+    "20도"
+   ],
+   "sfx": "pop",
+   "tts_text": "첫째, 난방 온도는 이십 도로 맞추세요.",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "가구당 한 달 약 5,150원을 아낄 수 있어요.",
+   "en": "Saves about ₩5,150 a month per household.",
+   "role": "body",
+   "visual": [
+    "coins saving money jar",
+    "piggy bank coins"
+   ],
+   "must": [
+    "coin",
+    "money",
+    "saving",
+    "piggy"
+   ],
+   "emphasis": [
+    "5,150원"
+   ],
+   "tts_text": "가구당 한 달에 약 오천백오십 원을 아낄 수 있어요.",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "둘째, 내복과 수면양말을 챙겨 입으세요.",
+   "en": "2. Wear thermal underwear and warm socks.",
+   "role": "body",
+   "visual": [
+    "warm wool socks cozy",
+    "cozy socks blanket"
+   ],
+   "must": [
+    "sock",
+    "wool",
+    "cozy",
+    "blanket"
+   ],
+   "emphasis": [
+    "내복",
+    "수면양말"
+   ],
+   "sfx": "pop",
+   "image_prompt": "cozy fictional person's feet in thick knitted wool socks on a soft blanket, warm lamp light, winter evening at home, no face",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "체감온도가 약 3도 올라가요.",
+   "en": "It feels about 3°C warmer.",
+   "role": "body",
+   "visual": [
+    "woman wrapped blanket tea winter",
+    "warm tea blanket cozy"
+   ],
+   "must": [
+    "blanket",
+    "tea",
+    "cozy",
+    "warm"
+   ],
+   "emphasis": [
+    "3도"
+   ],
+   "tts_text": "체감 온도가 약 삼 도 올라가요.",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "셋째, 창문 안쪽에 뽁뽁이를 붙이세요.",
+   "en": "3. Stick bubble wrap on the inside of windows.",
+   "role": "body",
+   "visual": [
+    "bubble wrap window",
+    "window frost winter"
+   ],
+   "must": [
+    "bubble",
+    "window",
+    "frost"
+   ],
+   "emphasis": [
+    "뽁뽁이"
+   ],
+   "sfx": "pop",
+   "image_prompt": "transparent bubble wrap insulation sheet attached to the inside of an apartment window, winter city view with light snow outside, warm interior light",
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "두 겹으로 붙이면 단열이 더 잘 돼요.",
+   "en": "Two layers insulate even better.",
+   "role": "body",
+   "visual": [
+    "window snow outside warm inside",
+    "frosted window"
+   ],
+   "must": [
+    "window",
+    "snow",
+    "frost",
+    "winter"
+   ],
+   "emphasis": [
+    "두 겹"
+   ],
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "가습기를 같이 틀면 더 따뜻하게 느껴져요.",
+   "en": "A humidifier helps the room feel warmer.",
+   "role": "body",
+   "visual": [
+    "humidifier steam room",
+    "air humidifier mist"
+   ],
+   "must": [
+    "humidifier",
+    "mist",
+    "steam",
+    "diffuser"
+   ],
+   "emphasis": [
+    "가습기"
+   ],
+   "tag": "자료: 기후에너지환경부 2025.12"
+  },
+  {
+   "text": "겨울 생활템은 서울샵 생활 코너에 있어요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "서울샵"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "sources": [
+  "기후에너지환경부 겨울철 에너지 절약 안내 (대한민국 정책브리핑, 2025-12-18): 난방 20도 유지 시 가구당 월 약 5,150원 절약, 내복·수면양말 등으로 체감온도 약 3도 상승, 에어캡은 창문 안쪽·두 겹이 효과적, 가습기 병행"
+ ],
+ "upload_title": "난방비 줄이는 겨울 생활 꿀팁 3가지 | 3 ways to cut heating bills in Korea",
+ "upload_summary": "정부가 권하는 겨울 난방비 절약법: 난방 20도, 내복·수면양말, 창문 뽁뽁이. 가습기를 같이 쓰면 더 따뜻하게 느껴져요.",
+ "upload_summary_en": "Government tips for winter in Korea: keep heating at 20°C, wear warm layers, and add bubble wrap to windows.",
+ "hashtags": [
+  "#난방비절약",
+  "#겨울꿀팁",
+  "#K라이프",
+  "#생활꿀팁",
+  "#서울샵"
+ ]
+}

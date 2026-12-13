@@ -1,0 +1,210 @@
+{
+ "id": "ch_klife_daiso_scale",
+ "category": "life",
+ "badge": "K라이프",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "다이소몰 올해 판매 1위",
+  "line2": "청소템의 정체",
+  "en": "Daiso Mall's best-selling cleaner of 2026"
+ },
+ "products_shown": [],
+ "cta_chips": [
+  "요석·석회 제거제",
+  "고무장갑",
+  "환기"
+ ],
+ "cta_line": "서울샵 생활 코너 · 링크는 고정댓글",
+ "cta_line_en": "Home essentials at Seoul Shop (pinned comment)",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Joy_to_the_World_-_Diplomats_-_United_States_Air_Force_Band.mp3",
+ "bgm_credit": "Joy to the World (jazz) - The Diplomats, U.S. Air Force Band, Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.13,
+ "scenes": [
+  {
+   "text": "올해 다이소몰 청소 분야 판매 1위, 뭔지 아세요?",
+   "en": "Guess Daiso Mall's best-selling cleaner this year?",
+   "role": "hook",
+   "visual": [
+    "cleaning supplies bathroom",
+    "cleaning products spray"
+   ],
+   "must": [
+    "clean",
+    "spray",
+    "bathroom"
+   ],
+   "emphasis": [
+    "판매 1위"
+   ],
+   "sfx": "whoosh",
+   "tts_text": "올해 다이소몰 청소 분야 판매 일 위, 뭔지 아세요?",
+   "tag": "자료: 아성다이소 2026 연말결산"
+  },
+  {
+   "text": "바로 요석·석회 제거제예요.",
+   "en": "A toilet-scale and limescale remover.",
+   "role": "body",
+   "visual": [
+    "cleaning spray bottle",
+    "spray bottle cleaning"
+   ],
+   "must": [
+    "spray",
+    "clean",
+    "bottle"
+   ],
+   "emphasis": [
+    "요석·석회 제거제"
+   ],
+   "sfx": "pop",
+   "image_prompt": "unbranded white spray bottle of bathroom cleaner on a clean white bathroom counter, bright fresh light, no text, no logo",
+   "tts_text": "바로 요석 석회 제거제예요.",
+   "tag": "자료: 아성다이소 2026 연말결산"
+  },
+  {
+   "text": "변기 안쪽 누런 때, 솔로 문질러도 안 지워지죠?",
+   "en": "That yellow ring in the toilet won't scrub off, right?",
+   "role": "body",
+   "visual": [
+    "toilet brush cleaning",
+    "cleaning toilet bathroom"
+   ],
+   "must": [
+    "toilet",
+    "bathroom",
+    "clean"
+   ],
+   "emphasis": [
+    "누런 때"
+   ]
+  },
+  {
+   "text": "소변 성분이 굳어서 생긴 요석이라 그래요.",
+   "en": "It's urine scale: minerals that hardened.",
+   "role": "body",
+   "visual": [
+    "bathroom cleaning gloves",
+    "cleaning bathroom gloves"
+   ],
+   "must": [
+    "bathroom",
+    "clean",
+    "glove"
+   ],
+   "emphasis": [
+    "요석"
+   ]
+  },
+  {
+   "text": "수도꼭지의 하얀 얼룩은 물때, 석회고요.",
+   "en": "White crust on faucets is limescale.",
+   "role": "body",
+   "visual": [
+    "faucet water running",
+    "bathroom faucet tap"
+   ],
+   "must": [
+    "faucet",
+    "tap",
+    "water",
+    "sink"
+   ],
+   "emphasis": [
+    "석회"
+   ],
+   "sfx": "pop"
+  },
+  {
+   "text": "제품 안내대로 뿌리고 기다렸다가 닦아내세요.",
+   "en": "Spray, wait as directed, then wipe it off.",
+   "role": "body",
+   "visual": [
+    "wiping bathroom sink",
+    "cleaning sink cloth"
+   ],
+   "must": [
+    "clean",
+    "wipe",
+    "sink",
+    "bathroom"
+   ],
+   "emphasis": [
+    "기다렸다가"
+   ]
+  },
+  {
+   "text": "다른 세제, 특히 락스와는 절대 섞지 마세요.",
+   "en": "Never mix it with other cleaners, especially bleach.",
+   "role": "body",
+   "visual": [
+    "cleaning products bottles",
+    "bleach bottle"
+   ],
+   "must": [
+    "clean",
+    "bottle",
+    "bleach",
+    "detergent"
+   ],
+   "emphasis": [
+    "락스"
+   ],
+   "sfx": "pop"
+  },
+  {
+   "text": "창문 열고 환기하고, 고무장갑은 꼭 끼세요.",
+   "en": "Open a window and wear rubber gloves.",
+   "role": "body",
+   "visual": [
+    "rubber gloves cleaning",
+    "yellow rubber gloves"
+   ],
+   "must": [
+    "glove",
+    "clean"
+   ],
+   "emphasis": [
+    "고무장갑"
+   ]
+  },
+  {
+   "text": "생활 꿀템은 서울샵 생활 코너에서 확인하세요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "서울샵"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "sources": [
+  "아성다이소 '2026 다이소몰 연말결산' 발표 (위키트리 2026-12-07 보도): 청소 분야 판매량 1위 요석·석회 제거제"
+ ],
+ "upload_title": "다이소몰 올해 판매 1위 청소템, 요석·석회 제거제 | Daiso Mall's No.1 cleaner of 2026",
+ "upload_summary": "2026 다이소몰 연말결산 청소 분야 판매량 1위는 요석·석회 제거제였어요. 변기 요석과 수도꼭지 물때를 지우는 법과 꼭 지켜야 할 안전 수칙(다른 세제와 섞지 않기, 환기, 고무장갑)을 정리했어요.",
+ "upload_summary_en": "Daiso Mall's best-selling cleaning product of 2026: a toilet-scale and limescale remover. How to use it safely: never mix with bleach, ventilate, wear gloves.",
+ "hashtags": [
+  "#다이소",
+  "#청소꿀팁",
+  "#K라이프",
+  "#생활꿀팁",
+  "#서울샵"
+ ],
+ "fallback_visual": [
+  "cleaning bathroom",
+  "home cleaning"
+ ]
+}

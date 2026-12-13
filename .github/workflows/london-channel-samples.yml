@@ -1,0 +1,94 @@
+name: London Channel Samples (K-Health/K-Beauty/K-Life/Global Pick, no upload)
+
+# 런던 AI 쇼츠 공장: 사람이 검토할 샘플 MP4만 만든다. 어떤 플랫폼에도 업로드하지 않는다.
+# Free stack: Pexels/Pixabay stock -> Qwen3-TTS 0.6B (CPU) + Whisper listening check -> ffmpeg 1080x1920.
+# Trigger: push of london_shorts_factory/jobs/queue.json on this branch, or manual run.
+# Output: branch london-shorts/samples, folder <run id>/ (MP4 + upload text + QC report).
+on:
+  push:
+    branches: [claude/project-thread-ksdw44]
+    paths: [london_shorts_factory/jobs/channel_queue.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: london-channel-samples
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      PYTHONUNBUFFERED: "1"
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PIXABAY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: read queue
+        id: q
+        run: |
+          python - <<'PY'
+          import json, os
+          q = json.load(open("london_shorts_factory/jobs/channel_queue.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"probe={'true' if q.get('probe') else 'false'}\n")
+              f.write(f"jobs={'true' if q.get('jobs') else 'false'}\n")
+          print(q)
+          PY
+      - name: system packages
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg sox libsndfile1 fonts-noto-cjk
+          nproc; free -g
+      - uses: actions/cache@v4
+        if: steps.q.outputs.jobs == 'true'
+        with:
+          path: |
+            ~/.cache/pip
+            .hf
+          key: london-shorts-qwen3tts-v1
+          restore-keys: topik-longform-qwen3tts-v2
+      - name: python packages (CPU torch)
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile pillow numpy requests faster-whisper
+      - name: fonts
+        if: steps.q.outputs.jobs == 'true'
+        run: |
+          mkdir -p london_shorts_factory/fonts
+          cd london_shorts_factory/fonts
+          curl -sSL -o BlackHanSans-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf
+          curl -sSL -o NotoSansKR.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          curl -sSL -o Poppins-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf
+          ls -la
+      - name: make shorts
+        if: steps.q.outputs.jobs == 'true'
+        working-directory: london_shorts_factory
+        run: time python ci_run.py jobs/channel_queue.json ../out
+      - name: keep samples in a DRAFT release (not public; downloaded by Claude, then deleted)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          [ -d out ] || { echo "no output"; exit 0; }
+          cd out
+          zip -q -r ../channel_samples_${{ github.run_id }}.zip . -x "*.wav"
+          cd ..
+          ls -la channel_samples_${{ github.run_id }}.zip
+          gh release create "channel-samples-${{ github.run_id }}" --draft --target "${{ github.sha }}" \
+            --title "channel samples ${{ github.run_id }} (draft, review only)" --notes "Review-only samples. Not for publishing." \
+            "channel_samples_${{ github.run_id }}.zip"

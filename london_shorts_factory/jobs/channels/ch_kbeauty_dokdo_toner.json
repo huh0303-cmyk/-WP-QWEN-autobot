@@ -1,0 +1,198 @@
+{
+ "id": "ch_kbeauty_dokdo_toner",
+ "category": "beauty",
+ "badge": "K뷰티",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "토너 딱 하나만 산다면",
+  "line2": "라운드랩 독도 토너",
+  "en": "If you buy just one toner: Round Lab Dokdo"
+ },
+ "products_shown": [
+  {
+   "name": "라운드랩 1025 독도 토너",
+   "short": "라운드랩 독도 토너"
+  }
+ ],
+ "cta_line": "서울샵 뷰티 코너 · 링크는 고정댓글",
+ "cta_line_en": "Find it in Seoul Shop (pinned comment)",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Reverie.ogg",
+ "bgm_credit": "Claude Debussy - Rêverie (piano), Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.2,
+ "scenes": [
+  {
+   "text": "토너 하나만 고르라면, 저는 이거예요.",
+   "en": "If I could pick only one toner, it's this one.",
+   "role": "hook",
+   "visual": [
+    "toner bottle skincare",
+    "skincare bottle bathroom"
+   ],
+   "must": [
+    "toner",
+    "skincare",
+    "bottle"
+   ],
+   "emphasis": [
+    "하나만"
+   ],
+   "sfx": "whoosh",
+   "image_prompt": "hero shot of a clear unbranded toner bottle standing on wet white pebbles with gentle sea water ripples and morning light, cool blue and white tones, luxury skincare campaign"
+  },
+  {
+   "text": "라운드랩 독도 토너예요.",
+   "en": "Round Lab 1025 Dokdo Toner.",
+   "role": "body",
+   "visual": [
+    "toner bottle skincare",
+    "water splash skincare"
+   ],
+   "must": [
+    "toner",
+    "skincare",
+    "bottle",
+    "water"
+   ],
+   "emphasis": [
+    "독도 토너"
+   ],
+   "sfx": "pop",
+   "image_prompt": "clear toner liquid pouring onto a cotton pad, fresh water splash, bright white background, premium beauty macro photography"
+  },
+  {
+   "text": "울릉도 해양심층수를 담았어요.",
+   "en": "Made with deep sea water from Ulleungdo.",
+   "role": "body",
+   "visual": [
+    "deep blue ocean water",
+    "ocean waves aerial"
+   ],
+   "must": [
+    "ocean",
+    "sea",
+    "water",
+    "wave"
+   ],
+   "emphasis": [
+    "해양심층수"
+   ]
+  },
+  {
+   "text": "판테놀과 글리세린으로 촉촉하게 채워 줘요.",
+   "en": "Panthenol and glycerin keep skin hydrated.",
+   "role": "body",
+   "visual": [
+    "water drops skin",
+    "moisturizer skin texture"
+   ],
+   "must": [
+    "water",
+    "drop",
+    "skin",
+    "moistur"
+   ],
+   "emphasis": [
+    "판테놀",
+    "글리세린"
+   ],
+   "sfx": "pop",
+   "image_prompt": "crystal clear water droplets on a fictional young woman's dewy cheek, extreme close-up, soft daylight, clean beauty editorial, no makeup look"
+  },
+  {
+   "text": "수분을 채우면서 묵은 각질도 정리해요.",
+   "en": "Hydrates while gently clearing dead skin cells.",
+   "role": "body",
+   "visual": [
+    "woman cotton pad face",
+    "woman skincare cotton pad"
+   ],
+   "must": [
+    "cotton",
+    "pad",
+    "skin",
+    "face"
+   ],
+   "emphasis": [
+    "각질"
+   ],
+   "image_prompt": "fictional East Asian woman in her 20s gently wiping her cheek with a soaked cotton pad, minimalist bright bathroom, soft natural light, luxury skincare campaign"
+  },
+  {
+   "text": "모든 피부 타입용이라 부담이 없어요.",
+   "en": "Made for all skin types.",
+   "role": "body",
+   "visual": [
+    "woman skincare routine smiling",
+    "woman mirror skincare"
+   ],
+   "must": [
+    "skin",
+    "face",
+    "mirror",
+    "woman"
+   ],
+   "emphasis": [
+    "모든 피부"
+   ]
+  },
+  {
+   "text": "화장솜으로 닦고, 한 번 더 손으로 두드려 주세요.",
+   "en": "Wipe with a pad, then pat in a second layer.",
+   "role": "body",
+   "visual": [
+    "woman patting face skincare",
+    "woman applying toner hands"
+   ],
+   "must": [
+    "face",
+    "skin",
+    "hand",
+    "toner"
+   ],
+   "emphasis": [
+    "두드려"
+   ],
+   "sfx": "pop",
+   "image_prompt": "fictional young woman gently patting toner into her cheeks with both palms, eyes closed, serene expression, cream-toned bathroom, soft window light"
+  },
+  {
+   "text": "라운드랩 독도 토너, 서울샵에 담아 뒀어요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "서울샵"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "sources": [
+  "제품 설명(판매처 공개 정보): 울릉도 해양심층수 함유, 판테놀·글리세린, 수분 밸런스·각질 정리, 모든 피부 타입"
+ ],
+ "upload_title": "토너 딱 하나만 산다면, 라운드랩 독도 토너 | If you buy just one toner",
+ "upload_summary": "울릉도 해양심층수에 판테놀·글리세린을 담은 라운드랩 1025 독도 토너. 수분은 채우고 묵은 각질은 정리해 주는 데일리 토너예요. 화장솜으로 닦고 한 번 더 두드려 주세요.",
+ "upload_summary_en": "Round Lab 1025 Dokdo Toner with Ulleungdo deep sea water, panthenol and glycerin: hydrates and gently clears dead skin. For all skin types.",
+ "hashtags": [
+  "#라운드랩",
+  "#독도토너",
+  "#K뷰티",
+  "#토너추천",
+  "#서울샵"
+ ],
+ "fallback_visual": [
+  "skincare products",
+  "woman skincare"
+ ]
+}

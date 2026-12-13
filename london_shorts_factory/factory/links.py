@@ -39,7 +39,14 @@ def upload_pack(project):
     names = [p.get("short") or p["name"] for p in project.get("products_shown", [])]
     tags = project.get("hashtags", [])
     title = project.get("upload_title") or f"{project['title']['line1']} {project['title']['line2']}"
-    desc = [project.get("upload_summary", "").strip(), ""]
+    desc = [project.get("upload_summary", "").strip()]
+    if project.get("upload_summary_en"):
+        desc.append(project["upload_summary_en"].strip())
+    desc.append("")
+    if project.get("sources"):
+        desc.append("자료 출처 / Sources")
+        desc += [f"- {x}" for x in project["sources"]]
+        desc.append("")
     if names:
         desc.append("영상 속 상품")
         desc += [f"- {n}" for n in names]
@@ -49,6 +56,10 @@ def upload_pack(project):
     desc += ["", DISCLOSURE]
     if project.get("credits"):
         desc += ["", "영상 소스: " + ", ".join(sorted({c for c in project["credits"] if c}))]
+    if any(sc.get("ai_image") for sc in project.get("scenes", [])):
+        desc += ["일부 장면은 AI로 만든 연출 이미지입니다 (실제 상품·인물 사진 아님). / Some scenes are AI-generated illustrations."]
+    if project.get("bgm_credit"):
+        desc += ["배경음악 / Music: " + project["bgm_credit"]]
     desc += ["", " ".join(tags)]
     pinned = f"영상 속 상품은 서울샵에 모아 뒀어요 → {links[0][1]}\n{DISCLOSURE}"
     return {"title": title[:95], "description": "\n".join(desc).strip(), "pinned_comment": pinned,

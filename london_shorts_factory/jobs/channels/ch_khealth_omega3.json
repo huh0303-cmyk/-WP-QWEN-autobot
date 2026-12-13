@@ -1,0 +1,236 @@
+{
+ "id": "ch_khealth_omega3",
+ "category": "health",
+ "badge": "K헬스",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "오메가3 사기 전",
+  "line2": "뒷면 이것만 보세요",
+  "en": "Before you buy omega-3, check the back label"
+ },
+ "products_shown": [],
+ "cta_chips": [
+  "EPA+DHA 합계",
+  "하루 섭취량",
+  "건강기능식품 마크"
+ ],
+ "cta_line": "서울샵 건강 코너 · 링크는 고정댓글",
+ "cta_line_en": "Seoul Shop link in the pinned comment",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Musopen_-_Morning.ogg",
+ "bgm_credit": "Edvard Grieg - Morning Mood (Musopen Symphony Orchestra), Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.16,
+ "scenes": [
+  {
+   "text": "오메가3, 앞면 1000mg만 보고 사셨나요?",
+   "en": "Bought omega-3 for the big '1000mg' on the front?",
+   "role": "hook",
+   "visual": [
+    "omega 3 capsules",
+    "fish oil capsules"
+   ],
+   "must": [
+    "omega",
+    "fish oil",
+    "capsule"
+   ],
+   "emphasis": [
+    "1000mg"
+   ],
+   "sfx": "whoosh",
+   "image_prompt": "hand holding an unbranded amber omega-3 bottle with glossy golden fish oil soft-gel capsules, bright clean kitchen, morning light",
+   "tts_text": "오메가쓰리, 앞면 천 밀리그램만 보고 사셨나요?"
+  },
+  {
+   "text": "그 숫자는 대개 캡슐 무게라 진짜 함량이 아니에요.",
+   "en": "That number is usually the capsule weight, not the real dose.",
+   "role": "body",
+   "visual": [
+    "fish oil capsules close up",
+    "capsules hand"
+   ],
+   "must": [
+    "capsule",
+    "fish oil",
+    "omega",
+    "pill"
+   ],
+   "emphasis": [
+    "캡슐 무게"
+   ],
+   "image_prompt": "extreme close-up macro of translucent golden fish oil soft-gel capsules on white marble, sharp detail, premium supplement photography"
+  },
+  {
+   "text": "오메가3의 핵심은 EPA와 DHA예요.",
+   "en": "What matters in omega-3 is EPA and DHA.",
+   "role": "body",
+   "visual": [
+    "salmon fillet fresh",
+    "mackerel fish fresh"
+   ],
+   "must": [
+    "salmon",
+    "fish",
+    "mackerel"
+   ],
+   "emphasis": [
+    "EPA",
+    "DHA"
+   ],
+   "sfx": "pop",
+   "tts_text": "오메가쓰리의 핵심은 이피에이와 디에이치에이예요."
+  },
+  {
+   "text": "식약처는 세 가지에 도움을 줄 수 있다고 인정해요.",
+   "en": "Korea's MFDS says it may help in 3 ways.",
+   "role": "body",
+   "visual": [
+    "omega 3 capsules",
+    "fish oil supplement"
+   ],
+   "must": [
+    "omega",
+    "fish oil",
+    "capsule",
+    "supplement"
+   ],
+   "emphasis": [
+    "세 가지"
+   ],
+   "image_prompt": "three unbranded golden soft-gel capsules lined up on a light stone surface with soft shadow, minimal premium health product photo",
+   "tag": "자료: 식약처 기능성 기준 (데일리팜 2026.5)"
+  },
+  {
+   "text": "혈중 중성지질·혈행 개선, 하루 500~2,000mg.",
+   "en": "Triglycerides & blood flow: 500–2,000 mg a day.",
+   "role": "body",
+   "visual": [
+    "heart health healthy lifestyle",
+    "jogging morning park"
+   ],
+   "must": [
+    "jog",
+    "run",
+    "heart",
+    "healthy"
+   ],
+   "emphasis": [
+    "혈행 개선"
+   ],
+   "sfx": "pop",
+   "tts_text": "혈중 중성지질과 혈행 개선, 하루 오백에서 이천 밀리그램.",
+   "tag": "자료: 식약처 기능성 기준 (데일리팜 2026.5)"
+  },
+  {
+   "text": "건조한 눈 개선, 하루 600~2,240mg.",
+   "en": "Dry eyes: 600–2,240 mg a day.",
+   "role": "body",
+   "visual": [
+    "woman eyes close up",
+    "eye blinking"
+   ],
+   "must": [
+    "eye"
+   ],
+   "emphasis": [
+    "건조한 눈"
+   ],
+   "sfx": "pop",
+   "tts_text": "건조한 눈 개선, 하루 육백에서 이천이백사십 밀리그램.",
+   "tag": "자료: 식약처 기능성 기준 (데일리팜 2026.5)"
+  },
+  {
+   "text": "기억력 개선, 하루 900~2,000mg.",
+   "en": "Memory: 900–2,000 mg a day.",
+   "role": "body",
+   "visual": [
+    "reading book studying",
+    "person reading book"
+   ],
+   "must": [
+    "read",
+    "book",
+    "study"
+   ],
+   "emphasis": [
+    "기억력"
+   ],
+   "sfx": "pop",
+   "tts_text": "기억력 개선, 하루 구백에서 이천 밀리그램.",
+   "tag": "자료: 식약처 기능성 기준 (데일리팜 2026.5)"
+  },
+  {
+   "text": "그래서 뒷면의 EPA·DHA 합계부터 확인하세요.",
+   "en": "So check the EPA+DHA total on the back label first.",
+   "role": "body",
+   "visual": [
+    "reading supplement bottle label",
+    "vitamin bottle label hand"
+   ],
+   "must": [
+    "label",
+    "bottle",
+    "supplement",
+    "vitamin"
+   ],
+   "emphasis": [
+    "뒷면"
+   ],
+   "tts_text": "그래서 뒷면의 이피에이 디에이치에이 합계부터 확인하세요."
+  },
+  {
+   "text": "피를 묽게 하는 약을 드시면 약사와 먼저 상담하세요.",
+   "en": "On blood thinners? Talk to a pharmacist first.",
+   "role": "body",
+   "visual": [
+    "pharmacist talking customer",
+    "pharmacy counter pharmacist"
+   ],
+   "must": [
+    "pharmac",
+    "drugstore"
+   ],
+   "emphasis": [
+    "약사"
+   ]
+  },
+  {
+   "text": "서울샵 건강 코너에서 뒷면 함량까지 비교해 보세요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "뒷면 함량"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "sources": [
+  "식품의약품안전처 건강기능식품 기준 'EPA 및 DHA 함유 유지' 기능성·일일섭취량 (데일리팜 2026-05-06 보도)"
+ ],
+ "upload_title": "오메가3 사기 전, 뒷면 이것만 보세요 | Omega-3: check this before you buy",
+ "upload_summary": "오메가3는 앞면 숫자보다 뒷면의 EPA·DHA 합계가 중요해요. 식약처가 인정한 기능성 세 가지와 기능성별 하루 섭취량을 정리했어요. 질병 치료용이 아니며, 먹는 약이 있다면 약사·의사와 먼저 상담하세요.",
+ "upload_summary_en": "Omega-3 tip: the EPA+DHA total on the back label matters more than the number on the front. The 3 functions recognized by Korea's MFDS and daily amounts for each. Not a treatment; ask a pharmacist if you take medication.",
+ "hashtags": [
+  "#오메가3",
+  "#영양제",
+  "#건강기능식품",
+  "#K헬스",
+  "#서울샵"
+ ],
+ "fallback_visual": [
+  "supplement capsules",
+  "healthy lifestyle morning"
+ ]
+}

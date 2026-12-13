@@ -1,0 +1,215 @@
+{
+ "id": "ch_khealth_top4",
+ "category": "health",
+ "badge": "K헬스",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "한국인이 가장 많이 산",
+  "line2": "영양제 TOP4",
+  "en": "Top 4 supplements Koreans buy most"
+ },
+ "products_shown": [],
+ "cta_chips": [
+  "프로바이오틱스",
+  "종합비타민",
+  "단일 비타민",
+  "홍삼"
+ ],
+ "cta_line": "서울샵 건강 코너 · 링크는 고정댓글",
+ "cta_line_en": "Seoul Shop link in the pinned comment",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Musopen_-_Morning.ogg",
+ "bgm_credit": "Edvard Grieg - Morning Mood (Musopen Symphony Orchestra), Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.16,
+ "scenes": [
+  {
+   "text": "한국인이 가장 많이 산 영양제, 순서대로 볼게요.",
+   "en": "The supplements Koreans bought most, in order.",
+   "role": "hook",
+   "visual": [
+    "vitamin supplement bottles table",
+    "supplement pills bottle"
+   ],
+   "must": [
+    "vitamin",
+    "supplement",
+    "pill",
+    "capsule"
+   ],
+   "emphasis": [
+    "가장 많이"
+   ],
+   "sfx": "whoosh",
+   "image_prompt": "flat lay of four unbranded supplement bottles and scattered capsules on white marble, bright morning sunlight, fresh green leaves",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "가장 많이 산 건 프로바이오틱스, 유산균이에요.",
+   "en": "No.1: probiotics.",
+   "role": "body",
+   "visual": [
+    "probiotic capsules",
+    "yogurt healthy breakfast"
+   ],
+   "must": [
+    "probiotic",
+    "capsule",
+    "yogurt",
+    "pill"
+   ],
+   "emphasis": [
+    "프로바이오틱스"
+   ],
+   "sfx": "pop",
+   "image_prompt": "unbranded white probiotic capsule bottle beside a small glass of plain yogurt and blueberries, bright clean kitchen counter",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "두 번째는 종합비타민이에요.",
+   "en": "No.2: multivitamins.",
+   "role": "body",
+   "visual": [
+    "multivitamin tablets",
+    "vitamin pills colorful"
+   ],
+   "must": [
+    "vitamin",
+    "tablet",
+    "pill",
+    "supplement"
+   ],
+   "emphasis": [
+    "종합비타민"
+   ],
+   "sfx": "pop",
+   "image_prompt": "colorful multivitamin tablets in a minimal clear glass jar without label, soft daylight, pastel background",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "세 번째는 단일 비타민, 한 가지 성분 제품이에요.",
+   "en": "No.3: single-nutrient vitamins.",
+   "role": "body",
+   "visual": [
+    "vitamin capsules close up",
+    "vitamin d capsules"
+   ],
+   "must": [
+    "vitamin",
+    "capsule",
+    "pill",
+    "supplement"
+   ],
+   "emphasis": [
+    "단일 비타민"
+   ],
+   "sfx": "pop",
+   "image_prompt": "golden soft-gel vitamin capsules spilling from an unbranded amber bottle, sunlight, minimal beige background",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "네 번째는 홍삼이에요.",
+   "en": "No.4: Korean red ginseng.",
+   "role": "body",
+   "visual": [
+    "ginseng root",
+    "red ginseng"
+   ],
+   "must": [
+    "ginseng"
+   ],
+   "emphasis": [
+    "홍삼"
+   ],
+   "sfx": "pop",
+   "image_prompt": "Korean red ginseng roots and dark amber ginseng extract in a small ceramic bowl on dark walnut wood, premium traditional style, no packaging text",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "10가구 중 8가구 넘게 1년 안에 영양제를 샀어요.",
+   "en": "Over 8 in 10 households bought supplements last year.",
+   "role": "body",
+   "visual": [
+    "family breakfast table",
+    "family kitchen morning"
+   ],
+   "must": [
+    "family",
+    "breakfast",
+    "kitchen"
+   ],
+   "emphasis": [
+    "8가구"
+   ],
+   "tts_text": "열 가구 중 여덟 가구 넘게, 일 년 안에 영양제를 샀어요.",
+   "tag": "자료: 한국건강기능식품협회 2026 실태조사"
+  },
+  {
+   "text": "살 땐 건강기능식품 마크와 하루 섭취량부터 보세요.",
+   "en": "Check the official health-food mark and daily dose.",
+   "role": "body",
+   "visual": [
+    "reading supplement bottle label",
+    "vitamin bottle label hand"
+   ],
+   "must": [
+    "label",
+    "bottle",
+    "supplement",
+    "vitamin"
+   ],
+   "emphasis": [
+    "하루 섭취량"
+   ]
+  },
+  {
+   "text": "먹는 약이 있다면 약사와 먼저 상담하세요.",
+   "en": "Taking medication? Ask a pharmacist first.",
+   "role": "body",
+   "visual": [
+    "pharmacist talking customer",
+    "pharmacy counter pharmacist"
+   ],
+   "must": [
+    "pharmac",
+    "drugstore"
+   ],
+   "emphasis": [
+    "약사"
+   ]
+  },
+  {
+   "text": "서울샵 건강 코너에서 라벨까지 비교해 보세요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "라벨"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "sources": [
+  "한국건강기능식품협회 '2026 건강기능식품 시장 현황 및 소비자 실태조사' (원료별 구매 건수 순위, 데일리팜 2026-11-12 보도)"
+ ],
+ "upload_title": "한국인이 가장 많이 산 영양제 TOP4 | Top 4 supplements Koreans buy most",
+ "upload_summary": "2026 건강기능식품 소비자 실태조사에서 구매 건수가 많았던 영양제 4가지와, 살 때 확인할 점을 정리했어요. 먹는 약이 있다면 약사와 먼저 상담하세요.",
+ "upload_summary_en": "The 4 supplements Koreans bought most in the 2026 consumer survey, plus what to check before you buy.",
+ "hashtags": [
+  "#영양제",
+  "#건강기능식품",
+  "#K헬스",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}
