@@ -265,7 +265,10 @@ def focus_actions(s: list, a: list) -> list[str]:
         week_visits = avg7 * 7 if isinstance(avg7, (int, float)) else None
         low_rpm = (item.get("last7") is not None and week_visits and week_visits >= 700
                    and item["last7"] < week_visits / 1000 * LOW_RPM_USD)
-        if item["platform"] == "WordPress" and low_rpm:
+        real = (item.get("adsense_traffic") or {}).get("week_page_views")
+        if item["platform"] == "WordPress" and low_rpm and isinstance(real, int) and week_visits and real < week_visits * 0.2:
+            actions.append(f"{item['name']}: 애드센스가 센 실제 페이지뷰는 7일 {real:,}회뿐 (사이트 카운터 {week_visits:,}) — 구글 검색 유입 늘리기가 먼저")
+        elif item["platform"] == "WordPress" and low_rpm:
             actions.append(f"{item['name']}: 최근 7일 방문자 약 {week_visits:,}명인데 애드센스 ${item['last7']:.2f} — 광고 노출·자동광고 점검")
         elif item["platform"] == "WordPress" and item.get("last7") == 0:
             actions.append(f"{item['name']}: {seen}최근 7일 애드센스 수익 $0 — 광고 노출·자동광고 점검")

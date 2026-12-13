@@ -38,3 +38,9 @@ def test_focus_flags_site_with_visitors_but_almost_no_adsense():
     s = [{"platform": "WordPress", "name": "k-health365.com", "last7": 0.01, "visitors": {"avg7": 900, "yesterday": 913}}]
     actions = rd.focus_actions(s, [])
     assert actions and "애드센스" in actions[0] and "6,300" in actions[0]
+
+
+def test_focus_points_to_real_traffic_when_adsense_sees_few_page_views():
+    s = [{"platform": "WordPress", "name": "k-health365.com", "last7": 0.01,
+          "visitors": {"avg7": 900}, "adsense_traffic": {"week_page_views": 162}}]
+    assert "실제 페이지뷰" in rd.focus_actions(s, [])[0]
