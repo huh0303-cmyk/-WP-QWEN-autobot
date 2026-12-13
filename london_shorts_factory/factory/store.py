@@ -10,6 +10,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from html import unescape as html_unescape
+
 from .common import ROOT, save_json
 
 STORE_URL = "https://influencers.coupang.com/s/seoulshop"
@@ -35,10 +37,12 @@ def parse_html(html):
         wid, body = parts[i], parts[i + 1]
         m = re.search(r'widget__title[^>]*>(?:<[^>]+>)*([^<]+)<', body)
         title = m.group(1).strip() if m else ""
-        items = []
-        for pm in re.finditer(r'<img alt="[^"]*"[^>]*src="(https://[^"]+coupangcdn[^"]+)"[^>]*/>.*?lines="2">([^<]+)</div>',
-                              body, re.S):
-            items.append({"name": pm.group(2).strip(), "image": pm.group(1)})
+        items, seen = [], set()
+        for pm in re.finditer(r'lines="2">([^<]+)</div>', body):
+            name = html_unescape(pm.group(1).strip())
+            if name and name not in seen:
+                seen.add(name)
+                items.append({"name": name})
         widgets.append({"widget_id": wid, "title": title, "items": items})
     return widgets
 

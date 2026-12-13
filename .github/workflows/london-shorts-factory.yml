@@ -73,9 +73,6 @@ jobs:
           curl -sSL -o BlackHanSans-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf
           curl -sSL -o NotoSansKR.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
           ls -la
-      - name: store probe
-        if: steps.q.outputs.probe == 'true'
-        run: python london_shorts_factory/tools/probe_store.py out/store_probe || true
       - name: make shorts
         if: steps.q.outputs.jobs == 'true'
         working-directory: london_shorts_factory
