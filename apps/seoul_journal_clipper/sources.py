@@ -55,17 +55,29 @@ def spoken_date(title):
         return ""
 
 
+PRESS = ["JTBC", "MBC", "SBS", "KBS", "YTN", "연합뉴스", "채널A", "MBN", "TV조선", "TV CHOSUN"]
+KO = ["--extractor-args", "youtube:lang=ko"]  # 제목이 영어로 번역되지 않게
+
+
 def search_videos(query, days=2, limit=4):
-    """최근 영상 중 공식·방송 채널만. 게시일은 영상별로 다시 확인한다."""
-    url = ("https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
-           + "&sp=EgQIAxAB")  # 이번 주, 동영상
-    out = ytdlp("--flat-playlist", "--playlist-end", "30", "--print",
-                "%(id)s\t%(channel)s\t%(duration)s\t%(title)s", url, timeout=120)
-    rows = [line.split("\t", 3) for line in out.splitlines() if line.count("\t") >= 3]
-    rows = [r for r in rows if any(k in r[1] for k in OFFICIAL)][:limit * 2]
+    """최근 영상. 공식 채널 우선, 모자라면 방송사 현장영상. 게시일은 영상별로 다시 확인한다."""
+    rows = {}
+    for sp in ("EgQIAhAB", "EgQIAxAB"):  # 오늘, 이번 주
+        url = ("https://www.youtube.com/results?search_query=" + urllib.parse.quote(query) + "&sp=" + sp)
+        out = ytdlp(*KO, "--flat-playlist", "--playlist-end", "30", "--print",
+                    "%(id)s\t%(channel)s\t%(duration)s\t%(title)s", url, timeout=120)
+        for line in out.splitlines():
+            if line.count("\t") >= 3:
+                row = line.split("\t", 3)
+                rows.setdefault(row[0], row)
+    official = [r for r in rows.values() if any(k in r[1] for k in OFFICIAL)]
+    press = [r for r in rows.values() if r not in official and any(k in r[1] for k in PRESS)]
     since = (date.today() - timedelta(days=days)).strftime("%Y%m%d")
-    results = []
-    for vid, channel, dur, title in rows:
+    results, checked = [], 0
+    for vid, channel, dur, title in official + press:
+        if len(results) >= limit or checked >= limit * 4:
+            break
+        checked += 1
         try:
             up = ytdlp("--skip-download", "--print", "%(upload_date)s", "--",
                        f"https://www.youtube.com/watch?v={vid}", timeout=60).strip()
@@ -74,10 +86,8 @@ def search_videos(query, days=2, limit=4):
         if up < since:
             continue
         results.append({"url": f"https://www.youtube.com/watch?v={vid}", "channel": channel, "title": title,
-                        "duration": dur, "upload_date": f"{up[:4]}-{up[4:6]}-{up[6:]}",
-                        "speech_date": spoken_date(title)})
-        if len(results) >= limit:
-            break
+                        "official": any(k in channel for k in OFFICIAL), "duration": dur,
+                        "upload_date": f"{up[:4]}-{up[4:6]}-{up[6:]}", "speech_date": spoken_date(title)})
     return results
 
 
@@ -125,7 +135,7 @@ def morning_report():
             except Exception as e:
                 out.append(f"- 검색 실패({q}): {str(e)[:150]}")
         out += [f"- [{v['upload_date']} 게시 / 발언일 {v['speech_date'] or '확인 필요'}] {v['channel']} · "
-                f"{v['title']} — {v['url']}" for v in found]
+                f"{'' if v['official'] else '(방송사) '}{v['title']} — {v['url']}" for v in found]
         if not found:
-            out.append("- 최근 2일 공식 영상 없음 → 이 칸은 비워 둡니다")
+            out.append("- 최근 2일 영상을 검색에서 찾지 못했습니다 → 공식 채널을 직접 확인")
     return "\n".join(out) + "\n"
