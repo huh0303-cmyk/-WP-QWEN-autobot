@@ -1,0 +1,312 @@
+{
+ "id": "topik12_vocab_032",
+ "series_key": "12",
+ "lesson": 32,
+ "channel": "서울국제대학-TOPIK센터",
+ "series": "[TOPIK 1급-2급] 어휘",
+ "episode_label": "어휘 32강 · Lesson 32",
+ "thumb_label": "[TOPIK 1급-2급] 어휘 32강",
+ "title_ko": "옷을 살 때 쓰는 한국어",
+ "title_en": "Korean for buying clothes",
+ "title_vi": "Từ vựng tiếng Hàn sơ cấp bài 32",
+ "theme_vi": "Tiếng Hàn khi mua sắm quần áo",
+ "youtube_title": "[TOPIK1급-2급] 어휘 32강 - Vocabulary - Lesson 32 | Từ vựng tiếng Hàn sơ cấp bài 32",
+ "quiz_label": "TOPIK I 듣기 유형",
+ "next_title": "다음 시간: 어휘 33강 · 날씨와 계절을 말하는 한국어",
+ "voices": {
+  "teacher": "sohee",
+  "staff": "sohee",
+  "guest": "ryan"
+ },
+ "intro": {
+  "voice": "teacher",
+  "text": "안녕하세요. 서울국제대학 토픽센터입니다. 토픽 일급 이급 어휘 삼십이 강. 오늘의 주제는 옷을 살 때 쓰는 한국어입니다."
+ },
+ "words": [
+  {
+   "ko": "바지",
+   "rom": "ba-ji",
+   "en": "pants",
+   "vi": "quần",
+   "example": "바지를 하나 삽니다.",
+   "highlight": "바지",
+   "example_en": "I buy a pair of pants.",
+   "example_vi": "Tôi mua một cái quần."
+  },
+  {
+   "ko": "치마",
+   "rom": "chi-ma",
+   "en": "skirt",
+   "vi": "váy",
+   "example": "치마가 마음에 듭니다.",
+   "highlight": "치마",
+   "example_en": "I like the skirt.",
+   "example_vi": "Tôi thích chiếc váy."
+  },
+  {
+   "ko": "모자",
+   "rom": "mo-ja",
+   "en": "hat",
+   "vi": "mũ",
+   "example": "모자를 써봅니다.",
+   "highlight": "모자",
+   "example_en": "I try wearing a hat.",
+   "example_vi": "Tôi đội thử chiếc mũ."
+  },
+  {
+   "ko": "신발",
+   "rom": "sin-bal",
+   "en": "shoes",
+   "vi": "giày",
+   "example": "신발이 편합니다.",
+   "highlight": "신발",
+   "example_en": "The shoes are comfortable.",
+   "example_vi": "Đôi giày rất thoải mái."
+  },
+  {
+   "ko": "입다",
+   "rom": "ip-da",
+   "en": "to wear (clothes)",
+   "vi": "mặc",
+   "example": "코트를 입습니다.",
+   "highlight": "입습니",
+   "example_en": "I wear a coat.",
+   "example_vi": "Tôi mặc áo khoác."
+  },
+  {
+   "ko": "벗다",
+   "rom": "beot-da",
+   "en": "to take off",
+   "vi": "cởi",
+   "example": "신발을 벗습니다.",
+   "highlight": "벗습니",
+   "example_en": "I take off my shoes.",
+   "example_vi": "Tôi cởi giày ra."
+  },
+  {
+   "ko": "크다",
+   "rom": "keu-da",
+   "en": "to be big",
+   "vi": "lớn, rộng",
+   "example": "사이즈가 큽니다.",
+   "highlight": "",
+   "example_en": "The size is big.",
+   "example_vi": "Kích cỡ bị rộng."
+  },
+  {
+   "ko": "작다",
+   "rom": "jak-da",
+   "en": "to be small",
+   "vi": "nhỏ, chật",
+   "example": "옷이 너무 작습니다.",
+   "highlight": "작습니",
+   "example_en": "The clothes are too small.",
+   "example_vi": "Quần áo quá chật."
+  },
+  {
+   "ko": "비싸다",
+   "rom": "bi-ssa-da",
+   "en": "to be expensive",
+   "vi": "đắt",
+   "example": "이 바지는 비쌉니다.",
+   "highlight": "비쌉니",
+   "example_en": "These pants are expensive.",
+   "example_vi": "Chiếc quần này đắt."
+  },
+  {
+   "ko": "예쁘다",
+   "rom": "ye-ppeu-da",
+   "en": "to be pretty",
+   "vi": "đẹp",
+   "example": "색이 아주 예쁩니다.",
+   "highlight": "예쁩니",
+   "example_en": "The color is very pretty.",
+   "example_vi": "Màu sắc rất đẹp."
+  },
+  {
+   "ko": "멋있다",
+   "rom": "meot-it-da",
+   "en": "to be cool",
+   "vi": "ngầu, đẹp trai",
+   "example": "모자가 멋있습니다.",
+   "highlight": "멋있습니",
+   "example_en": "The hat is cool.",
+   "example_vi": "Chiếc mũ trông rất ngầu."
+  },
+  {
+   "ko": "색깔",
+   "rom": "saek-kkal",
+   "en": "color",
+   "vi": "màu sắc",
+   "example": "다른 색깔이 있습니까?",
+   "highlight": "색깔",
+   "example_en": "Do you have another color?",
+   "example_vi": "Có màu sắc khác không ạ?"
+  },
+  {
+   "ko": "사이즈",
+   "rom": "sa-i-jeu",
+   "en": "size",
+   "vi": "kích cỡ",
+   "example": "어떤 사이즈를 찾으십니까?",
+   "highlight": "사이즈",
+   "example_en": "What size are you looking for?",
+   "example_vi": "Bạn tìm kích cỡ nào?"
+  },
+  {
+   "ko": "입어보다",
+   "rom": "i-beo-bo-da",
+   "en": "to try on clothes",
+   "vi": "mặc thử",
+   "example": "한번 입어봅니다.",
+   "highlight": "입어봅니",
+   "example_en": "I try it on once.",
+   "example_vi": "Tôi mặc thử một lần."
+  },
+  {
+   "ko": "탈의실",
+   "rom": "tal-ui-sil",
+   "en": "fitting room",
+   "vi": "phòng thử đồ",
+   "example": "탈의실은 저기 있습니다.",
+   "highlight": "탈의실",
+   "example_en": "The fitting room is over there.",
+   "example_vi": "Phòng thử đồ ở đằng kia."
+  },
+  {
+   "ko": "깎아주다",
+   "rom": "kkak-ka-ju-da",
+   "en": "to give a discount",
+   "vi": "giảm giá",
+   "example": "조금만 깎아주세요.",
+   "highlight": "깎아주세요",
+   "example_en": "Please give a small discount.",
+   "example_vi": "Hãy giảm giá cho tôi một chút."
+  }
+ ],
+ "dialogue": {
+  "title": "옷 가게에서",
+  "title_en": "At a clothing store",
+  "lines": [
+   {
+    "role": "점원",
+    "role_en": "Clerk",
+    "voice": "staff",
+    "side": "left",
+    "ko": "어서 오십시오. 무엇을 찾으십니까?",
+    "en": "Welcome. What are you looking for?",
+    "vi": "Xin chào quý khách. Quý khách tìm gì ạ?"
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "바지를 사고 싶습니다.",
+    "en": "I want to buy pants.",
+    "vi": "Tôi muốn mua một chiếc quần."
+   },
+   {
+    "role": "점원",
+    "role_en": "Clerk",
+    "voice": "staff",
+    "side": "left",
+    "ko": "이 바지가 아주 예쁩니다. 입어보시겠습니까?",
+    "en": "These pants are very pretty. Would you like to try them on?",
+    "vi": "Chiếc quần này rất đẹp. Quý khách có muốn mặc thử không?"
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "네, 탈의실이 어디에 있습니까?",
+    "en": "Yes, where is the fitting room?",
+    "vi": "Vâng, phòng thử đồ ở đâu vậy?"
+   },
+   {
+    "role": "점원",
+    "role_en": "Clerk",
+    "voice": "staff",
+    "side": "left",
+    "ko": "저쪽에 있습니다. 사이즈가 맞으십니까?",
+    "en": "It is over there. Does the size fit you?",
+    "vi": "Nó ở đằng kia ạ. Kích cỡ có vừa không ạ?"
+   },
+   {
+    "role": "손님",
+    "role_en": "Customer",
+    "voice": "guest",
+    "side": "right",
+    "ko": "네, 딱 좋습니다. 이걸로 주세요.",
+    "en": "Yes, it is just right. I will take this.",
+    "vi": "Vâng, vừa vặn lắm. Cho tôi lấy cái này."
+   }
+  ]
+ },
+ "sentence_drill": true,
+ "review": true,
+ "quiz": [
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "이 바지가 어때요?",
+   "prompt_voice": "staff",
+   "options": [
+    "네, 바지를 입습니다.",
+    "사이즈가 아주 큽니다.",
+    "모자가 아주 멋있습니다.",
+    "아니요, 신발을 신습니다."
+   ],
+   "answer": 2,
+   "answer_text": "정답은 이 번입니다. 사이즈가 아주 큽니다."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "탈의실이 어디에 있어요?",
+   "prompt_voice": "staff",
+   "options": [
+    "저쪽에 있습니다.",
+    "가격이 아주 쌉니다.",
+    "다른 색깔이 없습니다.",
+    "조금만 깎아주세요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 저쪽에 있습니다."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "이 옷을 한번 입어볼까요?",
+   "prompt_voice": "staff",
+   "options": [
+    "아니요, 아주 비쌉니다.",
+    "네, 저기 탈의실이 있어요.",
+    "아니요, 바지를 삽니다.",
+    "네, 색깔이 아주 나쁩니다."
+   ],
+   "answer": 2,
+   "answer_text": "정답은 이 번입니다. 네, 저기 탈의실이 있어요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "이 신발이 너무 작아요.",
+   "prompt_voice": "staff",
+   "options": [
+    "그럼 큰 것으로 주세요.",
+    "그럼 탈의실로 가세요.",
+    "그럼 모자를 쓰세요.",
+    "그럼 신발을 벗으세요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 그럼 큰 것으로 주세요."
+  }
+ ],
+ "outro": {
+  "voice": "teacher",
+  "text": "오늘 배운 단어, 꼭 소리 내어 따라 해 보세요. 다음 시간에 또 만나요."
+ },
+ "written_at_kst": "2026-12-14T04:21:47.542632+09:00"
+}
