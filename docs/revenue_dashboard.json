@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-13T11:30:35+09:00",
+ "generated_at_kst": "2026-12-13T11:53:41+09:00",
  "stale_after_days": 3,
  "rules": {
   "S": "지금 돈이 들어오는 곳",
@@ -67,8 +67,8 @@
   }
  },
  "focus_today": [
+  "k-health365.com: 어제 방문자 913명인데 애드센스 누적이 $7.39에서 멈춤 — 광고 노출 점검",
   "서울국제대학-TOPIK센터: 매일 쇼츠 + 주 1~2회 롱폼으로 시청 시간 늘리기",
-  "k-health365.com: 누적 $7.39에서 멈춤 — 광고 노출 점검",
   "@seoultopik: 틱톡 앱 > 크리에이터 도구에서 보상 프로그램 가입 확인"
  ],
  "S": [
@@ -144,6 +144,32 @@
    "source": "AdSense API (매일 07:00 자동)",
    "read_at": "2026-12-13T07:22:39.752740+09:00",
    "auto_ads": true,
+   "visitors": {
+    "yesterday": 913,
+    "yesterday_delta": -255,
+    "reference_date": "2026-12-12",
+    "total": 38938,
+    "avg7": 942,
+    "avg_prev7": 775,
+    "spark14": [
+     197,
+     236,
+     707,
+     798,
+     1239,
+     888,
+     1361,
+     906,
+     926,
+     1070,
+     825,
+     789,
+     1168,
+     913
+    ],
+    "checked_at": "2026-12-13 07:22:49",
+    "live_url": "https://k-health365.com/wp-json/site-stats/v1/visitors"
+   },
    "latest_day": null,
    "latest_day_value": null,
    "month_to_date": null,

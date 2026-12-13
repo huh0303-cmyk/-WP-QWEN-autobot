@@ -88,6 +88,25 @@ def series_summary(days: dict[str, float], data_through: date, today: date, extr
     return block
 
 
+def site_visitors(row: dict, domain: str) -> dict:
+    """Previous-day visitors from the daily site-traffic workflow + a live 'today' endpoint the page reads."""
+    hist = [h for h in row.get("daily_history") or [] if isinstance(h.get("visitors"), (int, float))]
+    last7 = hist[-7:]
+    prev7 = hist[-14:-7]
+    return {
+        "yesterday": row.get("yesterday_visitors"),
+        "yesterday_delta": row.get("yesterday_delta"),
+        "reference_date": row.get("reference_date"),
+        "total": row.get("total_visitors"),
+        "avg7": round(sum(h["visitors"] for h in last7) / len(last7)) if last7 else None,
+        "avg_prev7": round(sum(h["visitors"] for h in prev7) / len(prev7)) if prev7 else None,
+        "spark14": [h["visitors"] for h in hist[-14:]],
+        "checked_at": row.get("checked_at"),
+        # Public, read-only counter on the site itself (CORS allows control.korea365.org).
+        "live_url": f"https://{domain}/wp-json/site-stats/v1/visitors",
+    }
+
+
 def adsense_items(today: date) -> tuple[list, list, list, dict]:
     ytd = load("data/adsense_revenue_by_domain.json")
     daily = load("data/adsense_daily.json")
@@ -95,6 +114,7 @@ def adsense_items(today: date) -> tuple[list, list, list, dict]:
     domains = ytd.get("domains") or {}
     per_day: dict[str, dict[str, float]] = daily.get("days") or {}
     checked = parse_day(ytd.get("checked_at_kst"))
+    visitors = (load("docs/visitor_metrics.json").get("sites") or {})
     meta = {"adsense_checked_at": ytd.get("checked_at_kst"), "adsense_daily_checked_at": daily.get("checked_at_kst")}
     for site in ytd.get("sites") or []:
         dom = site.get("domain") or ""
@@ -105,6 +125,7 @@ def adsense_items(today: date) -> tuple[list, list, list, dict]:
                     "currency": "USD", "cumulative": earned, "cumulative_label": "올해 누적",
                     "source": "AdSense API (매일 07:00 자동)", "read_at": ytd.get("checked_at_kst"),
                     "auto_ads": site.get("auto_ads_enabled")}
+            item["visitors"] = site_visitors(visitors.get(dom) or {}, dom)
             series = {d: v.get(dom, 0.0) for d, v in per_day.items()}
             if series:
                 # Yesterday KST is the last complete day.
@@ -226,11 +247,14 @@ def blogspot(today: date) -> tuple[list, list]:
 
 def focus_actions(s: list, a: list) -> list[str]:
     actions: list[str] = []
-    for item in s:
+    # AdSense sites first: k-health365 is the top daily priority.
+    for item in sorted(s, key=lambda i: i["platform"] != "WordPress"):
+        vis = (item.get("visitors") or {}).get("yesterday")
+        seen = f"어제 방문자 {vis:,}명인데 " if isinstance(vis, int) else ""
         if item["platform"] == "WordPress" and item.get("last7") == 0:
-            actions.append(f"{item['name']}: 최근 7일 애드센스 수익 $0 — 광고 노출·자동광고 점검")
+            actions.append(f"{item['name']}: {seen}최근 7일 애드센스 수익 $0 — 광고 노출·자동광고 점검")
         elif item["platform"] == "WordPress" and item.get("latest_day") is None:
-            actions.append(f"{item['name']}: 누적 ${item.get('cumulative')}에서 멈춤 — 광고 노출 점검")
+            actions.append(f"{item['name']}: {seen}애드센스 누적이 ${item.get('cumulative')}에서 멈춤 — 광고 노출 점검")
         if item["platform"] == "YouTube" and "down" in (item.get("trend7"), item.get("trend28")):
             actions.append(f"{item['name']}: 수익 하락 — 롱폼(강의 모음)·매일 쇼츠 발행으로 시청 시간 회복")
         elif item["platform"] == "YouTube":
