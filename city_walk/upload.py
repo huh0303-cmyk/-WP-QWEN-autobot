@@ -52,7 +52,12 @@ def texts(cfg, meta):
     ko_mood = "겨울 " if winter else ""
     en_mood = "Winter " if winter else ""
     title = "%s %s거리 걷기 %d분 | %s %sCity Walk 2026" % (ko, ko_mood, mins, en, en_mood)
-    d = ["%s(%s) %s거리를 %d분 동안 천천히 걷는 영상이에요. 말소리 없이 음악만 깔았어요." % (ko, ko_country, ko_mood, mins),
+    d = []
+    if meta.get("shop"):
+        d.append("\U0001F6D2 여행 준비 추천 (설명란 링크)")
+        d += ["\u25B6 %s\n%s" % (c["label"], c["url"]) for c in meta["shop"]]
+        d += [meta.get("disclosure", ""), ""]
+    d += ["%s(%s) %s거리를 %d분 동안 천천히 걷는 영상이에요. 말소리 없이 음악만 깔았어요." % (ko, ko_country, ko_mood, mins),
          "최근에 촬영된 고화질 거리 영상만 골라 한 편으로 이었어요. 여행 전 미리 걸어 보기, 공부·휴식 배경으로 좋아요.", "",
          "A calm %d-minute %swalk through %s, %s. Music only, no talking. Recent high-quality street footage."
          % (mins, en_mood.lower(), en, cfg["country"].title()), ""]
