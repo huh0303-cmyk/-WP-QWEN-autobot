@@ -193,7 +193,7 @@ def transcribe(job):
     wav = d / "clip.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", str(job["in"] - job["offset"]), "-t", str(job["out"] - job["in"]),
          "-i", str(d / "source.mp4"), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
-    model = WhisperModel(os.getenv("SJ_WHISPER", "large-v3-turbo"), device="cpu", compute_type="int8")
+    model = WhisperModel(os.getenv("SJ_WHISPER", "small"), device="cpu", compute_type="int8")
     hint = " ".join(x for x in [job["speaker"], job["keywords"], job["context"]] if x)
     segments, _ = model.transcribe(str(wav), language="ko", word_timestamps=True, vad_filter=True,
                                    initial_prompt=hint or None, condition_on_previous_text=False)
