@@ -31,6 +31,10 @@
    "visual": [
     "airport fashion woman walking",
     "woman airport terminal suitcase walking"
+   ],
+   "must": [
+    "airport",
+    "terminal"
    ]
   },
   {
@@ -43,6 +47,12 @@
    "visual": [
     "airplane cabin window seat",
     "airplane interior passengers"
+   ],
+   "must": [
+    "airplane",
+    "plane",
+    "cabin",
+    "flight"
    ]
   },
   {
@@ -54,6 +64,10 @@
    "visual": [
     "woman looking mirror makeup",
     "woman checking face mirror"
+   ],
+   "must": [
+    "makeup",
+    "mirror"
    ]
   },
   {
@@ -66,6 +80,11 @@
    "visual": [
     "applying face cream close up",
     "moisturizer cream jar hand"
+   ],
+   "must": [
+    "cream",
+    "moistur",
+    "skincare"
    ]
   },
   {
@@ -77,6 +96,11 @@
    "visual": [
     "blue cream jar skincare",
     "skincare cream product blue"
+   ],
+   "must": [
+    "cream",
+    "skincare",
+    "jar"
    ]
   },
   {
@@ -89,6 +113,9 @@
    "visual": [
     "woman sheet mask relaxing",
     "face sheet mask woman"
+   ],
+   "must": [
+    "mask"
    ]
   },
   {
@@ -100,6 +127,9 @@
    "visual": [
     "sheet mask package skincare",
     "facial mask pack skincare product"
+   ],
+   "must": [
+    "mask"
    ]
   },
   {
@@ -112,6 +142,10 @@
    "visual": [
     "applying sunscreen face woman",
     "sunscreen cream hand"
+   ],
+   "must": [
+    "sunscreen",
+    "sunblock"
    ]
   },
   {
@@ -122,8 +156,14 @@
    ],
    "role": "body",
    "visual": [
-    "sunscreen tube skincare product",
-    "sun cream bottle beach"
+    "sunscreen tube hand",
+    "applying sunscreen hand",
+    "sunscreen bottle"
+   ],
+   "must": [
+    "sunscreen",
+    "sunblock",
+    "cream"
    ]
   },
   {
@@ -136,6 +176,12 @@
    "visual": [
     "skincare products flat lay",
     "cosmetics products table"
+   ],
+   "must": [
+    "skincare",
+    "cosmetic",
+    "beauty",
+    "cream"
    ]
   }
  ],

@@ -64,7 +64,7 @@ def qwen_env():
 
 def run_qwen(lines, out_dir: Path, voice):
     job = {"out_dir": str(out_dir / "_raw"), "speaker": voice.get("speaker", "sohee"),
-           "size": voice.get("size", "0.6B"), "qc": voice.get("qc", True), "attempts": voice.get("attempts", 5),
+           "size": voice.get("size", "0.6B"), "qc": voice.get("qc", True), "attempts": voice.get("attempts", 6),
            "lines": lines}
     jf = out_dir / "_qwen_job.json"
     jf.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
@@ -105,6 +105,30 @@ def run_elevenlabs(lines, out_dir: Path, voice, settings):
     return rep
 
 
+def second_listen(report, adir: Path, voice):
+    """Qwen 쪽에 whisper 가 없어 길이만 본 줄은 공장 파이썬의 whisper 로 다시 듣는다."""
+    todo = [(lid, i) for lid, i in report.get("lines", {}).items() if i.get("why") == "길이만 확인"]
+    if not todo:
+        return report
+    import importlib.util
+    if not importlib.util.find_spec("faster_whisper"):
+        print("  [알림] whisper 가 없어 발음 검사는 건너뜁니다 (길이 검사만 통과)")
+        return report
+    jf = adir / "_asr_job.json"
+    out = adir / "_asr_out.json"
+    jf.write_text(json.dumps({"out": str(out), "items": [{"id": lid, "wav": str(adir / "_raw" / f"{lid}.wav"),
+                                                           "text": i["text"]} for lid, i in todo]}, ensure_ascii=False),
+                  encoding="utf-8")
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "asr_check.py"), str(jf)])
+    if out.exists():
+        for lid, r in load_json(out).items():
+            info = report["lines"][lid]
+            info.update(r)
+            ok = r["match"] >= 0.75
+            info["ok"], info["why"] = ok, ("ok" if ok else "발음 불일치")
+    return report
+
+
 def finish_line(src: Path, dst: Path, speed: float):
     """속도(음정 유지) + 음량 고르게 + 48k 스테레오."""
     af = []
@@ -138,10 +162,11 @@ def make_voice(project, pdir: Path, settings):
             report = run_elevenlabs(todo, adir, voice, settings)
         else:
             raise FactoryError(f"알 수 없는 음성 엔진: {engine}")
+        report = second_listen(report, adir, voice)
         bad = []
         for lid, info in report["lines"].items():
             # 듣기 검사: 끝까지 맞지 않거나(0.6 미만) 길이가 이상하면 이 영상은 만들지 않는다
-            if not info.get("ok") and (info.get("match", 0) < 0.6 or info.get("why") == "길이 이상"):
+            if not info.get("ok") and (info.get("match", 0) < 0.7 or info.get("why") == "길이 이상"):
                 bad.append(f"{info['text']} → 들린 말: {info.get('heard', '?')}")
         if bad:
             raise FactoryError("음성 듣기 검사 불합격 (영상 만들지 않음):\n  " + "\n  ".join(bad))

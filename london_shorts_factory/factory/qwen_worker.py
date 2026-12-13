@@ -26,6 +26,17 @@ def hlen(s):
     return len(norm(s))
 
 
+def missing_words(target, heard):
+    """대본의 어절 앞 두 글자가 들린 말에 없으면 '빠진 말'로 본다 (예: 탑승→가슴)."""
+    h = norm(heard)
+    out = []
+    for w in target.split():
+        nw = norm(w)
+        if len(nw) >= 2 and re.match(r"[가-힣]{2}", nw) and nw[:2] not in h:
+            out.append(w)
+    return out
+
+
 def text_ok(target, heard):
     t, h = norm(target), norm(heard)
     if not t:
@@ -33,7 +44,8 @@ def text_ok(target, heard):
     r = difflib.SequenceMatcher(None, t, h).ratio()
     if len(t) <= 5:
         return (t in h and len(h) <= len(t) + 4), r
-    return r >= 0.75, r
+    miss = missing_words(target, heard)
+    return (r >= 0.80 and not miss) or (r >= 0.92 and len(miss) <= 1), r
 
 
 def dur_ok(text, d):
@@ -89,13 +101,14 @@ def main():
                                  condition_on_previous_text=False)
         heard = " ".join(s.text for s in segs).strip()
         ok, r = text_ok(text, heard)
-        return ok, {"dur": round(d, 2), "heard": heard, "match": round(r, 3), "why": "ok" if ok else "발음 불일치"}
+        return ok, {"dur": round(d, 2), "heard": heard, "match": round(r, 3), "missing": missing_words(text, heard),
+                    "why": "ok" if ok else "발음 불일치"}
 
     failed = []
     for ln in job["lines"]:
         path = os.path.join(out, f"{ln['id']}.wav")
         best = None
-        for k in range(int(job.get("attempts", 5))):
+        for k in range(int(job.get("attempts", 6))):
             text = ln["text"] if k < 3 else ln["text"].rstrip(".!?") + "."
             t1 = time.time()
             w, sr = synth(text, 1234 + k * 101)

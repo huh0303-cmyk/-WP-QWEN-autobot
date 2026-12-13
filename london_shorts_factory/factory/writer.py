@@ -35,11 +35,12 @@ PROMPT = """너는 10년차 한국어 쇼핑 쇼츠 작가다. 아래 조건으�
 - 마지막 장면 role 은 "cta", 담백하게 서울샵으로 안내 (예: "서울샵에 모아 뒀어요").
 - 각 장면 visual 은 Pexels/Pixabay 에서 찾을 영어 검색어 2개 (대사와 화면이 정확히 맞게, 사람 얼굴 클로즈업보다 손·제품·장소 위주).
 - emphasis 는 자막에서 노란색으로 강조할 핵심 단어 1개.
+- must 는 그 장면 영상의 제목·태그에 꼭 들어가야 할 영어 단어 1~3개 (예: ["sunscreen"]).
 
 JSON 형식:
 {{"title": {{"line1": "9자 이내", "line2": "10자 이내 강조"}},
  "products_shown": [{{"name": "목록의 이름 그대로", "short": "화면용 12자 이내"}}],
- "scenes": [{{"text": "...", "tts_text": "...", "emphasis": ["..."], "visual": ["...", "..."], "role": "hook|body|cta", "sfx": "whoosh|pop|ding|"}}],
+ "scenes": [{{"text": "...", "tts_text": "...", "emphasis": ["..."], "visual": ["...", "..."], "must": ["..."], "role": "hook|body|cta", "sfx": "whoosh|pop|ding|"}}],
  "upload_summary": "설명 첫 줄 1문장", "hashtags": ["#..."]}}"""
 
 

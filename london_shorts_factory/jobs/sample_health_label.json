@@ -18,6 +18,12 @@
    "visual": [
     "vitamin supplement bottles pharmacy",
     "supplement pills bottle"
+   ],
+   "must": [
+    "vitamin",
+    "supplement",
+    "pill",
+    "capsule"
    ]
   },
   {
@@ -27,8 +33,15 @@
    ],
    "role": "body",
    "visual": [
-    "reading label supplement bottle",
-    "woman reading product label store"
+    "reading supplement bottle label",
+    "vitamin bottle label hand",
+    "supplement bottle hand"
+   ],
+   "must": [
+    "label",
+    "bottle",
+    "supplement",
+    "vitamin"
    ]
   },
   {
@@ -38,8 +51,14 @@
    ],
    "role": "body",
    "visual": [
-    "supplement capsules close up",
-    "vitamin capsules white background"
+    "vitamin capsules close up",
+    "supplement capsules spilling"
+   ],
+   "must": [
+    "capsule",
+    "pill",
+    "vitamin",
+    "supplement"
    ]
   },
   {
@@ -51,6 +70,12 @@
    "visual": [
     "grocery store shelf products",
     "supermarket aisle shopping"
+   ],
+   "must": [
+    "grocery",
+    "supermarket",
+    "store",
+    "food"
    ]
   },
   {
@@ -63,6 +88,12 @@
    "visual": [
     "pills in hand glass of water",
     "taking vitamin pill water"
+   ],
+   "must": [
+    "pill",
+    "vitamin",
+    "supplement",
+    "capsule"
    ]
   },
   {
@@ -74,6 +105,12 @@
    "visual": [
     "many supplement bottles table",
     "pill organizer weekly"
+   ],
+   "must": [
+    "pill",
+    "vitamin",
+    "supplement",
+    "bottle"
    ]
   },
   {
@@ -86,6 +123,10 @@
    "visual": [
     "pharmacist talking customer",
     "pharmacy counter pharmacist"
+   ],
+   "must": [
+    "pharmac",
+    "drugstore"
    ]
   },
   {
@@ -98,6 +139,11 @@
    "visual": [
     "online shopping phone supplements",
     "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
    ]
   }
  ],

@@ -27,6 +27,11 @@
    "visual": [
     "airport security check bag",
     "airport security tray luggage"
+   ],
+   "must": [
+    "airport",
+    "security",
+    "luggage"
    ]
   },
   {
@@ -38,7 +43,13 @@
    "role": "body",
    "visual": [
     "small travel bottles toiletries",
-    "travel size bottles"
+    "travel size cosmetic bottles",
+    "mini bottles cosmetics"
+   ],
+   "must": [
+    "bottle",
+    "toiletr",
+    "cosmetic"
    ]
   },
   {
@@ -48,8 +59,14 @@
    ],
    "role": "body",
    "visual": [
-    "shampoo bottle bathroom",
-    "large lotion bottle"
+    "shampoo bottle bathroom shelf",
+    "large lotion bottle",
+    "cosmetic bottles bathroom"
+   ],
+   "must": [
+    "bottle",
+    "shampoo",
+    "lotion"
    ]
   },
   {
@@ -60,8 +77,15 @@
    ],
    "role": "body",
    "visual": [
-    "clear plastic bag toiletries",
-    "packing toiletries ziplock bag"
+    "packing toiletries bag",
+    "cosmetic bag packing",
+    "toiletry bag suitcase"
+   ],
+   "must": [
+    "toiletr",
+    "cosmetic",
+    "bag",
+    "packing"
    ]
   },
   {
@@ -74,6 +98,12 @@
    "visual": [
     "packing suitcase travel",
     "travel cosmetics pouch packing"
+   ],
+   "must": [
+    "packing",
+    "suitcase",
+    "pouch",
+    "luggage"
    ]
   },
   {
@@ -85,6 +115,11 @@
    "visual": [
     "cleansing oil bottle skincare",
     "face cleansing oil pump"
+   ],
+   "must": [
+    "oil",
+    "cleans",
+    "bottle"
    ]
   },
   {
@@ -97,6 +132,11 @@
    "visual": [
     "serum dropper bottle skincare",
     "ampoule serum bottle"
+   ],
+   "must": [
+    "serum",
+    "ampoule",
+    "dropper"
    ]
   },
   {
@@ -109,6 +149,12 @@
    "visual": [
     "airplane takeoff window view",
     "airplane wing sky"
+   ],
+   "must": [
+    "airplane",
+    "plane",
+    "wing",
+    "flight"
    ]
   }
  ],

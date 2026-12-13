@@ -8,6 +8,7 @@
 """
 import json
 import random
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -65,6 +66,30 @@ def remember(ids):
     save_json(USED, {"ids": keep})
 
 
+STOP = {"a", "an", "the", "of", "in", "on", "with", "and", "at", "to", "close", "up", "video", "free", "stock", "footage"}
+
+
+def words(text):
+    return {w for w in re.findall(r"[a-z]+", (text or "").lower()) if len(w) > 2 and w not in STOP}
+
+
+def desc_of(c):
+    """영상 내용 설명: Pexels 는 페이지 주소의 제목, Pixabay 는 태그."""
+    page = c.get("page") or ""
+    slug = page.rstrip("/").rsplit("/", 1)[-1]
+    return words(slug.replace("-", " ") + " " + (c.get("tags") or ""))
+
+
+def relevance(c, query, must=None, avoid=None):
+    d = desc_of(c)
+    if avoid and d & set(avoid):
+        return -99
+    if must and not any(any(w.startswith(m) for w in d) for m in must):
+        return -99
+    q = words(query)
+    return sum(1 for w in q if any(x.startswith(w[:5]) for x in d))
+
+
 def search_videos(query, per=15):
     """후보 목록: {key, src, url, w, h, dur, credit, page, score}"""
     cands = []
@@ -99,7 +124,8 @@ def search_videos(query, per=15):
             if best:
                 cands.append({"key": f"pixabay_{v['id']}", "src": "pixabay", "url": best["url"], "w": best["width"],
                               "h": best["height"], "dur": v.get("duration") or 0, "credit": v.get("user"),
-                              "page": v.get("pageURL"), "portrait": best["height"] > best["width"]})
+                              "page": v.get("pageURL"), "portrait": best["height"] > best["width"],
+                              "tags": v.get("tags", "")})
     if not pk and not xk:
         raise FactoryError("PEXELS_API_KEY / PIXABAY_API_KEY 가 없습니다 (.env 확인).")
     for c in cands:
@@ -122,18 +148,29 @@ def search_photos(query, per=20):
                                     "orientation": "vertical", "min_height": 1600, "safesearch": "true"})
         for p in _get_json(f"https://pixabay.com/api/?{q}").get("hits", []):
             cands.append({"key": f"pixabayimg_{p['id']}", "src": "pixabay", "url": p.get("largeImageURL"),
-                          "credit": p.get("user"), "page": p.get("pageURL"), "score": 1})
+                          "credit": p.get("user"), "page": p.get("pageURL"), "score": 1, "tags": p.get("tags", "")})
     return [c for c in cands if c.get("url")]
 
 
-def pick_clip(queries, dest: Path, taken: set, prefer="video", seed=None):
-    """장면 하나에 맞는 클립 1개. queries 를 순서대로 시도, 겹치지 않는 가장 좋은 후보."""
+GLOBAL_AVOID = ["goldfish", "fish", "aquarium", "dog", "cat", "puppy", "kitten", "halloween", "zombie", "blood",
+                "gun", "weapon", "smoking", "cigarette", "beer", "wine", "alcohol", "bikini", "lingerie"]
+
+
+def pick_clip(queries, dest: Path, taken: set, prefer="video", seed=None, must=None, avoid=None):
+    """장면 하나에 맞는 클립 1개. queries 를 순서대로 시도, 겹치지 않고 내용이 맞는 가장 좋은 후보.
+    must: 영상 설명(제목·태그)에 꼭 있어야 할 영어 단어(앞부분 일치) 중 하나. avoid: 나오면 안 되는 단어."""
     rnd = random.Random(seed)
     used = _used()
+    avoid = list(avoid or []) + GLOBAL_AVOID
     dest.mkdir(parents=True, exist_ok=True)
     for q in queries:
         cands = search_videos(q) if prefer == "video" else []
         cands = [c for c in cands if c["key"] not in taken]
+        for c in cands:
+            c["rel"] = relevance(c, q, must, avoid)
+        cands = [c for c in cands if c["rel"] >= 1]   # 제목·태그가 검색어와 하나도 안 맞으면 버림
+        for c in cands:
+            c["score"] += 2 * c["rel"]
         fresh = [c for c in cands if c["key"] not in used]
         pool = fresh or cands
         if pool:
@@ -142,8 +179,9 @@ def pick_clip(queries, dest: Path, taken: set, prefer="video", seed=None):
             rnd.shuffle(best)
             c = sorted(best, key=lambda c: -c["score"])[0]
             out = _download(c["url"], dest / f"{c['key']}.mp4")
-            return {"file": str(out), "query": q, **{k: c[k] for k in ("key", "src", "credit", "page", "w", "h", "dur")}}
-        photos = [c for c in search_photos(q) if c["key"] not in taken]
+            return {"file": str(out), "query": q, "rel": c["rel"],
+                    **{k: c[k] for k in ("key", "src", "credit", "page", "w", "h", "dur")}}
+        photos = [c for c in search_photos(q) if c["key"] not in taken and relevance(c, q, must, avoid) >= 1]
         if photos:
             rnd.shuffle(photos)
             c = photos[0]

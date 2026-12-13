@@ -8,3 +8,4 @@ data/used_stock.json
 data/history.json
 data/scripts/
 __pycache__/
+sfx/

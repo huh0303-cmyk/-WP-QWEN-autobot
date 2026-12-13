@@ -85,7 +85,8 @@ def produce(script, settings, out_root: Path = None):
     for i, sc in enumerate(project["scenes"], 1):
         if sc.get("clip") and Path(sc["clip"]).exists():
             continue
-        got = stock.pick_clip(sc["visual"], pdir / "clips", taken, seed=zlib.crc32(f"{pid}{i}".encode()))
+        got = stock.pick_clip(sc["visual"], pdir / "clips", taken, seed=zlib.crc32(f"{pid}{i}".encode()),
+                               must=sc.get("must"), avoid=sc.get("avoid"))
         if not got:
             raise FactoryError(f"장면 {i}: 맞는 무료 영상을 찾지 못함 ({sc['visual']})")
         taken.add(got["key"])
