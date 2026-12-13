@@ -127,6 +127,15 @@ def adsense_items(today: date) -> tuple[list, list, list, dict]:
                     "source": "AdSense API (매일 07:00 자동)", "read_at": ytd.get("checked_at_kst"),
                     "auto_ads": site.get("auto_ads_enabled")}
             item["visitors"] = site_visitors(visitors.get(dom) or {}, dom)
+            traffic = {d: v.get(dom) for d, v in (daily.get("traffic") or {}).items() if v.get(dom)}
+            if traffic:
+                last = sorted(traffic)[-7:]
+                week = {k: sum((traffic[d].get(k) or 0) for d in last) for k in ("page_views", "ad_requests", "impressions", "clicks")}
+                item["adsense_traffic"] = {"last_day": last[-1], **{f"last_day_{k}": traffic[last[-1]].get(k) for k in week}, **{f"week_{k}": v for k, v in week.items()}}
+            alerts = [a for a in (daily.get("alerts") or []) if a.get("severity") in ("WARNING", "SEVERE")]
+            issues = daily.get("policy_issues") or []
+            item["adsense_alerts"] = [str(a.get("message") or a.get("type") or "")[:160] for a in alerts][:5]
+            item["policy_issues"] = [f"{i.get('entityType', '')} {i.get('site') or i.get('uri') or ''}: {i.get('action') or ''}".strip()[:160] for i in issues][:5]
             series = {d: v.get(dom, 0.0) for d, v in per_day.items()}
             if series:
                 # Yesterday KST is the last complete day.
