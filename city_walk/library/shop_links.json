@@ -45,7 +45,14 @@
   }
  ],
  "city": {
-  "newyork": [],
+  "newyork": [
+   {
+    "label": "뉴욕 호텔 · 쉐라톤 타임스 스퀘어 / NYC Hotel · Sheraton Times Square",
+    "card": "뉴욕 호텔",
+    "url": "https://link.coupang.com/a/jrEEaW5ea4",
+    "source": "Coupang Partners link made in the Chairman's account 2026-12-13 (Coupang Travel hotel)"
+   }
+  ],
   "london": [],
   "paris": [],
   "seoul": [],
