@@ -104,6 +104,10 @@ def font(kind="title") -> str:
     else:
         body += [Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"),
                  Path("/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf")]
+    if kind == "en":
+        for c in [FONTS / "Poppins-Bold.ttf", FONTS / "Poppins-SemiBold.ttf"]:
+            if Path(c).exists():
+                return str(c)
     order = (title + body) if kind == "title" else body
     for c in order:
         if Path(c).exists():

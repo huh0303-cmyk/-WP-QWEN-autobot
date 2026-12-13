@@ -1,0 +1,176 @@
+{
+ "id": "ch_globalpick_first5",
+ "category": "global",
+ "badge": "글로벌 픽",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560,
+  "badge_color": "4FC3F7"
+ },
+ "title": {
+  "line1": "외국인이 한국 와서",
+  "line2": "처음 놀라는 5가지",
+  "en": "5 things that surprise first-time visitors to Korea"
+ },
+ "products_shown": [],
+ "cta_line": "댓글로 알려 주세요",
+ "cta_line_en": "Which one surprised you most? Tell us below!",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Small_Note_Boogaloo_-_Airmen_of_Note_-_United_States_Air_Force_Band.mp3",
+ "bgm_credit": "Small Note Boogaloo - Airmen of Note, U.S. Air Force Band, Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.13,
+ "scenes": [
+  {
+   "text": "외국인이 한국에 처음 오면 놀라는 다섯 가지.",
+   "en": "5 things that surprise first-time visitors to Korea.",
+   "role": "hook",
+   "visual": [
+    "seoul city skyline",
+    "seoul night city"
+   ],
+   "must": [
+    "seoul",
+    "korea"
+   ],
+   "emphasis": [
+    "다섯 가지"
+   ],
+   "sfx": "whoosh"
+  },
+  {
+   "text": "하나, 인천공항이 넓고 깨끗해요.",
+   "en": "1. Incheon Airport is huge and spotless.",
+   "role": "body",
+   "visual": [
+    "incheon airport",
+    "incheon international airport terminal"
+   ],
+   "must": [
+    "incheon",
+    "airport"
+   ],
+   "emphasis": [
+    "인천공항"
+   ],
+   "sfx": "pop"
+  },
+  {
+   "text": "둘, 지하철 승강장에 안전문이 있어요.",
+   "en": "2. Subway platforms have safety screen doors.",
+   "role": "body",
+   "visual": [
+    "seoul subway",
+    "seoul metro station"
+   ],
+   "must": [
+    "seoul",
+    "subway",
+    "metro"
+   ],
+   "emphasis": [
+    "안전문"
+   ],
+   "sfx": "pop",
+   "tts_text": "둘, 지하철 승강장에 안전문이 있어요."
+  },
+  {
+   "text": "셋, 식당 테이블에 호출벨이 있어요.",
+   "en": "3. Restaurant tables have a call button.",
+   "role": "body",
+   "visual": [
+    "korean restaurant table",
+    "korean bbq restaurant"
+   ],
+   "must": [
+    "korean",
+    "restaurant",
+    "bbq"
+   ],
+   "emphasis": [
+    "호출벨"
+   ],
+   "sfx": "pop",
+   "image_prompt": "small round wireless call bell button on a wooden table at a cozy Korean barbecue restaurant, side dishes around, warm light, shallow depth of field, no text"
+  },
+  {
+   "text": "넷, 편의점 도시락이 싸고 종류가 많아요.",
+   "en": "4. Convenience-store lunch boxes are cheap and varied.",
+   "role": "body",
+   "visual": [
+    "korean convenience store",
+    "convenience store seoul"
+   ],
+   "must": [
+    "convenience",
+    "store",
+    "korea",
+    "seoul"
+   ],
+   "emphasis": [
+    "편의점 도시락"
+   ],
+   "sfx": "pop",
+   "image_prompt": "Korean convenience store lunch box with rice, fried chicken and side dishes in compartments on a counter, bright store lights behind, no brand logos, no text"
+  },
+  {
+   "text": "다섯, 카페에 노트북을 두고 가도 대개 그대로예요.",
+   "en": "5. Leave a laptop at a café table—it's usually still there.",
+   "role": "body",
+   "visual": [
+    "cafe laptop table",
+    "laptop coffee shop"
+   ],
+   "must": [
+    "cafe",
+    "coffee",
+    "laptop"
+   ],
+   "emphasis": [
+    "그대로"
+   ],
+   "sfx": "pop"
+  },
+  {
+   "text": "서울은 처음이라면 하나씩 직접 느껴 보세요.",
+   "en": "First time in Seoul? Try them all yourself.",
+   "role": "body",
+   "visual": [
+    "seoul street walking",
+    "myeongdong seoul street"
+   ],
+   "must": [
+    "seoul",
+    "street",
+    "myeongdong"
+   ]
+  },
+  {
+   "text": "여러분은 어떤 게 제일 놀라웠나요?",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "seoul night street",
+    "seoul neon night"
+   ],
+   "must": [
+    "seoul",
+    "night",
+    "neon"
+   ],
+   "emphasis": [
+    "제일 놀라웠나요"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "upload_title": "외국인이 한국 와서 처음 놀라는 5가지 | 5 things that surprise first-time visitors to Korea",
+ "upload_summary": "인천공항, 지하철 안전문, 식당 호출벨, 편의점 도시락, 카페 노트북까지. 한국에 처음 온 외국인들이 자주 놀라는 다섯 가지예요.",
+ "upload_summary_en": "Incheon Airport, subway screen doors, restaurant call buttons, convenience-store lunch boxes and cafés: 5 everyday things that surprise first-time visitors to Korea.",
+ "hashtags": [
+  "#외국인반응",
+  "#한국여행",
+  "#KoreaTravel",
+  "#글로벌픽",
+  "#쇼츠"
+ ]
+}

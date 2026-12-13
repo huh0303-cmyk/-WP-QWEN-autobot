@@ -16,7 +16,7 @@ import zlib
 import time
 from pathlib import Path
 
-from . import links, qc, render, stock, tts
+from . import aiimage, links, qc, render, stock, tts
 from .common import READY, SFX, WORK, FactoryError, load_json, need, run, save_json
 
 CATALOG_CHECK = True
@@ -48,6 +48,8 @@ def validate(script):
     if sc and sc[-1].get("role") != "cta":
         problems.append("마지막 장면이 구매 안내(cta)가 아님")
     for i, s in enumerate(sc, 1):
+        if s.get("image_prompt") and not s.get("visual"):
+            problems.append(f"장면 {i} AI 이미지 실패 시 쓸 화면 검색어 없음")
         if len(s.get("text", "")) > 40:
             problems.append(f"장면 {i} 문장이 너무 김")
         if not s.get("visual"):
@@ -85,6 +87,17 @@ def produce(script, settings, out_root: Path = None):
     for i, sc in enumerate(project["scenes"], 1):
         if sc.get("clip") and Path(sc["clip"]).exists():
             continue
+        if sc.get("image_prompt"):  # AI 연출 이미지 (실패하면 무료 스톡으로)
+            img = aiimage.make(sc["image_prompt"], pdir / "clips" / f"ai_{i:02d}.jpg",
+                               seed=zlib.crc32(f"{pid}{i}".encode()) % 100000)
+            if img:
+                sc["clip"], sc["clip_key"], sc["ai_image"] = str(img), f"ai_{pid}_{i}", True
+                sc["clip_info"] = {"src": "ai", "prompt": sc["image_prompt"]}
+                if sc.get("sfx") in sfx:
+                    sc["sfx"] = sfx[sc["sfx"]]
+                print(f"  장면 {i:02d} AI 이미지 OK")
+                continue
+            print(f"  장면 {i:02d} AI 이미지 실패 → 무료 스톡으로 대체")
         got = stock.pick_clip(sc["visual"], pdir / "clips", taken, seed=zlib.crc32(f"{pid}{i}".encode()),
                                must=sc.get("must"), avoid=sc.get("avoid"))
         if not got:
@@ -97,6 +110,16 @@ def produce(script, settings, out_root: Path = None):
             sc["sfx"] = sfx[sc["sfx"]]
         print(f"  장면 {i:02d} 영상: {got['src']} {got.get('w')}x{got.get('h')} '{got['query']}'")
     project["credits"] = credits
+    if project.get("bgm_url") and not project.get("bgm"):  # 무료(퍼블릭 도메인·CC0) 배경음악
+        import urllib.request
+        ext = Path(project["bgm_url"].split("?")[0]).suffix or ".mp3"
+        bf = pdir / f"bgm{ext}"
+        if not bf.exists():
+            req = urllib.request.Request(project["bgm_url"], headers={"User-Agent": "london-shorts-factory/1.0 (personal project)"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                bf.write_bytes(r.read())
+        project["bgm"] = str(bf)
+        print(f"  배경음악: {project.get('bgm_credit', project['bgm_url'])}")
     save_json(pdir / "project.json", project)
 
     # 2) 음성 (Qwen3-TTS + 듣기 검사)

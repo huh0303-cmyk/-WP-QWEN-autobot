@@ -1,0 +1,208 @@
+{
+ "id": "ch_kbeauty_winter",
+ "category": "beauty",
+ "badge": "K뷰티",
+ "look": {
+  "top_dim": 0.35,
+  "top_dim_h": 560
+ },
+ "title": {
+  "line1": "겨울 피부 루틴",
+  "line2": "투자템 1 + 가성비템 3",
+  "en": "Winter skincare: 1 splurge + 3 budget picks"
+ },
+ "products_shown": [
+  {
+   "name": "에스티로더 어드밴스드 나이트 리페어 싱크로나이즈드 멀티 리커버리 콤플렉스 세럼",
+   "short": "에스티로더 나이트 리페어"
+  },
+  {
+   "name": "라운드랩 1025 독도 토너",
+   "short": "라운드랩 독도 토너"
+  },
+  {
+   "name": "라네즈 워터뱅크 블루 히알루로닉 크림 중건성용",
+   "short": "라네즈 워터뱅크 크림"
+  },
+  {
+   "name": "비플레인 녹두 쿨링 수분 선크림 50ml + 25ml 세트 SPF50+ PA++++",
+   "short": "비플레인 녹두 선크림"
+  }
+ ],
+ "cta_line": "서울샵 뷰티 코너 · 링크는 고정댓글",
+ "cta_line_en": "All 4 are in Seoul Shop (pinned comment)",
+ "bgm_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chopin_-_Nocturne_No._2_in_E-flat_major%2C_Op._9_No._2_%28Frank_Levy%29.flac",
+ "bgm_credit": "Chopin - Nocturne Op. 9 No. 2 (piano: Frank Levy, Musopen), Public Domain, Wikimedia Commons",
+ "bgm_start": "auto",
+ "bgm_volume": 0.2,
+ "scenes": [
+  {
+   "text": "겨울 피부 루틴, 돈 쓸 곳은 딱 하나예요.",
+   "en": "Winter skincare: splurge on just one thing.",
+   "role": "hook",
+   "visual": [
+    "woman skincare routine bathroom mirror",
+    "woman applying face serum"
+   ],
+   "must": [
+    "skin",
+    "face",
+    "serum",
+    "cream",
+    "beauty"
+   ],
+   "emphasis": [
+    "딱 하나"
+   ],
+   "sfx": "whoosh",
+   "image_prompt": "elegant fictional East Asian woman in her late 20s with dewy glowing skin, soft cream knit top, minimalist warm-white bathroom, holding an unbranded glass dropper bottle near her cheek, luxury skincare campaign"
+  },
+  {
+   "text": "투자템은 밤에 바르는 세럼이에요.",
+   "en": "The splurge: a night serum.",
+   "role": "body",
+   "visual": [
+    "serum dropper bottle",
+    "face serum dropper"
+   ],
+   "must": [
+    "serum",
+    "dropper",
+    "skincare",
+    "oil"
+   ],
+   "emphasis": [
+    "밤에 바르는 세럼"
+   ],
+   "image_prompt": "unbranded amber-brown glass serum bottle with dropper standing on travertine stone, warm evening golden light, luxury still life"
+  },
+  {
+   "text": "에스티로더 나이트 리페어, 일명 갈색병이에요.",
+   "en": "Estée Lauder Advanced Night Repair.",
+   "role": "body",
+   "visual": [
+    "serum dropper bottle",
+    "skincare bottle night"
+   ],
+   "must": [
+    "serum",
+    "dropper",
+    "bottle",
+    "skincare"
+   ],
+   "emphasis": [
+    "갈색병"
+   ],
+   "sfx": "pop",
+   "image_prompt": "close-up of a golden serum drop falling from a glass dropper into an amber bottle, dark elegant background, premium beauty macro photography"
+  },
+  {
+   "text": "토너는 가성비, 라운드랩 독도 토너.",
+   "en": "Budget pick: Round Lab Dokdo Toner.",
+   "role": "body",
+   "visual": [
+    "toner bottle skincare",
+    "water splash skincare"
+   ],
+   "must": [
+    "toner",
+    "skincare",
+    "bottle",
+    "water"
+   ],
+   "emphasis": [
+    "가성비"
+   ],
+   "sfx": "pop",
+   "image_prompt": "clear unbranded toner bottle on wet white pebbles with gentle sea water ripples, cool blue and white tones, fresh clean beauty photo"
+  },
+  {
+   "text": "크림은 라네즈 워터뱅크 크림.",
+   "en": "Cream: Laneige Water Bank Cream.",
+   "role": "body",
+   "visual": [
+    "face cream jar",
+    "moisturizer cream texture"
+   ],
+   "must": [
+    "cream",
+    "moisturizer",
+    "jar",
+    "skincare"
+   ],
+   "emphasis": [
+    "워터뱅크"
+   ],
+   "sfx": "pop",
+   "image_prompt": "open unbranded blue glass cream jar with a glossy gel-cream swatch and water droplets, soft blue background, premium beauty still life"
+  },
+  {
+   "text": "겨울에도 선크림은 빼지 마세요.",
+   "en": "Don't skip sunscreen, even in winter.",
+   "role": "body",
+   "visual": [
+    "woman applying sunscreen face",
+    "sunscreen cream hand"
+   ],
+   "must": [
+    "sunscreen",
+    "sunblock",
+    "cream",
+    "skin"
+   ],
+   "emphasis": [
+    "선크림"
+   ],
+   "image_prompt": "fictional young East Asian woman applying a dot of white sunscreen on her cheek by a bright winter window, soft snow outside, natural light, clean beauty editorial"
+  },
+  {
+   "text": "비플레인 녹두 선크림, SPF50+예요.",
+   "en": "Beplain Mung Bean Sunscreen, SPF50+.",
+   "role": "body",
+   "visual": [
+    "sunscreen tube",
+    "sunscreen bottle summer"
+   ],
+   "must": [
+    "sunscreen",
+    "sunblock",
+    "tube",
+    "cream"
+   ],
+   "emphasis": [
+    "SPF50+"
+   ],
+   "sfx": "pop",
+   "image_prompt": "unbranded soft green sunscreen tube lying on fresh mung beans and green leaves, bright natural light, clean minimal beauty photo",
+   "tts_text": "비플레인 녹두 선크림, 에스피에프 오십 플러스예요."
+  },
+  {
+   "text": "네 가지 모두 서울샵에 담아 뒀어요.",
+   "en": "",
+   "role": "cta",
+   "visual": [
+    "online shopping phone",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ],
+   "emphasis": [
+    "서울샵"
+   ],
+   "sfx": "ding"
+  }
+ ],
+ "upload_title": "겨울 피부 루틴 투자템 1 + 가성비템 3 | Winter skincare: 1 splurge + 3 budget picks",
+ "upload_summary": "겨울 스킨케어, 세럼 하나만 투자하고 토너·크림·선크림은 가성비로 골랐어요. 네 가지 모두 서울샵에 있어요.",
+ "upload_summary_en": "One splurge serum and three budget picks (toner, cream, sunscreen) for winter skin. All in Seoul Shop.",
+ "hashtags": [
+  "#K뷰티",
+  "#겨울스킨케어",
+  "#가성비화장품",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}

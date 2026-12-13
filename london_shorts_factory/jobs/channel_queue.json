@@ -1,0 +1,8 @@
+{
+ "jobs": [
+  "channels/ch_khealth_top4.json",
+  "channels/ch_kbeauty_winter.json",
+  "channels/ch_klife_heating.json",
+  "channels/ch_globalpick_first5.json"
+ ]
+}
