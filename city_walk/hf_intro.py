@@ -107,7 +107,7 @@ def render(work, hero_raw, hero_start, title, country, kicker, title_font_spec):
     doc = (TEMPLATE.replace("__DUR__", "%.1f" % DUR).replace("__SIZE__", str(size)).replace("__WEIGHT__", str(weight)).replace("__FVS__", fvs)
            .replace("__LETTERS__", letters).replace("__COUNTRY__", html.escape(country)).replace("__KICKER__", html.escape(kicker)))
     open(os.path.join(proj, "index.html"), "w", encoding="utf-8").write(doc)
-    out = os.path.join(work, "intro.mp4")
+    out = os.path.abspath(os.path.join(work, "intro.mp4"))  # npx runs with cwd=proj
     try:
         r = subprocess.run(["npx", "--yes", "hyperframes@latest", "render", "--quality", "delivery", "-o", out],
                            cwd=proj, capture_output=True, text=True, timeout=1200)
