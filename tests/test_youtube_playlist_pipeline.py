@@ -139,3 +139,20 @@ def test_benchmark_thumbnail_all_five_channels(tmp_path):
         assert Path(result_path).is_file()
         with Image.open(result_path) as img:
             assert img.size == (1280, 720)
+
+
+def test_mbb_only_accepts_trusted_cc0_recordings():
+    trusted = {"identifier": "J.S.-Bach-Open-Goldberg-Variations-BWV-988-Piano",
+               "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/"}
+    self_labelled = {"identifier": "beethoven-sonatas-schnabel-1933",
+                     "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/"}
+    wrong_license = {"identifier": "musopen-something", "licenseurl": "https://creativecommons.org/licenses/by-nc/4.0/"}
+    assert playlist_maker.mbb_source_is_trusted(trusted)
+    assert not playlist_maker.mbb_source_is_trusted(self_labelled)
+    assert not playlist_maker.mbb_source_is_trusted(wrong_license)
+
+
+def test_playlist_topics_have_no_internal_wording():
+    from scripts import seed_playlist_calendar as planner
+    for topic in planner.TOPICS.values():
+        assert "approved" not in topic.lower()
