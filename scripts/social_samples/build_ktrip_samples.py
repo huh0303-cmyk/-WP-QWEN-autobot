@@ -91,13 +91,13 @@ GOOD = ["night", "winter", "snow", "christmas", "tower", "palace", "skyline", "b
         "light", "street", "city", "han river", "lantern", "hanok", "cheonggyecheon",
         "gyeongbokgung", "bukchon", "myeongdong", "namsan", "lotte", "gangnam"]
 BAD = ["protest", "accident", "crowded subway", "office", "interview", "model", "fashion",
-       "couple", "kiss", "food", "eating"]
+       "couple", "kiss", "food", "eating", "market", "restaurant", "vendor", "stall", "shop"]
 
 PLACE_KO = {
     "gyeongbokgung": "경복궁", "cheonggyecheon": "청계천", "bukchon": "북촌 한옥마을",
     "myeongdong": "명동", "namsan": "남산", "n seoul tower": "N서울타워",
     "seoul tower": "N서울타워", "lotte world tower": "롯데월드타워", "han river": "한강",
-    "gangnam": "강남", "dongdaemun": "동대문", "insadong": "인사동",
+    "gangnam": "강남", "dongdaemun": "동대문", "insadong": "인사동", "seongsu bridge": "성수대교",
 }
 
 
@@ -224,11 +224,11 @@ def music():
 def build_reel(videos, bgm):
     W, H, SEG, XF = 1080, 1920, 4.2, 0.45
     hooks = [
-        "12월 서울,\n밤이 더 예쁜 이유",
+        "서울 처음이면\n여기부터 가봐",
         None, None, None,
         None,
     ]
-    generic = ["불빛이 켜지는 순간", "겨울 서울 산책 코스", "여기서 사진 한 장", "따뜻하게 챙겨 입고"]
+    generic = ["걷기만 해도 좋은 곳", "여기서 사진 한 장", "천천히 둘러보기", "놓치면 아쉬운 풍경"]
     segs, overlays = [], []
     for i, v in enumerate(videos):
         src = download(v["file"], WORK / f"v{i}.mp4")
@@ -270,12 +270,13 @@ def build_reel(videos, bgm):
         if not cap:
             continue
         t0 = i * (SEG - XF) + 0.3
-        size = 92 if i == 0 else 70
-        p = text_png(WORK / f"cap{i}.png", W, H, [{"text": cap, "y": 1300 if i else 760, "size": size}])
+        size = 104 if i == 0 else 78
+        p = text_png(WORK / f"cap{i}.png", W, H, [{"text": cap, "y": 1320 if i else 720, "size": size,
+                                                     "box": (0, 0, 0, 95), "pad": 26}])
         pngs.append((p, t0, t0 + SEG - 0.6))
     end_t0 = total - SEG + 0.5
     endcard = text_png(WORK / "end.png", W, H, [
-        {"text": "겨울 서울 여행 준비물", "y": 700, "size": 78},
+        {"text": "서울 여행 준비물", "y": 700, "size": 84},
         {"text": "프로필 링크 → 서울샵", "y": 850, "size": 64, "fill": (255, 224, 102)},
         {"text": "@ktrip365", "y": 1640, "size": 44, "bold": False},
     ])
@@ -294,7 +295,7 @@ def build_reel(videos, bgm):
     aidx = base + len(pngs)
     fc.append(f"[{aidx}:a]atrim=0:{total},afade=t=in:st=0:d=0.8,afade=t=out:st={total - 1.5}:d=1.5,"
               f"volume=0.85[a]")
-    out = OUT / "1_릴스_K트립365_겨울서울_20초.mp4"
+    out = OUT / "1_릴스_K트립365_서울첫여행코스_20초.mp4"
     run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", last, "-map", "[a]",
          "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", str(total), str(out)])
@@ -345,13 +346,13 @@ def build_cards(photos):
     files.append(f1)
 
     # slide 2 checklist on blurred photo
-    bg = cover_fit(imgs[1 if len(imgs) > 1 else 0], W, H).filter(ImageFilter.GaussianBlur(18))
+    bg = cover_fit(imgs[2 if len(imgs) > 2 else 0], W, H).filter(ImageFilter.GaussianBlur(18))
     bg = Image.alpha_composite(bg.convert("RGBA"), Image.new("RGBA", (W, H), (10, 14, 30, 150)))
     items = [
         ("01", "보조배터리", "추우면 배터리가 빨리 닳아요"),
         ("02", "핫팩·장갑", "야경 보러 오래 서 있을 때"),
         ("03", "교통카드", "지하철·버스 한 장으로"),
-        ("04", "멀티 어댑터", "해외에서 오는 친구라면 필수"),
+        ("04", "여행용 파우치", "충전기·이어폰 한 번에 정리"),
         ("05", "작은 크로스백", "명동·시장 걸을 때 편해요"),
     ]
     rows = [{"text": "겨울 서울 준비물 5", "y": 110, "size": 72}]
@@ -368,8 +369,8 @@ def build_cards(photos):
     files.append(f2)
 
     # slide 3 CTA
-    im = cover_fit(imgs[2 if len(imgs) > 2 else 0], W, H).convert("RGBA")
-    im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (0, 0, 0, 110)))
+    im = cover_fit(imgs[1 if len(imgs) > 1 else 0], W, H).convert("RGBA")
+    im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (0, 0, 0, 90)))
     im = Image.alpha_composite(im, Image.open(text_png(WORK / "c3.png", W, H, [
         {"text": "준비물은 한 번에", "y": 520, "size": 80},
         {"text": "프로필 링크 → 서울샵", "y": 660, "size": 64, "fill": (255, 224, 102)},
@@ -400,7 +401,7 @@ def main():
 01 보조배터리 — 추우면 빨리 닳아요
 02 핫팩·장갑 — 야경 볼 때 필수
 03 교통카드 — 지하철·버스 한 장으로
-04 멀티 어댑터 — 해외 친구라면 꼭
+04 여행용 파우치 — 충전기·이어폰 한 번에
 05 작은 크로스백 — 명동·시장 걸을 때
 
 👉 준비물 모음은 프로필 링크(서울샵)에서 확인하세요.
@@ -417,7 +418,17 @@ def main():
 내가 쓸 만한 거 모아둔 데 있어. 이거 한번 가서 봐 👇
 {SHOP}"""
 
-    (OUT / "3_인스타_캡션.txt").write_text(ig_caption, encoding="utf-8")
+    reel_caption = f"""{DISCLOSURE}
+
+서울 처음이면 여기부터 가봐요 ✨
+하루 코스로 걷기 좋은 곳만 모았어요.
+
+여행 준비물은 프로필 링크(서울샵)에 모아뒀어요 👆
+저장해 두고 같이 갈 사람 태그! 📌
+
+#서울여행 #서울가볼만한곳 #서울데이트 #K트립365 #seoultravel #koreatrip"""
+    (OUT / "3_인스타_캡션_카드뉴스.txt").write_text(ig_caption, encoding="utf-8")
+    (OUT / "3_인스타_캡션_릴스.txt").write_text(reel_caption, encoding="utf-8")
     (OUT / "4_스레드_반말글.txt").write_text(threads_text, encoding="utf-8")
     credits = ["K트립 365 샘플 출처 (2026-12-13)", "", "릴스 영상 (Pexels License):"]
     credits += [f"- {v['url']} by {v['user']}" for v in videos]

@@ -31,12 +31,14 @@ jobs:
       - name: Build samples
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python3 scripts/social_samples/build_ktrip_samples.py samples/ktrip365_20261213
+        run: |
+          rm -rf samples/ktrip365_20261213
+          python3 scripts/social_samples/build_ktrip_samples.py samples/ktrip365_20261213
       - name: Commit samples to branch
         run: |
           git config user.name "london-sample-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add samples/ktrip365_20261213
+          git add -A samples/ktrip365_20261213
           git commit -m "samples: K트립365 릴스·카드뉴스·스레드 샘플 (발행 없음)" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
