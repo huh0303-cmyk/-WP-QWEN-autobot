@@ -57,7 +57,36 @@ def main():
             print(f"\n--- id={s.get('id')} name={s.get('name')!r} active={s.get('active')} scope={s.get('scope')} priority={s.get('priority')} loaders={len(LOADER.findall(code))} delayed={len(DELAYED.findall(code))}")
             print(code[:1500])
     wp = api("GET", "wpcode/v1/headers-footers")
-    print("\nwpcode headers-footers:", wp.status_code, (wp.text or "")[:600])
+    print("\nwpcode headers-footers:", wp.status_code, (wp.text or "")[:200])
+    # Where else can the loader come from? Active plugins, post types and theme.
+    pl = api("GET", "wp/v2/plugins", params={"context": "edit"})
+    if pl.ok:
+        print("\nactive plugins:")
+        for p in pl.json():
+            if p.get("status") == "active":
+                print(" -", p.get("plugin"), "|", p.get("name"), p.get("version"))
+    else:
+        print("plugins:", pl.status_code)
+    th = api("GET", "wp/v2/themes", params={"status": "active"})
+    print("\nactive theme:", th.status_code, [(t.get("stylesheet"), t.get("name", {}).get("raw") if isinstance(t.get("name"), dict) else t.get("name")) for t in (th.json() if th.ok else [])])
+    ty = api("GET", "wp/v2/types", params={"context": "edit"})
+    if ty.ok:
+        print("\npost types:", sorted(ty.json().keys()))
+        for slug, t in ty.json().items():
+            if any(k in slug for k in ("element", "wpcode", "snippet", "hook", "ad", "insert")):
+                rest = t.get("rest_base") or slug
+                r = api("GET", f"wp/v2/{rest}", params={"context": "edit", "per_page": 100, "status": "any"})
+                print(f"\n  type {slug} ({rest}): HTTP {r.status_code}")
+                if r.ok:
+                    for it in r.json():
+                        body = json.dumps(it, ensure_ascii=False)
+                        if "adsbygoogle" in body:
+                            print("   has adsbygoogle:", it.get("id"), (it.get("title") or {}).get("raw"), it.get("status"), json.dumps(it.get("meta"), ensure_ascii=False)[:400])
+                            print("   content:", ((it.get("content") or {}).get("raw") or "")[:800])
+    st = api("GET", "wp/v2/settings")
+    if st.ok:
+        hits = {k: str(v)[:300] for k, v in st.json().items() if "adsbygoogle" in str(v) or "ca-pub" in str(v)}
+        print("\nsettings with ca-pub:", hits)
     if not a.apply:
         return
     strip = {int(x) for x in a.strip_ids.split(",") if x.strip()}
