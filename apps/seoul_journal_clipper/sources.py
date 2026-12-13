@@ -83,7 +83,7 @@ def search_videos(query, days=2, limit=4):
                        f"https://www.youtube.com/watch?v={vid}", timeout=60).strip()
         except Exception:
             continue
-        if up < since:
+        if up < since or any(r["title"] == title for r in results):
             continue
         results.append({"url": f"https://www.youtube.com/watch?v={vid}", "channel": channel, "title": title,
                         "official": any(k in channel for k in OFFICIAL), "duration": dur,

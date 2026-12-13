@@ -110,7 +110,7 @@ function renderEditor(j){
     el("section",{},el("h2",{textContent:"1. 구간과 정보"}),
       el("div",{className:"small"},el("a",{href:j.url,target:"_blank",rel:"noreferrer",textContent:j.url}),` · 게시일 ${j.upload_date||"미확인"}`),
       el("div",{className:"row",style:"margin:8px 0;flex-wrap:nowrap"},words,el("button",{textContent:"발언 위치 찾기",onclick:locate})),hits,
-      el("div",{className:"grid"},...F.map(field),el("label",{},"칸",slot),el("label",{},"구도",style),el("label",{},"얼굴 가로 위치 (자동, 필요하면 조정)",focus)),
+      el("div",{className:"grid"},...F.map(field),el("label",{},"칸",slot),el("label",{},"구도",style),el("label",{},"화면 가로 위치 (인물이 치우치면 조정)",focus)),
       el("div",{className:"row"},btn("저장",guard(async()=>{await saveIt();await refresh(true)})),btn("원본 받고 MP4까지 만들기",step("make"),"p"))),
     el("section",{},el("h2",{textContent:"2. 자막 대조 (숫자·이름·부정어는 꼭 원음과)"}),...(caps.length?caps.map(c=>c.row):[el("div",{className:"small",textContent:"아직 자막이 없습니다."})]),
       caps.length?el("div",{className:"row"},btn("고친 자막으로 다시 만들기",step("mp4"),"p")):""),
