@@ -1,0 +1,42 @@
+name: social-sample-ktrip (샘플만, 발행 없음)
+
+# K트립 365 인스타 릴스·카드뉴스·스레드 글 샘플을 만들어 브랜치에 커밋만 한다.
+# 어떤 SNS에도 올리지 않는다. 총장 승인 전 공개 발행 금지.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-mc80cb]
+    paths:
+      - scripts/social_samples/build_ktrip_samples.py
+      - .github/workflows/social-sample-ktrip.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-sample-ktrip
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk >/dev/null
+          pip install -q pillow
+      - name: Build samples
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python3 scripts/social_samples/build_ktrip_samples.py samples/ktrip365_20261213
+      - name: Commit samples to branch
+        run: |
+          git config user.name "london-sample-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add samples/ktrip365_20261213
+          git commit -m "samples: K트립365 릴스·카드뉴스·스레드 샘플 (발행 없음)" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
