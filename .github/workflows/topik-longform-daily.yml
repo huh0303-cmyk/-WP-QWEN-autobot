@@ -1,0 +1,131 @@
+name: SeoulTopik long-form daily (Qwen3-TTS, PRIVATE upload)
+
+# 서울국제대학-TOPIK센터 (@seoul_topik1): one "[TOPIK..] 어휘 N강" lesson a day,
+# continuing the channel's best series from lesson 31.
+# Free stack: Gemini/Groq writer -> Qwen3-TTS 0.6B on CPU -> Pillow+ffmpeg 1080p.
+# Upload is PRIVATE only; making a video public is done by the owner.
+# Stop switch: repository variable TOPIK_LONGFORM_DISABLED=true.
+on:
+  schedule:
+    - cron: "7 10 * * *"   # 19:07 KST every day
+  workflow_dispatch:
+    inputs:
+      series:
+        description: "12, 34 or 56 (empty = weekday rotation)"
+        required: false
+        default: ""
+      upload:
+        description: "upload to YouTube as PRIVATE"
+        type: boolean
+        default: true
+      from_run:
+        description: "upload an already built lesson from this run id (skips building)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: topik-longform-daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ vars.TOPIK_LONGFORM_DISABLED != 'true' && inputs.from_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: system packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg sox libsndfile1
+          nproc; free -g
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            .hf
+          key: topik-longform-qwen3tts-v1
+      - name: python packages (CPU torch)
+        run: |
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q qwen-tts soundfile pillow numpy requests hangul-romanize
+      - name: fonts
+        run: |
+          mkdir -p fonts
+          curl -sSL -o fonts/BlackHanSans.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/blackhansans/BlackHanSans-Regular.ttf
+          curl -sSL -o fonts/NotoSansKR.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          curl -sSL -o fonts/NotoSans.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf"
+      - name: write lesson
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python scripts/topik_longform_v2/write_lesson.py data/topik_longform/state.json out/lesson.json --series "${{ inputs.series }}"
+      - name: Qwen3-TTS narration
+        run: time python scripts/topik_longform_v2/tts_qwen.py out/lesson.json out/tts --size 0.6B --batch 4
+      - name: render 1080p
+        run: time python scripts/topik_longform_v2/render_lesson.py out/lesson.json out/tts out/video --fonts fonts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: topik-longform-${{ github.run_id }}
+          path: |
+            out/lesson.json
+            out/tts/bench.json
+            out/video/lesson.mp4
+            out/video/thumbnail.jpg
+            out/video/*.srt
+            out/video/chapters.txt
+          retention-days: 14
+
+  upload:
+    needs: build
+    if: ${{ always() && vars.TOPIK_LONGFORM_DISABLED != 'true' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.from_run != '')) && (github.event_name == 'schedule' || inputs.upload) }}
+    runs-on: ubuntu-latest
+    environment: youtube-channels
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q google-api-python-client google-auth
+      - uses: actions/download-artifact@v4
+        with:
+          name: topik-longform-${{ inputs.from_run || github.run_id }}
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
+          path: out
+      - name: upload PRIVATE to 서울국제대학-TOPIK센터
+        env:
+          YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
+          YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO }}
+          YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+        run: python scripts/topik_longform_v2/upload_private.py out/lesson.json out/video data/topik_longform/state.json
+      - name: save lesson counter and receipt
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          mkdir -p data/topik_longform/lessons
+          cp out/lesson.json "data/topik_longform/lessons/$(python -c "import json;print(json.load(open('out/lesson.json'))['id'])").json"
+          git add data/topik_longform
+          git commit -m "TOPIK long-form: private upload receipt [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          echo "::error::could not save the lesson counter"; exit 1
