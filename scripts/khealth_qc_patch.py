@@ -41,6 +41,64 @@ def _get(session, url, **kw):
     raise SystemExit(f"GET failed: {url}")
 
 
+def run_sweep(s, site, sweep, mode, report) -> int:
+    """Persona / leaked-prompt sentence cleanup over every published post."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from khealth_qc_sweep_rules import sweep_html
+
+    title_map = sweep.get("title_map") or {}
+    failed, page, total_changed = 0, 1, 0
+    while True:
+        r = _get(s, f"{site}/wp-json/wp/v2/posts", params={
+            "context": "edit", "status": "publish", "per_page": 50, "page": page,
+            "_fields": "id,status,title,content,link"})
+        if r.status_code != 200:
+            break
+        batch = r.json()
+        if not batch:
+            break
+        for post in batch:
+            pid = post["id"]
+            raw = post["content"]["raw"]
+            new, changes = sweep_html(raw, title_map)
+            if new == raw:
+                continue
+            total_changed += 1
+            row = {"id": pid, "sweep": True, "title": post["title"]["raw"],
+                   "changes": [{"old": o, "new": n} for o, n in changes]}
+            (OUT / f"sweep-backup-{pid}.json").write_text(json.dumps(
+                {"id": pid, "content": raw}, ensure_ascii=False), encoding="utf-8")
+            if mode == "apply":
+                w = _post(s, f"{site}/wp-json/wp/v2/posts/{pid}", {"content": new})
+                if w.status_code not in (200, 201):
+                    row["error"] = f"write {w.status_code}"; failed += 1
+                else:
+                    back = _get(s, f"{site}/wp-json/wp/v2/posts/{pid}", params={"context": "edit"}).json()
+                    row["result"] = "fixed" if back.get("status") == "publish" and back["content"]["raw"] == new else "check"
+                    if row["result"] != "fixed":
+                        failed += 1
+                time.sleep(1)
+            report.append(row)
+        page += 1
+    print(f"SWEEP posts_changed={total_changed}")
+    return failed
+
+
+def _post(session, url, body):
+    last = None
+    for attempt in range(4):
+        try:
+            last = session.post(url, json=body, timeout=90, headers=UA)
+            if last.status_code < 500:
+                return last
+        except requests.RequestException as exc:
+            last = exc
+        time.sleep(5 * (attempt + 1))
+    if isinstance(last, Exception):
+        raise SystemExit(f"POST failed: {url}: {last}")
+    return last
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["dry", "apply"], default="dry")
@@ -116,7 +174,7 @@ def main() -> int:
             body["excerpt"] = excerpt
         if patch.get("slug"):
             body["slug"] = patch["slug"]
-        w = s.post(f"{site}/wp-json/wp/v2/posts/{pid}", json=body, timeout=90, headers=UA)
+        w = _post(s, f"{site}/wp-json/wp/v2/posts/{pid}", body)
         if w.status_code not in (200, 201):
             row["error"] = f"write {w.status_code} {w.text[:200]}"; report.append(row); failed += 1
             continue
@@ -131,6 +189,10 @@ def main() -> int:
         if row["result"] != "fixed":
             failed += 1
         report.append(row)
+
+    sweep = cfg.get("sweep") or {}
+    if sweep.get("enabled") and not only:
+        failed += run_sweep(s, site, sweep, args.mode, report)
 
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     for row in report:
