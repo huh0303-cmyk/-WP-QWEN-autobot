@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>런던프로젝트 통제실 · 수익 창출별</title>
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#e2e8f0;--s:#15803d;--a:#b45309;--b:#64748b;--up:#15803d;--down:#dc2626}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Malgun Gothic",sans-serif;margin:0;background:#f6f7f9;color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px}
+h1{font-size:1.45rem;margin:4px 0}
+h2{font-size:1.1rem;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin:8px 0 12px;overflow-x:auto}
+.tabs a{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;text-decoration:none;font-weight:750;font-size:.9rem}
+.tabs a.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.sub{color:var(--sub);font-size:.82rem}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:720px){.strip{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .lab{font-size:.78rem;color:var(--sub)}
+.kpi .val{font-size:1.5rem;font-weight:850;margin-top:2px}
+.kpi .cmp{font-size:.8rem;margin-top:3px}
+.up{color:var(--up);font-weight:750}.down{color:var(--down);font-weight:750}.flat{color:var(--sub);font-weight:750}
+.stale,.stale *{color:#94a3b8!important}
+.na{color:#94a3b8}
+.badge{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;border-radius:7px;color:#fff;font-weight:850;font-size:.9rem}
+.bS{background:var(--s)}.bA{background:var(--a)}.bB{background:var(--b)}
+.focus{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px}
+.focus ol{margin:6px 0 0 18px;padding:0}.focus li{margin:6px 0;font-weight:650}
+.cards{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .nm{font-weight:800;word-break:break-all}
+.card .pl{font-size:.74rem;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.grid div{background:#f8fafc;border-radius:8px;padding:6px}
+.grid .l{font-size:.7rem;color:var(--sub)}.grid .v{font-weight:800;font-size:.95rem}
+.note{font-size:.76rem;color:var(--sub);margin-top:6px}
+.bar{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--a)}
+.next{font-size:.82rem;margin-top:4px}.next b{color:var(--a)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+summary{cursor:pointer;font-weight:750}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:700}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.counts span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem}
+.more{margin-top:8px;width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:750}
+.site{background:#fff;border:2px solid #86efac;border-radius:12px;padding:12px;margin-bottom:8px}
+.site .big{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+@media(min-width:720px){.site .big{grid-template-columns:repeat(4,1fr)}}
+.site .big div{background:#f0fdf4;border-radius:10px;padding:8px}
+.site .big .l{font-size:.74rem;color:var(--sub)}.site .big .v{font-size:1.35rem;font-weight:850}
+a{color:#1d4ed8}
+</style></head><body><main>
+<h1>런던프로젝트 통제실</h1>
+<nav class="tabs" aria-label="통제실 시트"><a href="index.html">① 플랫폼별</a><a class="on" href="revenue.html" aria-current="page">② 수익 창출별</a></nav>
+<div class="sub" id="meta">수익 데이터를 불러오는 중…</div>
+
+<section aria-label="애드센스 사이트 오늘" id="sitefocus" hidden>
+<h2>애드센스 사이트 오늘</h2>
+<div id="sites"></div>
+</section>
+
+<section aria-label="한눈에">
+<h2>한눈에</h2>
+<div class="strip" id="strip"></div>
+<div class="counts" id="counts"></div>
+</section>
+
+<section aria-label="오늘 힘 줄 곳">
+<h2>오늘 힘 줄 곳</h2>
+<div class="focus"><ol id="focus"></ol></div>
+</section>
+
+<section aria-label="S그룹">
+<h2><span class="badge bS">S</span> 지금 돈이 들어오는 곳 <span class="sub" id="cntS"></span></h2>
+<div class="cards" id="S"></div>
+</section>
+
+<section aria-label="A그룹">
+<h2><span class="badge bA">A</span> 수익 직전 · 가까이 관리 <span class="sub" id="cntA"></span></h2>
+<div class="cards" id="A"></div>
+<button class="more" id="moreA" hidden>A그룹 전체 보기</button>
+</section>
+
+<section aria-label="B그룹">
+<h2><span class="badge bB">B</span> 아직 멀거나 불분명 <span class="sub" id="cntB"></span></h2>
+<details id="Bbox"><summary id="Bsum">펼쳐 보기</summary><div id="B"></div></details>
+</section>
+
+<p class="sub" style="margin-top:18px">회색 숫자는 3일 넘게 갱신되지 않았거나 확인되지 않은 값입니다. 못 읽은 값은 0이 아니라 '확인 필요'로 표시합니다. 금액은 USD.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(v,d){return (v==null||!isFinite(v))?'<span class="na">확인 필요</span>':'$'+Number(v).toFixed(d==null?2:d)}
+function num(v){return (v==null||!isFinite(v))?'<span class="na">확인 필요</span>':Number(v).toLocaleString('ko-KR')}
+function arrow(t){return t==='up'?'<span class="up">▲ 오름</span>':t==='down'?'<span class="down">▼ 내림</span>':t==='flat'?'<span class="flat">― 비슷</span>':'<span class="na">비교 불가</span>'}
+function day(s){if(!s)return '';var d=String(s).slice(5,10).replace('-','/');return d}
+function spark(arr){if(!arr||!arr.length)return '';var w=280,h=40,mx=Math.max.apply(null,arr)||1,st=w/(arr.length-1||1);
+ var pts=arr.map(function(v,i){return (i*st).toFixed(1)+','+(h-2-(v/mx)*(h-6)).toFixed(1)}).join(' ');
+ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="40" aria-label="최근 28일 수익 추이" style="margin-top:6px"><polyline fill="none" stroke="#15803d" stroke-width="2" points="'+pts+'"/></svg>'}
+function kpi(lab,val,cmp,isStale){return '<div class="kpi'+(isStale?' stale':'')+'"><div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="cmp">'+(cmp||'')+'</div></div>'}
+function link(r){return r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':esc(r.name)}
+
+function sitePanel(r){var v=r.visitors||{};var id='live-'+String(r.name).replace(/[^a-z0-9]/gi,'');
+ var dy=v.yesterday_delta;var dtxt=(dy==null)?'':(dy>=0?'<span class="up">그저께보다 +'+num(dy)+'</span>':'<span class="down">그저께보다 '+num(dy)+'</span>');
+ var avg=(v.avg7!=null&&v.avg_prev7!=null)?'7일 평균 '+num(v.avg7)+'명 (이전 7일 '+num(v.avg_prev7)+'명) '+arrow(v.avg7>v.avg_prev7*1.1?'up':v.avg7<v.avg_prev7*0.9?'down':'flat'):'';
+ var rpm=(r.latest_day_value!=null&&v.yesterday)?'방문자 1,000명당 $'+(r.latest_day_value/v.yesterday*1000).toFixed(2):'';
+ return '<div class="site"><div class="nm">'+link(r)+' <span class="badge bS">S</span></div>'+
+ '<div class="big">'+
+  '<div><div class="l">오늘 방문자 (지금까지)</div><div class="v" id="'+id+'">불러오는 중</div></div>'+
+  '<div><div class="l">어제 방문자'+(v.reference_date?' ('+day(v.reference_date)+')':'')+'</div><div class="v">'+num(v.yesterday)+'</div><div class="cmp">'+dtxt+'</div></div>'+
+  '<div><div class="l">애드센스 어제</div><div class="v">'+money(r.latest_day_value)+'</div><div class="cmp">'+(r.daily_missing?'<span class="na">일별은 다음 07:00부터</span>':'이번 달 '+money(r.month_to_date))+'</div></div>'+
+  '<div><div class="l">애드센스 올해 누적</div><div class="v">'+money(r.cumulative)+'</div><div class="cmp">누적 방문자 '+num(v.total)+'</div></div>'+
+ '</div><div class="note">'+[avg,rpm].filter(Boolean).join(' · ')+'</div></div>'}
+function liveFill(r){var v=r.visitors||{};if(!v.live_url)return;var el=$('live-'+String(r.name).replace(/[^a-z0-9]/gi,''));
+ fetch(v.live_url,{cache:'no-store'}).then(function(x){if(!x.ok)throw Error();return x.json()}).then(function(j){el.innerHTML=num(j.count)+'<span class="sub" style="font-size:.7rem"> · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+'</span>'}).catch(function(){el.innerHTML='<span class="na">확인 필요</span>'})}
+function draw(d){
+ var sites=(d.S||[]).filter(function(r){return r.visitors});
+ if(sites.length){$('sitefocus').hidden=false;$('sites').innerHTML=sites.map(sitePanel).join('');sites.forEach(liveFill);}
+ var t=d.totals||{},c=d.counts||{};
+ var adsMissing=(d.S||[]).some(function(r){return r.daily_missing});
+ $('meta').textContent='갱신 '+String(d.generated_at_kst||'').replace('T',' ').slice(0,16)+' KST · 매일 아침 자동 갱신';
+ $('strip').innerHTML=
+  kpi('최근 하루 수익'+(t.latest_day_total_fresh!=null?'':''),money(t.latest_day_total_fresh,3),'유튜브는 3일 늦게 집계'+(adsMissing?' · 애드센스 일별은 다음 07:00부터':''),t.has_stale)+
+  kpi('최근 7일',money(t.last7),'이전 7일 '+money(t.prev7)+' '+arrow(t.trend7),t.has_stale)+
+  kpi('최근 28일',money(t.last28),'이전 28일 '+money(t.prev28)+' '+arrow(t.trend28),t.has_stale)+
+  kpi('누적 합계',money(t.cumulative),'이번 달 '+money(t.month_to_date),false);
+ var bp=d.by_platform||{};
+ $('counts').innerHTML='<span><b>S</b> '+(c.S||0)+' · <b>A</b> '+(c.A||0)+' · <b>B</b> '+(c.B||0)+'</span>'+Object.keys(bp).map(function(k){var v=bp[k];return '<span>'+esc(k)+' S'+v.S+' A'+v.A+' B'+v.B+'</span>'}).join('');
+ $('focus').innerHTML=(d.focus_today||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')||'<li class="na">오늘은 특별히 힘 줄 곳이 없습니다</li>';
+ $('cntS').textContent=(c.S||0)+'곳 · 수익 순';$('cntA').textContent=(c.A||0)+'곳 · 기준에 가까운 순';$('cntB').textContent=(c.B||0)+'곳';
+ $('S').innerHTML=(d.S||[]).map(function(r){
+  var st=r.stale?' stale':'';
+  return '<div class="card'+st+'"><div class="top"><div><div class="nm">'+link(r)+'</div><div class="pl">'+esc(r.platform)+' · '+esc(r.kind||'')+'</div></div><span class="badge bS">S</span></div>'+
+  '<div class="grid">'+
+   '<div><div class="l">최근 하루'+(r.latest_day?' ('+day(r.latest_day)+')':'')+'</div><div class="v">'+money(r.latest_day_value,3)+'</div></div>'+
+   '<div><div class="l">이번 달</div><div class="v">'+money(r.month_to_date)+'</div></div>'+
+   '<div><div class="l">'+esc(r.cumulative_label||'누적')+'</div><div class="v">'+money(r.cumulative)+'</div></div>'+
+   '<div><div class="l">최근 7일</div><div class="v">'+money(r.last7)+'</div></div>'+
+   '<div><div class="l">7일 추이</div><div class="v">'+arrow(r.trend7)+'</div></div>'+
+   '<div><div class="l">지난달</div><div class="v">'+money(r.last_month)+'</div></div>'+
+  '</div>'+spark(r.spark28)+
+  '<div class="note">'+[r.subscribers!=null?'구독자 '+num(r.subscribers):'',r.lag_note,r.daily_missing,r.source?'출처: '+r.source:'',r.read_at?'읽은 시각 '+String(r.read_at).replace('T',' ').slice(0,16):'',r.automation_gap].filter(Boolean).map(esc).join(' · ')+'</div></div>'}).join('');
+ var A=d.A||[],showAll=false;
+ function drawA(){var rows=showAll?A:A.slice(0,8);
+  $('A').innerHTML=rows.map(function(r){var p=Math.round((r.progress||0)*100);
+   var fig=[r.followers!=null?'팔로워 '+num(r.followers):'',r.subscribers!=null?'구독자 '+num(r.subscribers):'',r.views_30d!=null?'30일 조회 '+num(r.views_30d):'',r.pageviews_total!=null?'누적 페이지뷰 '+num(r.pageviews_total):''].filter(Boolean).join(' · ');
+   return '<div class="card'+((r.stale||r.unverified)?' stale':'')+'"><div class="top"><div><div class="nm">'+link(r)+'</div><div class="pl">'+esc(r.platform)+' · '+esc(r.status||'')+'</div></div><span class="badge bA">A</span></div>'+
+   (fig?'<div class="note">'+fig+'</div>':'')+
+   '<div class="bar"><i style="width:'+p+'%"></i></div><div class="note">기준까지: '+esc(r.gap||'')+'</div>'+
+   '<div class="next"><b>다음 할 일</b> '+esc(r.next_action||'')+'</div></div>'}).join('');
+  $('moreA').hidden=A.length<=8||showAll;}
+ $('moreA').onclick=function(){showAll=true;drawA()};drawA();
+ var B=d.B||[],grp={};B.forEach(function(r){(grp[r.platform]=grp[r.platform]||[]).push(r)});
+ $('Bsum').textContent='펼쳐 보기 · '+Object.keys(grp).map(function(k){return k+' '+grp[k].length}).join(' · ');
+ $('B').innerHTML=Object.keys(grp).map(function(k){return '<table><thead><tr><th>'+esc(k)+'</th><th>상태</th><th>다음 할 일</th></tr></thead><tbody>'+
+  grp[k].map(function(r){var fig=r.subscribers!=null?' (구독 '+num(r.subscribers)+')':r.pageviews_total!=null?' (누적 '+num(r.pageviews_total)+')':'';
+   return '<tr><td>'+link(r)+fig+'</td><td>'+esc(r.status||'')+'</td><td>'+esc(r.next_action||'')+'</td></tr>'}).join('')+'</tbody></table>'}).join('');
+}
+fetch('revenue_dashboard.json?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(draw).catch(function(e){$('meta').textContent='수익 데이터를 불러오지 못함: '+e.message});
+})();
+</script>
+</body></html>
