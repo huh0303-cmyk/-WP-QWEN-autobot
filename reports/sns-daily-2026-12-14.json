@@ -1,0 +1,308 @@
+{
+  "day_kst": "2026-12-14",
+  "prepared_lessons": [
+    {
+      "card_text": "① Hello, I am Chris. · heh-loh, ai am kris\n헬로, 아이 앰 크리스 | 안녕하세요, 저는 크리스입니다\nA greeting with your name.\n\n② Thank you, see you tomorrow. · thank yoo, see yoo tuh-mor-oh\n땡큐, 씨 유 투모로 | 고마워요, 내일 만나요\nThanks and goodbye together.\n\n③ Sorry, what does that mean? · sor-ee, wut duz that meen\n쏘리, 왓 더즈 댓 민 | 미안하지만 그게 무슨 뜻이에요\nAsking for the meaning politely.",
+      "caption": "📚 오늘의 영어 초급 · 10강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 영어 초급",
+      "image_subtitle": "10강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-010-2026-12-12",
+      "lesson_number": 10,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Hello, I am Chris.",
+          "Thank you, see you tomorrow.",
+          "Sorry, what does that mean?"
+        ]
+      },
+      "account_key": "english_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-14-english_sos1-010.png"
+    },
+    {
+      "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+      "caption": "📚 오늘의 일본어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 일본어 초급",
+      "image_subtitle": "8강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-008-2026-12-08",
+      "lesson_number": 8,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Japanese",
+        "repetitions": 3,
+        "texts": [
+          "もう一度お願いします。",
+          "ゆっくりお願いします。",
+          "もう一度言ってください。"
+        ]
+      },
+      "account_key": "japanese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-14-japanese_sos1-008.png"
+    },
+    {
+      "card_text": "① 再见。 · zàijiàn\n짜이찌엔 | 안녕히 가세요\nGoodbye.\n\n② 明天见。 · míngtiān jiàn\n밍티엔 찌엔 | 내일 만나요\nSee you tomorrow.\n\n③ 我先走了，明天见。 · wǒ xiān zǒu le, míngtiān jiàn\n워 시엔 저우 러 밍티엔 찌엔 | 먼저 갈게요, 내일 만나요\nI am leaving now, see you tomorrow.",
+      "caption": "📚 오늘의 중국어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 중국어 초급",
+      "image_subtitle": "6강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-006-2026-12-12",
+      "lesson_number": 6,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "再见。",
+          "明天见。",
+          "我先走了，明天见。"
+        ]
+      },
+      "account_key": "chinese_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-14-chinese_sos1-006.png"
+    },
+    {
+      "card_text": "① 안녕히 가세요. · annyeonghi gaseyo\n안녕히 가세요 | 떠나는 사람에게 하는 인사\nGoodbye (to someone leaving).\n\n② 안녕히 계세요. · annyeonghi gyeseyo\n안녕히 게세요 | 남아 있는 사람에게 하는 인사\nGoodbye (to someone staying).\n\n③ 내일 또 만나요. · naeil tto mannayo\n내일 또 만나요 | 다음 만남을 약속하는 말\nSee you again tomorrow.",
+      "caption": "📚 오늘의 한국어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "image_title": "오늘의 한국어 초급",
+      "image_subtitle": "6강/100강 · 하루 3문장",
+      "model": "reviewed-lesson-006-2026-12-12",
+      "lesson_number": 6,
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "NOT_ATTEMPTED_RESOURCE_HOLD",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "안녕히 가세요.",
+          "안녕히 계세요.",
+          "내일 또 만나요."
+        ]
+      },
+      "account_key": "korean_sos1",
+      "card_path": "demo_assets/meta_12/course-2026-12-14-korean_sos1-006.png"
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "2026-12-14:threads:seoul_journal1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "08:39"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "08:51"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "09:43"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:korean_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "10:07"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:english_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "11:23"
+    },
+    {
+      "slot_id": "2026-12-14:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "11:29"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "12:13"
+    },
+    {
+      "slot_id": "2026-12-14:threads:chinese_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "14:16"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "14:37"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "15:50"
+    },
+    {
+      "slot_id": "2026-12-14:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "17:03"
+    },
+    {
+      "slot_id": "2026-12-14:threads:korean_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "17:21"
+    },
+    {
+      "slot_id": "2026-12-14:threads:seoul_journal1:2",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "18:46"
+    },
+    {
+      "slot_id": "2026-12-14:threads:japanese_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "18:58"
+    },
+    {
+      "slot_id": "2026-12-14:threads:english_sos1:1",
+      "date_kst": "2026-12-14",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "19:08"
+    },
+    {
+      "slot_id": "2026-12-14:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-14",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "21:43"
+    }
+  ],
+  "publication_attempted": false,
+  "free_physical_memory_kib": 1889148,
+  "tts_attempted": false,
+  "native_status": "BLOCKED_EXISTING_RESOURCE_AND_ASR_LIMIT",
+  "source_provenance": "Reviewed PR394 KO6/ZH6/EN10 source inspected and imported only for now-verified next lessons; JA8 remains unposted reviewed source",
+  "prior_day_verified_posts": [
+    {
+      "account_key": "korean_sos1",
+      "account_id": "17841410825136018",
+      "id": "17933539728431057",
+      "public_url": "https://www.instagram.com/p/Dg4nb94DKVD/",
+      "lesson_number": 5
+    },
+    {
+      "account_key": "chinese_sos1",
+      "account_id": "17841411010918367",
+      "id": "18134159737763082",
+      "public_url": "https://www.instagram.com/p/Dg4xuuiDQwf/",
+      "lesson_number": 5
+    },
+    {
+      "account_key": "english_sos1",
+      "account_id": "17841441355349874",
+      "id": "17884702635548936",
+      "public_url": "https://www.instagram.com/p/Dg446gqDHCS/",
+      "lesson_number": 9
+    }
+  ],
+  "visually_checked_cards": 6,
+  "validation": "PASS: verified progression, exact topic, duplicate, banmal, phrase blocks, font glyphs",
+  "native_pending_reservations": 0,
+  "preview_run": "49176563616",
+  "preview_total_slots": 16,
+  "preview_prepared_slots": 3,
+  "prepared_destinations": [
+    "instagram:korean_sos1",
+    "instagram:english_sos1",
+    "instagram:chinese_sos1"
+  ],
+  "published": [],
+  "published_destination_count": 0,
+  "total_destination_count": 12,
+  "all_scope_completed": false,
+  "remaining_future_ready_slots": [
+    "2026-12-14:instagram:korean_sos1:1",
+    "2026-12-14:instagram:english_sos1:1",
+    "2026-12-14:instagram:chinese_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_jisoo1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_journal1": "IDENTITY_PASSED_SOURCE_QUEUE_MISSING",
+    "threads:english_sos1": "HTTP401",
+    "threads:japanese_sos1": "HTTP401",
+    "threads:chinese_sos1": "HTTP401",
+    "threads:korean_sos1": "HTTP401",
+    "threads:seoul_jisoo1": "HTTP401",
+    "threads:seoul_journal1": "MISSING_TOKEN"
+  },
+  "bounded_followup": {
+    "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
+    "status": "ACTIVE_VERIFIED_READBACK",
+    "checks_kst": [
+      "2026-12-14T10:25:00+09:00",
+      "2026-12-14T11:25:00+09:00",
+      "2026-12-14T16:25:00+09:00"
+    ],
+    "max_checks": 3,
+    "checks_completed": 0,
+    "executor": "same existing GitHub publisher due operation",
+    "stop": "delete when targets terminal or finalcheck/cutoff/date rollover",
+    "daily_sns12_unchanged": true
+  }
+}
