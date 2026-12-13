@@ -28,3 +28,30 @@ Codex and Aside are not used: nothing needs a sign-in and there is no coding gap
    opens the video. Sources and licences go in the video description.
 
 Fonts in `fonts/` are SIL Open Font License (licence files alongside).
+
+## Runbook (enough for Codex or any agent to run alone)
+Prerequisites already in place (names only, never put values in files): environment `youtube-channels-2` with
+`YOUTUBE_OAUTH_CLIENT_ID`, `YOUTUBE_OAUTH_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN_KTRIP365`; repo secrets `PEXELS_API_KEY`,
+`PIXABAY_KEY` (fallback `PIXABAY_API_KEY`).
+
+1. Review a city: `gh workflow run city-walk.yml -f mode=review -f city=paris`
+   (only one run at a time: the `city-walk` concurrency group cancels an older *pending* run, so dispatch one, wait, then the next).
+   Output = draft release `citywalk-review-<city>-<run_id>` with `review_<city>.zip` (contact sheets + `<city>_cands.json`).
+   Download assets with `gh api -H "Accept: application/octet-stream" repos/<owner>/<repo>/releases/assets/<id>`.
+2. Look at every sheet. Reject: summer clothes/green trees, masks, drones, timelapse, blurry, wrong city, people's faces in close-up.
+   Write `picks.json`, then `python city_walk/make_library.py <city>_cands.json picks.json city_walk/library/<city>.json`.
+3. PR + merge, then build and upload PRIVATE:
+   `gh workflow run city-walk.yml -f mode=build -f city=paris -f upload=true -f review_copy=true`
+   Success lines in the log: `intro: hyperframes`, `IDENTITY_OK`, `PUBLISH_OK ... private`. The receipt goes to `receipts/`,
+   used clip ids to `used.json` (a clip is never used twice). `review_copy=true` adds a draft release with `preview_720p.mp4`.
+4. Delete the draft releases once copied.
+
+What each file does: `cities.json` (title, font, search words per city), `config.json` (daily on/off, minutes, rotation),
+`review.py` (search + contact sheets), `make_library.py` (curation -> library), `build.py` (render), `hf_intro.py`
+(HyperFrames 6 s magazine-cover intro; falls back to a still cover), `overlays.py` (cover, labels, shop card, ending),
+`upload.py` (Korean-first title/description/tags, private upload, receipt), `library/music.json` (PD/CC0 tracks),
+`library/shop_links.json` (Coupang Partners links + disclosure; city hotel links are empty until made in the Partners portal).
+
+Known limits: the K-trip OAuth token only uploads (no title edits, no pinned comment); custom thumbnails fail until the channel
+is phone-verified, so the cover sits at the very start for YouTube's auto-thumbnail. Never switch a video to public.
+Replaced: the PC-only New York scripts in `D:\nyc_xmas_pov\` (not in this repo) are superseded by this folder.
