@@ -1,0 +1,318 @@
+{
+  "id": "sample_hotel_booking",
+  "category": "hotel",
+  "badge": "호텔·트립 꿀팁",
+  "title": {
+    "line1": "호텔 예약 버튼",
+    "line2": "누르기 전 3가지"
+  },
+  "products_shown": [],
+  "scenes": [
+    {
+      "text": "호텔 예약, 가격만 보고 누르면 손해 볼 수 있어요.",
+      "emphasis": [
+        "손해"
+      ],
+      "role": "hook",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/whoosh.wav",
+      "visual": [
+        "hotel booking laptop",
+        "booking hotel phone app"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_6177758.mp4",
+      "clip_key": "pexels_6177758",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Cup of  Couple",
+        "page": "https://www.pexels.com/video/person-working-on-computer-and-drinking-coffee-6177758/",
+        "query": "hotel booking laptop",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s01_c5171bee.wav",
+      "duration": 2.929,
+      "tts_check": {
+        "heard": "호텔리에야 가격만 보고 누르면 손에 볼 수 있어요.",
+        "match": 0.821,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 0.0,
+      "t_end": 3.079
+    },
+    {
+      "text": "첫째, 무료 취소 마감일부터 보세요.",
+      "emphasis": [
+        "무료 취소"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "calendar planning trip",
+        "person checking calendar phone"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_19798259.mp4",
+      "clip_key": "pexels_19798259",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Ali  Alcántara",
+        "page": "https://www.pexels.com/video/close-up-of-an-open-planner-on-a-desk-19798259/",
+        "query": "calendar planning trip",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s02_cb102013.wav",
+      "duration": 2.717,
+      "tts_check": {
+        "heard": "첫째, 무료 취소 마감일부터 보세요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 3.079,
+      "t_end": 5.946
+    },
+    {
+      "text": "그날이 지나면 환불이 안 되는 요금이 많아요.",
+      "emphasis": [
+        "환불"
+      ],
+      "role": "body",
+      "visual": [
+        "hotel reception desk",
+        "hotel lobby reception"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_6763403.mp4",
+      "clip_key": "pexels_6763403",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Pavel Danilyuk",
+        "page": "https://www.pexels.com/video/person-booking-appointment-with-receptionist-6763403/",
+        "query": "hotel reception desk",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s03_28e20314.wav",
+      "duration": 3.135,
+      "tts_check": {
+        "heard": "그날이 지나면 환불이 안 되는 요금이 많아요",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 5.946,
+      "t_end": 9.246
+    },
+    {
+      "text": "둘째, 세금과 봉사료가 포함된 값인지 확인.",
+      "emphasis": [
+        "세금"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "credit card payment laptop",
+        "online payment card"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_6995099.mp4",
+      "clip_key": "pexels_6995099",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Kindel Media",
+        "page": "https://www.pexels.com/video/man-using-his-credit-card-to-pay-online-6995099/",
+        "query": "credit card payment laptop",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s04_b6bd9e2e.wav",
+      "duration": 3.332,
+      "tts_check": {
+        "heard": "둘째 세금과 봉사료가 포함된 값인지 확인",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 9.246,
+      "t_end": 12.728
+    },
+    {
+      "text": "결제 직전에 금액이 오르는 경우가 있어요.",
+      "emphasis": [
+        "결제 직전"
+      ],
+      "role": "body",
+      "visual": [
+        "surprised woman laptop",
+        "woman looking at laptop screen"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_6609091.mp4",
+      "clip_key": "pexels_6609091",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Mikhail Nilov",
+        "page": "https://www.pexels.com/video/woman-using-laptop-6609091/",
+        "query": "surprised woman laptop",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s05_02a4b97c.wav",
+      "duration": 2.537,
+      "tts_check": {
+        "heard": "결제 직전에 금액이 오르는 경우가 있어요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 12.728,
+      "t_end": 15.428
+    },
+    {
+      "text": "셋째, 체크인 시간과 늦은 도착 안내도요.",
+      "emphasis": [
+        "체크인"
+      ],
+      "role": "body",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/pop.wav",
+      "visual": [
+        "hotel room key card door",
+        "hotel corridor night"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_41340156.mp4",
+      "clip_key": "pexels_41340156",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "Misbaa eri",
+        "page": "https://www.pexels.com/video/elegant-hotel-room-with-ocean-view-41340156/",
+        "query": "hotel room key card door",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s06_1be7ca51.wav",
+      "duration": 3.013,
+      "tts_check": {
+        "heard": "셋째, 체크인 시간과 늦은 도착 안내도요?",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 15.428,
+      "t_end": 18.595
+    },
+    {
+      "text": "밤늦게 도착하면 미리 알려야 하는 곳도 있어요.",
+      "emphasis": [
+        "미리"
+      ],
+      "role": "body",
+      "visual": [
+        "city night taxi arrival",
+        "traveler suitcase night street"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_41580449.mp4",
+      "clip_key": "pexels_41580449",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "abdo mino",
+        "page": "https://www.pexels.com/video/nighttime-rainy-cityscape-on-a-bridge-41580449/",
+        "query": "city night taxi arrival",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s07_e06a5091.wav",
+      "duration": 2.643,
+      "tts_check": {
+        "heard": "밤늦게 도착하면 미리 알려야 하는 곳도 있어요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 18.595,
+      "t_end": 21.395
+    },
+    {
+      "text": "서울샵 호텔 코너에서 조건까지 비교해 보세요.",
+      "emphasis": [
+        "서울샵"
+      ],
+      "role": "cta",
+      "sfx": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/sfx/ding.wav",
+      "visual": [
+        "luxury hotel room bed",
+        "hotel room view window"
+      ],
+      "clip": "/home/runner/work/-WP-QWEN-autobot/-WP-QWEN-autobot/london_shorts_factory/작업/sample_hotel_booking/clips/pexels_15404202.mp4",
+      "clip_key": "pexels_15404202",
+      "clip_info": {
+        "src": "pexels",
+        "credit": "hello aesthe",
+        "page": "https://www.pexels.com/video/a-bed-or-beds-in-a-room-at-person-15404202/",
+        "query": "luxury hotel room bed",
+        "w": 1080,
+        "h": 1920
+      },
+      "audio": "audio/s08_f067038a.wav",
+      "duration": 2.907,
+      "tts_check": {
+        "heard": "서울샵 호텔 코너에서 조건까지 비교해 보세요.",
+        "match": 1.0,
+        "why": "ok",
+        "attempt": 1
+      },
+      "t_start": 21.395,
+      "t_end": 24.461
+    }
+  ],
+  "upload_summary": "호텔 예약 전 무료 취소 마감일, 세금·봉사료 포함 여부, 체크인·늦은 도착 안내를 확인하세요.",
+  "hashtags": [
+    "#호텔예약",
+    "#여행꿀팁",
+    "#호텔",
+    "#서울샵",
+    "#쇼츠"
+  ],
+  "disclosure_short": "쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다",
+  "credits": [
+    "pexels:Cup of  Couple",
+    "pexels:Ali  Alcántara",
+    "pexels:Pavel Danilyuk",
+    "pexels:Kindel Media",
+    "pexels:Mikhail Nilov",
+    "pexels:Misbaa eri",
+    "pexels:abdo mino",
+    "pexels:hello aesthe"
+  ],
+  "voice_used": {
+    "engine": "qwen",
+    "speaker": "sohee",
+    "speed": 1.12
+  },
+  "length": 24.46,
+  "qc": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+      "영상에 이름이 나온 상품이 없어 서울샵 전체 링크만 붙였습니다"
+    ],
+    "length": 24.47,
+    "lufs": -14.8
+  },
+  "upload_pack": {
+    "title": "호텔 예약 버튼 누르기 전 3가지",
+    "description": "호텔 예약 전 무료 취소 마감일, 세금·봉사료 포함 여부, 체크인·늦은 도착 안내를 확인하세요.\n\n링크\n- 서울샵 (전체 상품): https://influencers.coupang.com/s/seoulshop\n\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n영상 소스: pexels:Ali  Alcántara, pexels:Cup of  Couple, pexels:Kindel Media, pexels:Mikhail Nilov, pexels:Misbaa eri, pexels:Pavel Danilyuk, pexels:abdo mino, pexels:hello aesthe\n\n#호텔예약 #여행꿀팁 #호텔 #서울샵 #쇼츠",
+    "pinned_comment": "영상 속 상품은 서울샵에 모아 뒀어요 → https://influencers.coupang.com/s/seoulshop\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "hashtags": [
+      "#호텔예약",
+      "#여행꿀팁",
+      "#호텔",
+      "#서울샵",
+      "#쇼츠"
+    ],
+    "links": [
+      {
+        "label": "서울샵 (전체 상품)",
+        "url": "https://influencers.coupang.com/s/seoulshop"
+      }
+    ]
+  },
+  "made_seconds": 312
+}

@@ -1,0 +1,111 @@
+{
+  "title": {
+    "line1": "건강기능식품",
+    "line2": "똑똑하게 고르는 법"
+  },
+  "products_shown": [],
+  "scenes": [
+    {
+      "text": "영양제 살 때 식약처 마크 꼭 보시나요?",
+      "tts_text": "영양제 살 때 식약처 마크 꼭 보시나요?",
+      "emphasis": [
+        "식약처 마크"
+      ],
+      "visual": [
+        "vitamins hands",
+        "supplement bottle"
+      ],
+      "role": "hook",
+      "sfx": "pop"
+    },
+    {
+      "text": "건강기능식품 문구가 있는지 확인해야 해요.",
+      "tts_text": "건강기능식품 문구가 있는지 확인해야 해요.",
+      "emphasis": [
+        "건강기inence"
+      ],
+      "visual": [
+        "reading label",
+        "supplement box"
+      ],
+      "role": "body",
+      "sfx": ""
+    },
+    {
+      "text": "일반 식품과 헷갈리면 안 되는 이유죠.",
+      "tts_text": "일반 식품과 헷갈리면 안 되는 이유죠.",
+      "emphasis": [
+        "일반 식품"
+      ],
+      "visual": [
+        "grocery aisle",
+        "healthy food"
+      ],
+      "role": "body",
+      "sfx": ""
+    },
+    {
+      "text": "뒷면에 영양 기능 정보를 꼭 읽어보세요.",
+      "tts_text": "뒷면에 영양 기능 정보를 꼭 읽어보세요.",
+      "emphasis": [
+        "영양 기능 정보"
+      ],
+      "visual": [
+        "turning bottle",
+        "nutrition facts"
+      ],
+      "role": "body",
+      "sfx": ""
+    },
+    {
+      "text": "하루 섭취량과 주의사항도 필수 체크예요.",
+      "tts_text": "하루 섭취량과 주의사항도 필수 체크예요.",
+      "emphasis": [
+        "하루 섭취량"
+      ],
+      "visual": [
+        "counting pills",
+        "daily dose"
+      ],
+      "role": "body",
+      "sfx": ""
+    },
+    {
+      "text": "원료의 원산지도 꼼꼼히 살펴보면 좋아요.",
+      "tts_text": "원료의 원산지도 꼼꼼히 살펴보면 좋아요.",
+      "emphasis": [
+        "원산지"
+      ],
+      "visual": [
+        "organic ingredients",
+        "natural herbs"
+      ],
+      "role": "body",
+      "sfx": ""
+    },
+    {
+      "text": "나에게 맞는 기준을 서울샵에 모아 뒀어요.",
+      "tts_text": "나에게 맞는 기준을 서울샵에 모아 뒀어요.",
+      "emphasis": [
+        "서울샵"
+      ],
+      "visual": [
+        "shopping cart",
+        "online store screen"
+      ],
+      "role": "cta",
+      "sfx": "ding"
+    }
+  ],
+  "upload_summary": "건강기능식품 고를 때 꼭 확인해야 할 체크포인트 정리",
+  "hashtags": [
+    "#건강기능식품",
+    "#건강상식",
+    "#영양제고르는법",
+    "#서울샵"
+  ],
+  "category": "health",
+  "badge": "건강 꿀팁",
+  "id": "20261213_0310_health",
+  "writer": "gemini:gemini-2.5-flash"
+}
