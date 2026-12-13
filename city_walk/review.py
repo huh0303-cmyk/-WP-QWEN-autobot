@@ -53,12 +53,14 @@ def harvest(city, cfg):
     out, drop = {}, {"old": 0, "small": 0, "short": 0, "bad": 0, "unnamed": 0}
     named = lambda t: any(w in (" " + t.lower() + " ") for w in cfg["words"])
     key = os.environ.get("PEXELS_API_KEY", "")
-    for q in cfg["queries"]:
+    for q, page in [(q, p) for q in cfg["queries"] for p in (1, 2)]:
         try:
             d = get("https://api.pexels.com/videos/search?" + urllib.parse.urlencode(
-                {"query": q, "per_page": 80, "page": 1, "orientation": "landscape"}), {"Authorization": key})
+                {"query": q, "per_page": 80, "page": page, "orientation": "landscape"}), {"Authorization": key})
         except Exception as e:
             print("pexels err", q, e, flush=True)
+            continue
+        if page == 2 and not d.get("videos"):
             continue
         for v in d.get("videos", []):
             k = "pexels_%d" % v["id"]
@@ -78,7 +80,7 @@ def harvest(city, cfg):
                           h=best["height"], fps=best.get("fps"), dl=best["link"], page=v["url"],
                           user=v["user"]["name"], pics=[pics[i] for i in (0, len(pics) // 2, -1)] if pics else [v["image"]])
         time.sleep(1.0)
-    pkey = os.environ.get("PIXABAY_API_KEY", "")
+    pkey = os.environ.get("PIXABAY_KEY") or os.environ.get("PIXABAY_API_KEY", "")
     for q in cfg["px_queries"]:
         try:
             d = get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
