@@ -4,6 +4,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from meta_12_identity import validated_user_id
+from meta_system_instagram import FB_BASE, instagram_ids, known_ids, system_token
 ROOT=Path(__file__).resolve().parents[1];POLICY=json.loads((ROOT/'config/meta_12_account_daily_policy.json').read_text(encoding='utf-8'))
 STATE=ROOT/'data/meta_12_publishing_receipts.json';READINESS=ROOT/'data/meta_12_destination_readiness.json';QUEUE=ROOT/'data/meta_12_seoul_journal_queue.json';KST=timezone(timedelta(hours=9));REPO='huh0303-cmyk/-WP-QWEN-autobot'
 
@@ -29,9 +30,21 @@ def credentials():
     for a in POLICY['accounts']:
         for p in POLICY['platforms']:
             prefix=f"META_{p.upper()}_{a['key'].upper()}";token=os.environ.get(prefix+'_ACCESS_TOKEN','').strip();uid=os.environ.get(prefix+'_USER_ID','').strip()
+            if p=='instagram' and system_token():token=system_token()
             if not token:missing.append(prefix)
             found[(p,a['key'])]=(token,uid)
     return found,missing
+
+def authenticated_identity(platform,token,uid,handle,system_ids):
+    if platform=='instagram' and system_token() and token==system_token():
+        ig_id=system_ids.get(handle.lower(),'') or uid or known_ids().get(handle.lower(),'')
+        if not ig_id:raise RuntimeError('No registered Instagram ID for system-user check')
+        found=api(f'{FB_BASE}/{ig_id}?fields=id,username',token)
+        me={'user_id':found.get('id',''),'username':found.get('username','')}
+    else:
+        endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if platform=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
+        me=api(endpoint,token)
+    return validated_user_id(platform,me,handle,uid)
 
 def source_for(slot):
     if not next(a for a in POLICY['accounts'] if a['key']==slot['account_key']).get('source_required'):return None
@@ -320,6 +333,10 @@ def main():
         requested={(p,a[p].lower().lstrip('@')) for a in POLICY['accounts'] for p in POLICY['platforms']}
         if approved!=requested:raise RuntimeError('Current SNS account master mismatch; publication blocked')
     creds,missing=credentials()
+    sys_ig={}
+    if system_token():
+        try:sys_ig=instagram_ids(system_token())
+        except RuntimeError as e:print(str(e),flush=True)
     if missing:print('MISSING_CREDENTIALS '+','.join(missing),flush=True)
     from meta_12_daily_schedule import plan
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
@@ -336,8 +353,7 @@ def main():
             outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
             continue
         try:
-            endpoint='https://graph.instagram.com/v25.0/me?fields=user_id,username' if slot['platform']=='instagram' else 'https://graph.threads.net/v1.0/me?fields=id,username'
-            me=api(endpoint,token);uid=validated_user_id(slot['platform'],me,slot['expected_handle'],uid)
+            uid=authenticated_identity(slot['platform'],token,uid,slot['expected_handle'],sys_ig)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
@@ -345,6 +361,7 @@ def main():
             digest=hashlib.sha256(post['caption'].encode()).hexdigest()
             if duplicate_content(account['key'],slot['platform'],post,state):raise RuntimeError('Duplicate content blocked')
             row={'status':'PREVIEW' if operation=='preview' else 'ATTEMPT_RESERVED','platform':slot['platform'],'account_key':account['key'],'expected_handle':slot['expected_handle'],'at_kst':now.isoformat(),'content_sha256':digest,'content_model':post['model'],'operation':operation}
+            row['account_id']=uid
             if slot['platform'] in ('instagram','threads'):
                 extension='jpg' if slot['platform']=='instagram' else 'png'
                 asset=f"demo_assets/meta_12/{slot['slot_id'].replace(':','_')}.{extension}";asset_path=ROOT/asset;make_image(asset_path,account,slot,post);row['image_path']=asset
@@ -365,7 +382,7 @@ def main():
     for slot,token,uid,row in due:
         try:
             if slot['platform']=='instagram':
-                base='https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
+                base=FB_BASE if system_token() and token==system_token() else 'https://graph.instagram.com/v25.0';container=api(f'{base}/{uid}/media',token,'POST',{'image_url':row['image_url'],'caption':row['caption']});cid=str(container.get('id',''))
                 if not cid:raise RuntimeError('Instagram container missing')
                 for _ in range(36):
                     status=api(f'{base}/{cid}?fields=status_code',token).get('status_code')
