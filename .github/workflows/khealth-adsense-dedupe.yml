@@ -1,0 +1,48 @@
+name: k-health365 AdSense duplicate code cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "true = change snippets (owner approved 2026-12-13); false = report only"
+        default: "false"
+      strip_ids:
+        description: "snippet ids whose AdSense loader tag is removed"
+        default: ""
+      strip_delayed_ids:
+        description: "snippet ids whose 3-second delayed loader is removed"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Report or apply
+        env:
+          WP_USER: huh0303@gmail.com
+          KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
+          APPLY: ${{ inputs.apply }}
+          STRIP_IDS: ${{ inputs.strip_ids }}
+          STRIP_DELAYED_IDS: ${{ inputs.strip_delayed_ids }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python scripts/khealth_adsense_dedupe.py --apply --strip-ids "$STRIP_IDS" --strip-delayed-ids "$STRIP_DELAYED_IDS"
+          else
+            python scripts/khealth_adsense_dedupe.py
+          fi
+      - name: Keep backup of changed snippets
+        if: inputs.apply == 'true'
+        run: |
+          git config user.name "korea365-ops-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/khealth_adsense_dedupe_backup.json
+          git diff --cached --quiet || { git commit -m "data: backup k-health365 snippets before AdSense dedupe [skip ci]"; git pull --rebase origin main; git push origin HEAD:main; }
