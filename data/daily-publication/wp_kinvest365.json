@@ -1,1 +1,1 @@
-{"day": "2026-12-13", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-13-wp_kinvest365-9a103cbf", "claimed_at": "2026-12-13T11:26:02.334789+09:00", "run_id": 49056322092, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-13", "status": "PUBLISHED", "public_url": "https://koreainvest365.com/kospi-equity-valuations-and-regulatory-realities-for-international-portfolios/", "published_at": "2026-12-13T02:29:16Z"}
