@@ -67,7 +67,7 @@ def merge_payload(html, widgets):
 
 def fetch_catalog():
     html = _get(STORE_URL)
-    widgets = parse_html(html)
+    widgets = merge_payload(html, parse_html(html))
     sid = re.search(r'\\?"storefrontId\\?":\\?"?(\d+)', html)
     return {"store_url": STORE_URL, "storefront_id": sid.group(1) if sid else None, "widgets": widgets}
 
