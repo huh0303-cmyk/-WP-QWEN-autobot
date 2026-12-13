@@ -134,7 +134,7 @@ def test_legacy_youtube_workflows_are_retired_for_vps_owner():
 
 
 def test_topik_manual_generation_keeps_stop_switch_and_review_default():
-    text = (ROOT / ".github/workflows/topik-quiz-daily.yml").read_text(encoding="utf-8")
+    text = (ROOT / "archive/youtube-workflows-2026-12-13/topik-quiz-daily.yml").read_text(encoding="utf-8")
     assert "workflow_dispatch:" in text
     assert "schedule:" not in text
     assert "vars.TOPIK_VIDEO_GENERATION_DISABLED != 'true'" in text

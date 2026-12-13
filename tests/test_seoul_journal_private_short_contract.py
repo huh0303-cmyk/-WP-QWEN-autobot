@@ -2,8 +2,8 @@ from pathlib import Path
 
 
 PIPELINE = Path("scripts/seoul_journal_shorts_pipeline.py")
-PUBLIC_WORKFLOW = Path(".github/workflows/seoul-journal-randomized-shorts.yml")
-PRIVATE_WORKFLOW = Path(".github/workflows/seoul-journal-political-shorts.yml")
+PUBLIC_WORKFLOW = Path("archive/youtube-workflows-2026-12-13/seoul-journal-randomized-shorts.yml")
+PRIVATE_WORKFLOW = Path("archive/youtube-workflows-2026-12-13/seoul-journal-political-shorts.yml")
 BENCHMARKS = Path("config/seoul_journal_thumbnail_benchmarks.json")
 VIDEO_SOURCES = Path("config/seoul_journal_reusable_video_sources.json")
 

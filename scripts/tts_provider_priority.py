@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 from typing import Callable
 
-TTS_PRIORITY = ("fish_audio", "qwen3_tts", "edge_tts")
+TTS_PRIORITY = ("fish_audio", "qwen3_tts")
 
 
 def _valid_audio(path: Path) -> bool:
@@ -85,41 +85,7 @@ def generate_tts(
         except Exception as exc:
             errors.append(f"{name}: failed ({type(exc).__name__})")
 
-    try:
-        import edge_tts
-
-        base_language = language.lower().split("-")[0]
-        voices = {
-            "ko": "ko-KR-SunHiNeural",
-            "ja": "ja-JP-NanamiNeural",
-            "zh": "zh-CN-XiaoxiaoNeural",
-            "vi": "vi-VN-HoaiMyNeural",
-            "en": "en-US-AriaNeural",
-            "es": "es-ES-ElviraNeural",
-            "fr": "fr-FR-DeniseNeural",
-            "de": "de-DE-KatjaNeural",
-            "it": "it-IT-ElsaNeural",
-            "th": "th-TH-PremwadeeNeural",
-        }
-        voice = edge_voice or voices.get(base_language)
-        if not voice:
-            errors.append(f"edge_tts: no configured voice for {base_language}")
-        else:
-            async def save_audio() -> None:
-                await edge_tts.Communicate(text, voice, pitch=edge_pitch).save(str(out))
-
-            try:
-                asyncio.get_running_loop()
-            except RuntimeError:
-                asyncio.run(save_audio())
-            else:
-                import concurrent.futures
-                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                    pool.submit(asyncio.run, save_audio()).result()
-            if _valid_audio(out):
-                return {"engine": "edge_tts", "path": str(out), "fallback_errors": errors}
-            errors.append("edge_tts: no valid audio returned")
-    except Exception as exc:
-        errors.append(f"edge_tts: failed ({type(exc).__name__})")
+    # Edge TTS is banned (Chairman rule 2026-12-13): Qwen3-TTS first, ElevenLabs only with opt-in.
+    errors.append("edge_tts: banned by policy, not used")
 
     raise RuntimeError("All configured free TTS providers failed: " + "; ".join(errors))
