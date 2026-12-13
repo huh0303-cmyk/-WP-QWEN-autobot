@@ -98,26 +98,51 @@ def build_ass(project, timeline, fam_title, fam_body, fam_en=None):
          f"Style: Small,{fam_body},34,&H00EEEEEE,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,3,1,2,70,70,90,1",
          f"Style: SubEn,{fam_en},{look.get('en_size', 50)},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,5,2,2,70,70,{sub_y - 95},1",
          f"Style: TitleEn,{fam_en},{look.get('title_en_size', 50)},{bgr(look.get('title_en_color', 'FFFFFF'))},&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,5,2,8,40,40,{look.get('title_en_y', 455)},1",
+         f"Style: Cover,{fam_title},{look.get('cover_size', 138)},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,4,5,50,50,0,1",
+         f"Style: CoverEn,{fam_en},{look.get('cover_en_size', 54)},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6,2,5,60,60,0,1",
          f"Style: Tag,{fam_body},30,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3,8,0,9,30,30,{look.get('tag_y', 530)},1",
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     total = timeline[-1]["end"]
     badge = project.get("badge", "서울샵 꿀템")
-    L.append(f"Dialogue: 3,{ass_time(0)},{ass_time(total)},Badge,,0,0,0,,{badge}")
     t1, t2 = project["title"]["line1"], project["title"]["line2"]
-    L.append(f"Dialogue: 2,{ass_time(0)},{ass_time(total)},Title,,0,0,0,,"
+    cov = [s for s in timeline if s["scene"].get("role") == "cover"]
+    t0 = cov[0]["end"] if cov else 0.0
+    if cov:  # 썸네일용 표지: 큰 제목이 화면 가운데에 나왔다가 사라진다
+        ce = cov[0]["end"]
+        def halves(x, lim=10):
+            if len(x) <= lim or " " not in x:
+                return [x]
+            sp = [i for i, ch in enumerate(x) if ch == " "]
+            k = min(sp, key=lambda i: abs(i - len(x) / 2))
+            return [x[:k], x[k + 1:]]
+        a, b = halves(t1), halves(t2)
+        longest = max(len(x) for x in a + b)
+        fs = int(min(look.get("cover_size", 160), 1030 / max(1, longest)))
+        lines = [x for x in a] + ["{\\c" + bgr(hl) + "&}" + x for x in b]
+        n = len(lines)
+        hgt = n * fs * 1.12
+        cy = 860
+        L.append(f"Dialogue: 7,{ass_time(0)},{ass_time(ce)},Badge,,0,0,0,,{badge}")
+        L.append(f"Dialogue: 7,{ass_time(0)},{ass_time(ce)},Cover,,0,0,0,,{{\\fs{fs}\\pos(540,{cy})\\fad(0,450)}}"
+                 + "\\N".join(lines))
+        if project["title"].get("en"):
+            ey = int(cy + hgt / 2 + 70)
+            L.append(f"Dialogue: 7,{ass_time(0)},{ass_time(ce)},CoverEn,,0,0,0,,{{\\q0\\pos(540,{ey})\\fad(0,450)}}{project['title']['en']}")
+    L.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(total)},Badge,,0,0,0,,{{\\fad(250,0)}}{badge}")
+    L.append(f"Dialogue: 2,{ass_time(t0)},{ass_time(total)},Title,,0,0,0,,"
              f"{{\\fad(150,0)}}{t1}\\N{{\\c{bgr(hl)}&}}{t2}")
     if project["title"].get("en"):
-        L.append(f"Dialogue: 2,{ass_time(0)},{ass_time(total)},TitleEn,,0,0,0,,{{\\fad(150,0)}}{project['title']['en']}")
+        L.append(f"Dialogue: 2,{ass_time(t0)},{ass_time(total)},TitleEn,,0,0,0,,{{\\q0\\fad(150,0)}}{project['title']['en']}")
     for seg in timeline:  # 장면별 작은 표시: AI 연출 이미지 / 출처
         sc = seg["scene"]
         tag = sc.get("tag") or ("AI 연출 이미지 · AI image" if sc.get("ai_image") else "")
         if tag:
             L.append(f"Dialogue: 6,{ass_time(seg['start'])},{ass_time(seg['end'])},Tag,,0,0,0,,{tag}")
-        if sc.get("en") and sc.get("role") != "cta":
-            L.append(f"Dialogue: 1,{ass_time(seg['start'])},{ass_time(seg['end'])},SubEn,,0,0,0,,{{\\fad(80,0)}}{sc['en']}")
+        if sc.get("en") and sc.get("role") not in ("cta", "cover"):
+            L.append(f"Dialogue: 1,{ass_time(seg['start'])},{ass_time(seg['end'])},SubEn,,0,0,0,,{{\\q0\\fad(80,0)}}{sc['en']}")
     for seg in timeline:
         sc = seg["scene"]
-        if sc.get("role") == "cta":
+        if sc.get("role") in ("cta", "cover"):
             continue
         chunks = chunk_text(sc["text"], int(look.get("sub_max_chars", 13)))
         speak = seg["voice_len"] or (seg["end"] - seg["start"])
@@ -146,7 +171,7 @@ def build_ass(project, timeline, fam_title, fam_body, fam_en=None):
                  f"{{\\fad(120,0)}}{project.get('cta_line', '서울샵 링크는 프로필·고정댓글')}")
         if project.get("cta_line_en"):
             L.append(f"Dialogue: 4,{ass_time(s['start'])},{ass_time(s['end'])},SubEn,,0,0,0,,"
-                     f"{{\\fad(120,0)\\pos(540,{H - 250})}}{project['cta_line_en']}")
+                     f"{{\\q0\\fad(120,0)\\pos(540,{H - 250})}}{project['cta_line_en']}")
     disc = project.get("disclosure_short", "쿠팡 파트너스 활동으로 수수료를 받을 수 있습니다")
     L.append(f"Dialogue: 5,{ass_time(max(0, total - 6))},{ass_time(total)},Small,,0,0,0,,{disc}")
     return "\n".join(L) + "\n"
@@ -244,6 +269,18 @@ def render(project, pdir: Path, out_mp4: Path):
         shutil.rmtree(parts, ignore_errors=True)
     parts.mkdir(parents=True)
     timeline, files, t = [], [], 0.0
+    cover_len = float(project.get("cover_seconds", 1.6))
+    if cover_len > 0 and project["scenes"]:
+        silent = parts / "cover_silence.wav"
+        run([need("ffmpeg"), "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{cover_len:.2f}", silent])
+        first = project["scenes"][0]
+        csc = {"role": "cover", "clip": first["clip"], "audio": str(silent), "hold": cover_len, "pad_after": 0,
+               "zoom": 1.06, "clip_start": first.get("clip_start", 0)}
+        f, d, vlen = render_scene(0, csc, pdir, parts, seed=zlib.crc32(f"{project.get('id')}cover".encode()))
+        files.append(f)
+        timeline.append({"scene": csc, "start": 0.0, "end": d, "voice_len": 0})
+        t = d
+        print(f"  표지 ({d:.2f}초) 썸네일용")
     for i, sc in enumerate(project["scenes"], 1):
         f, d, vlen = render_scene(i, sc, pdir, parts, seed=zlib.crc32(f"{project.get('id')}{i}".encode()))
         files.append(f)
@@ -269,7 +306,14 @@ def render(project, pdir: Path, out_mp4: Path):
     dim = ""
     if cta:
         dim = f",drawbox=x=0:y=0:w=iw:h=ih:color=black@0.45:t=fill:enable='gte(t,{cta[-1]['start']:.2f})'"
-    vf = (f"[0:v]drawbox=x=0:y=0:w=iw:h={look.get('top_dim_h', 500)}:color=black@{look.get('top_dim', 0.30)}:t=fill{dim},"
+    covs = [s for s in timeline if s["scene"].get("role") == "cover"]
+    if covs:
+        ce = covs[0]["end"]
+        dim += f",drawbox=x=0:y=0:w=iw:h=ih:color=black@0.40:t=fill:enable='lt(t,{ce:.2f})'"
+        top_en = f":enable='gte(t,{ce:.2f})'"
+    else:
+        top_en = ""
+    vf = (f"[0:v]drawbox=x=0:y=0:w=iw:h={look.get('top_dim_h', 500)}:color=black@{look.get('top_dim', 0.30)}:t=fill{top_en}{dim},"
           f"ass=subs.ass:fontsdir=fonts[v]")
     cmd = [need("ffmpeg"), "-y", "-i", "body.mp4"]
     bgm = project.get("bgm")
