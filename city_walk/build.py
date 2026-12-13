@@ -23,6 +23,7 @@ import overlays as OV  # noqa: E402
 
 MIN_OK = 6.0
 SEG_MAX, SEG_MIN, XF = 16.0, 7.0, 1.0
+COVER_HOLD, COVER_OUT = 2.6, 3.4
 UA = {"User-Agent": "city-walk-video/1.0 (personal channel tooling; contact via repository owner)"}
 GRADE = "eq=contrast=1.03:saturation=%.2f,colorbalance=rs=0.012:bs=-0.015:rh=0.02:bh=-0.025"
 
@@ -169,8 +170,10 @@ def main():
     cap = os.path.join(work, "caps")
     os.makedirs(cap, exist_ok=True)
     kicker = cfg.get("kicker", "CITY WALK  ·  2026")
+    # Opening title card (Chairman 2026-12-13): the cover is fully on screen from frame 0 so YouTube's auto thumbnail
+    # can be picked from it (the channel cannot upload custom thumbnails); held HOLD s, then a ~3.5 s push-in fade-out.
     caps = [dict(png=OV.cover(os.path.join(cap, "cover.png"), cfg["title"], cfg["country"], kicker, cfg["font"]),
-                 start=0.6, end=min(9.5, plan[0]["L"] - 1.2))]
+                 start=0.0, end=COVER_HOLD + COVER_OUT, kind="cover")]
     last_lab, last_txt = -99.0, None
     for i, c in enumerate(plan):
         lab = c.get("loc")
@@ -190,14 +193,21 @@ def main():
         a += ["-i", p]
     xf, last, _ = xfade_graph(["%d:v" % i for i in range(len(chunk_files))], chunk_lens)
     fil += xf
-    fil.append("[%s]vignette=angle=PI/7,fade=t=in:st=0:d=1.2,fade=t=out:st=%.2f:d=2.5[base]" % (last, total - 2.5))
+    fil.append("[%s]vignette=angle=PI/7,fade=t=out:st=%.2f:d=2.5[base]" % (last, total - 2.5))
     n, cur = len(chunk_files), "base"
     for j, c in enumerate(caps):
         D = c["end"] - c["start"]
         a += ["-loop", "1", "-framerate", "30", "-t", "%.3f" % D, "-i", c["png"]]
-        fil.append("[%d:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1,fade=t=out:st=%.3f:d=0.9:alpha=1,"
-                   "setpts=PTS-STARTPTS+%.3f/TB[c%d]" % (n + j, D - 0.9, c["start"], j))
-        fil.append("[%s][c%d]overlay=0:0:eof_action=pass[o%d]" % (cur, j, j))
+        if c.get("kind") == "cover":
+            # full from frame 0, hold, then grow 0 -> 14 % while fading out (a strong push-in exit)
+            fil.append(("[%d:v]format=rgba,scale=w='trunc(1920*(1+0.14*pow(clip((t-%.2f)/%.2f,0,1),1.6))/2)*2':h=-2:"
+                        "eval=frame:flags=bicubic,fade=t=out:st=%.2f:d=%.2f:alpha=1,setpts=PTS-STARTPTS[c%d]")
+                       % (n + j, COVER_HOLD, COVER_OUT, COVER_HOLD, COVER_OUT, j))
+            fil.append("[%s][c%d]overlay=x='(W-w)/2':y='(H-h)/2':eval=frame:eof_action=pass[o%d]" % (cur, j, j))
+        else:
+            fil.append("[%d:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1,fade=t=out:st=%.3f:d=0.9:alpha=1,"
+                       "setpts=PTS-STARTPTS+%.3f/TB[c%d]" % (n + j, D - 0.9, c["start"], j))
+            fil.append("[%s][c%d]overlay=0:0:eof_action=pass[o%d]" % (cur, j, j))
         cur = "o%d" % j
     fil.append("[%s]format=yuv420p[vout]" % cur)
     mi, alab = n + len(caps), []
