@@ -8600,20 +8600,20 @@
         "clicks": 0
       },
       "jobkorea365.com": {
-        "page_views": 3,
+        "page_views": 4,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "jobkoreaglobal.com": {
-        "page_views": 24,
+        "page_views": 28,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "k-health365.com": {
-        "page_views": 20,
-        "ad_requests": 79,
+        "page_views": 21,
+        "ad_requests": 80,
         "impressions": 3,
         "clicks": 0
       },
@@ -8624,7 +8624,7 @@
         "clicks": 0
       },
       "k-visa365.com": {
-        "page_views": 3,
+        "page_views": 4,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8642,7 +8642,7 @@
         "clicks": 0
       },
       "korea365.org": {
-        "page_views": 1,
+        "page_views": 3,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8678,7 +8678,7 @@
         "clicks": 0
       },
       "koreawedding365.com": {
-        "page_views": 6,
+        "page_views": 12,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8696,19 +8696,19 @@
         "clicks": 0
       },
       "kstudy365.com": {
-        "page_views": 10,
+        "page_views": 11,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "ktech365.com": {
-        "page_views": 8,
+        "page_views": 9,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "kworld365.com": {
-        "page_views": 2,
+        "page_views": 3,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8721,6 +8721,44 @@
       },
       "studyinkorea365.com": {
         "page_views": 6,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      }
+    },
+    "2026-12-13": {
+      "jobkoreaglobal.com": {
+        "page_views": 1,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "k-health365.com": {
+        "page_views": 2,
+        "ad_requests": 8,
+        "impressions": 1,
+        "clicks": 0
+      },
+      "k-visa365.com": {
+        "page_views": 1,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "ktech365.com": {
+        "page_views": 1,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "kworld365.com": {
+        "page_views": 1,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "oliveyoungkorea.com": {
+        "page_views": 1,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8742,7 +8780,7 @@
     }
   ],
   "policy_issues": [],
-  "checked_at_kst": "2026-12-13T14:14:04.679253+09:00",
+  "checked_at_kst": "2026-12-13T18:32:37.112967+09:00",
   "currency": "USD",
   "start_date": "2026-10-04",
   "end_date": "2026-12-13",
@@ -8929,6 +8967,9 @@
       "k-health365.com": 0.0
     },
     "2026-12-12": {
+      "k-health365.com": 0.0
+    },
+    "2026-12-13": {
       "k-health365.com": 0.0
     }
   }
