@@ -246,9 +246,36 @@ def fetch_trending_terms(*, session=requests, timeout: int = 12) -> list[str]:
     return list(dict.fromkeys(terms))
 
 
+# Newspaper names and their section labels (for example Hankyoreh's health
+# section "[건강한겨레]") repeat across one outlet's feed and look "viral", but
+# they are not topics. 2026-12-11 k-health365 published a post titled after
+# "건강한겨레". Bracketed headline prefixes are dropped and any phrase that
+# contains an outlet or media word is rejected as a keyword.
+_OUTLET_FRAGMENTS = (
+    "한겨레", "겨레", "조선일보", "조선비즈", "중앙일보", "동아일보", "동아닷컴", "경향신문", "연합뉴스", "뉴시스",
+    "뉴스1", "머니투데이", "매일경제", "매경", "한국경제", "한경", "헤럴드", "서울신문", "국민일보", "세계일보",
+    "한국일보", "문화일보", "아시아경제", "이데일리", "노컷", "오마이", "프레시안", "코메디닷컴", "헬스조선",
+    "일보", "신문", "방송", "기자", "칼럼", "사설", "속보", "포토", "인터뷰",
+    "hankyoreh", "chosun", "joongang", "donga", "yonhap", "herald", "nytimes", "reuters",
+)
+
+
+def is_outlet_fragment(phrase: str) -> bool:
+    """True when a candidate keyword is a newspaper/section label, not a topic."""
+    folded = re.sub(r"\s+", "", _plain(phrase)).casefold()
+    if not folded:
+        return True
+    return any(fragment in folded for fragment in _OUTLET_FRAGMENTS)
+
+
+def _strip_section_labels(title: str) -> str:
+    # "[건강한겨레] ...", "【단독】 ...", "<포토> ..." are section labels.
+    return re.sub(r"[\[【〔<《(（][^\]】〕>》)）]{1,20}[\]】〕>》)）]", " ", title)
+
+
 def _headline_phrases(title: str) -> set[str]:
     # Outlet suffixes add noise and tend to dominate aggregated feeds.
-    title = re.split(r"\s[-|]\s(?=[^-|]+$)", _plain(title).strip())[0]
+    title = re.split(r"\s[-|]\s(?=[^-|]+$)", _strip_section_labels(_plain(title)).strip())[0]
     raw = re.findall(r"[A-Za-z][A-Za-z0-9+-]{1,}|[가-힣]{2,}", title)
     # Stop words are boundaries, not merely removable filler. This prevents
     # artificial phrases made by joining words that were not adjacent in the
@@ -326,6 +353,8 @@ def rank_topics(headlines: Iterable[dict[str, str]], *, profile: dict, trend_ter
             continue
         evidence_text = " ".join(row.get("title", "") for row in rows)
         phrase = display[key]
+        if is_outlet_fragment(phrase):
+            continue
         phrase_tokens = _tokens(phrase)
         if not phrase_tokens:
             continue

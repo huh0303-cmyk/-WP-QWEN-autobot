@@ -16,6 +16,7 @@ from automation_hub.blogger_topic_router import (
     fetch_profile_headlines,
     fetch_today_headlines,
     fetch_trending_terms,
+    is_outlet_fragment,
     rank_topics,
 )
 
@@ -44,6 +45,8 @@ def main() -> int:
     topics = rank_topics(headlines, profile=profile, trend_terms=fetch_trending_terms())
     from editorial_topic_scope import topic_fits
     topics = [topic for topic in topics if topic_fits(args.site, topic.keyword)]
+    # Last gate before FORCE_KEYWORD: never pass a newspaper/section label.
+    topics = [topic for topic in topics if not is_outlet_fragment(topic.keyword)]
     winner = topics[0] if topics else None
     result = {
         "site": args.site.rstrip("/"),

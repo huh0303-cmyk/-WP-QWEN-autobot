@@ -1,0 +1,43 @@
+name: K-Health365 — reviewed in-place quality fixes
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = check only, apply = write (posts stay published)"
+        type: choice
+        options: [dry, apply]
+        default: dry
+      only:
+        description: "Optional comma separated post ids"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: khealth-qc-patch
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Apply reviewed fixes and read back
+        env:
+          WP_USER: huh0303@gmail.com
+          KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
+        run: python -u scripts/khealth_qc_patch.py --mode "${{ inputs.mode }}" --only "${{ inputs.only }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: khealth-qc-${{ github.run_id }}
+          path: artifacts/khealth-qc/
+          retention-days: 90
