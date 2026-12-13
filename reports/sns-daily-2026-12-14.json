@@ -262,5 +262,47 @@
   ],
   "visually_checked_cards": 6,
   "validation": "PASS: verified progression, exact topic, duplicate, banmal, phrase blocks, font glyphs",
-  "native_pending_reservations": 0
+  "native_pending_reservations": 0,
+  "preview_run": "49176563616",
+  "preview_total_slots": 16,
+  "preview_prepared_slots": 3,
+  "prepared_destinations": [
+    "instagram:korean_sos1",
+    "instagram:english_sos1",
+    "instagram:chinese_sos1"
+  ],
+  "published": [],
+  "published_destination_count": 0,
+  "total_destination_count": 12,
+  "all_scope_completed": false,
+  "remaining_future_ready_slots": [
+    "2026-12-14:instagram:korean_sos1:1",
+    "2026-12-14:instagram:english_sos1:1",
+    "2026-12-14:instagram:chinese_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_jisoo1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_journal1": "IDENTITY_PASSED_SOURCE_QUEUE_MISSING",
+    "threads:english_sos1": "HTTP401",
+    "threads:japanese_sos1": "HTTP401",
+    "threads:chinese_sos1": "HTTP401",
+    "threads:korean_sos1": "HTTP401",
+    "threads:seoul_jisoo1": "HTTP401",
+    "threads:seoul_journal1": "MISSING_TOKEN"
+  },
+  "bounded_followup": {
+    "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
+    "status": "ACTIVE_VERIFIED_READBACK",
+    "checks_kst": [
+      "2026-12-14T10:25:00+09:00",
+      "2026-12-14T11:25:00+09:00",
+      "2026-12-14T16:25:00+09:00"
+    ],
+    "max_checks": 3,
+    "checks_completed": 0,
+    "executor": "same existing GitHub publisher due operation",
+    "stop": "delete when targets terminal or finalcheck/cutoff/date rollover",
+    "daily_sns12_unchanged": true
+  }
 }
