@@ -161,6 +161,18 @@ def main() -> int:
         leftovers = [w for w in must_absent if w in content or w in title or w in excerpt]
         meta_text = json.dumps(post.get("meta") or {}, ensure_ascii=False)
         row["meta_leftovers"] = [w for w in must_absent if w in meta_text]
+        meta_updates = {}
+        for key, value in (post.get("meta") or {}).items():
+            if not isinstance(value, str) or not any(w in value for w in must_absent):
+                continue
+            nv = value
+            for old, new in list(patch.get("meta_replace", [])) + list(patch.get("replace", [])):
+                nv = nv.replace(old, new)
+            if any(w in nv for w in must_absent):
+                leftovers.append(f"meta:{key}")
+            else:
+                meta_updates[key] = nv
+        row["meta_updates"] = meta_updates
         row["leftovers"] = leftovers
         if missing or leftovers:
             row["error"] = "pair not found or leftovers; not written"
@@ -170,6 +182,8 @@ def main() -> int:
             row["result"] = "dry-ok"; report.append(row)
             continue
         body = {"title": title, "content": content}
+        if meta_updates:
+            body["meta"] = meta_updates
         if excerpt != ((post.get("excerpt") or {}).get("raw", "") or ""):
             body["excerpt"] = excerpt
         if patch.get("slug"):
