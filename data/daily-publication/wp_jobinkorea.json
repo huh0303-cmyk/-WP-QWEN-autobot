@@ -1,1 +1,1 @@
-{"day": "2026-12-13", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-13-wp_jobinkorea-bbe7c1fd", "claimed_at": "2026-12-13T19:10:25.540187+09:00", "run_id": 49096736861, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-13", "status": "PUBLISHED", "public_url": "https://jobinkorea365.com/what-korean-workers-expect-from-international-staff/", "published_at": "2026-12-13T10:14:07Z"}
