@@ -202,5 +202,9 @@
   "#K라이프",
   "#생활꿀팁",
   "#서울샵"
+ ],
+ "fallback_visual": [
+  "cleaning bathroom",
+  "home cleaning"
  ]
 }

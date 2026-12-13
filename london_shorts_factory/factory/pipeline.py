@@ -102,6 +102,10 @@ def produce(script, settings, out_root: Path = None):
             print(f"  장면 {i:02d} AI 이미지 실패 → 무료 스톡으로 대체")
         got = stock.pick_clip(sc["visual"], pdir / "clips", taken, seed=zlib.crc32(f"{pid}{i}".encode()),
                                must=sc.get("must"), avoid=sc.get("avoid"))
+        if not got:  # 한 번 더: 꼭 들어갈 단어 조건을 풀고, 대본의 예비 검색어까지
+            got = stock.pick_clip(sc["visual"] + sc.get("visual_fallback", []) + project.get("fallback_visual", []),
+                                  pdir / "clips", taken, seed=zlib.crc32(f"{pid}{i}b".encode()),
+                                  must=None, avoid=sc.get("avoid"))
         if not got:
             raise FactoryError(f"장면 {i}: 맞는 무료 영상을 찾지 못함 ({sc['visual']})")
         taken.add(got["key"])

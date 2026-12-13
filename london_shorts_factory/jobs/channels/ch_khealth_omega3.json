@@ -228,5 +228,9 @@
   "#건강기능식품",
   "#K헬스",
   "#서울샵"
+ ],
+ "fallback_visual": [
+  "supplement capsules",
+  "healthy lifestyle morning"
  ]
 }

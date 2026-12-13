@@ -183,5 +183,10 @@
   "#KoreaTravel",
   "#글로벌픽",
   "#쇼츠"
+ ],
+ "fallback_visual": [
+  "seoul street",
+  "korean food",
+  "convenience store"
  ]
 }

@@ -190,5 +190,9 @@
   "#K뷰티",
   "#토너추천",
   "#서울샵"
+ ],
+ "fallback_visual": [
+  "skincare products",
+  "woman skincare"
  ]
 }
