@@ -239,9 +239,28 @@
   "free_physical_memory_kib": 1121540,
   "tts_attempted": false,
   "native_status": "BLOCKED_EXISTING_RESOURCE_AND_ASR_LIMIT",
-  "system_instagram_route_status": "PENDING_BRANCH_PREVIEW",
+  "system_instagram_route_status": "THREE_EXACT_PREVIEWS_VERIFIED",
   "source_provenance": {
     "instagram_system_route": "Reviewed PR408 partial adaptation; no automatic reconciliation/retry, Facebook job change or new scheduled checker imported",
     "shopping": "Exact dated reviewed PR394 source, read and rendered again; design and dated December12 Journal queue not imported"
+  },
+  "preview_run": "49095406658",
+  "prepared_destinations": [
+    "instagram:korean_sos1",
+    "instagram:english_sos1",
+    "instagram:chinese_sos1"
+  ],
+  "preview_total_slots": 16,
+  "preview_prepared_slots": 3,
+  "other_status": {
+    "instagram:japanese_sos1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_jisoo1": "IDENTITY_MISMATCH_HELD",
+    "instagram:seoul_journal1": "IDENTITY_PASSED_SOURCE_QUEUE_MISSING",
+    "threads:english_sos1": "HTTP401",
+    "threads:japanese_sos1": "HTTP401",
+    "threads:chinese_sos1": "HTTP401",
+    "threads:korean_sos1": "HTTP401",
+    "threads:seoul_jisoo1": "HTTP401",
+    "threads:seoul_journal1": "MISSING_TOKEN"
   }
 }
