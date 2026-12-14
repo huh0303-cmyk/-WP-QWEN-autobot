@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_krealestate-efde8b64", "claimed_at": "2026-12-14T13:13:24.933677+09:00", "run_id": 49210758303, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://krealestate365.com/seoul-apartment-rental-and-purchase-rules-for-foreign-residents/", "published_at": "2026-12-14T04:17:09Z"}
