@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_krealestate-b3ae74e6", "claimed_at": "2026-12-14T19:49:30.183638+09:00", "run_id": 49269004513, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://krealestate365.blogspot.com/2026/12/jeonse-wolse-or-buying-which-housing.html", "published_at": "2026-12-14T02:50:20.195-08:00"}
