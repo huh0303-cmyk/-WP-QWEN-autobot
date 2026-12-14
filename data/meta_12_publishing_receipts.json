@@ -882,7 +882,7 @@
     "published_at_kst": "2026-12-14T11:01:29.928434+09:00"
   },
   "2026-12-14:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_sos1",
@@ -906,6 +906,9 @@
     },
     "lesson_number": 10,
     "caption": "📚 오늘의 영어 초급 · 10강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① Hello, I am Chris. · heh-loh, ai am kris\n헬로, 아이 앰 크리스 | 안녕하세요, 저는 크리스입니다\nA greeting with your name.\n\n② Thank you, see you tomorrow. · thank yoo, see yoo tuh-mor-oh\n땡큐, 씨 유 투모로 | 고마워요, 내일 만나요\nThanks and goodbye together.\n\n③ Sorry, what does that mean? · sor-ee, wut duz that meen\n쏘리, 왓 더즈 댓 민 | 미안하지만 그게 무슨 뜻이에요\nAsking for the meaning politely."
+    "card_text": "① Hello, I am Chris. · heh-loh, ai am kris\n헬로, 아이 앰 크리스 | 안녕하세요, 저는 크리스입니다\nA greeting with your name.\n\n② Thank you, see you tomorrow. · thank yoo, see yoo tuh-mor-oh\n땡큐, 씨 유 투모로 | 고마워요, 내일 만나요\nThanks and goodbye together.\n\n③ Sorry, what does that mean? · sor-ee, wut duz that meen\n쏘리, 왓 더즈 댓 민 | 미안하지만 그게 무슨 뜻이에요\nAsking for the meaning politely.",
+    "id": "17904195402681376",
+    "public_url": "https://www.instagram.com/p/Dg6X7WfDQI2/",
+    "published_at_kst": "2026-12-14T11:24:28.621838+09:00"
   }
 }
