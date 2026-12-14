@@ -912,7 +912,7 @@
     "published_at_kst": "2026-12-14T11:24:28.621838+09:00"
   },
   "2026-12-14:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -936,6 +936,9 @@
     },
     "lesson_number": 6,
     "caption": "📚 오늘의 중국어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 再见。 · zàijiàn\n짜이찌엔 | 안녕히 가세요\nGoodbye.\n\n② 明天见。 · míngtiān jiàn\n밍티엔 찌엔 | 내일 만나요\nSee you tomorrow.\n\n③ 我先走了，明天见。 · wǒ xiān zǒu le, míngtiān jiàn\n워 시엔 저우 러 밍티엔 찌엔 | 먼저 갈게요, 내일 만나요\nI am leaving now, see you tomorrow."
+    "card_text": "① 再见。 · zàijiàn\n짜이찌엔 | 안녕히 가세요\nGoodbye.\n\n② 明天见。 · míngtiān jiàn\n밍티엔 찌엔 | 내일 만나요\nSee you tomorrow.\n\n③ 我先走了，明天见。 · wǒ xiān zǒu le, míngtiān jiàn\n워 시엔 저우 러 밍티엔 찌엔 | 먼저 갈게요, 내일 만나요\nI am leaving now, see you tomorrow.",
+    "id": "18050693495838724",
+    "public_url": "https://www.instagram.com/p/Dg67COBjV9w/",
+    "published_at_kst": "2026-12-14T16:31:18.769747+09:00"
   }
 }
