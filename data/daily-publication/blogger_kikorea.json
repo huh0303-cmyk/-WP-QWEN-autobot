@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_kikorea-2b1d0d95", "claimed_at": "2026-12-14T16:19:34.346429+09:00", "run_id": 49234250783, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://ki-korea.blogspot.com/2026/12/statutory-capital-thresholds-and-tax.html", "published_at": "2026-12-13T23:20:33.912-08:00"}
