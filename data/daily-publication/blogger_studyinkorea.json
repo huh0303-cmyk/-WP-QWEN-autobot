@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_studyinkorea-dde391a7", "claimed_at": "2026-12-14T14:47:27.967949+09:00", "run_id": 49222074161, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://studyinkorea365.blogspot.com/2026/12/field-notes-on-balancing-student-rent.html", "published_at": "2026-12-13T21:48:07.601-08:00"}
