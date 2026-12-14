@@ -291,14 +291,22 @@
       "id": "17904195402681376",
       "public_url": "https://www.instagram.com/p/Dg6X7WfDQI2/",
       "published_at_kst": "2026-12-14T11:24:28.621838+09:00"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "account_id": "17841411010918367",
+      "lesson_number": 6,
+      "id": "18050693495838724",
+      "public_url": "https://www.instagram.com/p/Dg67COBjV9w/",
+      "published_at_kst": "2026-12-14T16:31:18.769747+09:00"
     }
   ],
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
-  "remaining_future_ready_slots": [
-    "2026-12-14:instagram:chinese_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "other_status": {
     "instagram:japanese_sos1": "IDENTITY_MISMATCH_HELD",
     "instagram:seoul_jisoo1": "IDENTITY_MISMATCH_HELD",
@@ -312,17 +320,18 @@
   },
   "bounded_followup": {
     "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
-    "status": "ACTIVE_WAITING_CHINESE_16_25",
+    "status": "DELETED_THREE_TARGETS_PUBLISHED",
     "checks_kst": [
       "2026-12-14T10:25:00+09:00",
       "2026-12-14T11:25:00+09:00",
       "2026-12-14T16:25:00+09:00"
     ],
     "max_checks": 3,
-    "checks_completed": 2,
+    "checks_completed": 3,
     "executor": "same existing GitHub publisher due operation",
     "stop": "delete when targets terminal or finalcheck/cutoff/date rollover",
-    "daily_sns12_unchanged": true
+    "daily_sns12_unchanged": true,
+    "deleteStatus": "deleted"
   },
   "followup_runs": [
     {
@@ -342,6 +351,14 @@
       "new_publication": "17904195402681376",
       "overall_status": "FAILURE_EXISTING_OTHER_DUE_BLOCKERS",
       "chinese_status": "FUTURE_15_50"
+    },
+    {
+      "check_number": 3,
+      "time_gate_verified_kst": "2026-12-14T16:30:06+09:00",
+      "dispatch_attempted": true,
+      "run_id": "49235765780",
+      "new_publication": "18050693495838724",
+      "overall_status": "FAILURE_SIX_EXISTING_OTHER_DUE_BLOCKERS"
     }
   ]
 }

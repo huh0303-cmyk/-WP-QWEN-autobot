@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-14T11:24:28.621838+09:00",
+  "updated_at_kst": "2026-12-14T16:31:18.769747+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -32,10 +32,10 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "49104150744",
+      "last_checked_run_id": "49235765780",
       "current_readiness": "PUBLICATION_VERIFIED",
-      "last_verified_public_id": "18134159737763082",
-      "last_verified_public_url": "https://www.instagram.com/p/Dg4xuuiDQwf/",
+      "last_verified_public_id": "18050693495838724",
+      "last_verified_public_url": "https://www.instagram.com/p/Dg67COBjV9w/",
       "last_verified_account_id": "17841411010918367"
     },
     {
