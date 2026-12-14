@@ -281,13 +281,22 @@
       "id": "17973918023965781",
       "public_url": "https://www.instagram.com/p/Dg6VTOOIcRf/",
       "published_at_kst": "2026-12-14T11:01:29.928434+09:00"
+    },
+    {
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_sos1",
+      "account_id": "17841441355349874",
+      "lesson_number": 10,
+      "id": "17904195402681376",
+      "public_url": "https://www.instagram.com/p/Dg6X7WfDQI2/",
+      "published_at_kst": "2026-12-14T11:24:28.621838+09:00"
     }
   ],
-  "published_destination_count": 1,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "remaining_future_ready_slots": [
-    "2026-12-14:instagram:english_sos1:1",
     "2026-12-14:instagram:chinese_sos1:1"
   ],
   "other_status": {
@@ -303,14 +312,14 @@
   },
   "bounded_followup": {
     "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
-    "status": "ACTIVE_WAITING_ENGLISH_AND_CHINESE",
+    "status": "ACTIVE_WAITING_CHINESE_16_25",
     "checks_kst": [
       "2026-12-14T10:25:00+09:00",
       "2026-12-14T11:25:00+09:00",
       "2026-12-14T16:25:00+09:00"
     ],
     "max_checks": 3,
-    "checks_completed": 1,
+    "checks_completed": 2,
     "executor": "same existing GitHub publisher due operation",
     "stop": "delete when targets terminal or finalcheck/cutoff/date rollover",
     "daily_sns12_unchanged": true
@@ -323,6 +332,15 @@
       "observed_existing_schedule_run": "49195459784",
       "newly_verified_publication": "17973918023965781",
       "english_status": "FUTURE_11_23",
+      "chinese_status": "FUTURE_15_50"
+    },
+    {
+      "check_number": 2,
+      "time_gate_verified_kst": "2026-12-14T11:23:20+09:00",
+      "dispatch_attempted": true,
+      "run_id": "49198083520",
+      "new_publication": "17904195402681376",
+      "overall_status": "FAILURE_EXISTING_OTHER_DUE_BLOCKERS",
       "chinese_status": "FUTURE_15_50"
     }
   ]
