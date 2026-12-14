@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_medicaltour-109c01d5", "claimed_at": "2026-12-14T21:17:29.870141+09:00", "run_id": 49284340533, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/seouls-korean-natural-aesthetic-surgery-logistics/", "published_at": "2026-12-14T12:21:02Z"}
