@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-blogger_kvisa365-6aaa0550", "claimed_at": "2026-12-15T07:15:30.189171+09:00", "run_id": 49406502988, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://k-visa365.blogspot.com/2026/12/e-1-professor-visa-eligibility-and.html", "published_at": "2026-12-15T07:16:40.614+09:00"}
