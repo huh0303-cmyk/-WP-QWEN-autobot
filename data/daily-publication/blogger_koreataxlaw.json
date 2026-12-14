@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_koreataxlaw-506deed7", "claimed_at": "2026-12-14T20:52:46.551061+09:00", "run_id": 49279986651, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/business-entertainment-expense-tax.html", "published_at": "2026-12-14T03:53:39.935-08:00"}
