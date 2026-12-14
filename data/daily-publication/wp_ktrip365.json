@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_ktrip365-0b909d62", "claimed_at": "2026-12-14T11:49:26.633987+09:00", "run_id": 49201053385, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://k-trip365.com/transit-guide-for-hwadam-botanic-garden-autumn-travel/", "published_at": "2026-12-14T02:53:34Z"}
