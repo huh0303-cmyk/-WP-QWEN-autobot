@@ -232,7 +232,7 @@
       "time_kst": "21:43"
     }
   ],
-  "publication_attempted": false,
+  "publication_attempted": true,
   "free_physical_memory_kib": 1889148,
   "tts_attempted": false,
   "native_status": "BLOCKED_EXISTING_RESOURCE_AND_ASR_LIMIT",
@@ -271,12 +271,22 @@
     "instagram:english_sos1",
     "instagram:chinese_sos1"
   ],
-  "published": [],
-  "published_destination_count": 0,
+  "published": [
+    {
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "account_id": "17841410825136018",
+      "lesson_number": 6,
+      "id": "17973918023965781",
+      "public_url": "https://www.instagram.com/p/Dg6VTOOIcRf/",
+      "published_at_kst": "2026-12-14T11:01:29.928434+09:00"
+    }
+  ],
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "remaining_future_ready_slots": [
-    "2026-12-14:instagram:korean_sos1:1",
     "2026-12-14:instagram:english_sos1:1",
     "2026-12-14:instagram:chinese_sos1:1"
   ],
@@ -293,16 +303,27 @@
   },
   "bounded_followup": {
     "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
-    "status": "ACTIVE_VERIFIED_READBACK",
+    "status": "ACTIVE_WAITING_ENGLISH_AND_CHINESE",
     "checks_kst": [
       "2026-12-14T10:25:00+09:00",
       "2026-12-14T11:25:00+09:00",
       "2026-12-14T16:25:00+09:00"
     ],
     "max_checks": 3,
-    "checks_completed": 0,
+    "checks_completed": 1,
     "executor": "same existing GitHub publisher due operation",
     "stop": "delete when targets terminal or finalcheck/cutoff/date rollover",
     "daily_sns12_unchanged": true
-  }
+  },
+  "followup_runs": [
+    {
+      "check_number": 1,
+      "checked_at_kst": "2026-12-14T11:13:46.891923+09:00",
+      "dispatch_attempted": false,
+      "observed_existing_schedule_run": "49195459784",
+      "newly_verified_publication": "17973918023965781",
+      "english_status": "FUTURE_11_23",
+      "chinese_status": "FUTURE_15_50"
+    }
+  ]
 }
