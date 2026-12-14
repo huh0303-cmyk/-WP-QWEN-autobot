@@ -1,0 +1,86 @@
+{
+  "run_id": "49235765780",
+  "report": {
+    "checked_at_kst": "2026-12-14T16:31:02.029291+09:00",
+    "operation": "due",
+    "destinations": [
+      {
+        "slot_id": "2026-12-14:threads:seoul_journal1:1",
+        "status": "MISSING_CREDENTIALS"
+      },
+      {
+        "slot_id": "2026-12-14:instagram:seoul_journal1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "source-backed reviewed queue item required"
+      },
+      {
+        "slot_id": "2026-12-14:instagram:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "identity mismatch"
+      },
+      {
+        "slot_id": "2026-12-14:threads:seoul_jisoo1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-14:instagram:japanese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "identity mismatch"
+      },
+      {
+        "slot_id": "2026-12-14:threads:chinese_sos1:1",
+        "status": "PREPARATION_FAILED",
+        "error": "Meta API HTTP 401"
+      },
+      {
+        "slot_id": "2026-12-14:instagram:chinese_sos1:1",
+        "status": "PUBLISHED",
+        "public_url": "https://www.instagram.com/p/Dg67COBjV9w/"
+      }
+    ],
+    "blocked_or_failed": 6
+  },
+  "verified_public_receipts": [
+    {
+      "status": "PUBLISHED",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "at_kst": "2026-12-14T16:31:02.029291+09:00",
+      "content_sha256": "c014b4a78a669df0f54529c84ad7bf6eb4d89a441bc97e40828be6d5187df3c6",
+      "content_model": "reviewed-lesson-006-2026-12-12",
+      "operation": "due",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-14_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-14_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "再见。",
+          "明天见。",
+          "我先走了，明天见。"
+        ]
+      },
+      "lesson_number": 6,
+      "caption": "📚 오늘의 중국어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 再见。 · zàijiàn\n짜이찌엔 | 안녕히 가세요\nGoodbye.\n\n② 明天见。 · míngtiān jiàn\n밍티엔 찌엔 | 내일 만나요\nSee you tomorrow.\n\n③ 我先走了，明天见。 · wǒ xiān zǒu le, míngtiān jiàn\n워 시엔 저우 러 밍티엔 찌엔 | 먼저 갈게요, 내일 만나요\nI am leaving now, see you tomorrow.",
+      "id": "18050693495838724",
+      "public_url": "https://www.instagram.com/p/Dg67COBjV9w/",
+      "published_at_kst": "2026-12-14T16:31:18.769747+09:00"
+    }
+  ],
+  "earlier_post_ids_preserved": [
+    "17973918023965781",
+    "17904195402681376"
+  ],
+  "temporary_automation": {
+    "automation_id": "2f10b571-65fe-4d38-b106-d009819207ca",
+    "deleteStatus": "deleted",
+    "reason": "All three approved targets PUBLISHED; third/final check complete"
+  },
+  "daily_sns12_unchanged": true
+}
