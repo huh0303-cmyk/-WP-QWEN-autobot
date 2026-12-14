@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_kieca-31cafb88", "claimed_at": "2026-12-14T11:17:27.523147+09:00", "run_id": 49197413419, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://kieca-korea.org/%EB%8C%80%ED%95%99-%EC%9C%A0%EC%B9%98-%EC%A0%84%EB%9E%B5%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%94%94%EC%A7%80%ED%84%B8-topik-ibt-%EC%8B%9C%ED%97%98-%EC%A4%80%EB%B9%84/", "published_at": "2026-12-14T02:22:32Z"}
