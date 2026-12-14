@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_kinvest365-7245c422", "claimed_at": "2026-12-14T14:42:34.398578+09:00", "run_id": 49221466618, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://koreainvest365.com/valuing-korean-gas-equities-via-lng-investment/", "published_at": "2026-12-14T05:45:33Z"}
