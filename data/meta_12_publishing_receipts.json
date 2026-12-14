@@ -850,5 +850,32 @@
     "id": "17884702635548936",
     "public_url": "https://www.instagram.com/p/Dg446gqDHCS/",
     "published_at_kst": "2026-12-13T21:34:18.206640+09:00"
+  },
+  "2026-12-14:instagram:korean_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "korean_sos1",
+    "expected_handle": "korean_sos1",
+    "at_kst": "2026-12-14T11:01:19.885087+09:00",
+    "content_sha256": "ff161901cc07c30b641d591654bfa5a28177c05f30c5b62ca2f1756aa106fee9",
+    "content_model": "reviewed-lesson-006-2026-12-12",
+    "operation": "due",
+    "account_id": "17841410825136018",
+    "image_path": "demo_assets/meta_12/2026-12-14_instagram_korean_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-14_instagram_korean_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Korean",
+      "repetitions": 3,
+      "texts": [
+        "안녕히 가세요.",
+        "안녕히 계세요.",
+        "내일 또 만나요."
+      ]
+    },
+    "lesson_number": 6,
+    "caption": "📚 오늘의 한국어 초급 · 6강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 안녕히 가세요. · annyeonghi gaseyo\n안녕히 가세요 | 떠나는 사람에게 하는 인사\nGoodbye (to someone leaving).\n\n② 안녕히 계세요. · annyeonghi gyeseyo\n안녕히 게세요 | 남아 있는 사람에게 하는 인사\nGoodbye (to someone staying).\n\n③ 내일 또 만나요. · naeil tto mannayo\n내일 또 만나요 | 다음 만남을 약속하는 말\nSee you again tomorrow."
   }
 }
