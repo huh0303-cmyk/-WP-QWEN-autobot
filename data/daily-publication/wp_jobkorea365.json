@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-wp_jobkorea365-6efefc1a", "claimed_at": "2026-12-15T06:27:28.598232+09:00", "run_id": 49397103723, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://jobkorea365.com/e-9-eps-test-registration-dates-and-application-procedures-for-foreign-workers/", "published_at": "2026-12-14T21:30:49Z"}
