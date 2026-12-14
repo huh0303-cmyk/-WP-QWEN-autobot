@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_oliveyoung-51975950", "claimed_at": "2026-12-14T20:37:27.839809+09:00", "run_id": 49277398709, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://beauty.k-health365.com/2026/12/gel-creams-versus-rich-emulsions.html", "published_at": "2026-12-14T20:38:18.295+09:00"}
