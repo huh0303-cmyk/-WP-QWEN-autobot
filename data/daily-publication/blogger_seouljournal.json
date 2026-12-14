@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-blogger_seouljournal-38ce4537", "claimed_at": "2026-12-14T10:44:25.166884+09:00", "run_id": 49193695237, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/father-and-child-die-in-suspected.html", "published_at": "2026-12-13T17:45:18.513-08:00"}
