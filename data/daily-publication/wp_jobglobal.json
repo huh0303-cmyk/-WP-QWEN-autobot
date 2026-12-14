@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-14-wp_jobglobal-bc9bf77a", "claimed_at": "2026-12-14T10:07:31.695920+09:00", "run_id": 49189574925, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.com/recruiting-foreign-candidates-at-global-talent-fair-korea-expos/", "published_at": "2026-12-14T01:12:03Z"}
