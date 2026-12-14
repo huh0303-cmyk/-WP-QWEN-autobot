@@ -1,306 +1,306 @@
 {
-  "generated_at": "2026-12-14T07:22:44.033366+09:00",
+  "generated_at": "2026-12-14T18:59:44.288712+09:00",
   "source": "Rendered public Blogger Total Pageviews widget; approximate dashboard signal, not analytics-grade",
   "total_blogs": 33,
-  "successful": 32,
-  "failed": 1,
+  "successful": 31,
+  "failed": 2,
   "blogs": [
     {
       "site_key": "K-Trip365",
       "title": "K-Trip365",
       "url": "https://k-trip365.blogspot.com",
-      "total_pageviews": 472,
+      "total_pageviews": 474,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KWorld365",
       "title": "KWorld365",
       "url": "https://kworld365seoul.blogspot.com",
-      "total_pageviews": 220,
+      "total_pageviews": 221,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "JobKorea365",
       "title": "JobKorea365",
       "url": "https://jobkorea365.blogspot.com",
-      "total_pageviews": 265,
+      "total_pageviews": 266,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KStudy365",
       "title": "KStudy365",
       "url": "https://kstudy365.blogspot.com",
-      "total_pageviews": 239,
+      "total_pageviews": 240,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Insurance 365",
       "title": "Korea Insurance 365",
       "url": "https://koreainsurance365.blogspot.com",
-      "total_pageviews": 351,
+      "total_pageviews": 353,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KFinance365",
       "title": "KFinance365",
       "url": "https://kfinance365.blogspot.com",
-      "total_pageviews": 386,
+      "total_pageviews": 387,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Medical Tour",
       "title": "Korea Medical Tour",
       "url": "https://medical.k-health365.com",
-      "total_pageviews": 1557,
+      "total_pageviews": 1567,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "K-Visa365",
       "title": "K-Visa365",
       "url": "https://k-visa365.blogspot.com",
-      "total_pageviews": 473,
+      "total_pageviews": 475,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KoreaNews365",
       "title": "KoreaNews365",
       "url": "https://koreanews365daily.blogspot.com",
-      "total_pageviews": 203,
+      "total_pageviews": 204,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Invest 365",
       "title": "Korea Invest 365",
       "url": "https://koreainvest365.blogspot.com",
-      "total_pageviews": 281,
+      "total_pageviews": 282,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Olive Young Korea",
       "title": "Olive Young Korea",
       "url": "https://beauty.k-health365.com",
-      "total_pageviews": 2722,
+      "total_pageviews": 2724,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Crypto 365",
       "title": "Korea Crypto 365",
       "url": "https://koreacrypto365.blogspot.com",
-      "total_pageviews": 243,
+      "total_pageviews": 244,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Job in Korea 365",
       "title": "Job in Korea 365",
       "url": "https://jobinkorea365.blogspot.com",
-      "total_pageviews": 322,
+      "total_pageviews": 324,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Wedding 365 | International Couples",
       "title": "Korea Wedding 365 | International Couples",
       "url": "https://koreawedding365.blogspot.com",
-      "total_pageviews": 223,
+      "total_pageviews": 224,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "The Seoul Journal",
       "title": "The Seoul Journal",
       "url": "https://theseouljournal.blogspot.com",
       "total_pageviews": null,
-      "status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND",
+      "status": "HTTP_429",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KTech365",
       "title": "KTech365",
       "url": "https://ktech365.blogspot.com",
-      "total_pageviews": 379,
+      "total_pageviews": 381,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KIECA Korea",
       "title": "KIECA Korea",
       "url": "https://kieca-korea.blogspot.com",
-      "total_pageviews": 195,
+      "total_pageviews": 197,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KI Korea",
       "title": "KI Korea",
       "url": "https://ki-korea.blogspot.com",
-      "total_pageviews": 287,
+      "total_pageviews": 288,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KSA Korea",
       "title": "KSA Korea",
       "url": "https://ksa-korea.blogspot.com",
-      "total_pageviews": 219,
+      "total_pageviews": 221,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Tax & Law",
       "title": "Korea Tax & Law",
       "url": "https://koreataxnlaw.blogspot.com",
-      "total_pageviews": 581,
+      "total_pageviews": 582,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Job Korea Global",
       "title": "Job Korea Global",
       "url": "https://jobkoreaglobal.blogspot.com",
-      "total_pageviews": 265,
+      "total_pageviews": 269,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Study in Korea 365",
       "title": "Study in Korea 365",
       "url": "https://studyinkorea365.blogspot.com",
-      "total_pageviews": 217,
+      "total_pageviews": 219,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea365 | Korea Life A-Z",
       "title": "Korea365 | Korea Life A-Z",
       "url": "https://korea365guide.blogspot.com",
-      "total_pageviews": 1390,
+      "total_pageviews": 1392,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "SIS Korea | Seoul International School",
       "title": "SIS Korea | Seoul International School",
       "url": "https://sis-korea.blogspot.com",
-      "total_pageviews": 364,
+      "total_pageviews": 366,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "Korea Real Estate 365",
       "title": "Korea Real Estate 365",
       "url": "https://krealestate365.blogspot.com",
-      "total_pageviews": 352,
+      "total_pageviews": 355,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "K-Health365 연구소",
       "title": "K-Health365 연구소",
       "url": "https://lab.k-health365.com",
-      "total_pageviews": 14357,
+      "total_pageviews": 14363,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "KSkin365",
       "title": "KSkin365",
       "url": "https://skin.k-health365.com",
-      "total_pageviews": 2308,
+      "total_pageviews": 2314,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "kwellness_lab",
       "title": "K-wellness Lab",
       "url": "https://glow.k-health365.com",
-      "total_pageviews": 2535,
+      "total_pageviews": 2658,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "kmedical_job_center",
       "title": "K-Medical Job Center",
       "url": "https://job.k-health365.com",
-      "total_pageviews": 1599,
-      "status": "OK_WIDGET_ESTIMATE",
+      "total_pageviews": null,
+      "status": "HTTP_429",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "korea_life_support365",
       "title": "한국생활지원정보",
       "url": "https://korea-life-support365.blogspot.com",
-      "total_pageviews": 230,
+      "total_pageviews": 232,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "koreamedicaltour1",
       "title": "Korea Daily Mix",
       "url": "https://koreamedicaltour1.blogspot.com",
-      "total_pageviews": 216,
+      "total_pageviews": 217,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "kworld365_kpop",
       "title": "KWorld365",
       "url": "https://kworld365.blogspot.com",
-      "total_pageviews": 536,
+      "total_pageviews": 538,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     },
     {
       "site_key": "seoul_intl_school_guide",
       "title": "Seoul International School Guide",
       "url": "https://seoulintlschoolguide.blogspot.com",
-      "total_pageviews": 402,
+      "total_pageviews": 403,
       "status": "OK_WIDGET_ESTIMATE",
       "source": "rendered_public_blogger_widget",
-      "checked_at": "2026-12-14T07:22:44.033366+09:00"
+      "checked_at": "2026-12-14T18:59:44.288712+09:00"
     }
   ]
 }
