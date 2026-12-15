@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-blogger_kskin365-53b07a80", "claimed_at": "2026-12-15T11:40:49.829086+09:00", "run_id": 49448768232, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/green-tea-epigallocatechin-gallate-and.html", "published_at": "2026-12-14T18:41:37.849-08:00"}
