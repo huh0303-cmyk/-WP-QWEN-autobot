@@ -1,0 +1,332 @@
+{
+ "id": "topik34_vocab_031",
+ "series_key": "34",
+ "lesson": 31,
+ "channel": "서울국제대학-TOPIK센터",
+ "series": "[TOPIK 3급-4급] 어휘",
+ "episode_label": "어휘 31강 · Lesson 31",
+ "thumb_label": "[TOPIK 3급-4급] 어휘 31강",
+ "title_ko": "이사 준비",
+ "title_en": "Moving House Preparation",
+ "title_vi": "Từ vựng tiếng Hàn Trung cấp bài 31",
+ "theme_vi": "Chuẩn bị chuyển nhà",
+ "youtube_title": "[TOPIK 3급-4급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn Trung cấp bài 31",
+ "quiz_label": "TOPIK II 듣기 유형",
+ "next_title": "다음 시간: 어휘 32강 · 새 집에서 생활",
+ "voices": {
+  "teacher": "sohee",
+  "staff": "sohee",
+  "guest": "ryan"
+ },
+ "intro": {
+  "voice": "teacher",
+  "text": "안녕하세요. 서울국제대학 토픽센터입니다. 토픽 삼급 사급 어휘 삼십일 강. 오늘의 주제는 이사 준비입니다."
+ },
+ "words": [
+  {
+   "ko": "이사하다",
+   "rom": "i-sa-ha-da",
+   "en": "to move house",
+   "vi": "chuyển nhà",
+   "example": "다음 달에 이사해요.",
+   "highlight": "이사해요",
+   "example_en": "I'm moving next month.",
+   "example_vi": "Tháng tới tôi sẽ chuyển nhà."
+  },
+  {
+   "ko": "부동산",
+   "rom": "bu-dong-san",
+   "en": "real estate",
+   "vi": "bất động sản",
+   "example": "부동산에 집을 보러 갔어요.",
+   "highlight": "부동산에",
+   "example_en": "I went to a real estate agent.",
+   "example_vi": "Tôi đã đi xem nhà ở công ty bất động sản."
+  },
+  {
+   "ko": "계약하다",
+   "rom": "gye-yak-ha-da",
+   "en": "to contract",
+   "vi": "ký hợp đồng",
+   "example": "새 집 계약을 했어요.",
+   "highlight": "계약을",
+   "example_en": "I signed a contract for a new house.",
+   "example_vi": "Tôi đã ký hợp đồng nhà mới."
+  },
+  {
+   "ko": "보증금",
+   "rom": "bo-jeung-geum",
+   "en": "deposit",
+   "vi": "tiền cọc",
+   "example": "보증금을 많이 냈어요.",
+   "highlight": "보증금을",
+   "example_en": "I paid a large deposit.",
+   "example_vi": "Tôi đã đặt cọc một khoản tiền lớn."
+  },
+  {
+   "ko": "월세",
+   "rom": "wol-se",
+   "en": "monthly rent",
+   "vi": "tiền thuê hàng tháng",
+   "example": "월세가 생각보다 비싸요.",
+   "highlight": "월세가",
+   "example_en": "The monthly rent is more expensive than I thought.",
+   "example_vi": "Tiền thuê hàng tháng đắt hơn tôi nghĩ."
+  },
+  {
+   "ko": "전세",
+   "rom": "jeon-se",
+   "en": "lump-sum deposit rent",
+   "vi": "tiền thuê theo hợp đồng lớn",
+   "example": "전세로 집을 구했어요.",
+   "highlight": "전세로",
+   "example_en": "I found a house with a lump-sum deposit.",
+   "example_vi": "Tôi đã tìm được nhà theo hình thức thuê trả trước."
+  },
+  {
+   "ko": "관리비",
+   "rom": "gwan-ri-bi",
+   "en": "maintenance fee",
+   "vi": "phí quản lý",
+   "example": "관리비는 얼마예요?",
+   "highlight": "관리비는",
+   "example_en": "How much is the maintenance fee?",
+   "example_vi": "Phí quản lý là bao nhiêu?"
+  },
+  {
+   "ko": "옵션",
+   "rom": "op-syeon",
+   "en": "option",
+   "vi": "tùy chọn",
+   "example": "방에 옵션이 많아요.",
+   "highlight": "옵션이",
+   "example_en": "There are many options in the room.",
+   "example_vi": "Căn phòng có nhiều đồ đạc tùy chọn."
+  },
+  {
+   "ko": "가구",
+   "rom": "ga-gu",
+   "en": "furniture",
+   "vi": "nội thất",
+   "example": "새 가구를 샀어요.",
+   "highlight": "가구를",
+   "example_en": "I bought new furniture.",
+   "example_vi": "Tôi đã mua đồ nội thất mới."
+  },
+  {
+   "ko": "가전제품",
+   "rom": "ga-jeon-je-pum",
+   "en": "home appliances",
+   "vi": "đồ điện tử gia dụng",
+   "example": "가전제품을 옮겨야 해요.",
+   "highlight": "가전제품을",
+   "example_en": "I need to move the home appliances.",
+   "example_vi": "Tôi cần chuyển đồ điện tử gia dụng."
+  },
+  {
+   "ko": "포장",
+   "rom": "po-jang",
+   "en": "packing",
+   "vi": "đóng gói",
+   "example": "포장을 도와주세요.",
+   "highlight": "포장을",
+   "example_en": "Please help with packing.",
+   "example_vi": "Xin hãy giúp tôi đóng gói."
+  },
+  {
+   "ko": "이사짐센터",
+   "rom": "i-sa-jim-sen-teo",
+   "en": "moving company",
+   "vi": "công ty chuyển nhà",
+   "example": "이사짐센터에 연락했어요.",
+   "highlight": "이사짐센터에",
+   "example_en": "I contacted a moving company.",
+   "example_vi": "Tôi đã liên hệ công ty chuyển nhà."
+  },
+  {
+   "ko": "정리하다",
+   "rom": "jeong-ri-ha-da",
+   "en": "to organize",
+   "vi": "sắp xếp",
+   "example": "짐을 다 정리했어요.",
+   "highlight": "정리했어요",
+   "example_en": "I organized all the luggage.",
+   "example_vi": "Tôi đã sắp xếp xong hết đồ đạc."
+  },
+  {
+   "ko": "청소하다",
+   "rom": "cheong-so-ha-da",
+   "en": "to clean",
+   "vi": "dọn dẹp",
+   "example": "이사 가기 전에 청소해야 해요.",
+   "highlight": "청소해야",
+   "example_en": "I have to clean before moving.",
+   "example_vi": "Tôi phải dọn dẹp trước khi chuyển nhà."
+  },
+  {
+   "ko": "수리하다",
+   "rom": "su-ri-ha-da",
+   "en": "to repair",
+   "vi": "sửa chữa",
+   "example": "벽에 구멍을 수리했어요.",
+   "highlight": "수리했어요",
+   "example_en": "I repaired the hole in the wall.",
+   "example_vi": "Tôi đã sửa cái lỗ trên tường."
+  },
+  {
+   "ko": "연락하다",
+   "rom": "yeon-rak-ha-da",
+   "en": "to contact",
+   "vi": "liên lạc",
+   "example": "부동산에 연락했어요.",
+   "highlight": "연락했어요",
+   "example_en": "I contacted the real estate agent.",
+   "example_vi": "Tôi đã liên lạc với công ty bất động sản."
+  },
+  {
+   "ko": "확인하다",
+   "rom": "hwak-in-ha-da",
+   "en": "to confirm",
+   "vi": "xác nhận",
+   "example": "계약 내용을 확인했어요.",
+   "highlight": "확인했어요",
+   "example_en": "I confirmed the contract details.",
+   "example_vi": "Tôi đã xác nhận nội dung hợp đồng."
+  },
+  {
+   "ko": "준비물",
+   "rom": "jun-bi-mul",
+   "en": "things to prepare",
+   "vi": "vật dụng cần chuẩn bị",
+   "example": "이사 준비물을 챙겨요.",
+   "highlight": "준비물을",
+   "example_en": "Prepare the moving supplies.",
+   "example_vi": "Hãy chuẩn bị những vật dụng cần thiết cho việc chuyển nhà."
+  }
+ ],
+ "dialogue": {
+  "title": "새 집 계약",
+  "title_en": "Signing a New House Contract",
+  "lines": [
+   {
+    "role": "중개인",
+    "role_en": "Agent",
+    "voice": "staff",
+    "side": "left",
+    "ko": "어서 오세요. 어떤 집을 찾으세요?",
+    "en": "Welcome. What kind of house are you looking for?",
+    "vi": "Chào mừng quý khách. Ông/bà đang tìm loại nhà nào?"
+   },
+   {
+    "role": "고객",
+    "role_en": "Client",
+    "voice": "guest",
+    "side": "right",
+    "ko": "방이 세 개 있고, 월세가 너무 비싸지 않은 곳으로요.",
+    "en": "A place with three rooms, and the monthly rent isn't too expensive.",
+    "vi": "Tôi muốn một nơi có ba phòng, và tiền thuê hàng tháng không quá đắt."
+   },
+   {
+    "role": "중개인",
+    "role_en": "Agent",
+    "voice": "staff",
+    "side": "left",
+    "ko": "네, 이쪽으로 오세요. 이 집은 옵션도 좋고, 관리비도 저렴해요.",
+    "en": "Yes, please come this way. This house has good options and low maintenance fees.",
+    "vi": "Vâng, mời quý khách đi lối này. Căn nhà này có nhiều tùy chọn tốt và phí quản lý cũng rẻ."
+   },
+   {
+    "role": "고객",
+    "role_en": "Client",
+    "voice": "guest",
+    "side": "right",
+    "ko": "오, 정말 괜찮네요. 계약하고 싶어요.",
+    "en": "Oh, it's really nice. I want to sign the contract.",
+    "vi": "Ồ, thật là tốt. Tôi muốn ký hợp đồng."
+   },
+   {
+    "role": "중개인",
+    "role_en": "Agent",
+    "voice": "staff",
+    "side": "left",
+    "ko": "네, 그럼 계약금을 먼저 준비해 주세요.",
+    "en": "Yes, then please prepare the deposit first.",
+    "vi": "Vâng, vậy thì xin quý khách vui lòng chuẩn bị tiền đặt cọc trước."
+   },
+   {
+    "role": "고객",
+    "role_en": "Client",
+    "voice": "guest",
+    "side": "right",
+    "ko": "알겠습니다. 바로 준비할게요.",
+    "en": "I understand. I'll prepare it right away.",
+    "vi": "Tôi đã hiểu. Tôi sẽ chuẩn bị ngay bây giờ."
+   }
+  ]
+ },
+ "sentence_drill": true,
+ "review": true,
+ "quiz": [
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "다음 대화를 듣고 알맞은 대답을 고르십시오.\n\n이 집은 월세가 얼마예요?",
+   "prompt_voice": "staff",
+   "options": [
+    "계약금은 얼마예요?",
+    "보증금이 저렴해요.",
+    "월세가 생각보다 비싸요.",
+    "월세는 백만 원이에요."
+   ],
+   "answer": 3,
+   "answer_text": "정답은 삼 번입니다. 월세가 생각보다 비싸요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "다음 대화를 듣고 알맞은 대답을 고르십시오.\n\n새 집을 구하기 위해 어디로 가야 할까요?",
+   "prompt_voice": "staff",
+   "options": [
+    "가구점에 가야 해요.",
+    "부동산에 가야 해요.",
+    "이사짐센터에 가야 해요.",
+    "가전제품 매장에 가야 해요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 가구점에 가야 해요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "다음 대화를 듣고 알맞은 대답을 고르십시오.\n\n이사를 하려면 무엇을 준비해야 하나요?",
+   "prompt_voice": "staff",
+   "options": [
+    "청소 도구를 준비해야 해요.",
+    "가전제품을 준비해야 해요.",
+    "계약금을 준비해야 해요.",
+    "포장재를 준비해야 해요."
+   ],
+   "answer": 3,
+   "answer_text": "정답은 삼 번입니다. 계약금을 준비해야 해요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "다음 대화를 듣고 알맞은 대답을 고르십시오.\n\n집을 계약하기 전에 무엇을 확인해야 할까요?",
+   "prompt_voice": "staff",
+   "options": [
+    "가구 옵션을 확인해야 해요.",
+    "관리비를 확인해야 해요.",
+    "계약 내용을 확인해야 해요.",
+    "가전제품을 확인해야 해요."
+   ],
+   "answer": 2,
+   "answer_text": "정답은 이 번입니다. 관리비를 확인해야 해요."
+  }
+ ],
+ "outro": {
+  "voice": "teacher",
+  "text": "오늘 배운 단어, 꼭 소리 내어 따라 해 보세요. 다음 시간에 또 만나요."
+ },
+ "written_at_kst": "2026-12-15T16:36:47.490634+09:00"
+}

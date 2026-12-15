@@ -3,7 +3,7 @@
  "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
  "next_lesson": {
   "12": 33,
-  "34": 31,
+  "34": 32,
   "56": 31
  },
  "used_words": {
@@ -41,7 +41,26 @@
    "탈의실",
    "깎아주다"
   ],
-  "34": [],
+  "34": [
+   "이사하다",
+   "부동산",
+   "계약하다",
+   "보증금",
+   "월세",
+   "전세",
+   "관리비",
+   "옵션",
+   "가구",
+   "가전제품",
+   "포장",
+   "이사짐센터",
+   "정리하다",
+   "청소하다",
+   "수리하다",
+   "연락하다",
+   "확인하다",
+   "준비물"
+  ],
   "56": []
  },
  "receipts": [
@@ -70,6 +89,21 @@
    "privacy": "private",
    "uploaded_at_kst": "2026-12-14T05:08:20.178299+09:00",
    "studio_url": "https://studio.youtube.com/video/96tgzWn-NLQ/edit",
+   "thumbnail": "set",
+   "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_vi": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff"
+  },
+  {
+   "id": "topik34_vocab_031",
+   "series": "34",
+   "lesson": 31,
+   "title": "[TOPIK 3급-4급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn Trung cấp bài 31",
+   "theme": "이사 준비",
+   "video_id": "Ic-48nmDYO8",
+   "privacy": "private",
+   "uploaded_at_kst": "2026-12-15T17:06:52.119983+09:00",
+   "studio_url": "https://studio.youtube.com/video/Ic-48nmDYO8/edit",
    "thumbnail": "set",
    "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
    "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
