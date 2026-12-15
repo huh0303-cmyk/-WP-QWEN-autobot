@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-15-blogger_jobinkorea-4bbea231", "claimed_at": "2026-12-15T17:12:29.411709+09:00", "run_id": 49495106559, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://jobinkorea365.blogspot.com/2026/12/securing-your-first-korean-employment.html", "published_at": "2026-12-15T00:13:34.305-08:00"}
