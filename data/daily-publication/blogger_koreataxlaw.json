@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-blogger_koreataxlaw-c61197fe", "claimed_at": "2026-12-15T09:17:29.144102+09:00", "run_id": 49427677215, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/what-are-legal-requirements-for.html", "published_at": "2026-12-14T16:18:12.409-08:00"}
