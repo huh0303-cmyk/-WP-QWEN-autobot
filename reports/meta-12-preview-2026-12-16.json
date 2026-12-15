@@ -1,0 +1,61 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-16:instagram:chinese_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese.sos1",
+      "at_kst": "2026-12-16T08:11:04.367432+09:00",
+      "content_sha256": "a9e7aaeeed09e4e6a647920566bdd92244f7f76084c0e774ba0ef7a18ff37d9d",
+      "content_model": "reviewed-lesson-007-2026-12-16",
+      "operation": "preview",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-16_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-16_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "没关系。",
+          "没问题。",
+          "别担心，我来帮你。"
+        ]
+      },
+      "lesson_number": 7,
+      "caption": "📚 오늘의 중국어 초급 · 7강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 没关系。 · méi guānxi\n메이 꽌시 | 괜찮아요\nIt is okay.\n\n② 没问题。 · méi wèntí\n메이 원티 | 문제없어요\nNo problem.\n\n③ 别担心，我来帮你。 · bié dānxīn, wǒ lái bāng nǐ\n볘 딴신 워 라이 빵 니 | 걱정하지 마세요, 제가 도와줄게요\nDo not worry. I will help you."
+    },
+    {
+      "slot_id": "2026-12-16:instagram:korean_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "korean_sos1",
+      "at_kst": "2026-12-16T08:11:04.367432+09:00",
+      "content_sha256": "6fba61d69b9b876e841f4644fef0d0ec19b1258840b5835b4761412fd90d7e24",
+      "content_model": "reviewed-lesson-007-2026-12-16",
+      "operation": "preview",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-16_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-16_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "괜찮아요.",
+          "문제없어요.",
+          "걱정하지 마세요."
+        ]
+      },
+      "lesson_number": 7,
+      "caption": "📚 오늘의 한국어 초급 · 7강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 괜찮아요. · gwaenchanayo\n괜차나요 | 문제가 없을 때 안심시키는 말\nIt is okay.\n\n② 문제없어요. · munje eopseoyo\n문제업써요 | 문제가 없다고 알리는 말\nNo problem.\n\n③ 걱정하지 마세요. · geokjeonghaji maseyo\n걱쩡하지 마세요 | 상대방을 안심시키는 말\nDo not worry."
+    }
+  ]
+}

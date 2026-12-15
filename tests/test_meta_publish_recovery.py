@@ -36,7 +36,7 @@ def test_reviewed_rejected_lesson_correction_uses_card_content(publisher, qualit
     assert check(dict(post,model='unreviewed-model'))
     row['quality_status']='ACCEPTED'
     assert check(post)
-    row['quality_status']='REJECTED_TOPIC_MISMATCH';row['status']='ATTEMPT_RESERVED'
+    row['quality_status']=quality_status;row['status']='ATTEMPT_RESERVED'
     assert check(post)
 
 
