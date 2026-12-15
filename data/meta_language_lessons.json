@@ -335,5 +335,21 @@
     "image_subtitle": "",
     "model": "reviewed-lesson-006-2026-12-12",
     "lesson_number": 6
+  },
+  "2026-12-15:korean_sos1": {
+    "caption": "Beginner Lesson 7/100: 괜찮다고 말하기 (Saying It's Okay)\n\nThis lesson focuses on how to reassure someone in Korean. These phrases are essential for showing empathy and understanding in daily conversations.\n\n① 괜찮아요. (gwaenchanayo)\n\n   - Original: 괜찮아요.\n   - Romanization: gwaenchanayo\n   - Phonetic Reading: 괂차나요\n   - Korean Meaning: 문제가 없음을 나타내는 말\n   - English Meaning: It's okay / I'm alright.\n\n② 천천히 하세요. (cheoncheonhi haseyo)\n\n   - Original: 천천히 하세요.\n   - Romanization: cheoncheonhi haseyo\n   - Phonetic Reading: 천천히 하세요\n   - Korean Meaning: 서두르지 말라는 뜻\n   - English Meaning: Please do it slowly.\n\n③ 너무 걱정하지 마세요. (neomu geokjeonghaji maseyo)\n\n   - Original: 너무 걱정하지 마세요.\n   - Romanization: neomu geokjeonghaji maseyo\n   - Phonetic Reading: 너무 걱정하G 마세요\n   - Korean Meaning: 상대방을 안심시키는 말\n   - English Meaning: Don't worry too much.\n\nSave this post and practice these phrases to sound more natural and considerate in Korean!\n\n#한국어 #LearnKorean #KoreanLesson #BeginnerKorean #KoreanPhrases #Koreance #Koreance",
+    "card_text": "① 괜찮아요.\n괂차나요 | 문제가 없음을 나타내는 말\nIt's okay / I'm alright.\n\n② 천천히 하세요.\n천천히 하세요 | 서두르지 말라는 뜻\nPlease do it slowly.\n\n③ 너무 걱정하지 마세요.\n너무 걱정하G 마세요 | 상대방을 안심시키는 말\nDon't worry too much.",
+    "image_title": "괜찮다고 말하기",
+    "image_subtitle": "Beginner Korean Phrases: Saying It's Okay",
+    "model": "gemini-2.5-flash-lite",
+    "lesson_number": 7
+  },
+  "2026-12-15:chinese_sos1": {
+    "caption": "Beginner lesson 7/100: 괜찮다고 말하기\n\nThis lesson focuses on how to say 'It's okay' or 'No problem' in Chinese, essential for polite daily interactions. \n\n① 没关系 (méi guānxi) - No problem / It's okay. This is a very common and versatile phrase.\n\n② 不用谢 (bú yòng xiè) - You're welcome. A polite response to 'thank you'.\n\n③ 没关系，下次小心点。 (méi guānxi, xià cì xiǎoxīn diǎn) - It's okay, be careful next time. Useful when someone makes a small mistake or accident.\n\nPractice these phrases to build your confidence in everyday conversations!",
+    "card_text": "① 没关系\nméi guānxi\n메이 관시 | 괜찮아요\nIt's okay.\n\n② 不用谢\nbú yòng xiè\n부 용 시에 | 천만에요\nYou're welcome.\n\n③ 没关系，下次小心点。\nméi guānxi, xià cì xiǎoxīn diǎn\n메이 관시, 시아츠 시아오신디엔 | 괜찮아요, 다음엔 조심하세요.\nIt's okay, be careful next time.",
+    "image_title": "괜찮다고 말하기",
+    "image_subtitle": "Essential phrases for saying 'It's okay' or 'No problem' in Chinese.",
+    "model": "gemini-2.5-flash-lite",
+    "lesson_number": 7
   }
 }
