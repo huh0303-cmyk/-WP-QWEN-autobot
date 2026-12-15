@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-wp_studyinkorea-813bdb72", "claimed_at": "2026-12-15T12:56:55.677170+09:00", "run_id": 49459095128, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/what-new-international-students-need-to-handle-first-after-korean-university-admission/", "published_at": "2026-12-15T04:02:21Z"}
