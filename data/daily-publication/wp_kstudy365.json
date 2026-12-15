@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-wp_kstudy365-bec0d1a3", "claimed_at": "2026-12-15T19:25:00.027789+09:00", "run_id": 49518288444, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://kstudy365.com/study-finds-korean-university-application-errors/", "published_at": "2026-12-15T10:28:59Z"}
