@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-blogger_medicaltour-01408025", "claimed_at": "2026-12-15T15:18:54.656662+09:00", "run_id": 49478200374, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://medical.k-health365.com/2026/12/step-by-step-logistics-for-arranging.html", "published_at": "2026-12-15T15:19:59.776+09:00"}
