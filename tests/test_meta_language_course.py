@@ -100,9 +100,41 @@ def test_uncertain_and_manual_attempts_count_toward_daily_cap():
 def test_legacy_null_counter_does_not_break_progression(tmp_path):
     config=tmp_path/'config.json'
     config.write_text(json.dumps({'last_verified_lesson':{'english_sos1':2}}))
-    content={'card_text':'Hello\na\nb\n\nHi\na\nb\n\nGood day\na\nb'}
+    content={'card_text':'Hello · heh-loh\n헬로 | 안녕\nHello\n\nHi · hai\n하이 | 안녕\nHi\n\nGood day · gud day\n굿 데이 | 좋은 하루\nGood day'}
     with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',tmp_path/'cache.json'),patch.object(c,'receipts',return_value=[{'account_key':'english_sos1','status':'PUBLISHED','lesson_number':None}]):
         assert c.lesson_post({'key':'english_sos1'},'threads',{'date_kst':'2026-12-03'},lambda *args:content)['lesson_number']==3
+
+
+@pytest.mark.parametrize('card,reason', [
+    ('괜찮아요.\n관차나요 | 괜찮음\nIt is okay.', 'Latin romanization'),
+    ('괜찮아요. · gwaenchanayo\n괜차나G | 괜찮음\nIt is okay.', 'pronunciation/meaning'),
+    ('괜찮아요. · gwaenchanayo\n괜차나요 | 괜찮음\nIt is okay.\nExtra line', 'three content lines'),
+])
+def test_bad_phrase_is_blocked_before_cache_and_on_cache_read(tmp_path, card, reason):
+    config=tmp_path/'config.json'; cache=tmp_path/'cache.json'
+    config.write_text(json.dumps({'last_verified_lesson':{'korean_sos1':6}}))
+    bad={'card_text':'\n\n'.join([card]*3),'lesson_number':7}
+    with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',cache),patch.object(c,'receipts',return_value=[]):
+        with pytest.raises(RuntimeError,match=reason):
+            c.lesson_post({'key':'korean_sos1'},'instagram',{'date_kst':'2026-12-16'},lambda *args:bad)
+        assert not cache.exists()
+        cache.write_text(json.dumps({'2026-12-16:korean_sos1':bad}))
+        with pytest.raises(RuntimeError,match=reason):
+            c.lesson_post({'key':'korean_sos1'},'threads',{'date_kst':'2026-12-16'},None)
+
+
+def test_rejected_pronunciation_does_not_advance_and_blocks_cache(tmp_path):
+    config=tmp_path/'config.json'; cache=tmp_path/'cache.json'
+    config.write_text(json.dumps({'last_verified_lesson':{'korean_sos1':6}}))
+    bad={'account_key':'korean_sos1','status':'PUBLISHED','lesson_number':7,
+         'quality_status':'REJECTED_PRONUNCIATION_FORMAT'}
+    good={'card_text':'\n\n'.join(['괜찮아요. · gwaenchanayo\n괜차나요 | 괜찮음\nIt is okay.']*3)}
+    with patch.object(c,'CONFIG',config),patch.object(c,'CACHE',cache),patch.object(c,'receipts',return_value=[bad]):
+        post=c.lesson_post({'key':'korean_sos1'},'instagram',{'date_kst':'2026-12-16'},lambda *args:good)
+        assert post['lesson_number']==7
+        cache.write_text(json.dumps({'2026-12-16:korean_sos1':dict(post,**{'quality_status':bad['quality_status']})}))
+        with pytest.raises(RuntimeError,match='pronunciation format'):
+            c.lesson_post({'key':'korean_sos1'},'threads',{'date_kst':'2026-12-16'},None)
 
 
 def test_reviewed_lesson_three_has_all_languages_and_renders(tmp_path):

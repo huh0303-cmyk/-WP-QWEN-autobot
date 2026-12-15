@@ -969,6 +969,9 @@
     "card_text": "① 괜찮아요.\n괂차나요 | 문제가 없음을 나타내는 말\nIt's okay / I'm alright.\n\n② 천천히 하세요.\n천천히 하세요 | 서두르지 말라는 뜻\nPlease do it slowly.\n\n③ 너무 걱정하지 마세요.\n너무 걱정하G 마세요 | 상대방을 안심시키는 말\nDon't worry too much.",
     "id": "18109124735543839",
     "public_url": "https://www.instagram.com/p/Dg-IBUAoGQ0/",
-    "published_at_kst": "2026-12-15T22:22:26.474454+09:00"
+    "published_at_kst": "2026-12-15T22:22:26.474454+09:00",
+    "quality_status": "REJECTED_PRONUNCIATION_FORMAT",
+    "quality_reason": "Dec15 Korean7 lacks Latin romanization; Korean pronunciation contains 관차나요 and 걱정하G. Preserve actual public post; exclude from accepted progress and cross-platform reuse.",
+    "quality_review_date_kst": "2026-12-16"
   }
 }

@@ -1,0 +1,223 @@
+{
+  "day_kst": "2026-12-16",
+  "prepared_lessons": {
+    "english_sos1": 11,
+    "japanese_sos1": 8,
+    "chinese_sos1": 7,
+    "korean_sos1": 7
+  },
+  "slots": [
+    {
+      "slot_id": "2026-12-16:instagram:english_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "09:21"
+    },
+    {
+      "slot_id": "2026-12-16:threads:japanese_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "09:52"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "10:10"
+    },
+    {
+      "slot_id": "2026-12-16:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "10:11"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "10:57"
+    },
+    {
+      "slot_id": "2026-12-16:threads:seoul_journal1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "11:23"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "12:09"
+    },
+    {
+      "slot_id": "2026-12-16:threads:chinese_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "13:00"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "13:02"
+    },
+    {
+      "slot_id": "2026-12-16:threads:english_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "15:17"
+    },
+    {
+      "slot_id": "2026-12-16:threads:seoul_journal1:2",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "16:32"
+    },
+    {
+      "slot_id": "2026-12-16:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "16:43"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "17:28"
+    },
+    {
+      "slot_id": "2026-12-16:threads:korean_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "17:35"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:korean_sos1:1",
+      "date_kst": "2026-12-16",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "slot": 1,
+      "time_kst": "17:37"
+    },
+    {
+      "slot_id": "2026-12-16:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-16",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "18:38"
+    }
+  ],
+  "publication_attempted": false,
+  "published_destination_count": 0,
+  "total_destination_count": 12,
+  "all_scope_completed": false,
+  "quality_incident": {
+    "run": 49549819838,
+    "public_url": "https://www.instagram.com/p/Dg-IBUAoGQ0/",
+    "post_id": "18109124735543839",
+    "status": "PUBLISHED",
+    "quality_status": "REJECTED_PRONUNCIATION_FORMAT",
+    "reason": "Dec15 Korean7 lacks Latin romanization; Korean pronunciation contains 관차나요 and 걱정하G. Preserve actual public post; exclude from accepted progress and cross-platform reuse."
+  },
+  "free_physical_memory_kib": 2660460,
+  "tts_attempted": false,
+  "tts_status": "HOLD: below prior failed bfloat16 attempt memory; no repeated heavy model load",
+  "native_status": "Metricool7080348 TikTok only; FB and IG mappings absent; scheduled queue empty. No verified current video; no native attempt.",
+  "source_provenance": "Reviewed source bank; fresh exact-day shopping copy; Journal source queue empty",
+  "visually_checked_cards": [
+    "artifacts/sns-2026-12-16/english_sos1.png",
+    "artifacts/sns-2026-12-16/japanese_sos1.png",
+    "artifacts/sns-2026-12-16/chinese_sos1.png",
+    "artifacts/sns-2026-12-16/korean_sos1.png"
+  ],
+  "rendered_cards": [
+    "artifacts/sns-2026-12-16/english_sos1.png",
+    "artifacts/sns-2026-12-16/japanese_sos1.png",
+    "artifacts/sns-2026-12-16/chinese_sos1.png",
+    "artifacts/sns-2026-12-16/korean_sos1.png"
+  ],
+  "validation": "52 focused tests passed; four actual rendered cards visually checked: CJK/pinyin, full lines, numbers and handles legible without overlap.",
+  "preview_run": 49670893684,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 2,
+  "prepared_destinations": [
+    "2026-12-16:instagram:chinese_sos1:1",
+    "2026-12-16:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:english_sos1": "identity mismatch",
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "source-backed reviewed queue item required",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "bounded_followup": {
+    "automation_id": "6114378a-c7e8-456f-bc4c-ec2b8982eabe",
+    "status": "ACTIVE",
+    "checks_kst": [
+      "2026-12-16T13:15:00+09:00",
+      "2026-12-16T18:15:00+09:00"
+    ],
+    "remaining_targets": [
+      "2026-12-16:instagram:chinese_sos1:1",
+      "2026-12-16:instagram:korean_sos1:1"
+    ],
+    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged"
+  },
+  "preview_input_failure": {
+    "run": 49670815434,
+    "error": "Invalid destinations=all selector; explicit current destination list required",
+    "publication_attempted": false,
+    "recovered_by": 49670893684
+  }
+}

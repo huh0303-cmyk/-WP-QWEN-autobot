@@ -126,6 +126,14 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-007-2026-12-08"
+    },
+    "korean_sos1": {
+      "card_text": "① 괜찮아요. · gwaenchanayo\n괜차나요 | 문제가 없을 때 안심시키는 말\nIt is okay.\n\n② 문제없어요. · munje eopseoyo\n문제업써요 | 문제가 없다고 알리는 말\nNo problem.\n\n③ 걱정하지 마세요. · geokjeonghaji maseyo\n걱쩡하지 마세요 | 상대방을 안심시키는 말\nDo not worry.",
+      "model": "reviewed-lesson-007-2026-12-16"
+    },
+    "chinese_sos1": {
+      "card_text": "① 没关系。 · méi guānxi\n메이 꽌시 | 괜찮아요\nIt is okay.\n\n② 没问题。 · méi wèntí\n메이 원티 | 문제없어요\nNo problem.\n\n③ 别担心，我来帮你。 · bié dānxīn, wǒ lái bāng nǐ\n볘 딴신 워 라이 빵 니 | 걱정하지 마세요, 제가 도와줄게요\nDo not worry. I will help you.",
+      "model": "reviewed-lesson-007-2026-12-16"
     }
   },
   "8": {
@@ -160,6 +168,12 @@
       "image_title": "첫 복습",
       "image_subtitle": "",
       "model": "reviewed-lesson-010-2026-12-12"
+    }
+  },
+  "11": {
+    "english_sos1": {
+      "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets.",
+      "model": "reviewed-lesson-011-2026-12-16"
     }
   }
 }
