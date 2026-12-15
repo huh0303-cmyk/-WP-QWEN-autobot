@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-15-wp_kfinance365-daccd3d2", "claimed_at": "2026-12-15T10:58:34.200480+09:00", "run_id": 49442841937, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://kfinance365.com/shinhan-sol-global-loan-terms-and-borrowing-limits-for-expats-in-korea/", "published_at": "2026-12-15T02:04:18Z"}
