@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-15-wp_korea365-b55217ba", "claimed_at": "2026-12-15T12:34:32.412802+09:00", "run_id": 49456110219, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-15", "status": "PUBLISHED", "public_url": "https://korea365.org/verifying-foreign-resident-credentials-via-koreas-2026-digital-id-system/", "published_at": "2026-12-15T03:40:27Z"}
