@@ -76,7 +76,7 @@ def duplicate_content(account_key, platform, post, state):
         # A rejected lesson may share its numbered caption with a reviewed
         # correction on a later day. The actual card must be different.
         correction=(row.get('status')=='PUBLISHED'
-                    and row.get('quality_status')=='REJECTED_TOPIC_MISMATCH'
+                    and row.get('quality_status') in {'REJECTED_TOPIC_MISMATCH','REJECTED_PRONUNCIATION_FORMAT'}
                     and row.get('lesson_number')==post.get('lesson_number')
                     and str(post.get('model','')).startswith('reviewed-lesson-')
                     and bool(row.get('card_text')) and bool(post.get('card_text'))

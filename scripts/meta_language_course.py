@@ -1,6 +1,7 @@
 """Shared, durable daily lessons; baseline must come from verified history/owner."""
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +9,27 @@ CONFIG = ROOT / 'config/meta_language_course.json'
 CACHE = ROOT / 'data/meta_language_lessons.json'
 LANGUAGES = {'korean_sos1': '한국어', 'english_sos1': '영어',
              'japanese_sos1': '일본어', 'chinese_sos1': '중국어'}
+
+
+def lesson_rejected(post):
+    return str(post.get('quality_status', '')).startswith('REJECTED')
+
+
+def validate_phrase_format(post):
+    blocks = re.split(r'\n\s*\n', post.get('card_text', '').strip())
+    if len(blocks) != 3:
+        raise RuntimeError('Lesson requires exactly three phrase blocks')
+    for block in blocks:
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if len(lines) != 3:
+            raise RuntimeError('Each phrase needs three content lines')
+        phrase = re.split(r'\s+[·•]\s+', lines[0], maxsplit=1)
+        if len(phrase) != 2 or not any('LATIN' in unicodedata.name(c, '') for c in phrase[1]):
+            raise RuntimeError('Each phrase requires Latin romanization')
+        pronunciation, separator, meaning = lines[1].partition('|')
+        if (not separator or not meaning.strip() or not re.search('[가-힣]', pronunciation)
+                or any('LATIN' in unicodedata.name(c, '') for c in pronunciation)):
+            raise RuntimeError('Korean pronunciation/meaning line is invalid')
 
 
 def receipts():
@@ -46,7 +68,7 @@ def lesson_post(account, platform, slot, generator):
     cache_key = f'{day}:{key}'
     if cache_key not in lessons:
         completed = [r.get('lesson_number', baseline) for r in receipts()
-                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED' and r.get('quality_status') != 'REJECTED_TOPIC_MISMATCH' and isinstance(r.get('lesson_number', baseline), int)]
+                     if r.get('account_key') == key and r.get('status') == 'PUBLISHED' and not lesson_rejected(r) and isinstance(r.get('lesson_number', baseline), int)]
         number = max([baseline] + completed) + 1
         if number > 100:
             raise RuntimeError('100 lessons completed; no automatic restart')
@@ -60,17 +82,16 @@ def lesson_post(account, platform, slot, generator):
         post = reviewed.get(str(number), {}).get(key)
         if post is None:
             post = generator(lesson_account, platform, slot, None, prior)
-        blocks = post.get('card_text', '').strip().split('\n\n')
-        if len(blocks) != 3 or any(len(block.splitlines()) < 3 for block in blocks):
-            raise RuntimeError('Lesson requires three phrase blocks with pronunciation and meanings')
         if number == 5 and re.search(r'苹果|蘋果|\bapples?\b',post['card_text'],re.IGNORECASE):
             raise RuntimeError('Apology lesson contains fruit topic; editorial review required')
+        validate_phrase_format(post)
         lessons[cache_key] = dict(post, lesson_number=number)
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps(lessons, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     post = dict(lessons[cache_key])
-    if post.get('quality_status') == 'REJECTED_TOPIC_MISMATCH':
-        raise RuntimeError('Existing daily lesson rejected for topic mismatch; no cross-platform reuse')
+    if lesson_rejected(post):
+        raise RuntimeError('Existing daily lesson rejected for topic mismatch or pronunciation format; no cross-platform reuse')
+    validate_phrase_format(post)
     number = post['lesson_number']
     post['image_title'] = f'오늘의 {LANGUAGES[key]} 초급'
     post['image_subtitle'] = f'{number}강/100강 · 하루 3문장'
