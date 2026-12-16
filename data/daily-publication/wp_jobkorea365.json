@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-wp_jobkorea365-4b1255cf", "claimed_at": "2026-12-16T14:14:30.144260+09:00", "run_id": 49724793848, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://jobkorea365.com/securing-fair-pay-and-jobs-for-foreign-workers-in-korea/", "published_at": "2026-12-16T05:17:48Z"}
