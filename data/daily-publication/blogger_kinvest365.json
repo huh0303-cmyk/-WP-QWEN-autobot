@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-blogger_kinvest365-0bcf2ddf", "claimed_at": "2026-12-16T12:47:31.386053+09:00", "run_id": 49712933271, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2026/12/krx-trading-volume-and-liquidity.html", "published_at": "2026-12-15T19:48:14.946-08:00"}
