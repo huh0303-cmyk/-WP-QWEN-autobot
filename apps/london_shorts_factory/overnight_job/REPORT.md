@@ -51,7 +51,7 @@ Before editing, ten source/config files were copied to `overnight_job/backup` an
 - Current focused unit suite: 10/10 PASS in both the source mirror and Desktop runtime. Python compile and nine-mode CLI PASS.
 - The product-specific renderer had a hard-coded Qwen selection; removed it so the selected default `system` voice applies there too. Updated app instructions and usage guide.
 - Tightened the local-footage rights gate: a script-supplied `clip_info.src=pexels` label no longer bypasses proof for a preselected local file. The pipeline fetches its own stock clips after this gate. Added a regression test.
-- The dashboard now avoids returning unexpected backend exception text to its HTTP client and releases its render lock if thread startup fails. Video downloads for temporary reference analysis now set yt-dlp's 200 MB `max_filesize` option as well as checking the resulting file size; the installed yt-dlp downloader recognizes this option. A real online download has not yet been exercised.
+- The dashboard now avoids returning unexpected backend exception text to its HTTP client, releases its render lock if thread startup fails, and re-enables its render button when status polling fails. Video downloads for temporary reference analysis now set yt-dlp's 200 MB `max_filesize` option as well as checking the resulting file size; the installed yt-dlp downloader recognizes this option. A real online download has not yet been exercised.
 
 ## Limits and next action
 

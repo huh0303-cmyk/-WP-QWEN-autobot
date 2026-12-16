@@ -122,12 +122,18 @@ $('preview').addEventListener('click', async () => {
   try {
     const job = await api('/api/preview', {script});
     const poll = async () => {
-      const state = await api(`/api/job/${job.id}`);
-      $('jobStatus').className = state.status === 'failed' || state.status === 'qc_failed' ? 'status error' : 'status';
-      $('jobStatus').textContent = `상태: ${state.status}` + (state.output ? ` · 결과: ${state.output}` : '');
-      $('jobResult').textContent = JSON.stringify(state, null, 2); $('jobResult').hidden = false;
-      if (state.status === 'queued' || state.status === 'running') setTimeout(poll, 3000);
-      else button.disabled = false;
+      try {
+        const state = await api(`/api/job/${job.id}`);
+        $('jobStatus').className = state.status === 'failed' || state.status === 'qc_failed' ? 'status error' : 'status';
+        $('jobStatus').textContent = `상태: ${state.status}` + (state.output ? ` · 결과: ${state.output}` : '');
+        $('jobResult').textContent = JSON.stringify(state, null, 2); $('jobResult').hidden = false;
+        if (state.status === 'queued' || state.status === 'running') setTimeout(poll, 3000);
+        else button.disabled = false;
+      } catch (error) {
+        $('jobStatus').className = 'status error';
+        $('jobStatus').textContent = `상태 확인 실패: ${error.message}`;
+        button.disabled = false;
+      }
     };
     poll();
   } catch (error) { $('jobStatus').className = 'status error'; $('jobStatus').textContent = error.message; button.disabled = false; }
