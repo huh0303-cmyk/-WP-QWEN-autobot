@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-17-blogger_korea365-154b6a58", "claimed_at": "2026-12-17T08:23:03.781718+09:00", "run_id": 49930934784, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2026/12/essential-setup-sequence-for-new.html", "published_at": "2026-12-16T15:23:52.313-08:00"}
