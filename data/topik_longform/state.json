@@ -4,7 +4,7 @@
  "next_lesson": {
   "12": 33,
   "34": 32,
-  "56": 31
+  "56": 32
  },
  "used_words": {
   "12": [
@@ -61,7 +61,24 @@
    "확인하다",
    "준비물"
   ],
-  "56": []
+  "56": [
+   "기획하다",
+   "보고하다",
+   "조율하다",
+   "검토하다",
+   "승인하다",
+   "반영하다",
+   "누락되다",
+   "시행착오",
+   "부담감",
+   "번아웃",
+   "해소하다",
+   "설득하다",
+   "대처하다",
+   "몰입하다",
+   "동기부여",
+   "능동적"
+  ]
  },
  "receipts": [
   {
@@ -104,6 +121,21 @@
    "privacy": "private",
    "uploaded_at_kst": "2026-12-15T17:06:52.119983+09:00",
    "studio_url": "https://studio.youtube.com/video/Ic-48nmDYO8/edit",
+   "thumbnail": "set",
+   "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_vi": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff"
+  },
+  {
+   "id": "topik56_vocab_031",
+   "series": "56",
+   "lesson": 31,
+   "title": "[TOPIK5급-6급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn cao cấp bài 31",
+   "theme": "직장 생활과 업무 스트레스",
+   "video_id": "bDHhc7xils4",
+   "privacy": "private",
+   "uploaded_at_kst": "2026-12-16T14:36:22.839812+09:00",
+   "studio_url": "https://studio.youtube.com/video/bDHhc7xils4/edit",
    "thumbnail": "set",
    "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
    "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",

@@ -1,0 +1,312 @@
+{
+ "id": "topik56_vocab_031",
+ "series_key": "56",
+ "lesson": 31,
+ "channel": "서울국제대학-TOPIK센터",
+ "series": "[TOPIK 5급-6급] 어휘",
+ "episode_label": "어휘 31강 · Lesson 31",
+ "thumb_label": "[TOPIK 5급-6급] 어휘 31강",
+ "title_ko": "직장 생활과 업무 스트레스",
+ "title_en": "Workplace Life and Job Stress",
+ "title_vi": "Từ vựng tiếng Hàn cao cấp bài 31",
+ "theme_vi": "Đời sống công sở và áp lực công việc",
+ "youtube_title": "[TOPIK5급-6급] 어휘 31강 - Vocabulary - Lesson 31 | Từ vựng tiếng Hàn cao cấp bài 31",
+ "quiz_label": "TOPIK II 듣기 유형",
+ "next_title": "다음 시간: 어휘 32강 · 경제 활동과 자산 관리",
+ "voices": {
+  "teacher": "sohee",
+  "staff": "sohee",
+  "guest": "ryan"
+ },
+ "intro": {
+  "voice": "teacher",
+  "text": "안녕하세요. 서울국제대학 토픽센터입니다. 토픽 오급 육급 어휘 삼십일 강. 오늘의 주제는 직장 생활과 업무 스트레스입니다."
+ },
+ "words": [
+  {
+   "ko": "기획하다",
+   "rom": "gi-heok-ha-da",
+   "en": "to plan",
+   "vi": "lên kế hoạch",
+   "example": "새 프로젝트를 기획하다",
+   "highlight": "기획하다",
+   "example_en": "to plan a new project",
+   "example_vi": "lên kế hoạch cho dự án mới"
+  },
+  {
+   "ko": "보고하다",
+   "rom": "bo-go-ha-da",
+   "en": "to report",
+   "vi": "báo cáo",
+   "example": "결과를 상사에게 보고하다",
+   "highlight": "보고하다",
+   "example_en": "to report results to the boss",
+   "example_vi": "báo cáo kết quả với cấp trên"
+  },
+  {
+   "ko": "조율하다",
+   "rom": "jo-yul-ha-da",
+   "en": "to coordinate",
+   "vi": "điều phối",
+   "example": "일정을 서로 조율하다",
+   "highlight": "조율하다",
+   "example_en": "to coordinate schedules together",
+   "example_vi": "điều phối lịch trình với nhau"
+  },
+  {
+   "ko": "검토하다",
+   "rom": "geom-to-ha-da",
+   "en": "to review",
+   "vi": "xem xét",
+   "example": "계약서를 꼼꼼히 검토하다",
+   "highlight": "검토하다",
+   "example_en": "to carefully review the contract",
+   "example_vi": "xem xét kỹ hợp đồng"
+  },
+  {
+   "ko": "승인하다",
+   "rom": "seung-in-ha-da",
+   "en": "to approve",
+   "vi": "phê duyệt",
+   "example": "예산안을 최종 승인하다",
+   "highlight": "승인하다",
+   "example_en": "to finally approve the budget",
+   "example_vi": "phê duyệt lần cuối bản ngân sách"
+  },
+  {
+   "ko": "반영하다",
+   "rom": "ban-yeong-ha-da",
+   "en": "to reflect",
+   "vi": "phản ánh",
+   "example": "의견을 적극 반영하다",
+   "highlight": "반영하다",
+   "example_en": "to actively reflect opinions",
+   "example_vi": "tích cực phản ánh ý kiến"
+  },
+  {
+   "ko": "누락되다",
+   "rom": "nu-rak-doe-da",
+   "en": "to be omitted",
+   "vi": "bị bỏ sót",
+   "example": "서류 일부가 누락되다",
+   "highlight": "누락되다",
+   "example_en": "some documents are omitted",
+   "example_vi": "một phần tài liệu bị bỏ sót"
+  },
+  {
+   "ko": "시행착오",
+   "rom": "si-haeng-chak-o",
+   "en": "trial and error",
+   "vi": "sai lầm và thử nghiệm",
+   "example": "많은 시행착오를 겪다",
+   "highlight": "시행착오",
+   "example_en": "to go through much trial and error",
+   "example_vi": "trải qua nhiều lần sai sót"
+  },
+  {
+   "ko": "부담감",
+   "rom": "bu-dam-gam",
+   "en": "sense of burden",
+   "vi": "cảm giác gánh nặng",
+   "example": "책임감과 부담감이 크다",
+   "highlight": "부담감이",
+   "example_en": "responsibility and burden are heavy",
+   "example_vi": "cảm giác trách nhiệm và gánh nặng lớn"
+  },
+  {
+   "ko": "번아웃",
+   "rom": "beon-a-ut",
+   "en": "burnout",
+   "vi": "kiệt sức",
+   "example": "직장인 번아웃을 겪다",
+   "highlight": "번아웃을",
+   "example_en": "to experience office burnout",
+   "example_vi": "trải qua tình trạng kiệt sức công sở"
+  },
+  {
+   "ko": "해소하다",
+   "rom": "hae-so-ha-da",
+   "en": "to relieve",
+   "vi": "giải tỏa",
+   "example": "스트레스를 해소하다",
+   "highlight": "해소하다",
+   "example_en": "to relieve stress",
+   "example_vi": "giải tỏa căng thẳng"
+  },
+  {
+   "ko": "설득하다",
+   "rom": "seol-deuk-ha-da",
+   "en": "to persuade",
+   "vi": "thuyết phục",
+   "example": "고객을 정중히 설득하다",
+   "highlight": "설득하다",
+   "example_en": "to politely persuade a customer",
+   "example_vi": "lịch sự thuyết phục khách hàng"
+  },
+  {
+   "ko": "대처하다",
+   "rom": "dae-cheo-ha-da",
+   "en": "to cope with",
+   "vi": "ứng phó",
+   "example": "위기 상황에 대처하다",
+   "highlight": "대처하다",
+   "example_en": "to cope with a crisis situation",
+   "example_vi": "ứng phó với tình huống khủng hoảng"
+  },
+  {
+   "ko": "몰입하다",
+   "rom": "mol-ip-ha-da",
+   "en": "to immerse",
+   "vi": "tập trung cao độ",
+   "example": "업무에 깊이 몰입하다",
+   "highlight": "몰입하다",
+   "example_en": "to deeply immerse in work",
+   "example_vi": "tập trung sâu vào công việc"
+  },
+  {
+   "ko": "동기부여",
+   "rom": "dong-gi-bu-yeo",
+   "en": "motivation",
+   "vi": "động lực",
+   "example": "직원 동기부여가 필요하다",
+   "highlight": "동기부여가",
+   "example_en": "staff motivation is needed",
+   "example_vi": "cần tạo động lực cho nhân viên"
+  },
+  {
+   "ko": "능동적",
+   "rom": "neung-dong-jeok",
+   "en": "proactive",
+   "vi": "chủ động",
+   "example": "능동적으로 행동하다",
+   "highlight": "능동적으로",
+   "example_en": "to act proactively",
+   "example_vi": "hành động một cách chủ động"
+  }
+ ],
+ "dialogue": {
+  "title": "사무실 업무 대화",
+  "title_en": "Office Work Conversation",
+  "lines": [
+   {
+    "role": "팀장",
+    "role_en": "Team Leader",
+    "voice": "staff",
+    "side": "left",
+    "ko": "이번 프로젝트 기획하다가 누락된 부분이 있어요.",
+    "en": "There is an omitted part while planning this project.",
+    "vi": "Có một phần bị bỏ sót khi lên kế hoạch dự án này."
+   },
+   {
+    "role": "대리",
+    "role_en": "Assistant Manager",
+    "voice": "guest",
+    "side": "right",
+    "ko": "아, 서류 검토하다가 일정이 지연되어 그랬나 봐요.",
+    "en": "Ah, it seems delayed while reviewing documents.",
+    "vi": "À, chắc là do lịch trình bị trì hoãn khi xem xét tài liệu."
+   },
+   {
+    "role": "팀장",
+    "role_en": "Team Leader",
+    "voice": "staff",
+    "side": "left",
+    "ko": "수정해서 다시 보고해요. 승인해 줄게요.",
+    "en": "Fix it and report again. I will approve it.",
+    "vi": "Sửa lại rồi báo cáo nhé. Tôi sẽ phê duyệt."
+   },
+   {
+    "role": "대리",
+    "role_en": "Assistant Manager",
+    "voice": "guest",
+    "side": "right",
+    "ko": "알겠습니다. 의견을 잘 반영해서 조율할게요.",
+    "en": "Understood. I'll coordinate reflecting opinions well.",
+    "vi": "Tôi hiểu rồi. Tôi sẽ điều phối và phản ánh tốt ý kiến."
+   },
+   {
+    "role": "팀장",
+    "role_en": "Team Leader",
+    "voice": "staff",
+    "side": "left",
+    "ko": "부담감 갖지 말고 능동적으로 대처해요.",
+    "en": "Don't feel burdened and cope proactively.",
+    "vi": "Đừng cảm thấy áp lực mà hãy ứng phó chủ động."
+   },
+   {
+    "role": "대리",
+    "role_en": "Assistant Manager",
+    "voice": "guest",
+    "side": "right",
+    "ko": "네, 시행착오 줄이고 업무에 몰입할게요.",
+    "en": "Yes, I'll reduce errors and immerse in work.",
+    "vi": "Vâng, tôi sẽ giảm sai sót và tập trung vào công việc."
+   }
+  ]
+ },
+ "sentence_drill": true,
+ "review": true,
+ "quiz": [
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "프로젝트 일정이 왜 이렇게 지연되었나요?",
+   "prompt_voice": "staff",
+   "options": [
+    "서류를 검토하다가 누락된 부분이 생겼어요.",
+    "새로운 프로젝트를 기획하느라 바쁘지 않아요.",
+    "상사에게 결과를 아주 잘 보고했어요.",
+    "예산안을 최종 승인해서 기쁩니다."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 서류를 검토하다가 누락된 부분이 생겼어요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "요즘 업무 스트레스를 어떻게 해소하고 있습니까?",
+   "prompt_voice": "staff",
+   "options": [
+    "새로운 역량을 전혀 발휘하지 못해요.",
+    "번아웃을 겪지 않으려고 주말에 쉬어요.",
+    "고객을 정중히 설득하는 중입니다.",
+    "동기부여가 전혀 필요 없는 상태예요."
+   ],
+   "answer": 2,
+   "answer_text": "정답은 이 번입니다. 번아웃을 겪지 않으려고 주말에 쉬어요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "이 계약서 검토는 언제까지 끝내면 됩니까?",
+   "prompt_voice": "staff",
+   "options": [
+    "시행착오를 겪으면서 천천히 만들었어요.",
+    "세부적인 일정을 서로 조율했습니다.",
+    "꼼꼼히 검토해서 내일 보고하겠습니다.",
+    "능동적으로 행동해서 부담감이 커요."
+   ],
+   "answer": 3,
+   "answer_text": "정답은 삼 번입니다. 꼼꼼히 검토해서 내일 보고하겠습니다."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "이번 기획안에 제 의견이 잘 들어갔나요?",
+   "prompt_voice": "staff",
+   "options": [
+    "네, 보내주신 의견을 적극 반영했습니다.",
+    "아니요, 납기가 며칠 더 지연되었습니다.",
+    "모든 업무에 깊이 몰입하는 중입니다.",
+    "팀원들의 동기부여가 아주 높습니다."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 네, 보내주신 의견을 적극 반영했습니다."
+  }
+ ],
+ "outro": {
+  "voice": "teacher",
+  "text": "오늘 배운 단어, 꼭 소리 내어 따라 해 보세요. 다음 시간에 또 만나요."
+ },
+ "written_at_kst": "2026-12-16T13:46:17.347670+09:00"
+}
