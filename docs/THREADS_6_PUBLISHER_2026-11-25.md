@@ -1,3 +1,5 @@
+> **2026-12-16 종료:** 아래는 운영 기록입니다. 단독 Threads 예약과 실행 파일은 삭제했습니다. 현재 발행·검수는 [통합 Meta 워크플로](../.github/workflows/meta-12-randomized-publisher.yml)를 사용합니다.
+
 # Threads 6 publisher (2026-11-25, 런던프로젝트클로드)
 
 Chairman 지시: 쓰레드 6개에 자동 발행, 성공 후 GitHub 저장. 기존 12-destination 게이트(인스타 6 + 쓰레드 6 전부 검증)가
