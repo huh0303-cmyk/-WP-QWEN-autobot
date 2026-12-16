@@ -1,0 +1,155 @@
+{
+  "celeb": {
+    "label": "연예인 쇼핑",
+    "badge": "스타일 쇼핑",
+    "destination": "K-Life365 / SeoulShop",
+    "media_policy": "stock_or_owned",
+    "cta_line": "관련 상품은 서울샵에서 확인",
+    "look": {
+      "highlight": "FFE14D",
+      "badge_color": "FFE14D",
+      "sub_size": 88,
+      "sub_margin_v": 590,
+      "sub_max_chars": 13,
+      "top_dim": 0.3
+    },
+    "hook_seconds": 2.0,
+    "target_cut_seconds": 3.0
+  },
+  "shopping": {
+    "label": "일반 쇼핑",
+    "badge": "생활 쇼핑",
+    "destination": "K-Life365 / SeoulShop",
+    "media_policy": "stock_or_owned",
+    "cta_line": "관련 상품은 서울샵에서 확인",
+    "look": {
+      "highlight": "FFCF4A",
+      "badge_color": "FFCF4A",
+      "sub_size": 90,
+      "sub_margin_v": 590,
+      "sub_max_chars": 13,
+      "top_dim": 0.3
+    },
+    "hook_seconds": 2.0,
+    "target_cut_seconds": 3.0
+  },
+  "beauty": {
+    "label": "뷰티",
+    "badge": "K-Beauty",
+    "destination": "K-Beauty365",
+    "media_policy": "stock_or_owned",
+    "cta_line": "제품 정보는 설명에서 확인",
+    "look": {
+      "highlight": "FF9DBB",
+      "badge_color": "FF9DBB",
+      "sub_size": 86,
+      "sub_margin_v": 570,
+      "sub_max_chars": 14,
+      "top_dim": 0.28
+    },
+    "hook_seconds": 2.5,
+    "target_cut_seconds": 3.4
+  },
+  "health": {
+    "label": "건강",
+    "badge": "K-Health",
+    "destination": "K-Health365",
+    "media_policy": "stock_or_owned",
+    "cta_line": "표시사항과 출처를 확인",
+    "look": {
+      "highlight": "7DD7B5",
+      "badge_color": "7DD7B5",
+      "sub_size": 84,
+      "sub_margin_v": 580,
+      "sub_max_chars": 14,
+      "top_dim": 0.32
+    },
+    "hook_seconds": 2.5,
+    "target_cut_seconds": 3.5
+  },
+  "reaction": {
+    "label": "해외 반응",
+    "badge": "Global Pick",
+    "destination": "Global Pick",
+    "media_policy": "licensed_original",
+    "cta_line": "원본·출처는 설명 참조",
+    "look": {
+      "highlight": "7DDFF5",
+      "badge_color": "7DDFF5",
+      "sub_size": 84,
+      "sub_margin_v": 570,
+      "sub_max_chars": 14,
+      "top_dim": 0.25
+    },
+    "hook_seconds": 2.0,
+    "target_cut_seconds": 4.0
+  },
+  "animals": {
+    "label": "동물",
+    "badge": "동물 이야기",
+    "destination": "미정",
+    "media_policy": "stock_or_owned",
+    "cta_line": "원본·출처는 설명 참조",
+    "look": {
+      "highlight": "F6C978",
+      "badge_color": "F6C978",
+      "sub_size": 88,
+      "sub_margin_v": 590,
+      "sub_max_chars": 13,
+      "top_dim": 0.25
+    },
+    "hook_seconds": 1.8,
+    "target_cut_seconds": 2.8
+  },
+  "kdrama": {
+    "label": "K-드라마",
+    "badge": "K-Drama",
+    "destination": "K-Drama",
+    "media_policy": "licensed_original",
+    "cta_line": "작품 정보와 출처는 설명 참조",
+    "look": {
+      "highlight": "C5A9F4",
+      "badge_color": "C5A9F4",
+      "sub_size": 86,
+      "sub_margin_v": 570,
+      "sub_max_chars": 14,
+      "top_dim": 0.3
+    },
+    "hook_seconds": 2.0,
+    "target_cut_seconds": 3.5
+  },
+  "politics": {
+    "label": "정치 뉴스",
+    "badge": "Seoul Journal",
+    "destination": "Seoul Journal",
+    "media_policy": "licensed_original",
+    "cta_line": "출처·날짜는 설명 참조",
+    "look": {
+      "highlight": "E5E5E5",
+      "badge_color": "C43A3A",
+      "sub_size": 80,
+      "sub_margin_v": 550,
+      "sub_max_chars": 15,
+      "top_dim": 0.35
+    },
+    "hook_seconds": 3.0,
+    "target_cut_seconds": 5.0
+  },
+  "travel_hotel": {
+    "label": "여행·호텔",
+    "badge": "K-Trip / Hotels",
+    "destination": "K-Trip365",
+    "media_policy": "stock_or_owned",
+    "cta_line": "여행 정보는 설명에서 확인",
+    "look": {
+      "highlight": "63C9F3",
+      "badge_color": "63C9F3",
+      "sub_size": 88,
+      "sub_margin_v": 590,
+      "sub_max_chars": 13,
+      "top_dim": 0.28
+    },
+    "hook_seconds": 2.0,
+    "target_cut_seconds": 3.0
+  }
+}
