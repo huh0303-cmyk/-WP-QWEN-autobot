@@ -1,1 +1,1 @@
-{"day": "2026-12-14", "status": "PUBLISHED", "public_url": "https://lab.k-health365.com/2026/12/blog-post_14.html", "published_at": "2026-12-14T08:01:38.912+09:00"}
+{"day": "2026-12-16", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-16-blogger_khealth365-680c5982", "claimed_at": "2026-12-16T09:42:45.418331+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
