@@ -377,5 +377,28 @@
     "card_text": "① 괜찮아요. · gwaenchanayo\n괜차나요 | 문제가 없을 때 안심시키는 말\nIt is okay.\n\n② 문제없어요. · munje eopseoyo\n문제업써요 | 문제가 없다고 알리는 말\nNo problem.\n\n③ 걱정하지 마세요. · geokjeonghaji maseyo\n걱쩡하지 마세요 | 상대방을 안심시키는 말\nDo not worry.",
     "model": "reviewed-lesson-007-2026-12-16",
     "lesson_number": 7
+  },
+  "2026-12-17:english_sos1": {
+    "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets.",
+    "model": "reviewed-lesson-011-2026-12-16",
+    "lesson_number": 11
+  },
+  "2026-12-17:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-17:chinese_sos1": {
+    "card_text": "① 请再说一遍。 · qǐng zài shuō yí biàn\n칭 짜이 슈어 이 뺀 | 다시 한 번 말해 주세요\nPlease say it again.\n\n② 请说慢一点。 · qǐng shuō màn yìdiǎn\n칭 슈어 만 이뎬 | 조금 천천히 말해 주세요\nPlease speak a little more slowly.\n\n③ 对不起，我没听清楚。 · duìbuqǐ, wǒ méi tīng qīngchu\n뚜이부치 워 메이 팅 칭추 | 미안해요, 잘 못 들었어요\nSorry, I did not hear you clearly.",
+    "model": "reviewed-lesson-008-2026-12-17",
+    "lesson_number": 8
+  },
+  "2026-12-17:korean_sos1": {
+    "card_text": "① 다시 말해 주세요. · dasi malhae juseyo\n다시 말해 주세요 | 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n② 천천히 말해 주세요. · cheoncheonhi malhae juseyo\n천천히 말해 주세요 | 느린 속도로 말해 달라는 부탁\nPlease speak slowly.\n\n③ 한 번 더 부탁해요. · han beon deo butakhaeyo\n한 번 더 부타캐요 | 다시 한 번 부탁할 때 쓰는 말\nOne more time, please.",
+    "model": "reviewed-lesson-008-2026-12-17",
+    "lesson_number": 8
   }
 }
