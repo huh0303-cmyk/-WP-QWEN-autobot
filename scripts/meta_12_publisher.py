@@ -25,6 +25,22 @@ def ready_gate():
     pending=[f'{p}:{k}' for (p,k),r in by.items() if not(r.get('identity_verified') and r.get('write_scope_verified') and str(r.get('test_public_url','')).startswith('https://'))]
     return (not pending),('all 12 destination tests verified' if not pending else 'readiness incomplete: '+','.join(sorted(pending)))
 
+def resolve_publication_identity(platform, account_key, token, uid, handle, system_ids):
+    # Prefer the existing route. If its read-only identity check fails, a
+    # configured Instagram Login token may be used only for this exact account.
+    try:
+        return token, authenticated_identity(platform,token,uid,handle,system_ids)
+    except (RuntimeError, ValueError):
+        if platform!='instagram' or not system_token() or token!=system_token():
+            raise
+        prefix=f'META_INSTAGRAM_{account_key.upper()}'
+        individual_token=os.environ.get(prefix+'_ACCESS_TOKEN','').strip()
+        if not individual_token or individual_token==token:
+            raise
+        individual_id=authenticated_identity(platform,individual_token,uid,handle,system_ids)
+        return individual_token,individual_id
+
+
 def credentials():
     found={};missing=[]
     for a in POLICY['accounts']:
@@ -353,7 +369,7 @@ def main():
             outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
             continue
         try:
-            uid=authenticated_identity(slot['platform'],token,uid,slot['expected_handle'],sys_ig)
+            token,uid=resolve_publication_identity(slot['platform'],account['key'],token,uid,slot['expected_handle'],sys_ig)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
