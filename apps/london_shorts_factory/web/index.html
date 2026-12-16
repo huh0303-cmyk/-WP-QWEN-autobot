@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>런던 AI 쇼츠 공장</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+    body { margin: 0; background: #10151c; color: #edf3f7; }
+    main { width: min(1100px, calc(100% - 32px)); margin: 32px auto 70px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 8px; letter-spacing: -.04em; }
+    h2 { font-size: 20px; margin: 0 0 14px; }
+    p { color: #b5c4ce; line-height: 1.6; }
+    .eyebrow { color: #78d8de; font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+    .panel { background: #1a232d; border: 1px solid #30404d; border-radius: 18px; padding: 22px; margin-top: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .mode { text-align: left; border: 1px solid #3d5361; background: #22303b; border-radius: 12px; padding: 14px; color: #edf3f7; cursor: pointer; min-height: 93px; }
+    .mode.active { border-color: #76dce2; box-shadow: inset 0 0 0 1px #76dce2; background: #1d4148; }
+    .mode strong, .mode small { display: block; }
+    .mode small { color: #b6c7d1; margin-top: 6px; line-height: 1.3; }
+    label { display: block; color: #c8d7df; font-weight: 700; font-size: 14px; margin: 14px 0 7px; }
+    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #3b4d5a; border-radius: 10px; padding: 11px 12px; background: #0e171e; color: #edf3f7; font: inherit; }
+    textarea { min-height: 350px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.45; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    button.action { border: none; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 800; cursor: pointer; background: #75dce2; color: #08252b; }
+    button.action.secondary { background: #354b58; color: #f0f7fa; }
+    button:disabled { opacity: .5; cursor: wait; }
+    .hint { font-size: 13px; color: #aebfc9; }
+    pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; border-radius: 10px; background: #101b23; color: #d9e8ee; font-size: 12px; line-height: 1.5; }
+    .status { min-height: 24px; color: #8be3c0; font-weight: 700; }
+    .warning { color: #f2c982; }
+    .error { color: #ff9f9f; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">LOCAL · PRIVATE PREVIEW</div>
+  <h1>런던 AI 쇼츠 공장</h1>
+  <p>기존 제작 엔진을 한 화면에서 사용합니다. 링크는 스타일 분석용이며, 완성 영상에는 원본 화면·대본을 복사하지 않습니다. 결과는 PC의 업로드대기 폴더에만 저장됩니다.</p>
+
+  <section class="panel">
+    <h2>1. 쇼츠 종류 선택</h2>
+    <div class="grid" id="modes"></div>
+    <p id="modeRules" class="hint"></p>
+  </section>
+
+  <section class="panel">
+    <h2>2. 참고 영상 링크 분석 <span class="hint">선택 사항</span></h2>
+    <label for="referenceUrl">유튜브·틱톡·인스타 등 공개 영상 URL</label>
+    <input id="referenceUrl" type="url" placeholder="https://www.youtube.com/shorts/...">
+    <div class="row"><button class="action secondary" id="analyze">링크 분석</button><span class="hint">영상·자막·색상·컷 간격을 분석합니다. 사이트 접근 제한 시 실패 이유를 표시합니다.</span></div>
+    <div id="referenceStatus" class="status"></div>
+    <pre id="referenceResult" hidden></pre>
+  </section>
+
+  <section class="panel">
+    <h2>3. 원고와 장면 확인</h2>
+    <label for="topic">이번 영상 주제</label>
+    <input id="topic" placeholder="예: 여행용 액체 용기 확인법">
+    <div class="row"><button class="action secondary" id="draft">선택한 종류의 대본 골격 만들기</button></div>
+    <p class="hint">각 장면의 말, 확인된 사실, 화면 검색어를 채우세요. 원본 영상 사용 모드는 권리 증빙과 자막 검수를 요구합니다. 빈 대본은 렌더되지 않습니다.</p>
+    <label for="script">편집 가능한 프로젝트 JSON</label>
+    <textarea id="script" spellcheck="false" placeholder="대본 골격을 만든 뒤 편집합니다."></textarea>
+  </section>
+
+  <section class="panel">
+    <h2>4. 비공개 영상 만들기</h2>
+    <div class="row"><button class="action" id="preview">비공개 미리보기 렌더</button><span class="hint">자동 게시 기능은 없습니다.</span></div>
+    <p id="jobStatus" class="status"></p>
+    <pre id="jobResult" hidden></pre>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let profiles = {}, templates = {}, selected = null, reference = null;
+async function api(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+  return result;
+}
+function choose(key) {
+  selected = key;
+  document.querySelectorAll('.mode').forEach(button => button.classList.toggle('active', button.dataset.key === key));
+  const rules = templates[key]?.editorial_rules || [];
+  $('modeRules').textContent = rules.join(' · ');
+}
+async function loadModes() {
+  const data = await api('/api/modes');
+  profiles = data.modes; templates = data.templates;
+  for (const [key, item] of Object.entries(profiles)) {
+    const button = document.createElement('button'); button.className = 'mode'; button.dataset.key = key;
+    const title = document.createElement('strong'); title.textContent = item.label;
+    const dest = document.createElement('small'); dest.textContent = item.destination;
+    button.append(title, dest); button.addEventListener('click', () => choose(key)); $('modes').append(button);
+  }
+  choose('shopping');
+}
+$('analyze').addEventListener('click', async () => {
+  const button = $('analyze'); button.disabled = true; $('referenceStatus').textContent = '분석 중…';
+  try {
+    const result = await api('/api/reference', {url: $('referenceUrl').value.trim()});
+    reference = result.report;
+    const m = reference.measurements;
+    $('referenceStatus').className = m ? 'status' : 'status warning';
+    $('referenceStatus').textContent = m ? `분석 완료 · 평균 컷 ${m.average_scene_seconds}초 · 자막 위치 ${m.caption_position?.center_y_ratio ?? '미확인'}` : '영상 프레임 분석 불가. 아래 오류를 확인하세요.';
+    $('referenceResult').textContent = JSON.stringify(reference, null, 2); $('referenceResult').hidden = false;
+  } catch (error) { $('referenceStatus').className = 'status error'; $('referenceStatus').textContent = error.message; }
+  finally { button.disabled = false; }
+});
+$('draft').addEventListener('click', async () => {
+  try {
+    const result = await api('/api/draft', {category: selected, topic: $('topic').value, reference});
+    $('script').value = JSON.stringify(result.script, null, 2);
+  } catch (error) { $('jobStatus').className = 'status error'; $('jobStatus').textContent = error.message; }
+});
+$('preview').addEventListener('click', async () => {
+  let script;
+  try { script = JSON.parse($('script').value); }
+  catch { $('jobStatus').className = 'status error'; $('jobStatus').textContent = 'JSON 형식을 확인하세요.'; return; }
+  const button = $('preview'); button.disabled = true; $('jobStatus').className = 'status'; $('jobStatus').textContent = '렌더 대기 중…';
+  try {
+    const job = await api('/api/preview', {script});
+    const poll = async () => {
+      const state = await api(`/api/job/${job.id}`);
+      $('jobStatus').className = state.status === 'failed' || state.status === 'qc_failed' ? 'status error' : 'status';
+      $('jobStatus').textContent = `상태: ${state.status}` + (state.output ? ` · 결과: ${state.output}` : '');
+      $('jobResult').textContent = JSON.stringify(state, null, 2); $('jobResult').hidden = false;
+      if (state.status === 'queued' || state.status === 'running') setTimeout(poll, 3000);
+      else button.disabled = false;
+    };
+    poll();
+  } catch (error) { $('jobStatus').className = 'status error'; $('jobStatus').textContent = error.message; button.disabled = false; }
+});
+loadModes().catch(error => { $('jobStatus').textContent = error.message; });
+</script>
+</body>
+</html>

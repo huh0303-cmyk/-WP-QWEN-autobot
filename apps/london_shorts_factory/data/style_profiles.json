@@ -14,7 +14,9 @@
       "top_dim": 0.3
     },
     "hook_seconds": 2.0,
-    "target_cut_seconds": 3.0
+    "target_cut_seconds": 3.0,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "shopping": {
     "label": "일반 쇼핑",
@@ -31,7 +33,9 @@
       "top_dim": 0.3
     },
     "hook_seconds": 2.0,
-    "target_cut_seconds": 3.0
+    "target_cut_seconds": 3.0,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "beauty": {
     "label": "뷰티",
@@ -48,7 +52,9 @@
       "top_dim": 0.28
     },
     "hook_seconds": 2.5,
-    "target_cut_seconds": 3.4
+    "target_cut_seconds": 3.4,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "health": {
     "label": "건강",
@@ -65,7 +71,9 @@
       "top_dim": 0.32
     },
     "hook_seconds": 2.5,
-    "target_cut_seconds": 3.5
+    "target_cut_seconds": 3.5,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "reaction": {
     "label": "해외 반응",
@@ -82,7 +90,9 @@
       "top_dim": 0.25
     },
     "hook_seconds": 2.0,
-    "target_cut_seconds": 4.0
+    "target_cut_seconds": 4.0,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "animals": {
     "label": "동물",
@@ -99,7 +109,9 @@
       "top_dim": 0.25
     },
     "hook_seconds": 1.8,
-    "target_cut_seconds": 2.8
+    "target_cut_seconds": 2.8,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "kdrama": {
     "label": "K-드라마",
@@ -116,7 +128,9 @@
       "top_dim": 0.3
     },
     "hook_seconds": 2.0,
-    "target_cut_seconds": 3.5
+    "target_cut_seconds": 3.5,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "politics": {
     "label": "정치 뉴스",
@@ -133,7 +147,9 @@
       "top_dim": 0.35
     },
     "hook_seconds": 3.0,
-    "target_cut_seconds": 5.0
+    "target_cut_seconds": 5.0,
+    "benchmark_status": "provisional",
+    "reference_url": null
   },
   "travel_hotel": {
     "label": "여행·호텔",
@@ -150,6 +166,8 @@
       "top_dim": 0.28
     },
     "hook_seconds": 2.0,
-    "target_cut_seconds": 3.0
+    "target_cut_seconds": 3.0,
+    "benchmark_status": "provisional",
+    "reference_url": null
   }
 }

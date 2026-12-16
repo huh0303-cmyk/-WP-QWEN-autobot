@@ -173,7 +173,7 @@ def produce(job, settings, work, *, sample=False):
     duration = probe_duration(source)
     if not math.isfinite(duration) or duration <= 0:
         raise FactoryError("시연 영상 길이를 확인할 수 없습니다.")
-    project = {"id": work.name, "voice": {"engine": "qwen", "qc": True, "readonly_cpu": True},
+    project = {"id": work.name, "voice": {"qc": True, "readonly_cpu": True},
                "badge": SAMPLE_LABEL if sample else "상품 시연 · 제휴 광고",
                "title": {"line1": job["name"] if len(job["name"]) <= 10 else "상품 시연",
                          "line2": job["model"] if len(job["model"]) <= 10 else "모델과 옵션 확인"},

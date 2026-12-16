@@ -2,7 +2,8 @@
 """장면별 내레이션 음성.
 
 엔진 순서 (settings.json 의 tts.engine):
-  qwen        Qwen3-TTS (무료, 기본). PC는 Pinokio 가상환경 파이썬으로 실행.
+  system      Windows 한국어 음성 (무료, 기본).
+  qwen        Qwen3-TTS (무료, 선택). PC는 Pinokio 가상환경 파이썬으로 실행.
   elevenlabs  ElevenLabs (크레딧 사용). settings.json 에서 allow_paid=true 일 때만.
 Edge TTS 는 쓰지 않는다 (요청 시 즉시 중단).
 

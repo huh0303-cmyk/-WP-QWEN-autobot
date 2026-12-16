@@ -27,7 +27,7 @@ LOG = ROOT / "logs"
 def settings():
     f = ROOT / "settings.json"
     s = load_json(f) if f.exists() else {}
-    if str(s.get("tts", {}).get("engine", "qwen")).lower() in tts.FORBIDDEN:
+    if str(s.get("tts", {}).get("engine", "system")).lower() in tts.FORBIDDEN:
         raise FactoryError("settings.json: Edge TTS 는 사용 금지입니다.")
     return s
 
@@ -137,14 +137,16 @@ def cmd_mode(a):
     if p["media_policy"] == "licensed_original":
         packet = {"category": a.category, "topic": a.topic, "destination": p["destination"],
                   "status": "review_required", "required": ["권리자와 허락 증빙", "원본 영상의 로컬 파일",
-                  "원음 보존", "정확한 자막", "출처·날짜", "사람 검수"]}
+                  "원음 보존", "정확한 자막", "출처·날짜", "사람 검수"],
+                  "template": modes.template(a.category)}
         path = DATA / "scripts" / f"{a.category}_review_required.json"
         save_json(path, packet)
         print(f"원본 영상·권리·자막 검수 대기: {path}")
         return 2
     if not env_key("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GROQ_API_KEY"):
         draft = {"category": a.category, "topic": a.topic, "destination": p["destination"],
-                 "status": "script_required", "title": {"line1": "", "line2": ""},
+                 "status": "script_required", "template": modes.template(a.category),
+                 "title": {"line1": "", "line2": ""},
                  "products_shown": [], "scenes": [{"role": "hook" if i == 0 else "cta" if i == 7 else "body",
                  "text": "", "visual": []} for i in range(8)],
                  "note": "검증된 사실과 영상 검색어를 채운 뒤 --script로 실행하세요. 자동 원고 API가 설정되지 않았습니다."}
@@ -162,6 +164,26 @@ def cmd_reference(a):
     save_json(path, report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print("분석 저장:", path)
+    return 0
+
+
+def cmd_compare(a):
+    ref = load_json(a.reference_report)
+    output = reference.measure_local(a.output_video)
+    comparison = reference.compare(ref, output)
+    path = DATA / "reference_reports" / (datetime.now().strftime("%Y%m%d_%H%M%S") + "_comparison.json")
+    save_json(path, comparison)
+    print(json.dumps(comparison, ensure_ascii=False, indent=2))
+    print("비교 저장:", path)
+    return 0
+
+
+def cmd_ui(a):
+    from factory.dashboard import serve
+    try:
+        serve(port=a.port, open_browser=not a.no_browser)
+    except KeyboardInterrupt:
+        print("로컬 화면 종료")
     return 0
 
 
@@ -205,6 +227,12 @@ def main():
     p = sub.add_parser("reference")
     p.add_argument("url")
     p.add_argument("--file", help="권한 있는 로컬 원본 영상")
+    p = sub.add_parser("compare")
+    p.add_argument("reference_report")
+    p.add_argument("output_video")
+    p = sub.add_parser("ui")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--no-browser", action="store_true")
     sub.add_parser("daily")
     a = ap.parse_args()
     try:
@@ -212,7 +240,8 @@ def main():
             from factory import product_menu
             return product_menu.main(settings())
         return {"check": cmd_check, "store": cmd_store, "script": cmd_script, "auto": cmd_auto,
-                "daily": cmd_daily, "modes": cmd_modes, "mode": cmd_mode, "reference": cmd_reference}[a.cmd](a)
+                "daily": cmd_daily, "modes": cmd_modes, "mode": cmd_mode, "reference": cmd_reference,
+                "compare": cmd_compare, "ui": cmd_ui}[a.cmd](a)
     except FactoryError as e:
         log(f"[멈춤] {e}")
         return 2

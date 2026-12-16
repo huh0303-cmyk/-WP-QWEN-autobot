@@ -17,6 +17,7 @@ echo  6. 자동 생산 켜기/끄기 안내
 echo  7. 상품 1개로 쇼츠 만들기
 echo  8. 9가지 쇼츠 모드 선택 (URL 없이)
 echo  9. 레퍼런스 URL 분석
+echo  10. PC 화면 열기 (9개 모드·링크·미리보기)
 echo  0. 끝내기
 echo.
 set "c="
@@ -31,6 +32,7 @@ if "!c!"=="6" goto guide
 if "!c!"=="7" goto product
 if "!c!"=="8" goto modes
 if "!c!"=="9" goto reference
+if "!c!"=="10" goto ui
 if "!c!"=="0" exit /b
 goto menu
 :daily
@@ -75,6 +77,9 @@ if defined reffile (
 ) else (
   python make.py reference "!refurl!"
 )
+goto done
+:ui
+python make.py ui
 goto done
 :done
 pause

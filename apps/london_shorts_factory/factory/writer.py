@@ -12,6 +12,7 @@ import re
 import urllib.request
 from datetime import datetime
 
+from . import modes
 from .common import FactoryError, env_key
 
 CATEGORIES = {
@@ -32,7 +33,9 @@ PROMPT = """너는 10년차 한국어 쇼핑 쇼츠 작가다. 아래 조건으�
 최근 다룬 주제(겹치지 말 것): {recent}
 
 규칙
-- 첫 장면은 결과·반전·숫자로 시작하는 훅. "안녕하세요", "오늘은" 금지.
+- 첫 장면 훅 공식: {formula}. "안녕하세요", "오늘은" 금지.
+- 권장 장면 역할 순서: {roles}
+- 카테고리별 추가 규칙: {rules}
 - 장면 8~10개, 한 장면 한 문장 25자 안팎, 구어체 존댓말.
 - 사실만: 상품명에 적힌 정보, 널리 확인되는 규칙·상식. 효능 단정·100%·1위·최저가·가짜 후기 금지.
 - 숫자·영문은 tts_text 에 한글 읽는 법을 따로 적는다 (예: "100ml" → "백 밀리리터").
@@ -86,6 +89,7 @@ def write(category, catalog, recent=(), validate=None, topic=""):
     if category not in CATEGORIES:
         raise FactoryError(f"카테고리는 {list(CATEGORIES)} 중 하나")
     c = CATEGORIES[category]
+    template = modes.template(category)
     items = []
     for w in catalog.get("widgets", []):
         if c["collection"] and c["collection"].lower() in w["title"].lower():
@@ -94,6 +98,8 @@ def write(category, catalog, recent=(), validate=None, topic=""):
     cta = "관련 상품이 있다면 서울샵에서 확인하도록 안내" if c["collection"] else "원본과 출처를 설명에서 확인하도록 안내"
     prompt = PROMPT.format(badge=c["badge"], angle=c["angle"], topic=topic or "자유 선택",
                            cta=cta, products="\n".join(f"- {n}" for n in items[:25]) or "(없음)",
+                           formula=template["hook_formula"], roles=" → ".join(template["scene_roles"]),
+                           rules=" / ".join(template["editorial_rules"]),
                            recent=", ".join(recent) or "(없음)")
     errors = []
     for gen in (_gemini, _groq):
