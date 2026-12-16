@@ -1,47 +1,45 @@
-name: "Blogger — remove product boxes from old posts (posts stay live)"
-# 2026-12-12 owner decision: old posts lose the Coupang/SeoulMall boxes; originals kept 90 days.
+name: "SIS Blogger contrast repair - six exact live posts"
+run-name: "SIS contrast repair - Dec 16"
 on:
   workflow_dispatch:
     inputs:
-      apply_changes:
-        description: "false = dry run only"
-        type: boolean
-        default: false
-      site_key:
-        description: "optional single Blogger site key, e.g. kvisa365 (blank = all)"
-        type: string
-        default: ""
-      limit:
-        description: "max posts to change (0 = all)"
-        type: string
-        default: "0"
-permissions:
-  contents: read
-concurrency:
-  group: blogger-strip-old-boxes
-  cancel-in-progress: false
+      apply_changes: {type: boolean, default: false}
+      site_key: {type: string, default: ""}
+      limit: {type: string, default: "0"}
+permissions: {contents: read}
+concurrency: {group: sis-blogger-contrast-20261216, cancel-in-progress: false}
 jobs:
-  strip:
+  repair:
+    if: github.ref == 'refs/heads/codex/sis-blogger-contrast-20261216' && inputs.site_key == 'sis' && inputs.limit == '6'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 8
     environment: blogger
+    env:
+      SITE_KEY: ${{ inputs.site_key }}
+      LIMIT: ${{ inputs.limit }}
+      APPLY_CHANGES: ${{ inputs.apply_changes }}
+      BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+      BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+      BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install requests -q
-      - env:
-          APPLY_CHANGES: ${{ inputs.apply_changes }}
-          SITE_KEY: ${{ inputs.site_key }}
-          LIMIT: ${{ inputs.limit }}
-          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
-          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
-          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
-        run: python -u scripts/blogger_strip_old_boxes.py
-      - if: always()
+      - name: Confirm exact live post IDs and stage backup
+        run: python3 scripts/repair_sis_blogger_contrast_20261216.py plan
+      - name: Save original published post bodies
         uses: actions/upload-artifact@v4
         with:
-          name: blogger-strip-old-boxes-${{ github.run_id }}
-          path: artifacts/blogger-strip-old-boxes/
-          retention-days: 90
+          name: sis-contrast-originals-${{ github.run_id }}
+          path: artifacts/sis-blogger-contrast/six-live-posts-before.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Apply visual-only patch to six exact articles
+        if: inputs.apply_changes
+        run: python3 scripts/repair_sis_blogger_contrast_20261216.py apply
+      - name: Save verified results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sis-contrast-result-${{ github.run_id }}
+          path: artifacts/sis-blogger-contrast/result.json
+          retention-days: 14
+          if-no-files-found: ignore
