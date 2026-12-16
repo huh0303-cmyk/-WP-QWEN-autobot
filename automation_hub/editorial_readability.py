@@ -81,7 +81,12 @@ def format_article(article_html, site_url="", *, include_faq=True):
         f'border-left:4px solid {accent};background:#f8fafc;border-radius:6px;">',
         article, count=1, flags=re.I,
     )
+    # Contempo uses a dark post background on SIS; keep this guard site-specific.
+    panel = ('background-color:#ffffff;padding:clamp(12px,3vw,24px);'
+             'box-sizing:border-box;border-radius:8px;'
+             if re.sub(r'^https?://', '', (site_url or '').strip().lower()).rstrip('/')
+             == 'sis-korea.blogspot.com' else '')
     return (f'<div data-london-readability="1" style="font-family:'
             "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;"
-            'font-size:17px;line-height:1.8;color:#1f2937;overflow-wrap:anywhere;">'
+            f'font-size:17px;line-height:1.8;color:#1f2937;overflow-wrap:anywhere;{panel}">'
             + article + "</div>")
