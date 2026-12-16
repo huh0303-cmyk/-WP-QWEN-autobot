@@ -975,7 +975,7 @@
     "quality_review_date_kst": "2026-12-16"
   },
   "2026-12-16:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -999,6 +999,9 @@
     },
     "lesson_number": 7,
     "caption": "📚 오늘의 중국어 초급 · 7강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 没关系。 · méi guānxi\n메이 꽌시 | 괜찮아요\nIt is okay.\n\n② 没问题。 · méi wèntí\n메이 원티 | 문제없어요\nNo problem.\n\n③ 别担心，我来帮你。 · bié dānxīn, wǒ lái bāng nǐ\n볘 딴신 워 라이 빵 니 | 걱정하지 마세요, 제가 도와줄게요\nDo not worry. I will help you."
+    "card_text": "① 没关系。 · méi guānxi\n메이 꽌시 | 괜찮아요\nIt is okay.\n\n② 没问题。 · méi wèntí\n메이 원티 | 문제없어요\nNo problem.\n\n③ 别担心，我来帮你。 · bié dānxīn, wǒ lái bāng nǐ\n볘 딴신 워 라이 빵 니 | 걱정하지 마세요, 제가 도와줄게요\nDo not worry. I will help you.",
+    "id": "18083106248750390",
+    "public_url": "https://www.instagram.com/p/Dg_uGIdoYcw/",
+    "published_at_kst": "2026-12-16T13:14:22.047229+09:00"
   }
 }
