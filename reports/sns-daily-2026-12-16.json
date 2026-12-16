@@ -152,8 +152,8 @@
       "time_kst": "18:38"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "quality_incident": {
@@ -209,15 +209,40 @@
       "2026-12-16T18:15:00+09:00"
     ],
     "remaining_targets": [
-      "2026-12-16:instagram:chinese_sos1:1",
       "2026-12-16:instagram:korean_sos1:1"
     ],
-    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged"
+    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged",
+    "first_check": "Completed: Chinese7 publicly verified; Korean7 future17:37; keep final18:15 check ACTIVE"
   },
   "preview_input_failure": {
     "run": 49670815434,
     "error": "Invalid destinations=all selector; explicit current destination list required",
     "publication_attempted": false,
     "recovered_by": 49670893684
-  }
+  },
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "account_id": "17841411010918367",
+      "lesson_number": 7,
+      "id": "18083106248750390",
+      "public_url": "https://www.instagram.com/p/Dg_uGIdoYcw/",
+      "published_at_kst": "2026-12-16T13:14:22.047229+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-16:instagram:korean_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 49716470081,
+      "operation": "due",
+      "overall_conclusion": "failure",
+      "published_destinations": 1,
+      "other_due_blockers": 8,
+      "meaning": "Chinese7 public success; other existing due auth/identity/source blockers cause overallFAIL"
+    }
+  ]
 }
