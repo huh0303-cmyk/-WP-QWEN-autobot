@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-17-blogger_kinsurance365-6e1a05e3", "claimed_at": "2026-12-17T08:12:31.698582+09:00", "run_id": 49929064779, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://koreainsurance365.blogspot.com/2026/12/foreign-resident-insurance-matrix.html", "published_at": "2026-12-17T08:13:43.092+09:00"}
