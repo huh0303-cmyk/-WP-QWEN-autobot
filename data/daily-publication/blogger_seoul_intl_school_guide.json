@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-blogger_seoul_intl_school_guide-d501d4c4", "claimed_at": "2026-12-16T11:47:27.603395+09:00", "run_id": 49704536879, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://seoulintlschoolguide.blogspot.com/2026/12/international-school-choices-in-seoul.html", "published_at": "2026-12-15T18:48:14.609-08:00"}
