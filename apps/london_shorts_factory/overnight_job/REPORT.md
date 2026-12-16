@@ -1,8 +1,10 @@
 # London AI Shorts Factory consolidation — execution record
 
-Task ID: `shorts-factory-consolidation-20261217`
-Requested: 2026-12-17 KST, user-directed overnight continuation
+Task ID: `shorts-factory-consolidation-20261217`  
+Requested: 2026-12-17 KST, user-directed overnight continuation  
 Status: IN PROGRESS — no public publishing
+
+GitHub continuity: source-only mirror on branch `codex/shorts-factory-consolidation-20261217`, commits `2cbac804b` and `873ede04e`; draft PR #460. The Desktop folder remains the executing application. GitHub excludes `vendor/`, secrets, media, downloaded references and private preview outputs.
 
 ## Confirmed intent
 
