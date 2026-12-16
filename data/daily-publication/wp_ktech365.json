@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-wp_ktech365-00605a13", "claimed_at": "2026-12-16T16:31:37.275983+09:00", "run_id": 49744568425, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://ktech365.com/korea-2027-semiconductor-budget-details-revealed/", "published_at": "2026-12-16T07:35:04Z"}
