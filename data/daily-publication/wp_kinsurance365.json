@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-wp_kinsurance365-cb11817e", "claimed_at": "2026-12-16T08:12:30.339577+09:00", "run_id": 49671370001, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/mandatory-national-health-insurance-enrollment-rules-and-monthly-premiums-for-e-9-visa-holders/", "published_at": "2026-12-15T23:15:47Z"}
