@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-wp_ktrip365-64609240", "claimed_at": "2026-12-16T16:08:20.631803+09:00", "run_id": 49741003774, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://k-trip365.com/public-transport-itinerary-mistakes-in-korea-tourism-and-how-to-fix-them/", "published_at": "2026-12-16T07:12:29Z"}
