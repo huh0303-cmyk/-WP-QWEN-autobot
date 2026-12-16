@@ -32,6 +32,12 @@ class ModeIntegrationTests(unittest.TestCase):
         with self.assertRaises(FactoryError):
             modes.check_rights(script)
 
+    def test_script_cannot_claim_pexels_to_bypass_local_rights(self):
+        script = {"category": "shopping", "scenes": [{"text": "test", "clip": "C:/video.mp4",
+                                                    "clip_info": {"src": "pexels"}}]}
+        with self.assertRaises(FactoryError):
+            modes.check_rights(script)
+
     def test_reference_transfers_only_style_metrics(self):
         script = {"category": "beauty", "scenes": [{"text": "test"}]}
         report = {"reference_url": "https://example.com/ref", "measurements": {

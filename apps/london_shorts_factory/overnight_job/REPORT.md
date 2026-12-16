@@ -1,10 +1,10 @@
 # London AI Shorts Factory consolidation — execution record
 
-Task ID: `shorts-factory-consolidation-20261217`  
-Requested: 2026-12-17 KST, user-directed overnight continuation  
-Status: IN PROGRESS — no public publishing
+Task ID: `shorts-factory-consolidation-20261217`
+Requested: 2026-12-17 KST, user-directed overnight continuation
+Status: IMPLEMENTED AND PRIVATE-SMOKE-TESTED — reference fidelity pending user URL
 
-GitHub continuity: source-only mirror on branch `codex/shorts-factory-consolidation-20261217`, commits `2cbac804b` and `873ede04e`; draft PR #460. The Desktop folder remains the executing application. GitHub excludes `vendor/`, secrets, media, downloaded references and private preview outputs.
+GitHub continuity: source-only mirror on branch `codex/shorts-factory-consolidation-20261217`; draft PR #460. The Desktop folder remains the executing application. GitHub excludes `vendor/`, secrets, media, downloaded references and private preview outputs.
 
 ## Confirmed intent
 
@@ -48,11 +48,13 @@ Before editing, ten source/config files were copied to `overnight_job/backup` an
 - On the private sample, recurring caption-box OCR estimated center x=0.499, center y=0.665 and text-box height=0.049 of frame height, present in 12 of 16 sampled frames. These are layout estimates, not exact font metrics or verified text transcription.
 - Added a `compare` command. An internal comparison between the pre-existing sample and the new private travel sample reported output duration -1.43 seconds, average scene +1.20 seconds, threshold cut count -3 and integrated loudness +0.5 LUFS. The two videos cover different subjects; this only validates the comparison command, not reference matching.
 - Local dashboard HTTP smoke: page 200, nine modes returned, eight-scene draft created, and an empty-scene private render request stopped with `failed` and no output. Browser automation timed out, and a later headless Chrome launch was automatically rejected by local command review, so visual browser layout is unverified.
-- Current focused unit suite: 9/9 PASS. Python compile and nine-mode CLI PASS.
+- Current focused unit suite: 10/10 PASS in both the source mirror and Desktop runtime. Python compile and nine-mode CLI PASS.
 - The product-specific renderer had a hard-coded Qwen selection; removed it so the selected default `system` voice applies there too. Updated app instructions and usage guide.
+- Tightened the local-footage rights gate: a script-supplied `clip_info.src=pexels` label no longer bypasses proof for a preselected local file. The pipeline fetches its own stock clips after this gate. Added a regression test.
+- The dashboard now avoids returning unexpected backend exception text to its HTTP client and releases its render lock if thread startup fails. Video downloads for temporary reference analysis now set yt-dlp's 200 MB `max_filesize` option as well as checking the resulting file size; the installed yt-dlp downloader recognizes this option. A real online download has not yet been exercised.
 
 ## Limits and next action
 
 No real user reference URL has been supplied yet. Caption position/text-box height are now OCR estimates; exact font identity, animated emphasis and speech-versus-music balance are not measured. The URL-to-style-to-output comparison command has a local smoke result, not a real matched-reference result. One private legacy travel preview passed; nine-mode end-to-end validation is not claimed. The foreign-reaction and political-news render paths deliberately hold until original speech and subtitle/context checks exist. K-drama requires license evidence and local clips. Current local app has stock API keys but no Gemini/Groq key; no paid service was invoked. No public content was posted.
 
-Next: complete the reference analyzer and output comparison, validate a private sample, review all five tool capabilities against verified licensing, strengthen mode templates and safety gates, then re-run regression tests. Use a real user-supplied reference URL for fidelity measurement; record gaps honestly.
+Next: when the user supplies a public short-video URL and any required media permission, measure it, generate an original private preview in the relevant mode, compare timing/layout/audio measurements, and revise until the agreed visual target is met. Listen to the system voice and fact-check before any publication decision. Browser visual layout remains unverified because automation failed and local headless launch was auto-review rejected.

@@ -40,7 +40,10 @@ def _render_job(job_id, script):
         save_json(path, {"id": job_id, "status": "passed" if project["qc"]["pass"] else "qc_failed",
                          "qc": project["qc"], "output": str(dest), "video": str(Path(dest) / f"{job_id}.mp4")})
     except Exception as exc:
-        save_json(path, {"id": job_id, "status": "failed", "error": str(exc)[:600]})
+        # Backend exceptions can include credential-bearing request URLs.
+        message = str(exc)[:300] if isinstance(exc, FactoryError) else "Render failed; check the local factory log"
+        save_json(path, {"id": job_id, "status": "failed", "error": message,
+                         "error_type": type(exc).__name__})
     finally:
         RENDER_LOCK.release()
 
@@ -115,14 +118,18 @@ class Handler(BaseHTTPRequestHandler):
                 modes.apply_profile(script)
                 JOBS.mkdir(parents=True, exist_ok=True)
                 save_json(JOBS / f"{job_id}.json", {"id": job_id, "status": "queued"})
-                threading.Thread(target=_render_job, args=(job_id, script), daemon=True).start()
+                try:
+                    threading.Thread(target=_render_job, args=(job_id, script), daemon=True).start()
+                except Exception:
+                    RENDER_LOCK.release()
+                    raise
                 self._json(202, {"id": job_id, "status": "queued"})
             else:
                 self._json(404, {"error": "not found"})
         except (FactoryError, ValueError, KeyError, TypeError) as exc:
             self._json(400, {"error": str(exc)[:500]})
-        except Exception as exc:
-            self._json(500, {"error": type(exc).__name__ + ": " + str(exc)[:300]})
+        except Exception:
+            self._json(500, {"error": "Internal factory error"})
 
     def log_message(self, format, *args):
         pass

@@ -39,7 +39,8 @@ def _download_for_analysis(url, folder):
     template = str(folder / "reference.%(ext)s")
     with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": True,
                            "socket_timeout": 20, "format": "worst[height<=480]/best[height<=480]/worst",
-                           "outtmpl": template, "overwrites": True}) as ydl:
+                           "outtmpl": template, "overwrites": True,
+                           "max_filesize": 200_000_000}) as ydl:
         ydl.download([url])
     media = next((p for p in folder.glob("reference.*") if p.suffix.lower() in {".mp4", ".webm", ".mkv"}), None)
     if not media:

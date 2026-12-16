@@ -81,8 +81,9 @@ def apply_reference(script, report):
 def check_rights(script):
     p = profile(script["category"])
     local_clips = [sc for sc in script["scenes"] if sc.get("clip")]
-    needs_proof = p["media_policy"] == "licensed_original" or any(
-        sc.get("clip_info", {}).get("src") not in {"pexels", "pixabay"} for sc in local_clips)
+    # A script-provided clip_info label is not proof of where a local file came from.
+    # Stock clips fetched by the pipeline are added only after this gate runs.
+    needs_proof = p["media_policy"] == "licensed_original" or bool(local_clips)
     if needs_proof:
         proof = script.get("rights", {})
         required = ("owner", "source_url", "license_scope", "evidence")
