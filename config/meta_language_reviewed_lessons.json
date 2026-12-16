@@ -150,6 +150,14 @@
       "image_title": "오늘의 초급 표현",
       "image_subtitle": "",
       "model": "reviewed-lesson-008-2026-12-09"
+    },
+    "korean_sos1": {
+      "card_text": "① 다시 말해 주세요. · dasi malhae juseyo\n다시 말해 주세요 | 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n② 천천히 말해 주세요. · cheoncheonhi malhae juseyo\n천천히 말해 주세요 | 느린 속도로 말해 달라는 부탁\nPlease speak slowly.\n\n③ 한 번 더 부탁해요. · han beon deo butakhaeyo\n한 번 더 부타캐요 | 다시 한 번 부탁할 때 쓰는 말\nOne more time, please.",
+      "model": "reviewed-lesson-008-2026-12-17"
+    },
+    "chinese_sos1": {
+      "card_text": "① 请再说一遍。 · qǐng zài shuō yí biàn\n칭 짜이 슈어 이 뺀 | 다시 한 번 말해 주세요\nPlease say it again.\n\n② 请说慢一点。 · qǐng shuō màn yìdiǎn\n칭 슈어 만 이뎬 | 조금 천천히 말해 주세요\nPlease speak a little more slowly.\n\n③ 对不起，我没听清楚。 · duìbuqǐ, wǒ méi tīng qīngchu\n뚜이부치 워 메이 팅 칭추 | 미안해요, 잘 못 들었어요\nSorry, I did not hear you clearly.",
+      "model": "reviewed-lesson-008-2026-12-17"
     }
   },
   "9": {
