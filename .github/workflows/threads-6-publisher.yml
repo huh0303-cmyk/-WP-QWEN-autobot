@@ -1,7 +1,6 @@
 name: Threads 6 randomized publisher
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # Legacy duplicate: scheduled Threads slots are owned by meta-12-randomized-publisher.yml.
   workflow_dispatch:
     inputs:
       force_now:
