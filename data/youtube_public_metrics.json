@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-16T01:12:48.907027+09:00",
+  "checked_at_kst": "2026-12-16T18:58:54.949360+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2119,
+      "views": 2120,
       "videos": 41,
       "connected": true
     },
@@ -24,7 +24,7 @@
       "name": "CAFE_STARBUCKSVIBES",
       "handle": "Starbucksvibes",
       "subscribers": 4,
-      "views": 140,
+      "views": 145,
       "videos": 7,
       "connected": true
     },
@@ -40,7 +40,7 @@
       "name": "CAFE_KPOP1",
       "handle": "kpop_studio7",
       "subscribers": 7,
-      "views": 1109,
+      "views": 1112,
       "videos": 14,
       "connected": true
     },
@@ -88,31 +88,31 @@
       "name": "서울국제대학-TOPIK센터",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 421520,
-      "videos": 1386,
+      "views": 421934,
+      "videos": 1392,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 78,
-      "views": 52568,
-      "videos": 118,
+      "subscribers": 80,
+      "views": 54620,
+      "videos": 119,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 54,
-      "views": 34195,
-      "videos": 160,
+      "subscribers": 55,
+      "views": 36020,
+      "videos": 161,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "CHINESE-SCHOOL",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 21,
-      "views": 3181,
+      "views": 3182,
       "videos": 25,
       "connected": true
     },
@@ -120,7 +120,7 @@
       "name": "Portuguese_Express",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1416,
+      "views": 1417,
       "videos": 26,
       "connected": true
     },
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 164,
+      "views": 166,
       "videos": 24,
       "connected": true
     },
