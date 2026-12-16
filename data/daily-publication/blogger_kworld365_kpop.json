@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-blogger_kworld365_kpop-1d371e7b", "claimed_at": "2026-12-16T17:19:54.911342+09:00", "run_id": 49752180327, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-comeback-cycles-understanding.html", "published_at": "2026-12-16T00:20:48.150-08:00"}
