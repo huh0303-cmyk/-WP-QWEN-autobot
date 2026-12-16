@@ -1,6 +1,6 @@
-# 사이트 건강도 리포트 (2026-12-14 18:32 KST)
+# 사이트 건강도 리포트 (2026-12-16 18:31 KST)
 
-- 점검 57곳 · 정상 32 · 경고 1 · 심각 24
+- 점검 57곳 · 정상 33 · 경고 0 · 심각 24
 - 자동수정 모드: ON
 
 ## 심각
@@ -29,7 +29,3 @@
 - **https://korea365.org** (wordpress): critical:home_unreachable_ConnectionError
 - **https://koreanews365.com** (newsroom): critical:home_unreachable_ConnectionError
 - **https://theseouljournal.com** (newsroom): critical:home_unreachable_ConnectionError
-
-## 경고
-
-- **https://koreataxnlaw.blogspot.com** (blogger): warn:stale_5d
