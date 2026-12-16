@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 1,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "quality_incident": {
@@ -203,16 +203,15 @@
   },
   "bounded_followup": {
     "automation_id": "6114378a-c7e8-456f-bc4c-ec2b8982eabe",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-16T13:15:00+09:00",
       "2026-12-16T18:15:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-16:instagram:korean_sos1:1"
-    ],
+    "remaining_targets": [],
     "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged",
-    "first_check": "Completed: Chinese7 publicly verified; Korean7 future17:37; keep final18:15 check ACTIVE"
+    "first_check": "Completed: Chinese7 publicly verified; Korean7 future17:37; keep final18:15 check ACTIVE",
+    "final_check": "Both target slots publicly verified; temporary automation deleted through supported API, deleteStatus=deleted; daily sns-12 unchanged"
   },
   "preview_input_failure": {
     "run": 49670815434,
@@ -230,11 +229,19 @@
       "id": "18083106248750390",
       "public_url": "https://www.instagram.com/p/Dg_uGIdoYcw/",
       "published_at_kst": "2026-12-16T13:14:22.047229+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "account_id": "17841410825136018",
+      "lesson_number": 7,
+      "id": "17978698320176665",
+      "public_url": "https://www.instagram.com/p/DhAQI0eDfNP/",
+      "published_at_kst": "2026-12-16T18:11:56.441708+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-16:instagram:korean_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 49716470081,
@@ -243,6 +250,14 @@
       "published_destinations": 1,
       "other_due_blockers": 8,
       "meaning": "Chinese7 public success; other existing due auth/identity/source blockers cause overallFAIL"
+    },
+    {
+      "run_id": 49760994292,
+      "operation": "due",
+      "overall_conclusion": "failure",
+      "published_destinations": 1,
+      "other_due_blockers": 10,
+      "meaning": "Corrected Korean7 public success; ten other current auth/identity/source blockers cause overallFAIL; prior Chinese7 not duplicated"
     }
   ]
 }
