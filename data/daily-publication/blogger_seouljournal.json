@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-16-blogger_seouljournal-d7e9b1b4", "claimed_at": "2026-12-16T16:49:47.029899+09:00", "run_id": 49747328621, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-16", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/g20-divisions-broaden-as-global-leaders.html", "published_at": "2026-12-15T23:50:56.377-08:00"}
