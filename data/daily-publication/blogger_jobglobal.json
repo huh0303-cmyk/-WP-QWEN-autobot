@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-18-blogger_jobglobal-c285d2ae", "claimed_at": "2026-12-18T08:17:53.088788+09:00", "run_id": 50181625201, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.blogspot.com/2026/12/domestic-job-boards-versus.html", "published_at": "2026-12-17T15:19:18.146-08:00"}
