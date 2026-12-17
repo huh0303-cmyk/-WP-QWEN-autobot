@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-17T08:08:08.387040+09:00",
+  "updated_at_kst": "2026-12-17T12:01:55.414213+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -32,10 +32,10 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "49927726347",
-      "current_readiness": "PREVIEW_READY; current-day publication not yet attempted",
-      "last_verified_public_id": "18083106248750390",
-      "last_verified_public_url": "https://www.instagram.com/p/Dg_uGIdoYcw/",
+      "last_checked_run_id": "49963822313",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "17975861283197953",
+      "last_verified_public_url": "https://www.instagram.com/p/DhCKazLpEmM/",
       "last_verified_account_id": "17841411010918367"
     },
     {
@@ -47,10 +47,10 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T19:38:30.568224+09:00",
       "test_published_at_kst": "2026-11-23T19:38:46.021980+09:00",
-      "last_checked_run_id": "49927726347",
-      "current_readiness": "PREVIEW_READY; current-day publication not yet attempted",
-      "last_verified_public_id": "17978698320176665",
-      "last_verified_public_url": "https://www.instagram.com/p/DhAQI0eDfNP/",
+      "last_checked_run_id": "49963822313",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18135958081699780",
+      "last_verified_public_url": "https://www.instagram.com/p/DhCKcpGpKl-/",
       "last_verified_account_id": "17841410825136018"
     },
     {

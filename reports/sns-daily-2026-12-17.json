@@ -152,8 +152,8 @@
       "time_kst": "21:01"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 663952,
@@ -203,15 +203,46 @@
   },
   "bounded_followup": {
     "automation_id": "4eb06330-733d-40df-b6ee-41548195cb6e",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-17T10:00:00+09:00",
       "2026-12-17T12:00:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-17:instagram:chinese_sos1:1",
-      "2026-12-17:instagram:korean_sos1:1"
-    ],
-    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged"
-  }
+    "remaining_targets": [],
+    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback confirmed; delete after terminal/final/date cutoff; daily sns-12 unchanged",
+    "final_check": "Both exact target slots publicly verified in49963822313; supported deletion confirmeddeleteStatusdeleted; daily sns-12 unchanged"
+  },
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "account_id": "17841411010918367",
+      "lesson_number": 8,
+      "id": "17975861283197953",
+      "public_url": "https://www.instagram.com/p/DhCKazLpEmM/",
+      "published_at_kst": "2026-12-17T12:00:27.651171+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "account_id": "17841410825136018",
+      "lesson_number": 8,
+      "id": "18135958081699780",
+      "public_url": "https://www.instagram.com/p/DhCKcpGpKl-/",
+      "published_at_kst": "2026-12-17T12:00:37.109978+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [],
+  "followup_runs": [
+    {
+      "run_id": 49963822313,
+      "operation": "due",
+      "overall_conclusion": "failure",
+      "published_destinations": 2,
+      "other_due_blockers": 6,
+      "meaning": "Both target lesson8 posts publicly verified; six other due existing auth/source blockers cause overallFAIL"
+    }
+  ]
 }
