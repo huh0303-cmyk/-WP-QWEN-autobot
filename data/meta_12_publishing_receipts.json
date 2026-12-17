@@ -1035,7 +1035,7 @@
     "published_at_kst": "2026-12-16T18:11:56.441708+09:00"
   },
   "2026-12-17:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -1059,10 +1059,13 @@
     },
     "lesson_number": 8,
     "caption": "📚 오늘의 중국어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 请再说一遍。 · qǐng zài shuō yí biàn\n칭 짜이 슈어 이 뺀 | 다시 한 번 말해 주세요\nPlease say it again.\n\n② 请说慢一点。 · qǐng shuō màn yìdiǎn\n칭 슈어 만 이뎬 | 조금 천천히 말해 주세요\nPlease speak a little more slowly.\n\n③ 对不起，我没听清楚。 · duìbuqǐ, wǒ méi tīng qīngchu\n뚜이부치 워 메이 팅 칭추 | 미안해요, 잘 못 들었어요\nSorry, I did not hear you clearly."
+    "card_text": "① 请再说一遍。 · qǐng zài shuō yí biàn\n칭 짜이 슈어 이 뺀 | 다시 한 번 말해 주세요\nPlease say it again.\n\n② 请说慢一点。 · qǐng shuō màn yìdiǎn\n칭 슈어 만 이뎬 | 조금 천천히 말해 주세요\nPlease speak a little more slowly.\n\n③ 对不起，我没听清楚。 · duìbuqǐ, wǒ méi tīng qīngchu\n뚜이부치 워 메이 팅 칭추 | 미안해요, 잘 못 들었어요\nSorry, I did not hear you clearly.",
+    "id": "17975861283197953",
+    "public_url": "https://www.instagram.com/p/DhCKazLpEmM/",
+    "published_at_kst": "2026-12-17T12:00:27.651171+09:00"
   },
   "2026-12-17:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "korean_sos1",
@@ -1086,6 +1089,9 @@
     },
     "lesson_number": 8,
     "caption": "📚 오늘의 한국어 초급 · 8강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 다시 말해 주세요. · dasi malhae juseyo\n다시 말해 주세요 | 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n② 천천히 말해 주세요. · cheoncheonhi malhae juseyo\n천천히 말해 주세요 | 느린 속도로 말해 달라는 부탁\nPlease speak slowly.\n\n③ 한 번 더 부탁해요. · han beon deo butakhaeyo\n한 번 더 부타캐요 | 다시 한 번 부탁할 때 쓰는 말\nOne more time, please."
+    "card_text": "① 다시 말해 주세요. · dasi malhae juseyo\n다시 말해 주세요 | 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n② 천천히 말해 주세요. · cheoncheonhi malhae juseyo\n천천히 말해 주세요 | 느린 속도로 말해 달라는 부탁\nPlease speak slowly.\n\n③ 한 번 더 부탁해요. · han beon deo butakhaeyo\n한 번 더 부타캐요 | 다시 한 번 부탁할 때 쓰는 말\nOne more time, please.",
+    "id": "18135958081699780",
+    "public_url": "https://www.instagram.com/p/DhCKcpGpKl-/",
+    "published_at_kst": "2026-12-17T12:00:37.109978+09:00"
   }
 }
