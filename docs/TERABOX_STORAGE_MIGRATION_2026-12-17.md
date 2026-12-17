@@ -18,3 +18,7 @@ The earlier direction was to gather personal files under three root folders. The
 4. D: migration and local cleanup remain separate pending work. Do not upload credentials, caches, or the entire D: drive blindly.
 
 Cloud-wide completion and exact moved-file totals are **not verified**. No passwords, tokens, or private credentials are recorded here.
+
+## 2026-12-17 access update
+- The user requested the prior one-line Desktop Commander connection command. The official Windows PowerShell setup command is `irm -ErrorAction Stop https://mcp.desktopcommander.app/install/remote-windows.ps1 | iex`; the earlier `npx --cache ... NewGuid()` suggestion forced fresh npm downloads and was corrected. Desktop Commander reported the ChrisHUH device online. This does not restore TeraBox browser control.
+- TeraBox browser automation became unavailable and two subsequent attempts timed out. The final root JPG selection was not moved. Continue only after the live TeraBox UI can be inspected again; never infer that a pending selection or modal completed.

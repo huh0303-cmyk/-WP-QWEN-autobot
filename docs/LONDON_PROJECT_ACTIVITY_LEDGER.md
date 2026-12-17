@@ -694,3 +694,5 @@ YouTube 및 review-gated 콘텐츠는 사용자 승인 자체가 `HUMAN_APPROVAL
 - Action: renamed the three root folders and verified their names in TeraBox. Moved multiple iPhone image batches and one MOV; observed successful UI receipts on several batches. Later approximately 1,210 selected iPhone files were moved toward `photos` with 11 MOV among them, and approximately 301 searched MOV results were moved toward `videos`; final read-back for these later batches is missing.
 - Blocker: TeraBox browser control disconnected during further root-file selection. iPhone and other device folders remain unfinished. No source folders were deleted.
 - Next: restore UI, verify the later batch destinations, correct any MOV in `photos`, then complete the remaining device and root files in verified batches. Detailed execution record: `docs/TERABOX_STORAGE_MIGRATION_2026-12-17.md`.
+
+- 2026-12-17 access addendum: corrected the Desktop Commander one-line Windows setup command using its official Help Center; ChrisHUH appears online. TeraBox browser control remained unavailable on retry. No further file moves after the browser loss were verified.
