@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-17-blogger_kskin365-87e285c6", "claimed_at": "2026-12-17T20:55:22.728243+09:00", "run_id": 50046970554, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/what-is-azelaic-acid-in-k-beauty.html", "published_at": "2026-12-17T03:56:39.324-08:00"}
