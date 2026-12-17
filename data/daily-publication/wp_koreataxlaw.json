@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-17-wp_koreataxlaw-92d61ae6", "claimed_at": "2026-12-17T07:52:30.139603+09:00", "run_id": 49925481307, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.com/korea-tax-compliance-no-laws-exempt-foreign-entities/", "published_at": "2026-12-16T22:56:23Z"}
