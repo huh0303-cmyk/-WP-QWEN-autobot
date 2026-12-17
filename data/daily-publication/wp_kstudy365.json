@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-17-wp_kstudy365-05f17060", "claimed_at": "2026-12-17T15:24:30.891808+09:00", "run_id": 49991713966, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://kstudy365.com/admissions-and-scholarships-for-international-students-at-university/", "published_at": "2026-12-17T06:28:21Z"}
