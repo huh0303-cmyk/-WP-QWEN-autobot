@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-16T18:58:54.949360+09:00",
+  "checked_at_kst": "2026-12-17T11:24:06.094505+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2120,
+      "views": 2121,
       "videos": 41,
       "connected": true
     },
@@ -40,7 +40,7 @@
       "name": "CAFE_KPOP1",
       "handle": "kpop_studio7",
       "subscribers": 7,
-      "views": 1112,
+      "views": 1116,
       "videos": 14,
       "connected": true
     },
@@ -88,31 +88,31 @@
       "name": "서울국제대학-TOPIK센터",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 421934,
-      "videos": 1392,
+      "views": 422055,
+      "videos": 1394,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 80,
-      "views": 54620,
-      "videos": 119,
+      "subscribers": 81,
+      "views": 55109,
+      "videos": 120,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
       "subscribers": 55,
-      "views": 36020,
-      "videos": 161,
+      "views": 36453,
+      "videos": 162,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "CHINESE-SCHOOL",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 21,
-      "views": 3182,
+      "views": 3183,
       "videos": 25,
       "connected": true
     },
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 166,
+      "views": 167,
       "videos": 24,
       "connected": true
     },
@@ -160,7 +160,7 @@
       "name": "French_Express",
       "handle": "SIS_FrenchSurvival",
       "subscribers": 3,
-      "views": 833,
+      "views": 834,
       "videos": 26,
       "connected": true
     },
