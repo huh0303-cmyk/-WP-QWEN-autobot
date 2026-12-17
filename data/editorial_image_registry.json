@@ -468,18 +468,6 @@
       "run_id": "historical-audit-47475842951"
     },
     {
-      "owner_key": "0dc654d7735dfabd0e5c6702d83b76aa6c9572b32bab929efe3ddf3f0d9d8758",
-      "source_key": "993882c933a4954e9b8a452f0c85400ee2a6e629c8657a12150474cc4783a8cc",
-      "reserved_at": "2026-12-03T06:25:06+00:00",
-      "fingerprint": {
-        "sha": "a0c72e2dd2f8426eafc24ef43449720fa2d133a705caae10ff3ce78b7023e112",
-        "dhash": 16748997847009186486,
-        "ahash": 4485372357984190462,
-        "spread": 30.29495428330881
-      },
-      "run_id": "historical-audit-47475842951"
-    },
-    {
       "owner_key": "e92cd94cc18db99e08321398f1ba68b2b0acd98133ce0f7161b94b35998c1ec7",
       "source_key": "3a0d6d8dc9fc3318fc47f80333a278a81b8ca814b839914f832240a35a670596",
       "reserved_at": "2026-12-04T03:06:51+00:00",
@@ -500,18 +488,6 @@
         "dhash": 16204975944419043817,
         "ahash": 3490555773685873668,
         "spread": 53.488242167516574
-      },
-      "run_id": "historical-audit-47475842951"
-    },
-    {
-      "owner_key": "dda696580f6bdc7df4d1e0f37f09fba1c676750dcf7e2680c1d918f2c317052a",
-      "source_key": "de71acda4b7d55622ad1345869c2ba87fd31ea3223306b2b8b31f06355751224",
-      "reserved_at": "2026-12-03T06:25:02+00:00",
-      "fingerprint": {
-        "sha": "cee2a5363c59df3d753112971af8972ed18c9b7adef95d10d4f5d5375ee709e0",
-        "dhash": 16631457835683170376,
-        "ahash": 2549933693706579695,
-        "spread": 31.60566258939755
       },
       "run_id": "historical-audit-47475842951"
     },
@@ -4246,7 +4222,19 @@
         "spread": 21.923733187259643
       },
       "run_id": "49982651092"
+    },
+    {
+      "owner_key": "cfbd282302f3dabad53f5138e356cfe937558585faa103b75b2c80d8498ebceb",
+      "source_key": "c6f5857d5e08b636f44b8d0a067e5f72e7d932188575c953492122bcde5b2173",
+      "reserved_at": "2026-12-17T06:25:43.750091+00:00",
+      "fingerprint": {
+        "sha": "0da2c0759e8f723f223251b9285344de3c769e8e8e43de8f7ce6406045af4b3d",
+        "dhash": 13928647307635622112,
+        "ahash": 9164704295186432,
+        "spread": 61.41622839072105
+      },
+      "run_id": "49991708901"
     }
   ],
-  "updated_at": "2026-12-17T05:19:37.783710+00:00"
+  "updated_at": "2026-12-17T06:25:43.750091+00:00"
 }
