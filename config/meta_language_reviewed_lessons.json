@@ -167,6 +167,14 @@
       "image_title": "뜻 묻기",
       "image_subtitle": "",
       "model": "reviewed-lesson-009-2026-12-10"
+    },
+    "korean_sos1": {
+      "card_text": "① 무슨 뜻이에요? · museun tteusieyo\n무슨 뜨시에요 | 말이나 표현의 뜻을 묻는 질문\nWhat does it mean?\n\n② 이 단어는 무슨 뜻이에요? · i daneoneun museun tteusieyo\n이 다너는 무슨 뜨시에요 | 낱말의 뜻을 묻는 질문\nWhat does this word mean?\n\n③ 영어로 설명해 주세요. · yeongeoro seolmyeonghae juseyo\n영어로 설명해 주세요 | 영어로 뜻을 설명해 달라는 부탁\nPlease explain it in English.",
+      "model": "reviewed-lesson-009-2026-12-18"
+    },
+    "chinese_sos1": {
+      "card_text": "① 这是什么意思？ · zhè shì shénme yìsi\n쩌 스 션머 이쓰 | 이것은 무슨 뜻인가요\nWhat does this mean?\n\n② 这个词是什么意思？ · zhège cí shì shénme yìsi\n쩌거 츠 스 션머 이쓰 | 이 단어는 무슨 뜻인가요\nWhat does this word mean?\n\n③ 请用英语解释一下。 · qǐng yòng Yīngyǔ jiěshì yíxià\n칭 융 잉위 지에스 이샤 | 영어로 설명해 주세요\nPlease explain it in English.",
+      "model": "reviewed-lesson-009-2026-12-18"
     }
   },
   "10": {
