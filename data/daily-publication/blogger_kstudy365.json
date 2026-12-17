@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-17-blogger_kstudy365-94fd399d", "claimed_at": "2026-12-17T18:25:52.986255+09:00", "run_id": 50020371804, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://kstudy365.blogspot.com/2026/12/international-freshman-document.html", "published_at": "2026-12-17T18:26:54.113+09:00"}
