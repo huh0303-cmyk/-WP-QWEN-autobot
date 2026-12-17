@@ -687,3 +687,10 @@ YouTube 및 review-gated 콘텐츠는 사용자 승인 자체가 `HUMAN_APPROVAL
 - Safety state: publish_enabled=false. No Meta OAuth was completed, no account-specific token/user ID or write scope was verified, no content queue/publisher was wired to this five-account mapping, and no public post was attempted. The scheduled workflow is a readiness check only and will not publish. GitHub scheduled workflows execute from the default branch; the schedule is not live until this branch is reviewed and merged into main.
 - Remaining: owner must approve each account's Meta OAuth consent and platform-specific publish scopes; store resulting account-specific token/user-ID pairs as GitHub Actions environment secrets using names in the policy; then implement/verify the daily content queue and publisher against each account before enabling public posting.
 
+
+## terabox-flat-three-folders-20261217
+
+- Request: user directed exact lowercase root names `documents`, `videos`, `photos` and flattening of iPhone, SM-G975F, PC, other device folders, and loose root files by type.
+- Action: renamed the three root folders and verified their names in TeraBox. Moved multiple iPhone image batches and one MOV; observed successful UI receipts on several batches. Later approximately 1,210 selected iPhone files were moved toward `photos` with 11 MOV among them, and approximately 301 searched MOV results were moved toward `videos`; final read-back for these later batches is missing.
+- Blocker: TeraBox browser control disconnected during further root-file selection. iPhone and other device folders remain unfinished. No source folders were deleted.
+- Next: restore UI, verify the later batch destinations, correct any MOV in `photos`, then complete the remaining device and root files in verified batches. Detailed execution record: `docs/TERABOX_STORAGE_MIGRATION_2026-12-17.md`.
