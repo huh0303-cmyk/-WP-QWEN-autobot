@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-16-wp_jobinkorea-c6dbc7d9", "claimed_at": "2026-12-16T15:52:28.451513+09:00", "run_id": 49738673249, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-17", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-17-wp_jobinkorea-8ea13288", "claimed_at": "2026-12-17T22:07:32.391109+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
