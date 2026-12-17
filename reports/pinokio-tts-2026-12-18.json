@@ -1,0 +1,31 @@
+{
+  "day_kst": "2026-12-18",
+  "provider": "Existing Pinokio-installed Qwen3-TTS",
+  "app_dir": "C:/pinokio/api/Qwen3-TTS-Pinokio/app",
+  "python": "C:/pinokio/api/Qwen3-TTS-Pinokio/app/venv/Scripts/python.exe",
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "precision": "bfloat16",
+  "target": "korean_sos1 lesson9 three current phrases",
+  "process_started_at_kst": "2026-12-18T08:22:03+09:00",
+  "exit_code": 1,
+  "max_runtime_seconds": 600,
+  "status": "BLOCKED_CACHE_VOLUME_UNAVAILABLE",
+  "failure": "LocalEntryNotFoundError at offline snapshot_download before loading model weights",
+  "model_loaded": false,
+  "generated_wav_count": 0,
+  "asr_verified_count": 0,
+  "video_generated": false,
+  "paid_calls": 0,
+  "model_downloads": false,
+  "junctions": {
+    "C:/Users/huh03/.cache/huggingface": "D:/hf-cache/huggingface",
+    "C:/pinokio/cache/HF_HOME": "D:/C-moved/pinokio-HF_HOME"
+  },
+  "available_filesystem_drives_observed": [
+    "C:",
+    "Temp: (C:)"
+  ],
+  "secondary_warning": "SoX not found on PATH; no dependency installation performed",
+  "owner_step": "Restore access to existing model cache on D:; do not redownload or switch model",
+  "next_run_guard": "Daily sns-12 updated through supported API: check actual cache paths/volume before any heavy import; preserve daily schedule/status/thread"
+}

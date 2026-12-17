@@ -158,7 +158,7 @@
   "all_scope_completed": false,
   "free_physical_memory_kib": 3583808,
   "tts_attempted": true,
-  "tts_status": "IN_PROGRESS: existing app/venv Python, offline cached Qwen0.6B and Whispertiny, bfloat16 CPU, Korean9 three phrases only; hard600seconds before imports; no publication claim",
+  "tts_status": "BLOCKED_CACHE_VOLUME_UNAVAILABLE: offline snapshot absent; both cache junctions point to unavailable D:; no model/WAV/video; no retry/download",
   "native_status": "IG mappingseoultopik differs fromapprovedkorean_sos1; FBabsent; exactTikTokseoultopik4previousPENDING nowPUBLISHED and3existingtodayPENDING. No native scheduling/edit/cancellation.",
   "native_existing_pending_metricool_ids": [
     470490128,
@@ -180,5 +180,38 @@
     "artifacts/sns-2026-12-18/korean_sos1.png"
   ],
   "validation": "Four actual cards visually inspected: full CJK/pinyin, romanization, Hangul pronunciation/meaning, English meaning, lesson/handle readable; no boxes or overlap. Strict phrase validation passed. No code changes.",
-  "preview_run": null
+  "preview_run": 50182527701,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 2,
+  "prepared_destinations": [
+    "2026-12-18:instagram:chinese_sos1:1",
+    "2026-12-18:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:english_sos1": "Meta API HTTP 401",
+    "instagram:japanese_sos1": "Meta API HTTP 401",
+    "instagram:seoul_jisoo1": "Meta API HTTP 401",
+    "instagram:seoul_journal1": "source-backed reviewed queue item required",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "tts_evidence": "reports/pinokio-tts-2026-12-18.json",
+  "bounded_followup": {
+    "automation_id": "b965d339-0c5a-4ea0-ad04-c422307e2a70",
+    "status": "ACTIVE",
+    "checks_kst": [
+      "2026-12-18T10:45:00+09:00",
+      "2026-12-18T15:45:00+09:00"
+    ],
+    "remaining_targets": [
+      "2026-12-18:instagram:korean_sos1:1",
+      "2026-12-18:instagram:chinese_sos1:1"
+    ],
+    "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback verified; delete after terminal/final/date cutoff"
+  },
+  "daily_automation_update": "sns-12 retained08:05KST ACTIVE/same thread/notifications; prompt appended cache-volume read-only prerequisite, generic rejected-quality exclusion and exact Metricool mapping/progress guard; supported update/readback verified"
 }
