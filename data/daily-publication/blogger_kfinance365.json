@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-18-blogger_kfinance365-e26a6c29", "claimed_at": "2026-12-18T06:45:44.694908+09:00", "run_id": 50165207885, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://kfinance365.blogspot.com/2026/12/resident-bank-transfers-national.html", "published_at": "2026-12-17T13:46:41.855-08:00"}
