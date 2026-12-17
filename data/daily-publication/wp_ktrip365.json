@@ -1,1 +1,1 @@
-{"day": "2026-12-17", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-17-wp_ktrip365-7d73be63", "claimed_at": "2026-12-17T16:17:30.497906+09:00", "run_id": 49999403042, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-17", "status": "PUBLISHED", "public_url": "https://k-trip365.com/transit-facts-reshaping-korea-tourism/", "published_at": "2026-12-17T07:21:33Z"}
