@@ -1,0 +1,322 @@
+{
+ "id": "topik34_vocab_032",
+ "series_key": "34",
+ "lesson": 32,
+ "channel": "서울국제대학-TOPIK센터",
+ "series": "[TOPIK 3급-4급] 어휘",
+ "episode_label": "어휘 32강 · Lesson 32",
+ "thumb_label": "[TOPIK 3급-4급] 어휘 32강",
+ "title_ko": "도서관에서 공부하기",
+ "title_en": "Studying at the Library",
+ "title_vi": "Từ vựng tiếng Hàn Trung cấp bài 32",
+ "theme_vi": "Học tập tại thư viện",
+ "youtube_title": "[TOPIK 3급-4급] 어휘 32강 - Vocabulary - Lesson 32 | Từ vựng tiếng Hàn Trung cấp bài 32",
+ "quiz_label": "TOPIK II 듣기 유형",
+ "next_title": "다음 시간: 어휘 33강 · 병원에서 진료받기",
+ "voices": {
+  "teacher": "sohee",
+  "staff": "sohee",
+  "guest": "ryan"
+ },
+ "intro": {
+  "voice": "teacher",
+  "text": "안녕하세요. 서울국제대학 토픽센터입니다. 토픽 삼급 사급 어휘 삼십이 강. 오늘의 주제는 도서관에서 공부하기입니다."
+ },
+ "words": [
+  {
+   "ko": "열람실",
+   "rom": "yeol-ram-sil",
+   "en": "reading room",
+   "vi": "phòng đọc sách",
+   "example": "열람실 자리가 없어요.",
+   "highlight": "열람실",
+   "example_en": "There are no seats in the reading room.",
+   "example_vi": "Phòng đọc sách không còn chỗ ngồi."
+  },
+  {
+   "ko": "대출하다",
+   "rom": "dae-chul-ha-da",
+   "en": "to borrow",
+   "vi": "mượn sách",
+   "example": "책을 세 권 대출했어요.",
+   "highlight": "대출했어요",
+   "example_en": "I borrowed three books.",
+   "example_vi": "Tôi đã mượn ba quyển sách."
+  },
+  {
+   "ko": "반납하다",
+   "rom": "ban-nap-ha-da",
+   "en": "to return",
+   "vi": "trả sách",
+   "example": "오늘까지 책을 반납해요.",
+   "highlight": "반납해요",
+   "example_en": "I return the book by today.",
+   "example_vi": "Tôi trả sách cho đến hôm nay."
+  },
+  {
+   "ko": "연장하다",
+   "rom": "yeon-jang-ha-da",
+   "en": "to extend",
+   "vi": "gia hạn",
+   "example": "대출 기간을 연장할래요.",
+   "highlight": "연장할래요",
+   "example_en": "I want to extend the loan period.",
+   "example_vi": "Tôi muốn gia hạn thời gian mượn."
+  },
+  {
+   "ko": "예약하다",
+   "rom": "ye-yak-ha-da",
+   "en": "to reserve",
+   "vi": "đặt chỗ / đặt trước",
+   "example": "스터디룸을 예약했어요.",
+   "highlight": "예약했어요",
+   "example_en": "I reserved a study room.",
+   "example_vi": "Tôi đã đặt phòng học nhóm."
+  },
+  {
+   "ko": "회원증",
+   "rom": "hoe-won-jeung",
+   "en": "membership card",
+   "vi": "thẻ thành viên",
+   "example": "회원증을 보여 주세요.",
+   "highlight": "회원증을",
+   "example_en": "Please show your membership card.",
+   "example_vi": "Xin vui lòng xuất trình thẻ thành viên."
+  },
+  {
+   "ko": "분실하다",
+   "rom": "bun-sil-ha-da",
+   "en": "to lose",
+   "vi": "làm mất",
+   "example": "학생증을 분실했습니다.",
+   "highlight": "분실했습니다",
+   "example_en": "I lost my student ID.",
+   "example_vi": "Tôi đã làm mất thẻ học sinh."
+  },
+  {
+   "ko": "소음",
+   "rom": "so-eum",
+   "en": "noise",
+   "vi": "tiếng ồn",
+   "example": "도서관에서 소음을 내지 마세요.",
+   "highlight": "소음을",
+   "example_en": "Do not make noise in the library.",
+   "example_vi": "Đừng tạo tiếng ồn trong thư viện."
+  },
+  {
+   "ko": "정숙하다",
+   "rom": "jeong-suk-ha-da",
+   "en": "to be quiet",
+   "vi": "giữ yên lặng",
+   "example": "열람실은 항상 정숙해야 해요.",
+   "highlight": "정숙해야",
+   "example_en": "Reading rooms must always be quiet.",
+   "example_vi": "Phòng đọc sách phải luôn yên lặng."
+  },
+  {
+   "ko": "집중하다",
+   "rom": "jip-jung-ha-da",
+   "en": "to concentrate",
+   "vi": "tập trung",
+   "example": "공부할 때 집중이 잘 안 돼요.",
+   "highlight": "집중이",
+   "example_en": "I cannot concentrate well while studying.",
+   "example_vi": "Khi học tôi không thể tập trung tốt."
+  },
+  {
+   "ko": "복사기",
+   "rom": "bok-sa-gi",
+   "en": "copy machine",
+   "vi": "máy photo",
+   "example": "복사기는 로비에 있어요.",
+   "highlight": "복사기는",
+   "example_en": "The copy machine is in the lobby.",
+   "example_vi": "Máy photocopy ở sảnh."
+  },
+  {
+   "ko": "인쇄하다",
+   "rom": "in-swae-ha-da",
+   "en": "to print",
+   "vi": "in ấn",
+   "example": "보고서를 인쇄해야 해요.",
+   "highlight": "인쇄해야",
+   "example_en": "I need to print the report.",
+   "example_vi": "Tôi phải in báo cáo."
+  },
+  {
+   "ko": "사물함",
+   "rom": "sa-mul-ham",
+   "en": "locker",
+   "vi": "tủ đựng đồ",
+   "example": "사물함 키를 잃어버렸어요.",
+   "highlight": "사물함",
+   "example_en": "I lost the locker key.",
+   "example_vi": "Tôi đã làm mất chìa khóa tủ đồ."
+  },
+  {
+   "ko": "이용객",
+   "rom": "i-yong-gaek",
+   "en": "user / patron",
+   "vi": "khách sử dụng",
+   "example": "이용객이 점점 많아져요.",
+   "highlight": "이용객이",
+   "example_en": "The number of users is increasing.",
+   "example_vi": "Khách sử dụng ngày càng đông hơn."
+  },
+  {
+   "ko": "신간",
+   "rom": "sin-gan",
+   "en": "new book",
+   "vi": "sách mới xuất bản",
+   "example": "신간 코너에 책이 많아요.",
+   "highlight": "신간",
+   "example_en": "There are many books in the new book corner.",
+   "example_vi": "Có nhiều sách ở góc sách mới."
+  },
+  {
+   "ko": "참고서",
+   "rom": "cham-go-seo",
+   "en": "reference book",
+   "vi": "sách tham khảo",
+   "example": "참고서는 대출이 안 돼요.",
+   "highlight": "참고서는",
+   "example_en": "Reference books cannot be borrowed.",
+   "example_vi": "Sách tham khảo không được mượn."
+  },
+  {
+   "ko": "자료실",
+   "rom": "ja-ryo-sil",
+   "en": "resource room",
+   "vi": "phòng tài liệu",
+   "example": "자료실에서 논문을 찾아요.",
+   "highlight": "자료실에서",
+   "example_en": "I look for a thesis in the resource room.",
+   "example_vi": "Tôi tìm luận văn ở phòng tài liệu."
+  }
+ ],
+ "dialogue": {
+  "title": "도서관 안내 데스크",
+  "title_en": "Library Information Desk",
+  "lines": [
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "어떻게 오셨습니까?",
+    "en": "How can I help you?",
+    "vi": "Bạn đến có việc gì thế ạ?"
+   },
+   {
+    "role": "학생",
+    "role_en": "Student",
+    "voice": "guest",
+    "side": "right",
+    "ko": "책 대출 기간을 연장하고 싶어요.",
+    "en": "I want to extend my book loan period.",
+    "vi": "Tôi muốn gia hạn thời gian mượn sách."
+   },
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "회원증을 보여 주시겠습니까?",
+    "en": "Could you show me your membership card?",
+    "vi": "Bạn có thể cho xem thẻ thành viên không?"
+   },
+   {
+    "role": "학생",
+    "role_en": "Student",
+    "voice": "guest",
+    "side": "right",
+    "ko": "아, 회원증을 분실해서 재발급받아야 해요.",
+    "en": "Ah, I lost my membership card and need a reissuance.",
+    "vi": "À, tôi làm mất thẻ nên phải làm lại."
+   },
+   {
+    "role": "직원",
+    "role_en": "Staff",
+    "voice": "staff",
+    "side": "left",
+    "ko": "그럼 안내 데스크에서 신청서를 작성하세요.",
+    "en": "Then please fill out the application form at the desk.",
+    "vi": "Vậy hãy điền đơn đăng ký tại quầy hướng dẫn nhé."
+   },
+   {
+    "role": "학생",
+    "role_en": "Student",
+    "voice": "guest",
+    "side": "right",
+    "ko": "네, 알겠습니다. 감사합니다.",
+    "en": "Yes, I understand. Thank you.",
+    "vi": "Vâng, tôi hiểu rồi. Cảm ơn bạn."
+   }
+  ]
+ },
+ "sentence_drill": true,
+ "review": true,
+ "quiz": [
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "책을 빌린 기간을 더 늘리고 싶은데 어떻게 해야 해요?",
+   "prompt_voice": "staff",
+   "options": [
+    "대출 기간을 연장하면 돼요.",
+    "사물함을 신청하면 돼요.",
+    "신간 코너에 가면 돼요.",
+    "참고서를 반납하면 돼요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 대출 기간을 연장하면 돼요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "도서관 카드를 잃어버렸을 때 어디로 가야 합니까?",
+   "prompt_voice": "staff",
+   "options": [
+    "새 책을 사러 가요.",
+    "카드를 재발급받아요.",
+    "소음을 크게 내요.",
+    "복사기를 고쳐요."
+   ],
+   "answer": 2,
+   "answer_text": "정답은 이 번입니다. 카드를 재발급받아요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "열람실 안에서는 왜 조용히 해야 합니까?",
+   "prompt_voice": "staff",
+   "options": [
+    "이용객이 많아서 소음이 나니까요.",
+    "참고서를 대출할 수 없으니까요.",
+    "자료실에서 논문을 찾으니까요.",
+    "인쇄기를 사용할 수 없으니까요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 이용객이 많아서 소음이 나니까요."
+  },
+  {
+   "instruction": "다음을 듣고 알맞은 대답을 고르십시오.",
+   "instruction_voice": "teacher",
+   "prompt": "다 읽은 책은 어떻게 해야 하나요?",
+   "prompt_voice": "staff",
+   "options": [
+    "오늘까지 반납하세요.",
+    "스터디룸을 예약하세요.",
+    "회원증을 분실하세요.",
+    "보고서를 인쇄하세요."
+   ],
+   "answer": 1,
+   "answer_text": "정답은 일 번입니다. 오늘까지 반납하세요."
+  }
+ ],
+ "outro": {
+  "voice": "teacher",
+  "text": "오늘 배운 단어, 꼭 소리 내어 따라 해 보세요. 다음 시간에 또 만나요."
+ },
+ "written_at_kst": "2026-12-18T02:29:10.022456+09:00"
+}

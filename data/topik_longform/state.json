@@ -3,7 +3,7 @@
  "channel_id": "UCdA24IuR-JE7qButWv5jLqA",
  "next_lesson": {
   "12": 33,
-  "34": 32,
+  "34": 33,
   "56": 32
  },
  "used_words": {
@@ -59,7 +59,24 @@
    "수리하다",
    "연락하다",
    "확인하다",
-   "준비물"
+   "준비물",
+   "열람실",
+   "대출하다",
+   "반납하다",
+   "연장하다",
+   "예약하다",
+   "회원증",
+   "분실하다",
+   "소음",
+   "정숙하다",
+   "집중하다",
+   "복사기",
+   "인쇄하다",
+   "사물함",
+   "이용객",
+   "신간",
+   "참고서",
+   "자료실"
   ],
   "56": [
    "기획하다",
@@ -136,6 +153,21 @@
    "privacy": "private",
    "uploaded_at_kst": "2026-12-16T14:36:22.839812+09:00",
    "studio_url": "https://studio.youtube.com/video/bDHhc7xils4/edit",
+   "thumbnail": "set",
+   "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
+   "captions_vi": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff"
+  },
+  {
+   "id": "topik34_vocab_032",
+   "series": "34",
+   "lesson": 32,
+   "title": "[TOPIK 3급-4급] 어휘 32강 - Vocabulary - Lesson 32 | Từ vựng tiếng Hàn Trung cấp bài 32",
+   "theme": "도서관에서 공부하기",
+   "video_id": "ATlOhToMb_o",
+   "privacy": "private",
+   "uploaded_at_kst": "2026-12-18T03:09:44.372970+09:00",
+   "studio_url": "https://studio.youtube.com/video/ATlOhToMb_o/edit",
    "thumbnail": "set",
    "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
    "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
