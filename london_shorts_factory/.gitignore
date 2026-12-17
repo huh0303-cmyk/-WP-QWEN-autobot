@@ -1,0 +1,11 @@
+작업/
+업로드대기/
+logs/
+fonts/*.ttf
+fonts/*.otf
+.env
+data/used_stock.json
+data/history.json
+data/scripts/
+__pycache__/
+sfx/

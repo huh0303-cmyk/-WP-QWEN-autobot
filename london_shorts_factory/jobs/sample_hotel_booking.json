@@ -1,0 +1,152 @@
+{
+ "id": "sample_hotel_booking",
+ "category": "hotel",
+ "badge": "호텔·트립 꿀팁",
+ "title": {
+  "line1": "호텔 예약 버튼",
+  "line2": "누르기 전 3가지"
+ },
+ "products_shown": [],
+ "scenes": [
+  {
+   "text": "호텔 예약, 가격만 보고 누르면 손해 볼 수 있어요.",
+   "emphasis": [
+    "손해"
+   ],
+   "role": "hook",
+   "sfx": "whoosh",
+   "visual": [
+    "hotel booking laptop",
+    "booking hotel phone app"
+   ],
+   "must": [
+    "hotel",
+    "booking",
+    "laptop",
+    "travel"
+   ]
+  },
+  {
+   "text": "첫째, 무료 취소 마감일부터 보세요.",
+   "emphasis": [
+    "무료 취소"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "calendar planning trip",
+    "person checking calendar phone"
+   ],
+   "must": [
+    "calendar"
+   ]
+  },
+  {
+   "text": "그날이 지나면 환불이 안 되는 요금이 많아요.",
+   "emphasis": [
+    "환불"
+   ],
+   "role": "body",
+   "visual": [
+    "hotel reception desk",
+    "hotel lobby reception"
+   ],
+   "must": [
+    "hotel",
+    "reception",
+    "lobby"
+   ]
+  },
+  {
+   "text": "둘째, 세금과 봉사료가 포함된 값인지 확인.",
+   "emphasis": [
+    "세금"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "credit card payment laptop",
+    "online payment card"
+   ],
+   "must": [
+    "payment",
+    "card",
+    "laptop"
+   ]
+  },
+  {
+   "text": "결제 직전에 금액이 오르는 경우가 있어요.",
+   "emphasis": [
+    "결제 직전"
+   ],
+   "role": "body",
+   "visual": [
+    "surprised woman laptop",
+    "woman looking at laptop screen"
+   ],
+   "must": [
+    "laptop",
+    "computer"
+   ]
+  },
+  {
+   "text": "셋째, 체크인 시간과 늦은 도착 안내도요.",
+   "emphasis": [
+    "체크인"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "hotel room key card door",
+    "hotel corridor night"
+   ],
+   "must": [
+    "hotel",
+    "room",
+    "key"
+   ]
+  },
+  {
+   "text": "밤늦게 도착하면 미리 알려야 하는 곳도 있어요.",
+   "emphasis": [
+    "미리"
+   ],
+   "role": "body",
+   "visual": [
+    "city night taxi arrival",
+    "traveler suitcase night street"
+   ],
+   "must": [
+    "night",
+    "taxi",
+    "suitcase",
+    "street"
+   ]
+  },
+  {
+   "text": "서울샵 호텔 코너에서 조건까지 비교해 보세요.",
+   "emphasis": [
+    "서울샵"
+   ],
+   "role": "cta",
+   "sfx": "ding",
+   "visual": [
+    "luxury hotel room bed",
+    "hotel room view window"
+   ],
+   "must": [
+    "hotel",
+    "room",
+    "bed"
+   ]
+  }
+ ],
+ "upload_summary": "호텔 예약 전 무료 취소 마감일, 세금·봉사료 포함 여부, 체크인·늦은 도착 안내를 확인하세요.",
+ "hashtags": [
+  "#호텔예약",
+  "#여행꿀팁",
+  "#호텔",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}
