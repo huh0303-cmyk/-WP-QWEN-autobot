@@ -1,0 +1,319 @@
+{
+  "brands": [
+    {
+      "brand_id": 7080348,
+      "timezone": "Asia/Seoul",
+      "networks": {
+        "instagramData": "seoultopik",
+        "tiktokData": "seoultopik",
+        "youtubeData": "UCdA24IuR-JE7qButWv5jLqA"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": 470489079,
+      "date": {
+        "dateTime": "2026-12-17T11:34:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "public_url": "https://www.instagram.com/p/DhCHeFXDA2e/"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489117,
+      "date": {
+        "dateTime": "2026-12-17T12:24:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "public_url": "https://www.instagram.com/p/DhCNMSwjP92/"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489161,
+      "date": {
+        "dateTime": "2026-12-17T13:37:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "public_url": "https://www.instagram.com/p/DhCVjP0jBAK/"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489195,
+      "date": {
+        "dateTime": "2026-12-17T14:42:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PUBLISHED",
+          "public_url": "https://www.instagram.com/p/DhCc_FYFyDA/"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489215,
+      "date": {
+        "dateTime": "2026-12-18T12:11:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489245,
+      "date": {
+        "dateTime": "2026-12-18T13:19:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489286,
+      "date": {
+        "dateTime": "2026-12-18T14:16:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490039,
+      "date": {
+        "dateTime": "2026-12-17T11:28:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PUBLISHED",
+          "public_url": "https://www.tiktok.com/@seoultopik/video/7720094148115598613"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490064,
+      "date": {
+        "dateTime": "2026-12-17T12:18:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PUBLISHED",
+          "public_url": "https://www.tiktok.com/@seoultopik/video/7720106975945575701"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490088,
+      "date": {
+        "dateTime": "2026-12-17T13:31:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PUBLISHED",
+          "public_url": "https://www.tiktok.com/@seoultopik/video/7720125824933842182"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490108,
+      "date": {
+        "dateTime": "2026-12-17T14:36:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PUBLISHED",
+          "public_url": "https://www.tiktok.com/@seoultopik/video/7720142613571030280"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490128,
+      "date": {
+        "dateTime": "2026-12-18T12:05:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490150,
+      "date": {
+        "dateTime": "2026-12-18T13:13:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490175,
+      "date": {
+        "dateTime": "2026-12-18T14:10:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490492,
+      "date": {
+        "dateTime": "2026-12-17T11:58:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PUBLISHED",
+          "public_url": "https://www.youtube.com/shorts/B4V4CqGye-c"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490738,
+      "date": {
+        "dateTime": "2026-12-17T12:48:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PUBLISHED",
+          "public_url": "https://www.youtube.com/shorts/8_zuMv62Ntk"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490790,
+      "date": {
+        "dateTime": "2026-12-17T14:01:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490877,
+      "date": {
+        "dateTime": "2026-12-17T15:06:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490951,
+      "date": {
+        "dateTime": "2026-12-18T12:35:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490976,
+      "date": {
+        "dateTime": "2026-12-18T13:43:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491016,
+      "date": {
+        "dateTime": "2026-12-18T14:40:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    }
+  ]
+}

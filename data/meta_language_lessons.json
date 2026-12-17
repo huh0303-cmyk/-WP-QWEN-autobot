@@ -400,5 +400,28 @@
     "card_text": "① 다시 말해 주세요. · dasi malhae juseyo\n다시 말해 주세요 | 한 번 더 말해 달라는 부탁\nPlease say it again.\n\n② 천천히 말해 주세요. · cheoncheonhi malhae juseyo\n천천히 말해 주세요 | 느린 속도로 말해 달라는 부탁\nPlease speak slowly.\n\n③ 한 번 더 부탁해요. · han beon deo butakhaeyo\n한 번 더 부타캐요 | 다시 한 번 부탁할 때 쓰는 말\nOne more time, please.",
     "model": "reviewed-lesson-008-2026-12-17",
     "lesson_number": 8
+  },
+  "2026-12-18:english_sos1": {
+    "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets.",
+    "model": "reviewed-lesson-011-2026-12-16",
+    "lesson_number": 11
+  },
+  "2026-12-18:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-18:chinese_sos1": {
+    "card_text": "① 这是什么意思？ · zhè shì shénme yìsi\n쩌 스 션머 이쓰 | 이것은 무슨 뜻인가요\nWhat does this mean?\n\n② 这个词是什么意思？ · zhège cí shì shénme yìsi\n쩌거 츠 스 션머 이쓰 | 이 단어는 무슨 뜻인가요\nWhat does this word mean?\n\n③ 请用英语解释一下。 · qǐng yòng Yīngyǔ jiěshì yíxià\n칭 융 잉위 지에스 이샤 | 영어로 설명해 주세요\nPlease explain it in English.",
+    "model": "reviewed-lesson-009-2026-12-18",
+    "lesson_number": 9
+  },
+  "2026-12-18:korean_sos1": {
+    "card_text": "① 무슨 뜻이에요? · museun tteusieyo\n무슨 뜨시에요 | 말이나 표현의 뜻을 묻는 질문\nWhat does it mean?\n\n② 이 단어는 무슨 뜻이에요? · i daneoneun museun tteusieyo\n이 다너는 무슨 뜨시에요 | 낱말의 뜻을 묻는 질문\nWhat does this word mean?\n\n③ 영어로 설명해 주세요. · yeongeoro seolmyeonghae juseyo\n영어로 설명해 주세요 | 영어로 뜻을 설명해 달라는 부탁\nPlease explain it in English.",
+    "model": "reviewed-lesson-009-2026-12-18",
+    "lesson_number": 9
   }
 }
