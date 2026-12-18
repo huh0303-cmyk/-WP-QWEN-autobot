@@ -1,5 +1,6 @@
 """Use the existing Google Metrics grant without transferring its credentials."""
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -82,6 +83,10 @@ def refresh(report, history):
 
     def inspect_post(task):
         index, prop, post = task
+        # 2026-12-18: WordPress returns lowercase %-encoding (%ea%b1%b4). Google answers
+        # "URL is unknown to Google" for that spelling even when it crawled the page;
+        # the uppercase form (%EA%B1%B4) is what Google stores. Probe run 50200344264.
+        post = re.sub(r"%[0-9a-fA-F]{2}", lambda m: m.group(0).upper(), post)
         if time.monotonic() >= deadline:
             return index, "unknown", "Google 응답 지연 · 검사 시간 한도"
         try:
