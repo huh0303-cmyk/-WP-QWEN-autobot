@@ -372,6 +372,18 @@ def main() -> int:
                                 "Keep the required FAQ and all required headings concise, not omitted. Preserve required sources and practical details.")
                     else:
                         hint = "\nIMPORTANT: your previous draft failed a deterministic editorial quality gate. Correct this exact issue before returning new JSON: " + str(gate_exc) + ". Use a concrete subject-led title; never use a generic gerund opener or stock AI phrasing. Return one valid JSON object only."
+                    if _msg.startswith(("title quality gate:", "duplicate title gate:")):
+                        # Repeating the same broad editorial angle after a title rejection
+                        # can reproduce the same headline frame even with a generic repair hint.
+                        headline_moves = (
+                            "Lead with one named document, question or step the reader can check before deciding.",
+                            "Choose a different concrete decision within the assigned topic and lead with its practical consequence.",
+                            "Take a fresh reader situation within the assigned topic and start with the specific outcome, not an action verb.",
+                        )
+                        hint += ("\nHeadline retry " + str(attempt + 1) + ": " + headline_moves[attempt]
+                                 + " Avoid how-to, versus/comparison, and generic country-first framing. "
+                                   "Do not recycle any recent title's premise. Align the new body with the headline; "
+                                   "do not add unverified facts or change the requested topic.")
                     if isinstance(gate_exc, RejectedBloggerDraft):
                         hint += gate_exc.repair_context()
             try:  # free image chain; failure must never block publication
