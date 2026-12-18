@@ -6,6 +6,10 @@ on:
   # after confirming that no public newsroom post exists for the KST date.
   workflow_dispatch:
     inputs:
+      floor_one:
+        description: 'Limit the automatic daily floor to one edition'
+        type: boolean
+        default: false
       preferred_category:
         description: "Optional RSS desk (World/Sports/Military/Art)"
         required: false
@@ -105,7 +109,7 @@ jobs:
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           ARTICLE_GEMINI_MODEL: "gemini-2.5-flash"
           NEWSROOM_REQUIRE_PUBLICATION: "true"
-          KOREANEWS_RECOVERY_BATCH: ${{ github.event_name == 'workflow_dispatch' && '5' || '1' }}
+          KOREANEWS_RECOVERY_BATCH: ${{ github.event_name == 'workflow_dispatch' && !inputs.floor_one && '5' || '1' }}
           NEWSROOM_SOURCE_URL: ${{ inputs.source_url }}
           NEWSROOM_SOURCE_ITEM: ${{ inputs.source_item }}
           FORCE_SOURCE_IPV4: "true"
