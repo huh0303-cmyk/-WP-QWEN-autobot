@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-18-blogger_kskin365-edee9f02", "claimed_at": "2026-12-18T15:19:10.173108+09:00", "run_id": 50239021823, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/pine-bark-extract-pycnogenol-and.html", "published_at": "2026-12-17T22:20:15.654-08:00"}
