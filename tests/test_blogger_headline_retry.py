@@ -43,5 +43,8 @@ def exercise(source):
     assert "LONGER article" in hints[1] and "Headline retry" not in hints[1]
     print("4 Blogger workflow retry-loop scenarios passed")
 
-if __name__ == "__main__":
+def test_blogger_headline_retry():
     exercise((Path(__file__).resolve().parents[1] / "scripts/publish_blogger_33_now.py").read_text(encoding="utf-8"))
+
+if __name__ == "__main__":
+    test_blogger_headline_retry()
