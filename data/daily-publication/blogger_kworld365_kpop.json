@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-18-blogger_kworld365_kpop-7c8fff77", "claimed_at": "2026-12-18T20:34:58.010245+09:00", "run_id": 50286923799, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-album-versions-understanding.html", "published_at": "2026-12-18T03:36:17.075-08:00"}
