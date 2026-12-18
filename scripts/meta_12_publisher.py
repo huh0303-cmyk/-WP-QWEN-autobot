@@ -25,21 +25,59 @@ def ready_gate():
     pending=[f'{p}:{k}' for (p,k),r in by.items() if not(r.get('identity_verified') and r.get('write_scope_verified') and str(r.get('test_public_url','')).startswith('https://'))]
     return (not pending),('all 12 destination tests verified' if not pending else 'readiness incomplete: '+','.join(sorted(pending)))
 
-def resolve_publication_identity(platform, account_key, token, uid, handle, system_ids):
-    # Prefer the existing route. If its read-only identity check fails, a
-    # configured Instagram Login token may be used only for this exact account.
-    try:
-        return token, authenticated_identity(platform,token,uid,handle,system_ids)
-    except (RuntimeError, ValueError):
-        if platform!='instagram' or not system_token() or token!=system_token():
-            raise
-        prefix=f'META_INSTAGRAM_{account_key.upper()}'
-        individual_token=os.environ.get(prefix+'_ACCESS_TOKEN','').strip()
-        if not individual_token or individual_token==token:
-            raise
-        individual_id=authenticated_identity(platform,individual_token,uid,handle,system_ids)
-        return individual_token,individual_id
+# Known blocked states are an operations/token problem, not a code failure.
+# They must be reported as SKIPPED so one expired token does not fail the
+# whole scheduled workflow (and its failure email) every ten minutes.
+# Anything not matching these patterns still fails the run.
+KNOWN_BLOCKED_PATTERNS=(
+    ('Meta API HTTP 401','token_invalid_or_expired'),
+    ('Meta API HTTP 403','token_scope_or_permission'),
+    ('identity mismatch','identity_mismatch'),
+    ('source-backed reviewed queue item required','reviewed_queue_missing'),
+    ('No registered Instagram ID','identity_mismatch'),
+    ('missing_token','missing_token'),
+)
 
+def known_blocked_reason(message):
+    text=str(message)
+    for pattern,reason in KNOWN_BLOCKED_PATTERNS:
+        if pattern in text:return reason
+    return None
+
+def readiness_map():
+    """Per-destination readiness from data/meta_12_destination_readiness.json."""
+    try:data=json.loads(READINESS.read_text(encoding='utf-8'))
+    except Exception:return {},None
+    rows=data.get('targets',[])
+    by={(x.get('platform'),x.get('account_key')):x for x in rows}
+    return by,data.get('updated_at_kst')
+
+def destination_ready(row):
+    return bool(row and row.get('identity_verified') and row.get('write_scope_verified'))
+
+def token_health_warnings(by,updated_at_kst,now=None):
+    """Early warnings for token renewal; never includes token values.
+
+    Long-lived / system-user tokens are the target state, so a destination
+    blocked on 401/missing token is surfaced as a renewal warning in every
+    run summary until it is re-verified, instead of failing the workflow.
+    """
+    warnings=[]
+    renewal=[f"{p}:{k}" for (p,k),r in sorted(by.items())
+             if known_blocked_reason(r.get('current_readiness','')) in
+             {'token_invalid_or_expired','token_scope_or_permission','missing_token'}]
+    if renewal:
+        warnings.append('TOKEN_RENEWAL_NEEDED destinations='+','.join(renewal)
+                        +' action=renew as long-lived/system-user token, then re-verify readiness')
+    if updated_at_kst:
+        try:
+            stamp=datetime.fromisoformat(str(updated_at_kst))
+            age=(now or datetime.now(KST))-stamp
+            if age>timedelta(days=7):
+                warnings.append(f'READINESS_STALE updated_at_kst={updated_at_kst} age_days={age.days} action=rerun destination readiness check')
+        except ValueError:
+            warnings.append(f'READINESS_TIMESTAMP_UNPARSEABLE updated_at_kst={updated_at_kst}')
+    return warnings
 
 def credentials():
     found={};missing=[]
@@ -327,16 +365,27 @@ def selected_slots(slots,state,now,operation,destinations=''):
     return result
 
 
-def save_run_report(now, operation, outcomes):
+def save_run_report(now, operation, outcomes, warnings=()):
     path=ROOT/'reports/meta_12_publish_run.json';path.parent.mkdir(exist_ok=True)
+    # Only unexpected failures fail the workflow. Known blocked destinations
+    # (expired/missing token, identity mismatch, missing reviewed queue) are
+    # SKIPPED_BLOCKED and stay visible here and in the step summary.
+    failed=sum(r['status'] in {'PREPARATION_FAILED','NEEDS_RECONCILIATION'} for r in outcomes)
+    skipped=sum(r['status']=='SKIPPED_BLOCKED' for r in outcomes)
     report={'checked_at_kst':now.isoformat(),'operation':operation,'destinations':outcomes,
-            'blocked_or_failed':sum(r['status'] in {'MISSING_CREDENTIALS','PREPARATION_FAILED','NEEDS_RECONCILIATION'} for r in outcomes)}
+            'failed':failed,'skipped_blocked':skipped,'blocked_or_failed':failed,
+            'warnings':list(warnings)}
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     summary=os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary,'a',encoding='utf-8') as output:
             output.write('\n## Account publication results\n\n')
-            output.writelines(f"- {r['slot_id']}: {r['status']}\n" for r in outcomes)
+            output.writelines(f"- {r['slot_id']}: {r['status']}"
+                              +(f" ({r['reason']})" if r.get('reason') else '')+'\n'
+                              for r in outcomes)
+            if warnings:
+                output.write('\n## Token / readiness warnings\n\n')
+                output.writelines(f'- {w}\n' for w in warnings)
     return report
 
 
@@ -358,18 +407,37 @@ def main():
     now=datetime.now(KST);today=now.date().isoformat();state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     due=[];assets=[];changed=False;outcomes=[]
     slots=selected_slots(plan(today),state,now,operation,os.environ.get('META_BOOTSTRAP_DESTINATIONS',''))
+    readiness,readiness_updated=readiness_map()
+    warnings=token_health_warnings(readiness,readiness_updated,now)
+    for warning in warnings:print('WARNING '+warning,flush=True)
+    gate_ok,gate_detail=ready_gate()
+    ready_destinations=sorted(f'{p}:{k}' for (p,k),r in readiness.items() if destination_ready(r))
+    print(f'READINESS ready={len(ready_destinations)}/{len(readiness)} '
+          f'destinations={",".join(ready_destinations) or "none"} detail={gate_detail}',flush=True)
+    # Only verified destinations are attempted. Set META_12_IGNORE_READINESS=true
+    # for a deliberate reactivation test after token renewal + re-verification.
+    enforce_readiness=os.environ.get('META_12_IGNORE_READINESS','false').lower()!='true'
+    eligible=0
     for slot in slots:
         if os.environ.get('META_PUBLISH_PLATFORM') and slot['platform'] != os.environ['META_PUBLISH_PLATFORM']:continue
         from meta_language_course import daily_already_attempted, receipts
         if daily_already_attempted(slot, receipts()):continue
         account=next(x for x in POLICY['accounts'] if x['key']==slot['account_key'])
+        row=readiness.get((slot['platform'],slot['account_key']))
+        if enforce_readiness and not destination_ready(row):
+            reason=(row or {}).get('current_readiness') or 'readiness_unknown'
+            print(f"SKIPPED_SLOT={slot['slot_id']} REASON=not_ready:{reason}",flush=True)
+            outcomes.append({'slot_id':slot['slot_id'],'status':'SKIPPED_BLOCKED',
+                             'reason':known_blocked_reason(reason) or 'not_ready','detail':reason})
+            continue
+        eligible+=1
         token,uid=creds.get((slot['platform'],slot['account_key']),('',''))
         if not token:
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON=missing_token",flush=True)
-            outcomes.append({'slot_id':slot['slot_id'],'status':'MISSING_CREDENTIALS'})
+            outcomes.append({'slot_id':slot['slot_id'],'status':'SKIPPED_BLOCKED','reason':'missing_token'})
             continue
         try:
-            token,uid=resolve_publication_identity(slot['platform'],account['key'],token,uid,slot['expected_handle'],sys_ig)
+            uid=authenticated_identity(slot['platform'],token,uid,slot['expected_handle'],sys_ig)
             previous=[r.get('caption','') for r in state.values() if r.get('account_key')==account['key']]
             source=source_for(slot);post=generate(account,slot['platform'],slot,source,previous)
             if not caption_matches_platform(post['caption'],slot['platform']):
@@ -385,13 +453,19 @@ def main():
                 assets.append(asset)
             row['tts']=post.get('tts');row['lesson_number']=post.get('lesson_number');row['caption']=post['caption'];row['card_text']=post.get('card_text',post['caption']);state[slot['slot_id']]=row;due.append((slot,token,uid,row));changed=True
         except Exception as e:
+            reason=known_blocked_reason(e)
             print(f"SKIPPED_SLOT={slot['slot_id']} REASON={str(e)[:100]}",flush=True)
-            outcomes.append({'slot_id':slot['slot_id'],'status':'PREPARATION_FAILED','error':str(e)[:100]})
+            if reason:
+                outcomes.append({'slot_id':slot['slot_id'],'status':'SKIPPED_BLOCKED',
+                                 'reason':reason,'error':str(e)[:100]})
+            else:
+                outcomes.append({'slot_id':slot['slot_id'],'status':'PREPARATION_FAILED','error':str(e)[:100]})
     if operation=='preview':
         output=ROOT/'reports/meta_12_publish_preview.json';output.parent.mkdir(exist_ok=True)
         output.write_text(json.dumps({'publication_attempted':False,'posts':[{'slot_id':s['slot_id'],**row} for s,_,_,row in due]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        print(f'RESULT=PREVIEW_READY destinations={len(due)} publication_attempted=false')
-        if len(due)!=len(slots):raise RuntimeError('Preview incomplete; no publication attempted')
+        print(f'RESULT=PREVIEW_READY destinations={len(due)} eligible={eligible} '
+              f'skipped_blocked={sum(r["status"]=="SKIPPED_BLOCKED" for r in outcomes)} publication_attempted=false')
+        if len(due)!=eligible:raise RuntimeError('Preview incomplete for eligible destinations; no publication attempted')
         return
     if changed:
         STATE.parent.mkdir(parents=True,exist_ok=True);STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');commit(assets+(['data/meta_language_lessons.json'] if (ROOT/'data/meta_language_lessons.json').exists() else [])+[str(STATE.relative_to(ROOT))],'meta: reserve verified 12-target slots and images')
@@ -421,9 +495,10 @@ def main():
     if changed:commit([str(STATE.relative_to(ROOT))],'meta: record 12-target publication receipts')
     outcomes.extend({'slot_id':slot['slot_id'],'status':state[slot['slot_id']]['status'],
                      'public_url':state[slot['slot_id']].get('public_url','')} for slot,_,_,_ in due)
-    report=save_run_report(now,operation,outcomes)
-    print(f"RESULT=DISPATCH_FINISHED reserved={len(due)} live_posts_attempted={len(due)}")
-    if report['blocked_or_failed']:
-        raise SystemExit('INCOMPLETE_PUBLICATION: see per-account results; other accounts were processed')
+    report=save_run_report(now,operation,outcomes,warnings)
+    print(f"RESULT=DISPATCH_FINISHED reserved={len(due)} live_posts_attempted={len(due)} "
+          f"skipped_blocked={report['skipped_blocked']} failed={report['failed']}")
+    if report['failed']:
+        raise SystemExit('INCOMPLETE_PUBLICATION: unexpected failures in per-account results; other accounts were processed')
 if __name__=='__main__':main()
 
