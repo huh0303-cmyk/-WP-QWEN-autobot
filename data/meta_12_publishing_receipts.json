@@ -1125,7 +1125,7 @@
     "published_at_kst": "2026-12-18T10:51:49.654779+09:00"
   },
   "2026-12-18:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese.sos1",
@@ -1149,6 +1149,9 @@
     },
     "lesson_number": 9,
     "caption": "📚 오늘의 중국어 초급 · 9강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 这是什么意思？ · zhè shì shénme yìsi\n쩌 스 션머 이쓰 | 이것은 무슨 뜻인가요\nWhat does this mean?\n\n② 这个词是什么意思？ · zhège cí shì shénme yìsi\n쩌거 츠 스 션머 이쓰 | 이 단어는 무슨 뜻인가요\nWhat does this word mean?\n\n③ 请用英语解释一下。 · qǐng yòng Yīngyǔ jiěshì yíxià\n칭 융 잉위 지에스 이샤 | 영어로 설명해 주세요\nPlease explain it in English."
+    "card_text": "① 这是什么意思？ · zhè shì shénme yìsi\n쩌 스 션머 이쓰 | 이것은 무슨 뜻인가요\nWhat does this mean?\n\n② 这个词是什么意思？ · zhège cí shì shénme yìsi\n쩌거 츠 스 션머 이쓰 | 이 단어는 무슨 뜻인가요\nWhat does this word mean?\n\n③ 请用英语解释一下。 · qǐng yòng Yīngyǔ jiěshì yíxià\n칭 융 잉위 지에스 이샤 | 영어로 설명해 주세요\nPlease explain it in English.",
+    "id": "18157734043538604",
+    "public_url": "https://www.instagram.com/p/DhFIyJ4kUiw/",
+    "published_at_kst": "2026-12-18T15:43:46.547063+09:00"
   }
 }
