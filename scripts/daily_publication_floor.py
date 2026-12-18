@@ -247,7 +247,9 @@ class GitHub:
 
 def worker(site, attempt, claim_id, state):
     if site['platform'] == 'newsroom':
-        return 'newsrooms-daily-publisher.yml', {'newsroom': 'koreanews365' if site['url'].rstrip('/')=='https://koreanews365.com' else 'theseouljournal'}
+        if site['url'].rstrip('/').lower() == 'https://koreanews365.com':
+            return 'newsrooms-daily-publisher.yml', {'floor_one': True}
+        return None, {}
     if site['platform'] == 'wordpress':
         return 'daily-network-publish.yml', {'target_site_url': site['url'], 'room_id': claim_id,
                                             'publication_approved': 'true', 'force_keyword': ''}
@@ -322,6 +324,8 @@ def reconcile(site, public, api, now, allow_dispatch, max_attempts=2):
         return {**row, 'status': 'CREDENTIAL_REQUIRED'}, False
     claim = 'daily-'+day+'-'+sid+'-'+uuid.uuid4().hex[:8]
     workflow, inputs = worker(site, attempts+1, claim, state)
+    if not workflow:
+        return {**row, 'status': 'WORKFLOW_UNAVAILABLE'}, False
     state = {'day': day, 'status': 'CLAIMED', 'attempts': attempts+1, 'claim': claim,
              'claimed_at': now.isoformat(), 'run_id': None, 'child_run_id': None,
              'child_job_id': state.get('child_job_id'), 'workflow': workflow}
