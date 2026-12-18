@@ -1123,5 +1123,32 @@
     "id": "17973376203200070",
     "public_url": "https://www.instagram.com/p/DhEnXtqjm8F/",
     "published_at_kst": "2026-12-18T10:51:49.654779+09:00"
+  },
+  "2026-12-18:instagram:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese.sos1",
+    "at_kst": "2026-12-18T15:43:34.434038+09:00",
+    "content_sha256": "2243a3a333c467cb4ec3db3bdb4581a5309b8ddab7e8bfa45b3c6e444a36c149",
+    "content_model": "reviewed-lesson-009-2026-12-18",
+    "operation": "due",
+    "account_id": "17841411010918367",
+    "image_path": "demo_assets/meta_12/2026-12-18_instagram_chinese_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-18_instagram_chinese_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "这是什么意思？",
+        "这个词是什么意思？",
+        "请用英语解释一下。"
+      ]
+    },
+    "lesson_number": 9,
+    "caption": "📚 오늘의 중국어 초급 · 9강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 这是什么意思？ · zhè shì shénme yìsi\n쩌 스 션머 이쓰 | 이것은 무슨 뜻인가요\nWhat does this mean?\n\n② 这个词是什么意思？ · zhège cí shì shénme yìsi\n쩌거 츠 스 션머 이쓰 | 이 단어는 무슨 뜻인가요\nWhat does this word mean?\n\n③ 请用英语解释一下。 · qǐng yòng Yīngyǔ jiěshì yíxià\n칭 융 잉위 지에스 이샤 | 영어로 설명해 주세요\nPlease explain it in English."
   }
 }
