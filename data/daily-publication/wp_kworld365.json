@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-19-wp_kworld365-228fa224", "claimed_at": "2026-12-19T07:14:46.653505+09:00", "run_id": 50399653742, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://kworld365.com/labels-outline-new-studio-album-timelines-for-k-pop-group/", "published_at": "2026-12-18T22:45:09Z"}
