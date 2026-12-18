@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-18-blogger_kinvest365-460555fc", "claimed_at": "2026-12-18T18:13:39.239573+09:00", "run_id": 50264124380, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2026/12/kospi-200-futures-understanding-key.html", "published_at": "2026-12-18T01:14:45.583-08:00"}
