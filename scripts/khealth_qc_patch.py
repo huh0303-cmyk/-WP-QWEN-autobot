@@ -193,6 +193,9 @@ def main() -> int:
         leftovers = [w for w in must_absent if w in content or w in title or w in excerpt]
         meta_text = json.dumps({**(post.get("meta") or {}), **meta_body}, ensure_ascii=False)
         row["meta_leftovers"] = [w for w in must_absent if w in meta_text]
+        row["meta_hits"] = [(k, type(v).__name__, json.dumps(v, ensure_ascii=False)[:160])
+                            for k, v in (post.get("meta") or {}).items()
+                            if any(w in json.dumps(v, ensure_ascii=False) for w in must_absent)]
         row["leftovers"] = leftovers
         if missing or leftovers:
             row["error"] = "pair not found or leftovers; not written"
