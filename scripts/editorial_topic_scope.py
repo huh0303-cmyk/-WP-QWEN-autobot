@@ -66,7 +66,11 @@ DOMAIN_TOPIC_RULES = {
         'default_query': 'elegant wedding ceremony bouquet rings flowers celebration',
     },
     'k-health365.com': {
-        'required': r'health|medical|clinic|doctor|hospital|diet|nutrition|wellness|supplement|checkup|senior|red\s*ginseng|vitamin|건강|의료|병원|의사|식단|영양|건강검진|홍삼|비타민|영양제|시니어',
+        # 2026-12-18: disease/prevention/vaccine/care words added. Before this, half of
+        # data/keywords/keywords_khealth.txt (질환·백신·치매·노쇠 …) was judged off-topic, so
+        # every rejected trend fell back to the first pool line and the same gut-health
+        # topic was written again and again.
+        'required': r'health|medical|clinic|doctor|hospital|diet|nutrition|wellness|supplement|checkup|senior|red\s*ginseng|vitamin|disease|vaccine|infection|symptom|prevention|probiotic|omega|건강|의료|병원|의사|진료|치료|식단|영양|건강검진|홍삼|비타민|영양제|시니어|질환|질병|예방|증상|감염|바이러스|식중독|백신|예방접종|면역|혈압|혈당|당뇨|콜레스테롤|치매|노쇠|돌봄|수면|정신|심리|유산균|프로바이오틱스|오메가|콜라겐|루테인|아르기닌|비오틴|폐렴|천식|아토피|콩팥|보건|웰니스|노화',
         'banned': r'증안펀드|비트코인|가상자산|주식단타|부동산청약',
         'default_query': 'healthy lifestyle organic nutrition tea wellness clinic',
     },

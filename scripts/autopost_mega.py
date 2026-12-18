@@ -2846,10 +2846,12 @@ def _keyword_recently_covered(keyword, site_url):
     titles = _wp_title_cache.get(site_url)
     if not titles:
         return False
-    kw = keyword.strip().lower()
+    # 2026-12-18: pool lines are "keyword<TAB>category"; compare the keyword only and
+    # ignore spaces/punctuation ("장 건강, 영양제" must match "장 건강 영양제").
+    kw = re.sub(r"[\W_]+", "", keyword.split("\t", 1)[0].strip().lower())
     if not kw:
         return False
-    return any(kw in t for t in titles)
+    return any(kw in re.sub(r"[\W_]+", "", t) for t in titles)
 
 def load_keyword(filename, site_url, fallback):
     """
@@ -4135,6 +4137,8 @@ def main():
                 source_pool = Path(site["keywords_file"])
                 candidates = source_pool.read_text(encoding="utf-8-sig").splitlines() if source_pool.exists() else []
                 candidates = [c for c in candidates if not _keyword_recently_covered(c, url)]
+                # 2026-12-18: do not always fall back to the first pool line.
+                random.shuffle(candidates)
                 kw = choose_scoped_keyword(url, kw, candidates)
             try:
                 if process_one(site,kw): ok+=1
