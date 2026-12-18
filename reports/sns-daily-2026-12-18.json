@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 1,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 3583808,
@@ -202,16 +202,15 @@
   "tts_evidence": "reports/pinokio-tts-2026-12-18.json",
   "bounded_followup": {
     "automation_id": "b965d339-0c5a-4ea0-ad04-c422307e2a70",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-18T10:45:00+09:00",
       "2026-12-18T15:45:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-18:instagram:chinese_sos1:1"
-    ],
+    "remaining_targets": [],
     "verification": "Supported create ACTIVE and exact local TOML id/kind/status/rule/target thread readback verified; delete after terminal/final/date cutoff",
-    "first_check": "Korean9 publicly verified; Chinese9 future15:29; keep final15:45 checkACTIVE"
+    "first_check": "Korean9 publicly verified; Chinese9 future15:29; keep final15:45 checkACTIVE",
+    "final_check": "Both exact current lesson9 target posts public; temporary automation deleted by supported API/deleteStatusdeleted; daily sns-12 retained"
   },
   "daily_automation_update": "sns-12 retained08:05KST ACTIVE/same thread/notifications; prompt appended cache-volume read-only prerequisite, generic rejected-quality exclusion and exact Metricool mapping/progress guard; supported update/readback verified",
   "published": [
@@ -224,11 +223,19 @@
       "id": "17973376203200070",
       "public_url": "https://www.instagram.com/p/DhEnXtqjm8F/",
       "published_at_kst": "2026-12-18T10:51:49.654779+09:00"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese.sos1",
+      "account_id": "17841411010918367",
+      "lesson_number": 9,
+      "id": "18157734043538604",
+      "public_url": "https://www.instagram.com/p/DhFIyJ4kUiw/",
+      "published_at_kst": "2026-12-18T15:43:46.547063+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-18:instagram:chinese_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 50204485662,
@@ -238,6 +245,15 @@
       "skipped_blocked_due_destinations": 2,
       "unexpected_failures": 0,
       "meaning": "Only Korean9 public; JournalIG/Threads knownblocked skipped, not recovered; Chinese9 not yet due"
+    },
+    {
+      "run_id": 50242191668,
+      "operation": "due",
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 7,
+      "unexpected_failures": 0,
+      "meaning": "Chinese9 public; earlier Korean9 unchanged; knownblocked skips remain held, not whole-scope recovery"
     }
   ]
 }
