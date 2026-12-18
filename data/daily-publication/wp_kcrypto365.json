@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-18-wp_kcrypto365-152239c1", "claimed_at": "2026-12-18T19:18:37.951445+09:00", "run_id": 50274696833, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/new-custody-mandates-target-crypto-theft-in-korea/", "published_at": "2026-12-18T10:22:14Z"}
