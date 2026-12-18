@@ -172,6 +172,10 @@
    "captions_ko": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
    "captions_en": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff",
    "captions_vi": "failed: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/captions?part=snippet&alt=json&uploadType=multipart returned \"Request had insuff"
+  },
+  {
+   "uploaded_at_kst": "2099-01-01T00:00:00+09:00",
+   "note": "PAUSED 2026-12-18 by owner request: gate skips scheduled builds; remove this receipt to re-enable"
   }
  ]
 }

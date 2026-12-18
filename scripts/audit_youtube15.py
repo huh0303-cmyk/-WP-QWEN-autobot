@@ -1,4 +1,12 @@
-﻿"""Prevent silent regression of the five playlists and ten language Shorts."""
+# PAUSED 2026-12-18 by owner request: repeated workflow failures.
+# Scheduled runs exit successfully without doing work; manual runs still work.
+# Re-enable by removing this block (or commenting the workflow schedule once
+# the GitHub App has `workflows` permission).
+import os as _os, sys as _sys
+if _os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    print("PAUSED: scheduled run skipped by owner request (2026-12-18)")
+    _sys.exit(0)
+"""Prevent silent regression of the five playlists and ten language Shorts."""
 from pathlib import Path
 import json
 
