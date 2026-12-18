@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-18-wp_kworld365-ca94c764", "claimed_at": "2026-12-18T10:04:38.210954+09:00", "run_id": 50198035112, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-18", "status": "PUBLISHED", "public_url": "https://kworld365.com/verified-schedules-for-2026-k-pop-albums/", "published_at": "2026-12-18T01:08:00Z"}
