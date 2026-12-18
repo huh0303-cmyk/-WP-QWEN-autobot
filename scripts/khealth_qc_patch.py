@@ -157,6 +157,20 @@ def main() -> int:
                 excerpt = excerpt.replace(hit_ex, new)
         if patch.get("excerpt"):
             excerpt = patch["excerpt"]
+        meta_body = {}
+        if patch.get("fix_meta"):
+            for key, val in (post.get("meta") or {}).items():
+                if not isinstance(val, str):
+                    continue
+                nv = val
+                for variants, rep in patch.get("replace_any", []):
+                    for v in variants:
+                        nv = nv.replace(v, rep)
+                for o, rep in patch.get("replace", []):
+                    nv = nv.replace(o, rep)
+                if nv != val:
+                    meta_body[key] = nv
+            row["meta_keys_fixed"] = sorted(meta_body)
         old_tags = list(post.get("tags") or [])
         drop = {int(t) for t in patch.get("tags_remove", [])}
         new_tags = [t for t in old_tags if t not in drop]
@@ -177,7 +191,7 @@ def main() -> int:
         row["new_title"] = title
         must_absent = patch.get("must_absent", [])
         leftovers = [w for w in must_absent if w in content or w in title or w in excerpt]
-        meta_text = json.dumps(post.get("meta") or {}, ensure_ascii=False)
+        meta_text = json.dumps({**(post.get("meta") or {}), **meta_body}, ensure_ascii=False)
         row["meta_leftovers"] = [w for w in must_absent if w in meta_text]
         row["leftovers"] = leftovers
         if missing or leftovers:
@@ -194,6 +208,8 @@ def main() -> int:
             body["content"] = content
         if new_tags != old_tags:
             body["tags"] = new_tags
+        if meta_body:
+            body["meta"] = meta_body
         if excerpt != ((post.get("excerpt") or {}).get("raw", "") or ""):
             body["excerpt"] = excerpt
         if patch.get("slug"):
