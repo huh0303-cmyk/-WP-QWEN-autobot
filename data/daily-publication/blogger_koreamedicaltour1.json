@@ -1,1 +1,1 @@
-{"day": "2026-12-18", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-18-blogger_koreamedicaltour1-25d6f38d", "claimed_at": "2026-12-18T19:10:33.152560+09:00", "run_id": 50273350598, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://koreamedicaltour1.blogspot.com/2026/12/hospital-tiers-and-clinic-networks.html", "published_at": "2026-12-18T15:33:07.921-08:00"}
