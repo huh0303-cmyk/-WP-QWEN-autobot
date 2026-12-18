@@ -225,9 +225,10 @@ def generate_image_url(subject: str, theme: str = "", *, mode: str = "auto") -> 
     # User-approved policy: randomize the two free sources first, then use
     # SDXL Turbo and FLUX Schnell only as paid fallbacks, in that order.
     free_pair = random.sample(("pexels", "pixabay"), 2)
-    providers = free_pair + [PRIMARY_MODEL, SECONDARY_MODEL]
+    paid_disabled = os.getenv('PAID_IMAGE_GENERATION_ENABLED', '').strip().lower() in {'0', 'false', 'no', 'off'}
+    providers = free_pair if paid_disabled else free_pair + [PRIMARY_MODEL, SECONDARY_MODEL]
     print("image_engine_attempt_order=" + ",".join(providers))
-    token = _token()
+    token = "" if paid_disabled else _token()
     prompt = build_editorial_prompt(subject, theme)
     cache_key = hashlib.sha256(("auto:" + prompt).encode("utf-8")).hexdigest()
     for position, provider in enumerate(providers, 1):
@@ -267,7 +268,7 @@ def generate_image_url(subject: str, theme: str = "", *, mode: str = "auto") -> 
             if status in (401, 403) and provider not in ("pexels", "pixabay"):
                 _replicate_auth_failed = True  # token is invalid; do not hit the paid API again this run
             print(f"image_engine_failed={provider};error={type(exc).__name__};http_status={status or 'n/a'}")
-    print("image_engine_used=none;all_four_failed")
+    print("image_engine_used=none;all_allowed_stages_failed")
     return None
 
 
