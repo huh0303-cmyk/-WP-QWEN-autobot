@@ -12,6 +12,10 @@ on:
         description: "Optional comma separated post ids"
         required: false
         default: ""
+      config:
+        description: "Optional patch file name under config/"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -34,7 +38,7 @@ jobs:
         env:
           WP_USER: huh0303@gmail.com
           KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
-        run: python -u scripts/khealth_qc_patch.py --mode "${{ inputs.mode }}" --only "${{ inputs.only }}"
+        run: python -u scripts/khealth_qc_patch.py --mode "${{ inputs.mode }}" --only "${{ inputs.only }}" --config "${{ inputs.config }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

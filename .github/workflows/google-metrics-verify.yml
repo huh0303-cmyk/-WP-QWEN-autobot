@@ -2,6 +2,11 @@ name: "Google Metrics OAuth — GSC + AdSense read-only verify"
 
 on:
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "Also run the read-only index probe (Search Analytics pages + k-health URL Inspection)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -9,7 +14,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     environment: google-metrics
     steps:
       - uses: actions/checkout@v4
@@ -24,3 +29,16 @@ jobs:
           GOOGLE_METRICS_CLIENT_SECRET: ${{ secrets.GOOGLE_METRICS_CLIENT_SECRET }}
           GOOGLE_METRICS_REFRESH_TOKEN: ${{ secrets.GOOGLE_METRICS_REFRESH_TOKEN }}
         run: python scripts/verify_gsc_adsense_oauth.py
+      - name: Read-only index probe
+        if: ${{ inputs.probe }}
+        env:
+          GOOGLE_METRICS_CLIENT_ID: ${{ secrets.GOOGLE_METRICS_CLIENT_ID }}
+          GOOGLE_METRICS_CLIENT_SECRET: ${{ secrets.GOOGLE_METRICS_CLIENT_SECRET }}
+          GOOGLE_METRICS_REFRESH_TOKEN: ${{ secrets.GOOGLE_METRICS_REFRESH_TOKEN }}
+        run: python -u scripts/gsc_index_probe.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.probe }}
+        with:
+          name: gsc-index-probe-${{ github.run_id }}
+          path: artifacts/gsc-index-probe/
+          retention-days: 30
