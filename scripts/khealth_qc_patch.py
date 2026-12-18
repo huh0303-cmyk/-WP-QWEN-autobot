@@ -103,9 +103,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["dry", "apply"], default="dry")
     ap.add_argument("--only", default="", help="comma separated post ids")
+    ap.add_argument("--config", default="", help="patch file under config/ (default khealth_qc_patches.json)")
     args = ap.parse_args()
 
-    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    cfg_path = (ROOT / "config" / Path(args.config).name) if args.config.strip() else CONFIG
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     site = cfg["site"].rstrip("/")
     password = os.environ.get(cfg["secret"], "").strip()
     user = os.environ.get("WP_USER") or "huh0303@gmail.com"
@@ -129,7 +131,7 @@ def main() -> int:
         (OUT / f"backup-{pid}.json").write_text(json.dumps({
             "id": pid, "status": post.get("status"), "slug": post.get("slug"),
             "title": post["title"]["raw"], "content": post["content"]["raw"],
-            "excerpt": (post.get("excerpt") or {}).get("raw", ""), "meta": post.get("meta"),
+            "excerpt": (post.get("excerpt") or {}).get("raw", ""), "tags": post.get("tags"), "meta": post.get("meta"),
         }, ensure_ascii=False, indent=1), encoding="utf-8")
         row = {"id": pid, "status": post.get("status"), "old_title": post["title"]["raw"], "pairs": []}
         if post.get("status") != "publish":
@@ -143,6 +145,22 @@ def main() -> int:
         for old, new in patch.get("excerpt_replace", []):
             excerpt = excerpt.replace(old, new)
         missing = False
+        for variants, new in patch.get("replace_any", []):
+            hit = next((v for v in variants if v in content), None)
+            hit_ex = next((v for v in variants if v in excerpt), None)
+            row["pairs"].append({"any": variants[0][:60], "content": bool(hit), "excerpt": bool(hit_ex)})
+            if not hit and not hit_ex:
+                missing = True
+            if hit:
+                content = content.replace(hit, new)
+            if hit_ex:
+                excerpt = excerpt.replace(hit_ex, new)
+        if patch.get("excerpt"):
+            excerpt = patch["excerpt"]
+        old_tags = list(post.get("tags") or [])
+        drop = {int(t) for t in patch.get("tags_remove", [])}
+        new_tags = [t for t in old_tags if t not in drop]
+        row["tags_removed"] = [t for t in old_tags if t in drop]
         for old, new in patch.get("replace", []):
             n = content.count(old)
             row["pairs"].append({"old": old[:60], "count": n})
@@ -169,11 +187,20 @@ def main() -> int:
         if args.mode == "dry":
             row["result"] = "dry-ok"; report.append(row)
             continue
-        body = {"title": title, "content": content}
+        body = {}
+        if title != post["title"]["raw"]:
+            body["title"] = title
+        if content != post["content"]["raw"]:
+            body["content"] = content
+        if new_tags != old_tags:
+            body["tags"] = new_tags
         if excerpt != ((post.get("excerpt") or {}).get("raw", "") or ""):
             body["excerpt"] = excerpt
         if patch.get("slug"):
             body["slug"] = patch["slug"]
+        if not body:
+            row["result"] = "nothing-to-change"; report.append(row)
+            continue
         w = _post(s, f"{site}/wp-json/wp/v2/posts/{pid}", body)
         if w.status_code not in (200, 201):
             row["error"] = f"write {w.status_code} {w.text[:200]}"; report.append(row); failed += 1
@@ -181,7 +208,10 @@ def main() -> int:
         time.sleep(2)
         back = _get(s, f"{site}/wp-json/wp/v2/posts/{pid}", params={"context": "edit"}).json()
         ok = (back.get("status") == "publish" and back["title"]["raw"] == title
-              and not any(w in back["content"]["raw"] or w in back["title"]["raw"] for w in must_absent))
+              and sorted(back.get("tags") or []) == sorted(new_tags)
+              and ((back.get("excerpt") or {}).get("raw", "") or "") == excerpt
+              and not any(w in back["content"]["raw"] or w in back["title"]["raw"]
+                          or w in ((back.get("excerpt") or {}).get("raw", "") or "") for w in must_absent))
         row["link"] = back.get("link")
         live = _get(requests, back.get("link") or "")
         row["live_http"] = live.status_code
