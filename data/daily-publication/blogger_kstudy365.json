@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-blogger_kstudy365-742e2888", "claimed_at": "2026-12-19T06:45:38.309538+09:00", "run_id": 50394899717, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://kstudy365.blogspot.com/2026/12/international-student-admission.html", "published_at": "2026-12-19T06:46:39.683+09:00"}
