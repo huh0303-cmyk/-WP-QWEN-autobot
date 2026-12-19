@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-20-wp_studyinkorea-c984e8de", "claimed_at": "2026-12-20T07:13:34.374813+09:00", "run_id": 50546455380, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/student-stress-management-programs-korea-ease-academic-pressure/", "published_at": "2026-12-19T22:17:03Z"}
