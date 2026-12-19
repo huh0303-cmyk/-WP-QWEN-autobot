@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-wp_kcrypto365-e4567d19", "claimed_at": "2026-12-19T22:33:45.736148+09:00", "run_id": 50493662980, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/korean-regulators-bolster-crypto-theft-defenses/", "published_at": "2026-12-19T13:37:42Z"}
