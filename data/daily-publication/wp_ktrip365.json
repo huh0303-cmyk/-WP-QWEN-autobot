@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-wp_ktrip365-61487eb8", "claimed_at": "2026-12-19T23:50:06.762699+09:00", "run_id": 50501129389, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://k-trip365.com/maximizing-efficiency-on-seoul-palace-hopping-public-transit-without-common-transfer-mistakes/", "published_at": "2026-12-19T22:41:47Z"}
