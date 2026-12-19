@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-blogger_jobkorea365-cc88a5fb", "claimed_at": "2026-12-19T17:30:03.086718+09:00", "run_id": 50465509683, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://jobkorea365.blogspot.com/2026/12/securing-your-korean-employment.html", "published_at": "2026-12-19T17:30:53.108+09:00"}
