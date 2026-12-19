@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-20-wp_kskin365-556d6df3", "claimed_at": "2026-12-20T06:52:43.337062+09:00", "run_id": 50544366979, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://kskin365.com/hydration-focused-k-beauty-routine-locks-in-skin-moisture/", "published_at": "2026-12-19T21:56:16Z"}
