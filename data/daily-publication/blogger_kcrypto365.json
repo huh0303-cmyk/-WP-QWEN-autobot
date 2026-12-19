@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-blogger_kcrypto365-813d692e", "claimed_at": "2026-12-19T16:52:54.078656+09:00", "run_id": 50462126369, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://koreacrypto365.blogspot.com/2026/12/virtual-asset-trading-rules-exchange.html", "published_at": "2026-12-19T16:53:54.379+09:00"}
