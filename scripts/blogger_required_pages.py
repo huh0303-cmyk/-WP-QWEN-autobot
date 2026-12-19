@@ -61,4 +61,159 @@ def main():
         print(host,"existing",existing,"created",created,"ads_txt",ads_ok)
     os.makedirs("artifacts",exist_ok=True)
     json.dump(report,open("artifacts/blogger-required-pages-report.json","w"),ensure_ascii=False,indent=1)
-if __name__=="__main__": main()
+CORE={
+"k-trip365.blogspot.com":["Korea Travel","Seoul","Busan","Jeju","Itinerary","Transportation","Travel Tips","Korea Food","Festivals","Accommodation","Hiking","Cultural Heritage"],
+"kfinance365.blogspot.com":["Personal Finance","Korea Finance","Pension","Retirement","Debt Management","Banking","Savings","Mortgage","Tax","Investment","Housing","Korea Economy"],
+"medical.k-health365.com":["Medical Tourism","Korea Healthcare","Patient Safety","Healthcare Planning","Medical Visa","Patient Guide","Travel Logistics","Hospital Accreditation","International Patients","Korea Travel"],
+"k-visa365.blogspot.com":["Visa Guide","Korea Immigration","Work Visa","K-ETA","Residency","Student Visa","Family Visa","Business Visa","Legal Procedures","Expat Life","Travel Guide"],
+"koreanews365daily.blogspot.com":["한국뉴스","정부정책","공공데이터","경제통계","행정서비스","법령정보","지방자치","복지정보","미디어비평","생활정보","정책검증","시사해설"],
+"jobinkorea365.blogspot.com":["Jobs in Korea","Career Advice","Expat Life","Work Visa","Workplace Culture","Workplace Rights","Job Search","Teaching in Korea","Tech Jobs","Internships","Employment Law"],
+"koreawedding365.blogspot.com":["International Marriage","Korean Wedding","Wedding Planning","Marriage Visa","Korean Culture","International Couples","International Dating","Family Life","Legal Procedures","TOPIK"],
+"theseouljournal.blogspot.com":["Korea News","Politics","Public Policy","Korea Immigration","Expat Life","Data Analysis","Media Analysis","Legal Guide","World News","Research","Living in Korea"],
+"ktech365.blogspot.com":["Technology","Semiconductors","Manufacturing","IoT","Infrastructure","AI and Software","Data Center","Networking","Smart Manufacturing","Cybersecurity","Engineering"],
+"ki-korea.blogspot.com":["Foreign Investment","FDI Policy","Market Entry","Regulatory Compliance","Tax Incentives","Korea Economy","Business Setup","Capital Markets","Compliance","Investment Policy"],
+"ksa-korea.blogspot.com":["한국유학","유학준비","유학비자","대학입학","D2비자","장학금","등록금","입학서류","유학생활","Study in Korea"],
+"studyinkorea365.blogspot.com":["Study in Korea","Student Life","Student Budget","Housing","Part-Time Work","Visa","Banking","Health","Living in Korea","International Students"],
+"krealestate365.blogspot.com":["Korea Real Estate","Jeonse","Property Investment","Housing Market","Housing Policy","Property Law","Seoul Real Estate","Expat Living","Rental Guide","Property Tax"],
+"skin.k-health365.com":["K-Beauty","Skincare Science","Skin Barrier","Skincare Ingredients","Dermatology","Barrier Repair","Fermentation","Sensitive Skin","Cosmetic Chemistry","K-Beauty Safety"],
+"kworld365.blogspot.com":["K-pop","Music Industry","Trainee Life","Auditions","Fan Guides","Entertainment Industry","Music Production","Copyright","Concerts","Fandom","Culture"],
+"seoulintlschoolguide.blogspot.com":["TOPIK","Study in Korea","Korean Language","Korean Education","International Schools","Online Korean Classes","University Admission","International Students","Expat Education"],
+}
+# host-specific keyword -> core (checked in order)
+KEYS={
+"k-trip365.blogspot.com":[("seoul","Seoul"),("busan","Busan"),("jeju","Jeju"),("food","Korea Food"),("festival","Festivals"),("accommodation","Accommodation"),("hotel","Accommodation"),("rental","Accommodation"),("stay","Accommodation"),("apartment","Accommodation"),("hiking","Hiking"),("seoraksan","Hiking"),("naejangsan","Hiking"),("nature","Hiking"),("heritage","Cultural Heritage"),("hanok","Cultural Heritage"),("cultural","Cultural Heritage"),("history","Cultural Heritage"),("subway","Transportation"),("transit","Transportation"),("transport","Transportation"),("ktx","Transportation"),("rail","Transportation"),("airport","Transportation"),("itinerary","Itinerary"),("itineraries","Itinerary"),("trip","Itinerary"),("day trip","Itinerary"),("fall","Itinerary"),("autumn","Itinerary"),("coastal","Itinerary"),("walking","Itinerary"),("tips","Travel Tips"),("planning","Travel Tips"),("budget","Travel Tips"),("practical","Travel Tips"),("first time","Travel Tips"),("guide","Korea Travel"),("travel","Korea Travel"),("korea","Korea Travel")],
+}
+GENERIC=[("visa","Visa"),("pension","Pension"),("retirement","Retirement"),("debt","Debt Management"),("bank","Banking"),("saving","Savings"),("mortgage","Mortgage"),("tax","Tax"),("invest","Investment"),("housing","Housing"),("economy","Korea Economy"),("finance","Personal Finance"),("financial","Personal Finance")]
+def map_label(host,label):
+    core=CORE[host]; low=label.lower()
+    for c in core:
+        if low==c.lower(): return c
+    for kw,c in KEYS.get(host,[]):
+        if kw in low and c in core: return c
+    # token overlap
+    lt=set(low.replace('-',' ').split())
+    best=None;score=0
+    for c in core:
+        ct=set(c.lower().replace('-',' ').split())
+        s=len(lt&ct)
+        if s>score: score=s;best=c
+    if score>=1: return best
+    return label  # ambiguous keep
+_orig=map_label
+def map_label(host,label):
+    r=_orig(host,label)
+    if r!=label: return r
+    core=CORE[host]; low=label.lower().replace(' ','')
+    for c in core:
+        for tok in c.lower().replace('-',' ').split():
+            if len(tok)>=4 and tok in low: return c
+        if c.replace(' ','') in label.replace(' ',''): return c
+    # korean core substring parts
+    for c in core:
+        if len(c)>=3 and c[:2] in label: return c
+    return label
+BROAD=[
+ (["gyeongju","andong","daegu","gangneung","gapyeong","jindo","sokcho","suwon","jeonju"],"Korea Travel"),
+ (["financial planning","asset","emergency","fixed rates","variable rates","jeonse"],"Personal Finance"),
+ (["legal"],"Legal Procedures"),
+ (["official support","recovery"],"Patient Guide"),
+ (["consular","procedural","change of status"],"Legal Procedures"),
+ (["corporate investment"],"Business Visa"),
+ (["employment"],"Work Visa"),
+ (["developer","foreign talent","professional","resume"],"Career Advice"),
+ (["labor"],"Employment Law"),
+ (["cultural","ceremony","sanggyeonrye"],"Korean Culture"),
+ (["paperwork"],"Legal Procedures"),
+ (["administration","administrative","diplomacy","journalism","pension"],"Public Policy"),
+ (["hardware","connectivity","5g","batteries","ev","foldable","memory","display","mobile","samsung"],"Technology"),
+ (["digital","foundation models","quantum","software","data"],"AI and Software"),
+ (["edge","network"],"Networking"),
+ (["supply","sustainability","thermal","energy"],"Manufacturing"),
+ (["privacy","security","regulation","risk","governance","standards"],"Compliance"),
+ (["economic"],"Korea Economy"),
+ (["비자","visa"],"유학비자"),
+ (["education","university","higher"],"대학입학"),
+ (["생활","아포스티유"],"유학생활"),
+ (["financial planning","university support"],"Student Budget"),
+ (["due diligence","apartment","foreign","foreigner","redevelopment","finance"],"Korea Real Estate"),
+ (["ingredient","antioxidant","centella","azelaic","botanical","ceramide","peptide","hydration","allergen","exfoliation","hyperpigmentation","mfds","cosmetic","product","regulatory","consumer","packing"],"Skincare Ingredients"),
+ (["tourism","travel","shipping"],"Culture"),
+ (["career","education","idol","training","global","platform","mental","streaming","ticketing","tour","concert","album","merch","fan"],"Entertainment Industry"),
+ (["curriculum","school life"],"International Schools"),
+ (["news","media","journalism","current affairs","governance","public policy","civic","south korea","데이터","저널리즘","정책","공공","정부","행정","경제","통계","복지","생활","법령","지방","시사","한국"],"한국뉴스"),
+]
+_prev=map_label
+def map_label(host,label):
+    r=_prev(host,label)
+    if r!=label: return r
+    low=label.lower()
+    for kws,c in BROAD:
+        if c in CORE[host] and any(k in low for k in kws): return c
+    return label
+_prev2=map_label
+def map_label(host,label):
+    r=_prev2(host,label)
+    if r!=label: return r
+    if host=="koreanews365daily.blogspot.com":
+        if any(k in label for k in ["연금","근로","노후","복지","세금","융자","중소기업","양극화"]): return "복지정보"
+        if any(k in label for k in ["물가","지표"]): return "경제통계"
+        if any(k in label for k in ["법률","의안","국회","정치","외교","미중","균형"]): return "정부정책"
+        if any(k in label for k in ["뉴스비평"]): return "미디어비평"
+        if any(k in label for k in ["사회","주민","정보활용"]): return "생활정보"
+    if label in ("Legal",): return CORE[host][0]
+    if "Travel" in label and "K-Beauty" in CORE[host]: return "K-Beauty"
+    if "Stage" in label: return "Concerts"
+    if "K" in label and "Pop" in label and "K-pop" in CORE[host]: return "K-pop"
+    return label
+
+def label_main(target):
+    r=requests.get(f"{API}/users/self/blogs",headers=H,timeout=30); r.raise_for_status()
+    blogs=r.json().get("items",[])
+    print(f"label mode blogs={len(blogs)} mode={MODE} target={target or 'ALL16'}")
+    report=[]; backup=[]
+    for b in blogs:
+        host=urllib.parse.urlparse(b.get("url","")).netloc
+        if host not in CORE: continue
+        if target and host!=target: continue
+        posts=[]; token_page=None
+        while True:
+            params={"maxResults":50,"status":"live","fetchBodies":"false"}
+            if token_page: params["pageToken"]=token_page
+            pr=requests.get(f"{API}/blogs/{b['id']}/posts",headers=H,params=params,timeout=30)
+            if not pr.ok:
+                print(host,"posts error",pr.status_code,pr.text[:200]); break
+            j=pr.json(); posts+=j.get("items",[]); token_page=j.get("nextPageToken")
+            if not token_page: break
+        changed=0; failed=0; before=set(); after=set(); kept=set()
+        for p in posts:
+            old=p.get("labels",[]) or []
+            before.update(old)
+            new=[]
+            for l in old:
+                m=map_label(host,l)
+                if m==l and l not in CORE[host]: kept.add(l)
+                if m not in new: new.append(m)
+            after.update(new)
+            if new!=old:
+                backup.append({"host":host,"blog_id":b["id"],"post_id":p["id"],"title":p.get("title",""),"old_labels":old,"new_labels":new})
+                if MODE=="apply":
+                    ur=requests.patch(f"{API}/blogs/{b['id']}/posts/{p['id']}",headers=H,json={"labels":new},timeout=30)
+                    if ur.ok: changed+=1
+                    else: failed+=1; print(host,p["id"],"patch",ur.status_code,ur.text[:200])
+                    time.sleep(0.5)
+                else:
+                    changed+=1
+        rec={"host":host,"posts":len(posts),"labels_before":len(before),"labels_after":len(after),"changed_posts":changed,"failed":failed,"kept_ambiguous":sorted(kept)}
+        report.append(rec); print(rec)
+    os.makedirs("artifacts",exist_ok=True)
+    json.dump({"report":report,"backup":backup},open("artifacts/blogger-label-consolidate-report.json","w"),ensure_ascii=False,indent=1)
+    print("SUMMARY",json.dumps(report,ensure_ascii=False))
+
+if __name__=="__main__":
+    if ONLY.startswith("labels:"):
+        label_main(ONLY.split(":",1)[1].strip())
+    elif ONLY=="labels":
+        label_main("")
+    else:
+        main()
+
