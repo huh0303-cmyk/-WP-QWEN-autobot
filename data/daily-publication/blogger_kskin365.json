@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-blogger_kskin365-cc1668a0", "claimed_at": "2026-12-19T20:37:07.438031+09:00", "run_id": 50482621101, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/propolis-extract-flavonoids-and-amino.html", "published_at": "2026-12-19T03:38:20.808-08:00"}
