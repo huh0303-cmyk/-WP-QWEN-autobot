@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-blogger_kinvest365-0113ded2", "claimed_at": "2026-12-19T18:53:31.930746+09:00", "run_id": 50473114451, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2026/12/kospi-and-kosdaq-key-metrics-for.html", "published_at": "2026-12-19T01:54:24.874-08:00"}
