@@ -43,6 +43,19 @@ def date_part(value: Any) -> str | None:
         return str(value)[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", str(value)) else None
 
 
+def publication_day_kst(value: Any) -> str | None:
+    """Return the Seoul publication day when an explicit time offset is known."""
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if stamp.utcoffset() is None:
+        return None
+    return stamp.astimezone(KST).date().isoformat()
+
+
 def as_int(value: Any) -> int | None:
     try:
         return int(value) if value is not None else None
@@ -558,6 +571,9 @@ def collect() -> dict[str, Any]:
         for field, value in receipt.items():
             if item.get(field) in (None, "") and value not in (None, ""):
                 item[field] = value
+        publish_day = publication_day_kst(item.get("latest_content_published_at"))
+        if publish_day is not None and item.get("last_publish"):
+            item["last_publish"] = publish_day
         item.setdefault("status", fresh.get("status", "not_checked"))
         item["error"] = str(item.get("error") or "")[:220]
         platform = item["platform"]
