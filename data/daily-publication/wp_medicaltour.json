@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-wp_medicaltour-1a077555", "claimed_at": "2026-12-19T17:30:00.009007+09:00", "run_id": 50465516328, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/basic-clinic-visit-cost-korea-medical-tourist-rates/", "published_at": "2026-12-19T08:34:22Z"}
