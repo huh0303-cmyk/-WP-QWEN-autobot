@@ -1,0 +1,40 @@
+name: "Blogger required pages + ads.txt check"
+on:
+  push:
+    branches: [adsense/blogger-required-pages]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [preview, apply]
+        default: preview
+      only_host:
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Create missing required pages (preview on push, apply via dispatch)
+        env:
+          MODE: ${{ inputs.mode || 'preview' }}
+          ONLY_HOST: ${{ inputs.only_host || '' }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/blogger_required_pages.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blogger-required-pages-report
+          path: artifacts/*
+          if-no-files-found: warn
