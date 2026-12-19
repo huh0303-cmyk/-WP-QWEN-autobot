@@ -3,7 +3,7 @@
  "reference_date": "2026-12-16",
  "blogspot_content_metadata_checked_at": "2026-12-19T09:56:11.947655+09:00",
  "blogger_pageviews": {
-  "generated_at": "2026-12-19T10:17:42.796674+09:00",
+  "generated_at": "2026-12-20T07:22:52.329119+09:00",
   "source": "Rendered public Blogger Total Pageviews widget; approximate dashboard signal, not analytics-grade",
   "blogs": [
    {
@@ -176,13 +176,18 @@
       "date": "2026-12-19",
       "total_pageviews": 512,
       "daily_pageviews": 8
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 517,
+      "daily_pageviews": 5
      }
     ],
-    "total_pageviews": 512,
-    "daily_pageviews": 8,
+    "total_pageviews": 517,
+    "daily_pageviews": 5,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 436,
     "last_attempt_at": "2026-12-09T15:44:43.286676+09:00",
     "last_attempt_status": "HTTP_429"
@@ -342,13 +347,18 @@
       "date": "2026-12-19",
       "total_pageviews": 235,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 236,
+      "daily_pageviews": 1
      }
     ],
-    "total_pageviews": 235,
-    "daily_pageviews": 4,
+    "total_pageviews": 236,
+    "daily_pageviews": 1,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 184,
     "last_attempt_at": "2026-12-09T15:44:43.286676+09:00",
     "last_attempt_status": "HTTP_429"
@@ -513,13 +523,18 @@
       "date": "2026-12-19",
       "total_pageviews": 279,
       "daily_pageviews": 2
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 281,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 279,
+    "total_pageviews": 281,
     "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 178,
     "last_attempt_at": "2026-11-22T11:14:19.842855+09:00",
     "last_attempt_status": "HTTP_429"
@@ -689,13 +704,18 @@
       "date": "2026-12-19",
       "total_pageviews": 256,
       "daily_pageviews": 6
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 260,
+      "daily_pageviews": 4
      }
     ],
-    "total_pageviews": 256,
-    "daily_pageviews": 6,
+    "total_pageviews": 260,
+    "daily_pageviews": 4,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 244,
     "last_attempt_at": "2026-12-17T11:24:51.892785+09:00",
     "last_attempt_status": "HTTP_429"
@@ -860,13 +880,18 @@
       "date": "2026-12-19",
       "total_pageviews": 377,
       "daily_pageviews": 6
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 380,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 377,
-    "daily_pageviews": 6,
+    "total_pageviews": 380,
+    "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 289,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -1036,13 +1061,18 @@
       "date": "2026-12-19",
       "total_pageviews": 411,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 413,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 411,
-    "daily_pageviews": 5,
+    "total_pageviews": 413,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 400,
     "last_attempt_at": "2026-12-17T11:24:51.892785+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -1255,13 +1285,18 @@
       "date": "2026-12-19",
       "total_pageviews": 492,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 501,
+      "daily_pageviews": 9
      }
     ],
-    "total_pageviews": 492,
-    "daily_pageviews": 4,
+    "total_pageviews": 501,
+    "daily_pageviews": 9,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 480,
     "last_attempt_at": "2026-12-16T18:50:53.962331+09:00",
     "last_attempt_status": "HTTP_429"
@@ -1426,13 +1461,18 @@
       "date": "2026-12-19",
       "total_pageviews": 221,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 222,
+      "daily_pageviews": 1
      }
     ],
-    "total_pageviews": 221,
-    "daily_pageviews": 4,
+    "total_pageviews": 222,
+    "daily_pageviews": 1,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 140,
     "last_attempt_at": "2026-12-03T02:28:10.385180+09:00",
     "last_attempt_status": "HTTP_429"
@@ -1597,13 +1637,18 @@
       "date": "2026-12-19",
       "total_pageviews": 334,
       "daily_pageviews": 29
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 351,
+      "daily_pageviews": 17
      }
     ],
-    "total_pageviews": 334,
-    "daily_pageviews": 29,
+    "total_pageviews": 351,
+    "daily_pageviews": 17,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 305,
     "last_attempt_at": "2026-12-18T10:29:47.679922+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -1809,13 +1854,18 @@
       "date": "2026-12-19",
       "total_pageviews": 257,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 261,
+      "daily_pageviews": 4
      }
     ],
-    "total_pageviews": 257,
-    "daily_pageviews": 3,
+    "total_pageviews": 261,
+    "daily_pageviews": 4,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 186,
     "last_attempt_at": "2026-12-05T12:39:28.937899+09:00",
     "last_attempt_status": "HTTP_429"
@@ -1985,13 +2035,18 @@
       "date": "2026-12-19",
       "total_pageviews": 345,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 348,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 345,
-    "daily_pageviews": 5,
+    "total_pageviews": 348,
+    "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 254,
     "last_attempt_at": "2026-12-08T07:22:27.226610+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -2161,13 +2216,18 @@
       "date": "2026-12-19",
       "total_pageviews": 239,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 240,
+      "daily_pageviews": 1
      }
     ],
-    "total_pageviews": 239,
-    "daily_pageviews": 4,
+    "total_pageviews": 240,
+    "daily_pageviews": 1,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 224,
     "last_attempt_at": "2026-12-16T01:02:06.129018+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -2181,7 +2241,7 @@
     "last_verified_total_pageviews": null,
     "total_pageviews": null,
     "daily_pageviews": null,
-    "last_attempt_at": "2026-12-19T10:17:42.796674+09:00",
+    "last_attempt_at": "2026-12-20T07:22:52.329119+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND",
     "status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND",
     "source": null
@@ -2346,13 +2406,18 @@
       "date": "2026-12-19",
       "total_pageviews": 398,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 400,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 398,
-    "daily_pageviews": 5,
+    "total_pageviews": 400,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 332,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -2517,13 +2582,18 @@
       "date": "2026-12-19",
       "total_pageviews": 215,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 217,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 215,
-    "daily_pageviews": 5,
+    "total_pageviews": 217,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 152,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -2698,13 +2768,18 @@
       "date": "2026-12-19",
       "total_pageviews": 301,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 302,
+      "daily_pageviews": 1
      }
     ],
-    "total_pageviews": 301,
-    "daily_pageviews": 5,
+    "total_pageviews": 302,
+    "daily_pageviews": 1,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00"
+    "checked_at": "2026-12-20T07:22:52.329119+09:00"
    },
    {
     "key": "KSA Korea",
@@ -2861,13 +2936,18 @@
       "date": "2026-12-19",
       "total_pageviews": 235,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 238,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 235,
+    "total_pageviews": 238,
     "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 131,
     "last_attempt_at": "2026-11-26T13:10:01.779901+09:00",
     "last_attempt_status": "HTTP_429"
@@ -3037,13 +3117,18 @@
       "date": "2026-12-19",
       "total_pageviews": 596,
       "daily_pageviews": 2
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 600,
+      "daily_pageviews": 4
      }
     ],
-    "total_pageviews": 596,
-    "daily_pageviews": 2,
+    "total_pageviews": 600,
+    "daily_pageviews": 4,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 584,
     "last_attempt_at": "2026-12-16T18:50:53.962331+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -3208,13 +3293,18 @@
       "date": "2026-12-19",
       "total_pageviews": 286,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 288,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 286,
-    "daily_pageviews": 3,
+    "total_pageviews": 288,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 275,
     "last_attempt_at": "2026-12-17T11:24:51.892785+09:00",
     "last_attempt_status": "HTTP_429"
@@ -3374,13 +3464,18 @@
       "date": "2026-12-19",
       "total_pageviews": 233,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 235,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 233,
-    "daily_pageviews": 3,
+    "total_pageviews": 235,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 180,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -3550,13 +3645,18 @@
       "date": "2026-12-19",
       "total_pageviews": 1405,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 1408,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 1405,
-    "daily_pageviews": 4,
+    "total_pageviews": 1408,
+    "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 1335,
     "last_attempt_at": "2026-12-03T02:28:10.385180+09:00",
     "last_attempt_status": "HTTP_429"
@@ -3716,13 +3816,18 @@
       "date": "2026-12-19",
       "total_pageviews": 419,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 422,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 419,
-    "daily_pageviews": 4,
+    "total_pageviews": 422,
+    "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 321,
     "last_attempt_at": "2026-12-09T15:44:43.286676+09:00",
     "last_attempt_status": "HTTP_429"
@@ -3887,13 +3992,18 @@
       "date": "2026-12-19",
       "total_pageviews": 367,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 370,
+      "daily_pageviews": 3
      }
     ],
-    "total_pageviews": 367,
+    "total_pageviews": 370,
     "daily_pageviews": 3,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 360,
     "last_attempt_at": "2026-12-17T11:24:51.892785+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -4104,13 +4214,18 @@
       "date": "2026-12-19",
       "total_pageviews": 2341,
       "daily_pageviews": 5
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 2389,
+      "daily_pageviews": 48
      }
     ],
-    "total_pageviews": 2341,
-    "daily_pageviews": 5,
+    "total_pageviews": 2389,
+    "daily_pageviews": 48,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 2228,
     "last_attempt_at": "2026-12-08T07:22:27.226610+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -4280,13 +4395,18 @@
       "date": "2026-12-19",
       "total_pageviews": 2680,
       "daily_pageviews": 6
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 2716,
+      "daily_pageviews": 36
      }
     ],
-    "total_pageviews": 2680,
-    "daily_pageviews": 6,
+    "total_pageviews": 2716,
+    "daily_pageviews": 36,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 2448,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -4492,13 +4612,18 @@
       "date": "2026-12-19",
       "total_pageviews": 250,
       "daily_pageviews": 2
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 251,
+      "daily_pageviews": 1
      }
     ],
-    "total_pageviews": 250,
-    "daily_pageviews": 2,
+    "total_pageviews": 251,
+    "daily_pageviews": 1,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 238,
     "last_attempt_at": "2026-12-17T11:24:51.892785+09:00",
     "last_attempt_status": "HTTP_429"
@@ -4668,13 +4793,18 @@
       "date": "2026-12-19",
       "total_pageviews": 230,
       "daily_pageviews": 3
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 232,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 230,
-    "daily_pageviews": 3,
+    "total_pageviews": 232,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 113,
     "last_attempt_at": "2026-11-12T11:59:01.045965+09:00",
     "last_attempt_status": "HTTP_429"
@@ -4834,13 +4964,18 @@
       "date": "2026-12-19",
       "total_pageviews": 574,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 583,
+      "daily_pageviews": 9
      }
     ],
-    "total_pageviews": 574,
-    "daily_pageviews": 4,
+    "total_pageviews": 583,
+    "daily_pageviews": 9,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 485,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -5010,13 +5145,18 @@
       "date": "2026-12-19",
       "total_pageviews": 431,
       "daily_pageviews": 4
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 433,
+      "daily_pageviews": 2
      }
     ],
-    "total_pageviews": 431,
-    "daily_pageviews": 4,
+    "total_pageviews": 433,
+    "daily_pageviews": 2,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 337,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -5156,13 +5296,18 @@
       "date": "2026-12-19",
       "total_pageviews": 1855,
       "daily_pageviews": 11
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 1905,
+      "daily_pageviews": 50
      }
     ],
-    "total_pageviews": 1855,
-    "daily_pageviews": 11,
+    "total_pageviews": 1905,
+    "daily_pageviews": 50,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 1435,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "HTTP_429"
@@ -5287,16 +5432,21 @@
       "date": "2026-12-19",
       "total_pageviews": 2768,
       "daily_pageviews": 8
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 2801,
+      "daily_pageviews": 33
      }
     ],
     "last_verified_total_pageviews": 2415,
-    "total_pageviews": 2768,
-    "daily_pageviews": 8,
+    "total_pageviews": 2801,
+    "daily_pageviews": 33,
     "last_attempt_at": "2026-12-08T16:42:14.808892+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND",
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00"
+    "checked_at": "2026-12-20T07:22:52.329119+09:00"
    },
    {
     "key": "K-Health365 연구소",
@@ -5428,13 +5578,18 @@
       "date": "2026-12-19",
       "total_pageviews": 14422,
       "daily_pageviews": 21
+     },
+     {
+      "date": "2026-12-20",
+      "total_pageviews": 14471,
+      "daily_pageviews": 49
      }
     ],
-    "total_pageviews": 14422,
-    "daily_pageviews": 21,
+    "total_pageviews": 14471,
+    "daily_pageviews": 49,
     "status": "OK_WIDGET_ESTIMATE",
     "source": "rendered_public_blogger_widget",
-    "checked_at": "2026-12-19T10:17:42.796674+09:00",
+    "checked_at": "2026-12-20T07:22:52.329119+09:00",
     "last_verified_total_pageviews": 14401,
     "last_attempt_at": "2026-12-18T10:29:47.679922+09:00",
     "last_attempt_status": "TOTAL_PAGEVIEWS_COUNTER_NOT_FOUND"
@@ -5576,18 +5731,18 @@
       "daily_pageviews": 11
      }
     ],
-    "total_pageviews": 1642,
-    "daily_pageviews": 11,
-    "status": "OK_WIDGET_ESTIMATE",
-    "source": "rendered_public_blogger_widget",
+    "total_pageviews": null,
+    "daily_pageviews": null,
+    "status": "HTTP_429",
+    "source": null,
     "checked_at": "2026-12-19T10:17:42.796674+09:00",
-    "last_verified_total_pageviews": 1599,
-    "last_attempt_at": "2026-12-14T18:59:44.288712+09:00",
+    "last_verified_total_pageviews": 1642,
+    "last_attempt_at": "2026-12-20T07:22:52.329119+09:00",
     "last_attempt_status": "HTTP_429"
    }
   ],
-  "successful": 32,
-  "failed": 1
+  "successful": 31,
+  "failed": 2
  },
  "basis": "매일 07:00 KST 갱신 · GSC 검색 클릭·노출 기준일은 3일 전(GSC 지연 반영) · 클릭수는 사이트 방문자 수가 아님 · 색인수는 GSC 사이트맵 보고값이며 노출 페이지 수가 아님.",
  "rows": [
