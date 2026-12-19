@@ -1,1 +1,1 @@
-{"day": "2026-12-19", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-19-wp_jobkorea365-a7caaccf", "claimed_at": "2026-12-19T21:19:38.922469+09:00", "run_id": 50486563044, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-19", "status": "PUBLISHED", "public_url": "https://jobkorea365.com/safety-and-placement-rules-for-e-9-manufacturing-jobs/", "published_at": "2026-12-19T12:23:09Z"}
