@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-19T07:36:47.156537+09:00",
+  "checked_at_kst": "2026-12-20T07:36:53.356499+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2123,
+      "views": 2124,
       "videos": 41,
       "connected": true
     },
@@ -16,7 +16,7 @@
       "name": "CAFE HEALING",
       "handle": "cafe_healing1",
       "subscribers": 13,
-      "views": 529,
+      "views": 532,
       "videos": 34,
       "connected": true
     },
@@ -24,7 +24,7 @@
       "name": "Cafe_Stabucksvibes",
       "handle": "Starbucksvibes",
       "subscribers": 4,
-      "views": 147,
+      "views": 151,
       "videos": 7,
       "connected": true
     },
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 423087,
-      "videos": 1399,
+      "views": 423390,
+      "videos": 1400,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 82,
-      "views": 57426,
-      "videos": 124,
+      "subscribers": 83,
+      "views": 60034,
+      "videos": 126,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
       "subscribers": 56,
-      "views": 39805,
-      "videos": 166,
+      "views": 40800,
+      "videos": 168,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -120,7 +120,7 @@
       "name": "Portuguese_Express",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1417,
+      "views": 1419,
       "videos": 26,
       "connected": true
     },
@@ -136,7 +136,7 @@
       "name": "Health Clinic USA",
       "handle": "health_clinic_USA",
       "subscribers": 3,
-      "views": 49,
+      "views": 50,
       "videos": 38,
       "connected": true
     },
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 170,
+      "views": 173,
       "videos": 24,
       "connected": true
     },
@@ -160,7 +160,7 @@
       "name": "French_Express",
       "handle": "SIS_FrenchSurvival",
       "subscribers": 3,
-      "views": 836,
+      "views": 837,
       "videos": 26,
       "connected": true
     },
@@ -168,7 +168,7 @@
       "name": "German_Express",
       "handle": "SIS_GermanSurvival",
       "subscribers": 8,
-      "views": 1264,
+      "views": 1265,
       "videos": 22,
       "connected": true
     },
@@ -176,7 +176,7 @@
       "name": "SPANISH_EXPRESS",
       "handle": "SIS_SpanishSurvival",
       "subscribers": 1,
-      "views": 1306,
+      "views": 1307,
       "videos": 23,
       "connected": true
     },
