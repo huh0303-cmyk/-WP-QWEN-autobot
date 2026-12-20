@@ -21,7 +21,7 @@ def exercise(source):
             return (value, "body", [], "", "", 80, [])
         ns = dict(site={"key":"koreamedicaltour1"}, hint="", recent_titles=["duplicate"],
                   existing_items=[], recent_title_keys={"duplicate"}, generate=generate,
-                  normalize_title=str.lower, repetition_issues=lambda *args: [],
+                  normalize_title=str.lower, repetition_issues=lambda *args: [], same_topic_issues=lambda *args: [],
                   validate_article_length=lambda _body: None, RejectedBloggerDraft=RejectedBloggerDraft, _re=_re)
         try:
             exec(retry, ns)
@@ -35,8 +35,8 @@ def exercise(source):
     assert not hints[0]
     assert all("Headline retry " + str(i) in hints[i] for i in range(1,4))
     assert "named document" in hints[1] and "practical consequence" in hints[2] and "reader situation" in hints[3]
-    hints, outcome = run(["duplicate"] * 4)
-    assert len(hints) == 4 and outcome.startswith("duplicate title gate:")
+    hints, outcome = run(["duplicate"] * 6)
+    assert len(hints) == 6 and outcome.startswith("duplicate title gate:")
     hints, outcome = run([RuntimeError("provider quota"), "unused"])
     assert len(hints) == 1 and outcome == "provider quota"
     hints, outcome = run([RuntimeError("ARTICLE_LENGTH_BLOCKED 2300 visible characters"), "Pass"])
