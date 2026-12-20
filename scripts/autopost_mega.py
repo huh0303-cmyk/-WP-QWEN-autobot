@@ -4173,9 +4173,15 @@ def main():
                 source_pool = Path(site["keywords_file"])
                 candidates = source_pool.read_text(encoding="utf-8-sig").splitlines() if source_pool.exists() else []
                 candidates = [c for c in candidates if not _keyword_recently_covered(c, url)]
+                # 2026-12-20: drop pool lines with a stale month/past year or a headline fragment
+                # ("Korean chip export records August 2026" was used four times in December).
+                candidates = [c for c in candidates if c.strip() and not _kw_issues(c.split("\t")[0])]
                 # 2026-12-18: do not always fall back to the first pool line.
                 random.shuffle(candidates)
                 kw = choose_scoped_keyword(url, kw, candidates)
+                if _kw_issues(kw) and candidates:
+                    print(f"  ⚠️ keyword rejected ({'; '.join(_kw_issues(kw))}): {kw!r}")
+                    kw = sanitize_keyword(candidates[0].split("\t")[0], f"{theme} guide 2026")
             try:
                 if process_one(site,kw): ok+=1
                 else: fail+=1
