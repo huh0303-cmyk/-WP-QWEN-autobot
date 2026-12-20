@@ -220,6 +220,12 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     title, body = str(data.get("title") or "").strip(), str(data.get("content_html") or "").strip()
     if not title or not body:
         raise RuntimeError("quality gate: model JSON must include non-empty title and content_html")
+    # 2026-12-20 network QC: same headline/placeholder checks as WordPress.
+    from automation_hub.publish_quality_guard import body_issues, title_issues
+    _qc_lang = "ko" if str(site.get("language", "")).lower().startswith("ko") else "en"
+    _qc = title_issues(title, _qc_lang) + body_issues(body)
+    if _qc:
+        raise RuntimeError("quality gate: " + "; ".join(_qc) + "; regenerate")
     if site["key"] == "kinvest365":
         prefix_issues = kinvest_title_issues(title)
         if prefix_issues:

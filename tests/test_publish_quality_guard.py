@@ -1,0 +1,36 @@
+from datetime import datetime, timedelta, timezone
+
+from automation_hub.publish_quality_guard import body_issues, keyword_issues, recent_duplicate, title_issues
+
+KST = timezone(timedelta(hours=9))
+NOW = datetime(2026, 12, 20, 10, 0, tzinfo=KST)
+
+
+def test_found_bad_keywords():
+    assert keyword_issues("jobs Mounting evidence")
+    assert keyword_issues("K-Pop Group")
+    assert not keyword_issues("E-9 visa quota changes")
+    assert not keyword_issues("Seoul palace hopping")
+
+
+def test_found_bad_titles():
+    assert title_issues("What jobs Mounting evidence reveals about securing employment in Korea", "en", NOW)
+    assert title_issues("Accredited international schools in Korea curriculum standards 분석과 대학 유치 연계 전략", "ko", NOW)
+    assert title_issues("Seoul Autumn Foliage Guide for September 2026", "en", NOW)
+    assert title_issues("AI Chips Outlook August 2026", "en", NOW)
+    assert not title_issues("Targeting Technical and Corporate Roles in Korea's Diversifying Labor Market", "en", NOW)
+    assert not title_issues("Seoul Winter Festivals to Plan for December", "en", NOW)
+    assert not title_issues("비오틴과 맥주효모, 탈모 영양제 고르는 기준", "ko", NOW)
+
+
+def test_placeholders_and_empty_tables():
+    assert body_issues("<table><tr><td>Major Label A</td><td></td></tr><tr><td></td><td>-</td></tr></table>")
+    assert not body_issues("<table><tr><td>HYBE</td><td>Jan 5</td></tr></table>")
+
+
+def test_recent_duplicate():
+    recent = [{"title": "Labels Outline New Studio Album Timelines for K-Pop Group", "date_gmt": "2026-12-20T00:59:55"}]
+    assert recent_duplicate("Anything", recent, NOW)  # 5 seconds ago
+    old = [{"title": "Labels Outline New Studio Album Timelines for K-Pop Group", "date_gmt": "2026-12-18T00:00:00"}]
+    assert recent_duplicate("Labels Outline New Studio Album Timelines for K-Pop Groups", old, NOW)
+    assert not recent_duplicate("Seoul Winter Festivals to Plan", old, NOW)
