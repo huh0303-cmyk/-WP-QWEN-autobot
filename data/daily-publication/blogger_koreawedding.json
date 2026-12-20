@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-21-blogger_koreawedding-9299e1fe", "claimed_at": "2026-12-21T06:50:41.297344+09:00", "run_id": 50684660204, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-21", "status": "PUBLISHED", "public_url": "https://koreawedding365.blogspot.com/2026/12/binational-wedding-album-and-studio.html", "published_at": "2026-12-21T06:51:55.619+09:00"}
