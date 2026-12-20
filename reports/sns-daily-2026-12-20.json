@@ -197,7 +197,8 @@
     "threads:japanese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
     "threads:chinese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
     "threads:korean_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
-    "threads:seoul_journal1": "Known held: missing_token"
+    "threads:seoul_journal1": "Known held: missing_token",
+    "threads:seoul_jisoo1": "Known held: prior HTTP401; not reauthenticated this preview"
   },
   "tts_evidence": "reports/pinokio-tts-2026-12-20.json"
 }
