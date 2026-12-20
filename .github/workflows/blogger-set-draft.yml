@@ -11,6 +11,10 @@ on:
         description: "Max posts (0 = all)"
         type: string
         default: "0"
+      round:
+        description: "Only this round of the list (0 = all)"
+        type: string
+        default: "0"
       reason_prefix:
         description: "Only reasons starting with this (blank = all)"
         type: string
@@ -39,6 +43,7 @@ jobs:
           APPLY_CHANGES: ${{ inputs.apply_changes }}
           LIMIT: ${{ inputs.limit }}
           REASON_PREFIX: ${{ inputs.reason_prefix }}
+          ROUND: ${{ inputs.round }}
           BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
           BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}

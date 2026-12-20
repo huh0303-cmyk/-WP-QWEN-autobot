@@ -1,1328 +1,1765 @@
 {
- "note": "2026-12-20 audit. Posts proposed for draft (unpublish, reversible). Applied only after the owner's yes.",
+ "note": "2026-12-20 audit. Round 1 (189) and round 2 (duplicates that showed once round 1 was drafted) switched to draft with the owner's yes ('중복거리면 전부 다 숨겨줘'). Reversible.",
  "posts": [
   {
    "site": "ktrip365",
    "published": "2026-10-23",
    "title": "Seoul Subway Transit Essentials for New Arrivals",
    "url": "https://k-trip365.blogspot.com/2026/10/how-to-navigate-seoul-metropolitan_0191395341.html",
-   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/10/how-to-navigate-seoul-metropolitan_07"
+   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/10/how-to-navigate-seoul-metropolitan_07",
+   "round": 1
   },
   {
    "site": "ktrip365",
    "published": "2026-11-11",
    "title": "Nami Island and the Garden of Morning Calm in One Day",
    "url": "https://k-trip365.blogspot.com/2026/11/nami-island-and-garden-of-morning-calm.html",
-   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/11/namiseom-island-and-garden-of-morning"
+   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/11/namiseom-island-and-garden-of-morning",
+   "round": 1
   },
   {
    "site": "ktrip365",
    "published": "2026-12-16",
    "title": "Ten-Day Independent Seoul, Jeonju, and Busan Route With Rail Passes and Regional Food Stop",
    "url": "https://k-trip365.blogspot.com/2026/12/ten-day-independent-seoul-jeonju-and.html",
-   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/12/ten-day-seoul-to-busan-rail-and.html"
+   "reason": "same_topic_as:https://k-trip365.blogspot.com/2026/12/ten-day-seoul-to-busan-rail-and.html",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-10-24",
    "title": "Industry Standards Shaping Modern K-Pop Idol Development",
    "url": "https://kworld365seoul.blogspot.com/2026/10/how-to-navigate-k-pop-training-system_0450269799.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/how-to-navigate-k-pop-training-s"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/how-to-navigate-k-pop-training-s",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-10-30",
    "title": "K-Pop Music Broadcast Fan Participation Requirements and Studio Etiquette",
    "url": "https://kworld365seoul.blogspot.com/2026/10/k-pop-music-broadcast-fan-participation.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-broadcast-procedures"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-broadcast-procedures",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-10-31",
    "title": "K-Pop Music Copyright and Digital Distribution Rights",
    "url": "https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-digital_0191128550.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-digita"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-digita",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-11-01",
    "title": "K-Pop Music Copyright Registration and Intellectual Property Protection for Independent Ar",
    "url": "https://kworld365seoul.blogspot.com/2026/11/k-pop-music-copyright-registration-and.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-intell"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-intell",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-11-05",
    "title": "K-Pop Music Broadcast Fan Entry And Studio Etiquette",
    "url": "https://kworld365seoul.blogspot.com/2026/11/k-pop-music-broadcast-fan-participation.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-broadcast-fan-partic"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-music-broadcast-fan-partic",
+   "round": 1
   },
   {
    "site": "kworld365",
    "published": "2026-11-06",
    "title": "K-Pop Music Broadcast Fan Support and Studio Entry Protocols",
    "url": "https://kworld365seoul.blogspot.com/2026/11/k-pop-music-broadcast-fan-support-and.html",
-   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/11/k-pop-music-broadcast-fan-partic"
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/11/k-pop-music-broadcast-fan-partic",
+   "round": 1
   },
   {
    "site": "jobkorea365",
    "published": "2026-10-25",
    "title": "Foreigner Employment Permit System Essentials for Korean Firms",
    "url": "https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employment_01550596952.html",
-   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employmen"
+   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employmen",
+   "round": 1
   },
   {
    "site": "jobkorea365",
    "published": "2026-10-26",
    "title": "Registration Steps for the Foreigner Employment Permit System",
    "url": "https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employment_01503646789.html",
-   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employmen"
+   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/how-to-navigate-foreigner-employmen",
+   "round": 1
   },
   {
    "site": "jobkorea365",
    "published": "2026-11-01",
    "title": "Korean Employment Contract Termination Procedures and Severance Pay Eligibility",
    "url": "https://jobkorea365.blogspot.com/2026/11/korean-employment-contract-termination.html",
-   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/workplace-contract-termination.html"
+   "reason": "same_topic_as:https://jobkorea365.blogspot.com/2026/10/workplace-contract-termination.html",
+   "round": 1
   },
   {
    "site": "kstudy365",
    "published": "2026-11-10",
    "title": "Legalizing Foreign Academic Documents for Korean University Admission",
    "url": "https://kstudy365.blogspot.com/2026/11/academic-credential-verification-and.html",
-   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/document-verification-and-academic.ht"
+   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/document-verification-and-academic.ht",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-10-28",
    "title": "Korean Private Insurance Policy Renewal Cycles and Premium Adjustments",
    "url": "https://koreainsurance365.blogspot.com/2026/10/korean-private-insurance-policy-renewal.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/non-life-insurance-policy-ren"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/non-life-insurance-policy-ren",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-10-31",
    "title": "Korean Private Insurance Policy Beneficiary Changes and Legal Succession Protocols",
    "url": "https://koreainsurance365.blogspot.com/2026/10/korean-private-insurance-policy.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/south-korean-insurance-policy"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/south-korean-insurance-policy",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-11-01",
    "title": "Private Medical Insurance Policy Renewal Adjustments and Premium Volatility in Korea",
    "url": "https://koreainsurance365.blogspot.com/2026/11/private-medical-insurance-policy.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/non-life-insurance-policy-ren"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/non-life-insurance-policy-ren",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-11-01",
    "title": "Korean Insurance Policy Beneficiary Designations and Legal Succession Protocols",
    "url": "https://koreainsurance365.blogspot.com/2026/11/korean-insurance-policy-beneficiary.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/south-korean-insurance-policy"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/south-korean-insurance-policy",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-11-09",
    "title": "Documents You Need for a Korean Private Health Insurance Claim",
    "url": "https://koreainsurance365.blogspot.com/2026/11/private-medical-insurance-claim.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/11/korean-private-medical-insura"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/11/korean-private-medical-insura",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-12-14",
    "title": "Korea: Health, Car, and Travel Insurance Compared",
    "url": "https://koreainsurance365.blogspot.com/2026/12/korea-health-car-and-travel-insurance.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/12/health-car-and-travel-insuran"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/12/health-car-and-travel-insuran",
+   "round": 1
   },
   {
    "site": "kinsurance365",
    "published": "2026-12-17",
    "title": "Foreign Resident Insurance Matrix: Health, Car, Travel, and Claims Profiles",
    "url": "https://koreainsurance365.blogspot.com/2026/12/foreign-resident-insurance-matrix.html",
-   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/12/health-car-and-travel-insuran"
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/12/health-car-and-travel-insuran",
+   "round": 1
   },
   {
    "site": "kfinance365",
    "published": "2026-10-31",
    "title": "South Korean Household Financial Asset Allocation and Inflation Hedging Mechanisms",
    "url": "https://kfinance365.blogspot.com/2026/10/south-korean-household-financial-asset.html",
-   "reason": "same_topic_as:https://kfinance365.blogspot.com/2026/10/south-korean-household-asset-alloca"
+   "reason": "same_topic_as:https://kfinance365.blogspot.com/2026/10/south-korean-household-asset-alloca",
+   "round": 1
   },
   {
    "site": "medicaltour",
    "published": "2026-10-31",
    "title": "Medical Tourism Registration Requirements and Patient Verification Systems in South Korea",
    "url": "https://medical.k-health365.com/2026/10/medical-tourism-registration.html",
-   "reason": "same_topic_as:https://medical.k-health365.com/2026/10/medical-tourism-registration-and_075"
+   "reason": "same_topic_as:https://medical.k-health365.com/2026/10/medical-tourism-registration-and_075",
+   "round": 1
   },
   {
    "site": "medicaltour",
    "published": "2026-11-05",
    "title": "Medical Tourism Verification and Administrative Procedures for International Patients in S",
    "url": "https://medical.k-health365.com/2026/11/medical-tourism-verification-and.html",
-   "reason": "same_topic_as:https://medical.k-health365.com/2026/10/medical-tourism-registration-and_075"
+   "reason": "same_topic_as:https://medical.k-health365.com/2026/10/medical-tourism-registration-and_075",
+   "round": 1
   },
   {
    "site": "medicaltour",
    "published": "2026-12-13",
    "title": "International Patient Journey Logistics for Medical Travel to Korea: Booking, Visas, Inter",
    "url": "https://medical.k-health365.com/2026/12/international-patient-journey-logistics.html",
-   "reason": "same_topic_as:https://medical.k-health365.com/2026/12/logistical-roadmap-for-international"
+   "reason": "same_topic_as:https://medical.k-health365.com/2026/12/logistical-roadmap-for-international",
+   "round": 1
   },
   {
    "site": "medicaltour",
    "published": "2026-12-18",
    "title": "Practical Itinerary Steps for Arranging Medical Travel Logistics to Korean Clinics",
    "url": "https://medical.k-health365.com/2026/12/practical-itinerary-steps-for-arranging.html",
-   "reason": "same_topic_as:https://medical.k-health365.com/2026/12/step-by-step-logistics-for-arranging"
+   "reason": "same_topic_as:https://medical.k-health365.com/2026/12/step-by-step-logistics-for-arranging",
+   "round": 1
   },
   {
    "site": "kvisa365",
    "published": "2026-10-25",
    "title": "Long-Term Residence Visa Application Procedures for South Korea",
    "url": "https://k-visa365.blogspot.com/2026/10/a-procedural-guide-to-applying-for_01858361917.html",
-   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/a-procedural-guide-to-applying-for_04"
+   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/a-procedural-guide-to-applying-for_04",
+   "round": 1
   },
   {
    "site": "kvisa365",
    "published": "2026-10-30",
    "title": "South Korea D-4 General Trainee Visa Application Procedures and Regulatory Compliance",
    "url": "https://k-visa365.blogspot.com/2026/10/south-korea-d-4-general-trainee-visa.html",
-   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/south-korea-d-10-job-seeker-visa.html"
+   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/south-korea-d-10-job-seeker-visa.html",
+   "round": 1
   },
   {
    "site": "kvisa365",
    "published": "2026-11-05",
    "title": "South Korea G-1 Humanitarian Visa Eligibility and Status Maintenance Protocols",
    "url": "https://k-visa365.blogspot.com/2026/11/south-korea-g-1-humanitarian-visa.html",
-   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/south-korea-f-4-overseas-korean-visa."
+   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/10/south-korea-f-4-overseas-korean-visa.",
+   "round": 1
   },
   {
    "site": "kvisa365",
    "published": "2026-11-14",
    "title": "Corporate Investor D-8 Visa Requirements and Capital Verification Standards",
    "url": "https://k-visa365.blogspot.com/2026/11/corporate-investor-d-8-visa.html",
-   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/11/d-8-corporate-investment-visa.html"
+   "reason": "same_topic_as:https://k-visa365.blogspot.com/2026/11/d-8-corporate-investment-visa.html",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-05",
    "title": "How Independent Digital Media Verifies Current Events in Korea",
    "url": "https://koreanews365daily.blogspot.com/2026/10/understanding-korean-news-landscape-how.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-05",
    "title": "Public Policy and Digital Civic Participation in South Korea: How Citizens Engage Online",
    "url": "https://koreanews365daily.blogspot.com/2026/10/understanding-evolving-landscape-of.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-06",
    "title": "Understanding the Evolving Landscape of South Korean Public Policy and Civic Governance",
    "url": "https://koreanews365daily.blogspot.com/2026/10/understanding-evolving-landscape-of_01358105964.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-06",
    "title": "Digital Policy and Civic Engagement in South Korea",
    "url": "https://koreanews365daily.blogspot.com/2026/10/understanding-evolving-landscape-of_0664309010.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-10",
    "title": "Understanding the Structure and Process of Korean Current Affairs News",
    "url": "https://koreanews365daily.blogspot.com/2026/10/understanding-structure-and-process-of.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-23",
    "title": "대한민국 공공데이터를 활용한 정책 정보 확인 및 민원 신청 방법",
    "url": "https://koreanews365daily.blogspot.com/2026/10/blog-post_23.html",
-   "reason": "same_topic_as:https://koreanews365daily.blogspot.com/2026/10/blog-post_22.html"
+   "reason": "same_topic_as:https://koreanews365daily.blogspot.com/2026/10/blog-post_22.html",
+   "round": 1
   },
   {
    "site": "koreanews",
    "published": "2026-10-25",
    "title": "공공데이터포털과 KOSIS 활용한 정부 정책 데이터 검증 절차",
    "url": "https://koreanews365daily.blogspot.com/2026/10/blog-post_25.html",
-   "reason": "same_topic_as:https://koreanews365daily.blogspot.com/2026/10/blog-post_946.html"
+   "reason": "same_topic_as:https://koreanews365daily.blogspot.com/2026/10/blog-post_946.html",
+   "round": 1
   },
   {
    "site": "kinvest365",
    "published": "2026-10-27",
    "title": "South Korean Equity Valuation Metrics and the Impact of Corporate Governance Reform",
    "url": "https://koreainvest365.blogspot.com/2026/10/south-korean-equity-valuation-metrics.html",
-   "reason": "same_topic_as:https://koreainvest365.blogspot.com/2026/10/corporate-governance-reform-and."
+   "reason": "same_topic_as:https://koreainvest365.blogspot.com/2026/10/corporate-governance-reform-and.",
+   "round": 1
   },
   {
    "site": "kinvest365",
    "published": "2026-11-11",
    "title": "Korea’s Corporate Value-Up Program Explained",
    "url": "https://koreainvest365.blogspot.com/2026/11/corporate-value-up-program.html",
-   "reason": "same_topic_as:https://koreainvest365.blogspot.com/2026/10/navigating-south-korean-equity-m"
+   "reason": "same_topic_as:https://koreainvest365.blogspot.com/2026/10/navigating-south-korean-equity-m",
+   "round": 1
   },
   {
    "site": "oliveyoung",
    "published": "2026-11-05",
    "title": "Panthenol and Madecassoside Synergy in Korean Barrier Repair Creams",
    "url": "https://beauty.k-health365.com/2026/11/panthenol-and-madecassoside-synergy-in.html",
-   "reason": "same_topic_as:https://beauty.k-health365.com/2026/10/niacinamide-and-panthenol-synergy-in."
+   "reason": "same_topic_as:https://beauty.k-health365.com/2026/10/niacinamide-and-panthenol-synergy-in.",
+   "round": 1
   },
   {
    "site": "oliveyoung",
    "published": "2026-12-20",
    "title": "Lightweight Gel Creams Versus Barrier Rich Emulsions in K-Beauty",
    "url": "https://beauty.k-health365.com/2026/12/lightweight-gel-creams-versus-barrier.html",
-   "reason": "same_topic_as:https://beauty.k-health365.com/2026/12/gel-creams-versus-rich-emulsions.html"
+   "reason": "same_topic_as:https://beauty.k-health365.com/2026/12/gel-creams-versus-rich-emulsions.html",
+   "round": 1
   },
   {
    "site": "kcrypto365",
    "published": "2026-10-25",
    "title": "Key Provisions Within the Virtual Asset User Protection Act",
    "url": "https://koreacrypto365.blogspot.com/2026/10/navigating-virtual-asset-user_01790092873.html",
-   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/navigating-virtual-asset-user_02"
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/navigating-virtual-asset-user_02",
+   "round": 1
   },
   {
    "site": "kcrypto365",
    "published": "2026-10-31",
    "title": "South Korean Virtual Asset Custody and Cold Storage Standards for 2026",
    "url": "https://koreacrypto365.blogspot.com/2026/10/south-korean-virtual-asset-custody-and.html",
-   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/virtual-asset-custody-and-cold-s"
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/virtual-asset-custody-and-cold-s",
+   "round": 1
   },
   {
    "site": "kcrypto365",
    "published": "2026-11-01",
    "title": "South Korean Virtual Asset Service Provider Insolvency Protocols and User Claims",
    "url": "https://koreacrypto365.blogspot.com/2026/11/south-korean-virtual-asset-service.html",
-   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/south-korean-virtual-asset-servi"
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/south-korean-virtual-asset-servi",
+   "round": 1
   },
   {
    "site": "kcrypto365",
    "published": "2026-11-05",
    "title": "South Korean Virtual Asset Service Provider Insolvency Procedures and Creditor Priority",
    "url": "https://koreacrypto365.blogspot.com/2026/11/south-korean-virtual-asset-service_01023241184.html",
-   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/11/south-korean-virtual-asset-servi"
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/11/south-korean-virtual-asset-servi",
+   "round": 1
   },
   {
    "site": "kcrypto365",
    "published": "2026-11-09",
    "title": "Virtual Asset User Protection Act: Segregation and Banking",
    "url": "https://koreacrypto365.blogspot.com/2026/11/virtual-asset-user-protection-act.html",
-   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/navigating-virtual-asset-user_02"
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/navigating-virtual-asset-user_02",
+   "round": 1
   },
   {
    "site": "jobinkorea",
    "published": "2026-10-29",
    "title": "Professional Employment Eligibility and E-7 Visa Sponsorship Requirements in South Korea",
    "url": "https://jobinkorea365.blogspot.com/2026/10/professional-employment-eligibility-and.html",
-   "reason": "same_topic_as:https://jobinkorea365.blogspot.com/2026/10/document-requirements-and-visa.ht"
+   "reason": "same_topic_as:https://jobinkorea365.blogspot.com/2026/10/document-requirements-and-visa.ht",
+   "round": 1
   },
   {
    "site": "jobinkorea",
    "published": "2026-10-30",
    "title": "Document Verification and Credential Recognition for Korea",
    "url": "https://jobinkorea365.blogspot.com/2026/10/document-verification-and-credential_01595323568.html",
-   "reason": "same_topic_as:https://jobinkorea365.blogspot.com/2026/10/document-verification-and-credent"
+   "reason": "same_topic_as:https://jobinkorea365.blogspot.com/2026/10/document-verification-and-credent",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-10-30",
    "title": "Multicultural Wedding Budget Allocation and Family Etiquette in South Korea",
    "url": "https://koreawedding365.blogspot.com/2026/10/multicultural-wedding-budget-allocation.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/multicultural-wedding-budgeting"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/multicultural-wedding-budgeting",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-10-31",
    "title": "Language Proficiency and TOPIK Milestones for International Couples in Korea",
    "url": "https://koreawedding365.blogspot.com/2026/10/language-proficiency-and-topik.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/language-proficiency-and-cultur"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/language-proficiency-and-cultur",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-10-31",
    "title": "Multicultural Marriage Registration Steps and Residency Documentation in South Korea",
    "url": "https://koreawedding365.blogspot.com/2026/10/multicultural-marriage-registration.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/multicultural-marriage-registra"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/multicultural-marriage-registra",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-11-09",
    "title": "Korean Wedding Venue Pricing and Budgeting for International Couples",
    "url": "https://koreawedding365.blogspot.com/2026/11/multicultural-wedding-financial.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/navigating-financial-and-cultur"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/navigating-financial-and-cultur",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-12-10",
    "title": "Korean Wedding Etiquette and Costs: A Guide for International Couples",
    "url": "https://koreawedding365.blogspot.com/2026/12/korean-wedding-etiquette-and-costs.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/12/understanding-korean-wedding-co"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/12/understanding-korean-wedding-co",
+   "round": 1
   },
   {
    "site": "koreawedding",
    "published": "2026-12-17",
    "title": "Binational Wedding Vows and Dual-Language Scripting Frameworks in Korea",
    "url": "https://koreawedding365.blogspot.com/2026/12/binational-wedding-vows-and-dual.html",
-   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/12/dual-language-vows-and-ceremony"
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/12/dual-language-vows-and-ceremony",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-22",
    "title": "Foreign Resident Registration and Administrative Compliance in Korea",
    "url": "https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-foreign_0941633599.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-foreign"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-foreign",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-23",
    "title": "Navigating the South Korean Residency and Alien Registration Process for Foreign Nationals",
    "url": "https://theseouljournal.blogspot.com/2026/10/navigating-south-korean-residency-and_01180395955.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-residen"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-residen",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-24",
    "title": "Navigating the South Korean Residency and Alien Registration Process for Long-term Foreign",
    "url": "https://theseouljournal.blogspot.com/2026/10/navigating-south-korean-residency-and_0780262926.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-residen"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/navigating-south-koreas-residen",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-28",
    "title": "South Korean Public Data Access: A Framework for Independent Verification",
    "url": "https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-29",
    "title": "South Korean Public Policy Verification Through Official Statistical Portals",
    "url": "https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-verification.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-30",
    "title": "South Korean Public Data Verification for Independent Researchers",
    "url": "https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-verification.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-30",
    "title": "South Korean Public Policy Verification: A Framework for Independent Analysis",
    "url": "https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-verification_033882453.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-10-31",
    "title": "South Korean Public Policy Verification: A Guide to Official Statistical Portals",
    "url": "https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-verification_0545766566.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-data-access",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-11-01",
    "title": "Official Government Statistical Portals For Korean Policy Verification",
    "url": "https://theseouljournal.blogspot.com/2026/11/south-korean-public-policy-verification.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-veri"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-veri",
+   "round": 1
   },
   {
    "site": "seouljournal",
    "published": "2026-11-06",
    "title": "South Korean Public Policy Verification Through Primary Government Statistical Portals",
    "url": "https://theseouljournal.blogspot.com/2026/11/south-korean-public-policy-verification_0577288342.html",
-   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-veri"
+   "reason": "same_topic_as:https://theseouljournal.blogspot.com/2026/10/south-korean-public-policy-veri",
+   "round": 1
   },
   {
    "site": "ktech365",
    "published": "2026-11-01",
    "title": "Fiber Optic Transceiver Standards for High-Capacity Data Center Interconnects",
    "url": "https://ktech365.blogspot.com/2026/11/fiber-optic-transceiver-standards-for.html",
-   "reason": "same_topic_as:https://ktech365.blogspot.com/2026/10/optical-transceiver-standards-for-high"
+   "reason": "same_topic_as:https://ktech365.blogspot.com/2026/10/optical-transceiver-standards-for-high",
+   "round": 1
   },
   {
    "site": "ktech365",
    "published": "2026-12-15",
    "title": "Mobile Display Driver Integrated Circuit Power Optimization and OLED Panel Efficiency",
    "url": "https://ktech365.blogspot.com/2026/12/mobile-display-driver-integrated.html",
-   "reason": "same_topic_as:https://ktech365.blogspot.com/2026/12/display-driver-ic-architecture-and-ole"
+   "reason": "same_topic_as:https://ktech365.blogspot.com/2026/12/display-driver-ic-architecture-and-ole",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-05",
    "title": "International Education Culture: A Practical Guide for Global Learners",
    "url": "https://kieca-korea.blogspot.com/2026/10/international-education-culture.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-05",
    "title": "Selecting Exchange Programs That Align With Your Goals",
    "url": "https://kieca-korea.blogspot.com/2026/10/a-comprehensive-guide-to-navigating.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-06",
    "title": "Modern Academic Shifts in Global Exchange Initiatives",
    "url": "https://kieca-korea.blogspot.com/2026/10/understanding-international-education.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-06",
    "title": "Essential Frameworks for Global Cultural Exchange Success",
    "url": "https://kieca-korea.blogspot.com/2026/10/a-comprehensive-guide-to-navigating_0864315557.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-07",
    "title": "Core Principles of International Academic Exchanges",
    "url": "https://kieca-korea.blogspot.com/2026/10/understanding-international-education_0377804385.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-08",
    "title": "Defining the Scope of International Education Programs",
    "url": "https://kieca-korea.blogspot.com/2026/10/understanding-international-education_0624263622.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-09",
    "title": "South Korea’s Evolving Landscape for Cultural Exchange",
    "url": "https://kieca-korea.blogspot.com/2026/10/understanding-international-education_0617530719.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-10",
    "title": "Why Global Exchange Programs Matter Today",
    "url": "https://kieca-korea.blogspot.com/2026/10/understanding-international-education_0605876397.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-27",
    "title": "외국인 유학생을 위한 대한민국 대학 학사 행정 및 수강 신청 실무 가이드",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_827.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-28",
    "title": "외국인 유학생을 위한 대한민국 대학 학사 시스템 활용 및 학업 성취 전략",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_28.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-30",
    "title": "외국인 유학생을 위한 대학 학사 행정 및 수강 신청 안내",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_332.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-30",
    "title": "대한민국 대학 내 국제교육문화 교류 프로그램 참여를 위한 학점 인정 및 행정 절차",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_30.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_325.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_325.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-31",
    "title": "외국인 유학생을 위한 대한민국 대학 학사 시스템과 학업 성취 실무 가이드",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_397.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-10-31",
    "title": "외국인 유학생을 위한 대한민국 대학 학사 행정 체계와 문화 적응 실무 가이드",
    "url": "https://kieca-korea.blogspot.com/2026/10/blog-post_31.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_827.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-11-06",
    "title": "외국인 유학생을 위한 대한민국 대학 내 학술 세미나 및 연구 네트워크 참여 실무",
    "url": "https://kieca-korea.blogspot.com/2026/11/blog-post_445.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_753.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_753.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-11-28",
    "title": "외국인 유학생의 대한민국 대학 강의실 소통 증진 및 다문화 학습 협업 실무 가이드",
    "url": "https://kieca-korea.blogspot.com/2026/11/blog-post_28.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/11/blog-post_14.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/11/blog-post_14.html",
+   "round": 1
   },
   {
    "site": "kieca",
    "published": "2026-12-15",
    "title": "한국 대학 진학, 외국인 학생을 위한 단계별 준비 가이드",
    "url": "https://kieca-korea.blogspot.com/2026/12/blog-post_15.html",
-   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/12/blog-post_13.html"
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/12/blog-post_13.html",
+   "round": 1
   },
   {
    "site": "kikorea",
    "published": "2026-11-05",
    "title": "Foreign Investment Tax Incentives and Statutory Eligibility Criteria in South Korea",
    "url": "https://ki-korea.blogspot.com/2026/11/foreign-investment-tax-incentives-and.html",
-   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-investment-incentives-and-tax."
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-investment-incentives-and-tax.",
+   "round": 1
   },
   {
    "site": "kikorea",
    "published": "2026-11-06",
    "title": "Foreign Investment Registration and Capital Reporting Protocols",
    "url": "https://ki-korea.blogspot.com/2026/11/foreign-direct-investment-registration.html",
-   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-direct-investment-registration"
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-direct-investment-registration",
+   "round": 1
   },
   {
    "site": "kikorea",
    "published": "2026-12-03",
    "title": "Foreign Exchange Bank Designation Procedures for International Investors",
    "url": "https://ki-korea.blogspot.com/2026/12/foreign-exchange-bank-designation.html",
-   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/11/foreign-exchange-bank-designation_0129"
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/11/foreign-exchange-bank-designation_0129",
+   "round": 1
   },
   {
    "site": "kikorea",
    "published": "2026-12-04",
    "title": "Foreign Exchange Bank Designation for Korean Investors",
    "url": "https://ki-korea.blogspot.com/2026/12/koreas-foreign-exchange-bank.html",
-   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/11/foreign-exchange-bank-designation_0129"
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/11/foreign-exchange-bank-designation_0129",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-05",
    "title": "A Complete Guide to Studying in South Korea: Essential Steps for International Students",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-complete-guide-to-studying-in-south.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-06",
    "title": "Securing Your Spot at a Korean University in 2026",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-complete-guide-to-studying-in-south_0532768756.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-06",
    "title": "A Comprehensive Guide to Studying in South Korea: Essential Steps and Requirements",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-comprehensive-guide-to-studying-in.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-07",
    "title": "Visa Protocols for International Students Seeking Korean Degrees",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-complete-guide-to-studying-in-korea.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-09",
    "title": "A Step-by-Step Guide to Studying in Korea: Visa, Admissions, and Settlement",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-step-by-step-guide-to-studying-in.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-10",
    "title": "Korean University Admissions, Visas, and Living Essentials",
    "url": "https://ksa-korea.blogspot.com/2026/10/a-complete-guide-to-studying-in-korea_0585085735.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-27",
    "title": "외국인 유학생을 위한 한국 대학 입학 및 체류 자격 유지 실무 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_722.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-28",
    "title": "외국인 유학생의 한국 대학 학위 과정 입학 및 체류 자격 유지 실무 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_498.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-28",
    "title": "한국 대학 학위 과정 입학을 위한 서류 준비와 체류 자격 획득 실무",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_28.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-29",
    "title": "외국인 유학생을 위한 한국 대학 학위 과정 지원 및 사증 발급 실무 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_169.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-29",
    "title": "외국인 유학생의 한국 대학 학위 과정 입학 및 체류 자격 관리 실무",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_29.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-30",
    "title": "외국인 유학생의 한국 대학 학위 과정 입학 서류 공증과 비자 신청 실무",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_173.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_498.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_498.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-30",
    "title": "외국인 학생의 한국 대학 입학 및 체류 자격 획득을 위한 행정 절차 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_30.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-31",
    "title": "외국인 유학생을 위한 한국 대학 입학 및 체류 자격 관리 실무",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_98.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-10-31",
    "title": "외국인 학생을 위한 한국 대학 입학 및 체류 자격 관리 실무 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_31.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-11-01",
    "title": "외국인 유학생의 한국 대학 학위 과정 입학 서류 준비와 비자 발급 절차",
    "url": "https://ksa-korea.blogspot.com/2026/11/blog-post.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_25.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_25.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-11-05",
    "title": "외국인 유학생 한국 대학 입학 서류와 D-2 비자 및 체류 관리 실무",
    "url": "https://ksa-korea.blogspot.com/2026/11/blog-post_05.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_29.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_29.html",
+   "round": 1
   },
   {
    "site": "ksa",
    "published": "2026-11-06",
    "title": "외국인 유학생을 위한 한국 대학 학위 과정 입학 및 체류 자격 획득 실무 가이드",
    "url": "https://ksa-korea.blogspot.com/2026/11/blog-post_247.html",
-   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-10-23",
    "title": "Comprehensive Income Tax Filing for Foreign Residents in Korea",
    "url": "https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_02036024221.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-10-24",
    "title": "Korean Income Tax: Foreign Resident Filing",
    "url": "https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_02007232109.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0203602"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0203602",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-10-25",
    "title": "Comprehensive Income Tax Filing Rules for Foreign Residents in Korea",
    "url": "https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_01890843376.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0203602"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0203602",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-10-26",
    "title": "Korean Comprehensive Income Tax Filing for Foreign Residents",
    "url": "https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_02142150725.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-10-28",
    "title": "South Korean Inheritance Tax Liability for Foreign Nationals and Non-Residents",
    "url": "https://koreataxnlaw.blogspot.com/2026/10/south-korean-inheritance-tax-liability.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/south-korean-gift-tax-implications"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/south-korean-gift-tax-implications",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-11-06",
    "title": "South Korean Resident Tax Obligations for Foreign Nationals",
    "url": "https://koreataxnlaw.blogspot.com/2026/11/south-korean-resident-tax-obligations.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/south-korean-gift-tax-implications"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/south-korean-gift-tax-implications",
+   "round": 1
   },
   {
    "site": "koreataxlaw",
    "published": "2026-11-06",
    "title": "Comprehensive Income Tax for Foreign Residents in Korea",
    "url": "https://koreataxnlaw.blogspot.com/2026/11/south-korean-comprehensive-income-tax.html",
-   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928"
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/understanding-south-korean_0178928",
+   "round": 1
   },
   {
    "site": "jobglobal",
    "published": "2026-10-31",
    "title": "Document Verification Protocols for South Korean Recruitment",
    "url": "https://jobkoreaglobal.blogspot.com/2026/10/document-verification-protocols-for_0590206159.html",
-   "reason": "same_topic_as:https://jobkoreaglobal.blogspot.com/2026/10/document-verification-protocols-"
+   "reason": "same_topic_as:https://jobkoreaglobal.blogspot.com/2026/10/document-verification-protocols-",
+   "round": 1
   },
   {
    "site": "studyinkorea",
    "published": "2026-10-21",
    "title": "Student Housing Options And Monthly Living Expenses In Korea",
    "url": "https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-living_0653806409.html",
-   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi"
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi",
+   "round": 1
   },
   {
    "site": "studyinkorea",
    "published": "2026-10-24",
    "title": "International Student Monthly Expenses And Budgeting Guide Korea",
    "url": "https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-living_0738976442.html",
-   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi"
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi",
+   "round": 1
   },
   {
    "site": "studyinkorea",
    "published": "2026-10-27",
    "title": "D-2 Visa Holders: Administrative Steps for Legal Part-Time Employment",
    "url": "https://studyinkorea365.blogspot.com/2026/10/d-2-visa-holders-administrative-steps.html",
-   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/part-time-employment-regulation"
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/part-time-employment-regulation",
+   "round": 1
   },
   {
    "site": "studyinkorea",
    "published": "2026-11-01",
    "title": "Part-Time Work Eligibility and Reporting Procedures for D-2 Visa Holders",
    "url": "https://studyinkorea365.blogspot.com/2026/11/part-time-work-eligibility-and.html",
-   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/part-time-employment-regulation"
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/part-time-employment-regulation",
+   "round": 1
   },
   {
    "site": "korea365",
    "published": "2026-10-31",
    "title": "Korean National Pension System Lump-Sum Refund Eligibility and Withdrawal Procedures",
    "url": "https://korea365guide.blogspot.com/2026/10/korean-national-pension-system-lump-sum.html",
-   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht"
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht",
+   "round": 1
   },
   {
    "site": "korea365",
    "published": "2026-10-31",
    "title": "Korean National Pension System Participation and Refund Eligibility for Foreign Residents",
    "url": "https://korea365guide.blogspot.com/2026/10/korean-national-pension-system_0501278233.html",
-   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht"
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht",
+   "round": 1
   },
   {
    "site": "korea365",
    "published": "2026-11-06",
    "title": "Foreign Resident Income Tax Filing Procedures and Deadlines",
    "url": "https://korea365guide.blogspot.com/2026/11/foreign-resident-income-tax-filing.html",
-   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/foreign-resident-income-tax-filin"
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/foreign-resident-income-tax-filin",
+   "round": 1
   },
   {
    "site": "korea365",
    "published": "2026-11-06",
    "title": "National Health Insurance for Foreign Residents: Enrollment and Premiums",
    "url": "https://korea365guide.blogspot.com/2026/11/korean-national-health-insurance.html",
-   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-health-insurance."
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-health-insurance.",
+   "round": 1
   },
   {
    "site": "korea365",
    "published": "2026-11-10",
    "title": "National Pension Lump-Sum Refund for Foreign Workers",
    "url": "https://korea365guide.blogspot.com/2026/11/national-pension-service-lump-sum.html",
-   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht"
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/korean-national-pension-system.ht",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-26",
    "title": "Strategic TOPIK Preparation for Korean Academic Admission",
    "url": "https://sis-korea.blogspot.com/2026/10/how-to-build-your-study-pathway-to_0683024459.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/how-to-build-your-academic-pathway-fr"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/how-to-build-your-academic-pathway-fr",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-28",
    "title": "Korean University Admission Pathways and TOPIK Proficiency Benchmarks for International St",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission-pathways.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-29",
    "title": "Korean University Admission Pathways and TOPIK Proficiency Benchmarks for International Ap",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission-pathways_01106801758.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-29",
    "title": "Korean University Admission Requirements and Language Proficiency Milestones for Internati",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission_02094194147.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_076277195"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_076277195",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-30",
    "title": "Korean University Admission and TOPIK Proficiency Milestones",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission_0168422605.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-30",
    "title": "Korean University Admission Requirements and TOPIK Benchmarks for 2026",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission-pathways_01425734193.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-31",
    "title": "Korean University Admission Cycles and Language Proficiency Requirements for International",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission-cycles-and.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_076277195"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_076277195",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-10-31",
    "title": "Korean University Admission Logistics and TOPIK Proficiency Benchmarks for International S",
    "url": "https://sis-korea.blogspot.com/2026/10/korean-university-admission-logistics.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-11-01",
    "title": "TOPIK Milestones and Online Class Frameworks for Korean University Admissions",
    "url": "https://sis-korea.blogspot.com/2026/10/topik-milestones-and-online-class.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_016842260"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission_016842260",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-11-01",
    "title": "Korean University Admission Sequences and TOPIK Proficiency Benchmarks",
    "url": "https://sis-korea.blogspot.com/2026/11/korean-university-admission-sequences.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-11-05",
    "title": "Korean University Admission Pathways and TOPIK Benchmarks",
    "url": "https://sis-korea.blogspot.com/2026/11/korean-university-admission-pathways.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/how-to-build-your-academic-pathway-fr"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/how-to-build-your-academic-pathway-fr",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-11-06",
    "title": "Korean University Admission Sequences and TOPIK Benchmarks",
    "url": "https://sis-korea.blogspot.com/2026/11/korean-university-admission-sequences_0626925762.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-11-06",
    "title": "Korean University Admission Sequence: TOPIK and Required Documents",
    "url": "https://sis-korea.blogspot.com/2026/11/korean-university-admission-sequences_0877108455.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/11/korean-university-admission-sequences"
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/11/korean-university-admission-sequences",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-12-16",
    "title": "Effective TOPIK Preparation Steps and Online Korean Classes for International Admissions",
    "url": "https://sis-korea.blogspot.com/2026/12/effective-topik-preparation-steps-and.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes."
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes.",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-12-17",
    "title": "TOPIK Success: Your Online Class Guide to Korean University Admission",
    "url": "https://sis-korea.blogspot.com/2026/12/topik-success-your-online-class-guide.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes."
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes.",
+   "round": 1
   },
   {
    "site": "sis",
    "published": "2026-12-19",
    "title": "Blueprint for Balancing TOPIK Preparation and Online Korean Classes",
    "url": "https://sis-korea.blogspot.com/2026/12/blueprint-for-balancing-topik.html",
-   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes."
+   "reason": "same_topic_as:https://sis-korea.blogspot.com/2026/12/topik-preparation-and-online-classes.",
+   "round": 1
   },
   {
    "site": "krealestate",
    "published": "2026-10-27",
    "title": "Apartment Purchase Financing and DSR Constraints for Foreign Buyers in Korea",
    "url": "https://krealestate365.blogspot.com/2026/10/apartment-purchase-financing-and-dsr.html",
-   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/apartment-purchase-eligibility-a"
+   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/apartment-purchase-eligibility-a",
+   "round": 1
   },
   {
    "site": "krealestate",
    "published": "2026-11-01",
    "title": "Apartment Property Tax Obligations and Valuation Methods for Foreign Owners in Korea",
    "url": "https://krealestate365.blogspot.com/2026/10/apartment-property-tax-obligations-and.html",
-   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/residential-property-tax-obligat"
+   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/residential-property-tax-obligat",
+   "round": 1
   },
   {
    "site": "krealestate",
    "published": "2026-11-05",
    "title": "Foreign Property Purchase Rules and Financing Limits in Korea",
    "url": "https://krealestate365.blogspot.com/2026/11/apartment-purchase-eligibility-and.html",
-   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/apartment-purchase-eligibility-a"
+   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/apartment-purchase-eligibility-a",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-10-06",
    "title": "Metabolic Health Factors That Shape Your Daily Energy Levels",
    "url": "https://lab.k-health365.com/2026/10/understanding-fundamentals-of-metabolic_0510367087.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-10-06",
    "title": "Chronic Inflammation Indicators and Long-Term Wellness Tactics",
    "url": "https://lab.k-health365.com/2026/10/understanding-chronic-inflammation.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-10-07",
    "title": "Home Blood Pressure Monitors and Accurate Data Interpretation",
    "url": "https://lab.k-health365.com/2026/10/understanding-blood-pressure.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-10-09",
    "title": "Daily Lifestyle Adjustments for Stable Blood Pressure Control",
    "url": "https://lab.k-health365.com/2026/10/understanding-blood-pressure-management.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-10-10",
    "title": "Clinical Blood Pressure Readings and Regular Self-Monitoring",
    "url": "https://lab.k-health365.com/2026/10/understanding-blood-pressure-readings.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "khealth365",
    "published": "2026-12-19",
    "title": "탄수화물 단백질 지방 비율과 영양 섭취의 과학적 근거",
    "url": "https://lab.k-health365.com/2026/12/blog-post_19.html",
-   "reason": "same_topic_as:https://lab.k-health365.com/2026/12/blog-post_13.html"
+   "reason": "same_topic_as:https://lab.k-health365.com/2026/12/blog-post_13.html",
+   "round": 1
   },
   {
    "site": "kwellness_lab",
    "published": "2026-10-05",
    "title": "5 Essential Habits for Lifelong Health",
    "url": "https://glow.k-health365.com/2026/10/5-essential-habits-for-lifelong-health.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kwellness_lab",
    "published": "2026-10-06",
    "title": "Daily Habits That Build Robust Metabolic Health",
    "url": "https://glow.k-health365.com/2026/10/understanding-fundamentals-of-metabolic.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kwellness_lab",
    "published": "2026-10-07",
    "title": "Accurate Blood Pressure Tracking for Home Monitoring",
    "url": "https://glow.k-health365.com/2026/10/understanding-blood-pressure.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kwellness_lab",
    "published": "2026-10-10",
    "title": "Decoding Your Blood Pressure Readings for Better Heart Health",
    "url": "https://glow.k-health365.com/2026/10/understanding-blood-pressure_01771991346.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-05",
    "title": "Nursing Assistant Qualifications and Career Paths in Korea",
    "url": "https://job.k-health365.com/2026/10/understanding-role-and-qualification.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-06",
    "title": "Steps to Secure Your Certified Care Worker Role in Korea",
    "url": "https://job.k-health365.com/2026/10/understanding-pathway-to-becoming.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-06",
    "title": "Certified Care Worker Certification and Job Search Strategy",
    "url": "https://job.k-health365.com/2026/10/understanding-pathway-to-becoming_0934617816.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-27",
    "title": "보건복지 국가자격 응시 자격 검증과 실무 준비 절차",
    "url": "https://job.k-health365.com/2026/10/blog-post_440.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-28",
    "title": "보건의료 및 복지 분야 국가자격 취득 전 응시 자격 검증과 취업 준비 절차",
    "url": "https://job.k-health365.com/2026/10/blog-post_28.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-29",
    "title": "보건의료·돌봄·복지 국가자격 취득 전 응시 자격 확인과 채용 공고 분석 실무",
    "url": "https://job.k-health365.com/2026/10/blog-post_29.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-29",
    "title": "보건의료·복지 국가자격 취득 전 응시 자격 검증과 채용 공고 분석 실무",
    "url": "https://job.k-health365.com/2026/10/blog-post_307.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-10-30",
    "title": "보건의료 및 돌봄 분야 국가자격 취득을 위한 응시 요건 검증과 취업 준비 절차",
    "url": "https://job.k-health365.com/2026/10/blog-post_438.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_28.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_28.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-11-01",
    "title": "보건의료·돌봄·복지 국가자격 취득을 위한 응시 요건 검증과 실무 경로",
    "url": "https://job.k-health365.com/2026/11/blog-post.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_438.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_438.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-11-05",
    "title": "보건의료 및 돌봄 분야 국가자격 취득 전 응시 요건 검증과 취업 준비 절차",
    "url": "https://job.k-health365.com/2026/11/blog-post_05.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-11-06",
    "title": "보건의료·복지 국가자격 응시 요건 검증과 취업 준비 절차",
    "url": "https://job.k-health365.com/2026/11/blog-post_06.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_27.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-11-09",
    "title": "보건복지 자격 응시 요건 점검과 채용 공고 분석",
    "url": "https://job.k-health365.com/2026/11/blog-post_560.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_769.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_769.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-11-11",
    "title": "보건의료·복지 국가자격 응시 요건 확인과 공고 분석 방법",
    "url": "https://job.k-health365.com/2026/11/blog-post_474.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_29.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/10/blog-post_29.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-12-17",
    "title": "보건의료 및 돌봄 분야 자격증 취득 후 취업 지원 서류 준비와 공고 분석 실무",
    "url": "https://job.k-health365.com/2026/12/blog-post_17.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/12/blog-post_15.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/12/blog-post_15.html",
+   "round": 1
   },
   {
    "site": "kmedical_job_center",
    "published": "2026-12-18",
    "title": "국가자격 취득 후 보건의료 및 돌봄 현장 채용 공고 분석과 실무 지원 준비법",
    "url": "https://job.k-health365.com/2026/12/blog-post_18.html",
-   "reason": "same_topic_as:https://job.k-health365.com/2026/12/blog-post.html"
+   "reason": "same_topic_as:https://job.k-health365.com/2026/12/blog-post.html",
+   "round": 1
   },
   {
    "site": "korea_life_support365",
    "published": "2026-10-07",
    "title": "Government Subsidies and Support Funds in Republic of Korea: Verification, Eligibility, an",
    "url": "https://korea-life-support365.blogspot.com/2026/10/government-subsidies-and-support-funds.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "korea_life_support365",
    "published": "2026-10-08",
    "title": "Government Support Funds and Subsidies: A Practical Guide for Claiming Available Benefits",
    "url": "https://korea-life-support365.blogspot.com/2026/10/government-support-funds-and-subsidies.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "korea_life_support365",
    "published": "2026-10-09",
    "title": "Government Support Funds and Subsidies: A Practical Guide to Finding Eligible Benefits",
    "url": "https://korea-life-support365.blogspot.com/2026/10/government-support-funds-and-subsidies_0149973918.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "korea_life_support365",
    "published": "2026-10-10",
    "title": "Government Support Subsidies and Benefits: How to Identify and Apply for Eligible Programs",
    "url": "https://korea-life-support365.blogspot.com/2026/10/government-support-subsidies-and.html",
-   "reason": "english_article_on_korean_blog"
+   "reason": "english_article_on_korean_blog",
+   "round": 1
   },
   {
    "site": "korea_life_support365",
    "published": "2026-10-27",
    "title": "가족관계증명서 주민등록등본 발급 방법과 온라인 신청 가이드",
    "url": "https://korea-life-support365.blogspot.com/2026/10/blog-post_27.html",
-   "reason": "same_topic_as:https://korea-life-support365.blogspot.com/2026/10/blog-post_26.html"
+   "reason": "same_topic_as:https://korea-life-support365.blogspot.com/2026/10/blog-post_26.html",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-10-29",
    "title": "Registration Protocols for International Medical Tourism Agencies in South Korea",
    "url": "https://koreamedicaltour1.blogspot.com/2026/10/registration-protocols-for.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/registration-requirements-for"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/registration-requirements-for",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-10-30",
    "title": "Medical Tourism Patient Rights and Dispute Resolution Mechanisms in South Korea",
    "url": "https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-patient-rights-and_01005737109.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-patient-right"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-patient-right",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-10-30",
    "title": "Medical Coordination Services in South Korea",
    "url": "https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-coordination-and_01183017388.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-coordination-"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-coordination-",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-12-13",
    "title": "University Medical Centers Versus Specialized Clinics for International Patient Procedures",
    "url": "https://koreamedicaltour1.blogspot.com/2026/12/university-medical-centers-versus.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-12-14",
    "title": "University Hospital Centers, General Hospitals, and Private Aesthetic Clinics Compared for",
    "url": "https://koreamedicaltour1.blogspot.com/2026/12/university-hospital-centers-general.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized",
+   "round": 1
   },
   {
    "site": "koreamedicaltour1",
    "published": "2026-12-17",
    "title": "University Medical Centers, General Hospitals, and Private Clinics for International Proce",
    "url": "https://koreamedicaltour1.blogspot.com/2026/12/university-medical-centers-general.html",
-   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized"
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/12/general-hospitals-specialized",
+   "round": 1
   },
   {
    "site": "kworld365_kpop",
    "published": "2026-10-31",
    "title": "K-Pop Performance Venue Requirements and Technical Standards for Global Tours",
    "url": "https://kworld365.blogspot.com/2026/10/k-pop-performance-venue-requirements.html",
-   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-performance-logistics-and-globa"
+   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-performance-logistics-and-globa",
+   "round": 1
   },
   {
    "site": "kworld365_kpop",
    "published": "2026-11-01",
    "title": "K-Pop Music Copyright Registration and Intellectual Property Protection for Independent Pr",
    "url": "https://kworld365.blogspot.com/2026/11/k-pop-music-copyright-registration-and.html",
-   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-music-copyright-management-and."
+   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-music-copyright-management-and.",
+   "round": 1
   },
   {
    "site": "kworld365_kpop",
    "published": "2026-11-05",
    "title": "K-Pop Fan Cultural Heritage Tourism and Site Preservation Standards",
    "url": "https://kworld365.blogspot.com/2026/11/k-pop-fan-cultural-heritage-tourism-and.html",
-   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/global-k-pop-fan-tourism-and-cultural"
+   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/global-k-pop-fan-tourism-and-cultural",
+   "round": 1
   },
   {
    "site": "kworld365_kpop",
    "published": "2026-11-06",
    "title": "K-Pop Copyright Registration and Intellectual Property Rights",
    "url": "https://kworld365.blogspot.com/2026/11/k-pop-music-copyright-registration-and_01126096532.html",
-   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-music-copyright-management-and."
+   "reason": "same_topic_as:https://kworld365.blogspot.com/2026/10/k-pop-music-copyright-management-and.",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-10-28",
    "title": "Korean University Enrollment Requirements and TOPIK Proficiency Benchmarks for Internation",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollment.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollme"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollme",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-10-28",
    "title": "Korean University Admission Pathways and TOPIK Proficiency Requirements for International",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admission-pathways.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollme"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollme",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-10-30",
    "title": "TOPIK Proficiency Benchmarks and University Admission in Korea",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admission-pathways_01661845302.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-10-31",
    "title": "Korean University Admission Requirements and TOPIK Proficiency Benchmarks for Internationa",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admission_01800412758.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-11-05",
    "title": "Korean University Admissions and TOPIK Milestones",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/11/korean-university-admission-sequences_01220111775.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-11-06",
    "title": "TOPIK Proficiency And University Admission Sequences For Korea",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/11/korean-university-admission-sequences_0917801182.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-11-06",
    "title": "TOPIK Levels and Admission to Korean Universities",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/11/topik-proficiency-levels-and-academic.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/11/korean-university-admissio"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/11/korean-university-admissio",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-12-09",
    "title": "Online TOPIK Classes and Virtual Study Pathways for Vietnam-Based International Admissions",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/12/online-topik-classes-and-virtual-study.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/12/topik-preparation-framewor"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/12/topik-preparation-framewor",
+   "round": 1
   },
   {
    "site": "seoul_intl_school_guide",
    "published": "2026-12-19",
    "title": "Seoul International School Admissions Criteria and Curriculum Benchmarks for Expat Familie",
    "url": "https://seoulintlschoolguide.blogspot.com/2026/12/seoul-international-school-admissions.html",
-   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/12/seoul-expat-school-options"
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/12/seoul-expat-school-options",
+   "round": 1
+  },
+  {
+   "site": "kworld365",
+   "published": "2026-10-29",
+   "title": "K-Pop Music Copyright and Intellectual Property Protection for Independent Creators",
+   "url": "https://kworld365seoul.blogspot.com/2026/10/k-pop-music-copyright-and-intellectual.html",
+   "reason": "same_topic_as:https://kworld365seoul.blogspot.com/2026/10/k-pop-performance-rights-and.htm",
+   "round": 2
+  },
+  {
+   "site": "kstudy365",
+   "published": "2026-10-30",
+   "title": "Korean University Admission Protocols and Verification Steps",
+   "url": "https://kstudy365.blogspot.com/2026/10/korean-university-admission.html",
+   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/korean-university-enrollment-protocol",
+   "round": 2
+  },
+  {
+   "site": "kstudy365",
+   "published": "2026-10-30",
+   "title": "Korean University Admission Document Certification and Apostille Protocols",
+   "url": "https://kstudy365.blogspot.com/2026/10/korean-university-admission-document.html",
+   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/korean-university-admission.html",
+   "round": 2
+  },
+  {
+   "site": "kstudy365",
+   "published": "2026-10-31",
+   "title": "Korean University Degree Program Admission Eligibility and Document Verification Standards",
+   "url": "https://kstudy365.blogspot.com/2026/10/korean-university-degree-program.html",
+   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/korean-university-academic-eligibilit",
+   "round": 2
+  },
+  {
+   "site": "kstudy365",
+   "published": "2026-11-01",
+   "title": "Korean University Admission Document Certification and Legal Authentication Procedures",
+   "url": "https://kstudy365.blogspot.com/2026/11/korean-university-admission-document.html",
+   "reason": "same_topic_as:https://kstudy365.blogspot.com/2026/10/korean-university-enrollment.html",
+   "round": 2
+  },
+  {
+   "site": "kinsurance365",
+   "published": "2026-10-31",
+   "title": "Private Insurance Policy Premium Payment Methods and Automatic Deduction Procedures in Kor",
+   "url": "https://koreainsurance365.blogspot.com/2026/10/private-insurance-policy-premium.html",
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/10/private-insurance-policy-grac",
+   "round": 2
+  },
+  {
+   "site": "kinsurance365",
+   "published": "2026-11-11",
+   "title": "How to Read a Korean Private Health Insurance Contract",
+   "url": "https://koreainsurance365.blogspot.com/2026/11/private-health-insurance-contract-terms.html",
+   "reason": "same_topic_as:https://koreainsurance365.blogspot.com/2026/11/korean-private-medical-insura",
+   "round": 2
+  },
+  {
+   "site": "kfinance365",
+   "published": "2026-10-31",
+   "title": "National Pension Service Contribution Adjustments for Earned Income Variations",
+   "url": "https://kfinance365.blogspot.com/2026/10/national-pension-service-contribution.html",
+   "reason": "same_topic_as:https://kfinance365.blogspot.com/2026/10/understanding-south-korean-national",
+   "round": 2
+  },
+  {
+   "site": "kfinance365",
+   "published": "2026-11-06",
+   "title": "Korea ISA Contribution Limits and Withdrawal Rules",
+   "url": "https://kfinance365.blogspot.com/2026/11/tax-advantaged-individual-savings.html",
+   "reason": "same_topic_as:https://kfinance365.blogspot.com/2026/10/south-korean-tax-advantaged-savings",
+   "round": 2
+  },
+  {
+   "site": "medicaltour",
+   "published": "2026-10-29",
+   "title": "Medical Tourism Coordinators and Interpretation Support in Korea",
+   "url": "https://medical.k-health365.com/2026/10/medical-tourism-coordination-and_058978857.html",
+   "reason": "same_topic_as:https://medical.k-health365.com/2026/10/medical-tourism-coordination-and.htm",
+   "round": 2
+  },
+  {
+   "site": "koreanews",
+   "published": "2026-10-26",
+   "title": "공공데이터 포털과 통계청 자료로 정책 정보 검증",
+   "url": "https://koreanews365daily.blogspot.com/2026/10/blog-post_175.html",
+   "reason": "same_topic_as:https://koreanews365daily.blogspot.com/2026/10/blog-post_946.html",
+   "round": 2
+  },
+  {
+   "site": "kcrypto365",
+   "published": "2026-10-29",
+   "title": "Virtual Asset Service Provider Reporting Requirements for Korean Market Participants",
+   "url": "https://koreacrypto365.blogspot.com/2026/10/virtual-asset-service-provider.html",
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/virtual-asset-custody-and-cold-s",
+   "round": 2
+  },
+  {
+   "site": "kcrypto365",
+   "published": "2026-11-01",
+   "title": "Virtual Asset Income Taxation and Reporting Procedures for Korean Residents",
+   "url": "https://koreacrypto365.blogspot.com/2026/11/virtual-asset-income-taxation-and.html",
+   "reason": "same_topic_as:https://koreacrypto365.blogspot.com/2026/10/digital-asset-transaction-report",
+   "round": 2
+  },
+  {
+   "site": "jobinkorea",
+   "published": "2026-10-29",
+   "title": "Workplace Integration and Professional Retention for Foreign Hires in South Korea",
+   "url": "https://jobinkorea365.blogspot.com/2026/10/workplace-integration-and-professional.html",
+   "reason": "same_topic_as:https://jobinkorea365.blogspot.com/2026/10/workplace-communication-norms-and",
+   "round": 2
+  },
+  {
+   "site": "koreawedding",
+   "published": "2026-10-27",
+   "title": "Registration Procedures and Cultural Integration for International Marriages in South Kore",
+   "url": "https://koreawedding365.blogspot.com/2026/10/registration-procedures-and-cultural.html",
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/language-proficiency-and-cultur",
+   "round": 2
+  },
+  {
+   "site": "koreawedding",
+   "published": "2026-11-01",
+   "title": "Korean Wedding Hall Booking and Deposit Protocols for International Couples",
+   "url": "https://koreawedding365.blogspot.com/2026/11/korean-wedding-hall-booking-and-deposit.html",
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/navigating-financial-and-cultur",
+   "round": 2
+  },
+  {
+   "site": "koreawedding",
+   "published": "2026-11-14",
+   "title": "Dual-Language Communication Strategies and Daily Integration Milestones for International",
+   "url": "https://koreawedding365.blogspot.com/2026/11/dual-language-communication-strategies.html",
+   "reason": "same_topic_as:https://koreawedding365.blogspot.com/2026/10/language-proficiency-and-cultur",
+   "round": 2
+  },
+  {
+   "site": "kieca",
+   "published": "2026-11-05",
+   "title": "외국인 유학생을 위한 대한민국 대학 내 학술 및 문화 교류 네트워크 구축 실무",
+   "url": "https://kieca-korea.blogspot.com/2026/11/blog-post_05.html",
+   "reason": "same_topic_as:https://kieca-korea.blogspot.com/2026/10/blog-post_27.html",
+   "round": 2
+  },
+  {
+   "site": "kikorea",
+   "published": "2026-10-29",
+   "title": "Foreign Investor Registration and Capital Reporting Requirements for South Korean Market E",
+   "url": "https://ki-korea.blogspot.com/2026/10/foreign-investor-registration-and.html",
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-direct-investment-registration",
+   "round": 2
+  },
+  {
+   "site": "kikorea",
+   "published": "2026-11-01",
+   "title": "Foreign Investor Eligibility and Statutory Reporting Frameworks in South Korea",
+   "url": "https://ki-korea.blogspot.com/2026/11/foreign-investor-eligibility-and.html",
+   "reason": "same_topic_as:https://ki-korea.blogspot.com/2026/10/foreign-investment-incentives-and-tax.",
+   "round": 2
+  },
+  {
+   "site": "ksa",
+   "published": "2026-10-25",
+   "title": "외국인 유학생의 국내 대학 입학 및 비자 발급 핵심 절차",
+   "url": "https://ksa-korea.blogspot.com/2026/10/blog-post_25.html",
+   "reason": "same_topic_as:https://ksa-korea.blogspot.com/2026/10/blog-post_22.html",
+   "round": 2
+  },
+  {
+   "site": "koreataxlaw",
+   "published": "2026-10-29",
+   "title": "South Korean Residence Tax Obligations for Foreign Nationals",
+   "url": "https://koreataxnlaw.blogspot.com/2026/10/south-korean-residence-tax-obligations.html",
+   "reason": "same_topic_as:https://koreataxnlaw.blogspot.com/2026/10/south-korean-gift-tax-implications",
+   "round": 2
+  },
+  {
+   "site": "jobglobal",
+   "published": "2026-12-18",
+   "title": "Domestic Job Boards Versus Multinational Networks: Selecting Hiring Channels for Professio",
+   "url": "https://jobkoreaglobal.blogspot.com/2026/12/domestic-job-boards-versus.html",
+   "reason": "same_topic_as:https://jobkoreaglobal.blogspot.com/2026/12/domestic-job-portals-versus-glob",
+   "round": 2
+  },
+  {
+   "site": "studyinkorea",
+   "published": "2026-11-05",
+   "title": "Bank Account Opening Requirements and Procedures for International Students in Korea",
+   "url": "https://studyinkorea365.blogspot.com/2026/11/bank-account-opening-requirements-and.html",
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/health-insurance-requirements-a",
+   "round": 2
+  },
+  {
+   "site": "studyinkorea",
+   "published": "2026-11-06",
+   "title": "Monthly Budget Allocation Strategies for International Students in South Korea",
+   "url": "https://studyinkorea365.blogspot.com/2026/11/monthly-budget-allocation-strategies.html",
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi",
+   "round": 2
+  },
+  {
+   "site": "studyinkorea",
+   "published": "2026-11-06",
+   "title": "Library Membership for International Students in Korea",
+   "url": "https://studyinkorea365.blogspot.com/2026/11/public-library-access-and-study-space.html",
+   "reason": "same_topic_as:https://studyinkorea365.blogspot.com/2026/10/how-to-manage-your-monthly-livi",
+   "round": 2
+  },
+  {
+   "site": "korea365",
+   "published": "2026-10-23",
+   "title": "Mandatory Korean National Health Insurance Rules for Expats",
+   "url": "https://korea365guide.blogspot.com/2026/10/a-practical-guide-to-navigating-korean.html",
+   "reason": "same_topic_as:https://korea365guide.blogspot.com/2026/10/a-practical-guide-to-navigating_0",
+   "round": 2
+  },
+  {
+   "site": "krealestate",
+   "published": "2026-10-31",
+   "title": "Apartment Transaction Due Diligence Requirements for Foreign Buyers in South Korea",
+   "url": "https://krealestate365.blogspot.com/2026/10/apartment-transaction-due-diligence.html",
+   "reason": "same_topic_as:https://krealestate365.blogspot.com/2026/10/apartment-transaction-procedures",
+   "round": 2
+  },
+  {
+   "site": "koreamedicaltour1",
+   "published": "2026-10-31",
+   "title": "Medical Tourism Coordination and Financial Planning for International Patients in South Ko",
+   "url": "https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-coordination-and_01526199265.html",
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-documentation",
+   "round": 2
+  },
+  {
+   "site": "koreamedicaltour1",
+   "published": "2026-11-06",
+   "title": "Medical Tourism Coordination and Official Patient Support Systems in South Korea",
+   "url": "https://koreamedicaltour1.blogspot.com/2026/11/medical-tourism-coordination-and_0832712337.html",
+   "reason": "same_topic_as:https://koreamedicaltour1.blogspot.com/2026/10/medical-tourism-coordination-",
+   "round": 2
+  },
+  {
+   "site": "seoul_intl_school_guide",
+   "published": "2026-10-27",
+   "title": "Korean University Enrollment Pathways and TOPIK Proficiency Benchmarks",
+   "url": "https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-enrollment-pathways.html",
+   "reason": "same_topic_as:https://seoulintlschoolguide.blogspot.com/2026/10/korean-university-admissio",
+   "round": 2
   }
  ]
 }
