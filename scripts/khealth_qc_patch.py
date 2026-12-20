@@ -119,13 +119,20 @@ def main() -> int:
     user = os.environ.get("WP_USER") or "huh0303@gmail.com"
     if not password:
         raise SystemExit(f"missing secret {cfg['secret']}")
-    only = {int(x) for x in args.only.split(",") if x.strip()}
+    terms = [x.strip() for x in args.only.split(",") if x.strip()]
+    only = {int(x) for x in terms if x.isdigit()}
+    searches = [x for x in terms if not x.isdigit()]
     s = requests.Session()
     s.auth = (user, password)
     OUT.mkdir(parents=True, exist_ok=True)
     report, failed = [], 0
 
-    if args.mode == "dump":  # read-only: print raw title/content of --only ids
+    if args.mode == "dump":  # read-only: print raw title/content of --only ids (words = search)
+        for term in searches:
+            r = _get(s, f"{site}/wp-json/wp/v2/posts", params={"search": term, "per_page": 5, "_fields": "id,date,title"})
+            for hit in (r.json() if r.status_code == 200 else []):
+                print(f"SEARCH {term!r} -> {hit['id']} {hit['date']} {hit['title']['rendered']}")
+                only.add(int(hit["id"]))
         for pid in sorted(only):
             r = _get(s, f"{site}/wp-json/wp/v2/posts/{pid}", params={"context": "edit"})
             if r.status_code != 200:
