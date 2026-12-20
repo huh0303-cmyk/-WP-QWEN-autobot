@@ -1,0 +1,51 @@
+name: "Blogger — switch listed posts to draft (owner-approved list)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "true = switch to draft (default dry run). Only after the owner's yes."
+        type: boolean
+        default: false
+      limit:
+        description: "Max posts (0 = all)"
+        type: string
+        default: "0"
+      reason_prefix:
+        description: "Only reasons starting with this (blank = all)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger-set-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Switch to draft
+        env:
+          APPLY_CHANGES: ${{ inputs.apply_changes }}
+          LIMIT: ${{ inputs.limit }}
+          REASON_PREFIX: ${{ inputs.reason_prefix }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/blogger_set_draft.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blogger-set-draft-${{ github.run_id }}
+          path: artifacts/blogger-set-draft/
+          retention-days: 90
