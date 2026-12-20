@@ -87,7 +87,7 @@ def main():
                         "privacyStatus": st.get("privacyStatus"), "madeForKids": st.get("madeForKids"),
                         "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids"), "uploadStatus": st.get("uploadStatus"),
                         "studio_url": f"https://studio.youtube.com/video/{row['video_id']}/edit",
-                        "ok": s.get("channelId") == CHANNEL_ID and st.get("privacyStatus") == "private" and st.get("madeForKids") is False})
+                        "ok": s.get("channelId") == CHANNEL_ID and st.get("privacyStatus") == "private" and st.get("selfDeclaredMadeForKids") is False and st.get("madeForKids") in (False, None)})
         else:
             row["ok"] = False; row["verify"] = "not_found_yet"
         result["videos"].append(row)
