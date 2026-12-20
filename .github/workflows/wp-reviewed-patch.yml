@@ -1,0 +1,65 @@
+name: WordPress — reviewed in-place post fixes (any site)
+# Same safety as the K-Health365 patch: back up first, posts stay published,
+# nothing deleted or set private, each post read back after the write.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [dry, apply, dump]
+        default: dry
+      config:
+        description: patch file name under config/ (names its site and secret)
+        required: true
+      only:
+        description: optional comma separated post ids
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: wp-reviewed-patch
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests -q
+      - name: Apply reviewed fixes and read back
+        env:
+          WP_USER: huh0303@gmail.com
+          JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
+          JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
+          JOBKOREAGLOBALCOM: ${{ secrets.JOBKOREAGLOBALCOM }}
+          KHEALTH365COM: ${{ secrets.KHEALTH365COM }}
+          KTRIP365COM: ${{ secrets.KTRIP365COM }}
+          KVISA365COM: ${{ secrets.KVISA365COM }}
+          KFINANCE365COM: ${{ secrets.KFINANCE365COM }}
+          KIECAKOREAORG: ${{ secrets.KIECAKOREAORG }}
+          KOREA365ORG: ${{ secrets.KOREA365ORG }}
+          KOREACRYPTO365COM: ${{ secrets.KOREACRYPTO365COM }}
+          KOREAINSURANCE365COM: ${{ secrets.KOREAINSURANCE365COM }}
+          KOREAINVEST365COM: ${{ secrets.KOREAINVEST365COM }}
+          KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
+          KOREANEWS365COM: ${{ secrets.KOREANEWS365COM }}
+          KOREATAXNLAWCOM: ${{ secrets.KOREATAXNLAWCOM }}
+          KOREAWEDDING365COM: ${{ secrets.KOREAWEDDING365COM }}
+          KREALESTATE365COM: ${{ secrets.KREALESTATE365COM }}
+          KSKIN365COM: ${{ secrets.KSKIN365COM }}
+          KSTUDY365COM: ${{ secrets.KSTUDY365COM }}
+          KTECH365COM: ${{ secrets.KTECH365COM }}
+          KWORLD365COM: ${{ secrets.KWORLD365COM }}
+          OLIVEYOUNGKOREACOM: ${{ secrets.OLIVEYOUNGKOREACOM }}
+          STUDYINKOREA365COM: ${{ secrets.STUDYINKOREA365COM }}
+        run: python -u scripts/khealth_qc_patch.py --mode "${{ inputs.mode }}" --only "${{ inputs.only }}" --config "${{ inputs.config }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp-patch-${{ github.run_id }}
+          path: artifacts/khealth-qc/
+          retention-days: 90
