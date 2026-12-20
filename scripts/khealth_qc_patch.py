@@ -21,7 +21,13 @@ import sys
 import time
 from pathlib import Path
 
+import socket
+
 import requests
+
+# Try IPv4 addresses first, keep IPv6 as fallback (runner IPv6 is unreliable).
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_gai(*a, **k), key=lambda i: 0 if i[0] == socket.AF_INET else 1)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "khealth_qc_patches.json"
@@ -101,7 +107,7 @@ def _post(session, url, body):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["dry", "apply"], default="dry")
+    ap.add_argument("--mode", choices=["dry", "apply", "dump"], default="dry")
     ap.add_argument("--only", default="", help="comma separated post ids")
     ap.add_argument("--config", default="", help="patch file under config/ (default khealth_qc_patches.json)")
     args = ap.parse_args()
@@ -118,6 +124,17 @@ def main() -> int:
     s.auth = (user, password)
     OUT.mkdir(parents=True, exist_ok=True)
     report, failed = [], 0
+
+    if args.mode == "dump":  # read-only: print raw title/content of --only ids
+        for pid in sorted(only):
+            r = _get(s, f"{site}/wp-json/wp/v2/posts/{pid}", params={"context": "edit"})
+            if r.status_code != 200:
+                print(f"DUMP {pid} read {r.status_code}"); continue
+            p = r.json()
+            print(f"===== DUMP {pid} status={p.get('status')} date={p.get('date')} link={p.get('link')}")
+            print("TITLE:", p["title"]["raw"])
+            print("CONTENT:"); print(p["content"]["raw"]); print(f"===== END {pid}")
+        return 0
 
     for patch in cfg["patches"]:
         pid = int(patch["id"])
