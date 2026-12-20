@@ -26,6 +26,7 @@ from repair_blogger_images import stabilize_html_images
 from blogger_free_image import pick_image, insert_image
 from blogger_adsense_structure import repair_official_source_links, rules_for, structure_issues, HEADING_VARIANT_COUNT
 from automation_hub.blogspot_format import add_toc, related_block, image_alt, pick_labels
+from automation_hub.blogspot_quality_rules import same_topic
 import random
 from automation_hub.editorial_readability import format_article, validate_article_length
 
@@ -197,6 +198,9 @@ Language: {site['language']}. Return JSON only with title, content_html, labels,
 Cautious source-aware wording and no invented facts.
 Never start titles with generic gerunds such as Understanding, Navigating, Managing, Preparing, Exploring, Discovering, Learning, Choosing, Building, Improving, Protecting, Avoiding, Comparing, Using, Making, Handling, Planning, Creating, Developing, Evaluating, Addressing, Maintaining, Reducing, Preventing, Traveling, Living, Working, Investing, Saving, Applying, or Starting. Lead with the concrete subject, finding, decision, or reader outcome. Vary headline structures across articles.
 Never begin any English title with the generic country-first phrase “South Korean”. Lead with the actual company, market instrument, policy, event, data point, or reader decision; mention South Korea later only when it adds necessary context.
+Pick ONE specific subtopic inside the topic above that none of the recent titles below already covers
+(a different question, place, document, product type, step or reader situation). Do not write the same
+subject again with a reworded title; if the obvious subtopic is taken, choose another concrete one.
 Recent titles from this blog that must not be reused or lightly reworded:
 {chr(10).join("- " + x for x in (recent_titles or [])[:40]) or "- none available"}
 Write in a natural editorial voice with varied sentence structure. Never mention AI, language models,
@@ -285,6 +289,20 @@ Provide 1-3 short, highly relevant labels only.{hint}"""
     return title, body, labels, description, image_subject, seo_score, seo_failures
 
 
+def same_topic_issues(title: str, items: list, days: int = 21) -> list[str]:
+    """A new title that shares most content words with a post from the last `days` days."""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    out = []
+    for p in items:
+        try:
+            when = datetime.fromisoformat(str(p.get("published") or p.get("updated") or ""))
+        except ValueError:
+            continue
+        if when >= cutoff and same_topic(title, str(p.get("title", ""))):
+            out.append("REPETITION: same topic as a post from the last %d days: %s" % (days, p.get("title", "")))
+    return out[:2]
+
+
 def normalize_title(value: str) -> str:
     return re.sub(r"[^a-z0-9가-힣]+", "", str(value or "").casefold())
 
@@ -349,18 +367,21 @@ def main() -> int:
                 RESULT.write_text(json.dumps({"run_key": run_key, "updated_at": datetime.now(timezone.utc).isoformat(), "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
                 continue
             hint = ""
-            for attempt in range(4):
+            for attempt in range(6):
                 try:
                     title, body, labels, description, image_subject, seo_score, seo_failures = generate(site, hint, recent_titles)
                     validate_article_length(body)
                     duplicate_issues = repetition_issues(title, body, existing_items)
+                    # 2026-12-20 owner request: no blog may post the same topic again with a
+                    # reworded title (seoulintlschoolguide, krealestate365, koreamedicaltour1).
+                    duplicate_issues += same_topic_issues(title, existing_items)
                     if normalize_title(title) in recent_title_keys or duplicate_issues:
                         raise RuntimeError("duplicate title gate: " + ("; ".join(duplicate_issues[:3]) or "exact or normalized duplicate title"))
                     break
                 except (RuntimeError, ValueError) as gate_exc:  # ValueError covers JSONDecodeError (empty/non-JSON model output)
                     retriable = isinstance(gate_exc, ValueError) or any(
                         k in str(gate_exc) for k in ("adsense structure gate", "language mismatch", "quality gate", "duplicate title gate", "ARTICLE_LENGTH_BLOCKED", "SEO readiness gate"))
-                    if not retriable or attempt == 3:
+                    if not retriable or attempt == 5:
                         raise
                     print(f"generation retry {attempt + 1} for {site['key']}: {str(gate_exc)[:120]}")
                     _msg = str(gate_exc)
@@ -385,8 +406,10 @@ def main() -> int:
                             "Lead with one named document, question or step the reader can check before deciding.",
                             "Choose a different concrete decision within the assigned topic and lead with its practical consequence.",
                             "Take a fresh reader situation within the assigned topic and start with the specific outcome, not an action verb.",
+                            "Pick a narrower subtopic that no recent title covers (a different place, product type, rule or cost) and name it first.",
+                            "Write about a question readers ask that none of the recent titles answers, and put that question's subject first.",
                         )
-                        hint += ("\nHeadline retry " + str(attempt + 1) + ": " + headline_moves[attempt]
+                        hint += ("\nHeadline retry " + str(attempt + 1) + ": " + headline_moves[min(attempt, len(headline_moves) - 1)]
                                  + " Avoid how-to, versus/comparison, and generic country-first framing. "
                                    "Do not recycle any recent title's premise. Align the new body with the headline; "
                                    "do not add unverified facts or change the requested topic.")
