@@ -36,14 +36,15 @@ UA = {"User-Agent": "Mozilla/5.0 (London Project QC)"}
 
 
 def _get(session, url, **kw):
-    for attempt in range(4):
+    # 2026-12-20: some hosts drop runner connections for a minute or two.
+    for attempt in range(8):
         try:
-            r = session.get(url, timeout=60, headers=UA, **kw)
+            r = session.get(url, timeout=(20, 60), headers=UA, **kw)
             if r.status_code < 500:
                 return r
         except requests.RequestException:
             pass
-        time.sleep(3 * (attempt + 1))
+        time.sleep(15 * (attempt + 1))
     raise SystemExit(f"GET failed: {url}")
 
 
@@ -92,14 +93,14 @@ def run_sweep(s, site, sweep, mode, report) -> int:
 
 def _post(session, url, body):
     last = None
-    for attempt in range(4):
+    for attempt in range(6):
         try:
-            last = session.post(url, json=body, timeout=90, headers=UA)
+            last = session.post(url, json=body, timeout=(20, 90), headers=UA)
             if last.status_code < 500:
                 return last
         except requests.RequestException as exc:
             last = exc
-        time.sleep(5 * (attempt + 1))
+        time.sleep(15 * (attempt + 1))
     if isinstance(last, Exception):
         raise SystemExit(f"POST failed: {url}: {last}")
     return last
