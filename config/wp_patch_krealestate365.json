@@ -3,18 +3,8 @@
  "secret": "KREALESTATE365COM",
  "patches": [
   {
-   "id": 1423,
-   "title": "Foreign Buyers in Korea: Property Purchase and Lease Contract Steps Amid Market Stabilization Measures",
-   "replace": [
-    [
-     "such as the 증안펀드 (Stock Market Stabilization Fund)",
-     "such as the Stock Market Stabilization Fund"
-    ],
-    [
-     "Official valuation data from the <a href=\"https://krealestate365.com\" title=\"부동산 정보\">부동산 정보</a> portal",
-     "Official valuation data from <a href=\"https://krealestate365.com\" title=\"Korea real estate guide\">real estate information portals</a>"
-    ]
-   ]
+   "id": 1521,
+   "title": "How Foreigner Mortgage DSR Limits in Korea Affect Buyers"
   }
  ],
  "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
