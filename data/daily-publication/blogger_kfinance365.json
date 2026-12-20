@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-21-blogger_kfinance365-71f54f9c", "claimed_at": "2026-12-21T07:42:11.892648+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-21-blogger_kfinance365-71f54f9c", "claimed_at": "2026-12-21T07:42:11.892648+09:00", "run_id": 50690093910, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
