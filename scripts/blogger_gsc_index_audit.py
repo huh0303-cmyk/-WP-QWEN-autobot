@@ -123,8 +123,8 @@ def main():
             "ever_crawled": sum(1 for d in ok if d.get("lastCrawl")),
             "found_in_sitemap": sum(1 for d in ok if d.get("sitemaps")),
             "has_referring_page": sum(1 for d in ok if d.get("referrers")),
-            "robots_blocked": sum(1 for d in ok if d.get("robots") not in (None, "ALLOWED")),
-            "noindex": sum(1 for d in ok if d.get("indexing") not in (None, "INDEXING_ALLOWED", "INDEXING_STATE_UNSPECIFIED")),
+            "robots_blocked": sum(1 for d in ok if d.get("robots") == "DISALLOWED"),
+            "noindex": sum(1 for d in ok if str(d.get("indexing") or "").startswith("BLOCKED")),
             "canonical_differs": sum(1 for d in ok if d.get("googleCanonical") and d.get("userCanonical")
                                      and d["googleCanonical"] != d["userCanonical"]),
         }
