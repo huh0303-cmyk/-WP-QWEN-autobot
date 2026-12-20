@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:54:44.684150+00:00",
+  "generated_at": "2026-12-20T22:37:10.415095+00:00",
   "domains": {
     "k-trip365.com": {
       "provider": "GoDaddy.com, LLC",
@@ -62,10 +62,10 @@
       "error": ""
     },
     "oliveyoungkorea.com": {
-      "provider": "Gabia, Inc.",
-      "registered_date": "2025-10-06",
-      "expiry_date": "2027-10-06",
-      "error": ""
+      "provider": "",
+      "registered_date": "",
+      "expiry_date": "",
+      "error": "ConnectionError"
     },
     "koreacrypto365.com": {
       "provider": "HOSTINGER operations, UAB",
