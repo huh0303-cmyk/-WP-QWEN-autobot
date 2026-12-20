@@ -1,0 +1,37 @@
+{
+ "requested_at": "2026-12-20T11:45+09:00",
+ "run_id": "50571717022",
+ "channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+ "videos": [
+  {
+   "key": "minjoo-kimminseok-20261218",
+   "title": "김민석 민주당 대표 \"당명 '내란의 힘'으로 바꿔라\"",
+   "video_id": "F5EGoDBEhM4",
+   "upload": "uploaded",
+   "verified_channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+   "verified_channel_title": "서울저널",
+   "privacyStatus": "private",
+   "madeForKids": null,
+   "selfDeclaredMadeForKids": false,
+   "uploadStatus": "uploaded",
+   "studio_url": "https://studio.youtube.com/video/F5EGoDBEhM4/edit",
+   "ok": false
+  },
+  {
+   "key": "ppp-jeongjeomsik-20261218",
+   "title": "정점식 국민의힘 원내대표 \"대통령 침묵은 비겁한 짓\"",
+   "video_id": "uKpY4HsN-EM",
+   "upload": "uploaded",
+   "verified_channel_id": "UChRUdHZlXSjftAqBtdDNEWA",
+   "verified_channel_title": "서울저널",
+   "privacyStatus": "private",
+   "madeForKids": null,
+   "selfDeclaredMadeForKids": false,
+   "uploadStatus": "uploaded",
+   "studio_url": "https://studio.youtube.com/video/uKpY4HsN-EM/edit",
+   "ok": false
+  }
+ ],
+ "channel_title": "서울저널",
+ "status": "check"
+}
