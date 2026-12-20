@@ -1,0 +1,968 @@
+{
+  "brands": [
+    {
+      "brand_id": 7080348,
+      "timezone": "Asia/Seoul",
+      "networks": {
+        "instagramData": "seoultopik",
+        "tiktokData": "seoultopik",
+        "youtubeData": "UCdA24IuR-JE7qButWv5jLqA"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": 470489215,
+      "date": {
+        "dateTime": "2026-12-18T12:11:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489245,
+      "date": {
+        "dateTime": "2026-12-18T13:19:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489286,
+      "date": {
+        "dateTime": "2026-12-18T14:16:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489314,
+      "date": {
+        "dateTime": "2026-12-19T11:27:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489346,
+      "date": {
+        "dateTime": "2026-12-19T12:28:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489372,
+      "date": {
+        "dateTime": "2026-12-19T13:18:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489406,
+      "date": {
+        "dateTime": "2026-12-19T14:32:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489429,
+      "date": {
+        "dateTime": "2026-12-19T15:35:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489461,
+      "date": {
+        "dateTime": "2026-12-19T16:46:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489491,
+      "date": {
+        "dateTime": "2026-12-20T12:43:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489512,
+      "date": {
+        "dateTime": "2026-12-20T13:36:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489541,
+      "date": {
+        "dateTime": "2026-12-20T14:46:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470489568,
+      "date": {
+        "dateTime": "2026-12-20T15:52:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490128,
+      "date": {
+        "dateTime": "2026-12-18T12:05:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490150,
+      "date": {
+        "dateTime": "2026-12-18T13:13:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490175,
+      "date": {
+        "dateTime": "2026-12-18T14:10:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490204,
+      "date": {
+        "dateTime": "2026-12-19T11:21:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490254,
+      "date": {
+        "dateTime": "2026-12-19T12:22:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490281,
+      "date": {
+        "dateTime": "2026-12-19T13:12:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490334,
+      "date": {
+        "dateTime": "2026-12-19T14:26:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490388,
+      "date": {
+        "dateTime": "2026-12-19T15:29:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490406,
+      "date": {
+        "dateTime": "2026-12-19T16:40:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490429,
+      "date": {
+        "dateTime": "2026-12-20T12:37:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490489,
+      "date": {
+        "dateTime": "2026-12-20T13:30:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490557,
+      "date": {
+        "dateTime": "2026-12-20T14:40:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490616,
+      "date": {
+        "dateTime": "2026-12-20T15:46:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490951,
+      "date": {
+        "dateTime": "2026-12-18T12:35:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470490976,
+      "date": {
+        "dateTime": "2026-12-18T13:43:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491016,
+      "date": {
+        "dateTime": "2026-12-18T14:40:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491090,
+      "date": {
+        "dateTime": "2026-12-19T11:51:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491132,
+      "date": {
+        "dateTime": "2026-12-19T12:52:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491208,
+      "date": {
+        "dateTime": "2026-12-19T13:42:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491246,
+      "date": {
+        "dateTime": "2026-12-19T14:56:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491323,
+      "date": {
+        "dateTime": "2026-12-19T15:59:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491367,
+      "date": {
+        "dateTime": "2026-12-19T17:10:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491389,
+      "date": {
+        "dateTime": "2026-12-20T13:07:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491428,
+      "date": {
+        "dateTime": "2026-12-20T14:00:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491457,
+      "date": {
+        "dateTime": "2026-12-20T15:10:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    },
+    {
+      "id": 470491492,
+      "date": {
+        "dateTime": "2026-12-20T16:16:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "PENDING"
+        }
+      ],
+      "draft": false
+    }
+  ],
+  "error_diagnostics": [
+    {
+      "id": 470489215,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489245,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489286,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489314,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489346,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489372,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489406,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489429,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470489461,
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490128,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490150,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490175,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490204,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490254,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490281,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490334,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490388,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490406,
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490951,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470490976,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491016,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491090,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491132,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491208,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491246,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491323,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    },
+    {
+      "id": 470491367,
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "keys": [
+            "network",
+            "status",
+            "detailedStatus"
+          ],
+          "detail": "You have reached your Metricool account limit."
+        }
+      ]
+    }
+  ]
+}
