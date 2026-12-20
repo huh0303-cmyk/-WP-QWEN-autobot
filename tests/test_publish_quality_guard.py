@@ -41,3 +41,11 @@ def test_recent_duplicate():
     old = [{"title": "Labels Outline New Studio Album Timelines for K-Pop Group", "date_gmt": "2026-12-18T00:00:00"}]
     assert recent_duplicate("Labels Outline New Studio Album Timelines for K-Pop Groups", old, NOW)
     assert not recent_duplicate("Seoul Winter Festivals to Plan", old, NOW)
+
+
+def test_blogger_reworded_twins_are_same_topic():
+    from automation_hub.blogspot_quality_rules import same_topic
+    assert same_topic("Domestic Job Boards Versus Multinational Networks: Selecting Hiring Channels for Professional Roles",
+                      "Domestic Job Portals Versus Global Networks: Comparing Channels for Professional Roles")
+    assert not same_topic("Seven-Day Independent Seoul and Sokcho Coastal Route With Express Buses and Seafood Stops",
+                          "Ten-Day Independent Seoul, Jeonju, and Busan Route With Rail Passes")
