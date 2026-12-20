@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-20-blogger_kinsurance365-cacfb8c3", "claimed_at": "2026-12-20T16:18:47.406076+09:00", "run_id": 50595711864, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://koreainsurance365.blogspot.com/2026/12/foreign-resident-policy-comparison.html", "published_at": "2026-12-20T16:20:02.811+09:00"}
