@@ -1,5 +1,17 @@
 {
  "site": "https://kstudy365.com",
  "secret": "KSTUDY365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 2292,
+   "title": "International Student Admission Documents and Grade Evaluation Standards at Korean Universities",
+   "replace": [
+    [
+     "across the <strong>대학가</strong> (university town district)",
+     "across Korea's university districts"
+    ]
+   ]
+  }
+ ],
+ "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
 }
