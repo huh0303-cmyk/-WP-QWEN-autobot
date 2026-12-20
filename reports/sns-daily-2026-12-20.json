@@ -198,7 +198,8 @@
     "threads:chinese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
     "threads:korean_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
     "threads:seoul_journal1": "Known held: missing_token",
-    "threads:seoul_jisoo1": "Known held: prior HTTP401; not reauthenticated this preview"
+    "threads:seoul_jisoo1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "instagram:chinese_sos1": "BLOCKED: identity mismatch in live due run50570731314; no reservation or public write"
   },
   "tts_evidence": "reports/pinokio-tts-2026-12-20.json",
   "published": [
@@ -213,19 +214,16 @@
       "published_at_kst": "2026-12-20T10:05:37.328942+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-20:instagram:chinese_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "bounded_followup": {
     "automation_id": "277a9d4f-3519-43c7-9987-ca83d94074e4",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-20T11:30:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-20:instagram:chinese_sos1:1"
-    ],
-    "verification": "SupportedcreateACTIVE and exact localTOML id/kind/status/rule/targetthread readback confirmed; delete after sole check/terminal/date cutoff"
+    "remaining_targets": [],
+    "verification": "SupportedcreateACTIVE and exact localTOML id/kind/status/rule/targetthread readback confirmed; delete after sole check/terminal/date cutoff",
+    "final_check": "Sole11:30check complete: Chinese10 identitymismatch blocked before any write, no retry; supported temporarydelete confirmeddeleteStatusdeleted; daily retained"
   },
   "daily_automation_update": "Supportedupdate appended restoredcache+CPUoverrun hold/independent supervisor prerequisite and exactMetricool accountlimit diagnostic; original08:05KST schedule/ACTIVE/thread/notifications preserved and readbackverified",
   "followup_runs": [
@@ -237,6 +235,18 @@
       "skipped_blocked_due_destinations": 4,
       "unexpected_failures": 0,
       "meaning": "Korean10public; four knownblocked skip, not recovery; Chinese10future11:14"
+    },
+    {
+      "run_id": 50570731314,
+      "operation": "due",
+      "overall_conclusion": "success",
+      "published_destinations": 0,
+      "skipped_blocked_due_destinations": 8,
+      "unexpected_failures": 0,
+      "target_status": "BLOCKED_IDENTITY_MISMATCH",
+      "reservation_or_public_write_attempted": false,
+      "meaning": "WorkflowSUCCESS is only handled knownblockers; Chinese10 not public or reserved; Korean10 remains only currentday public destination"
     }
-  ]
+  ],
+  "current_remaining_ready_destinations": 0
 }

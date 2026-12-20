@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-20T10:07:36.569756+09:00",
+  "updated_at_kst": "2026-12-20T11:32:53.984125+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -30,10 +30,10 @@
       "test_public_url": "",
       "account_key": "chinese_sos1",
       "platform": "instagram",
-      "write_scope_verified": true,
-      "identity_verified": true,
-      "last_checked_run_id": "50562249424",
-      "current_readiness": "PREVIEW_READY; current-day publication not yet attempted",
+      "write_scope_verified": false,
+      "identity_verified": false,
+      "last_checked_run_id": "50570731314",
+      "current_readiness": "BLOCKED: identity mismatch; no publication attempted; exact authorized identity must be reverified",
       "last_verified_public_id": "18157734043538604",
       "last_verified_public_url": "https://www.instagram.com/p/DhFIyJ4kUiw/",
       "last_verified_account_id": "17841411010918367"
