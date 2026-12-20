@@ -184,6 +184,14 @@
       "image_title": "첫 복습",
       "image_subtitle": "",
       "model": "reviewed-lesson-010-2026-12-12"
+    },
+    "korean_sos1": {
+      "card_text": "① 안녕하세요, 저는 민수예요. · annyeonghaseyo, jeoneun minsu-yeyo\n안녕하세요 저는 민수예요 | 이름을 말하며 인사하는 표현\nHello, I am Minsu.\n\n② 고마워요, 내일 만나요. · gomawoyo, naeil mannayo\n고마워요 내일 만나요 | 감사 인사와 작별 인사를 함께 하는 말\nThank you. See you tomorrow.\n\n③ 미안하지만, 무슨 뜻이에요? · mianhajiman, museun tteusieyo\n미안하지만 무슨 뜨시에요 | 정중하게 뜻을 묻는 질문\nSorry, what does it mean?",
+      "model": "reviewed-lesson-010-2026-12-20"
+    },
+    "chinese_sos1": {
+      "card_text": "① 你好，我叫小明。 · nǐ hǎo, wǒ jiào Xiǎomíng\n니 하오 워 찌아오 샤오밍 | 안녕하세요, 제 이름은 샤오밍이에요\nHello, my name is Xiaoming.\n\n② 谢谢，明天见。 · xièxie, míngtiān jiàn\n씨에씨에 밍톈 찌엔 | 고마워요, 내일 만나요\nThank you. See you tomorrow.\n\n③ 对不起，这是什么意思？ · duìbuqǐ, zhè shì shénme yìsi\n뚜이부치 쩌 스 션머 이쓰 | 미안하지만, 이것은 무슨 뜻인가요\nSorry, what does this mean?",
+      "model": "reviewed-lesson-010-2026-12-20"
     }
   },
   "11": {

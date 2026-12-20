@@ -7,6 +7,8 @@ import difflib
 import json
 import os
 from pathlib import Path
+import signal
+import subprocess
 import sys
 import time
 import threading
@@ -35,7 +37,7 @@ def write_receipt(path, receipt):
 
 
 def start_runtime_deadline(seconds):
-    """Bound model loading/inference even when native code stops responding."""
+    """Secondary worker timer; the parent enforces the process-tree deadline."""
     def expired():
         sys.stderr.write('Pinokio speech runtime budget exhausted; saved checkpoints preserved.\n')
         sys.stderr.flush()
@@ -44,6 +46,38 @@ def start_runtime_deadline(seconds):
     timer.daemon=True
     timer.start()
     return timer
+
+
+def run_bounded(command, seconds):
+    """Supervise native inference from a separate, standard-library process.
+
+    Check wall time after every short wait so a suspended PC cannot extend the
+    budget on resume. The worker's GIL cannot prevent this parent from stopping
+    its own process tree, including Windows venv launcher descendants.
+    """
+    started = time.time()
+    worker = subprocess.Popen(command, start_new_session=os.name != 'nt')
+    while True:
+        remaining = seconds - (time.time() - started)
+        if remaining <= 0:
+            if worker.poll() is not None:
+                return worker.returncode
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/PID', str(worker.pid), '/T', '/F'],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               creationflags=subprocess.CREATE_NO_WINDOW,
+                               timeout=10, check=False)
+                if worker.poll() is None:
+                    worker.kill()
+            else:
+                os.killpg(worker.pid, signal.SIGKILL)
+            worker.wait(timeout=10)
+            sys.stderr.write('Pinokio speech runtime budget exhausted; process tree stopped; saved checkpoints preserved.\n')
+            return 124
+        try:
+            return worker.wait(timeout=min(1.0, remaining))
+        except subprocess.TimeoutExpired:
+            pass
 
 
 def main():
@@ -56,8 +90,12 @@ def main():
     parser.add_argument('--precision', choices=('float32', 'bfloat16'), default='float32',
                         help='Use bfloat16 for a bounded lower-memory CPU retry')
     parser.add_argument('--max-runtime-seconds', type=int, default=600)
+    parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.max_runtime_seconds<=0:parser.error('Runtime budget must be positive')
+    if not args.worker:
+        return run_bounded([sys.executable, str(Path(__file__).resolve()),
+                            *sys.argv[1:], '--worker'], args.max_runtime_seconds)
     start_runtime_deadline(args.max_runtime_seconds)
     app = Path(args.app_dir).resolve()
     if not (app/'qwen_tts').is_dir():

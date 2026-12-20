@@ -94,6 +94,10 @@ def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monk
     monkeypatch.setenv('META_BOOTSTRAP_DESTINATIONS','threads:korean_sos1')
     monkeypatch.setattr(publisher,'ROOT',tmp_path)
     monkeypatch.setattr(publisher,'STATE',tmp_path/'absent-state.json')
+    readiness=tmp_path/'readiness.json'
+    readiness.write_text(json.dumps({'targets':[{'platform':'threads','account_key':'korean_sos1',
+                                                'identity_verified':True,'write_scope_verified':True}]}))
+    monkeypatch.setattr(publisher,'READINESS',readiness)
     monkeypatch.setattr(publisher,'credentials',lambda:({('threads','korean_sos1'):('PRIVATE_TEST_TOKEN','')},[]))
     api=Mock(return_value={'id':'123','username':'korean_sos1'})
     commit=Mock(side_effect=AssertionError('Preview must not commit'))
