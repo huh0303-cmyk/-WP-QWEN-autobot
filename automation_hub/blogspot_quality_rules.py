@@ -18,12 +18,22 @@ _MONTHS.update({k[:3]: v for k, v in list(_MONTHS.items())})
 _EN_MONTH_YEAR = re.compile(r"\b(" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\.?\s+(20\d\d)\b", re.I)
 _KO_MONTH_YEAR = re.compile(r"(20\d\d)\s*년\s*(\d{1,2})\s*월")
 _PAST_YEAR = re.compile(r"\b(20(?:1\d|2[0-5]))\b")
+_SMALL = set("a an the and or of to in on for with from by at as is are vs into about amid than via per "
+             "your our their its how why what when where who new".split())
 # "What jobs Mounting evidence reveals": a keyword stuck in front of a sentence.
-_GLUED = re.compile(r"\b[a-z]{3,}\s+(?!I\b)[A-Z][a-z]{2,}\s+[a-z]{3,}\b")
 PLACEHOLDER = re.compile(
-    r"\b(?:Major\s+)?(?:Company|Label|Brand|Hospital|University|Agency|Firm|Group|Artist|Clinic|Bank|Store)\s+[A-D]\b(?![\w'’])"
-    r"|\[(?:insert|name|date|link|placeholder)[^\]]*\]|\bTBD\b|\blorem ipsum\b|○○|OO(?:병원|대학|회사|은행)|XX월",
-    re.I)
+    r"\b(?:Major\s+)?(?:Company|Label|Brand|Hospital|University|Agency|Firm|Group|Artist|Clinic|Bank|Store|Exchange)\s+[A-D]\b(?![\w'’-])"
+    r"|\[(?:[Ii]nsert|[Nn]ame|[Dd]ate|[Ll]ink|[Pp]laceholder)[^\]]*\]|\bTBD\b|\b[Ll]orem ipsum\b|○○|OO(?:병원|대학|회사|은행)|XX월")
+
+
+def _glued(t: str) -> bool:
+    words = t.split()
+    for i in range(1, len(words) - 1):
+        a, b, c = words[i], words[i + 1], words[i + 2] if i + 2 < len(words) else ""
+        if (re.fullmatch(r"[a-z]{3,}", a) and a not in _SMALL and re.fullmatch(r"[A-Z][a-z]{2,}", b)
+                and re.fullmatch(r"[a-z]{3,}", c or "x") and c not in _SMALL):
+            return True
+    return False
 STOP = set("a an the and or of to in on for with from by at as is are your you how what why when vs about "
            "korea korean seoul 2026 guide tips new best this that their its into after before".split())
 
@@ -58,7 +68,7 @@ def title_problems(title: str, language: str, on: date) -> list[str]:
     else:
         if HANGUL.search(t):
             out.append("hangul_in_english_title")
-        if _GLUED.search(t):
+        if _glued(t):
             out.append("keyword_glued_to_sentence")
     if PLACEHOLDER.search(t):
         out.append("placeholder_name")
