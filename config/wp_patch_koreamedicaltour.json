@@ -1,5 +1,15 @@
 {
  "site": "https://koreamedicaltour.com",
  "secret": "KOREAMEDICALTOURCOM",
- "patches": []
+ "patches": [
+  {
+   "id": 3048,
+   "title": "No VAT Refund on Plastic Surgery in Korea in 2026: Tax Rules for Foreigners"
+  },
+  {
+   "id": 3044,
+   "title": "Qualifying for Cosmetic Surgery Payment Plans in Korea"
+  }
+ ],
+ "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
 }
