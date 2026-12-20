@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-20-blogger_koreataxlaw-9496b074", "claimed_at": "2026-12-20T15:49:35.976292+09:00", "run_id": 50593143916, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/what-foreign-investors-must-know-about.html", "published_at": "2026-12-19T22:50:36.934-08:00"}
