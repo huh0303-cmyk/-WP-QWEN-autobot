@@ -14,6 +14,7 @@ import os
 import hashlib
 import random
 import socket
+import time
 from pathlib import Path
 import sys
 import uuid
@@ -103,8 +104,15 @@ def public_status(site, now):
         if result is None:
             return {'status': 'READ_ERROR', 'reason': last_error}
     else:
-        result = check(site)
-        if result['status'] not in {'public_post_found', 'no_public_post_in_response'}:
+        # 2026-12-20: Blogspot feeds often answer non-200 to a burst of parallel reads
+        # (11 of 32 blogs read as errors on 12-19 and were never dispatched). Retry with a pause.
+        for wait in (0, 6, 20):
+            if wait:
+                time.sleep(wait + random.uniform(0, 3))
+            result = check(site)
+            if result['status'] in {'public_post_found', 'no_public_post_in_response'}:
+                break
+        else:
             return {'status': 'READ_ERROR', 'reason': result['status']}
     raw = result.get('latest_published')
     try:
@@ -169,6 +177,17 @@ def is_rest_day(site_key, day):
     year, week, weekday = day.isocalendar()
     rng = random.Random(f'blogger-rest:{year}-{week}:{site_key}')
     return weekday in set(rng.sample(range(1, 8), min(rest, 6)))
+
+
+def published_yesterday(api, site_id, now):
+    """2026-12-20: a rest day is skipped when the blog had no post yesterday, so a
+    failed day followed by a rest day can never leave a blog silent for two days."""
+    try:
+        state, _ = api.load(site_id)
+    except Exception:  # noqa: BLE001 - unknown means publish, never rest
+        return False
+    yesterday = (now.date() - timedelta(days=1)).isoformat()
+    return state.get('day') == yesterday and state.get('status') == 'PUBLISHED'
 
 
 def slot_open(slot, now):
@@ -352,7 +371,7 @@ def main():
     now = datetime.now(KST)
     sites = sites_for(args.platform)
     api = GitHub(os.environ['GITHUB_REPOSITORY'], os.environ['GH_DISPATCH_TOKEN'])
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4 if args.platform == 'blogger' else 8) as pool:
         public = list(pool.map(lambda site: public_status(site, now), sites))
     pairs = list(zip(sites, public))
     # Every platform gets independent per-site random slots. Public inventory is
@@ -361,13 +380,15 @@ def main():
     pairs.sort(key=lambda pair: slots[pair[0]['site_id']])
     rows, dispatched = [], 0
     for site, result in pairs:
-        if args.platform == 'blogger' and is_rest_day(site.get('site_key', ''), now.date()) and result.get('status') != 'PUBLISHED':
+        if (args.platform == 'blogger' and is_rest_day(site.get('site_key', ''), now.date())
+                and result.get('status') != 'PUBLISHED' and published_yesterday(api, site['site_id'], now)):
             rows.append({'site_id': site['site_id'], 'url': site['url'], 'status': 'REST_DAY',
                          'slot_kst': slots[site['site_id']].strftime('%H:%M') if slots else ''})
             continue
         try:
             gate = slot_open(slots[site['site_id']], now) if slots else True
-            row, used = reconcile(site, result, api, now, gate and dispatched < args.max_dispatch)
+            row, used = reconcile(site, result, api, now, gate and dispatched < args.max_dispatch,
+                                    max_attempts=3 if args.platform == 'blogger' else 2)
             if slots:
                 row['slot_kst'] = slots[site['site_id']].strftime('%H:%M')
             dispatched += int(used)

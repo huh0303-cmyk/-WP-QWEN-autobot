@@ -37,6 +37,7 @@ def backlog(reports, now):
 # so the chain no longer depends on cron. Public repo: runner time is free.
 MAX_WAIT_SECONDS = int(os.getenv('FLOOR_MAX_WAIT_SECONDS', str(330 * 60)))
 NEXT_DAY_START = (6, 10)  # KST; first floor pass of a new day
+RETRY_STATUSES = {'READ_ERROR', 'RECONCILIATION_ERROR', 'DISPATCHED', 'RUNNING', 'AWAITING_PUBLIC', 'CLAIMED'}
 
 
 def next_wake(reports, now):
@@ -55,6 +56,12 @@ def next_wake(reports, now):
                 continue
             if slot > now:
                 future.append(slot)
+    # 2026-12-20: a site whose public read failed or that is still waiting for a retry
+    # is not finished; look again in ~20 minutes instead of sleeping until tomorrow.
+    retry = any(r.get('status') in RETRY_STATUSES for rep in reports if rep.get('day_kst') == now.date().isoformat()
+                for r in rep.get('sites', []))
+    if retry:
+        future.append(now + timedelta(minutes=19))
     if future:
         return min(future) + timedelta(minutes=1)
     tomorrow = (now + timedelta(days=1)).replace(hour=NEXT_DAY_START[0], minute=NEXT_DAY_START[1], second=0, microsecond=0)
@@ -76,8 +83,9 @@ def main():
         result['spread_wait_seconds']=gap
         print(json.dumps({'spread_wait_seconds': gap}), flush=True)
         time.sleep(gap)
-        platform=next(iter(due)) if len(due)==1 else ''
-        result['successor_run_id']=api.dispatch('daily-publication-floor.yml',{'platform':platform})
+        # 2026-12-20: always run both platforms. Passing 'wordpress' alone skipped the
+        # Blogger job for the rest of 12-19 (kfinance365, theseouljournal got no post).
+        result['successor_run_id']=api.dispatch('daily-publication-floor.yml',{'platform':''})
     elif os.getenv('FLOOR_SELF_SCHEDULE', 'true').lower() == 'true':
         now=datetime.now(KST)
         wake=next_wake(reports, now)
