@@ -190,7 +190,7 @@ def test_blogger_draft_retry_keeps_attempt_budget_and_quality_thresholds():
     from pathlib import Path
     source = (Path(__file__).resolve().parents[1] / "scripts" / "publish_blogger_33_now.py").read_text(encoding="utf-8")
     assert "BLOGGER_SEO_MIN_SCORE = 70" in source
-    assert "for attempt in range(4):" in source
+    assert "for attempt in range(6):" in source
     assert "if not (2500 <= visible_chars <= 4500):" in source
     assert "raise RejectedBloggerDraft(f\"body length quality gate:" in source
     assert "raise RejectedBloggerDraft(\"language mismatch:" in source
