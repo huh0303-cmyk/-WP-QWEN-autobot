@@ -90,7 +90,12 @@ def same_topic(a: str, b: str, threshold: float = 0.5) -> bool:
     wa, wb = content_words(a), content_words(b)
     if len(wa) < 3 or len(wb) < 3:
         return False
-    return len(wa & wb) / len(wa | wb) >= threshold
+    if len(wa & wb) / len(wa | wb) >= threshold:
+        return True
+    # 2026-12-20 audit: reworded twins ("Domestic Job Boards Versus Multinational Networks" /
+    # "Domestic Job Portals Versus Global Networks") slipped under the word overlap test.
+    from difflib import SequenceMatcher
+    return SequenceMatcher(None, html.unescape(a).casefold(), html.unescape(b).casefold()).ratio() >= 0.72
 
 
 def korean_share(body_html: str) -> float:
