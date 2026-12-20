@@ -32,6 +32,11 @@ def test_placeholders_and_empty_tables():
     assert body_issues("<table><tr><td>Major Label A</td><td></td></tr><tr><td></td><td>-</td></tr></table>")
     assert not body_issues("<table><tr><td>HYBE</td><td>Jan 5</td></tr></table>")
     assert not body_issues("<p>Ask the store a question before you buy.</p>")
+    checklist = "<table><tr><th>항목</th><th>여부</th><th>메모</th></tr>" + "<tr><td>걷기</td><td><input type=\"checkbox\"></td><td></td></tr>" * 5 + "</table>"
+    assert not body_issues(checklist)
+    schedule = "<table><tr><td>오전</td><td></td><td>휴식</td></tr><tr><td>오후</td><td>걷기</td><td></td></tr></table>"
+    assert not body_issues(schedule)
+    assert body_issues("<table><tr><td>A</td><td>B</td></tr><tr><td></td><td></td></tr></table>")
     assert body_issues("<p>Group B and Label C announced dates.</p>")
 
 

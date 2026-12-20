@@ -99,10 +99,17 @@ def body_issues(html: str) -> list[str]:
     hits = sorted(set(m.group(0) for m in PLACEHOLDER.finditer(text)))
     if hits:
         out.append("placeholder names: " + ", ".join(hits[:5]))
+    # A checkbox or a memo column left blank on purpose is fine; a fully blank row or a
+    # mostly blank table is not (jobinkorea365 1656: 15 of 15 blank; 1729: one blank row).
+    def _blank(cell):
+        return "<input" not in cell.lower() and not re.sub(r"<[^>]+>|&nbsp;|\s|-|—|N/?A|TBD", "", cell, flags=re.I)
     cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", text, re.I | re.S)
-    empty = [c for c in cells if not re.sub(r"<[^>]+>|&nbsp;|\s|-|—|N/?A|TBD", "", c, flags=re.I)]
-    if cells and len(empty) >= max(2, len(cells) // 4):
-        out.append(f"{len(empty)} of {len(cells)} table cells are empty")
+    empty = [c for c in cells if _blank(c)]
+    rows = [re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.I | re.S)
+            for r in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.I | re.S)]
+    blank_rows = [r for r in rows if r and all(_blank(c) for c in r)]
+    if blank_rows or (cells and len(empty) * 2 >= len(cells) and len(cells) >= 4):
+        out.append(f"{len(empty)} of {len(cells)} table cells are empty ({len(blank_rows)} blank rows)")
     return out
 
 
