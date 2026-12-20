@@ -8,7 +8,21 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import unquote
 
+import socket
+
 import requests
+
+# 2026-12-20: seven sites failed on 2026-12-12 with "Network is unreachable"
+# because the runner tried their IPv6 route. Resolve IPv4 only, as the
+# publishing floor already does.
+_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_only(host, port, family=0, type=0, proto=0, flags=0):
+    return _getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+
+socket.getaddrinfo = _ipv4_only
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation_hub.adsense_preapproval import PREAPPROVAL_DOMAINS, strip_affiliate
