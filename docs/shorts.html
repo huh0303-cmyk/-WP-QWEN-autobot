@@ -74,6 +74,26 @@ th{color:var(--sub);font-weight:700}
   <div class="note">재사용 허용(CC BY) 실제 영상 장면 + Qwen3-TTS 소희 목소리 + 자막. 쿠팡 파트너스 고지와 원본 출처를 화면에 넣습니다. 실제 연예인 닮은꼴 AI 영상은 쓰지 않습니다.</div></div>
 </div>
 
+<h2>사용 방법</h2>
+<details open><summary>서울저널 정치 쇼츠 (원음 + 자막)</summary><ol>
+ <li>유튜브에서 국회방송·정당 공식 채널 영상을 열고, 크롬 오른쪽 위 쇼츠 1218 아이콘을 누릅니다.</li>
+ <li>포맷 '정치 원음'을 고르고, 헤딩(큰 제목, 줄바꿈은 |)과 정보 띠(인물 · 날짜 · 자리)를 적습니다.</li>
+ <li>허락 종류(official 또는 cc), 허락 근거, 출처 표기를 적고 '대기열에 담기'를 누릅니다.</li>
+ <li>'내보내기'로 shorts1218_queue.json 을 다운로드 폴더에 저장합니다.</li>
+ <li>Claude에게 "대기열 돌려줘"라고 말합니다. 내려받기·자막·렌더는 Claude가 PC에서 돌립니다. <span class="na">(한 번에 누르는 실행 버튼: 아직 없음)</span></li>
+ <li>확장의 '검수 화면'에서 MP4와 같은 이름의 manifest.json 을 골라 승인/반려합니다.</li>
+ <li>Claude에게 "비공개로 올려줘"라고 말하면 서울저널에 비공개로 올립니다. <span class="na">(확장에서 바로 올리는 버튼: 아직 없음)</span></li>
+</ol></details>
+<details><summary>쇼핑 · 뷰티 · 반려용품 쇼츠 (나레이션)</summary><ol>
+ <li>재사용 허용(CC BY) 영상을 열고 쇼츠 1218 아이콘을 누릅니다.</li>
+ <li>포맷을 고르고 허락 종류 cc, 근거, 출처를 적고 '대기열에 담기' → '내보내기'를 누릅니다.</li>
+ <li>Claude에게 "쇼핑 쇼츠 만들어줘"라고 말합니다. 대본은 Claude가 씁니다. <span class="na">(대본 자동 작성: 아직 없음)</span></li>
+ <li>Claude가 PC에서 Qwen3-TTS 목소리로 렌더합니다. 쿠팡 파트너스 고지와 출처가 화면에 들어갑니다.</li>
+ <li>검수 화면에서 승인/반려합니다.</li>
+ <li>올릴 채널은 총장님이 정합니다. <span class="na">(채널별 업로드: 아직 없음)</span></li>
+</ol></details>
+<p class="note">전체 설명서: london-2027 저장소 shorts1218/USAGE.md</p>
+
 <h2>만드는 흐름</h2>
 <div class="step"><b>1</b><div><b style="background:none;color:var(--ink);padding:0">크롬 확장</b> · 영상 주소를 대기열에 넣고, 재사용 허락(CC BY)을 확인하고, 다 만든 영상을 검수합니다.</div></div>
 <div class="step"><b>2</b><div><b style="background:none;color:var(--ink);padding:0">총장님 PC</b> · 원본 내려받기(서버는 유튜브가 막음), Qwen3-TTS 목소리, 자막 인식.</div></div>
