@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-20-blogger_kworld365-44e22844", "claimed_at": "2026-12-20T11:19:51.389833+09:00", "run_id": 50569744276, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://kworld365seoul.blogspot.com/2026/12/mapo-gu-seasonal-cafe-hopping-routines.html", "published_at": "2026-12-19T18:20:55.466-08:00"}
