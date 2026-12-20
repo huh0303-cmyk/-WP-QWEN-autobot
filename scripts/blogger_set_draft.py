@@ -9,6 +9,7 @@ Env: APPLY_CHANGES, LIMIT (0 = all), REASON_PREFIX (optional filter), BLOGGER_GO
 from __future__ import annotations
 
 import json
+import re
 import os
 import sys
 import time
@@ -65,6 +66,10 @@ def main():
             rec["status"] = "skipped:already_" + str(post.get("status", "")).lower()
             log.append(rec)
             continue
+        # which publisher made it: the hidden marker comment it left at the top
+        m = re.search(r"<!--\s*((?:blogger33|automation-job|london|chrisbot|platform)[^>]{0,80}?)\s*-->", post.get("content", ""), re.I)
+        rec["origin"] = m.group(1).split(":")[0] if m else "no_marker"
+        rec["published_at"] = post.get("published", "")
         if not APPLY:
             rec["status"] = "dry_run"
             done += 1
@@ -86,7 +91,7 @@ def main():
     print(json.dumps({"apply": APPLY, "queue": len(queue), "done": done,
                       "statuses": Counter(x["status"].split(" ")[0] for x in log)}, ensure_ascii=False))
     for x in log:
-        print(x["status"], x["site"], x["url"])
+        print(x["status"], x["site"], x.get("origin", ""), x.get("published_at", "")[:16], x["url"])
     if any(x["status"].startswith("failed") for x in log):
         sys.exit(1)
 
