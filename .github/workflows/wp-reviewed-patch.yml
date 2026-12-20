@@ -18,7 +18,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: wp-reviewed-patch
+  group: wp-reviewed-patch-${{ inputs.config }}
   cancel-in-progress: false
 jobs:
   patch:
