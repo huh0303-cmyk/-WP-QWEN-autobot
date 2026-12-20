@@ -5,6 +5,8 @@ import html, json, os, re, sys, time
 from pathlib import Path
 from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
+from automation_hub.blogspot_quality_rules import assert_blog_language  # noqa: E402  (2026-12-20 language guard)
 import quality_scan_v3 as Q  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +88,8 @@ def main():
             if mf.exists() and site.startswith("blogger_"):
                 meta = json.loads(mf.read_text(encoding="utf-8"))
                 payload.update({k: meta[k] for k in ("title", "labels") if k in meta})
+            if site.startswith("blogger_"):
+                assert_blog_language(bid[site], payload.get("title", ""), final)
             rr = requests.patch(u, headers=H, json=payload, timeout=60) if site.startswith("blogger_") else requests.post(u, auth=auth, json={"content": final}, timeout=60)
             rec["status"] = "rewritten" if rr.ok else f"failed {rr.status_code}"
         except Exception as e:  # noqa: BLE001

@@ -101,3 +101,62 @@ def same_topic(a: str, b: str, threshold: float = 0.5) -> bool:
 def korean_share(body_html: str) -> float:
     letters = re.findall(r"[A-Za-z가-힣]", plain(body_html))
     return sum(1 for c in letters if "가" <= c <= "힣") / max(1, len(letters))
+
+
+# --- Blog language guard (2026-12-20) ---------------------------------------
+# 35 English articles sat on the 7 Korean Blogspot blogs (all published 2026-10-05..10).
+# Cause: the Korean-only check was added to publish_blogger_33_now.py on 2026-10-06 20:37
+# KST, but (1) posts from before that had none, and (2) the VPS runner kept publishing
+# from its own older copy of the script until 10-10. Other writers (platform queue
+# adapter, one-off publishers, rewrite scripts) never had the check at all.
+# Every code path that creates or rewrites a Blogger post now calls this guard.
+_LANG_BY_BLOG: dict[str, str] | None = None
+
+
+def blog_language(blog_id: str) -> str:
+    """'ko' or 'en' for a Blogger blog id, from config/content_engine_profiles.json."""
+    global _LANG_BY_BLOG
+    if _LANG_BY_BLOG is None:
+        import json
+        from pathlib import Path
+        _LANG_BY_BLOG = {}
+        try:
+            prof = json.loads((Path(__file__).resolve().parents[1] / "config/content_engine_profiles.json")
+                              .read_text(encoding="utf-8"))["profiles"]
+            for r in prof:
+                bid = str(r.get("blogspot", {}).get("destination_id", "") or "")
+                if bid:
+                    _LANG_BY_BLOG[bid] = "ko" if str(r.get("language", "")).lower().startswith("ko") else "en"
+        except (OSError, ValueError, KeyError):
+            pass
+    return _LANG_BY_BLOG.get(str(blog_id), "")
+
+
+def language_guard_issues(blog_id: str, title: str, body_html: str) -> list[str]:
+    """Reasons a post must not be written to this blog because of its language."""
+    lang = blog_language(blog_id)
+    if not lang:
+        return []
+    out = []
+    share = korean_share(body_html) if body_html else None
+    if lang == "ko":
+        if share is not None and share < 0.5:
+            out.append(f"Korean blog: article body is only {share:.0%} Korean")
+        if title and not HANGUL.search(title):
+            out.append("Korean blog: title has no Korean")
+    else:
+        if title and HANGUL.search(title):
+            out.append("English blog: title contains Korean")
+        if share is not None and share > 0.2:
+            out.append(f"English blog: article body is {share:.0%} Korean")
+    return out
+
+
+class BlogLanguageError(RuntimeError):
+    pass
+
+
+def assert_blog_language(blog_id: str, title: str, body_html: str) -> None:
+    issues = language_guard_issues(blog_id, title, body_html)
+    if issues:
+        raise BlogLanguageError("language guard: " + "; ".join(issues))

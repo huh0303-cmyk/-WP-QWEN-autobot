@@ -11,6 +11,8 @@ from urllib.parse import parse_qs, quote_plus, unquote, urlparse
 import requests
 from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
+from automation_hub.blogspot_quality_rules import assert_blog_language  # noqa: E402  (2026-12-20 language guard)
 import quality_scan_v3 as Q  # noqa: E402
 from audit_titles_images_v2 import ROOT  # noqa: E402
 
@@ -285,6 +287,7 @@ def main():
                 rec["status"] = "dry_run_ok"; log.append(rec); print("dry_run_ok", c["site"], c["id"], size, len(ev), flush=True); continue
             (BAK / f"{c['site']}-{c['id']}.html").write_text(body, encoding="utf-8")
             if c["site"].startswith("blogger_"):
+                assert_blog_language(c["blog_id"], c.get("title", ""), final)
                 rr = requests.patch(u, headers=H, json={"content": final}, timeout=60)
             else:
                 rr = requests.post(f"{s['url']}/wp-json/wp/v2/posts/{c['id']}", auth=auth, json={"content": final}, timeout=60)

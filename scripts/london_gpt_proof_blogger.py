@@ -30,6 +30,9 @@ def main():
             if row.get("title","").strip()==TITLE:
                 result={"platform":"blogger","status":"existing","post_id":row["id"],"url":row.get("url"),"title":TITLE}
                 (out/"london-gpt-blogger-proof.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8");print(json.dumps(result));return
+    import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
+    from automation_hub.blogspot_quality_rules import assert_blog_language
+    assert_blog_language(BLOG_ID, TITLE, CONTENT)  # 2026-12-20 language guard
     r=requests.post(f"https://www.googleapis.com/blogger/v3/blogs/{BLOG_ID}/posts/",headers=h,params={"isDraft":"false"},json={"kind":"blogger#post","title":TITLE,"content":CONTENT,"labels":LABELS},timeout=45)
     r.raise_for_status(); row=r.json()
     result={"platform":"blogger","status":"published","post_id":row.get("id"),"url":row.get("url"),"title":TITLE}

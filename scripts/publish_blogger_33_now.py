@@ -26,7 +26,7 @@ from repair_blogger_images import stabilize_html_images
 from blogger_free_image import pick_image, insert_image
 from blogger_adsense_structure import repair_official_source_links, rules_for, structure_issues, HEADING_VARIANT_COUNT
 from automation_hub.blogspot_format import add_toc, related_block, image_alt, pick_labels
-from automation_hub.blogspot_quality_rules import same_topic
+from automation_hub.blogspot_quality_rules import same_topic, assert_blog_language
 import random
 from automation_hub.editorial_readability import format_article, validate_article_length
 
@@ -455,6 +455,7 @@ def main() -> int:
                 from automation_hub.coupang_partners import apply_footer
                 affiliate_lang = "ko" if re.search(r"[가-힣]", body) else "en"
                 body = apply_footer(body, title, site.get("key", ""), affiliate_lang)
+            assert_blog_language(site["id"], title, body)  # 2026-12-20: last check before the post is created
             response = requests.post(endpoint, params={"isDraft": "true" if insert_is_draft else "false"}, headers=headers,
                                      json={"kind": "blogger#post", "title": title, "content": body, "labels": labels}, timeout=30)
             response.raise_for_status()
