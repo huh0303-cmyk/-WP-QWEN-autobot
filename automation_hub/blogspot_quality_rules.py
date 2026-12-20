@@ -62,8 +62,9 @@ def title_problems(title: str, language: str, on: date) -> list[str]:
         if (int(m.group(1)), int(m.group(2))) < (on.year, on.month):
             out.append("past_month")
     if ko:
-        latin_words = re.findall(r"\b[A-Za-z][A-Za-z'’\-]+\b", t)
-        if len(latin_words) >= 3:
+        letters = re.findall(r"[A-Za-z가-힣]", t)
+        latin = sum(1 for c in letters if c.isascii())
+        if letters and latin / len(letters) >= 0.5:
             out.append("english_in_korean_title")
     else:
         if HANGUL.search(t):
@@ -90,3 +91,8 @@ def same_topic(a: str, b: str, threshold: float = 0.5) -> bool:
     if len(wa) < 3 or len(wb) < 3:
         return False
     return len(wa & wb) / len(wa | wb) >= threshold
+
+
+def korean_share(body_html: str) -> float:
+    letters = re.findall(r"[A-Za-z가-힣]", plain(body_html))
+    return sum(1 for c in letters if "가" <= c <= "힣") / max(1, len(letters))

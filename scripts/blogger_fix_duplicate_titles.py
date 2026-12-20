@@ -27,6 +27,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import economy_text  # noqa: E402
 from automation_hub.editorial_language_policy import title_cliches  # noqa: E402
+from automation_hub.blogspot_quality_rules import title_problems, korean_share  # noqa: E402
+from datetime import datetime
 
 APPLY = os.environ.get("APPLY_CHANGES", "false").lower() == "true"
 LIMIT = int(os.environ.get("LIMIT", "0") or 0)
@@ -66,7 +68,7 @@ def destinations():
     for row in prof:
         b = row.get("blogspot", {})
         if b.get("destination_id") and b.get("ready_for_automation") and (not SITE_KEY or row["site_key"].lower() == SITE_KEY):
-            yield row["site_key"], str(b["destination_id"]), b.get("url", "")
+            yield row["site_key"], str(b["destination_id"]), b.get("url", ""), row.get("language", "en")
 
 
 def live_posts(h, blog_id):
@@ -99,17 +101,32 @@ def flag(posts):
                 if len(w) >= 3 and len(wq) >= 3 and len(w & wq) / len(w | wq) >= 0.8:
                     out[k] = "near_duplicate_of:" + q["url"]
                     break
+        if k not in out:
+            # 2026-12-20: also retitle titles that break the shared quality rules
+            # (past month/year, keyword glued to a sentence, wrong language, placeholder).
+            # A Korean blog post whose whole body is English is left for the owner's draft list.
+            ko_blog = str(p.get("lang", "")).lower().startswith("ko")
+            if not (ko_blog and korean_share(p.get("content", "")) < 0.5):
+                when = datetime.fromisoformat(p["published"]).date() if p.get("published") else datetime.now().date()
+                probs = title_problems(p["title"], p.get("lang", "en"), when)
+                if probs:
+                    out[k] = "title_rule:" + ",".join(probs)
         seen_exact.setdefault(n, p["url"])
         seen_blog[p["site"]].append(p)
     return out
 
 
+def is_ko(p):
+    lang = str(p.get("lang", "")).lower()
+    return lang.startswith("ko") if lang else bool(HANGUL.search(p["title"]))
+
+
 def new_title(p, avoid):
-    ko = bool(HANGUL.search(p["title"]))
+    ko = is_ko(p)
     text = plain(p["content"])[:1800]
     heads = [plain(h) for h in re.findall(r"(?is)<h2[^>]*>(.*?)</h2>", p["content"])][:8]
     limit = "38 Korean characters" if ko else "62 characters, Title Case"
-    prompt = f"""You are the editor of the blog {p['blog_url']}. This published article has the same or almost the same title as another article, so it needs its own title.
+    prompt = f"""You are the editor of the blog {p['blog_url']}. This published article needs a new title: its current one duplicates another article or breaks a title rule (wrong language, a keyword stuck in front of a sentence, an old month or year).
 Write ONE new title that names what THIS article specifically covers, based only on its text below.
 Rules: language {'Korean' if ko else 'English'}; at most {limit}; put the main keyword first; no clickbait, no colon lists like "7 things";
 do not start with How to, A guide to, Understanding, Navigating, Managing, Preparing, Exploring; no year other than 2026 (prefer none);
@@ -125,7 +142,7 @@ Return only the title."""
 
 
 def valid(t, p, used):
-    ko = bool(HANGUL.search(p["title"]))
+    ko = is_ko(p)
     if not t or len(t) < 8 or len(t) > (40 if ko else 70) or bool(HANGUL.search(t)) != ko:
         return "length_or_language"
     if norm(t) in used or norm(t) == norm(p["title"]):
@@ -136,15 +153,18 @@ def valid(t, p, used):
     if set(re.findall(r"\d+", t)) - nums_old - {"2026"}:
         return "invented_number"
     issues = title_cliches(t)
-    return "cliche:" + issues[0][:60] if issues else ""
+    if issues:
+        return "cliche:" + issues[0][:60]
+    probs = title_problems(t, p.get("lang", "ko" if ko else "en"), datetime.now().date())
+    return "rule:" + probs[0] if probs else ""
 
 
 def main():
     h = {"Authorization": f"Bearer {token()}"}
     posts = []
-    for site, bid, url in destinations():
+    for site, bid, url, lang in destinations():
         for x in live_posts(h, bid):
-            posts.append({"site": site, "blog_id": bid, "blog_url": url, "id": x["id"], "title": x.get("title", ""),
+            posts.append({"site": site, "blog_id": bid, "blog_url": url, "lang": lang, "id": x["id"], "title": x.get("title", ""),
                           "url": x.get("url", ""), "published": x.get("published", ""), "content": x.get("content", "")})
         time.sleep(0.3)
     posts.sort(key=lambda p: p["published"])
