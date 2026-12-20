@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20 09:42:01",
+  "checked_at": "2026-12-21 07:23:34",
   "records": [
     {
       "domain": "k-health365.com",
@@ -14,11 +14,11 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 1035,
-      "unindexed": 1035,
+      "sitemap_submitted": 1032,
+      "unindexed": 1032,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
@@ -28,7 +28,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreamedicaltour.com",
@@ -40,10 +40,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-17",
+      "position": 97,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 261,
@@ -57,7 +57,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSC",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionEr"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreainvest365.com",
@@ -72,7 +72,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 315,
@@ -86,7 +86,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreainsurance365.com",
@@ -98,10 +98,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 7,
       "ctr": 0,
-      "position": 76.6,
-      "gsc_date": "2026-12-17",
+      "position": 10.6,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 286,
@@ -115,7 +115,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPS",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionE"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kfinance365.com",
@@ -127,10 +127,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-17",
+      "position": 85,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 259,
@@ -144,7 +144,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreataxnlaw.com",
@@ -159,11 +159,11 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 193,
-      "unindexed": 193,
+      "sitemap_submitted": 227,
+      "unindexed": 227,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
@@ -173,7 +173,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError("
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreacrypto365.com",
@@ -188,7 +188,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 124,
@@ -202,7 +202,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "krealestate365.com",
@@ -217,7 +217,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 124,
@@ -231,7 +231,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "ktech365.com",
@@ -243,10 +243,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 3,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-17",
+      "position": 31.3,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 219,
@@ -260,7 +260,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kskin365.com",
@@ -275,7 +275,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 143,
@@ -289,7 +289,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "oliveyoungkorea.com",
@@ -301,10 +301,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 37,
+      "impressions": 57,
       "ctr": 0,
-      "position": 30.0,
-      "gsc_date": "2026-12-17",
+      "position": 31.5,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 120,
@@ -318,7 +318,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kworld365.com",
@@ -333,11 +333,11 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 164,
-      "unindexed": 164,
+      "sitemap_submitted": 165,
+      "unindexed": 165,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
@@ -347,7 +347,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-trip365.com",
@@ -362,7 +362,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 199,
@@ -376,7 +376,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-visa365.com",
@@ -388,10 +388,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": 0,
-      "gsc_date": "2026-12-17",
+      "position": 1,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 112,
@@ -405,7 +405,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreawedding365.com",
@@ -417,10 +417,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 7,
       "ctr": 0,
-      "position": 89,
-      "gsc_date": "2026-12-17",
+      "position": 11.3,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 327,
@@ -434,7 +434,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kstudy365.com",
@@ -449,7 +449,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 196,
@@ -463,7 +463,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "studyinkorea365.com",
@@ -478,7 +478,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 336,
@@ -492,7 +492,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kieca-korea.org",
@@ -504,10 +504,10 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 4,
       "ctr": 0,
-      "position": 24,
-      "gsc_date": "2026-12-17",
+      "position": 8.2,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 234,
@@ -521,7 +521,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobkorea365.com",
@@ -552,7 +552,7 @@
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobinkorea365.com",
@@ -564,14 +564,14 @@
       "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 10,
       "ctr": 0,
-      "position": 68,
-      "gsc_date": "2026-12-17",
+      "position": 66.6,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 92,
-      "unindexed": 92,
+      "sitemap_submitted": 93,
+      "unindexed": 93,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
@@ -581,7 +581,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConn",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobkoreaglobal.com",
@@ -595,8 +595,8 @@
       "clicks": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 29.5,
-      "gsc_date": "2026-12-17",
+      "position": 19.5,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 257,
@@ -610,7 +610,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "korea365.org",
@@ -620,12 +620,12 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": 0,
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 8.2,
-      "gsc_date": "2026-12-17",
+      "gsc_clicks": 1,
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 33.33,
+      "position": 6,
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 334,
@@ -639,7 +639,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreanews365.com",
@@ -654,7 +654,7 @@
       "impressions": 0,
       "ctr": 0,
       "position": 0,
-      "gsc_date": "2026-12-17",
+      "gsc_date": "2026-12-18",
       "indexed": 0,
       "sitemap_indexed": 0,
       "sitemap_submitted": 397,
@@ -668,7 +668,7 @@
         "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne",
         "posts API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError("
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-insight-vietnam.tistory.com",
@@ -696,7 +696,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-vietnam.tistory.com",
@@ -724,7 +724,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-healthcare.tistory.com",
@@ -752,7 +752,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "huh0303.tistory.com",
@@ -780,7 +780,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-trip365.tistory.com",
@@ -808,7 +808,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-trip365.blogspot.com",
@@ -818,26 +818,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 80,
+      "unindexed": 80,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://k-trip365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-trip365.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-trip365.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kworld365seoul.blogspot.com",
@@ -847,26 +844,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 70,
+      "unindexed": 70,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://kworld365seoul.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365seou | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365seou",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobkorea365.blogspot.com",
@@ -876,26 +870,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 76,
+      "unindexed": 76,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://jobkorea365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.b | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.b",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kstudy365.blogspot.com",
@@ -905,26 +896,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 79,
+      "unindexed": 79,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://kstudy365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kstudy365.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kstudy365.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreainsurance365.blogspot.com",
@@ -934,26 +922,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 71,
+      "unindexed": 71,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreainsurance365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainsuranc | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainsuranc",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kfinance365.blogspot.com",
@@ -963,26 +948,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 71,
+      "unindexed": 71,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://kfinance365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kfinance365.b | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kfinance365.b",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreamedicaltour365.blogspot.com",
@@ -992,26 +974,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 69,
+      "unindexed": 69,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreamedicaltour365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-visa365.blogspot.com",
@@ -1021,26 +1000,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 73,
+      "unindexed": 73,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://k-visa365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-visa365.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-visa365.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreanews365daily.blogspot.com",
@@ -1050,26 +1026,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 70,
+      "unindexed": 70,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreanews365daily.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreanews365d | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreanews365d",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreainvest365.blogspot.com",
@@ -1079,26 +1052,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 78,
+      "unindexed": 78,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreainvest365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainvest36 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreainvest36",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "oliveyoungkorea.blogspot.com",
@@ -1108,26 +1078,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 78,
+      "unindexed": 78,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://oliveyoungkorea.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://oliveyoungkor | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://oliveyoungkor",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreacrypto365.blogspot.com",
@@ -1137,26 +1104,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 71,
+      "unindexed": 71,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreacrypto365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreacrypto36 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreacrypto36",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobinkorea365.blogspot.com",
@@ -1166,26 +1130,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 72,
+      "unindexed": 72,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://jobinkorea365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobinkorea365 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobinkorea365",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreawedding365.blogspot.com",
@@ -1195,26 +1156,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 78,
+      "unindexed": 78,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreawedding365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreawedding3 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreawedding3",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "theseouljournal.blogspot.com",
@@ -1224,26 +1182,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 63,
+      "unindexed": 63,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://theseouljournal.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://theseouljourn | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://theseouljourn",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "ktech365.blogspot.com",
@@ -1253,26 +1208,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 76,
+      "unindexed": 76,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://ktech365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ktech365.blog | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ktech365.blog",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kieca-korea.blogspot.com",
@@ -1282,26 +1234,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 59,
+      "unindexed": 59,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://kieca-korea.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kieca-korea.b | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kieca-korea.b",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "ki-korea.blogspot.com",
@@ -1311,26 +1260,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 74,
+      "unindexed": 74,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://ki-korea.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ki-korea.blog | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ki-korea.blog",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "ksa-korea.blogspot.com",
@@ -1340,26 +1286,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 76,
+      "unindexed": 76,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://ksa-korea.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ksa-korea.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://ksa-korea.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreataxnlaw.blogspot.com",
@@ -1369,26 +1312,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 69,
+      "unindexed": 69,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreataxnlaw.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreataxnlaw. | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreataxnlaw.",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "jobkoreaglobal.blogspot.com",
@@ -1398,26 +1338,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 75,
+      "unindexed": 75,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://jobkoreaglobal.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkoreagloba | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkoreagloba",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "studyinkorea365.blogspot.com",
@@ -1427,26 +1364,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 74,
+      "unindexed": 74,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://studyinkorea365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://studyinkorea3 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://studyinkorea3",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "korea365guide.blogspot.com",
@@ -1456,26 +1390,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 67,
+      "unindexed": 67,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://korea365guide.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea365guide | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea365guide",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "sis-korea.blogspot.com",
@@ -1485,26 +1416,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 57,
+      "unindexed": 57,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://sis-korea.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://sis-korea.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://sis-korea.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "krealestate365.blogspot.com",
@@ -1514,26 +1442,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 72,
+      "unindexed": 72,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://krealestate365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://krealestate36 | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://krealestate36",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-health365.blogspot.com",
@@ -1543,26 +1468,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 75,
+      "unindexed": 75,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://k-health365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365.b | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365.b",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "skin.k-health365.com",
@@ -1590,7 +1512,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "glow.k-health365.com",
@@ -1618,7 +1540,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-20 09:42:01"
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "k-health365-edu.blogspot.com",
@@ -1628,26 +1550,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 77,
+      "unindexed": 77,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://k-health365-edu.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365-e | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://k-health365-e",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "korea-life-support365.blogspot.com",
@@ -1657,26 +1576,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 73,
+      "unindexed": 73,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://korea-life-support365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea-life-su | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://korea-life-su",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "koreamedicaltour1.blogspot.com",
@@ -1686,26 +1602,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 64,
+      "unindexed": 64,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://koreamedicaltour1.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://koreamedicalt",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "kworld365.blogspot.com",
@@ -1715,26 +1628,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 78,
+      "unindexed": 78,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://kworld365.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365.blo | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://kworld365.blo",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     },
     {
       "domain": "seoulintlschoolguide.blogspot.com",
@@ -1744,26 +1654,23 @@
       "visitor_delta": null,
       "total_visitors": null,
       "today_live": null,
-      "gsc_clicks": null,
-      "clicks": null,
-      "impressions": null,
-      "ctr": null,
-      "position": null,
-      "gsc_date": "",
-      "indexed": null,
-      "sitemap_indexed": null,
-      "sitemap_submitted": null,
-      "unindexed": null,
-      "index_rate": null,
+      "gsc_clicks": 0,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "gsc_date": "2026-12-18",
+      "indexed": 0,
+      "sitemap_indexed": 0,
+      "sitemap_submitted": 66,
+      "unindexed": 66,
+      "index_rate": 0.0,
       "recent_index_increase": null,
       "total_posts": null,
       "gsc_property": "https://seoulintlschoolguide.blogspot.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://seoulintlscho | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
-      "errors": [
-        "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://seoulintlscho",
-        "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
-      ],
-      "checked_at": "2026-12-20 09:42:01"
+      "status": "\uc815\uc0c1",
+      "errors": [],
+      "checked_at": "2026-12-21 07:23:34"
     }
   ],
   "partial": false

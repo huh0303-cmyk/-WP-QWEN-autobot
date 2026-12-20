@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20 09:42:01",
+  "generated_at": "2026-12-21 07:23:34",
   "reference_date": "",
   "source": "verified previous-day site counters; stale platform snapshots are excluded",
   "sites": {
     "k-health365.com": {
-      "total_visitors": 45776,
+      "total_visitors": 45875,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:07.000257+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.367126+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -132,10 +132,10 @@
       ]
     },
     "koreamedicaltour.com": {
-      "total_visitors": 23290,
+      "total_visitors": 23308,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:06.876013+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.465833+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -260,10 +260,10 @@
       ]
     },
     "koreainvest365.com": {
-      "total_visitors": 35639,
+      "total_visitors": 35687,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:06.863765+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:42.643548+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -388,10 +388,10 @@
       ]
     },
     "koreainsurance365.com": {
-      "total_visitors": 31202,
+      "total_visitors": 31238,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:08.028432+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.452531+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -516,10 +516,10 @@
       ]
     },
     "kfinance365.com": {
-      "total_visitors": 35475,
+      "total_visitors": 35486,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:07.983247+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:42.522922+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -644,10 +644,10 @@
       ]
     },
     "koreataxnlaw.com": {
-      "total_visitors": 22503,
+      "total_visitors": 22515,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:06.906785+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.394500+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -772,10 +772,10 @@
       ]
     },
     "koreacrypto365.com": {
-      "total_visitors": 25042,
+      "total_visitors": 25081,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:06.878394+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.380283+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -900,10 +900,10 @@
       ]
     },
     "krealestate365.com": {
-      "total_visitors": 19141,
+      "total_visitors": 19167,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:06.952792+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:41.480144+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -1028,10 +1028,10 @@
       ]
     },
     "ktech365.com": {
-      "total_visitors": 31972,
+      "total_visitors": 31997,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:08.458126+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:44.343907+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -1156,10 +1156,10 @@
       ]
     },
     "kskin365.com": {
-      "total_visitors": 31227,
+      "total_visitors": 31248,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:08.971078+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:43.822568+09:00",
       "daily_history": [
         {
           "date": "2026-11-15",
@@ -1284,10 +1284,10 @@
       ]
     },
     "oliveyoungkorea.com": {
-      "total_visitors": 30381,
+      "total_visitors": 30402,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:09.011592+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:43.784747+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -1412,10 +1412,10 @@
       ]
     },
     "kworld365.com": {
-      "total_visitors": 31839,
+      "total_visitors": 31864,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:09.872944+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:44.690510+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -1540,10 +1540,10 @@
       ]
     },
     "k-trip365.com": {
-      "total_visitors": 26936,
+      "total_visitors": 26982,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:09.069320+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:44.136860+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -1668,10 +1668,10 @@
       ]
     },
     "k-visa365.com": {
-      "total_visitors": 18332,
+      "total_visitors": 18355,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:09.681686+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:44.579768+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -1796,10 +1796,10 @@
       ]
     },
     "koreawedding365.com": {
-      "total_visitors": 39323,
+      "total_visitors": 39397,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:10.158228+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:45.195375+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -1924,10 +1924,10 @@
       ]
     },
     "kstudy365.com": {
-      "total_visitors": 21131,
+      "total_visitors": 21139,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:10.524575+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:46.479254+09:00",
       "daily_history": [
         {
           "date": "2026-11-30",
@@ -2000,10 +2000,10 @@
       ]
     },
     "studyinkorea365.com": {
-      "total_visitors": 27827,
+      "total_visitors": 27870,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:10.532398+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:45.916494+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -2128,10 +2128,10 @@
       ]
     },
     "kieca-korea.org": {
-      "total_visitors": 17700,
+      "total_visitors": 17740,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:10.985226+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:47.026138+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -2256,10 +2256,10 @@
       ]
     },
     "jobkorea365.com": {
-      "total_visitors": 25191,
+      "total_visitors": 25208,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:11.027496+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:46.181955+09:00",
       "daily_history": [
         {
           "date": "2026-12-06",
@@ -2316,10 +2316,10 @@
       ]
     },
     "jobinkorea365.com": {
-      "total_visitors": 18777,
+      "total_visitors": 18803,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:11.008777+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:47.224889+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -2444,10 +2444,10 @@
       ]
     },
     "jobkoreaglobal.com": {
-      "total_visitors": 36372,
+      "total_visitors": 36415,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:11.298882+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:46.573431+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -2572,10 +2572,10 @@
       ]
     },
     "korea365.org": {
-      "total_visitors": 61550,
+      "total_visitors": 61616,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:11.238722+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:46.729163+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
@@ -2700,10 +2700,10 @@
       ]
     },
     "koreanews365.com": {
-      "total_visitors": 22836,
+      "total_visitors": 22929,
       "total_visitors_delta": null,
       "total_visitors_source": "authenticated WordPress site-stats counter",
-      "total_visitors_checked_at": "2026-12-20T07:23:12.333732+09:00",
+      "total_visitors_checked_at": "2026-12-20T09:40:48.043097+09:00",
       "daily_history": [
         {
           "date": "2026-11-14",
