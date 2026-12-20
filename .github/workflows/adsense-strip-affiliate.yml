@@ -15,6 +15,10 @@ on:
         type: choice
         options: [preview, apply]
         default: preview
+      min_chars:
+        description: keep boxes when less visible text than this would remain
+        required: false
+        default: "800"
 permissions:
   contents: read
 concurrency:
@@ -34,6 +38,7 @@ jobs:
         env:
           SITE: ${{ inputs.site }}
           MODE: ${{ inputs.mode }}
+          MIN_CHARS: ${{ inputs.min_chars }}
           WP_USER: ${{ secrets.WP_USER || 'huh0303@gmail.com' }}  # 2026-12-12: WP_USER secret does not exist; every other WP workflow uses this login
           WP_PASS: ${{ secrets[inputs.secret_name] }}
       - uses: actions/upload-artifact@v4

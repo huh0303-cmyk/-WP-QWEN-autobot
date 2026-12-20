@@ -112,7 +112,9 @@ plan, skipped = [], []
 for p in posts:
     raw = p["content"]["raw"]
     new, removed = strip_affiliate(raw)
-    if removed and visible(new) < 800:
+    # 2026-12-20: short news briefs (koreanews365) keep a real summary of 140-650 chars;
+    # MIN_CHARS lets those lose the box too. Posts left with no text stay untouched.
+    if removed and visible(new) < int(os.environ.get("MIN_CHARS") or 800):
         skipped.append({"id": p["id"], "reason": "boxes kept: remaining text too short", "chars": visible(new)})
         new, removed = raw, []
     dead = []
