@@ -1,0 +1,37 @@
+name: "Blogger — quality audit of all live posts (read-only)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic_days:
+        description: "Window in days for the same-topic check"
+        type: string
+        default: "21"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: blogger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 -q
+      - name: Audit
+        env:
+          TOPIC_DAYS: ${{ inputs.topic_days }}
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/blogger_quality_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blogger-quality-audit-${{ github.run_id }}
+          path: artifacts/blogger-quality-audit.json
+          retention-days: 30
