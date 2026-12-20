@@ -24,12 +24,12 @@
       "key": "korean_sos",
       "display_name": "Korean SOS",
       "instagram": {
-        "handle": "korean_sos1",
+        "handle": "seoultopik1",
         "profile_id": "17841410825136018",
         "accounts_center_verified": true
       },
       "threads": {
-        "handle": "korean_sos1",
+        "handle": "seoultopik365",
         "profile_id": "17841443859544848",
         "accounts_center_verified": true
       },
@@ -52,7 +52,7 @@
       "key": "english_sos",
       "display_name": "English SOS",
       "instagram": {
-        "handle": "english_sos1",
+        "handle": "english_express3",
         "profile_id": "17841441355349874",
         "accounts_center_verified": true
       },
@@ -74,7 +74,7 @@
         "accounts_center_verified": true
       },
       "threads": {
-        "handle": "japanese_sos1",
+        "handle": "japanese_express1",
         "profile_id": "17841413573916402",
         "accounts_center_verified": true,
         "interactive_login_verified": true
@@ -85,7 +85,7 @@
       "key": "chinese_sos",
       "display_name": "Chinese SOS",
       "instagram": {
-        "handle": "chinese.sos1",
+        "handle": "chinese_express1",
         "profile_id": "17841411010918367",
         "accounts_center_verified": true
       },
