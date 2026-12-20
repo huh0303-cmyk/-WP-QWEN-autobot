@@ -396,8 +396,8 @@
   },
   "metricool-observed:470490429:tiktok": {
     "observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -407,14 +407,15 @@
     "publish_at_kst": "2026-12-20T12:37:00+09:00",
     "public_url": "",
     "post_id": null,
-    "last_observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
     "executed_by_this_session": false,
-    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit"
+    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit",
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490489:tiktok": {
     "observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -424,14 +425,15 @@
     "publish_at_kst": "2026-12-20T13:30:00+09:00",
     "public_url": "",
     "post_id": null,
-    "last_observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
     "executed_by_this_session": false,
-    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit"
+    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit",
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490557:tiktok": {
     "observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -441,14 +443,15 @@
     "publish_at_kst": "2026-12-20T14:40:00+09:00",
     "public_url": "",
     "post_id": null,
-    "last_observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
     "executed_by_this_session": false,
-    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit"
+    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit",
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490616:tiktok": {
     "observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -458,8 +461,54 @@
     "publish_at_kst": "2026-12-20T15:46:00+09:00",
     "public_url": "",
     "post_id": null,
-    "last_observed_at_kst": "2026-12-20T09:23:24.685716+09:00",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
     "executed_by_this_session": false,
-    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit"
+    "identity_evidence": "Current brand7080348 TikTok handleseoultopik and exact existing Metricool ID; no external queue retry/edit",
+    "error": "You have reached your Metricool account limit."
+  },
+  "metricool-observed:470490685:tiktok": {
+    "observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "status": "SCHEDULED",
+    "provider_status": "PENDING",
+    "platform": "tiktok",
+    "brand_id": 7080348,
+    "target_handle": "seoultopik",
+    "lesson_number": null,
+    "course_assignment": "UNASSIGNED: external vocabulary series, not verified100-lesson course progress",
+    "metricool_id": 470490685,
+    "publish_at_kst": "2026-12-21T11:46:00+09:00",
+    "public_url": "",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "executed_by_this_session": false
+  },
+  "metricool-observed:470490732:tiktok": {
+    "observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "status": "SCHEDULED",
+    "provider_status": "PENDING",
+    "platform": "tiktok",
+    "brand_id": 7080348,
+    "target_handle": "seoultopik",
+    "lesson_number": null,
+    "course_assignment": "UNASSIGNED: external vocabulary series, not verified100-lesson course progress",
+    "metricool_id": 470490732,
+    "publish_at_kst": "2026-12-21T12:59:00+09:00",
+    "public_url": "",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "executed_by_this_session": false
+  },
+  "metricool-observed:470490767:tiktok": {
+    "observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "status": "SCHEDULED",
+    "provider_status": "PENDING",
+    "platform": "tiktok",
+    "brand_id": 7080348,
+    "target_handle": "seoultopik",
+    "lesson_number": null,
+    "course_assignment": "UNASSIGNED: external vocabulary series, not verified100-lesson course progress",
+    "metricool_id": 470490767,
+    "publish_at_kst": "2026-12-21T13:53:00+09:00",
+    "public_url": "",
+    "last_observed_at_kst": "2026-12-21T08:09:36.876533+09:00",
+    "executed_by_this_session": false
   }
 }

@@ -446,5 +446,28 @@
     "card_text": "① 안녕하세요, 저는 민수예요. · annyeonghaseyo, jeoneun minsu-yeyo\n안녕하세요 저는 민수예요 | 이름을 말하며 인사하는 표현\nHello, I am Minsu.\n\n② 고마워요, 내일 만나요. · gomawoyo, naeil mannayo\n고마워요 내일 만나요 | 감사 인사와 작별 인사를 함께 하는 말\nThank you. See you tomorrow.\n\n③ 미안하지만, 무슨 뜻이에요? · mianhajiman, museun tteusieyo\n미안하지만 무슨 뜨시에요 | 정중하게 뜻을 묻는 질문\nSorry, what does it mean?",
     "model": "reviewed-lesson-010-2026-12-20",
     "lesson_number": 10
+  },
+  "2026-12-21:english_sos1": {
+    "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets.",
+    "model": "reviewed-lesson-011-2026-12-16",
+    "lesson_number": 11
+  },
+  "2026-12-21:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-21:chinese_sos1": {
+    "card_text": "① 你好，我叫小明。 · nǐ hǎo, wǒ jiào Xiǎomíng\n니 하오 워 찌아오 샤오밍 | 안녕하세요, 제 이름은 샤오밍이에요\nHello, my name is Xiaoming.\n\n② 谢谢，明天见。 · xièxie, míngtiān jiàn\n씨에씨에 밍톈 찌엔 | 고마워요, 내일 만나요\nThank you. See you tomorrow.\n\n③ 对不起，这是什么意思？ · duìbuqǐ, zhè shì shénme yìsi\n뚜이부치 쩌 스 션머 이쓰 | 미안하지만, 이것은 무슨 뜻인가요\nSorry, what does this mean?",
+    "model": "reviewed-lesson-010-2026-12-20",
+    "lesson_number": 10
+  },
+  "2026-12-21:korean_sos1": {
+    "card_text": "① 하나, 둘, 셋, 넷, 다섯. · hana, dul, set, net, daseot\n하나, 둘, 섿, 넫, 다섣 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 여섯, 일곱, 여덟, 아홉, 열. · yeoseot, ilgop, yeodeol, ahop, yeol\n여섣, 일곱, 여덜, 아홉, 열 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 2장을 부탁하는 말\nTwo tickets, please.",
+    "model": "reviewed-lesson-011-2026-12-21",
+    "lesson_number": 11
   }
 }

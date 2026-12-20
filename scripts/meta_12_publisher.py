@@ -416,7 +416,7 @@ def main():
           f'destinations={",".join(ready_destinations) or "none"} detail={gate_detail}',flush=True)
     # Only verified destinations are attempted. Set META_12_IGNORE_READINESS=true
     # for a deliberate reactivation test after token renewal + re-verification.
-    enforce_readiness=os.environ.get('META_12_IGNORE_READINESS','false').lower()!='true'
+    enforce_readiness=not (operation=='preview' and os.environ.get('META_12_IGNORE_READINESS','false').lower()=='true')
     eligible=0
     for slot in slots:
         if os.environ.get('META_PUBLISH_PLATFORM') and slot['platform'] != os.environ['META_PUBLISH_PLATFORM']:continue

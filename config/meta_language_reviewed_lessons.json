@@ -198,6 +198,10 @@
     "english_sos1": {
       "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets.",
       "model": "reviewed-lesson-011-2026-12-16"
+    },
+    "korean_sos1": {
+      "card_text": "① 하나, 둘, 셋, 넷, 다섯. · hana, dul, set, net, daseot\n하나, 둘, 섿, 넫, 다섣 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 여섯, 일곱, 여덟, 아홉, 열. · yeoseot, ilgop, yeodeol, ahop, yeol\n여섣, 일곱, 여덜, 아홉, 열 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 2장을 부탁하는 말\nTwo tickets, please.",
+      "model": "reviewed-lesson-011-2026-12-21"
     }
   }
 }

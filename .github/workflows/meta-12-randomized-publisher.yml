@@ -15,6 +15,10 @@ on:
         description: "Destinations for preview/bootstrap only"
         type: string
         default: "threads:korean_sos1,threads:japanese_sos1,threads:seoul_jisoo1"
+      reverify_identity:
+        description: "Preview only: recheck selected identities even when saved readiness is blocked"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -45,6 +49,7 @@ jobs:
           META_GEMINI_FREE_MODEL: ${{ vars.META_GEMINI_FREE_MODEL }}
           META_PUBLISH_OPERATION: ${{ inputs.operation || 'due' }}
           META_BOOTSTRAP_DESTINATIONS: ${{ inputs.destinations }}
+          META_12_IGNORE_READINESS: ${{ github.event_name == 'workflow_dispatch' && inputs.operation == 'preview' && inputs.reverify_identity && 'true' || 'false' }}
           META_LIVE_PUBLISH: ${{ vars.META_LIVE_PUBLISH }}
           META_SYSTEM_USER_TOKEN: ${{ secrets.META_SYSTEM_USER_TOKEN }}
           META_12_TARGETS_READY: ${{ vars.META_12_TARGETS_READY }}
