@@ -1,5 +1,11 @@
 {
  "site": "https://koreawedding365.com",
  "secret": "KOREAWEDDING365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 2992,
+   "title": "International Weddings in Korea: District Office Paperwork and Wedding Hall Booking"
+  }
+ ],
+ "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
 }

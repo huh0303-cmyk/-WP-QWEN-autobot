@@ -1,5 +1,25 @@
 {
  "site": "https://kieca-korea.org",
  "secret": "KIECAKOREAORG",
- "patches": []
+ "patches": [
+  {
+   "id": 2220,
+   "title": "국제학교 교육과정 기준과 입학 요건 분석, 대학 유치와의 연계 전략",
+   "replace": [
+    [
+     "Accredited international schools in Korea curriculum standards and admissions criteria 변화와 시장 동향",
+     "국제학교 교육과정 기준과 입학 요건의 변화와 시장 동향"
+    ],
+    [
+     "수학 능력 평가 방식",
+     "학업 역량 평가 방식"
+    ]
+   ],
+   "must_absent": [
+    "수학 능력 평가",
+    "Accredited international schools"
+   ]
+  }
+ ],
+ "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
 }

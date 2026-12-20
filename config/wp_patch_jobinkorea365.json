@@ -1,5 +1,33 @@
 {
  "site": "https://jobinkorea365.com",
  "secret": "JOBINKOREA365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 1739,
+   "title": "What Hiring Data Shows About Jobs in Korea for Foreign Candidates"
+  },
+  {
+   "id": 1656,
+   "replace": [
+    [
+     "<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse: collapse; width: 100%;\">\n<thead>\n<tr style=\"background-color: #f2f2f2;\">\n<th></th>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": 1729,
+   "replace": [
+    [
+     "<tr>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n",
+     ""
+    ],
+    [
+     "<td>Activity.</td>",
+     "<td>Permitted Visa Activity Check</td>"
+    ]
+   ]
+  }
+ ],
+ "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
 }

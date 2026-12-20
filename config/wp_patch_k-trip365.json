@@ -1,5 +1,30 @@
 {
  "site": "https://k-trip365.com",
  "secret": "KTRIP365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 5912,
+   "title": "Maximizing K-Pass Tourist Benefits on Public Transport Itineraries Across Korea",
+   "replace": [
+    [
+     "K-Pass tourist benefits September 2026",
+     "K-Pass tourist benefits"
+    ]
+   ],
+   "must_absent": [
+    "September 2026"
+   ],
+   "fix_meta": true
+  },
+  {
+   "id": 5908,
+   "title": "K-Pass Tourist Benefits for Transit Savings in Korea",
+   "fix_meta": true
+  },
+  {
+   "id": 5916,
+   "title": "Transit Facts Reshaping Tourism in Korea"
+  }
+ ],
+ "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
 }
