@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>런던프로젝트 통제실 · 쇼츠</title>
+<style>
+:root{--ink:#0f172a;--sub:#475569;--line:#e2e8f0;--s:#15803d;--a:#b45309;--b:#64748b;--up:#15803d;--down:#dc2626}
+*{box-sizing:border-box}
+body{font-family:system-ui,"Malgun Gothic",sans-serif;margin:0;background:#f6f7f9;color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px}
+h1{font-size:1.45rem;margin:4px 0}
+h2{font-size:1.1rem;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin:8px 0 12px;overflow-x:auto}
+.tabs a{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;text-decoration:none;font-weight:750;font-size:.9rem}
+.tabs a.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.sub{color:var(--sub);font-size:.82rem}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:720px){.strip{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .lab{font-size:.78rem;color:var(--sub)}
+.kpi .val{font-size:1.5rem;font-weight:850;margin-top:2px}
+.kpi .cmp{font-size:.8rem;margin-top:3px}
+.up{color:var(--up);font-weight:750}.down{color:var(--down);font-weight:750}.flat{color:var(--sub);font-weight:750}
+.stale,.stale *{color:#94a3b8!important}
+.na{color:#94a3b8}
+.badge{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;border-radius:7px;color:#fff;font-weight:850;font-size:.9rem}
+.bS{background:var(--s)}.bA{background:var(--a)}.bB{background:var(--b)}
+.focus{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px}
+.focus ol{margin:6px 0 0 18px;padding:0}.focus li{margin:6px 0;font-weight:650}
+.cards{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .nm{font-weight:800;word-break:break-all}
+.card .pl{font-size:.74rem;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.grid div{background:#f8fafc;border-radius:8px;padding:6px}
+.grid .l{font-size:.7rem;color:var(--sub)}.grid .v{font-weight:800;font-size:.95rem}
+.note{font-size:.76rem;color:var(--sub);margin-top:6px}
+.bar{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--a)}
+.next{font-size:.82rem;margin-top:4px}.next b{color:var(--a)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+summary{cursor:pointer;font-weight:750}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:700}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.counts span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem}
+.step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.step b{flex:0 0 auto;background:#0f172a;color:#fff;border-radius:8px;padding:2px 8px;font-size:.8rem}
+.ok{color:var(--s);font-weight:800}.wait{color:var(--a);font-weight:800}
+</style></head><body><main>
+<h1>런던프로젝트 통제실</h1>
+<nav class="tabs" aria-label="통제실 시트"><a href="index.html">① 플랫폼별</a><a href="revenue.html">② 수익 창출별</a><a class="on" href="shorts.html" aria-current="page">③ 쇼츠</a></nav>
+<div class="sub">쇼츠1218 엔진 · 기준 2026-12-20 (KST) · 공개 업로드는 하지 않고, 유튜브는 비공개로만 올립니다.</div>
+
+<section class="strip" aria-label="쇼츠 현황" style="margin-top:10px">
+ <div class="kpi"><div class="lab">엔진</div><div class="val ok">완성</div><div class="cmp">main 반영 12-20</div></div>
+ <div class="kpi"><div class="lab">오늘 만든 샘플</div><div class="val">4편</div><div class="cmp">정치 2 · 쇼핑 2</div></div>
+ <div class="kpi"><div class="lab">서울저널 비공개 대기</div><div class="val wait">2편</div><div class="cmp">공개 여부는 총장님 결정</div></div>
+ <div class="kpi"><div class="lab">공개된 쇼츠</div><div class="val">0편</div><div class="cmp">자동 공개 없음</div></div>
+</section>
+
+<h2>총장님이 하실 일</h2>
+<div class="focus"><ol>
+ <li>서울저널 비공개 2편을 보고 공개 여부 정하기 · <a href="https://studio.youtube.com/channel/UChRUdHZlXSjftAqBtdDNEWA/videos" target="_blank" rel="noopener noreferrer">YouTube Studio 서울저널 ↗</a></li>
+ <li>크롬 확장 설치: chrome://extensions → 개발자 모드 켜기 → 압축해제된 확장 프로그램 로드 → london-shorts1218\shorts1218\extension 폴더</li>
+ <li>목소리 부메인·서드 고르기 (지금은 잠정값: 여자 serena·vivian, 남자 aiden·ryan·eric · 메인은 소희)</li>
+</ol></div>
+
+<h2>포맷</h2>
+<div class="cards">
+ <div class="card"><div class="top"><div><div class="nm">서울저널 정치</div><div class="pl">YouTube 서울저널 · 비공개 업로드</div></div><span class="badge bS">원음</span></div>
+  <div class="note">국회방송·정당 공식 채널 원본의 정치인 얼굴과 목소리 그대로 + 한국어 자막. TTS 없음, 2분 미만, 약 1.2배속, 맨 위 큰 제목과 서울저널 로고, 끝에 "당신의 생각은?". 논평 없이 중립. 재사용 허용(CC BY) 원본만 쓰고 출처를 설명란에 적습니다.</div></div>
+ <div class="card"><div class="top"><div><div class="nm">쇼핑 · 뷰티 · 반려용품</div><div class="pl">채널은 총장님이 결정</div></div><span class="badge bA">나레이션</span></div>
+  <div class="note">재사용 허용(CC BY) 실제 영상 장면 + Qwen3-TTS 소희 목소리 + 자막. 쿠팡 파트너스 고지와 원본 출처를 화면에 넣습니다. 실제 연예인 닮은꼴 AI 영상은 쓰지 않습니다.</div></div>
+</div>
+
+<h2>만드는 흐름</h2>
+<div class="step"><b>1</b><div><b style="background:none;color:var(--ink);padding:0">크롬 확장</b> · 영상 주소를 대기열에 넣고, 재사용 허락(CC BY)을 확인하고, 다 만든 영상을 검수합니다.</div></div>
+<div class="step"><b>2</b><div><b style="background:none;color:var(--ink);padding:0">총장님 PC</b> · 원본 내려받기(서버는 유튜브가 막음), Qwen3-TTS 목소리, 자막 인식.</div></div>
+<div class="step"><b>3</b><div><b style="background:none;color:var(--ink);padding:0">클라우드(GitHub Actions)</b> · 자막을 입혀 1080x1920 MP4로 렌더. <a href="https://github.com/huh0303-cmyk/london-2027/actions/workflows/shorts1218.yml" target="_blank" rel="noopener noreferrer">실행 화면 ↗</a> · <a href="https://github.com/huh0303-cmyk/london-2027/tree/main/shorts1218" target="_blank" rel="noopener noreferrer">코드 ↗</a></div></div>
+
+<h2>최근 기록</h2>
+<table>
+ <tr><th>날짜</th><th>내용</th><th>상태</th></tr>
+ <tr><td>12-20</td><td>서울저널 · 김민석 민주당 대표 54초</td><td><span class="wait">비공개 업로드됨</span></td></tr>
+ <tr><td>12-20</td><td>서울저널 · 정점식 국민의힘 원내대표 49초</td><td><span class="wait">비공개 업로드됨</span></td></tr>
+ <tr><td>12-20</td><td>쇼핑 · 강아지 노즈워크 24초</td><td>샘플 (업로드 안 함)</td></tr>
+ <tr><td>12-20</td><td>뷰티 · 펄 크림섀도 19초</td><td>샘플 (업로드 안 함)</td></tr>
+ <tr><td>12-20</td><td>클라우드 정치 렌더 실제 실행</td><td><span class="ok">성공 · 6분</span></td></tr>
+</table>
+<p class="note">이 화면은 기록용입니다. 여기서 버튼을 눌러도 아무것도 발행되지 않습니다.</p>
+</main></body></html>
