@@ -1,0 +1,32 @@
+{
+  "day_kst": "2026-12-20",
+  "provider": "Existing Pinokio Qwen3-TTS0.6B CPUbfloat16/Whispertiny offline",
+  "status": "BLOCKED_CPU_RUNTIME_OVERRUN",
+  "preflight": {
+    "D_available": true,
+    "model_config_present": true,
+    "safetensors_files": 2,
+    "whisper_tiny_present": true,
+    "free_memory_kib": 3294884
+  },
+  "started_at_kst": "2026-12-20T09:23:25+09:00",
+  "stopped_at_kst": "2026-12-20T09:58:58+09:00",
+  "configured_budget_seconds": 600,
+  "observed_wall_elapsed_seconds": 2133,
+  "generation_started_log": true,
+  "wav_count": 0,
+  "asr_verified_count": 0,
+  "video_generated": false,
+  "stopped_processes": [
+    12060,
+    25528
+  ],
+  "stop_verification": "Exact commandline/currentday manifest and parent-child IDs checked; both stopped; readback found no matching process",
+  "cause_limit": "Observed in-process timer did not enforce wall-clock budget; native wait/suspend root cause not established",
+  "paid_calls": 0,
+  "downloads": false,
+  "voice_substitution": false,
+  "fix": "Separate standard-library parent enforces wall-clock budget with short waits and kills its spawned process tree; native GIL-hang/descendant regression passed",
+  "new_tests": "58 focused tests passed; independent supervisor preserves checkpoint and normal exit status",
+  "further_speech_retry_today": false
+}

@@ -4,13 +4,53 @@ from pathlib import Path
 import pytest
 
 
-def test_native_inference_hang_has_a_hard_process_deadline():
+def test_secondary_timer_stops_a_cooperative_worker():
     import subprocess,sys
     root=Path(__file__).resolve().parents[1]
     code='from scripts.pinokio_course_tts import start_runtime_deadline; import time; start_runtime_deadline(0.1); time.sleep(20)'
     result=subprocess.run([sys.executable,'-c',code],cwd=root,capture_output=True,text=True,timeout=5)
     assert result.returncode==124
     assert 'runtime budget exhausted' in result.stderr
+
+
+def test_external_deadline_stops_native_gil_hang_and_descendants(tmp_path):
+    import os, subprocess, sys, time
+    from scripts.pinokio_course_tts import run_bounded
+    pidfile = tmp_path/'pids.txt'
+    checkpoint = tmp_path/'checkpoint.json'
+    child_code = '''
+import ctypes, os, pathlib, subprocess, sys
+p=pathlib.Path(sys.argv[1]); checkpoint=pathlib.Path(sys.argv[2])
+grandchild=subprocess.Popen([sys.executable,'-c','import time; time.sleep(30)'])
+p.write_text(str(os.getpid())+','+str(grandchild.pid))
+checkpoint.write_text('{"saved":true}')
+if os.name=='nt': ctypes.PyDLL('kernel32').Sleep(30000)
+else: ctypes.PyDLL(None).sleep(30)
+'''
+    started=time.time()
+    result=run_bounded([sys.executable,'-c',child_code,str(pidfile),str(checkpoint)],2)
+    assert result==124 and time.time()-started<10
+    assert checkpoint.read_text()=='{"saved":true}'
+    for pid in map(int,pidfile.read_text().split(',')):
+        if os.name=='nt':
+            import ctypes
+            kernel=ctypes.windll.kernel32
+            kernel.OpenProcess.restype=ctypes.c_void_p
+            kernel.WaitForSingleObject.argtypes=[ctypes.c_void_p,ctypes.c_uint32]
+            kernel.CloseHandle.argtypes=[ctypes.c_void_p]
+            handle=kernel.OpenProcess(0x00100000,False,pid)
+            if handle:
+                assert kernel.WaitForSingleObject(handle,0)==0
+                kernel.CloseHandle(handle)
+        else:
+            state=Path('/proc')/str(pid)/'stat'
+            if state.exists(): assert state.read_text().split()[2]=='Z'
+
+
+def test_external_supervisor_preserves_normal_exit_status():
+    import sys
+    from scripts.pinokio_course_tts import run_bounded
+    assert run_bounded([sys.executable,'-c','raise SystemExit(7)'],5)==7
 
 
 def test_script_variants_and_punctuation_preserve_spoken_phrase():

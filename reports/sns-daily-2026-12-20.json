@@ -158,7 +158,7 @@
   "all_scope_completed": false,
   "free_physical_memory_kib": 3294884,
   "tts_attempted": true,
-  "tts_status": "IN_PROGRESS: D/cache restored and Qwenconfig+2safetensors+Whisper present; one bounded600second offline same-model bfloat16 Korean10 threephrases retry",
+  "tts_status": "BLOCKED_CPU_RUNTIME_OVERRUN: exact2helper processes stopped after observed2133wallseconds; noWAV/video; independent supervisor fixed/tested; no model retrytoday",
   "native_status": "Provider reports prior18/19 failures accountlimit reached. No retry/payment. IGseoultopik differs approvedkorean_sos1; FBabsent; today4TikTokPENDING. Existing external queue untouched.",
   "native_existing_pending_metricool_ids": [
     470490429,
@@ -180,6 +180,24 @@
     "artifacts/sns-2026-12-20/chinese_sos1.png",
     "artifacts/sns-2026-12-20/korean_sos1.png"
   ],
-  "validation": "Four actual cards visually checked; original/Latin romanization/Hangul pronunciation and meaning/English meaning/lesson/handle readable; CJK/pinyin complete, no boxes or overlap. Strict phrase format passed. No code change.",
-  "preview_run": null
+  "validation": "Four actual cards visually checked; original/Latin romanization/Hangul pronunciation and meaning/English meaning/lesson/handle readable; CJK/pinyin complete, no boxes or overlap. Strict phrase format passed. No code change. Independent supervisor regression plus related focused checks58passed.",
+  "preview_run": 50562249424,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 2,
+  "prepared_destinations": [
+    "2026-12-20:instagram:chinese_sos1:1",
+    "2026-12-20:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:english_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "instagram:japanese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "instagram:seoul_jisoo1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "instagram:seoul_journal1": "Known held: source-backed reviewed queue missing",
+    "threads:english_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "threads:japanese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "threads:chinese_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "threads:korean_sos1": "Known held: prior HTTP401; not reauthenticated this preview",
+    "threads:seoul_journal1": "Known held: missing_token"
+  },
+  "tts_evidence": "reports/pinokio-tts-2026-12-20.json"
 }
