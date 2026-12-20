@@ -84,8 +84,14 @@ def main():
                 issues.append("product_box_left")
             if not re.search(r"<img\b", body, re.I):
                 issues.append("no_photo")
-            if len(plain(body)) < 1200:
+            text = plain(body)
+            if len(text) < 1200:
                 issues.append("short_body")
+            if str(lang).lower().startswith("ko"):
+                letters = re.findall(r"[A-Za-z가-힣]", text)
+                ko_share = round(sum(1 for c in letters if "가" <= c <= "힣") / max(1, len(letters)), 2)
+                if ko_share < 0.5:
+                    issues.append(f"english_body_on_korean_blog:{ko_share}")
             rows.append({"id": x["id"], "url": x.get("url", ""), "title": x.get("title", ""),
                          "published": pub.isoformat(), "issues": issues})
         rows.sort(key=lambda r: r["published"])
