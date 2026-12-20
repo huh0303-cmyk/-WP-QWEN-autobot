@@ -3990,6 +3990,38 @@ def process_one(site, keyword):
             print(f"  ⛔ 뉴스룸 품질 게이트 실패: {reason}")
             log(url,theme,keyword,title,"",score,len(images),"⛔ skip_newsroom_gate",reason)
             return False
+    # 2026-12-20 network QC: block the problems found on live posts (glued or
+    # mixed-language or stale-month headlines, placeholder names / empty tables,
+    # and a second post on the same site minutes after the first).
+    if mode not in ("news", "news_en"):
+        from automation_hub.publish_quality_guard import body_issues, recent_duplicate, title_issues
+        _t_issues = title_issues(title, lang)
+        if _t_issues:
+            try:
+                _fix = generate_content_gemini(
+                    "Rewrite ONLY this headline. Output one line, nothing else. 40-65 characters, "
+                    + ("entirely in Korean" if lang == "ko" else "entirely in English")
+                    + ", natural title case, no month names, no years, keep the subject. "
+                    f"Problems to fix: {'; '.join(_t_issues)}\nHeadline: {title}")
+                _fix = re.sub(r"^(?:TITLE|Headline)\s*:\s*", "", (_fix or "").strip().splitlines()[0].strip().strip('"\''), flags=re.I)
+                if _fix and not title_issues(_fix, lang):
+                    print(f"  🩹 headline repaired: {title!r} → {_fix!r} ({'; '.join(_t_issues)})")
+                    title = _fix
+            except Exception as _exc:
+                print(f"  ⚠️ headline repair failed ({type(_exc).__name__})")
+        _qc = title_issues(title, lang) + body_issues(body)
+        try:
+            _recent = requests.get(f"{url}/wp-json/wp/v2/posts", params={"per_page": 10, "_fields": "title,date_gmt"},
+                                   headers={"User-Agent": "Mozilla/5.0"}, timeout=20).json()
+            _recent = [{"title": (r.get("title") or {}).get("rendered", ""), "date_gmt": r.get("date_gmt", "")} for r in _recent]
+            _qc += recent_duplicate(title, _recent)
+        except Exception as _exc:
+            print(f"  ⚠️ recent-post check unavailable ({type(_exc).__name__})")
+        if _qc:
+            print(f"  ⛔ QC gate: {'; '.join(_qc)}; publication blocked")
+            log(url,theme,keyword,title,"",score,len(images),"⛔ skip_qc_gate","; ".join(_qc)[:300])
+            return False
+
     if mode not in ("news", "news_en") and score < quality_target:
         print(f"  ⛔ SEO readiness gate: {score}/{quality_target}; publication blocked")
         log(url,theme,keyword,title,"",score,len(images),"⛔ skip_seo_gate",f"{score}/{quality_target}")
@@ -4125,6 +4157,10 @@ def main():
             # 2026-08-22: 랜덤 키워드풀에서 뽑는 대신, 지금 당장 특정 키워드로
             # 강제 발행하고 싶을 때(TARGET_SITE_URL과 함께 사용) 쓰는 오버라이드.
             force_kw = os.getenv("FORCE_KEYWORD", "").strip()
+            from automation_hub.publish_quality_guard import keyword_issues as _kw_issues
+            if force_kw and _kw_issues(force_kw):
+                print(f"  ⚠️ forced keyword rejected ({'; '.join(_kw_issues(force_kw))}): {force_kw!r} — using the site's keyword pool")
+                force_kw = ""
             if force_kw and target_site_url:
                 kw = force_kw
             else:

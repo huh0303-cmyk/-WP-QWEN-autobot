@@ -47,6 +47,10 @@ def main() -> int:
     topics = [topic for topic in topics if topic_fits(args.site, topic.keyword)]
     # Last gate before FORCE_KEYWORD: never pass a newspaper/section label.
     topics = [topic for topic in topics if not is_outlet_fragment(topic.keyword)]
+    # 2026-12-20: "jobs Mounting evidence" and "K-Pop Group" passed as keywords and
+    # produced a glued headline and a placeholder-only schedule post.
+    from automation_hub.publish_quality_guard import keyword_issues
+    topics = [topic for topic in topics if not keyword_issues(topic.keyword)]
     winner = topics[0] if topics else None
     result = {
         "site": args.site.rstrip("/"),
