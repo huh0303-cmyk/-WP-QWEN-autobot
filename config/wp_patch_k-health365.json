@@ -57,7 +57,12 @@
     "koreainsurance365.com",
     "seoulmall-store-link"
    ],
-   "fix_meta": true
+   "fix_meta": true,
+   "excerpt": "고강도 스트레스에 오래 노출된 고령층이 겪기 쉬운 건강 문제와 혈압·수면·식습관·운동 관리법, 진료가 필요한 위험 신호를 정리했습니다.",
+   "meta_set": {
+    "rank_math_focus_keyword": "고령층 스트레스,스트레스 관리,고령층 건강,혈압 관리",
+    "rank_math_description": "고강도 스트레스에 오래 노출된 고령층이 겪기 쉬운 건강 문제와 혈압·수면·식습관·운동 등 일상 관리법, 진료가 필요한 위험 신호를 정리했습니다."
+   }
   },
   {
    "id": 19039,
