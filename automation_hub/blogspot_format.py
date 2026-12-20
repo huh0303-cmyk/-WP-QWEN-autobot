@@ -105,6 +105,33 @@ def related_block(posts: list[dict], current_title: str, lang: str = "ko", limit
             f'<ul style="margin:0;padding-left:1.2rem;line-height:1.8">{lis}</ul></section>')
 
 
+def choose_related(posts: list[dict], current_title: str, limit: int = 3, seed: str = "") -> list[dict]:
+    """2026-12-20 indexing: pick internal links that spread over the whole blog, not only the newest 3.
+
+    - up to 2 posts that share the most content words with the new title (topic links Google can follow)
+    - 1 older post (not among the newest 5) so older, uncrawled posts also get a fresh inbound link
+    posts: earlier LIVE posts [{'title','url'}], newest first. Deterministic for a given seed.
+    """
+    import random
+    from automation_hub.blogspot_quality_rules import content_words
+    pool = [p for p in posts if p.get("url") and p.get("title") and p["title"].strip() != current_title.strip()]
+    if not pool:
+        return []
+    want = content_words(current_title)
+    scored = sorted(((len(want & content_words(p["title"])), -i, p) for i, p in enumerate(pool)), key=lambda t: (t[0], t[1]), reverse=True)
+    picks = [p for score, _, p in scored if score > 0][: max(0, limit - 1)]
+    rng = random.Random(seed or current_title)
+    older = [p for p in pool[5:] if p not in picks]
+    if older:
+        picks.append(rng.choice(older))
+    for p in pool:
+        if len(picks) >= limit:
+            break
+        if p not in picks:
+            picks.append(p)
+    return picks[:limit]
+
+
 def image_alt(subject: str, title: str, lang: str = "ko") -> str:
     """ALT describes what is in the picture, then ties it to the topic. Max 120 chars."""
     subject = re.sub(r"\s+", " ", (subject or "").strip())

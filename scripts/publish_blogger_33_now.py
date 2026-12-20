@@ -25,7 +25,7 @@ from review_sheet import append_review_rows
 from repair_blogger_images import stabilize_html_images
 from blogger_free_image import pick_image, insert_image
 from blogger_adsense_structure import repair_official_source_links, rules_for, structure_issues, HEADING_VARIANT_COUNT
-from automation_hub.blogspot_format import add_toc, related_block, image_alt, pick_labels
+from automation_hub.blogspot_format import add_toc, related_block, image_alt, pick_labels, choose_related
 from automation_hub.blogspot_quality_rules import same_topic, assert_blog_language
 import random
 from automation_hub.editorial_readability import format_article, validate_article_length
@@ -433,7 +433,7 @@ def main() -> int:
             body = add_toc(body, _lang)
             _live = [{"title": str(p.get("title", "")), "url": str(p.get("url", ""))}
                      for p in existing_items if str(p.get("status", "LIVE")).upper() == "LIVE" and p.get("url")]
-            _rel = related_block(_live, title, _lang)
+            _rel = related_block(choose_related(_live, title, seed=marker), title, _lang)
             if _rel:
                 body = body + "\n" + _rel
             body = f"<!-- {marker} -->\n{body}"
