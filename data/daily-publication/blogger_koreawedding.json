@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-20-blogger_koreawedding-3ca573ea", "claimed_at": "2026-12-20T22:18:41.577273+09:00", "run_id": 50630308473, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://koreawedding365.blogspot.com/2026/12/dual-jurisdiction-power-of-attorney.html", "published_at": "2026-12-20T22:20:11.588+09:00"}
