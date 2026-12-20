@@ -24,6 +24,12 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from automation_hub.blogspot_quality_rules import title_problems, body_problems, same_topic, plain  # noqa: E402
 from blogger_strip_old_boxes import BOX_SIGNS  # noqa: E402
+from automation_hub.coupang_partners import SEOULSHOP_START, SEOULSHOP_END  # noqa: E402
+
+
+def without_shop_line(body: str) -> str:
+    """The one SeoulShop line on every new post is intended, not a leftover box."""
+    return re.sub(re.escape(SEOULSHOP_START) + r".*?" + re.escape(SEOULSHOP_END), "", body or "", flags=re.S)
 
 KST = timezone(timedelta(hours=9))
 OUT = ROOT / "artifacts" / "blogger-quality-audit.json"
@@ -74,7 +80,7 @@ def main():
             body = x.get("content", "")
             issues = title_problems(x.get("title", ""), lang, pub.date())
             issues += body_problems(body)
-            if BOX_SIGNS.search(body):
+            if BOX_SIGNS.search(without_shop_line(body)):
                 issues.append("product_box_left")
             if not re.search(r"<img\b", body, re.I):
                 issues.append("no_photo")
