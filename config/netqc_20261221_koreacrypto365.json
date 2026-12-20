@@ -1,0 +1,20 @@
+{
+ "site": "https://koreacrypto365.com",
+ "secret": "KOREACRYPTO365COM",
+ "note": "2026-12-21 network QC routine: meaningless/duplicated link text and unnatural titles. Posts stay published; backups in run artifact.",
+ "patches": [
+  {
+   "id": 4525,
+   "replace": [
+    [
+     "Crypto Theft Hits continue",
+     "Crypto thefts continue"
+    ]
+   ],
+   "title": "Regulatory Protocols and Supervisory Responses to Crypto Thefts in South Korea",
+   "must_absent": [
+    "Crypto Theft Hits"
+   ]
+  }
+ ]
+}

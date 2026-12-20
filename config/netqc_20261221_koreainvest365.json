@@ -1,0 +1,22 @@
+{
+ "site": "https://koreainvest365.com",
+ "secret": "KOREAINVEST365COM",
+ "note": "2026-12-21 network QC routine: meaningless/duplicated link text and unnatural titles. Posts stay published; backups in run artifact.",
+ "patches": [
+  {
+   "id": 4986,
+   "replace_any": [
+    [
+     [
+      "Financial Services Commission (<a href=\"https://www.fsc.go.kr/eng\" rel=\"noopener\" target=\"_blank\">Financial Services Commission</a>)",
+      "Financial Services Commission (<a href='https://www.fsc.go.kr/eng' rel='noopener' target='_blank'>Financial Services Commission</a>)"
+     ],
+     "<a href=\"https://www.fsc.go.kr/eng\" rel=\"noopener\" target=\"_blank\">Financial Services Commission</a>"
+    ]
+   ],
+   "must_absent": [
+    "Financial Services Commission (<a"
+   ]
+  }
+ ]
+}
