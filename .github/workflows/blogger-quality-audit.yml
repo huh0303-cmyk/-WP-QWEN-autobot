@@ -1,6 +1,8 @@
 name: "Blogger — quality audit of all live posts (read-only)"
 
 on:
+  schedule:
+    - cron: '41 22 * * *'   # 07:41 KST daily: fails red if a new post broke a rule or a blog was silent 2 days
   workflow_dispatch:
     inputs:
       topic_days:
@@ -24,7 +26,8 @@ jobs:
       - run: pip install requests beautifulsoup4 -q
       - name: Audit
         env:
-          TOPIC_DAYS: ${{ inputs.topic_days }}
+          TOPIC_DAYS: ${{ inputs.topic_days || '21' }}
+          FAIL_ON_NEW: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
           BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}

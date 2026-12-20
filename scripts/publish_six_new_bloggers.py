@@ -10,6 +10,8 @@ from datetime import date
 import requests
 
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
+from automation_hub.blogspot_quality_rules import assert_blog_language  # noqa: E402  (2026-12-20 language guard)
 from openai_text import openai_generate_text  # noqa: E402
 from replicate_image_provider import generate_image_url  # noqa: E402
 
@@ -169,6 +171,7 @@ def main() -> int:
             results.append({"site": site["key"], "status": "existing", "url": match.get("url", ""), "post_id": match.get("id", "")})
             continue
         title, content, labels, image_url = generated_article(site)
+        assert_blog_language(site["id"], title, content)
         response = requests.post(endpoint, params={"isDraft": "false"}, headers=headers, json={
             "kind": "blogger#post", "title": title, "content": content, "labels": labels
         }, timeout=30)

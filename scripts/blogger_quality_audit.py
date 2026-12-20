@@ -118,10 +118,26 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("TOTALS " + json.dumps(dict(totals)))
+    # 2026-12-20: daily watch. A post from the last 3 days that breaks a rule fails the run,
+    # so a new problem shows up red the next morning instead of piling up for weeks.
+    recent_cut = (now - timedelta(days=3)).isoformat()
+    serious = ("english_body_on_korean_blog", "english_in_korean_title", "hangul_in_english_title", "past_month",
+               "past_year", "placeholder_name", "product_box_left", "keyword_glued_to_sentence", "same_topic_as")
+    fresh = [(site, r) for site, b in report["blogs"].items() for r in b["flagged"]
+             if r["published"] >= recent_cut and any(i.startswith(serious) for i in r["issues"])]
+    silent = [site for site, b in report["blogs"].items()
+              if not b["last_post_kst"] or b["last_post_kst"] < (now - timedelta(days=2)).isoformat()]
+    for site, r in fresh:
+        print("NEW_PROBLEM", site, r["published"][:16], "|", r["title"][:90], "|", ";".join(r["issues"]), "|", r["url"])
+    for site in silent:
+        print("SILENT_2_DAYS", site, report["blogs"][site]["last_post_kst"])
     for site, b in report["blogs"].items():
         for r in b["flagged"]:
             if any(not i.startswith(("no_photo", "short_body")) for i in r["issues"]):
                 print("FLAG", site, r["published"][:10], "|", r["title"][:90], "|", ";".join(i[:90] for i in r["issues"]), "|", r["url"])
+
+    if os.environ.get("FAIL_ON_NEW", "") == "true" and (fresh or silent):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

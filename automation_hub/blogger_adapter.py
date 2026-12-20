@@ -32,7 +32,12 @@ class BloggerPublisher:
         # Mandatory shared Coupang footer: do not publish without ten verified cards.
         from .coupang_partners import apply_footer
         source_html = job.content_html or ""
-        lang = "ko" if re.search(r"[가-힣]", source_html) else "en"
+        from .blogspot_quality_rules import language_guard_issues, blog_language
+        lang_issues = language_guard_issues(self.blog_id, job.title, source_html)
+        if lang_issues:
+            return PublishResult(False, "blogger", self.site_id, job.job_id, "failed",
+                                 error_code="blog_language_mismatch", message="; ".join(lang_issues))
+        lang = blog_language(self.blog_id) or ("ko" if re.search(r"[가-힣]", source_html) else "en")
         source_html = apply_footer(source_html, job.title, self.site_id, lang)
         marked_content = f"<!-- {html.escape(marker)} -->{source_html}"
         try:
