@@ -212,5 +212,40 @@
     "artifacts/sns-2026-12-21/korean_sos1.png"
   ],
   "validation": "55focused tests passed: preview-only read-only reverify reaches GET for savedblocked target; due/bootstrap cannot bypass readiness. Four actual cards visually checked for CJK/pinyin, romanization, Hangul pronunciation+meaning, English meaning, lesson numbers and mapped handles; no boxes/overlap.",
-  "preview_run": null
+  "preview_run": 50692999878,
+  "preview_reverify_identity": true,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 3,
+  "prepared_destinations": [
+    "2026-12-21:instagram:chinese_sos1:1",
+    "2026-12-21:instagram:english_sos1:1",
+    "2026-12-21:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "scope_evidence": "Current unchanged system-user credential metadataDec12 predates verified existing sameID EnglishDec14/ChineseDec18/KoreanDec20 writes; fresh exact identities match canonical renamed handles; no new publication/renewal claim",
+  "bounded_followup": {
+    "automation_id": "cc68e2ed-6244-47e0-ab29-0c4a91a91ef1",
+    "status": "ACTIVE",
+    "checks_kst": [
+      "2026-12-21T14:30:00+09:00",
+      "2026-12-21T16:30:00+09:00"
+    ],
+    "remaining_targets": [
+      "2026-12-21:instagram:chinese_sos1:1",
+      "2026-12-21:instagram:english_sos1:1",
+      "2026-12-21:instagram:korean_sos1:1"
+    ],
+    "verification": "Supported createACTIVE and exact localTOML id/kind/status/rule/targetthread readback; sole todaytemp confirmed; delete on terminal/final/date cutoff"
+  },
+  "current_account_list": "docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md"
 }
