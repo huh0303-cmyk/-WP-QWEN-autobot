@@ -1,5 +1,11 @@
 {
  "site": "https://studyinkorea365.com",
  "secret": "STUDYINKOREA365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 4836,
+   "title": "How Student Stress Management Programs in Korea Ease Academic Pressure"
+  }
+ ],
+ "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
 }

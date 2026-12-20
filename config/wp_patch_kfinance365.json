@@ -1,5 +1,34 @@
 {
  "site": "https://kfinance365.com",
  "secret": "KFINANCE365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 5275,
+   "title": "Building a Credit History in Korea as a Foreign Expat"
+  },
+  {
+   "id": 5017,
+   "title": "Korea's Stock Market Stabilization Fund: Purpose, Activation, and Market Impact",
+   "replace": [
+    [
+     "the 증안펀드 (Stock Market Stabilization Fund)",
+     "the Stock Market Stabilization Fund (known in Korean as 증안펀드)"
+    ],
+    [
+     "the 증안펀드",
+     "the stabilization fund"
+    ],
+    [
+     "The 증안펀드",
+     "The stabilization fund"
+    ],
+    [
+     "With 증안펀드 Activation",
+     "With Fund Activation"
+    ]
+   ],
+   "fix_meta": true
+  }
+ ],
+ "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
 }

@@ -1,5 +1,11 @@
 {
  "site": "https://koreacrypto365.com",
  "secret": "KOREACRYPTO365COM",
- "patches": []
+ "patches": [
+  {
+   "id": 4515,
+   "title": "Comprehensive Policy Shift Under Korea's Digital Asset Framework Act"
+  }
+ ],
+ "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
 }
