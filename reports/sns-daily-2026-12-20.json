@@ -152,8 +152,8 @@
       "time_kst": "19:35"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 3294884,
@@ -200,5 +200,43 @@
     "threads:seoul_journal1": "Known held: missing_token",
     "threads:seoul_jisoo1": "Known held: prior HTTP401; not reauthenticated this preview"
   },
-  "tts_evidence": "reports/pinokio-tts-2026-12-20.json"
+  "tts_evidence": "reports/pinokio-tts-2026-12-20.json",
+  "published": [
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "korean_sos1",
+      "account_id": "17841410825136018",
+      "lesson_number": 10,
+      "id": "18151501075599754",
+      "public_url": "https://www.instagram.com/p/DhJrrIDGnIA/",
+      "published_at_kst": "2026-12-20T10:05:37.328942+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-20:instagram:chinese_sos1:1"
+  ],
+  "bounded_followup": {
+    "automation_id": "277a9d4f-3519-43c7-9987-ca83d94074e4",
+    "status": "ACTIVE",
+    "checks_kst": [
+      "2026-12-20T11:30:00+09:00"
+    ],
+    "remaining_targets": [
+      "2026-12-20:instagram:chinese_sos1:1"
+    ],
+    "verification": "SupportedcreateACTIVE and exact localTOML id/kind/status/rule/targetthread readback confirmed; delete after sole check/terminal/date cutoff"
+  },
+  "daily_automation_update": "Supportedupdate appended restoredcache+CPUoverrun hold/independent supervisor prerequisite and exactMetricool accountlimit diagnostic; original08:05KST schedule/ACTIVE/thread/notifications preserved and readbackverified",
+  "followup_runs": [
+    {
+      "run_id": 50562858831,
+      "operation": "due",
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 4,
+      "unexpected_failures": 0,
+      "meaning": "Korean10public; four knownblocked skip, not recovery; Chinese10future11:14"
+    }
+  ]
 }
