@@ -46,7 +46,7 @@
   "accounts": [
     {
       "key": "english_sos1",
-      "instagram": "english_sos1",
+      "instagram": "english_express3",
       "threads": "english_sos1",
       "language": "English",
       "topic": "Beginner practical English",
@@ -56,7 +56,7 @@
     {
       "key": "japanese_sos1",
       "instagram": "japanese_sos1",
-      "threads": "japanese_sos1",
+      "threads": "japanese_express1",
       "language": "Japanese",
       "topic": "Beginner practical Japanese",
       "source_required": false,
@@ -64,7 +64,7 @@
     },
     {
       "key": "chinese_sos1",
-      "instagram": "chinese.sos1",
+      "instagram": "chinese_express1",
       "threads": "chinese.sos1",
       "language": "Chinese",
       "topic": "Beginner practical Chinese",
@@ -73,8 +73,8 @@
     },
     {
       "key": "korean_sos1",
-      "instagram": "korean_sos1",
-      "threads": "korean_sos1",
+      "instagram": "seoultopik1",
+      "threads": "seoultopik365",
       "language": "Korean",
       "topic": "Beginner practical Korean",
       "source_required": false,
