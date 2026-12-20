@@ -23,17 +23,21 @@ _SMALL = {"and", "or", "of", "for", "in", "on", "the", "to", "with", "a", "an", 
 _GENERIC = {"k-pop", "kpop", "group", "groups", "news", "korea", "korean", "update",
             "updates", "official", "today", "latest", "report", "jobs", "job", "issue",
             "issues", "story", "trend", "trends", "video", "photo", "photos"}
+# The letter after the noun must be a capital ("Label A"), never "store a copy".
 PLACEHOLDER = re.compile(
-    r"\b(?:Major\s+)?(?:Label|Company|Brand|Agency|Group|Artist|Firm|Bank|Hospital|University|School|Product|Store)\s+[A-Z]\b"
-    r"|\[(?:TBD|TBA|placeholder|insert[^\]]*)\]|\bLorem ipsum\b|\bXX(?:월|일|년)|\bOO(?:병원|대학|회사|기업)",
-    re.I)
+    r"\b(?:[Mm]ajor\s+)?(?:Label|Company|Brand|Agency|Group|Artist|Firm|Bank|Hospital|University|School|Product|Store)\s+[A-Z]\b(?![''’]|\.\w)"
+    r"|(?i:\[(?:TBD|TBA|placeholder|insert[^\]]*)\]|\bLorem ipsum\b)|\bXX(?:월|일|년)|\bOO(?:병원|대학|회사|기업)")
+# Proper adjectives/nouns that may follow a lowercase word in a normal headline.
+_PROPER_OK = {"Korean", "Koreans", "K-Pop", "K-pop", "K-Beauty", "K-beauty", "K-Drama", "English",
+              "Seoul", "Busan", "Jeju", "Incheon", "Asian", "American", "Chinese", "Japanese", "Vietnamese",
+              "TOPIK", "AI", "Hallyu"}
 
 
 def _now(now=None):
     return (now or datetime.now(KST)).astimezone(KST)
 
 
-def keyword_issues(keyword: str) -> list[str]:
+def keyword_issues(keyword: str, now=None) -> list[str]:
     kw = " ".join(str(keyword or "").split())
     if not kw:
         return []
@@ -43,6 +47,14 @@ def keyword_issues(keyword: str) -> list[str]:
         if re.fullmatch(r"[a-z]{3,}", a) and a not in _SMALL and re.fullmatch(r"[A-Z][a-z]{2,}", b):
             out.append("keyword looks like a cut-off headline fragment")
             break
+    n = _now(now)
+    allowed = {n.month, (n.month % 12) + 1}
+    for i, name in enumerate(MONTHS, 1):
+        if re.search(rf"\b{name}\b", kw, re.I) and i not in allowed:
+            out.append(f"keyword carries a stale month ({name.title()})")
+    for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", kw):
+        if int(y) < n.year:
+            out.append(f"keyword carries a past year ({y})")
     meaningful = [w for w in re.findall(r"[A-Za-z가-힣0-9-]+", kw.lower()) if w not in _SMALL]
     if meaningful and all(w in _GENERIC for w in meaningful):
         out.append("keyword is too generic to write a specific article")
@@ -57,7 +69,7 @@ def title_issues(title: str, lang: str = "en", now=None) -> list[str]:
     words = t.split()
     for a, b, c in zip(words, words[1:], words[2:] + [""]):
         if (re.fullmatch(r"[a-z]{3,}", a) and a not in _SMALL and re.fullmatch(r"[A-Z][a-z]{2,}", b)
-                and words.index(a) > 0 and re.fullmatch(r"[a-z]+", c or "x")):
+                and b not in _PROPER_OK and words.index(a) > 0 and re.fullmatch(r"[a-z]+", c or "x")):
             out.append("keyword glued into the headline")
             break
     has_ko = bool(re.search(r"[가-힣]", t))
