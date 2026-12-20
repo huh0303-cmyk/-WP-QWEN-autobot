@@ -13,16 +13,17 @@ import socket
 import requests
 
 # 2026-12-20: seven sites failed on 2026-12-12 with "Network is unreachable"
-# because the runner tried their IPv6 route. Resolve IPv4 only, as the
-# publishing floor already does.
+# on their IPv6 route, and forcing IPv4 only then timed out on three others.
+# Try IPv4 addresses first but keep IPv6 as a fallback, and retry connects.
 _getaddrinfo = socket.getaddrinfo
 
 
-def _ipv4_only(host, port, family=0, type=0, proto=0, flags=0):
-    return _getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+def _ipv4_first(host, port, family=0, type=0, proto=0, flags=0):
+    infos = _getaddrinfo(host, port, family, type, proto, flags)
+    return sorted(infos, key=lambda i: 0 if i[0] == socket.AF_INET else 1)
 
 
-socket.getaddrinfo = _ipv4_only
+socket.getaddrinfo = _ipv4_first
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation_hub.adsense_preapproval import PREAPPROVAL_DOMAINS, strip_affiliate
@@ -37,6 +38,10 @@ if not os.environ.get("WP_USER") or not os.environ.get("WP_PASS"):
     raise SystemExit("WP_USER or the site password secret is missing")
 base = f"https://{domain}/wp-json/wp/v2/posts"
 session = requests.Session()
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+session.mount("https://", HTTPAdapter(max_retries=Retry(total=6, connect=6, read=2, status=0,
+                                                         backoff_factor=10, allowed_methods=None)))
 session.auth = (os.environ["WP_USER"], os.environ["WP_PASS"])
 out = Path("artifacts")
 out.mkdir(exist_ok=True)
@@ -54,7 +59,7 @@ def visible(html):
 posts, page = [], 1
 while True:
     r = session.get(base, params={"context": "edit", "status": "publish", "per_page": 50, "page": page,
-                                  "_fields": "id,link,content"}, timeout=90)
+                                  "_fields": "id,link,content"}, timeout=(20, 90))
     if r.status_code == 400 and page > 1:
         break
     r.raise_for_status()
