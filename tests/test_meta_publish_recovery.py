@@ -87,19 +87,22 @@ def test_bootstrap_is_explicit_and_normal_schedule_stays_inside_windows(publishe
         publisher.selected_slots(slots,{},now,'bootstrap','threads:retired_handle')
 
 
-def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monkeypatch,tmp_path):
+@pytest.mark.parametrize('reverify',[False,True])
+def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monkeypatch,tmp_path,reverify):
     import meta_language_course
     monkeypatch.setattr(meta_language_course,'receipts',lambda:[])
     monkeypatch.setenv('META_PUBLISH_OPERATION','preview')
     monkeypatch.setenv('META_BOOTSTRAP_DESTINATIONS','threads:korean_sos1')
+    monkeypatch.setenv('META_12_IGNORE_READINESS','true' if reverify else 'false')
     monkeypatch.setattr(publisher,'ROOT',tmp_path)
     monkeypatch.setattr(publisher,'STATE',tmp_path/'absent-state.json')
     readiness=tmp_path/'readiness.json'
     readiness.write_text(json.dumps({'targets':[{'platform':'threads','account_key':'korean_sos1',
-                                                'identity_verified':True,'write_scope_verified':True}]}))
+                                                'identity_verified':not reverify,'write_scope_verified':not reverify}]}))
     monkeypatch.setattr(publisher,'READINESS',readiness)
     monkeypatch.setattr(publisher,'credentials',lambda:({('threads','korean_sos1'):('PRIVATE_TEST_TOKEN','')},[]))
-    api=Mock(return_value={'id':'123','username':'korean_sos1'})
+    handle=next(a for a in publisher.POLICY['accounts'] if a['key']=='korean_sos1')['threads']
+    api=Mock(return_value={'id':'123','username':handle})
     commit=Mock(side_effect=AssertionError('Preview must not commit'))
     monkeypatch.setattr(publisher,'api',api)
     monkeypatch.setattr(publisher,'commit',commit)
@@ -115,6 +118,34 @@ def test_preview_does_not_commit_or_call_any_publication_endpoint(publisher,monk
     assert data['posts'][0]['status']=='PREVIEW'
     assert 'PRIVATE_TEST_TOKEN' not in report.read_text(encoding='utf-8')
     assert not (tmp_path/'absent-state.json').exists()
+
+
+@pytest.mark.parametrize('operation',['due','bootstrap'])
+def test_identity_recheck_flag_never_bypasses_live_readiness(publisher,monkeypatch,tmp_path,operation):
+    import meta_language_course
+    monkeypatch.setattr(meta_language_course,'receipts',lambda:[])
+    monkeypatch.setenv('META_PUBLISH_OPERATION',operation)
+    monkeypatch.setenv('META_LIVE_PUBLISH','true')
+    monkeypatch.setenv('META_12_IGNORE_READINESS','true')
+    monkeypatch.setattr(publisher,'ROOT',tmp_path)
+    monkeypatch.setattr(publisher,'STATE',tmp_path/'state.json')
+    readiness=tmp_path/'readiness.json'
+    readiness.write_text(json.dumps({'targets':[{'platform':'threads','account_key':'korean_sos1',
+                                                'identity_verified':False,'write_scope_verified':False}]}))
+    monkeypatch.setattr(publisher,'READINESS',readiness)
+    slot={'slot_id':'2026-12-21:threads:korean_sos1:1','account_key':'korean_sos1','platform':'threads','date_kst':'2026-12-21'}
+    monkeypatch.setattr(publisher,'selected_slots',lambda *args:[slot])
+    monkeypatch.setattr(publisher,'credentials',lambda:({('threads','korean_sos1'):('TEST_ONLY','')},[]))
+    monkeypatch.setattr(publisher,'system_token',lambda:'')
+    api=Mock(side_effect=AssertionError('Blocked live target must not reach API'))
+    commit=Mock(side_effect=AssertionError('No live reservation permitted'))
+    monkeypatch.setattr(publisher,'api',api)
+    monkeypatch.setattr(publisher,'commit',commit)
+    publisher.main()
+    api.assert_not_called();commit.assert_not_called()
+    report=json.loads((tmp_path/'reports/meta_12_publish_run.json').read_text(encoding='utf-8'))
+    assert report['destinations'][0]['status']=='SKIPPED_BLOCKED'
+    assert not (tmp_path/'state.json').exists()
 
 
 @pytest.mark.parametrize('caption',['옵션을 확인하세요.','오늘의 소식입니다. 감사합니다.','길'*181,'Only English caption','안녕하세요! 일본어 꿀팁 가져왔어요. 같이 배워볼까요? 😉 #일본어'])

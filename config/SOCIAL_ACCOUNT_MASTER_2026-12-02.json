@@ -344,7 +344,7 @@
       "key": "korean_sos",
       "name": "Korean SOS",
       "handle": "@seoultopik1",
-      "url": "https://www.instagram.com/korean_sos1/",
+      "url": "https://www.instagram.com/seoultopik1/",
       "purpose": "Korean/TOPIK education",
       "identity_evidence": "owner_locked_six_brand_mapping_2026-11-21",
       "api_identity_checked_on_kst": "2026-12-02",
@@ -352,14 +352,17 @@
       "api_http_status": 401,
       "authenticated_user_id": null,
       "write_scope_current": "NOT_CHECKED",
-      "operator": "Codex SNS operations"
+      "operator": "Codex SNS operations",
+      "previous_profile_url": "https://www.instagram.com/korean_sos1/",
+      "handle_mapping_source": "Merged PR511 (2026-12-20); internal key/token env/locked numeric ID unchanged",
+      "profile_url_derived_on_kst": "2026-12-21"
     },
     {
       "platform": "Threads",
       "key": "korean_sos",
       "name": "Korean SOS",
       "handle": "@seoultopik365",
-      "url": "https://www.threads.com/@korean_sos1",
+      "url": "https://www.threads.com/@seoultopik365",
       "purpose": "Korean/TOPIK education",
       "identity_evidence": "owner_locked_six_brand_mapping_2026-11-21",
       "api_identity_checked_on_kst": "2026-12-02",
@@ -367,14 +370,17 @@
       "api_http_status": 200,
       "authenticated_user_id": "29799482952988243",
       "write_scope_current": "NOT_CHECKED",
-      "operator": "Codex SNS operations"
+      "operator": "Codex SNS operations",
+      "previous_profile_url": "https://www.threads.com/@korean_sos1",
+      "handle_mapping_source": "Merged PR511 (2026-12-20); internal key/token env/locked numeric ID unchanged",
+      "profile_url_derived_on_kst": "2026-12-21"
     },
     {
       "platform": "Instagram",
       "key": "english_sos",
       "name": "English SOS",
       "handle": "@english_express3",
-      "url": "https://www.instagram.com/english_sos1/",
+      "url": "https://www.instagram.com/english_express3/",
       "purpose": "English education",
       "identity_evidence": "owner_locked_six_brand_mapping_2026-11-21",
       "api_identity_checked_on_kst": "2026-12-02",
@@ -382,7 +388,10 @@
       "api_http_status": 401,
       "authenticated_user_id": null,
       "write_scope_current": "NOT_CHECKED",
-      "operator": "Codex SNS operations"
+      "operator": "Codex SNS operations",
+      "previous_profile_url": "https://www.instagram.com/english_sos1/",
+      "handle_mapping_source": "Merged PR511 (2026-12-20); internal key/token env/locked numeric ID unchanged",
+      "profile_url_derived_on_kst": "2026-12-21"
     },
     {
       "platform": "Threads",
@@ -419,7 +428,7 @@
       "key": "japanese_sos",
       "name": "Japanese SOS",
       "handle": "@japanese_express1",
-      "url": "https://www.threads.com/@japanese_sos1",
+      "url": "https://www.threads.com/@japanese_express1",
       "purpose": "Japanese education",
       "identity_evidence": "owner_locked_six_brand_mapping_2026-11-21",
       "api_identity_checked_on_kst": "2026-12-02",
@@ -427,14 +436,17 @@
       "api_http_status": 200,
       "authenticated_user_id": "29215504688106894",
       "write_scope_current": "NOT_CHECKED",
-      "operator": "Codex SNS operations"
+      "operator": "Codex SNS operations",
+      "previous_profile_url": "https://www.threads.com/@japanese_sos1",
+      "handle_mapping_source": "Merged PR511 (2026-12-20); internal key/token env/locked numeric ID unchanged",
+      "profile_url_derived_on_kst": "2026-12-21"
     },
     {
       "platform": "Instagram",
       "key": "chinese_sos",
       "name": "Chinese SOS",
       "handle": "@chinese_express1",
-      "url": "https://www.instagram.com/chinese.sos1/",
+      "url": "https://www.instagram.com/chinese_express1/",
       "purpose": "Chinese education",
       "identity_evidence": "owner_locked_six_brand_mapping_2026-11-21",
       "api_identity_checked_on_kst": "2026-12-02",
@@ -442,7 +454,10 @@
       "api_http_status": null,
       "authenticated_user_id": null,
       "write_scope_current": "NOT_CHECKED",
-      "operator": "Codex SNS operations"
+      "operator": "Codex SNS operations",
+      "previous_profile_url": "https://www.instagram.com/chinese.sos1/",
+      "handle_mapping_source": "Merged PR511 (2026-12-20); internal key/token env/locked numeric ID unchanged",
+      "profile_url_derived_on_kst": "2026-12-21"
     },
     {
       "platform": "Threads",
