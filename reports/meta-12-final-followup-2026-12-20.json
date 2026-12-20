@@ -1,0 +1,60 @@
+{
+  "checked_at_kst": "2026-12-20T11:31:30.049611+09:00",
+  "operation": "due",
+  "destinations": [
+    {
+      "slot_id": "2026-12-20:threads:seoul_jisoo1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "token_invalid_or_expired",
+      "detail": "BLOCKED: Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-20:instagram:english_sos1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "token_invalid_or_expired",
+      "detail": "BLOCKED: Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-20:instagram:japanese_sos1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "token_invalid_or_expired",
+      "detail": "BLOCKED: Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-20:instagram:seoul_jisoo1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "token_invalid_or_expired",
+      "detail": "BLOCKED: Meta API HTTP 401"
+    },
+    {
+      "slot_id": "2026-12-20:threads:seoul_journal1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "missing_token",
+      "detail": "BLOCKED: missing_token"
+    },
+    {
+      "slot_id": "2026-12-20:instagram:seoul_journal1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "reviewed_queue_missing",
+      "detail": "BLOCKED: source-backed reviewed queue item required"
+    },
+    {
+      "slot_id": "2026-12-20:instagram:chinese_sos1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "identity_mismatch",
+      "error": "identity mismatch"
+    },
+    {
+      "slot_id": "2026-12-20:threads:korean_sos1:1",
+      "status": "SKIPPED_BLOCKED",
+      "reason": "token_invalid_or_expired",
+      "detail": "BLOCKED: Meta API HTTP 401"
+    }
+  ],
+  "failed": 0,
+  "skipped_blocked": 8,
+  "blocked_or_failed": 0,
+  "warnings": [
+    "TOKEN_RENEWAL_NEEDED destinations=instagram:english_sos1,instagram:japanese_sos1,instagram:seoul_jisoo1,threads:chinese_sos1,threads:english_sos1,threads:japanese_sos1,threads:korean_sos1,threads:seoul_jisoo1,threads:seoul_journal1 action=renew as long-lived/system-user token, then re-verify readiness"
+  ]
+}
