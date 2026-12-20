@@ -1,0 +1,36 @@
+name: seoul-journal-private-upload-once
+# 총장님 지시(2026-12-20): 쇼츠1218 서울저널 샘플 2편을 서울저널 채널에 "비공개"로만 올린다.
+# 이 브랜치의 ops/seoul_journal_upload_request.json 이 바뀔 때만 돈다. 공개 업로드 없음, 재실행 업로드 없음.
+on:
+  push:
+    branches: [claude/project-thread-4g9szx]
+    paths: [ops/seoul_journal_upload_request.json]
+permissions:
+  contents: write
+concurrency:
+  group: seoul-journal-private-upload-once
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: youtube-channels
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Private upload + verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_SEOUL_TOPIK }}
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_SEOUL_TOPIK }}
+          YT_REFRESH_TOKEN: ${{ secrets.SEOUL_JOURNAL_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+        run: python scripts/seoul_journal_private_upload_once.py
+      - name: Save result to branch
+        if: always()
+        run: |
+          [ -f ops/seoul_journal_upload_result.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/seoul_journal_upload_result.json
+          git commit -m "ops: seoul journal private upload result [skip ci]" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
