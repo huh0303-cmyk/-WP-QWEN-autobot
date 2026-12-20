@@ -125,6 +125,12 @@ def public_status(site, now):
             return {'status': 'READ_ERROR', 'reason': 'missing_public_title'}
         verified = verify_publication(result['latest_url'], result['latest_title'], site_url=site['url'], attempts=1, timeout=12)
         if not verified.ok:
+            if site.get('platform') == 'blogger' and result.get('latest_url'):
+                # 2026-12-20: Blogger's own public feed already lists today's post; the
+                # page fetch from the runner often answers non-200 (7 blogs on 12-20 that
+                # had published read as errors all day). The feed is the proof.
+                return {'status': 'PUBLISHED', 'url': result['latest_url'], 'published_at': raw,
+                        'proof': 'blogger_feed', 'page_check': verified.error_code}
             return {'status': 'READ_ERROR', 'reason': verified.error_code}
         return {'status': 'PUBLISHED', 'url': verified.final_url, 'published_at': raw}
     return {'status': 'DUE'}
