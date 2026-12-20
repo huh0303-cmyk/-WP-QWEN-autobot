@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APPLY = os.environ.get("APPLY_CHANGES", "false").lower() == "true"
 LIMIT = int(os.environ.get("LIMIT", "0") or 0)
 PREFIX = os.environ.get("REASON_PREFIX", "").strip()
+ROUND = int(os.environ.get("ROUND", "0") or 0)
 OUT = ROOT / "artifacts" / "blogger-set-draft"
 
 
@@ -43,7 +44,7 @@ def main():
     h = {"Authorization": f"Bearer {token()}"}
     ids = blog_ids()
     queue = json.loads((ROOT / "config/blogger_draft_queue.json").read_text(encoding="utf-8"))["posts"]
-    queue = [q for q in queue if not PREFIX or q["reason"].startswith(PREFIX)]
+    queue = [q for q in queue if (not PREFIX or q["reason"].startswith(PREFIX)) and (not ROUND or q.get("round", 1) == ROUND)]
     OUT.mkdir(parents=True, exist_ok=True)
     log, backups, done = [], [], 0
     for q in queue:
