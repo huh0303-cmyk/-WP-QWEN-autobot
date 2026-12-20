@@ -196,6 +196,9 @@ def main() -> int:
                 if nv != val:
                     meta_body[key] = nv
             row["meta_keys_fixed"] = sorted(meta_body)
+        for key, val in (patch.get("meta_set") or {}).items():  # exact new SEO meta values
+            meta_body[key] = val
+            row.setdefault("meta_keys_set", []).append(key)
         old_tags = list(post.get("tags") or [])
         drop = {int(t) for t in patch.get("tags_remove", [])}
         new_tags = [t for t in old_tags if t not in drop]
