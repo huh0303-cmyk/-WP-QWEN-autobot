@@ -1,5 +1,15 @@
 {
  "site": "https://oliveyoungkorea.com",
  "secret": "OLIVEYOUNGKOREACOM",
- "patches": []
+ "patches": [
+  {
+   "id": 1111,
+   "set_private": true
+  },
+  {
+   "id": 1121,
+   "set_private": true
+  }
+ ],
+ "note": "2026-12-20 owner decision (총장: \"7개 모두 비공개\"): product-box-only posts and a whole Korean article on an English site set to private. Backups in run artifact."
 }

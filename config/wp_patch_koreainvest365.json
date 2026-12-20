@@ -3,19 +3,9 @@
  "secret": "KOREAINVEST365COM",
  "patches": [
   {
-   "id": 4981,
-   "title": "U.S.-Bound Investment Trends in the Korean Stock Market and Capital Allocation Risks",
-   "replace": [
-    [
-     "'대미 투자'",
-     "U.S.-bound investment"
-    ]
-   ],
-   "must_absent": [
-    "대미 투자"
-   ],
-   "fix_meta": true
+   "id": 4806,
+   "set_private": true
   }
  ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+ "note": "2026-12-20 owner decision (총장: \"7개 모두 비공개\"): product-box-only posts and a whole Korean article on an English site set to private. Backups in run artifact."
 }

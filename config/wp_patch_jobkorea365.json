@@ -3,15 +3,13 @@
  "secret": "JOBKOREA365COM",
  "patches": [
   {
-   "id": 2636,
-   "title": "Improper Solicitation in Korean University Faculty Hiring: Legal Accountability Foreign Applicants Should Know",
-   "replace": [
-    [
-     "issues surrounding 교수 채용과정서 부정청탁, which involves",
-     "improper solicitation in faculty hiring, which involves"
-    ]
-   ]
+   "id": 1331,
+   "set_private": true
+  },
+  {
+   "id": 1329,
+   "set_private": true
   }
  ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+ "note": "2026-12-20 owner decision (총장: \"7개 모두 비공개\"): product-box-only posts and a whole Korean article on an English site set to private. Backups in run artifact."
 }

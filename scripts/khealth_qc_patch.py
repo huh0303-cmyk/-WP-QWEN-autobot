@@ -245,6 +245,10 @@ def main() -> int:
             body["excerpt"] = excerpt
         if patch.get("slug"):
             body["slug"] = patch["slug"]
+        # Only when the owner chose it for this exact post (2026-12-20: 7 posts, 총장 "7개 모두 비공개").
+        want_status = "private" if patch.get("set_private") else "publish"
+        if want_status == "private":
+            body["status"] = "private"
         if not body:
             row["result"] = "nothing-to-change"; report.append(row)
             continue
@@ -254,7 +258,7 @@ def main() -> int:
             continue
         time.sleep(2)
         back = _get(s, f"{site}/wp-json/wp/v2/posts/{pid}", params={"context": "edit"}).json()
-        ok = (back.get("status") == "publish" and back["title"]["raw"] == title
+        ok = (back.get("status") == want_status and back["title"]["raw"] == title
               and sorted(back.get("tags") or []) == sorted(new_tags)
               and ((back.get("excerpt") or {}).get("raw", "") or "") == excerpt
               and not any(w in back["content"]["raw"] or w in back["title"]["raw"]
@@ -262,7 +266,8 @@ def main() -> int:
         row["link"] = back.get("link")
         live = _get(requests, back.get("link") or "")
         row["live_http"] = live.status_code
-        row["result"] = "fixed" if ok and live.status_code == 200 else "check"
+        live_ok = live.status_code == 200 if want_status == "publish" else live.status_code in (401, 403, 404)
+        row["result"] = "fixed" if ok and live_ok else "check"
         if row["result"] != "fixed":
             failed += 1
         report.append(row)
