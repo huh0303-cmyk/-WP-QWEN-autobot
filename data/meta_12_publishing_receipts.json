@@ -1243,5 +1243,32 @@
     "id": "18121903886045829",
     "public_url": "https://www.instagram.com/p/DhMt3rnG11z/",
     "published_at_kst": "2026-12-21T14:22:36.952464+09:00"
+  },
+  "2026-12-21:instagram:korean_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "korean_sos1",
+    "expected_handle": "seoultopik1",
+    "at_kst": "2026-12-21T18:24:11.502962+09:00",
+    "content_sha256": "634224bf131216d56dee853b19d3a59a0980249116bf3128e665cffec93d697e",
+    "content_model": "reviewed-lesson-011-2026-12-21",
+    "operation": "due",
+    "account_id": "17841410825136018",
+    "image_path": "demo_assets/meta_12/2026-12-21_instagram_korean_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-21_instagram_korean_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Korean",
+      "repetitions": 3,
+      "texts": [
+        "하나, 둘, 셋, 넷, 다섯.",
+        "여섯, 일곱, 여덟, 아홉, 열.",
+        "표 두 장 주세요."
+      ]
+    },
+    "lesson_number": 11,
+    "caption": "📚 오늘의 한국어 초급 · 11강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 하나, 둘, 셋, 넷, 다섯. · hana, dul, set, net, daseot\n하나, 둘, 섿, 넫, 다섣 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 여섯, 일곱, 여덟, 아홉, 열. · yeoseot, ilgop, yeodeol, ahop, yeol\n여섣, 일곱, 여덜, 아홉, 열 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 2장을 부탁하는 말\nTwo tickets, please."
   }
 }
