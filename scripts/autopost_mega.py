@@ -2682,6 +2682,9 @@ def _reserve_wp_photo(site_url, title, data, source_url):
     return reserve_photo(fingerprint(data), _wp_photo_key(site_url, title), source_url)
 
 
+FEATURED_FALLBACK_TRIES = 6
+
+
 def ensure_featured_media(site_url, pw, image_url, title):
     if image_url in _uploaded_media_ids:
         from editorial_image_guard import image_fingerprint
@@ -2715,24 +2718,36 @@ def ensure_featured_media(site_url, pw, image_url, title):
             from editorial_topic_scope import stock_query
             from stock_image_provider import find_stock_image
             fallback_query = stock_query(site_url, title)
-            fallback_url = find_stock_image(fallback_query, site_url, force=True)
-            if fallback_url:
-                resp = requests.get(fallback_url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
-                if resp.status_code == 200:
-                    mime = resp.headers.get("Content-Type", "image/jpeg").split(";", 1)[0]
-                    ext = ".jpg" if "jpeg" in mime or "jpg" in mime else ".webp" if "webp" in mime else ".png"
-                    fname = "news-" + hashlib.md5(fallback_url.encode()).hexdigest()[:12] + ext
-                    _reserve_wp_photo(site_url, title, resp.content, fallback_url)
-                    uploaded = requests.post(
-                        f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
-                        headers={"Content-Disposition": f'attachment; filename="{fname}"', "Content-Type": mime},
-                        data=resp.content, timeout=35,
-                    )
-                    if uploaded.status_code in (200, 201):
-                        media_id = uploaded.json().get("id", 0)
-                        print(f"  🖼️ 실사 스톡 대표이미지 fallback 성공: media_id={media_id}")
         except Exception as exc:
-            print(f"  ⚠️ 실사 스톡 fallback 시도 실패: {exc}")
+            fallback_query = None
+            print(f"  ⚠️ 실사 스톡 fallback 준비 실패: {exc}")
+        # 2026-12-22 QC: one fallback try often hit GLOBAL_IMAGE_DUPLICATE (photo used on
+        # another site within 14 days) and the whole post was blocked. find_stock_image
+        # records each picked id in its run ledger, so the next call returns a new photo.
+        for attempt in range(1, FEATURED_FALLBACK_TRIES + 1):
+            if media_id or not fallback_query:
+                break
+            try:
+                fallback_url = find_stock_image(fallback_query, site_url, force=True)
+                if not fallback_url:
+                    break
+                resp = requests.get(fallback_url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+                if resp.status_code != 200:
+                    continue
+                mime = resp.headers.get("Content-Type", "image/jpeg").split(";", 1)[0]
+                ext = ".jpg" if "jpeg" in mime or "jpg" in mime else ".webp" if "webp" in mime else ".png"
+                fname = "news-" + hashlib.md5(fallback_url.encode()).hexdigest()[:12] + ext
+                _reserve_wp_photo(site_url, title, resp.content, fallback_url)
+                uploaded = requests.post(
+                    f"{site_url}/wp-json/wp/v2/media", auth=(WP_USER, pw),
+                    headers={"Content-Disposition": f'attachment; filename="{fname}"', "Content-Type": mime},
+                    data=resp.content, timeout=35,
+                )
+                if uploaded.status_code in (200, 201):
+                    media_id = uploaded.json().get("id", 0)
+                    print(f"  🖼️ 실사 스톡 대표이미지 fallback 성공: media_id={media_id} (try {attempt})")
+            except Exception as exc:
+                print(f"  ⚠️ 실사 스톡 fallback 시도 {attempt} 실패: {exc}")
 
     if media_id:
         try:
