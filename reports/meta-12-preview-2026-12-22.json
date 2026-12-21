@@ -1,0 +1,89 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-22:instagram:chinese_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese_express1",
+      "at_kst": "2026-12-22T08:14:28.446962+09:00",
+      "content_sha256": "d9ce78517245c10fcc1b15bd1e8aeae3ba220e1fbea8666623f97a37b037d44d",
+      "content_model": "reviewed-lesson-011-2026-12-22",
+      "operation": "preview",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-22_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-22_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "一、二、三、四、五。",
+          "六、七、八、九、十。",
+          "请给我两张票。"
+        ]
+      },
+      "lesson_number": 11,
+      "caption": "📚 오늘의 중국어 초급 · 11강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 一、二、三、四、五。 · yī, èr, sān, sì, wǔ\n이, 얼, 싼, 쓰, 우 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 六、七、八、九、十。 · liù, qī, bā, jiǔ, shí\n리우, 치, 빠, 지우, 스 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 请给我两张票。 · qǐng gěi wǒ liǎng zhāng piào\n칭 게이 워 량 짱 피아오 | 표 두 장 주세요\nTwo tickets, please."
+    },
+    {
+      "slot_id": "2026-12-22:instagram:english_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_express3",
+      "at_kst": "2026-12-22T08:14:28.446962+09:00",
+      "content_sha256": "2e59d1a106ed69d66a41558fbd6c545c24a7438b950f4f1155f312a1e05e7892",
+      "content_model": "reviewed-lesson-012-2026-12-22",
+      "operation": "preview",
+      "account_id": "17841441355349874",
+      "image_path": "demo_assets/meta_12/2026-12-22_instagram_english_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-22_instagram_english_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Eleven, twelve, thirteen, fourteen, fifteen.",
+          "Sixteen, seventeen, eighteen, nineteen, twenty.",
+          "Please read page twenty."
+        ]
+      },
+      "lesson_number": 12,
+      "caption": "📚 오늘의 영어 초급 · 12강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① Eleven, twelve, thirteen, fourteen, fifteen. · i-lev-uhn, twelv, ther-teen, for-teen, fif-teen\n일레븐, 트웰브, 써틴, 포틴, 피프틴 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② Sixteen, seventeen, eighteen, nineteen, twenty. · siks-teen, sev-uhn-teen, ay-teen, nain-teen, twen-tee\n식스틴, 세븐틴, 에이틴, 나인틴, 트웬티 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ Please read page twenty. · pleez reed payj twen-tee\n플리즈 리드 페이지 트웬티 | 20쪽을 읽어 주세요\nPlease read page twenty."
+    },
+    {
+      "slot_id": "2026-12-22:instagram:korean_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "seoultopik1",
+      "at_kst": "2026-12-22T08:14:28.446962+09:00",
+      "content_sha256": "9fc831f1a6257ac6480f1a509ca24065812bcc2c5c86fc8e1826db8121e42900",
+      "content_model": "reviewed-lesson-012-2026-12-22",
+      "operation": "preview",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-22_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-22_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "열하나, 열둘, 열셋, 열넷, 열다섯.",
+          "열여섯, 열일곱, 열여덟, 열아홉, 스물.",
+          "표 스무 장 주세요."
+        ]
+      },
+      "lesson_number": 12,
+      "caption": "📚 오늘의 한국어 초급 · 12강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 열하나, 열둘, 열셋, 열넷, 열다섯. · yeorana, yeolttul, yeolsset, yeollet, yeolttaseot\n여라나, 열뚤, 열쎋, 열렏, 열따섣 | 11~15, 이어 읽기 예\nThe numbers 11 to 15.\n\n② 열여섯, 열일곱, 열여덟, 열아홉, 스물. · yeollyeoseot, yeorilgop, yeollyeodeol, yeorahop, seumul\n열려섣, 여릴곱, 열려덜, 여라홉, 스물 | 16~20, 이어 읽기 예\nThe numbers 16 to 20.\n\n③ 표 스무 장 주세요. · pyo seumu jang juseyo\n표 스무 장 주세요 | 표 20장을 부탁하는 말\nTwenty tickets, please."
+    }
+  ]
+}
