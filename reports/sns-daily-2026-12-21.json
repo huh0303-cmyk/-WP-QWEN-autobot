@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 1533872,
@@ -235,16 +235,15 @@
   "scope_evidence": "Current unchanged system-user credential metadataDec12 predates verified existing sameID EnglishDec14/ChineseDec18/KoreanDec20 writes; fresh exact identities match canonical renamed handles; no new publication/renewal claim",
   "bounded_followup": {
     "automation_id": "cc68e2ed-6244-47e0-ab29-0c4a91a91ef1",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-21T14:30:00+09:00",
       "2026-12-21T16:30:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-21:instagram:korean_sos1:1"
-    ],
+    "remaining_targets": [],
     "verification": "Supported createACTIVE and exact localTOML id/kind/status/rule/targetthread readback; sole todaytemp confirmed; delete on terminal/final/date cutoff",
-    "first_check": "Observed existing naturalrun50734515805 alreadyPUBLISHED CN10/EN11; no dispatch/retry this check; Korean11 future16:00; retain final16:30 checkACTIVE"
+    "first_check": "Observed existing naturalrun50734515805 alreadyPUBLISHED CN10/EN11; no dispatch/retry this check; Korean11 future16:00; retain final16:30 checkACTIVE",
+    "final_check": "Latefinalcheck18:22KST: Korean11 exactpublic via50769224372; priorCN/ENpublic preserved; all3targetsdone; supported temporarydeleteStatusdeleted; dailyretained"
   },
   "current_account_list": "docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md",
   "published": [
@@ -267,11 +266,19 @@
       "id": "18121903886045829",
       "public_url": "https://www.instagram.com/p/DhMt3rnG11z/",
       "published_at_kst": "2026-12-21T14:22:36.952464+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "account_id": "17841410825136018",
+      "lesson_number": 11,
+      "id": "18148667332657835",
+      "public_url": "https://www.instagram.com/p/DhNJi4gmtf-/",
+      "published_at_kst": "2026-12-21T18:24:26.411330+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-21:instagram:korean_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 50734515805,
@@ -282,6 +289,16 @@
       "skipped_blocked_due_destinations": 6,
       "unexpected_failures": 0,
       "meaning": "Exact renamed Chinese/English actual public proof; knownblocked remainheld; Koreanfuture notattempted"
+    },
+    {
+      "run_id": 50769224372,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 8,
+      "unexpected_failures": 0,
+      "meaning": "Korean11 currentpublic; earlierCN10/EN11 notduplicated; ninewhole-scopeholds remain"
     }
   ]
 }
