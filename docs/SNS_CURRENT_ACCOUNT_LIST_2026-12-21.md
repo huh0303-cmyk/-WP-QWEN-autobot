@@ -10,7 +10,7 @@
 | threads | japanese_sos1 | @japanese_express1 | [프로필](https://www.threads.com/@japanese_express1) | Meta API HTTP 401 |
 | instagram | chinese_sos1 | @chinese_express1 | [프로필](https://www.instagram.com/chinese_express1/) | PUBLISHED 10강 · [공개](https://www.instagram.com/p/DhMt2b9kjbe/) |
 | threads | chinese_sos1 | @chinese.sos1 | [프로필](https://www.threads.com/@chinese.sos1) | Meta API HTTP 401 |
-| instagram | korean_sos1 | @seoultopik1 | [프로필](https://www.instagram.com/seoultopik1/) | 동일 ID 재확인·기존 쓰기 증거 유지 / 오늘 미발행 |
+| instagram | korean_sos1 | @seoultopik1 | [프로필](https://www.instagram.com/seoultopik1/) | PUBLISHED 11강 · [공개](https://www.instagram.com/p/DhNJi4gmtf-/) |
 | threads | korean_sos1 | @seoultopik365 | [프로필](https://www.threads.com/@seoultopik365) | Meta API HTTP 401 |
 | instagram | seoul_jisoo1 | @seoul_jisoo1 | [프로필](https://www.instagram.com/seoul_jisoo1/) | identity mismatch |
 | threads | seoul_jisoo1 | @seoul_jisoo1 | [프로필](https://www.threads.com/@seoul_jisoo1) | Meta API HTTP 401 |

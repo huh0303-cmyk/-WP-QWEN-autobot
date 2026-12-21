@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-21T14:33:58.479962+09:00",
+  "updated_at_kst": "2026-12-21T18:26:14.573540+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -51,13 +51,13 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T19:38:30.568224+09:00",
       "test_published_at_kst": "2026-11-23T19:38:46.021980+09:00",
-      "last_checked_run_id": "50692999878",
-      "current_readiness": "PREVIEW_READY_IDENTITY_REVERIFIED; historical write evidence retained; no current-day public yet",
-      "last_verified_public_id": "18151501075599754",
-      "last_verified_public_url": "https://www.instagram.com/p/DhJrrIDGnIA/",
+      "last_checked_run_id": "50769224372",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18148667332657835",
+      "last_verified_public_url": "https://www.instagram.com/p/DhNJi4gmtf-/",
       "last_verified_account_id": "17841410825136018",
       "expected_handle": "seoultopik1",
-      "write_scope_evidence": "Same registered numericID and unchanged META_SYSTEM_USER_TOKEN lastupdated2026-12-12T11:05:05Z, before existing verified public write at last_verified_public_url; fresh canonical renamed handle/ID matched. Not a new public test or credential renewal."
+      "write_scope_evidence": "Actual2026-12-21 API publication/readback on same numericID and canonical renamedhandle: https://www.instagram.com/p/DhNJi4gmtf-/"
     },
     {
       "test_public_url": "",
