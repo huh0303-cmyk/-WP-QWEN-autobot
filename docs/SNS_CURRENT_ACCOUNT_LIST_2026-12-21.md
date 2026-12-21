@@ -4,11 +4,11 @@
 
 | 플랫폼 | 내부 키 | 승인된 핸들 | 프로필 주소 | 현재 결과 |
 |---|---|---|---|---|
-| instagram | english_sos1 | @english_express3 | [프로필](https://www.instagram.com/english_express3/) | 동일 ID 재확인·기존 쓰기 증거 유지 / 오늘 미발행 |
+| instagram | english_sos1 | @english_express3 | [프로필](https://www.instagram.com/english_express3/) | PUBLISHED 11강 · [공개](https://www.instagram.com/p/DhMt3rnG11z/) |
 | threads | english_sos1 | @english_sos1 | [프로필](https://www.threads.com/@english_sos1) | Meta API HTTP 401 |
 | instagram | japanese_sos1 | @japanese_sos1 | [프로필](https://www.instagram.com/japanese_sos1/) | identity mismatch |
 | threads | japanese_sos1 | @japanese_express1 | [프로필](https://www.threads.com/@japanese_express1) | Meta API HTTP 401 |
-| instagram | chinese_sos1 | @chinese_express1 | [프로필](https://www.instagram.com/chinese_express1/) | 동일 ID 재확인·기존 쓰기 증거 유지 / 오늘 미발행 |
+| instagram | chinese_sos1 | @chinese_express1 | [프로필](https://www.instagram.com/chinese_express1/) | PUBLISHED 10강 · [공개](https://www.instagram.com/p/DhMt2b9kjbe/) |
 | threads | chinese_sos1 | @chinese.sos1 | [프로필](https://www.threads.com/@chinese.sos1) | Meta API HTTP 401 |
 | instagram | korean_sos1 | @seoultopik1 | [프로필](https://www.instagram.com/seoultopik1/) | 동일 ID 재확인·기존 쓰기 증거 유지 / 오늘 미발행 |
 | threads | korean_sos1 | @seoultopik365 | [프로필](https://www.threads.com/@seoultopik365) | Meta API HTTP 401 |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-21T08:16:09.210397+09:00",
+  "updated_at_kst": "2026-12-21T14:33:58.479962+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,13 +8,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "50692999878",
-      "current_readiness": "PREVIEW_READY_IDENTITY_REVERIFIED; historical write evidence retained; no current-day public yet",
-      "last_verified_public_id": "17904195402681376",
-      "last_verified_public_url": "https://www.instagram.com/p/Dg6X7WfDQI2/",
+      "last_checked_run_id": "50734515805",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18121903886045829",
+      "last_verified_public_url": "https://www.instagram.com/p/DhMt3rnG11z/",
       "last_verified_account_id": "17841441355349874",
       "expected_handle": "english_express3",
-      "write_scope_evidence": "Same registered numericID and unchanged META_SYSTEM_USER_TOKEN lastupdated2026-12-12T11:05:05Z, before existing verified public write at last_verified_public_url; fresh canonical renamed handle/ID matched. Not a new public test or credential renewal."
+      "write_scope_evidence": "Actual2026-12-21 API publication/readback on same numericID and current canonical handle: https://www.instagram.com/p/DhMt3rnG11z/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFUQEhFRxK/",
@@ -34,13 +34,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "50692999878",
-      "current_readiness": "PREVIEW_READY_IDENTITY_REVERIFIED; historical write evidence retained; no current-day public yet",
-      "last_verified_public_id": "18157734043538604",
-      "last_verified_public_url": "https://www.instagram.com/p/DhFIyJ4kUiw/",
+      "last_checked_run_id": "50734515805",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18094767548250403",
+      "last_verified_public_url": "https://www.instagram.com/p/DhMt2b9kjbe/",
       "last_verified_account_id": "17841411010918367",
       "expected_handle": "chinese_express1",
-      "write_scope_evidence": "Same registered numericID and unchanged META_SYSTEM_USER_TOKEN lastupdated2026-12-12T11:05:05Z, before existing verified public write at last_verified_public_url; fresh canonical renamed handle/ID matched. Not a new public test or credential renewal."
+      "write_scope_evidence": "Actual2026-12-21 API publication/readback on same numericID and current canonical handle: https://www.instagram.com/p/DhMt2b9kjbe/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFLy1yG_7m/",
