@@ -1,1 +1,40 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+ "note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.",
+ "patches": [
+  {
+   "site_key": "seouljournal",
+   "post_id": "4920542226399833609",
+   "title": "Seoul Weighs Policy Concerns as Trump Returns to Transactional Diplomacy"
+  },
+  {
+   "site_key": "koreanews",
+   "post_id": "21642871839108873",
+   "replace": [
+    [
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pexels-3927131-3b191b47e474fa85.jpg",
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pexels-128597-c146bcb70078d4b2.jpg"
+    ]
+   ]
+  },
+  {
+   "site_key": "koreanews",
+   "post_id": "7239450479607140547",
+   "replace": [
+    [
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pixabay-3141043-3372a1594567e1da.jpg",
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pexels-5668869-5b97ed8c4302a42d.jpg"
+    ]
+   ]
+  },
+  {
+   "site_key": "studyinkorea",
+   "post_id": "3649721441485707189",
+   "replace": [
+    [
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pixabay-927394-78f5b87cb0c543f9.jpg",
+     "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/blogger-pexels-8199628-5b2660abcbb358f4.jpg"
+    ]
+   ]
+  }
+ ]
+}

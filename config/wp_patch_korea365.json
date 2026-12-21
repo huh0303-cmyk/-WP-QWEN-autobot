@@ -1,5 +1,10 @@
 {
  "site": "https://korea365.org",
  "secret": "KOREA365ORG",
- "patches": []
+ "patches": [
+  {
+   "id": 4756,
+   "title": "Seoul Energy Bill Discounts in 2026: Public Support for Households"
+  }
+ ]
 }

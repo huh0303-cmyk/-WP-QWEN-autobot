@@ -3,21 +3,14 @@
  "secret": "KTECH365COM",
  "patches": [
   {
-   "id": 5992,
-   "title": "Korean HBM Memory Dominance Behind the 2026 Chip Export Surge"
-  },
-  {
-   "id": 5984,
-   "title": "What Korea's 2026 Chip Export Records Reveal About Shifting Market Dynamics"
-  },
-  {
-   "id": 5876,
-   "title": "Semiconductor Outbound Shipments Drive Korea's 2026 Chip Export Records"
-  },
-  {
-   "id": 5866,
-   "title": "Semiconductor Shipment Volumes Surge as Korea's Chip Exports Reshape Global Supply Chains"
+   "id": 6006,
+   "title": "Korea’s 2026 Startup Support Budget Targets Deep-Tech Hardware",
+   "replace": [
+    [
+     "The Korea startup support budget 2026 establishes",
+     "The 2026 Korea startup support budget establishes"
+    ]
+   ]
   }
- ],
- "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
+ ]
 }

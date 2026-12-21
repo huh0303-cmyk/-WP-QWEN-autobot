@@ -3,9 +3,14 @@
  "secret": "KSKIN365COM",
  "patches": [
   {
-   "id": 4561,
-   "title": "Probiotic K-Beauty Formulas for Skin Barrier Resilience"
+   "id": 4716,
+   "title": "Viral K-Beauty Products on TikTok: What the Science Says",
+   "replace": [
+    [
+     "viral K-beauty products TikTok users praise",
+     "viral K-beauty products that TikTok users praise"
+    ]
+   ]
   }
- ],
- "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
+ ]
 }

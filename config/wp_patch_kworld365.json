@@ -3,28 +3,29 @@
  "secret": "KWORLD365COM",
  "patches": [
   {
-   "id": 2153,
-   "title": "How to Verify K-Pop Release Dates and Tour Schedules Before You Plan",
+   "id": 2249,
    "replace": [
     [
-     "<table>\n<thead>\n<tr>\n<th>Management Agency</th>\n<th>Confirmed Project Type</th>\n<th>Primary Region</th>\n<th>Estimated Window</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Major Label A</td>\n<td>Studio Album</td>\n<td>Global</td>\n<td>Early Third Quarter</td>\n</tr>\n<tr>\n<td>Agency Group B</td>\n<td>Arena Tour</td>\n<td>Asia and North America</td>\n<td>Fourth Quarter</td>\n</tr>\n<tr>\n<td>Independent Label C</td>\n<td>Digital Single</td>\n<td>Domestic Streaming</td>\n<td>Mid-Season</td>\n</tr>\n</tbody>\n</table>",
-     "<table>\n<thead>\n<tr>\n<th>Where to Check</th>\n<th>What It Confirms</th>\n<th>Why It Matters</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Agency official notices and fan sites</td>\n<td>Release dates, track lists, tour cities</td>\n<td>The first and most reliable announcement</td>\n</tr>\n<tr>\n<td>Ticketing platform event pages</td>\n<td>Pre-sale and general sale times, seat maps</td>\n<td>Times change; check the page itself before buying</td>\n</tr>\n<tr>\n<td>Investor relations filings of listed agencies</td>\n<td>Business plans and broad release timing</td>\n<td>Useful context, but not exact dates</td>\n</tr>\n</tbody>\n</table>"
+     "According to data released via Korea.net, digital consumption metrics now incorporate localized streaming weightings alongside traditional physical purchase equivalents. These adjustments reflect a broader regulatory push to ensure chart transparency across all major domestic distribution networks.",
+     "Most charts combine streaming and download counts, and some also add physical album sales. Each chart operator publishes its own counting rules, so the same song can rank differently from one chart to another."
     ],
     [
-     "Major entertainment companies in Seoul have released official statements detailing upcoming album drops and arena performance schedules for leading acts. These verified notices provide fans and industry analysts with exact dates, track counts, and initial ticketing windows without relying on unconfirmed social media rumors.",
-     "Entertainment agencies announce album drops and tour schedules through their own official notices. Those notices, not social media rumors, are where exact dates, track counts and ticketing windows first appear."
+     "Streaming providers have updated their API endpoints to supply real-time tracking metrics directly to industry watchdogs. This technological shift eliminates discrepancies between self-reported label data and verified end-user consumption. ",
+     ""
     ],
     [
-     "Official notices shared through corporate investor relations channels verify that production pipelines for several prominent groups are currently on schedule.",
-     "Listed agencies also publish business plans in investor relations filings, which give broad hints about release timing but rarely exact dates."
+     "Entertainment enterprises operate under strict disclosure guidelines established by the Korea Creative Content Agency KOCCA (https://www.kocca.kr/en) to maintain transparent investor relations. Label executives must file advance production schedules whenever a high-profile single or mini-album enters its final mastering phase. These filings ensure that public stakeholders receive accurate timelines regarding track distribution and marketing expenditure.",
+     "Release dates and promotion schedules are announced by each agency through its official channels, so those notices are the most reliable place to confirm a comeback date."
+    ],
+    [
+     "Verified data is published directly by major entertainment agencies, authorized streaming platforms, and official industry bodies such as Korea.net and KOCCA.",
+     "Verified data comes from the entertainment agencies themselves, the streaming platforms and each chart operator."
     ]
    ],
    "must_absent": [
-    "Major Label A",
-    "Agency Group B",
-    "Independent Label C"
+    "industry watchdogs",
+    "strict disclosure guidelines"
    ]
   }
- ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+ ]
 }
