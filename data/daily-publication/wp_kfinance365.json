@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://kfinance365.com/korean-banks-require-new-expat-account-verification/", "published_at": "2026-12-20T12:46:54Z"}
+{"day": "2026-12-21", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-21-wp_kfinance365-606b8d1d", "claimed_at": "2026-12-21T13:52:41.273414+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
