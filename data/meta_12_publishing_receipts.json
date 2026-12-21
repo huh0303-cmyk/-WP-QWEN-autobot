@@ -1183,5 +1183,59 @@
     "id": "18151501075599754",
     "public_url": "https://www.instagram.com/p/DhJrrIDGnIA/",
     "published_at_kst": "2026-12-20T10:05:37.328942+09:00"
+  },
+  "2026-12-21:instagram:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese_express1",
+    "at_kst": "2026-12-21T14:22:09.971263+09:00",
+    "content_sha256": "36481a1bd51d6f92abf49404545857b178453db88ede246050c3e9763997a44e",
+    "content_model": "reviewed-lesson-010-2026-12-20",
+    "operation": "due",
+    "account_id": "17841411010918367",
+    "image_path": "demo_assets/meta_12/2026-12-21_instagram_chinese_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-21_instagram_chinese_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "你好，我叫小明。",
+        "谢谢，明天见。",
+        "对不起，这是什么意思？"
+      ]
+    },
+    "lesson_number": 10,
+    "caption": "📚 오늘의 중국어 초급 · 10강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 你好，我叫小明。 · nǐ hǎo, wǒ jiào Xiǎomíng\n니 하오 워 찌아오 샤오밍 | 안녕하세요, 제 이름은 샤오밍이에요\nHello, my name is Xiaoming.\n\n② 谢谢，明天见。 · xièxie, míngtiān jiàn\n씨에씨에 밍톈 찌엔 | 고마워요, 내일 만나요\nThank you. See you tomorrow.\n\n③ 对不起，这是什么意思？ · duìbuqǐ, zhè shì shénme yìsi\n뚜이부치 쩌 스 션머 이쓰 | 미안하지만, 이것은 무슨 뜻인가요\nSorry, what does this mean?"
+  },
+  "2026-12-21:instagram:english_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "english_sos1",
+    "expected_handle": "english_express3",
+    "at_kst": "2026-12-21T14:22:09.971263+09:00",
+    "content_sha256": "6240957b0a9feb91c424c6df93476e349909f9bc3931ee6000334b1fe653bb1b",
+    "content_model": "reviewed-lesson-011-2026-12-16",
+    "operation": "due",
+    "account_id": "17841441355349874",
+    "image_path": "demo_assets/meta_12/2026-12-21_instagram_english_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-21_instagram_english_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "English",
+      "repetitions": 3,
+      "texts": [
+        "One, two, three, four, five.",
+        "Six, seven, eight, nine, ten.",
+        "Two tickets, please."
+      ]
+    },
+    "lesson_number": 11,
+    "caption": "📚 오늘의 영어 초급 · 11강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① One, two, three, four, five. · wun, too, three, for, faiv\n원, 투, 쓰리, 포, 파이브 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② Six, seven, eight, nine, ten. · siks, sev-uhn, ayt, nain, ten\n식스, 세븐, 에이트, 나인, 텐 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nPlease give me two tickets."
   }
 }
