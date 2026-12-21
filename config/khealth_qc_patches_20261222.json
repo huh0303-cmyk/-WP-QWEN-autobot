@@ -1,0 +1,21 @@
+{
+ "site": "https://k-health365.com",
+ "secret": "KHEALTH365COM",
+ "note": "2026-12-22 daily QC routine: 19045 title repeated '세대' (meaningless phrase), unverified 대한의학회 attribution removed. Post stays published; slug unchanged; backup in run artifact.",
+ "patches": [
+  {
+   "id": 19045,
+   "title": "연령대별 고혈압 인지율 차이와 세대별 맞춤 혈압 관리 전략",
+   "replace": [
+    [
+     "보건복지부와 대한의학회 등의 공식 자료에 따르면, 혈압 수치를 인지하고 관리하는 비율은",
+     "혈압 수치를 인지하고 관리하는 비율은"
+    ]
+   ],
+   "must_absent": [
+    "이뤄내는 세대 고혈압",
+    "보건복지부와 대한의학회 등의 공식 자료에 따르면"
+   ]
+  }
+ ]
+}
