@@ -1,0 +1,158 @@
+{
+ "id": "sample_health_label",
+ "category": "health",
+ "badge": "건강 꿀팁",
+ "title": {
+  "line1": "영양제 고를 때",
+  "line2": "이 마크부터 보세요"
+ },
+ "products_shown": [],
+ "scenes": [
+  {
+   "text": "영양제 살 때, 이 마크 하나부터 보세요.",
+   "emphasis": [
+    "마크"
+   ],
+   "role": "hook",
+   "sfx": "whoosh",
+   "visual": [
+    "vitamin supplement bottles pharmacy",
+    "supplement pills bottle"
+   ],
+   "must": [
+    "vitamin",
+    "supplement",
+    "pill",
+    "capsule"
+   ]
+  },
+  {
+   "text": "'건강기능식품' 문구와 인정 마크예요.",
+   "emphasis": [
+    "건강기능식품"
+   ],
+   "role": "body",
+   "visual": [
+    "reading supplement bottle label",
+    "vitamin bottle label hand",
+    "supplement bottle hand"
+   ],
+   "must": [
+    "label",
+    "bottle",
+    "supplement",
+    "vitamin"
+   ]
+  },
+  {
+   "text": "식약처가 기능성을 인정한 제품에 붙어요.",
+   "emphasis": [
+    "식약처"
+   ],
+   "role": "body",
+   "visual": [
+    "vitamin capsules close up",
+    "supplement capsules spilling"
+   ],
+   "must": [
+    "capsule",
+    "pill",
+    "vitamin",
+    "supplement"
+   ]
+  },
+  {
+   "text": "마크가 없으면 일반 식품이에요.",
+   "emphasis": [
+    "일반 식품"
+   ],
+   "role": "body",
+   "visual": [
+    "grocery store shelf products",
+    "supermarket aisle shopping"
+   ],
+   "must": [
+    "grocery",
+    "supermarket",
+    "store",
+    "food"
+   ]
+  },
+  {
+   "text": "두 번째, 하루 섭취량을 꼭 확인하세요.",
+   "emphasis": [
+    "섭취량"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "pills in hand glass of water",
+    "taking vitamin pill water"
+   ],
+   "must": [
+    "pill",
+    "vitamin",
+    "supplement",
+    "capsule"
+   ]
+  },
+  {
+   "text": "같은 성분을 여러 제품으로 겹쳐 먹기 쉬워요.",
+   "emphasis": [
+    "겹쳐"
+   ],
+   "role": "body",
+   "visual": [
+    "many supplement bottles table",
+    "pill organizer weekly"
+   ],
+   "must": [
+    "pill",
+    "vitamin",
+    "supplement",
+    "bottle"
+   ]
+  },
+  {
+   "text": "세 번째, 먹는 약이 있다면 약사와 먼저 상담하세요.",
+   "emphasis": [
+    "약사"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "pharmacist talking customer",
+    "pharmacy counter pharmacist"
+   ],
+   "must": [
+    "pharmac",
+    "drugstore"
+   ]
+  },
+  {
+   "text": "서울샵 건강 코너에서 라벨까지 비교해 보세요.",
+   "emphasis": [
+    "라벨"
+   ],
+   "role": "cta",
+   "sfx": "ding",
+   "visual": [
+    "online shopping phone supplements",
+    "woman shopping phone"
+   ],
+   "must": [
+    "phone",
+    "shopping",
+    "online"
+   ]
+  }
+ ],
+ "upload_summary": "영양제 고를 때 건강기능식품 인정 마크, 하루 섭취량, 복용 중인 약을 먼저 확인하세요.",
+ "hashtags": [
+  "#영양제",
+  "#건강기능식품",
+  "#건강꿀팁",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}

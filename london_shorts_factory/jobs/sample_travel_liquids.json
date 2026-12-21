@@ -1,0 +1,169 @@
+{
+ "id": "sample_travel_liquids",
+ "category": "travel",
+ "badge": "여행 꿀템",
+ "title": {
+  "line1": "기내 반입 액체",
+  "line2": "100ml 넘으면 못 가요"
+ },
+ "products_shown": [
+  {
+   "name": "마녀공장 퓨어 클렌징 오일 여행용",
+   "short": "마녀공장 클렌징 오일 여행용"
+  },
+  {
+   "name": "[본사 정품] 스킨1004 스킨 1004 센텔라 앰플여행용 미니어처 증정) #강력한 진정 케어 마다가스카르산 병풀추출물, 예민해진 피부를 진정시키고 피부 본연의 힘을 길러줍니다.",
+   "short": "스킨1004 센텔라 앰플"
+  }
+ ],
+ "scenes": [
+  {
+   "text": "국제선 기내에 화장품 들고 탈 때, 이거 모르면 버려요.",
+   "emphasis": [
+    "버려요"
+   ],
+   "role": "hook",
+   "sfx": "whoosh",
+   "visual": [
+    "airport security check bag",
+    "airport security tray luggage"
+   ],
+   "must": [
+    "airport",
+    "security",
+    "luggage"
+   ]
+  },
+  {
+   "text": "용기 하나당 100ml까지만 돼요.",
+   "tts_text": "용기 하나당 백 밀리리터까지만 돼요.",
+   "emphasis": [
+    "100ml"
+   ],
+   "role": "body",
+   "visual": [
+    "small travel bottles toiletries",
+    "travel size cosmetic bottles",
+    "mini bottles cosmetics"
+   ],
+   "must": [
+    "bottle",
+    "toiletr",
+    "cosmetic"
+   ]
+  },
+  {
+   "text": "내용물이 조금 남아도 큰 통은 안 됩니다.",
+   "emphasis": [
+    "큰 통"
+   ],
+   "role": "body",
+   "visual": [
+    "shampoo bottle bathroom shelf",
+    "large lotion bottle",
+    "cosmetic bottles bathroom"
+   ],
+   "must": [
+    "bottle",
+    "shampoo",
+    "lotion"
+   ]
+  },
+  {
+   "text": "전부 1리터 투명 지퍼백 하나에 넣어야 해요.",
+   "tts_text": "전부 일 리터 투명 지퍼백 하나에 넣어야 해요.",
+   "emphasis": [
+    "지퍼백"
+   ],
+   "role": "body",
+   "visual": [
+    "packing toiletries bag",
+    "cosmetic bag packing",
+    "toiletry bag suitcase"
+   ],
+   "must": [
+    "toiletr",
+    "cosmetic",
+    "bag",
+    "packing"
+   ]
+  },
+  {
+   "text": "그래서 여행엔 미니어처가 정답이에요.",
+   "emphasis": [
+    "미니어처"
+   ],
+   "role": "body",
+   "sfx": "pop",
+   "visual": [
+    "packing suitcase travel",
+    "travel cosmetics pouch packing"
+   ],
+   "must": [
+    "packing",
+    "suitcase",
+    "pouch",
+    "luggage"
+   ]
+  },
+  {
+   "text": "마녀공장 퓨어 클렌징 오일은 여행용이 따로 있고,",
+   "emphasis": [
+    "여행용"
+   ],
+   "role": "body",
+   "visual": [
+    "cleansing oil bottle skincare",
+    "face cleansing oil pump"
+   ],
+   "must": [
+    "oil",
+    "cleans",
+    "bottle"
+   ]
+  },
+  {
+   "text": "스킨1004 센텔라 앰플은 미니어처 증정 구성이에요.",
+   "tts_text": "스킨 천사 센텔라 앰플은 미니어처 증정 구성이에요.",
+   "emphasis": [
+    "미니어처 증정"
+   ],
+   "role": "body",
+   "visual": [
+    "serum dropper bottle skincare",
+    "ampoule serum bottle"
+   ],
+   "must": [
+    "serum",
+    "ampoule",
+    "dropper"
+   ]
+  },
+  {
+   "text": "둘 다 서울샵에 있어요. 출발 전에 챙기세요.",
+   "emphasis": [
+    "서울샵"
+   ],
+   "role": "cta",
+   "sfx": "ding",
+   "visual": [
+    "airplane takeoff window view",
+    "airplane wing sky"
+   ],
+   "must": [
+    "airplane",
+    "plane",
+    "wing",
+    "flight"
+   ]
+  }
+ ],
+ "upload_summary": "국제선 기내 액체는 용기당 100ml, 1리터 투명 지퍼백 1개. 여행용 미니어처로 챙기세요.",
+ "hashtags": [
+  "#여행꿀템",
+  "#기내반입",
+  "#여행준비",
+  "#서울샵",
+  "#쇼츠"
+ ]
+}
