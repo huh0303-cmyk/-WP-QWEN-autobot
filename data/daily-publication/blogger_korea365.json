@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-21-blogger_korea365-5a04d946", "claimed_at": "2026-12-21T10:48:39.529686+09:00", "run_id": 50709941069, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-21", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2026/12/korean-resident-registration-office.html", "published_at": "2026-12-20T18:36:10.152-08:00"}
