@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-21-blogger_kieca-abd42f2c", "claimed_at": "2026-12-21T11:38:29.509908+09:00", "run_id": 50715683894, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-21", "status": "PUBLISHED", "public_url": "https://kieca-korea.blogspot.com/2026/12/blog-post_20.html", "published_at": "2026-12-20T18:39:41.886-08:00"}
