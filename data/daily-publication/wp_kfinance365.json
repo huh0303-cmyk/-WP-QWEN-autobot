@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-21-wp_kfinance365-2d877ebc", "claimed_at": "2026-12-21T14:14:35.728921+09:00", "run_id": 50733719350, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-22", "status": "PUBLISHED", "public_url": "https://kfinance365.com/kb-global-star-banking-services-setup-and-cross-border-transfer-guide-for-expats/", "published_at": "2026-12-21T23:39:51Z"}
