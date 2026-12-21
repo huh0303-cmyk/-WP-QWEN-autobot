@@ -152,8 +152,8 @@
       "time_kst": "20:55"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 1533872,
@@ -241,11 +241,47 @@
       "2026-12-21T16:30:00+09:00"
     ],
     "remaining_targets": [
-      "2026-12-21:instagram:chinese_sos1:1",
-      "2026-12-21:instagram:english_sos1:1",
       "2026-12-21:instagram:korean_sos1:1"
     ],
-    "verification": "Supported createACTIVE and exact localTOML id/kind/status/rule/targetthread readback; sole todaytemp confirmed; delete on terminal/final/date cutoff"
+    "verification": "Supported createACTIVE and exact localTOML id/kind/status/rule/targetthread readback; sole todaytemp confirmed; delete on terminal/final/date cutoff",
+    "first_check": "Observed existing naturalrun50734515805 alreadyPUBLISHED CN10/EN11; no dispatch/retry this check; Korean11 future16:00; retain final16:30 checkACTIVE"
   },
-  "current_account_list": "docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md"
+  "current_account_list": "docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "account_id": "17841411010918367",
+      "lesson_number": 10,
+      "id": "18094767548250403",
+      "public_url": "https://www.instagram.com/p/DhMt2b9kjbe/",
+      "published_at_kst": "2026-12-21T14:22:23.474099+09:00"
+    },
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "account_id": "17841441355349874",
+      "lesson_number": 11,
+      "id": "18121903886045829",
+      "public_url": "https://www.instagram.com/p/DhMt3rnG11z/",
+      "published_at_kst": "2026-12-21T14:22:36.952464+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-21:instagram:korean_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 50734515805,
+      "event": "schedule",
+      "dispatched_by_this_followup": false,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 6,
+      "unexpected_failures": 0,
+      "meaning": "Exact renamed Chinese/English actual public proof; knownblocked remainheld; Koreanfuture notattempted"
+    }
+  ]
 }
