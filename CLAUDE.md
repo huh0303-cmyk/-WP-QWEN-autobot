@@ -130,3 +130,5 @@ Every material finding, decision, correction, ID mapping, code/config change, fa
 | 8 | `zizi-skills:monitoring` | 사이트 무발행 감지, 로그·헬스체크 추가 |
 | 9 | `marketing:seo-audit` | 애드센스 승인·색인·GSC 문제 진단 |
 | 10 | `anthropic-skills:skill-creator` | 반복되는 규칙을 새 스킬로 만들 때 |
+| 11 | `watch` (저장소 내장 `.claude/skills/watch`) | 쇼핑 쇼츠 원본 영상 분석, 영상 내용 확인 |
+| 12 | `hyperframes` / `hyperframes-cli` / `media-use` (저장소 내장) | 자막·상품카드 애니메이션 쇼츠 렌더링 |
