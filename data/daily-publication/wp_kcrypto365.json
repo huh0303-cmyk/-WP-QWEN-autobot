@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-21-wp_kcrypto365-1bf37f68", "claimed_at": "2026-12-21T16:47:40.600579+09:00", "run_id": 50754276807, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-21", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/institutional-bitcoin-custody-and-market-access-rules-in-domestic-platforms/", "published_at": "2026-12-21T07:51:12Z"}
