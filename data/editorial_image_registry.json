@@ -12,54 +12,6 @@
   ],
   "entries": [
     {
-      "owner_key": "de2053c67b631b4a167a959bb4ff0a2a2d24af0814443811d9f0684ac2395239",
-      "source_key": "466acf59e45bbd304d7df582154a5a9eced740517ca1f5abd608898ed9fe463e",
-      "reserved_at": "2026-12-07T02:32:21.125265+00:00",
-      "fingerprint": {
-        "sha": "956a694ffabefe750f5ebcea4e87d51d4d5a64cd843ac994e6d682b8f0cd79d3",
-        "dhash": 8337225374959556185,
-        "ahash": 1970714815348034048,
-        "spread": 25.925561717467396
-      },
-      "run_id": "47735912057"
-    },
-    {
-      "owner_key": "1d9b4662c6b5918694d952c7c6c881ef84afb853588711cf97e394120af2aa26",
-      "source_key": "70327cea0e3f6abea6c61b359919f7b721ffa9e22cc11b1e8aacd119a853a55f",
-      "reserved_at": "2026-12-07T02:32:37.151684+00:00",
-      "fingerprint": {
-        "sha": "036d03151fda11bf25495ae36d6fe857b240682b1490ec72f3e60c4114a01d5a",
-        "dhash": 3809157808546962166,
-        "ahash": 67108863,
-        "spread": 40.06838568719813
-      },
-      "run_id": "47735905334"
-    },
-    {
-      "owner_key": "8df3b852b164ea2611b0e9bee0cc08e0257dd74f3e1ba24c696a1635db3e81f0",
-      "source_key": "1454925cbf075c4614ae7e7705b48027a0a3a419c88f74b8b94f647fc30b50e8",
-      "reserved_at": "2026-12-07T02:33:34.635153+00:00",
-      "fingerprint": {
-        "sha": "59b2e598f55f490425820feda4bdfc73f9429c730c5a7d06fc9293fe53eea5bc",
-        "dhash": 880493542137798286,
-        "ahash": 14015360930604902399,
-        "spread": 36.9256537687554
-      },
-      "run_id": "47736060411"
-    },
-    {
-      "owner_key": "bbce2e38f3c12437038165328ac5d397dfacfa11b0122c71ca606530eaadf247",
-      "source_key": "d16202a4f916c60b7b0867b055d3e21c3f5d6710e13e10f11bb118945632a106",
-      "reserved_at": "2026-12-07T02:33:57.683399+00:00",
-      "fingerprint": {
-        "sha": "11e7b1671d692d5cce71a0ecad997fb957e8689054d18b19f2310715251f32f4",
-        "dhash": 12076908597482381845,
-        "ahash": 1390810824857498525,
-        "spread": 26.9996003721827
-      },
-      "run_id": "47736068395"
-    },
-    {
       "owner_key": "93b128a646d0274e75b2ec1bc3a98eefc55d146159a77f570dd421960d892d47",
       "source_key": "99ac6582ed2e6400e041b94af98295e520f1aebdf4a91d49238bf5ed1bf6523a",
       "reserved_at": "2026-12-07T02:52:21.578616+00:00",
@@ -5266,7 +5218,19 @@
         "spread": 70.84975891476077
       },
       "run_id": "50706160951"
+    },
+    {
+      "owner_key": "509c3bad7f959352cdcb0932d54bde7d855a3064e65da0c9e2b6303d188c11c0",
+      "source_key": "067429b4827bdaaeca00d355369cf44a192a2823143f2ea02a8f64bead7c9693",
+      "reserved_at": "2026-12-21T02:36:04.671059+00:00",
+      "fingerprint": {
+        "sha": "039ea64d896c968bbd0b0a388c50146c3f0989107e5d93d1c3479651c6d94dff",
+        "dhash": 18201723695235503636,
+        "ahash": 9115279017760156384,
+        "spread": 31.353159563655197
+      },
+      "run_id": "50709941069"
     }
   ],
-  "updated_at": "2026-12-21T01:15:27.798625+00:00"
+  "updated_at": "2026-12-21T02:36:04.671059+00:00"
 }
