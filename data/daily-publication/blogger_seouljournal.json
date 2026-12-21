@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-21-blogger_seouljournal-319b6a23", "claimed_at": "2026-12-21T15:51:04.640227+09:00", "run_id": 50746288767, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-21", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/hankyoreh-reports-on-seoul-policy.html", "published_at": "2026-12-20T22:52:06.289-08:00"}
