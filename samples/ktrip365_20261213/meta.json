@@ -1,0 +1,77 @@
+{
+ "reel_seconds": 19.2,
+ "videos": [
+  {
+   "id": 40156288,
+   "url": "https://www.pexels.com/video/exploring-gyeongbokgung-palace-in-seoul-40156288/",
+   "user": "FREE VIDEO HAPPY",
+   "file": "https://videos.pexels.com/video-files/40156288/17151767_1080_1920_30fps.mp4",
+   "slug": "exploring gyeongbokgung palace in seoul",
+   "duration": 14
+  },
+  {
+   "id": 29918215,
+   "url": "https://www.pexels.com/video/aerial-view-of-seongsu-bridge-at-sunset-seoul-29918215/",
+   "user": "Mohammed  Mehdaoui",
+   "file": "https://videos.pexels.com/video-files/29918215/12841504_1080_1920_30fps.mp4",
+   "slug": "aerial view of seongsu bridge at sunset seoul",
+   "duration": 46
+  },
+  {
+   "id": 41449116,
+   "url": "https://www.pexels.com/video/traditional-dance-at-korean-palace-41449116/",
+   "user": "Zeynep DEMIR",
+   "file": "https://videos.pexels.com/video-files/41449116/17771648_1080_1920_60fps.mp4",
+   "slug": "traditional dance at korean palace",
+   "duration": 9
+  },
+  {
+   "id": 36384862,
+   "url": "https://www.pexels.com/video/traditional-korean-pavilion-reflecting-in-pond-36384862/",
+   "user": "Uriel Pacheco",
+   "file": "https://videos.pexels.com/video-files/36384862/15430378_1080_1920_60fps.mp4",
+   "slug": "traditional korean pavilion reflecting in pond",
+   "duration": 10
+  },
+  {
+   "id": 36947447,
+   "url": "https://www.pexels.com/video/traditional-korean-village-walkway-scene-36947447/",
+   "user": "정규송 Nui MALAMA",
+   "file": "https://videos.pexels.com/video-files/36947447/15652353_1080_1920_30fps.mp4",
+   "slug": "traditional korean village walkway scene",
+   "duration": 16
+  }
+ ],
+ "photos": [
+  {
+   "id": 5039003,
+   "url": "https://www.pexels.com/photo/cityscape-of-seoul-at-dusk-5039003/",
+   "user": "Ethan Brooke",
+   "src": "https://images.pexels.com/photos/5039003/pexels-photo-5039003.jpeg",
+   "alt": "Captivating aerial view of Seoul's skyline featuring Lotte World Tower and the Han River illuminated at night.",
+   "slug": "Captivating aerial view of Seoul's skyline featuring Lotte World Tower and the Han River illuminated at night. cityscape of seoul at dusk"
+  },
+  {
+   "id": 38966645,
+   "url": "https://www.pexels.com/photo/nighttime-aerial-view-of-seoul-s-skyline-38966645/",
+   "user": "Ilya B",
+   "src": "https://images.pexels.com/photos/38966645/pexels-photo-38966645.jpeg",
+   "alt": "Stunning aerial view of Seoul's illuminated skyline at night, showcasing vibrant city lights and bustling streets.",
+   "slug": "Stunning aerial view of Seoul's illuminated skyline at night, showcasing vibrant city lights and bustling streets. nighttime aerial view of seoul s skyline"
+  },
+  {
+   "id": 35396699,
+   "url": "https://www.pexels.com/photo/seoul-cityscape-with-namsan-tower-in-winter-35396699/",
+   "user": "CK Seng",
+   "src": "https://images.pexels.com/photos/35396699/pexels-photo-35396699.jpeg",
+   "alt": "A snowy view of Seoul cityscape featuring Namsan Tower amidst winter.",
+   "slug": "A snowy view of Seoul cityscape featuring Namsan Tower amidst winter. seoul cityscape with namsan tower in winter"
+  }
+ ],
+ "music": {
+  "title": "Arirang (big band)",
+  "artist": "Airmen of Note, U.S. Air Force Band",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Arirang_-_Airmen_of_Note_-_United_States_Air_Force_Band.mp3"
+ }
+}
