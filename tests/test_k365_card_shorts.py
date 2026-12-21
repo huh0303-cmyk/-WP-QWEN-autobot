@@ -137,3 +137,17 @@ def test_upload_refuses_without_secrets(monkeypatch):
         monkeypatch.delenv(f"YOUTUBE_OAUTH_{part}_KLIFE365", raising=False)
     with pytest.raises(RuntimeError, match="unavailable"):
         k.youtube_service(c)
+
+
+def test_relevance_filter_drops_off_topic_and_advertorial():
+    data = k.load_config()
+    ex = data["exclude_words"]
+    gp = k.channel_by_key(data, "globalpick")
+    assert not k.relevant(gp, {"title": "티모시 샬라메 인생 연기 터졌다…'듄: 파트 3' 해외 극찬"}, ex)
+    assert k.relevant(gp, {"title": "BTS 인기 이 정도라니..아프리카 외딴섬서도 해외 팬 등장"}, ex)
+    kh = k.channel_by_key(data, "khealth")
+    assert not k.relevant(kh, {"title": "혈당 건강기능식품 부문 대상 수상"}, ex)
+    kt = k.channel_by_key(data, "ktrip")
+    assert not k.relevant(kt, {"title": "회엽서로 본 일제강점기 일상…제주항일기념관"}, ex)
+    for c in data["channels"]:
+        assert len(c["queries"]) >= 5 and all(q.endswith("when:2d") for q in c["queries"])
