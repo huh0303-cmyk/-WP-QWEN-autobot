@@ -1,1 +1,1 @@
-{"day": "2026-12-20", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/regulatory-protocols-and-supervisory-responses-to-crypto-theft-hits-in-south-korea/", "published_at": "2026-12-20T03:31:33Z"}
+{"day": "2026-12-21", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-21-wp_kcrypto365-9025a4b9", "claimed_at": "2026-12-21T16:26:23.375486+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
