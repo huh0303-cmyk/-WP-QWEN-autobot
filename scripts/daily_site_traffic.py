@@ -4,7 +4,7 @@
 daily_site_traffic.py
 ─────────────────────────────────────────────────────────────
 27개 사이트의 WordPress footer 방문자 카운터를 하루 1회 수집하고,
-Google Search Console 검색 클릭/노출/색인 정보는 보조 지표로 함께 기록한다.
+Google Search Console 검색 클릭/노출/사이트맵 처리 정보는 보조 지표로 함께 기록한다.
 
 중요:
 - "일일방문자수"는 더 이상 GSC 클릭수가 아니다.
@@ -249,42 +249,36 @@ def latest_daily_stats(token, site_url, window_days=10):
         return None, f"GSC 검색통계 예외: {str(e)[:160]}"
 
 
-def get_index_coverage(token, site_url):
-    """Return sitemap-reported counts; this is not a URL Inspection census."""
+def get_index_coverage(token, site_url, host_url=None):
+    """Return exact-host sitemap processing metadata, never sitemap-based index counts."""
     try:
+        from urllib.parse import urlsplit
+
+        host = urlsplit(host_url or site_url).hostname
         encoded = requests.utils.quote(site_url, safe="")
         r = gsc_get(token, f"/sites/{encoded}/sitemaps")
         if r.status_code != 200:
             return None, f"사이트맵 목록 HTTP {r.status_code}"
-        sitemaps = r.json().get("sitemap", [])
-        if not sitemaps:
-            return None, "제출된 사이트맵 없음"
-
-        total_indexed = 0
-        total_submitted = 0
-        found = False
-        for sm in sitemaps:
+        items = []
+        for sm in r.json().get("sitemap", []):
             path = sm.get("path", "")
-            if not path:
+            if not host or urlsplit(path).hostname != host:
                 continue
-            r2 = gsc_get(token, f"/sites/{encoded}/sitemaps/{requests.utils.quote(path, safe='')}" )
-            if r2.status_code != 200:
-                continue
-            for c in r2.json().get("contents", []):
-                found = True
-                total_indexed += int(c.get("indexed", 0) or 0)
-                total_submitted += int(c.get("submitted", 0) or 0)
-        if not found:
-            return None, "사이트맵 색인 데이터 없음"
+            items.append({
+                "path": path,
+                "last_downloaded": sm.get("lastDownloaded"),
+                "is_pending": sm.get("isPending"),
+                "errors": sm.get("errors"),
+                "warnings": sm.get("warnings"),
+            })
         return {
-            "sitemap_indexed": total_indexed,
-            "sitemap_submitted": total_submitted,
-            # Compatibility alias for older history readers. Never label this as an
-            # exact URL Inspection count in a dashboard.
-            "indexed": total_indexed,
+            "sitemap_metadata": items,
+            "sitemap_indexed": None,
+            "sitemap_submitted": None,
+            "indexed": None,
         }, None
     except Exception as e:
-        return None, f"GSC 색인 커버리지 예외: {str(e)[:160]}"
+        return None, f"GSC 사이트맵 목록 예외: {str(e)[:160]}"
 
 
 WEEKDAY_KR = ["월", "화", "수", "목", "금", "토", "일"]
@@ -388,7 +382,6 @@ def main():
         log("⚠️ GSC_SERVICE_ACCOUNT_JSON 없음 — 방문자 수집만 진행")
 
     checked_at = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
-    previous_indexed = load_previous_index_counts()
     records = []
 
     for i, site_url in enumerate(SITES, 1):
@@ -410,6 +403,7 @@ def main():
             "indexed": None,
             "sitemap_indexed": None,
             "sitemap_submitted": None,
+            "sitemap_metadata": None,
             "unindexed": None,
             "index_rate": None,
             "recent_index_increase": None,
@@ -455,15 +449,9 @@ def main():
                     row["gsc_date"] = stats["date"]
                 elif stats_err:
                     row["errors"].append(stats_err)
-                coverage, coverage_err = get_index_coverage(token, query_site)
+                coverage, coverage_err = get_index_coverage(token, query_site, site_url)
                 if coverage:
-                    row["sitemap_indexed"] = coverage["sitemap_indexed"]
-                    row["sitemap_submitted"] = coverage["sitemap_submitted"]
-                    row["indexed"] = coverage["sitemap_indexed"]  # history compatibility
-                    row.update(derive_index_metrics(
-                        coverage["sitemap_indexed"], coverage["sitemap_submitted"],
-                        previous_indexed.get(domain),
-                    ))
+                    row["sitemap_metadata"] = coverage["sitemap_metadata"]
                 elif coverage_err:
                     row["errors"].append(coverage_err)
             else:
@@ -501,7 +489,7 @@ def main():
             {"checked_at": checked_at, "records": records, "partial": False},
             f, ensure_ascii=True, indent=2,
         )
-    log("✅ 완료 — 그저께 방문자·누적방문·GSC 사이트맵 색인수 형식으로 기록")
+    log("✅ 완료 — 그저께 방문자·누적방문·GSC 사이트맵 처리 정보를 기록 (색인 수는 미확인)")
 
 
 if __name__ == "__main__":
