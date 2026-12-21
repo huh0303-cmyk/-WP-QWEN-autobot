@@ -4,13 +4,7 @@
  "patches": [
   {
    "id": 3896,
-   "title": "F-4 Visa Expanded Employment Scope Opens More Job Sectors",
-   "replace": [
-    [
-     "This Visa Guide outlines the functional parameters of the F-4 visa expanded employment scope",
-     "This guide outlines the expanded employment scope for F-4 visa holders"
-    ]
-   ]
+   "title": "F-4 Visa Expanded Employment Scope Opens More Job Sectors"
   }
  ]
 }
