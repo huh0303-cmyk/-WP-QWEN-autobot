@@ -180,5 +180,40 @@
     "artifacts/sns-2026-12-22/korean_sos1.png"
   ],
   "validation": "Four actual cards visually inspected: original/Latin/Hangul pronunciation+meaning/English/lesson/currentcanonicalhandles readable; CJK/pinyin complete; no boxes or overlap; strict phrase/render gates passed. No code changes or redundant test suite.",
-  "preview_run": null
+  "preview_run": 50922694233,
+  "preview_reverify_identity": true,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 3,
+  "prepared_destinations": [
+    "2026-12-22:instagram:chinese_sos1:1",
+    "2026-12-22:instagram:english_sos1:1",
+    "2026-12-22:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "bounded_followup": {
+    "automation_id": "359ab7ce-2a10-4b0f-97ea-0b74879b4a55",
+    "status": "ACTIVE",
+    "checks_kst": [
+      "2026-12-22T17:00:00+09:00",
+      "2026-12-22T18:00:00+09:00"
+    ],
+    "remaining_targets": [
+      "2026-12-22:instagram:korean_sos1:1",
+      "2026-12-22:instagram:chinese_sos1:1",
+      "2026-12-22:instagram:english_sos1:1"
+    ],
+    "verification": "SupportedcreateACTIVE and exactlocalTOML id/kind/status/rule/targetthread readback confirmed; priorDec22temp absent beforecreate and sole todaytask inventory verified; delete on terminal/final/date cutoff"
+  },
+  "scope_evidence": "Current system-user credential metadata remainsDec12; three exactsame IDs/handles matched today, actualsamecredential publicwritesDec21 retained; preview is not new publication/renewal",
+  "account_mapping_reference": "PR511 and docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md; dated publication statuses in that document refer toDec21, not today"
 }
