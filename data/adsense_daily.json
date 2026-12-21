@@ -8882,31 +8882,37 @@
     },
     "2026-12-20": {
       "jobkorea365.com": {
-        "page_views": 8,
+        "page_views": 9,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "jobkoreaglobal.com": {
-        "page_views": 13,
+        "page_views": 14,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "k-health365.com": {
-        "page_views": 1,
-        "ad_requests": 3,
+        "page_views": 8,
+        "ad_requests": 29,
         "impressions": 0,
         "clicks": 0
       },
       "k-trip365.com": {
-        "page_views": 19,
+        "page_views": 25,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "k-visa365.com": {
         "page_views": 8,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "kfinance365.com": {
+        "page_views": 1,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8936,7 +8942,7 @@
         "clicks": 0
       },
       "koreainvest365.com": {
-        "page_views": 3,
+        "page_views": 18,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8954,7 +8960,7 @@
         "clicks": 0
       },
       "koreawedding365.com": {
-        "page_views": 21,
+        "page_views": 23,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -8966,13 +8972,19 @@
         "clicks": 0
       },
       "kskin365.com": {
-        "page_views": 4,
+        "page_views": 6,
+        "ad_requests": 0,
+        "impressions": 0,
+        "clicks": 0
+      },
+      "kstudy365.com": {
+        "page_views": 1,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "ktech365.com": {
-        "page_views": 1,
+        "page_views": 2,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9012,7 +9024,7 @@
     }
   ],
   "policy_issues": [],
-  "checked_at_kst": "2026-12-21T07:23:31.055360+09:00",
+  "checked_at_kst": "2026-12-21T10:04:09.491393+09:00",
   "currency": "USD",
   "start_date": "2026-10-12",
   "end_date": "2026-12-21",
