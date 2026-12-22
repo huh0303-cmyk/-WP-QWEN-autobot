@@ -1,1 +1,1 @@
-{"day": "2026-12-22", "status": "PUBLISHED", "public_url": "https://k-trip365.com/public-transport-itinerary-and-seoul-transit-guide-for-christmas-travel/", "published_at": "2026-12-22T01:09:08Z"}
+{"day": "2026-12-23", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-23-wp_ktrip365-ece90f83", "claimed_at": "2026-12-23T07:50:41.125175+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
