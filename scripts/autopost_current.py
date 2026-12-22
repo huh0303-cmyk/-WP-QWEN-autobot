@@ -50,6 +50,9 @@ if os.environ.get("FORCE_SOURCE_IPV4", "false").strip().lower() in {"1", "true",
 import autopost_mega as base
 
 from automation_hub.wordpress_adapter import apply_wordpress_registry
+from automation_hub import adsense_quality
+
+adsense_quality.install()
 
 # ---------------------------------------------------------------------------
 # HARD ROUTING GUARDS
@@ -120,6 +123,7 @@ def load_dashboard_settings() -> None:
     sites, personas = apply_wordpress_registry(base.SITES_CONFIG, base.SITE_PERSONA, registry)
     base.SITES_CONFIG = sites
     base.SITE_PERSONA = personas
+    adsense_quality.apply_brief(sites, personas)
     print(f"🎛️ Automation Hub 설정 적용: WordPress {len(sites)}개 / source={source}")
 
 

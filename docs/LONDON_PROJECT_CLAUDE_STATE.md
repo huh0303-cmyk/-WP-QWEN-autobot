@@ -1,5 +1,12 @@
 # 런던프로젝트클로드 — 상태 원장 (State Ledger)
 
+## 2026-12-22 — 애드센스 반려 사이트 글 틀 수정
+
+- Owner 지시: 반려 사이트의 글 틀을 바꾸고 애드센스 승인에 맞는 형태로 발행.
+- 신규 `automation_hub/adsense_quality.py` (`scripts/autopost_current.py`에서 연결): korea365.org, jobkoreaglobal, koreainsurance365, koreawedding365, oliveyoungkorea 5곳만 적용. 작성 지침 추가, cta-box·author-bio 제거, 한글 FAQ 제목 영어화, 글당 태그 5개.
+- 검증: 단위 테스트 3건 통과. 실제 발행 결과는 미검증(다음 발행 글 확인 필요). 작성 지침이 본체 프롬프트에 반영되는지도 미확인.
+- 남은 일: 5곳 발행 빈도 조정, koreanews365 요약 발행 중단·해설 전환, 기존 글 정리.
+
 ## 2026-11-06 — HISTORY_TV_TODAY 발행 중단 조사 및 일부 복구
 
 - 대상: `HISTORY_TV_TODAY` / `@HISTORY_TV_TODAY` / `UCVBvZwodUF4s57KeNicxQ3w`, scheduler key `history`.
