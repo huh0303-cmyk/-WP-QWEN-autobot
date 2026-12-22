@@ -1275,7 +1275,7 @@
     "published_at_kst": "2026-12-21T18:24:26.411330+09:00"
   },
   "2026-12-22:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -1299,10 +1299,13 @@
     },
     "lesson_number": 12,
     "caption": "📚 오늘의 한국어 초급 · 12강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 열하나, 열둘, 열셋, 열넷, 열다섯. · yeorana, yeolttul, yeolsset, yeollet, yeolttaseot\n여라나, 열뚤, 열쎋, 열렏, 열따섣 | 11~15, 이어 읽기 예\nThe numbers 11 to 15.\n\n② 열여섯, 열일곱, 열여덟, 열아홉, 스물. · yeollyeoseot, yeorilgop, yeollyeodeol, yeorahop, seumul\n열려섣, 여릴곱, 열려덜, 여라홉, 스물 | 16~20, 이어 읽기 예\nThe numbers 16 to 20.\n\n③ 표 스무 장 주세요. · pyo seumu jang juseyo\n표 스무 장 주세요 | 표 20장을 부탁하는 말\nTwenty tickets, please."
+    "card_text": "① 열하나, 열둘, 열셋, 열넷, 열다섯. · yeorana, yeolttul, yeolsset, yeollet, yeolttaseot\n여라나, 열뚤, 열쎋, 열렏, 열따섣 | 11~15, 이어 읽기 예\nThe numbers 11 to 15.\n\n② 열여섯, 열일곱, 열여덟, 열아홉, 스물. · yeollyeoseot, yeorilgop, yeollyeodeol, yeorahop, seumul\n열려섣, 여릴곱, 열려덜, 여라홉, 스물 | 16~20, 이어 읽기 예\nThe numbers 16 to 20.\n\n③ 표 스무 장 주세요. · pyo seumu jang juseyo\n표 스무 장 주세요 | 표 20장을 부탁하는 말\nTwenty tickets, please.",
+    "id": "18146664436615652",
+    "public_url": "https://www.instagram.com/p/DhPldvPCT3T/",
+    "published_at_kst": "2026-12-22T17:06:54.602088+09:00"
   },
   "2026-12-22:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -1326,6 +1329,9 @@
     },
     "lesson_number": 11,
     "caption": "📚 오늘의 중국어 초급 · 11강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 一、二、三、四、五。 · yī, èr, sān, sì, wǔ\n이, 얼, 싼, 쓰, 우 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 六、七、八、九、十。 · liù, qī, bā, jiǔ, shí\n리우, 치, 빠, 지우, 스 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 请给我两张票。 · qǐng gěi wǒ liǎng zhāng piào\n칭 게이 워 량 짱 피아오 | 표 두 장 주세요\nTwo tickets, please."
+    "card_text": "① 一、二、三、四、五。 · yī, èr, sān, sì, wǔ\n이, 얼, 싼, 쓰, 우 | 1부터 5까지 세는 말\nThe numbers 1 to 5.\n\n② 六、七、八、九、十。 · liù, qī, bā, jiǔ, shí\n리우, 치, 빠, 지우, 스 | 6부터 10까지 세는 말\nThe numbers 6 to 10.\n\n③ 请给我两张票。 · qǐng gěi wǒ liǎng zhāng piào\n칭 게이 워 량 짱 피아오 | 표 두 장 주세요\nTwo tickets, please.",
+    "id": "17910123789352182",
+    "public_url": "https://www.instagram.com/p/DhPlfhSiVGx/",
+    "published_at_kst": "2026-12-22T17:07:09.140893+09:00"
   }
 }
