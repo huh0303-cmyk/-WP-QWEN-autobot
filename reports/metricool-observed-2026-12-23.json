@@ -1,0 +1,208 @@
+{
+  "observed_at_kst": "2026-12-23T08:08:02.273525+09:00",
+  "brand_id": 7080348,
+  "timezone": "Asia/Seoul",
+  "handles": {
+    "instagram": "seoultopik",
+    "tiktok": "seoultopik",
+    "facebook": null
+  },
+  "range_kst": [
+    "2026-12-22T00:00:00+09:00",
+    "2026-12-23T23:59:59+09:00"
+  ],
+  "posts": [
+    {
+      "id": 470489762,
+      "publicationDate": {
+        "dateTime": "2026-12-22T12:14:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Swipe to try a Korean sentence with 우리 (we / our).\n우리 같이 먹어요. / Let’s eat together.\nSource: Korean B"
+    },
+    {
+      "id": 470489789,
+      "publicationDate": {
+        "dateTime": "2026-12-22T13:13:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Swipe to try a Korean sentence with 아침 (morning).\n아침에 전화해요. / I call in the morning.\nSource: Korean "
+    },
+    {
+      "id": 470489846,
+      "publicationDate": {
+        "dateTime": "2026-12-22T14:29:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Swipe to try a Korean sentence with 어머니 (mother).\n어머니와 이야기해요. / I talk with my mother.\nSource: Korea"
+    },
+    {
+      "id": 470489874,
+      "publicationDate": {
+        "dateTime": "2026-12-22T15:32:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "instagram",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Swipe to try a Korean sentence with 나오다 (to come out).\n역에서 나와요. / I come out of the station.\nSource:"
+    },
+    {
+      "id": 470490840,
+      "publicationDate": {
+        "dateTime": "2026-12-22T12:08:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Say it with me: 아침 (morning).\n아침에 전화해요. / I call in the morning.\nVocabulary: National Institute of K"
+    },
+    {
+      "id": 470490873,
+      "publicationDate": {
+        "dateTime": "2026-12-22T13:07:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Say it with me: 어머니 (mother).\n어머니와 이야기해요. / I talk with my mother.\nVocabulary: National Institute of"
+    },
+    {
+      "id": 470490914,
+      "publicationDate": {
+        "dateTime": "2026-12-22T14:23:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Say it with me: 나오다 (to come out).\n역에서 나와요. / I come out of the station.\nVocabulary: National Instit"
+    },
+    {
+      "id": 470490945,
+      "publicationDate": {
+        "dateTime": "2026-12-22T15:26:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "tiktok",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Say it with me: 우리 (we / our).\n우리 같이 먹어요. / Let’s eat together.\nVocabulary: National Institute of Ko"
+    },
+    {
+      "id": 470491625,
+      "publicationDate": {
+        "dateTime": "2026-12-22T12:38:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Listen three times, then try the example.\n우리 = we / our\n우리 같이 먹어요. / Let’s eat together.\nVocabulary:"
+    },
+    {
+      "id": 470491659,
+      "publicationDate": {
+        "dateTime": "2026-12-22T13:37:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Listen three times, then try the example.\n아침 = morning\n아침에 전화해요. / I call in the morning.\nVocabulary"
+    },
+    {
+      "id": 470491699,
+      "publicationDate": {
+        "dateTime": "2026-12-22T14:53:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Listen three times, then try the example.\n어머니 = mother\n어머니와 이야기해요. / I talk with my mother.\nVocabula"
+    },
+    {
+      "id": 470491724,
+      "publicationDate": {
+        "dateTime": "2026-12-22T15:56:00",
+        "timezone": "Asia/Seoul"
+      },
+      "providers": [
+        {
+          "network": "youtube",
+          "status": "ERROR",
+          "detailedStatus": "You have reached your Metricool account limit.",
+          "public_url": null
+        }
+      ],
+      "text_excerpt": "Listen three times, then try the example.\n나오다 = to come out\n역에서 나와요. / I come out of the station.\nVo"
+    }
+  ]
+}

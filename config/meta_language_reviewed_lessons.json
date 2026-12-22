@@ -222,6 +222,21 @@
     "english_sos1": {
       "card_text": "① Eleven, twelve, thirteen, fourteen, fifteen. · i-lev-uhn, twelv, ther-teen, for-teen, fif-teen\n일레븐, 트웰브, 써틴, 포틴, 피프틴 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② Sixteen, seventeen, eighteen, nineteen, twenty. · siks-teen, sev-uhn-teen, ay-teen, nain-teen, twen-tee\n식스틴, 세븐틴, 에이틴, 나인틴, 트웬티 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ Please read page twenty. · pleez reed payj twen-tee\n플리즈 리드 페이지 트웬티 | 20쪽을 읽어 주세요\nPlease read page twenty.",
       "model": "reviewed-lesson-012-2026-12-22"
+    },
+    "chinese_sos1": {
+      "card_text": "① 十一、十二、十三、十四、十五。 · shíyī, shí'èr, shísān, shísì, shíwǔ\n스이, 스얼, 스싼, 스쓰, 스우 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② 十六、十七、十八、十九、二十。 · shíliù, shíqī, shíbā, shíjiǔ, èrshí\n스리우, 스치, 스빠, 스지우, 얼스 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ 请打开第二十页。 · qǐng dǎkāi dì èrshí yè\n칭 다카이 띠 얼스 예 | 20쪽을 펴 주세요\nPlease open to page twenty.",
+      "model": "reviewed-lesson-012-2026-12-23"
+    }
+  },
+  "13": {
+    "korean_sos1": {
+      "card_text": "① 나이가 어떻게 돼요? · naiga eotteoke dwaeyo\n나이가 어떠케 돼요 | 나이를 정중히 묻는 말\nHow old are you?\n\n② 저는 스무 살이에요. · jeoneun seumu sarieyo\n저는 스무 사리에요 | 나이가 스무 살이라고 말해요\nI am twenty years old.\n\n③ 저는 친구와 나이가 같아요. · jeoneun chinguwa naiga gatayo\n저는 친구와 나이가 가타요 | 친구와 나이가 같다고 말해요\nMy friend and I are the same age.",
+      "pronunciation_note": "Korean pronunciation line shows connected reading: 어떻게 [어떠케], 살이에요 [사리에요], 같아요 [가타요]. Original age-example lesson; no actual personal-age claim.",
+      "model": "reviewed-lesson-013-2026-12-23"
+    },
+    "english_sos1": {
+      "card_text": "① How old are you? · hau ohld ar yoo\n하우 오울드 아 유 | 몇 살이에요?\nHow old are you?\n\n② I am twenty years old. · ai am twen-tee yeerz ohld\n아이 앰 트웬티 이어즈 오울드 | 저는 스무 살이에요\nI am twenty years old.\n\n③ My friend is nineteen years old. · mai frend iz nain-teen yeerz ohld\n마이 프렌드 이즈 나인틴 이어즈 오울드 | 제 친구는 열아홉 살이에요\nMy friend is nineteen years old.",
+      "model": "reviewed-lesson-013-2026-12-23"
     }
   }
 }
