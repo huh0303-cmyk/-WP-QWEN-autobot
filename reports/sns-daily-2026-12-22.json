@@ -152,8 +152,8 @@
       "time_kst": "19:55"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 1248280,
@@ -208,12 +208,48 @@
       "2026-12-22T18:00:00+09:00"
     ],
     "remaining_targets": [
-      "2026-12-22:instagram:korean_sos1:1",
-      "2026-12-22:instagram:chinese_sos1:1",
       "2026-12-22:instagram:english_sos1:1"
     ],
-    "verification": "SupportedcreateACTIVE and exactlocalTOML id/kind/status/rule/targetthread readback confirmed; priorDec22temp absent beforecreate and sole todaytask inventory verified; delete on terminal/final/date cutoff"
+    "verification": "SupportedcreateACTIVE and exactlocalTOML id/kind/status/rule/targetthread readback confirmed; priorDec22temp absent beforecreate and sole todaytask inventory verified; delete on terminal/final/date cutoff",
+    "first_check": "KO12/CN11 exactpublic via51006755424; EN12 future17:44/noattempt; keep final18:00checkACTIVE"
   },
   "scope_evidence": "Current system-user credential metadata remainsDec12; three exactsame IDs/handles matched today, actualsamecredential publicwritesDec21 retained; preview is not new publication/renewal",
-  "account_mapping_reference": "PR511 and docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md; dated publication statuses in that document refer toDec21, not today"
+  "account_mapping_reference": "PR511 and docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md; dated publication statuses in that document refer toDec21, not today",
+  "published": [
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "account_id": "17841410825136018",
+      "lesson_number": 12,
+      "id": "18146664436615652",
+      "public_url": "https://www.instagram.com/p/DhPldvPCT3T/",
+      "published_at_kst": "2026-12-22T17:06:54.602088+09:00"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "account_id": "17841411010918367",
+      "lesson_number": 11,
+      "id": "17910123789352182",
+      "public_url": "https://www.instagram.com/p/DhPlfhSiVGx/",
+      "published_at_kst": "2026-12-22T17:07:09.140893+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-22:instagram:english_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 51006755424,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 8,
+      "unexpected_failures": 0,
+      "meaning": "Two exactcurrentday public targets; English12future, ninewhole-scopeholds unchanged"
+    }
+  ]
 }
