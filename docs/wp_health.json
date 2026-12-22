@@ -1,166 +1,166 @@
 {
-  "generated_at": "2026-12-21T00:48:47.531652+00:00",
+  "generated_at": "2026-12-22T03:03:32.498814+00:00",
   "method": "public_wordpress_rest_read_only",
   "sample": "latest_50_public_posts",
   "warning": "Editorial/technical heuristic, NOT Rank Math score or Site Kit analytics; unknown is never green",
   "sites": {
-    "oliveyoungkorea.com": {
-      "site": "oliveyoungkorea.com",
-      "checked_at": "2026-12-21T00:42:05.115596+00:00",
-      "status": "unknown",
-      "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='olive"
-    },
     "korea365.org": {
       "site": "korea365.org",
-      "checked_at": "2026-12-21T00:42:21.214982+00:00",
+      "checked_at": "2026-12-22T02:51:14.428980+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='korea365.org"
     },
-    "koreainsurance365.com": {
-      "site": "koreainsurance365.com",
-      "checked_at": "2026-12-21T00:42:37.309903+00:00",
+    "oliveyoungkorea.com": {
+      "site": "oliveyoungkorea.com",
+      "checked_at": "2026-12-22T02:51:46.510662+00:00",
       "status": "unknown",
       "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kor"
-    },
-    "jobkoreaglobal.com": {
-      "site": "jobkoreaglobal.com",
-      "checked_at": "2026-12-21T00:42:53.418491+00:00",
-      "status": "unknown",
-      "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='jobkor"
+      "error": "ConnectionError: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='olive"
     },
     "jobinkorea365.com": {
       "site": "jobinkorea365.com",
-      "checked_at": "2026-12-21T00:43:09.508828+00:00",
+      "checked_at": "2026-12-22T02:52:18.591954+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='jobinko"
     },
-    "kieca-korea.org": {
-      "site": "kieca-korea.org",
-      "checked_at": "2026-12-21T00:43:25.645768+00:00",
+    "koreainsurance365.com": {
+      "site": "koreainsurance365.com",
+      "checked_at": "2026-12-22T02:52:50.673206+00:00",
       "status": "unknown",
       "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kieca-kor"
+      "error": "ConnectionError: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kor"
     },
     "koreawedding365.com": {
       "site": "koreawedding365.com",
-      "checked_at": "2026-12-21T00:43:41.752983+00:00",
+      "checked_at": "2026-12-22T02:53:22.754509+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='korea"
     },
-    "k-health365.com": {
-      "site": "k-health365.com",
-      "checked_at": "2026-12-21T00:43:57.870463+00:00",
+    "kieca-korea.org": {
+      "site": "kieca-korea.org",
+      "checked_at": "2026-12-22T02:53:54.835824+00:00",
       "status": "unknown",
       "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='k-health3"
+      "error": "ConnectionError: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kieca-kor"
     },
-    "k-trip365.com": {
-      "site": "k-trip365.com",
-      "checked_at": "2026-12-21T00:44:13.987720+00:00",
+    "ktech365.com": {
+      "site": "ktech365.com",
+      "checked_at": "2026-12-22T02:54:26.917044+00:00",
       "status": "unknown",
       "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='k-trip365.c"
+      "error": "ConnectionError: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='ktech365.com"
+    },
+    "jobkoreaglobal.com": {
+      "site": "jobkoreaglobal.com",
+      "checked_at": "2026-12-22T02:54:58.990454+00:00",
+      "status": "unknown",
+      "posts_checked": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='jobkor"
     },
     "k-visa365.com": {
       "site": "k-visa365.com",
-      "checked_at": "2026-12-21T00:44:30.137097+00:00",
+      "checked_at": "2026-12-22T02:55:31.070422+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='k-visa365.c"
     },
     "kfinance365.com": {
       "site": "kfinance365.com",
-      "checked_at": "2026-12-21T00:45:02.240073+00:00",
+      "checked_at": "2026-12-22T02:56:03.145024+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kfinance3"
     },
+    "koreamedicaltour.com": {
+      "site": "koreamedicaltour.com",
+      "checked_at": "2026-12-22T02:56:35.262070+00:00",
+      "status": "unknown",
+      "posts_checked": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kore"
+    },
+    "k-health365.com": {
+      "site": "k-health365.com",
+      "checked_at": "2026-12-22T02:57:07.323482+00:00",
+      "status": "unknown",
+      "posts_checked": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='k-health3"
+    },
+    "k-trip365.com": {
+      "site": "k-trip365.com",
+      "checked_at": "2026-12-22T02:57:39.421957+00:00",
+      "status": "unknown",
+      "posts_checked": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='k-trip365.c"
+    },
     "koreacrypto365.com": {
       "site": "koreacrypto365.com",
-      "checked_at": "2026-12-21T00:45:18.325883+00:00",
+      "checked_at": "2026-12-22T02:58:11.484167+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='koreac"
     },
     "koreainvest365.com": {
       "site": "koreainvest365.com",
-      "checked_at": "2026-12-21T00:45:34.425513+00:00",
+      "checked_at": "2026-12-22T02:58:43.541251+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='koreai"
     },
-    "koreamedicaltour.com": {
-      "site": "koreamedicaltour.com",
-      "checked_at": "2026-12-21T00:45:50.531579+00:00",
-      "status": "unknown",
-      "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kore"
-    },
     "koreanews365.com": {
       "site": "koreanews365.com",
-      "checked_at": "2026-12-21T00:46:06.624843+00:00",
+      "checked_at": "2026-12-22T02:59:15.632964+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='koreanew"
     },
     "koreataxnlaw.com": {
       "site": "koreataxnlaw.com",
-      "checked_at": "2026-12-21T00:46:22.715977+00:00",
+      "checked_at": "2026-12-22T02:59:47.936134+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='koreatax"
     },
     "krealestate365.com": {
       "site": "krealestate365.com",
-      "checked_at": "2026-12-21T00:46:38.806973+00:00",
+      "checked_at": "2026-12-22T03:00:20.011065+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kreale"
     },
     "kskin365.com": {
       "site": "kskin365.com",
-      "checked_at": "2026-12-21T00:46:54.909788+00:00",
+      "checked_at": "2026-12-22T03:00:52.109031+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kskin365.com"
     },
     "kstudy365.com": {
       "site": "kstudy365.com",
-      "checked_at": "2026-12-21T00:47:11.023382+00:00",
+      "checked_at": "2026-12-22T03:01:24.174077+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kstudy365.c"
     },
-    "ktech365.com": {
-      "site": "ktech365.com",
-      "checked_at": "2026-12-21T00:47:27.121705+00:00",
-      "status": "unknown",
-      "posts_checked": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='ktech365.com"
-    },
     "kworld365.com": {
       "site": "kworld365.com",
-      "checked_at": "2026-12-21T00:47:43.213110+00:00",
+      "checked_at": "2026-12-22T03:01:56.263610+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='kworld365.c"
     },
     "studyinkorea365.com": {
       "site": "studyinkorea365.com",
-      "checked_at": "2026-12-21T00:48:15.344197+00:00",
+      "checked_at": "2026-12-22T03:02:28.339525+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='study"
     },
     "jobkorea365.com": {
       "site": "jobkorea365.com",
-      "checked_at": "2026-12-21T00:48:31.438168+00:00",
+      "checked_at": "2026-12-22T03:03:00.418306+00:00",
       "status": "unknown",
       "posts_checked": 0,
       "error": "ConnectionError: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='jobkorea3"
