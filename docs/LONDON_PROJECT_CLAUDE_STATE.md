@@ -1109,3 +1109,8 @@ Chairman 지시: 무료 Gemini 2–3개 + Groq 등 폴백, 글쓰기·이미지 
 - WordPress에는 게시·수정하지 않음. 게시는 Chairman 확인 후.
 - 약한 근거: 2026 평균보험료 약 158,640원은 대학 공지의 학생 보험료 79,320원(50%)에서 역산. 게시 전 NHIS 원문 확인 필요.
 - 미리보기의 대표 이미지는 샘플용으로 직접 제작한 것. 자동 발행기의 이미지와 다름.
+
+## 2026-12-22 서울저널 샘플 MP4 (미완성)
+- 클라우드 작업공간에서 KTV 영상 서버(hdvod.ktv.go.kr:8080)에 접속 불가. 영상 파일을 받지 못해 MP4를 만들지 못함.
+- KTV content_id=765971(제54회 국무회의 대통령 모두발언) 페이지에서 공공누리 표시를 찾지 못함. 2025-07 대통령실의 KTV 개방 발표와 `config/seoul_journal_reusable_video_sources.json`의 항목별 KOGL 1유형 규칙이 충돌하므로 확인 필요.
+- Chairman PC의 ~/SeoulJournalStudio, ~/seoul_journal_maker 읽기 권한 요청은 auto mode에서 거부됨. 본인 승인 또는 원본 파일 첨부 대기.
