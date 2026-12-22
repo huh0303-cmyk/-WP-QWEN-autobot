@@ -1,1 +1,1 @@
-{"day": "2026-12-22", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-22-blogger_ktech365-8efcaf0f", "claimed_at": "2026-12-22T10:13:50.893079+09:00", "run_id": 50942620591, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-22", "status": "PUBLISHED", "public_url": "https://ktech365.blogspot.com/2026/12/battery-management-integrated-circuit.html", "published_at": "2026-12-21T17:15:08.574-08:00"}
