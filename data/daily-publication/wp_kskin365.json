@@ -1,1 +1,1 @@
-{"day": "2026-12-22", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-22-wp_kskin365-17a2950a", "claimed_at": "2026-12-22T08:42:51.384637+09:00", "run_id": 50927830678, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-22", "status": "PUBLISHED", "public_url": "https://kskin365.com/regulatory-response-to-the-ai-fake-expert-advertising-ban-in-korean-skincare-marketing/", "published_at": "2026-12-21T23:45:56Z"}
