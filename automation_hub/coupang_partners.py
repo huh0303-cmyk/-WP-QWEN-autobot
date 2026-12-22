@@ -1,6 +1,6 @@
 """Shared, soft-quota Coupang Partners footer for WordPress and Blogger."""
 from __future__ import annotations
-import html, json, re
+import html, json, re, unicodedata
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -168,6 +168,65 @@ def _canonical_asset_url(value):
         return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), path, "", "", ""))
     except (TypeError, ValueError):
         return ""
+
+def _topic_text(value):
+    return " ".join(re.findall(r"[a-z0-9가-힣]+", unicodedata.normalize("NFKC", str(value or "")).casefold()))
+
+
+def select_article_products(title, article_text, site_id="", limit=2):
+    """Match approved catalog aliases to the article title, not incidental body text.
+
+    data/affiliate/catalogs/<site>.json (or config equivalent) uses products
+    with enabled, verified_account_owned, capture_source, verified_until,
+    topic_aliases, affiliate_url, and a title. Capture expiry needs a timezone.
+    """
+    if limit <= 0:
+        return []
+    key = _resolve_site_key(site_id)
+    aliases = {"k-health365.com": "khealth365", "www.k-health365.com": "khealth365"}
+    key = aliases.get(key, key)
+    if not re.fullmatch(r"[a-z0-9_.-]+", key or "") or key in {".", ".."}:
+        return []
+    topic = _topic_text(title)
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
+    matches = []
+    for directory in ("data/affiliate/catalogs", "config/affiliate/catalogs"):
+        catalog = _load_json(ROOT / directory / f"{key}.json")
+        rows = catalog.get("products") if isinstance(catalog, dict) else None
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("enabled") is not True:
+                continue
+            if row.get("verified_account_owned") is not True or row.get("capture_source") != "coupang_partners_portal":
+                continue
+            try:
+                expires = datetime.fromisoformat(row["verified_until"])
+                if expires.tzinfo is None or not now < expires:
+                    continue
+                url = row["affiliate_url"]
+                parts = urlparse(url)
+                if (parts.scheme != "https" or parts.netloc != "link.coupang.com"
+                        or not re.fullmatch(r"/a/[A-Za-z0-9_-]+/?", parts.path)
+                        or parts.query or parts.fragment):
+                    continue
+            except (ValueError, TypeError, KeyError, AttributeError):
+                continue
+            name = row.get("display_title_en") or row.get("title") or row.get("title_ko")
+            terms = row.get("topic_aliases")
+            if not isinstance(name, str) or not name.strip() or not isinstance(terms, list):
+                continue
+            terms = {_topic_text(term) for term in terms if isinstance(term, str)}
+            found = [term for term in terms if (len(term) >= 3 or re.fullmatch(r"[가-힣]{2}", term))
+                     and f" {term} " in f" {topic} "]
+            if found:
+                matches.append((max(map(len, found)), url, name.strip()))
+    result, seen = [], set()
+    for _, url, name in sorted(matches, key=lambda item: (-item[0], item[1], item[2])):
+        if url not in seen:
+            seen.add(url)
+            result.append({"url": url, "title": name})
+    return result[:limit]
 
 def select_products(title, article_text, site_id="", limit=10):
     """Use the same verified ten-product global weekly set on every destination."""
@@ -411,8 +470,8 @@ def _remove_legacy_provider_and_product_shelf(content):
 # K-Health365 (WordPress): no partner-link header/footer. The SeoulMall card is
 # added here only for supplement articles, not for disease articles.
 KHEALTH_WP_KEYS = {"khealth365", "k-health365.com", "www.k-health365.com"}
-_SUPPLEMENT_TITLE = re.compile(r"영양제|영양 ?보충|건강기능식품|비타민|미네랄|오메가|홍삼|유산균|프로바이오틱|마그네슘|루테인|콜라겐|보충제")
-_DISEASE_TITLE = re.compile(r"질환|질병|증상|치료|진단|수술")
+_SUPPLEMENT_TITLE = re.compile(r"영양제|영양 ?보충|건강기능식품|비타민|미네랄|오메가|홍삼|유산균|프로바이오틱|마그네슘|루테인|콜라겐|보충제|아르기닌|마카|\bsupplements?\b|\barginine\b|\bmaca\b", re.I)
+_DISEASE_TITLE = re.compile(r"질환|질병|증상|치료|진단|수술|\b(?:disease|symptoms?|treatment|diagnosis|surgery)\b", re.I)
 
 
 SEOULSHOP_URL = "https://influencers.coupang.com/s/seoulshop"
@@ -420,16 +479,22 @@ SEOULSHOP_START = "<!-- SEOULSHOP-LINE-START -->"
 SEOULSHOP_END = "<!-- SEOULSHOP-LINE-END -->"
 
 
-def render_seoulshop_line(lang="en"):
+def render_seoulshop_line(lang="en", products=()):
     """One plain storefront link and the required Coupang Partners notice."""
     if str(lang or "").lower().startswith("ko"):
-        label = "서울샵에서 관련 상품 둘러보기"
+        label = "서울숍 둘러보기"
         notice = "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     else:
-        label = "Browse related products at SeoulShop"
+        label = "Browse the SeoulShop storefront"
         notice = "※ This post contains a Coupang Partners link. We may earn a commission at no extra cost to you."
+    links = "".join(
+        '<li><a href="' + html.escape(p["url"], quote=True)
+        + '" target="_blank" rel="sponsored nofollow noopener">'
+        + html.escape(p["title"]) + '</a></li>' for p in products
+    )
+    matched = '<ul class="seoulshop-matched-products">' + links + '</ul>' if links else ""
     return (f'{SEOULSHOP_START}<p class="seoulshop-line"><a href="{SEOULSHOP_URL}" '
-            f'target="_blank" rel="sponsored nofollow noopener">{label}</a></p>'
+            f'target="_blank" rel="sponsored nofollow noopener">{label}</a></p>{matched}'
             f'<p class="coupang-disclosure" style="font-size:.85em;color:#666">{notice}</p>{SEOULSHOP_END}')
 
 
@@ -450,8 +515,8 @@ def apply_footer(content, title, site_id="", lang="en"):
         clean = re.sub(re.escape(old_start) + r".*?" + re.escape(old_end), "", clean, flags=re.S)
     # 2026-12-12 owner decision: product boxes drew 7,000+ Coupang clicks and no
     # sales while weighing on AdSense review, so every WordPress and Blogger post
-    # now ends with one plain SeoulShop link plus the Coupang Partners notice
-    # instead of product cards/widgets. K-Health365 keeps its rule: no link on
+    # keeps a lightweight SeoulShop CTA and disclosure instead of product boxes.
+    # Add plain links only for verified article matches. K-Health365: no link on
     # disease/treatment posts, only on supplement-type titles.
     from .adsense_preapproval import strip_affiliate
     clean = re.sub(re.escape(SEOULSHOP_START) + r".*?" + re.escape(SEOULSHOP_END), "", clean, flags=re.S)
@@ -460,4 +525,4 @@ def apply_footer(content, title, site_id="", lang="en"):
         text = str(title or "")
         if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
             return clean
-    return clean + ("\n" if clean else "") + render_seoulshop_line(lang)
+    return clean + ("\n" if clean else "") + render_seoulshop_line(lang, select_article_products(title, clean, site_id))
