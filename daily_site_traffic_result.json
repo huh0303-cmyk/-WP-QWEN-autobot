@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-22 07:24:06",
+  "checked_at": "2026-12-22 12:13:52",
   "records": [
     {
       "domain": "k-health365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 424,
-      "visitor_delta": -778,
-      "total_visitors": 48216,
-      "today_live": 424,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 5,
@@ -21,24 +21,23 @@
       "unindexed": 1032,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 408,
+      "total_posts": null,
       "gsc_property": "sc-domain:k-health365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 424,
-      "yesterday_visitors": 1202,
-      "day_before_yesterday_visitors": 1093,
-      "yesterday_delta": 109
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec | posts API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='k-health365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreamedicaltour.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 23,
-      "visitor_delta": -377,
-      "total_visitors": 23974,
-      "today_live": 23,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -51,24 +50,23 @@
       "unindexed": 261,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 121,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreamedicaltour.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 23,
-      "yesterday_visitors": 400,
-      "day_before_yesterday_visitors": 332,
-      "yesterday_delta": 68
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSC | posts API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionEr",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSC",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreamedicaltour.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionEr"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreainvest365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 19,
-      "visitor_delta": -334,
-      "total_visitors": 36491,
-      "today_live": 19,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -81,24 +79,23 @@
       "unindexed": 315,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 165,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreainvest365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 19,
-      "yesterday_visitors": 353,
-      "day_before_yesterday_visitors": 554,
-      "yesterday_delta": -201
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon | posts API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreainvest365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreainsurance365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 50,
-      "visitor_delta": -307,
-      "total_visitors": 31861,
-      "today_live": 50,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -111,24 +108,23 @@
       "unindexed": 287,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 133,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreainsurance365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 50,
-      "yesterday_visitors": 357,
-      "day_before_yesterday_visitors": 360,
-      "yesterday_delta": -3
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPS | posts API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionE",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPS",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreainsurance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionE"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kfinance365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 24,
-      "visitor_delta": -259,
-      "total_visitors": 35966,
-      "today_live": 24,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -141,24 +137,23 @@
       "unindexed": 259,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 133,
+      "total_posts": null,
       "gsc_property": "sc-domain:kfinance365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 24,
-      "yesterday_visitors": 283,
-      "day_before_yesterday_visitors": 204,
-      "yesterday_delta": 79
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec | posts API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='kfinance365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreataxnlaw.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 27,
-      "visitor_delta": -162,
-      "total_visitors": 22912,
-      "today_live": 27,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -173,24 +168,21 @@
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "sc-domain:koreataxnlaw.com",
-      "status": "posts API HTTP 500",
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne | posts API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(",
       "errors": [
-        "posts API HTTP 500"
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreataxnlaw.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError("
       ],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 27,
-      "yesterday_visitors": 189,
-      "day_before_yesterday_visitors": 263,
-      "yesterday_delta": -74
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreacrypto365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 19,
-      "visitor_delta": -189,
-      "total_visitors": 25484,
-      "today_live": 19,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -203,24 +195,23 @@
       "unindexed": 124,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 121,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreacrypto365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 19,
-      "yesterday_visitors": 208,
-      "day_before_yesterday_visitors": 280,
-      "yesterday_delta": -72
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon | posts API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreacrypto365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "krealestate365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 98,
-      "visitor_delta": -104,
-      "total_visitors": 20142,
-      "today_live": 98,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -233,24 +224,23 @@
       "unindexed": 124,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 95,
+      "total_posts": null,
       "gsc_property": "sc-domain:krealestate365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 98,
-      "yesterday_visitors": 202,
-      "day_before_yesterday_visitors": 899,
-      "yesterday_delta": -697
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon | posts API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='krealestate365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "ktech365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 25,
-      "visitor_delta": -605,
-      "total_visitors": 32859,
-      "today_live": 25,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
@@ -263,24 +253,23 @@
       "unindexed": 219,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 119,
+      "total_posts": null,
       "gsc_property": "sc-domain:ktech365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 25,
-      "yesterday_visitors": 630,
-      "day_before_yesterday_visitors": 293,
-      "yesterday_delta": 337
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio | posts API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='ktech365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kskin365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 29,
-      "visitor_delta": -429,
-      "total_visitors": 31987,
-      "today_live": 29,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -293,24 +282,23 @@
       "unindexed": 143,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 146,
+      "total_posts": null,
       "gsc_property": "sc-domain:kskin365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 29,
-      "yesterday_visitors": 458,
-      "day_before_yesterday_visitors": 348,
-      "yesterday_delta": 110
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio | posts API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='kskin365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "oliveyoungkorea.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 47,
-      "visitor_delta": -267,
-      "total_visitors": 30974,
-      "today_live": 47,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 40,
@@ -323,24 +311,23 @@
       "unindexed": 120,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 99,
+      "total_posts": null,
       "gsc_property": "sc-domain:oliveyoungkorea.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 47,
-      "yesterday_visitors": 314,
-      "day_before_yesterday_visitors": 286,
-      "yesterday_delta": 28
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo | posts API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='oliveyoungkorea.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kworld365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 32,
-      "visitor_delta": -170,
-      "total_visitors": 32909,
-      "today_live": 32,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
@@ -353,15 +340,14 @@
       "unindexed": 165,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 96,
+      "total_posts": null,
       "gsc_property": "sc-domain:kworld365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 32,
-      "yesterday_visitors": 202,
-      "day_before_yesterday_visitors": 904,
-      "yesterday_delta": -702
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti | posts API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='kworld365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-trip365.com",
@@ -379,26 +365,27 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 199,
-      "unindexed": 199,
+      "sitemap_submitted": 233,
+      "unindexed": 233,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 105,
+      "total_posts": null,
       "gsc_property": "sc-domain:k-trip365.com",
-      "status": "visitor API \uc608\uc678: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti | posts API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT",
       "errors": [
-        "visitor API \uc608\uc678: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='k-trip365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-visa365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 42,
-      "visitor_delta": -179,
-      "total_visitors": 19787,
-      "today_live": 42,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 2,
@@ -411,24 +398,23 @@
       "unindexed": 180,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 80,
+      "total_posts": null,
       "gsc_property": "sc-domain:k-visa365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 42,
-      "yesterday_visitors": 221,
-      "day_before_yesterday_visitors": 1262,
-      "yesterday_delta": -1041
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti | posts API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='k-visa365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreawedding365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 118,
-      "visitor_delta": -744,
-      "total_visitors": 40776,
-      "today_live": 118,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 8,
@@ -441,24 +427,23 @@
       "unindexed": 327,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 168,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreawedding365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 118,
-      "yesterday_visitors": 862,
-      "day_before_yesterday_visitors": 669,
-      "yesterday_delta": 193
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo | posts API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreawedding365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kstudy365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 18,
-      "visitor_delta": -147,
-      "total_visitors": 21936,
-      "today_live": 18,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -471,24 +456,23 @@
       "unindexed": 196,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 102,
+      "total_posts": null,
       "gsc_property": "sc-domain:kstudy365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 18,
-      "yesterday_visitors": 165,
-      "day_before_yesterday_visitors": 688,
-      "yesterday_delta": -523
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti | posts API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnecti",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='kstudy365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "studyinkorea365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 49,
-      "visitor_delta": -272,
-      "total_visitors": 28588,
-      "today_live": 49,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -501,24 +485,23 @@
       "unindexed": 336,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 156,
+      "total_posts": null,
       "gsc_property": "sc-domain:studyinkorea365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 49,
-      "yesterday_visitors": 321,
-      "day_before_yesterday_visitors": 512,
-      "yesterday_delta": -191
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo | posts API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCo",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='studyinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErr"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kieca-korea.org",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 14,
-      "visitor_delta": -89,
-      "total_visitors": 18014,
-      "today_live": 14,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
@@ -531,24 +514,23 @@
       "unindexed": 234,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 117,
+      "total_posts": null,
       "gsc_property": "sc-domain:kieca-korea.org",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 14,
-      "yesterday_visitors": 103,
-      "day_before_yesterday_visitors": 223,
-      "yesterday_delta": -120
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec | posts API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='kieca-korea.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\""
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobkorea365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 40,
-      "visitor_delta": -158,
-      "total_visitors": 25875,
-      "today_live": 40,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": null,
       "clicks": null,
       "impressions": null,
@@ -561,27 +543,25 @@
       "unindexed": null,
       "index_rate": null,
       "recent_index_increase": null,
-      "total_posts": 106,
+      "total_posts": null,
       "gsc_property": "https://jobkorea365.com/",
-      "status": "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec | posts API \uc608\uc678: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\" | GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c | \uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403",
       "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnec",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='jobkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"",
         "GSC HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://jobkorea365.c",
         "\uc0ac\uc774\ud2b8\ub9f5 \ubaa9\ub85d HTTP 403"
       ],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 40,
-      "yesterday_visitors": 198,
-      "day_before_yesterday_visitors": 487,
-      "yesterday_delta": -289
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobinkorea365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 65,
-      "visitor_delta": -121,
-      "total_visitors": 19316,
-      "today_live": 65,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 6,
@@ -594,24 +574,23 @@
       "unindexed": 161,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 70,
+      "total_posts": null,
       "gsc_property": "sc-domain:jobinkorea365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 65,
-      "yesterday_visitors": 186,
-      "day_before_yesterday_visitors": 353,
-      "yesterday_delta": -167
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConn | posts API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConn",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='jobinkorea365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobkoreaglobal.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 46,
-      "visitor_delta": -269,
-      "total_visitors": 36966,
-      "today_live": 46,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 1,
@@ -624,24 +603,23 @@
       "unindexed": 257,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 132,
+      "total_posts": null,
       "gsc_property": "sc-domain:jobkoreaglobal.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 46,
-      "yesterday_visitors": 315,
-      "day_before_yesterday_visitors": 373,
-      "yesterday_delta": -58
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon | posts API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSCon",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='jobkoreaglobal.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionErro"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "korea365.org",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 83,
-      "visitor_delta": -377,
-      "total_visitors": 62544,
-      "today_live": 83,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 2,
@@ -650,28 +628,27 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 334,
-      "unindexed": 334,
+      "sitemap_submitted": 335,
+      "unindexed": 335,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 202,
+      "total_posts": null,
       "gsc_property": "sc-domain:korea365.org",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 83,
-      "yesterday_visitors": 460,
-      "day_before_yesterday_visitors": 599,
-      "yesterday_delta": -139
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio | posts API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConnectio",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='korea365.org', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(\"HTT"
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreanews365.com",
-      "date": "2026-12-22",
-      "weekday": "\ud654",
-      "daily_visitors": 88,
-      "visitor_delta": -907,
-      "total_visitors": 24807,
-      "today_live": 88,
+      "date": "",
+      "weekday": "",
+      "daily_visitors": null,
+      "visitor_delta": null,
+      "total_visitors": null,
+      "today_live": null,
       "gsc_clicks": 0,
       "clicks": 0,
       "impressions": 0,
@@ -684,15 +661,14 @@
       "unindexed": 397,
       "index_rate": 0.0,
       "recent_index_increase": 0,
-      "total_posts": 163,
+      "total_posts": null,
       "gsc_property": "sc-domain:koreanews365.com",
-      "status": "\uc815\uc0c1",
-      "errors": [],
-      "checked_at": "2026-12-22 07:24:06",
-      "total_delta": 88,
-      "yesterday_visitors": 995,
-      "day_before_yesterday_visitors": 1131,
-      "yesterday_delta": -136
+      "status": "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne | posts API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError(",
+      "errors": [
+        "visitor API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/site-stats/v1/visitors (Caused by NewConnectionError(\"HTTPSConne",
+        "posts API \uc608\uc678: HTTPSConnectionPool(host='koreanews365.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=1&_fields=id (Caused by NewConnectionError("
+      ],
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-insight-vietnam.tistory.com",
@@ -720,7 +696,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-vietnam.tistory.com",
@@ -748,7 +724,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-healthcare.tistory.com",
@@ -776,7 +752,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "huh0303.tistory.com",
@@ -804,7 +780,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-trip365.tistory.com",
@@ -832,7 +808,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-trip365.blogspot.com",
@@ -858,7 +834,7 @@
       "gsc_property": "https://k-trip365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kworld365seoul.blogspot.com",
@@ -884,7 +860,7 @@
       "gsc_property": "https://kworld365seoul.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobkorea365.blogspot.com",
@@ -910,7 +886,7 @@
       "gsc_property": "https://jobkorea365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kstudy365.blogspot.com",
@@ -936,7 +912,7 @@
       "gsc_property": "https://kstudy365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreainsurance365.blogspot.com",
@@ -962,7 +938,7 @@
       "gsc_property": "https://koreainsurance365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kfinance365.blogspot.com",
@@ -988,7 +964,7 @@
       "gsc_property": "https://kfinance365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreamedicaltour365.blogspot.com",
@@ -1006,15 +982,15 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 69,
-      "unindexed": 69,
+      "sitemap_submitted": 71,
+      "unindexed": 71,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "https://koreamedicaltour365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-visa365.blogspot.com",
@@ -1040,7 +1016,7 @@
       "gsc_property": "https://k-visa365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreanews365daily.blogspot.com",
@@ -1058,15 +1034,15 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 70,
-      "unindexed": 70,
+      "sitemap_submitted": 71,
+      "unindexed": 71,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "https://koreanews365daily.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreainvest365.blogspot.com",
@@ -1092,7 +1068,7 @@
       "gsc_property": "https://koreainvest365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "oliveyoungkorea.blogspot.com",
@@ -1118,7 +1094,7 @@
       "gsc_property": "https://oliveyoungkorea.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreacrypto365.blogspot.com",
@@ -1144,7 +1120,7 @@
       "gsc_property": "https://koreacrypto365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobinkorea365.blogspot.com",
@@ -1170,7 +1146,7 @@
       "gsc_property": "https://jobinkorea365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreawedding365.blogspot.com",
@@ -1196,7 +1172,7 @@
       "gsc_property": "https://koreawedding365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "theseouljournal.blogspot.com",
@@ -1222,7 +1198,7 @@
       "gsc_property": "https://theseouljournal.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "ktech365.blogspot.com",
@@ -1248,7 +1224,7 @@
       "gsc_property": "https://ktech365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kieca-korea.blogspot.com",
@@ -1274,7 +1250,7 @@
       "gsc_property": "https://kieca-korea.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "ki-korea.blogspot.com",
@@ -1300,7 +1276,7 @@
       "gsc_property": "https://ki-korea.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "ksa-korea.blogspot.com",
@@ -1326,7 +1302,7 @@
       "gsc_property": "https://ksa-korea.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreataxnlaw.blogspot.com",
@@ -1352,7 +1328,7 @@
       "gsc_property": "https://koreataxnlaw.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "jobkoreaglobal.blogspot.com",
@@ -1378,7 +1354,7 @@
       "gsc_property": "https://jobkoreaglobal.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "studyinkorea365.blogspot.com",
@@ -1404,7 +1380,7 @@
       "gsc_property": "https://studyinkorea365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "korea365guide.blogspot.com",
@@ -1430,7 +1406,7 @@
       "gsc_property": "https://korea365guide.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "sis-korea.blogspot.com",
@@ -1456,7 +1432,7 @@
       "gsc_property": "https://sis-korea.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "krealestate365.blogspot.com",
@@ -1482,7 +1458,7 @@
       "gsc_property": "https://krealestate365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-health365.blogspot.com",
@@ -1508,7 +1484,7 @@
       "gsc_property": "https://k-health365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "skin.k-health365.com",
@@ -1536,7 +1512,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "glow.k-health365.com",
@@ -1564,7 +1540,7 @@
       "errors": [
         "GSC \uc18d\uc131 \uc5f0\uacb0 \ud544\uc694"
       ],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "k-health365-edu.blogspot.com",
@@ -1590,7 +1566,7 @@
       "gsc_property": "https://k-health365-edu.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "korea-life-support365.blogspot.com",
@@ -1616,7 +1592,7 @@
       "gsc_property": "https://korea-life-support365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "koreamedicaltour1.blogspot.com",
@@ -1634,15 +1610,15 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 64,
-      "unindexed": 64,
+      "sitemap_submitted": 65,
+      "unindexed": 65,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "https://koreamedicaltour1.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "kworld365.blogspot.com",
@@ -1660,15 +1636,15 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 75,
-      "unindexed": 75,
+      "sitemap_submitted": 76,
+      "unindexed": 76,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "https://kworld365.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     },
     {
       "domain": "seoulintlschoolguide.blogspot.com",
@@ -1686,15 +1662,15 @@
       "gsc_date": "2026-12-19",
       "indexed": 0,
       "sitemap_indexed": 0,
-      "sitemap_submitted": 66,
-      "unindexed": 66,
+      "sitemap_submitted": 67,
+      "unindexed": 67,
       "index_rate": 0.0,
       "recent_index_increase": 0,
       "total_posts": null,
       "gsc_property": "https://seoulintlschoolguide.blogspot.com/",
       "status": "\uc815\uc0c1",
       "errors": [],
-      "checked_at": "2026-12-22 07:24:06"
+      "checked_at": "2026-12-22 12:13:52"
     }
   ],
   "partial": false
