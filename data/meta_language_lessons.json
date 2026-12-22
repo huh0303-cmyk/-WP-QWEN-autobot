@@ -498,5 +498,29 @@
     ],
     "pronunciation_note": "Representative connected-reading examples, not a claim of unique mandatory pronunciation; NIKL notes variation for compound native numerals. Original teaching copy; no source paragraphs copied.",
     "lesson_number": 12
+  },
+  "2026-12-23:english_sos1": {
+    "card_text": "① How old are you? · hau ohld ar yoo\n하우 오울드 아 유 | 몇 살이에요?\nHow old are you?\n\n② I am twenty years old. · ai am twen-tee yeerz ohld\n아이 앰 트웬티 이어즈 오울드 | 저는 스무 살이에요\nI am twenty years old.\n\n③ My friend is nineteen years old. · mai frend iz nain-teen yeerz ohld\n마이 프렌드 이즈 나인틴 이어즈 오울드 | 제 친구는 열아홉 살이에요\nMy friend is nineteen years old.",
+    "model": "reviewed-lesson-013-2026-12-23",
+    "lesson_number": 13
+  },
+  "2026-12-23:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-23:chinese_sos1": {
+    "card_text": "① 十一、十二、十三、十四、十五。 · shíyī, shí'èr, shísān, shísì, shíwǔ\n스이, 스얼, 스싼, 스쓰, 스우 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② 十六、十七、十八、十九、二十。 · shíliù, shíqī, shíbā, shíjiǔ, èrshí\n스리우, 스치, 스빠, 스지우, 얼스 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ 请打开第二十页。 · qǐng dǎkāi dì èrshí yè\n칭 다카이 띠 얼스 예 | 20쪽을 펴 주세요\nPlease open to page twenty.",
+    "model": "reviewed-lesson-012-2026-12-23",
+    "lesson_number": 12
+  },
+  "2026-12-23:korean_sos1": {
+    "card_text": "① 나이가 어떻게 돼요? · naiga eotteoke dwaeyo\n나이가 어떠케 돼요 | 나이를 정중히 묻는 말\nHow old are you?\n\n② 저는 스무 살이에요. · jeoneun seumu sarieyo\n저는 스무 사리에요 | 나이가 스무 살이라고 말해요\nI am twenty years old.\n\n③ 저는 친구와 나이가 같아요. · jeoneun chinguwa naiga gatayo\n저는 친구와 나이가 가타요 | 친구와 나이가 같다고 말해요\nMy friend and I are the same age.",
+    "pronunciation_note": "Korean pronunciation line shows connected reading: 어떻게 [어떠케], 살이에요 [사리에요], 같아요 [가타요]. Original age-example lesson; no actual personal-age claim.",
+    "model": "reviewed-lesson-013-2026-12-23",
+    "lesson_number": 13
   }
 }

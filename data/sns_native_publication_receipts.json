@@ -516,8 +516,8 @@
   },
   "metricool-observed:470490840:tiktok": {
     "observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -526,13 +526,14 @@
     "metricool_id": 470490840,
     "publish_at_kst": "2026-12-22T12:08:00+09:00",
     "public_url": "",
-    "last_observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "executed_by_this_session": false
+    "last_observed_at_kst": "2026-12-23T08:08:02.273525+09:00",
+    "executed_by_this_session": false,
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490873:tiktok": {
     "observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -541,13 +542,14 @@
     "metricool_id": 470490873,
     "publish_at_kst": "2026-12-22T13:07:00+09:00",
     "public_url": "",
-    "last_observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "executed_by_this_session": false
+    "last_observed_at_kst": "2026-12-23T08:08:02.273525+09:00",
+    "executed_by_this_session": false,
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490914:tiktok": {
     "observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -556,13 +558,14 @@
     "metricool_id": 470490914,
     "publish_at_kst": "2026-12-22T14:23:00+09:00",
     "public_url": "",
-    "last_observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "executed_by_this_session": false
+    "last_observed_at_kst": "2026-12-23T08:08:02.273525+09:00",
+    "executed_by_this_session": false,
+    "error": "You have reached your Metricool account limit."
   },
   "metricool-observed:470490945:tiktok": {
     "observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "status": "SCHEDULED",
-    "provider_status": "PENDING",
+    "status": "ERROR",
+    "provider_status": "ERROR",
     "platform": "tiktok",
     "brand_id": 7080348,
     "target_handle": "seoultopik",
@@ -571,7 +574,8 @@
     "metricool_id": 470490945,
     "publish_at_kst": "2026-12-22T15:26:00+09:00",
     "public_url": "",
-    "last_observed_at_kst": "2026-12-22T08:11:47.827744+09:00",
-    "executed_by_this_session": false
+    "last_observed_at_kst": "2026-12-23T08:08:02.273525+09:00",
+    "executed_by_this_session": false,
+    "error": "You have reached your Metricool account limit."
   }
 }
