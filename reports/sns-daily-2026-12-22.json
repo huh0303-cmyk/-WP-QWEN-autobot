@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 1248280,
@@ -202,16 +202,16 @@
   },
   "bounded_followup": {
     "automation_id": "359ab7ce-2a10-4b0f-97ea-0b74879b4a55",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "checks_kst": [
       "2026-12-22T17:00:00+09:00",
       "2026-12-22T18:00:00+09:00"
     ],
-    "remaining_targets": [
-      "2026-12-22:instagram:english_sos1:1"
-    ],
+    "remaining_targets": [],
     "verification": "SupportedcreateACTIVE and exactlocalTOML id/kind/status/rule/targetthread readback confirmed; priorDec22temp absent beforecreate and sole todaytask inventory verified; delete on terminal/final/date cutoff",
-    "first_check": "KO12/CN11 exactpublic via51006755424; EN12 future17:44/noattempt; keep final18:00checkACTIVE"
+    "first_check": "KO12/CN11 exactpublic via51006755424; EN12 future17:44/noattempt; keep final18:00checkACTIVE",
+    "deleted_at_kst": "2026-12-22T18:08:47.206231+09:00",
+    "final_check": "Final18:00KST check completed; exactthree targets nowPUBLISHED. SupportedAPI deleteStatus=deleted; localtemporaryTOML absent; daily sns-12 remainsACTIVE unchanged."
   },
   "scope_evidence": "Current system-user credential metadata remainsDec12; three exactsame IDs/handles matched today, actualsamecredential publicwritesDec21 retained; preview is not new publication/renewal",
   "account_mapping_reference": "PR511 and docs/SNS_CURRENT_ACCOUNT_LIST_2026-12-21.md; dated publication statuses in that document refer toDec21, not today",
@@ -235,11 +235,19 @@
       "id": "17910123789352182",
       "public_url": "https://www.instagram.com/p/DhPlfhSiVGx/",
       "published_at_kst": "2026-12-22T17:07:09.140893+09:00"
+    },
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "account_id": "17841441355349874",
+      "lesson_number": 12,
+      "id": "18668987062021544",
+      "public_url": "https://www.instagram.com/p/DhPsVkiFjnU/",
+      "published_at_kst": "2026-12-22T18:06:51.914318+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-22:instagram:english_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 51006755424,
@@ -250,6 +258,18 @@
       "skipped_blocked_due_destinations": 8,
       "unexpected_failures": 0,
       "meaning": "Two exactcurrentday public targets; English12future, ninewhole-scopeholds unchanged"
+    },
+    {
+      "run_id": 51017943962,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 8,
+      "unexpected_failures": 0,
+      "meaning": "English12 exactcurrentday public; earlierKO12/ZH11 not repeated. Today3/12, ninewhole-scopeholds unchanged."
     }
-  ]
+  ],
+  "final_followup_verified_at_kst": "2026-12-22T18:08:47.206231+09:00",
+  "final_followup_preflight": "18:05KST target17:44 due; Englishslot absent in actualMeta registry; native rows separateTikTok only; Meta queued/running lists both empty. main due dispatchedonce51017943962; observed ATTEMPT_RESERVED and waited withoutretry. ActualAPI permalink readback finalreceipt and artifact match."
 }

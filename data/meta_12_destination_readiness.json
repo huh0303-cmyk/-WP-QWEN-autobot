@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-22T17:08:56.829484+09:00",
+  "updated_at_kst": "2026-12-22T18:08:47.206231+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,13 +8,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "50922694233",
-      "current_readiness": "PREVIEW_READY; actualDec21writeproof retained, no currentdaypublic yet",
-      "last_verified_public_id": "18121903886045829",
-      "last_verified_public_url": "https://www.instagram.com/p/DhMt3rnG11z/",
+      "last_checked_run_id": "51017943962",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18668987062021544",
+      "last_verified_public_url": "https://www.instagram.com/p/DhPsVkiFjnU/",
       "last_verified_account_id": "17841441355349874",
       "expected_handle": "english_express3",
-      "write_scope_evidence": "Actual2026-12-21 API publication/readback on same numericID and current canonical handle: https://www.instagram.com/p/DhMt3rnG11z/"
+      "write_scope_evidence": "Actual2026-12-22 APIpublication/readback on same numericID/canonicalhandle: https://www.instagram.com/p/DhPsVkiFjnU/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFUQEhFRxK/",
