@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-22T07:30:55+09:00",
+ "generated_at_kst": "2026-12-22T12:23:57+09:00",
  "stale_after_days": 3,
  "rules": {
   "S": "지금 돈이 들어오는 곳",
@@ -245,12 +245,36 @@
    "stale": true
   },
   {
+   "key": "blogspot|lab.k-health365.com",
+   "platform": "Blogspot",
+   "name": "lab.k-health365.com",
+   "url": "https://lab.k-health365.com",
+   "pageviews_total": 14517,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "승인 도메인(k-health365) 하위 블로그",
+   "progress": 0.75,
+   "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
+   "next_action": "블로그 레이아웃에 애드센스 광고가 실제로 뜨는지 확인"
+  },
+  {
    "key": "blogspot|beauty.k-health365.com",
    "platform": "Blogspot",
    "name": "beauty.k-health365.com",
    "url": "https://beauty.k-health365.com",
-   "pageviews_total": 2888,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 2901,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "승인 도메인(k-health365) 하위 블로그",
+   "progress": 0.75,
+   "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
+   "next_action": "블로그 레이아웃에 애드센스 광고가 실제로 뜨는지 확인"
+  },
+  {
+   "key": "blogspot|glow.k-health365.com",
+   "platform": "Blogspot",
+   "name": "glow.k-health365.com",
+   "url": "https://glow.k-health365.com",
+   "pageviews_total": 2781,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "승인 도메인(k-health365) 하위 블로그",
    "progress": 0.75,
    "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
@@ -261,20 +285,20 @@
    "platform": "Blogspot",
    "name": "medical.k-health365.com",
    "url": "https://medical.k-health365.com",
-   "pageviews_total": 1962,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 1965,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "승인 도메인(k-health365) 하위 블로그",
    "progress": 0.75,
    "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
    "next_action": "블로그 레이아웃에 애드센스 광고가 실제로 뜨는지 확인"
   },
   {
-   "key": "blogspot|lab.k-health365.com",
+   "key": "blogspot|job.k-health365.com",
    "platform": "Blogspot",
-   "name": "lab.k-health365.com",
-   "url": "https://lab.k-health365.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "name": "job.k-health365.com",
+   "url": "https://job.k-health365.com",
+   "pageviews_total": 1697,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "승인 도메인(k-health365) 하위 블로그",
    "progress": 0.75,
    "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
@@ -286,31 +310,7 @@
    "name": "skin.k-health365.com",
    "url": "https://skin.k-health365.com",
    "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "승인 도메인(k-health365) 하위 블로그",
-   "progress": 0.75,
-   "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
-   "next_action": "블로그 레이아웃에 애드센스 광고가 실제로 뜨는지 확인"
-  },
-  {
-   "key": "blogspot|glow.k-health365.com",
-   "platform": "Blogspot",
-   "name": "glow.k-health365.com",
-   "url": "https://glow.k-health365.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "승인 도메인(k-health365) 하위 블로그",
-   "progress": 0.75,
-   "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
-   "next_action": "블로그 레이아웃에 애드센스 광고가 실제로 뜨는지 확인"
-  },
-  {
-   "key": "blogspot|job.k-health365.com",
-   "platform": "Blogspot",
-   "name": "job.k-health365.com",
-   "url": "https://job.k-health365.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "승인 도메인(k-health365) 하위 블로그",
    "progress": 0.75,
    "gap": "광고 단위가 켜져 있는지만 확인하면 됨",
@@ -494,10 +494,10 @@
    "name": "SEOUL JOURNAL",
    "url": "https://www.youtube.com/channel/UChRUdHZlXSjftAqBtdDNEWA",
    "subscribers": 260,
-   "views": 99806,
+   "views": 99804,
    "progress": 0.26,
    "gap": "구독자 740명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "파트너 기준 근접",
    "next_action": "주 2회 이상 꾸준히 발행해 구독자 늘리기"
   }
@@ -560,7 +560,7 @@
    "views": 2125,
    "progress": 0.012,
    "gap": "구독자 988명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 12명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -573,7 +573,7 @@
    "views": 532,
    "progress": 0.013,
    "gap": "구독자 987명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 13명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -586,7 +586,7 @@
    "views": 152,
    "progress": 0.004,
    "gap": "구독자 996명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 4명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -599,7 +599,7 @@
    "views": 102,
    "progress": 0.003,
    "gap": "구독자 997명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 3명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -609,10 +609,10 @@
    "name": "CAFE_KPOP",
    "url": "https://www.youtube.com/channel/UCKZsfAWyCmY0jckf4IWZrqw",
    "subscribers": 7,
-   "views": 1120,
+   "views": 1122,
    "progress": 0.007,
    "gap": "구독자 993명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 7명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -623,7 +623,7 @@
    "url": "https://www.youtube.com/channel/UCtNLZO07Oh3UnXPI2CjOgNg",
    "status": "통계 못 읽음",
    "next_action": "채널 연결 확인",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "youtube|history_tv2",
@@ -634,7 +634,7 @@
    "views": 56,
    "progress": 0.002,
    "gap": "구독자 998명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 2명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -647,7 +647,7 @@
    "views": 160,
    "progress": 0.002,
    "gap": "구독자 998명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 2명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -657,10 +657,10 @@
    "name": "CINEMA_TV3",
    "url": "https://www.youtube.com/channel/UCLvy6kSpC8-7o3hnSrfQ47g",
    "subscribers": 1,
-   "views": 40,
+   "views": 41,
    "progress": 0.001,
    "gap": "구독자 999명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 1명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -673,7 +673,7 @@
    "views": 151,
    "progress": 0.002,
    "gap": "구독자 998명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 2명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -683,10 +683,10 @@
    "name": "English_SOS1",
    "url": "https://www.youtube.com/channel/UCrjkKWMHzAAvpLIFgHnwcWg",
    "subscribers": 84,
-   "views": 60825,
+   "views": 61041,
    "progress": 0.084,
    "gap": "구독자 916명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 84명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -695,12 +695,12 @@
    "platform": "YouTube",
    "name": "Japanese_SOS",
    "url": "https://www.youtube.com/channel/UCOWoNH_d6p45ywQ6W0Z1Jng",
-   "subscribers": 56,
-   "views": 41494,
-   "progress": 0.056,
-   "gap": "구독자 944명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
-   "status": "구독자 56명",
+   "subscribers": 59,
+   "views": 41645,
+   "progress": 0.059,
+   "gap": "구독자 941명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
+   "read_at": "2026-12-22T12:23:54+09:00",
+   "status": "구독자 59명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
   {
@@ -712,7 +712,7 @@
    "views": 3183,
    "progress": 0.021,
    "gap": "구독자 979명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 21명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -725,7 +725,7 @@
    "views": 1342,
    "progress": 0.003,
    "gap": "구독자 997명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 3명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -735,10 +735,10 @@
    "name": "Spanish_SOS",
    "url": "https://www.youtube.com/channel/UC9mvVEdL9Tllkit5v2Qv8UQ",
    "subscribers": 1,
-   "views": 1307,
+   "views": 1311,
    "progress": 0.001,
    "gap": "구독자 999명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 1명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -748,10 +748,10 @@
    "name": "French_SOS",
    "url": "https://www.youtube.com/channel/UCmt8f9yUT6iTxBys8eH4-Cg",
    "subscribers": 3,
-   "views": 837,
+   "views": 838,
    "progress": 0.003,
    "gap": "구독자 997명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 3명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -761,10 +761,10 @@
    "name": "German_SOS",
    "url": "https://www.youtube.com/channel/UCKF98zgzm7YRWlyMaoJJKIQ",
    "subscribers": 8,
-   "views": 1267,
+   "views": 1268,
    "progress": 0.008,
    "gap": "구독자 992명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 8명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -774,10 +774,10 @@
    "name": "Italian_SOS",
    "url": "https://www.youtube.com/channel/UCK8B-BM09Cz-ockaQYLL5LA",
    "subscribers": 3,
-   "views": 1230,
+   "views": 1231,
    "progress": 0.003,
    "gap": "구독자 997명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 3명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -790,7 +790,7 @@
    "views": 1422,
    "progress": 0.006,
    "gap": "구독자 994명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 6명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -803,7 +803,7 @@
    "views": 173,
    "progress": 0.004,
    "gap": "구독자 996명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 4명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -816,7 +816,7 @@
    "views": 50,
    "progress": 0.003,
    "gap": "구독자 997명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 3명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -829,7 +829,7 @@
    "views": 5006,
    "progress": 0.004,
    "gap": "구독자 996명 더 (시청 4,000시간 또는 쇼츠 1,000만 회도 필요)",
-   "read_at": "2026-12-21T10:23:25+09:00",
+   "read_at": "2026-12-22T12:23:54+09:00",
    "status": "구독자 4명",
    "next_action": "잘 되는 형식 1~2개만 남기고 집중"
   },
@@ -841,7 +841,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|korean_sos1",
@@ -851,7 +851,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "instagram|english_sos1",
@@ -861,7 +861,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|english_sos1",
@@ -871,7 +871,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "instagram|japanese_sos1",
@@ -881,7 +881,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|japanese_sos1",
@@ -891,7 +891,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "instagram|chinese.sos1",
@@ -901,7 +901,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|chinese.sos1",
@@ -911,7 +911,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "instagram|seoul_jisoo1",
@@ -921,7 +921,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|seoul_jisoo1",
@@ -931,7 +931,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "instagram|seoul_journal1",
@@ -941,7 +941,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "threads|seoul_journal1",
@@ -951,7 +951,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "facebook|https://www.facebook.com/profile.php?id=61588777439380",
@@ -961,7 +961,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "facebook|https://www.facebook.com/profile.php?id=61592457107609",
@@ -971,7 +971,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "facebook|https://www.facebook.com/profile.php?id=61593057083167",
@@ -981,7 +981,7 @@
    "followers": null,
    "status": "팔로워 못 읽음 (토큰 연결 전)",
    "next_action": "Meta 시스템 사용자 토큰으로 통계 읽기 연결",
-   "read_at": "2026-12-21T10:23:25+09:00"
+   "read_at": "2026-12-22T12:23:54+09:00"
   },
   {
    "key": "tiktok|sis_languagecenter",
@@ -994,12 +994,42 @@
    "read_at": null
   },
   {
+   "key": "blogspot|korea365guide.blogspot.com",
+   "platform": "Blogspot",
+   "name": "korea365guide.blogspot.com",
+   "url": "https://korea365guide.blogspot.com",
+   "pageviews_total": 1409,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|kworld365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "kworld365.blogspot.com",
+   "url": "https://kworld365.blogspot.com",
+   "pageviews_total": 722,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreataxnlaw.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreataxnlaw.blogspot.com",
+   "url": "https://koreataxnlaw.blogspot.com",
+   "pageviews_total": 606,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
    "key": "blogspot|k-trip365.blogspot.com",
    "platform": "Blogspot",
    "name": "k-trip365.blogspot.com",
    "url": "https://k-trip365.blogspot.com",
-   "pageviews_total": 528,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 535,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
@@ -1008,8 +1038,8 @@
    "platform": "Blogspot",
    "name": "k-visa365.blogspot.com",
    "url": "https://k-visa365.blogspot.com",
-   "pageviews_total": 514,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 519,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
@@ -1018,108 +1048,18 @@
    "platform": "Blogspot",
    "name": "ktech365.blogspot.com",
    "url": "https://ktech365.blogspot.com",
-   "pageviews_total": 480,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 508,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
   {
-   "key": "blogspot|koreainsurance365.blogspot.com",
+   "key": "blogspot|seoulintlschoolguide.blogspot.com",
    "platform": "Blogspot",
-   "name": "koreainsurance365.blogspot.com",
-   "url": "https://koreainsurance365.blogspot.com",
-   "pageviews_total": 386,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|jobinkorea365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "jobinkorea365.blogspot.com",
-   "url": "https://jobinkorea365.blogspot.com",
-   "pageviews_total": 364,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreainvest365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreainvest365.blogspot.com",
-   "url": "https://koreainvest365.blogspot.com",
-   "pageviews_total": 359,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|jobkorea365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "jobkorea365.blogspot.com",
-   "url": "https://jobkorea365.blogspot.com",
-   "pageviews_total": 285,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreacrypto365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreacrypto365.blogspot.com",
-   "url": "https://koreacrypto365.blogspot.com",
-   "pageviews_total": 276,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|kstudy365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "kstudy365.blogspot.com",
-   "url": "https://kstudy365.blogspot.com",
-   "pageviews_total": 266,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreawedding365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreawedding365.blogspot.com",
-   "url": "https://koreawedding365.blogspot.com",
-   "pageviews_total": 247,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|kworld365seoul.blogspot.com",
-   "platform": "Blogspot",
-   "name": "kworld365seoul.blogspot.com",
-   "url": "https://kworld365seoul.blogspot.com",
-   "pageviews_total": 240,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreanews365daily.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreanews365daily.blogspot.com",
-   "url": "https://koreanews365daily.blogspot.com",
-   "pageviews_total": 228,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|kieca-korea.blogspot.com",
-   "platform": "Blogspot",
-   "name": "kieca-korea.blogspot.com",
-   "url": "https://kieca-korea.blogspot.com",
-   "pageviews_total": 221,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "name": "seoulintlschoolguide.blogspot.com",
+   "url": "https://seoulintlschoolguide.blogspot.com",
+   "pageviews_total": 500,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
@@ -1128,8 +1068,188 @@
    "platform": "Blogspot",
    "name": "kfinance365.blogspot.com",
    "url": "https://kfinance365.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "pageviews_total": 439,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|sis-korea.blogspot.com",
+   "platform": "Blogspot",
+   "name": "sis-korea.blogspot.com",
+   "url": "https://sis-korea.blogspot.com",
+   "pageviews_total": 428,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreainsurance365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreainsurance365.blogspot.com",
+   "url": "https://koreainsurance365.blogspot.com",
+   "pageviews_total": 389,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|krealestate365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "krealestate365.blogspot.com",
+   "url": "https://krealestate365.blogspot.com",
+   "pageviews_total": 375,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|jobinkorea365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "jobinkorea365.blogspot.com",
+   "url": "https://jobinkorea365.blogspot.com",
+   "pageviews_total": 371,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreainvest365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreainvest365.blogspot.com",
+   "url": "https://koreainvest365.blogspot.com",
+   "pageviews_total": 366,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|ki-korea.blogspot.com",
+   "platform": "Blogspot",
+   "name": "ki-korea.blogspot.com",
+   "url": "https://ki-korea.blogspot.com",
+   "pageviews_total": 308,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|jobkoreaglobal.blogspot.com",
+   "platform": "Blogspot",
+   "name": "jobkoreaglobal.blogspot.com",
+   "url": "https://jobkoreaglobal.blogspot.com",
+   "pageviews_total": 294,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|jobkorea365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "jobkorea365.blogspot.com",
+   "url": "https://jobkorea365.blogspot.com",
+   "pageviews_total": 288,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreacrypto365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreacrypto365.blogspot.com",
+   "url": "https://koreacrypto365.blogspot.com",
+   "pageviews_total": 280,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|kstudy365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "kstudy365.blogspot.com",
+   "url": "https://kstudy365.blogspot.com",
+   "pageviews_total": 276,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|korea-life-support365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "korea-life-support365.blogspot.com",
+   "url": "https://korea-life-support365.blogspot.com",
+   "pageviews_total": 260,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreawedding365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreawedding365.blogspot.com",
+   "url": "https://koreawedding365.blogspot.com",
+   "pageviews_total": 249,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|kworld365seoul.blogspot.com",
+   "platform": "Blogspot",
+   "name": "kworld365seoul.blogspot.com",
+   "url": "https://kworld365seoul.blogspot.com",
+   "pageviews_total": 246,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|studyinkorea365.blogspot.com",
+   "platform": "Blogspot",
+   "name": "studyinkorea365.blogspot.com",
+   "url": "https://studyinkorea365.blogspot.com",
+   "pageviews_total": 243,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|ksa-korea.blogspot.com",
+   "platform": "Blogspot",
+   "name": "ksa-korea.blogspot.com",
+   "url": "https://ksa-korea.blogspot.com",
+   "pageviews_total": 242,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreamedicaltour1.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreamedicaltour1.blogspot.com",
+   "url": "https://koreamedicaltour1.blogspot.com",
+   "pageviews_total": 242,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|koreanews365daily.blogspot.com",
+   "platform": "Blogspot",
+   "name": "koreanews365daily.blogspot.com",
+   "url": "https://koreanews365daily.blogspot.com",
+   "pageviews_total": 229,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
+   "status": "애드센스 미승인",
+   "next_action": "애드센스용 글 틀로 꾸준히 발행"
+  },
+  {
+   "key": "blogspot|kieca-korea.blogspot.com",
+   "platform": "Blogspot",
+   "name": "kieca-korea.blogspot.com",
+   "url": "https://kieca-korea.blogspot.com",
+   "pageviews_total": 222,
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
@@ -1139,127 +1259,7 @@
    "name": "theseouljournal.blogspot.com",
    "url": "https://theseouljournal.blogspot.com",
    "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|ki-korea.blogspot.com",
-   "platform": "Blogspot",
-   "name": "ki-korea.blogspot.com",
-   "url": "https://ki-korea.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|ksa-korea.blogspot.com",
-   "platform": "Blogspot",
-   "name": "ksa-korea.blogspot.com",
-   "url": "https://ksa-korea.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreataxnlaw.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreataxnlaw.blogspot.com",
-   "url": "https://koreataxnlaw.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|jobkoreaglobal.blogspot.com",
-   "platform": "Blogspot",
-   "name": "jobkoreaglobal.blogspot.com",
-   "url": "https://jobkoreaglobal.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|studyinkorea365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "studyinkorea365.blogspot.com",
-   "url": "https://studyinkorea365.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|korea365guide.blogspot.com",
-   "platform": "Blogspot",
-   "name": "korea365guide.blogspot.com",
-   "url": "https://korea365guide.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|sis-korea.blogspot.com",
-   "platform": "Blogspot",
-   "name": "sis-korea.blogspot.com",
-   "url": "https://sis-korea.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|krealestate365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "krealestate365.blogspot.com",
-   "url": "https://krealestate365.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|korea-life-support365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "korea-life-support365.blogspot.com",
-   "url": "https://korea-life-support365.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|koreamedicaltour1.blogspot.com",
-   "platform": "Blogspot",
-   "name": "koreamedicaltour1.blogspot.com",
-   "url": "https://koreamedicaltour1.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|kworld365.blogspot.com",
-   "platform": "Blogspot",
-   "name": "kworld365.blogspot.com",
-   "url": "https://kworld365.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
-   "status": "애드센스 미승인",
-   "next_action": "애드센스용 글 틀로 꾸준히 발행"
-  },
-  {
-   "key": "blogspot|seoulintlschoolguide.blogspot.com",
-   "platform": "Blogspot",
-   "name": "seoulintlschoolguide.blogspot.com",
-   "url": "https://seoulintlschoolguide.blogspot.com",
-   "pageviews_total": null,
-   "read_at": "2026-12-21T10:16:46.542190+09:00",
+   "read_at": "2026-12-22T07:24:14.855715+09:00",
    "status": "애드센스 미승인",
    "next_action": "애드센스용 글 틀로 꾸준히 발행"
   },
