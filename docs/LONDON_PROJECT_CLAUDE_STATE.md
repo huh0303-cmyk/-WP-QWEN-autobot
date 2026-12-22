@@ -1114,3 +1114,9 @@ Chairman 지시: 무료 Gemini 2–3개 + Groq 등 폴백, 글쓰기·이미지 
 - 클라우드 작업공간에서 KTV 영상 서버(hdvod.ktv.go.kr:8080)에 접속 불가. 영상 파일을 받지 못해 MP4를 만들지 못함.
 - KTV content_id=765971(제54회 국무회의 대통령 모두발언) 페이지에서 공공누리 표시를 찾지 못함. 2025-07 대통령실의 KTV 개방 발표와 `config/seoul_journal_reusable_video_sources.json`의 항목별 KOGL 1유형 규칙이 충돌하므로 확인 필요.
 - Chairman PC의 ~/SeoulJournalStudio, ~/seoul_journal_maker 읽기 권한 요청은 auto mode에서 거부됨. 본인 승인 또는 원본 파일 첨부 대기.
+
+## 2026-12-22 서울저널 샘플 MP4 (완성, 업로드 안 함)
+- PC ~/SeoulJournalStudio/jobs/SAMPLE-A(읽기 전용)의 기존 렌더로 46초 샘플 제작: 도입 8.55초 삭제, 1.2배속, 음량 정리, 끝 화면 새로 제작. 채팅으로 전달.
+- 원본: NATV 2026-12-10 행안위 인사청문회. 재게시 허가 미확인, 자막 청취 검수 안 함. 게시 전 확인 필요.
+- assets/logo_square.png 가 손상되어 열리지 않음.
+- 쇼츠1218(~/london-shorts1218)은 PROGRESS.md·USAGE.md 확인: 대기열 한 번에 실행하는 버튼 없음. Wings AI Studio 공개 저장소는 All Rights Reserved(코드 복사 금지).
