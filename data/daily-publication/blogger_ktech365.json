@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-23-blogger_ktech365-4ed2f0b9", "claimed_at": "2026-12-23T07:46:09.368227+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_ktech365-4ed2f0b9", "claimed_at": "2026-12-23T07:46:09.368227+09:00", "run_id": 51189973227, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
