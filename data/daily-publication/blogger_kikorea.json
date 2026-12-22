@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_kikorea-f6f58fee", "claimed_at": "2026-12-23T07:17:49.439268+09:00", "run_id": 51184477389, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://ki-korea.blogspot.com/2026/12/employment-subsidy-calculations-and-job.html", "published_at": "2026-12-22T14:18:51.274-08:00"}
