@@ -1335,7 +1335,7 @@
     "published_at_kst": "2026-12-22T17:07:09.140893+09:00"
   },
   "2026-12-22:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -1359,6 +1359,9 @@
     },
     "lesson_number": 12,
     "caption": "📚 오늘의 영어 초급 · 12강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① Eleven, twelve, thirteen, fourteen, fifteen. · i-lev-uhn, twelv, ther-teen, for-teen, fif-teen\n일레븐, 트웰브, 써틴, 포틴, 피프틴 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② Sixteen, seventeen, eighteen, nineteen, twenty. · siks-teen, sev-uhn-teen, ay-teen, nain-teen, twen-tee\n식스틴, 세븐틴, 에이틴, 나인틴, 트웬티 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ Please read page twenty. · pleez reed payj twen-tee\n플리즈 리드 페이지 트웬티 | 20쪽을 읽어 주세요\nPlease read page twenty."
+    "card_text": "① Eleven, twelve, thirteen, fourteen, fifteen. · i-lev-uhn, twelv, ther-teen, for-teen, fif-teen\n일레븐, 트웰브, 써틴, 포틴, 피프틴 | 11부터 15까지 세는 말\nThe numbers 11 to 15.\n\n② Sixteen, seventeen, eighteen, nineteen, twenty. · siks-teen, sev-uhn-teen, ay-teen, nain-teen, twen-tee\n식스틴, 세븐틴, 에이틴, 나인틴, 트웬티 | 16부터 20까지 세는 말\nThe numbers 16 to 20.\n\n③ Please read page twenty. · pleez reed payj twen-tee\n플리즈 리드 페이지 트웬티 | 20쪽을 읽어 주세요\nPlease read page twenty.",
+    "id": "18668987062021544",
+    "public_url": "https://www.instagram.com/p/DhPsVkiFjnU/",
+    "published_at_kst": "2026-12-22T18:06:51.914318+09:00"
   }
 }
