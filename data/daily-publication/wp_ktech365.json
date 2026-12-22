@@ -1,1 +1,1 @@
-{"day": "2026-12-22", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-22-wp_ktech365-6f9e5ad4", "claimed_at": "2026-12-22T12:36:39.669031+09:00", "run_id": 50964636406, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-22", "status": "PUBLISHED", "public_url": "https://ktech365.com/korean-ai-talent-development-budget-shifts-to-silicon/", "published_at": "2026-12-22T03:40:12Z"}
