@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-22T07:30:49.772458+09:00",
+  "checked_at_kst": "2026-12-22T12:27:16.465104+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -97,13 +97,13 @@
       "handle": "english_sos1",
       "subscribers": 84,
       "views": 61041,
-      "videos": 128,
+      "videos": 129,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 58,
+      "subscribers": 59,
       "views": 41645,
       "videos": 170,
       "connected": true
