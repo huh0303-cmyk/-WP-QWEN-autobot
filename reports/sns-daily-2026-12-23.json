@@ -174,15 +174,42 @@
     "artifacts/sns-2026-12-23/chinese_sos1.png",
     "artifacts/sns-2026-12-23/korean_sos1.png"
   ],
-  "validation": "Four actualcards visuallyinspected: original/Latin/Hangulpronunciation+meaning/English/lesson/currentcanonicalhandle readable; fullCJK/pinyin present, no boxes/overlap. Strictthreephraseformat/render/glyph/width and sharedIGThreads checks passed; newage/numbers topics matchcourse. No codechange/redundanttests.",
-  "preview_run": null,
+  "validation": "Four actualcards visuallyinspected: original/Latin/Hangulpronunciation+meaning/English/lesson/currentcanonicalhandle readable; fullCJK/pinyin present, no boxes/overlap. Strictthreephraseformat/render/glyph/width and sharedIGThreads checks passed; newage/numbers topics matchcourse. No codechange/redundanttests. ThreeactualLinux/GHApreviewJPEGs also visuallyinspected and match unchangeddailycache; clearCJK/pinyin/nooverlap.",
+  "preview_run": 51194264620,
   "bounded_followup": {
-    "status": "NOT_CREATED_YET",
+    "status": "ACTIVE",
     "remaining_targets": [
       "2026-12-23:instagram:chinese_sos1:1",
       "2026-12-23:instagram:english_sos1:1",
       "2026-12-23:instagram:korean_sos1:1"
-    ]
+    ],
+    "automation_id": "3cfac195-c075-4d2b-b6a7-732d3ca06755",
+    "checks_kst": [
+      "2026-12-23T14:30:00+09:00",
+      "2026-12-23T16:30:00+09:00"
+    ],
+    "verification": "SupportedcreateACTIVE then exactlocalTOML id/kind/status/rule/targetthread readback; soleDec23temporarytask. Initialmissingdestination argument rejected beforecreation; corrected destination=thread. Daily sns-12 ACTIVE unchanged. Delete aftertargets terminal/final16:30/cutoff/datechange."
   },
-  "scope_evidence": "Systemuser metadataDec12 unchanged before actualDec22same-ID writes; threecurrentroute publicwriteproofs retained, dailyexactidentityreverify pending. No new tokenrenewal."
+  "scope_evidence": "System-user credential metadata updated2026-12-12T11:05:05Z unchanged before actualsame-ID KO12/ZH11/EN12 publicwritesDec22. Currentreadonlypreview exactthreeID+canonicalhandle match; existingwriteproof retained. No credentialrenewal/currentdaypublic claimed.",
+  "preview_ref": "codex/sns-daily-20261223",
+  "preview_reverify_identity": true,
+  "preview_total_destinations": 12,
+  "preview_prepared_destinations": 3,
+  "prepared_destinations": [
+    "2026-12-23:instagram:chinese_sos1:1",
+    "2026-12-23:instagram:english_sos1:1",
+    "2026-12-23:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "preview_conclusion": "failure expected fromeligible12/prepared3/nineexistingholds; no publication/reservation. No extra retry. Preview branchref uses sameapprovedworker; due remainsmain."
 }
