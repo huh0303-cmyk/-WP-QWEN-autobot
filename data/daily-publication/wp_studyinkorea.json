@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-23-wp_studyinkorea-7935a65a", "claimed_at": "2026-12-23T09:42:47.457979+09:00", "run_id": 51211001574, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/study-reveals-korean-student-budget-realities/", "published_at": "2026-12-23T00:45:51Z"}
