@@ -173,7 +173,17 @@ def _topic_text(value):
     return " ".join(re.findall(r"[a-z0-9가-힣]+", unicodedata.normalize("NFKC", str(value or "")).casefold()))
 
 
-def select_article_products(title, article_text, site_id="", limit=2):
+def _topic_contains(topic, term):
+    """Korean case particles may attach to an exact ingredient; don't match substrings."""
+    if not term or (len(term) < 3 and not re.fullmatch(r"[가-힣]{2}", term)):
+        return False
+    if re.fullmatch(r"[가-힣]+", term):
+        suffix = r"(?:은|는|이|가|을|를|의|과|와|도|만|에|에서|으로|로|이나|나|부터|까지)?"
+        return re.search(r"(?<!\S)" + re.escape(term) + suffix + r"(?!\S)", topic) is not None
+    return f" {term} " in f" {topic} "
+
+
+def select_article_products(title, article_text, site_id="", limit=2, lang="ko"):
     """Match approved catalog aliases to the article title, not incidental body text.
 
     data/affiliate/catalogs/<site>.json (or config equivalent) uses products
@@ -212,13 +222,17 @@ def select_article_products(title, article_text, site_id="", limit=2):
                     continue
             except (ValueError, TypeError, KeyError, AttributeError):
                 continue
-            name = row.get("display_title_en") or row.get("title") or row.get("title_ko")
+            if str(lang).lower().startswith("ko"):
+                name = row.get("title_ko") or row.get("title") or row.get("display_title_en")
+            else:
+                name = row.get("display_title_en") or row.get("title_en") or row.get("title")
+                if not isinstance(name, str) or re.search(r"[가-힣]", name):
+                    continue
             terms = row.get("topic_aliases")
             if not isinstance(name, str) or not name.strip() or not isinstance(terms, list):
                 continue
             terms = {_topic_text(term) for term in terms if isinstance(term, str)}
-            found = [term for term in terms if (len(term) >= 3 or re.fullmatch(r"[가-힣]{2}", term))
-                     and f" {term} " in f" {topic} "]
+            found = [term for term in terms if _topic_contains(topic, term)]
             if found:
                 matches.append((max(map(len, found)), url, name.strip()))
     result, seen = [], set()
@@ -470,6 +484,24 @@ def _remove_legacy_provider_and_product_shelf(content):
 # K-Health365 (WordPress): no partner-link header/footer. The SeoulMall card is
 # added here only for supplement articles, not for disease articles.
 KHEALTH_WP_KEYS = {"khealth365", "k-health365.com", "www.k-health365.com"}
+HEALTH_KEYS = KHEALTH_WP_KEYS | {"blogger_khealth365"}
+BEAUTY_KEYS = {"oliveyoung", "kskin365", "blogger_oliveyoung", "blogger_kskin365", "oliveyoungkorea.com", "kskin365.com"}
+_BEAUTY_TITLE = re.compile(r"화장품|선크림|스킨케어|세럼|크림|토너|클렌저|샴푸|마스크팩|\b(?:skincare|sunscreen|serum|toner|cleanser|moisturizer|cosmetics|shampoo)\b", re.I)
+_STORE_FILE = ROOT / "config/affiliate/seoulshop-verified.json"
+
+def _storefront_is_verified():
+    row = _load_json(_STORE_FILE)
+    if not isinstance(row, dict):
+        return False
+    if (row.get("url") != SEOULSHOP_URL or row.get("enabled") is not True
+            or row.get("verified_account_owned") is not True
+            or row.get("capture_source") != "coupang_partners_portal"):
+        return False
+    try:
+        expiry = datetime.fromisoformat(row["verified_until"])
+        return expiry.tzinfo is not None and datetime.now(ZoneInfo("Asia/Seoul")) < expiry
+    except (ValueError, TypeError, KeyError):
+        return False
 _SUPPLEMENT_TITLE = re.compile(r"영양제|영양 ?보충|건강기능식품|비타민|미네랄|오메가|홍삼|유산균|프로바이오틱|마그네슘|루테인|콜라겐|보충제|아르기닌|마카|\bsupplements?\b|\barginine\b|\bmaca\b", re.I)
 _DISEASE_TITLE = re.compile(r"질환|질병|증상|치료|진단|수술|\b(?:disease|symptoms?|treatment|diagnosis|surgery)\b", re.I)
 
@@ -479,13 +511,13 @@ SEOULSHOP_START = "<!-- SEOULSHOP-LINE-START -->"
 SEOULSHOP_END = "<!-- SEOULSHOP-LINE-END -->"
 
 
-def render_seoulshop_line(lang="en", products=()):
+def render_seoulshop_line(lang="en", products=(), fallback=False):
     """One plain storefront link and the required Coupang Partners notice."""
     if str(lang or "").lower().startswith("ko"):
-        label = "서울숍 둘러보기"
+        label = "서울몰 관련 상품 둘러보기 (스토어)"
         notice = "※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     else:
-        label = "Browse the SeoulShop storefront"
+        label = "Browse the SeoulShop storefront (general catalog)"
         notice = "※ This post contains a Coupang Partners link. We may earn a commission at no extra cost to you."
     links = "".join(
         '<li><a href="' + html.escape(p["url"], quote=True)
@@ -493,8 +525,11 @@ def render_seoulshop_line(lang="en", products=()):
         + html.escape(p["title"]) + '</a></li>' for p in products
     )
     matched = '<ul class="seoulshop-matched-products">' + links + '</ul>' if links else ""
-    return (f'{SEOULSHOP_START}<p class="seoulshop-line"><a href="{SEOULSHOP_URL}" '
-            f'target="_blank" rel="sponsored nofollow noopener">{label}</a></p>{matched}'
+    if not products and not fallback:
+        return ""
+    store = (f'<p class="seoulshop-line"><a href="{SEOULSHOP_URL}" '
+             f'target="_blank" rel="sponsored nofollow noopener">{label}</a></p>') if fallback else ""
+    return (f'{SEOULSHOP_START}{store}{matched}'
             f'<p class="coupang-disclosure" style="font-size:.85em;color:#666">{notice}</p>{SEOULSHOP_END}')
 
 
@@ -521,8 +556,18 @@ def apply_footer(content, title, site_id="", lang="en"):
     from .adsense_preapproval import strip_affiliate
     clean = re.sub(re.escape(SEOULSHOP_START) + r".*?" + re.escape(SEOULSHOP_END), "", clean, flags=re.S)
     clean = strip_affiliate(clean)[0].rstrip()
-    if _resolve_site_key(site_id) in KHEALTH_WP_KEYS:
-        text = str(title or "")
+    key = _resolve_site_key(site_id)
+    text = str(title or "")
+    if key in HEALTH_KEYS:
         if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
             return clean
-    return clean + ("\n" if clean else "") + render_seoulshop_line(lang, select_article_products(title, clean, site_id))
+    elif key in BEAUTY_KEYS:
+        if not _BEAUTY_TITLE.search(text) or _DISEASE_TITLE.search(text):
+            return clean
+    else:
+        # No unverified/unrelated sales links on education, news, politics or
+        # general informational destinations. Extend only with verified catalog.
+        return clean
+    matches = select_article_products(title, clean, site_id, lang=lang)
+    footer = render_seoulshop_line(lang, matches, fallback=not matches and _storefront_is_verified())
+    return clean + ("\n" if clean and footer else "") + footer
