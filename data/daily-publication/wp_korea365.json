@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-23-wp_korea365-5ca4124f", "claimed_at": "2026-12-23T15:09:46.567662+09:00", "run_id": 51263028878, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://korea365.org/banking-account-opening-foreigners-2026-public-services-steps-in-korea/", "published_at": "2026-12-23T06:13:17Z"}
