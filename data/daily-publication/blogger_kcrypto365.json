@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_kcrypto365-ddd2db4f", "claimed_at": "2026-12-23T16:17:45.775639+09:00", "run_id": 51274443041, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://koreacrypto365.blogspot.com/2026/12/korean-virtual-asset-service-provider.html", "published_at": "2026-12-23T16:19:03.035+09:00"}
