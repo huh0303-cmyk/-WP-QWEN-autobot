@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_jobglobal-d0e9ffee", "claimed_at": "2026-12-23T10:48:46.015012+09:00", "run_id": 51221974620, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.blogspot.com/2026/12/public-labor-exchanges-and-commercial.html", "published_at": "2026-12-22T17:49:50.574-08:00"}
