@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_kinsurance365-7f461155", "claimed_at": "2026-12-23T11:12:39.842090+09:00", "run_id": 51225802293, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://koreainsurance365.blogspot.com/2026/12/foreign-resident-protection-portfolio.html", "published_at": "2026-12-23T11:13:52.531+09:00"}
