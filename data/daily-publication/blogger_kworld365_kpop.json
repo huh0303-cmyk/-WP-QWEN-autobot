@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_kworld365_kpop-8b03ce23", "claimed_at": "2026-12-23T21:19:44.012944+09:00", "run_id": 51330640248, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-album-version-differences-beyond.html", "published_at": "2026-12-23T04:21:05.616-08:00"}
