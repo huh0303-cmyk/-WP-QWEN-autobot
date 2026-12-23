@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_koreamedicaltour1-d82a1935", "claimed_at": "2026-12-23T13:43:45.267685+09:00", "run_id": 51249583937, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://koreamedicaltour1.blogspot.com/2026/12/outpatient-versus-inpatient-surgery.html", "published_at": "2026-12-22T20:45:24.826-08:00"}
