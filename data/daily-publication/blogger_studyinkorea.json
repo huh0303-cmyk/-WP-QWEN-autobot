@@ -1,1 +1,1 @@
-{"day": "2026-12-23", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-23-blogger_studyinkorea-06249c6a", "claimed_at": "2026-12-23T10:12:45.133406+09:00", "run_id": 51216074966, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-23", "status": "PUBLISHED", "public_url": "https://studyinkorea365.blogspot.com/2026/12/kitchen-gear-and-shared-pantry.html", "published_at": "2026-12-22T17:13:42.435-08:00"}
