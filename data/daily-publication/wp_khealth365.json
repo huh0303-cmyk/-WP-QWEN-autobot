@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-24-wp_khealth365-f1aa0013", "claimed_at": "2026-12-24T07:04:51.801538+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-wp_khealth365-f1aa0013", "claimed_at": "2026-12-24T07:04:51.801538+09:00", "run_id": 51449049014, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
