@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_ktech365-ffcb94a8", "claimed_at": "2026-12-24T08:20:45.535638+09:00", "run_id": 51462402242, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://ktech365.blogspot.com/2026/12/koreas-online-video-service-domestic.html", "published_at": "2026-12-23T15:21:42.811-08:00"}
