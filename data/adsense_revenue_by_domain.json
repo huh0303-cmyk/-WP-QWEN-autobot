@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-22T12:13:08.998746+09:00",
+  "checked_at_kst": "2026-12-23T11:03:58.009424+09:00",
   "date_range": "YEAR_TO_DATE",
   "currency": "USD",
   "domains": {
@@ -28,7 +28,7 @@
     },
     {
       "domain": "k-trip365.com",
-      "state": "GETTING_READY",
+      "state": "NEEDS_ATTENTION",
       "auto_ads_enabled": null
     },
     {
