@@ -1,0 +1,110 @@
+name: Shopping Shorts - build (free-only, no upload)
+
+# Builds upload-ready 9:16 shopping shorts bundles as workflow artifacts.
+# Script: Gemini free -> Groq -> OpenRouter(:free) -> Cerebras -> fact-only template.
+# Voice: Edge TTS (free). Nothing is uploaded or published by this workflow.
+on:
+  push:
+    paths:
+      - 'shopping_shorts/**'
+      - '.github/workflows/shopping-shorts.yml'
+  workflow_dispatch:
+    inputs:
+      product_file:
+        description: Product JSON path in this repo
+        required: true
+        default: shopping_shorts/examples/sample_product.json
+        type: string
+      use_llm:
+        description: Use the free LLM chain for the script (false = fact-only template)
+        required: true
+        default: true
+        type: boolean
+      voice:
+        description: Edge TTS voice
+        required: true
+        default: ko-KR-SunHiNeural
+        type: choice
+        options: [ko-KR-SunHiNeural, ko-KR-InJoonNeural]
+      force:
+        description: Ignore the 7-day same-product guard
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopping-shorts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free runtime
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          python -m pip install --disable-pip-version-check -r shopping_shorts/requirements.txt pytest
+      - name: Environment self-check
+        run: python -m shopping_shorts check
+      - name: Unit + end-to-end tests
+        run: python -m pytest shopping_shorts/tests -q -p no:cacheprovider
+      - name: Build shorts bundle
+        env:
+          PRODUCT_FILE: ${{ inputs.product_file || 'shopping_shorts/examples/sample_product.json' }}
+          USE_LLM: ${{ github.event_name == 'push' || inputs.use_llm }}
+          VOICE: ${{ inputs.voice || 'ko-KR-SunHiNeural' }}
+          FORCE: ${{ github.event_name == 'push' || inputs.force }}
+        run: |
+          ARGS=(make --product "$PRODUCT_FILE" --out output/shopping_shorts --voice "$VOICE")
+          [ "$USE_LLM" = "true" ] || ARGS+=(--no-llm)
+          [ "$FORCE" = "true" ] && ARGS+=(--force)
+          python -u -m shopping_shorts "${ARGS[@]}"
+      - name: Summarize
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, os
+          rows = []
+          for m in sorted(pathlib.Path("output/shopping_shorts").glob("*/manifest.json")):
+              d = json.loads(m.read_text(encoding="utf-8"))
+              s = d.get("steps", {})
+              rows.append(f"| {d.get('product_id')} | {d.get('status')} | {s.get('script', {}).get('engine', '-')} | "
+                          f"{','.join(s.get('tts', {}).get('engines', []))} | {s.get('quality', {}).get('duration', '-')} | "
+                          f"{(d.get('error') or '; '.join(d.get('review_reasons', [])) or '')[:120]} |")
+          text = "| product | status | script engine | tts | seconds | note |\n|---|---|---|---|---|---|\n" + "\n".join(rows)
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(text + "\n")
+          PY
+      - name: Upload bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopping-shorts-${{ github.run_id }}
+          path: |
+            output/shopping_shorts/*/video.mp4
+            output/shopping_shorts/*/thumbnail.jpg
+            output/shopping_shorts/*/subtitles.srt
+            output/shopping_shorts/*/description.txt
+            output/shopping_shorts/*/script.json
+            output/shopping_shorts/*/manifest.json
+          retention-days: 14
+          if-no-files-found: warn
