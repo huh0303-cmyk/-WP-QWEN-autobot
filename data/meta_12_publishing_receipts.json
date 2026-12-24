@@ -1455,7 +1455,7 @@
     "published_at_kst": "2026-12-23T15:54:34.681373+09:00"
   },
   "2026-12-24:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -1479,6 +1479,9 @@
     },
     "lesson_number": 13,
     "caption": "📚 오늘의 중국어 초급 · 13강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 你多大了？ · nǐ duō dà le?\n니 뚜오 따 러 | 당신은 몇 살인가요?\nHow old are you?\n\n② 我今年十二岁。 · wǒ jīnnián shí'èr suì\n워 진니엔 스얼 쑤이 | 저는 올해 12살입니다.\nI am twelve years old this year.\n\n③ 我是学生，我十四岁。 · wǒ shì xuésheng, wǒ shísì suì\n워 스 쉬에셩 워 스쓰 쑤이 | 저는 학생이고, 14살입니다.\nI am a student, I am fourteen years old."
+    "card_text": "① 你多大了？ · nǐ duō dà le?\n니 뚜오 따 러 | 당신은 몇 살인가요?\nHow old are you?\n\n② 我今年十二岁。 · wǒ jīnnián shí'èr suì\n워 진니엔 스얼 쑤이 | 저는 올해 12살입니다.\nI am twelve years old this year.\n\n③ 我是学生，我十四岁。 · wǒ shì xuésheng, wǒ shísì suì\n워 스 쉬에셩 워 스쓰 쑤이 | 저는 학생이고, 14살입니다.\nI am a student, I am fourteen years old.",
+    "id": "17990191467129987",
+    "public_url": "https://www.instagram.com/p/DhUvHHlCbsQ/",
+    "published_at_kst": "2026-12-24T17:07:24.128507+09:00"
   }
 }
