@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_jobkorea365-ef50e516", "claimed_at": "2026-12-24T16:06:09.998574+09:00", "run_id": 51532657014, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://jobkorea365.blogspot.com/2026/12/foreign-candidate-guide-to-korean.html", "published_at": "2026-12-24T16:07:20.137+09:00"}
