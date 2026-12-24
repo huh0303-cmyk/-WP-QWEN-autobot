@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-wp_kfinance365-22388fba", "claimed_at": "2026-12-24T20:03:53.824412+09:00", "run_id": 51571485180, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://kfinance365.com/establishing-resident-bank-accounts-and-managing-daily-transaction-limits-for-foreign-residents-in-korea/", "published_at": "2026-12-24T11:07:27Z"}
