@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_koreataxlaw-b2039c55", "claimed_at": "2026-12-24T13:18:43.991681+09:00", "run_id": 51507943972, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/what-legal-procedures-govern.html", "published_at": "2026-12-23T20:20:05.836-08:00"}
