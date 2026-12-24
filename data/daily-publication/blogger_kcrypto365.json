@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_kcrypto365-810b71cf", "claimed_at": "2026-12-24T14:23:54.394340+09:00", "run_id": 51517330299, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://koreacrypto365.blogspot.com/2026/12/decentralized-finance-protocol-access.html", "published_at": "2026-12-24T14:25:24.198+09:00"}
