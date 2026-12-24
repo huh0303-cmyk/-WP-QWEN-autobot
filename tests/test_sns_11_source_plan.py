@@ -93,7 +93,7 @@ class PlannerTest(unittest.TestCase):
 
     def test_unknown_route_not_guessed(self):
         p=make_plan(self.manifest,sample('k_drama365'),[])
-        self.assertEqual({d['status'] for d in p['destinations']},{'BLOCKED_EXACT_IDENTITY'})
+        self.assertEqual({d['status'] for d in p['destinations']},{'BLOCKED_EXACT_IDENTITY','BLOCKED_NATIVE_API_ID_OR_AUTH'})
         self.assertTrue(all(d['handle'] is None for d in p['destinations']))
 
     def test_legacy_existing_publication_skips_exact_destination(self):
@@ -122,9 +122,40 @@ class PlannerTest(unittest.TestCase):
         plan=make_plan(self.manifest,self.packet,[])
         d={x['platform']:x['status'] for x in plan['destinations']}
         self.assertEqual(d['instagram'],'REVIEW_PACKET_ONLY_NEEDS_LIVE_AUTH_AND_ADAPTER_INPUT')
-        self.assertEqual(d['threads'],'REVIEW_PACKET_ONLY_NEEDS_LIVE_AUTH_AND_ADAPTER_INPUT')
+        self.assertEqual(d['threads'],'BLOCKED_NATIVE_API_ID_OR_AUTH')
         self.assertEqual(d['tiktok'],'BLOCKED_FIXED_ID_AND_AUTH')
         self.assertEqual(d['x'],'BLOCKED_FIXED_ID_AND_AUTH')
+
+    def test_facebook_managed_ids_are_not_grant(self):
+        rows=[x for x in self.manifest['destinations'] if x['platform']=='facebook']
+        self.assertEqual(len(rows),11)
+        self.assertTrue(all(x['id_kind']=='META_MANAGED_PAGE_ID' for x in rows))
+        self.assertEqual(next(x for x in rows if x['brand']=='seoul_topik')['legacy_account_id'],'1128119143729384')
+        plan=make_plan(self.manifest,self.packet,[])
+        self.assertEqual(next(x for x in plan['destinations'] if x['platform']=='facebook')['status'],'BLOCKED_NATIVE_API_ID_OR_AUTH')
+
+    def test_threads_handle_mismatch_is_not_routable(self):
+        data=next(x for x in self.manifest['destinations'] if x['brand']=='global_pick365' and x['platform']=='threads')
+        self.assertEqual(data['observed_handle'],'seoul_journal1')
+        self.assertIsNone(data['handle'])
+        self.assertEqual(data['account_id'],'17841455278645989')
+        self.assertEqual(next(x for x in make_plan(self.manifest,sample('global_pick365'),[])['destinations'] if x['platform']=='threads')['status'],'BLOCKED_HANDLE_NORMALIZATION')
+        data['handle']='seoul_journal1'
+        with self.assertRaises(ValueError):
+            validate_manifest(self.manifest)
+
+    def test_threads_old_and_new_numeric_ids_distinct(self):
+        data=next(x for x in self.manifest['destinations'] if x['brand']=='japanese_express' and x['platform']=='threads')
+        self.assertEqual(data['account_id'],'17841413573916402')
+        self.assertEqual(data['legacy_account_id'],'29215504688106894')
+        self.assertNotEqual(data['account_id'],data['legacy_account_id'])
+
+    def test_owner_claim_does_not_become_routable_handle(self):
+        data=next(x for x in self.manifest['destinations'] if x['brand']=='japanese_express' and x['platform']=='instagram')
+        self.assertEqual(data['claimed_handle'],'japanese_express365')
+        self.assertIsNone(data['handle'])
+        self.assertIsNone(data['account_id'])
+        self.assertEqual(next(x for x in make_plan(self.manifest,sample('japanese_express'),[])['destinations'] if x['platform']=='instagram')['status'],'BLOCKED_EXACT_IDENTITY')
 
     def test_threads_and_instagram_separate_variants(self):
         self.packet['variants']['threads']['caption']='one line'
