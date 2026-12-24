@@ -67,8 +67,13 @@ def validate_manifest(manifest):
             if not isinstance(i,str) or not i.isdigit() or (p,i) in ids:
                 raise ValueError('Account id malformed or assigned to two brands')
             ids.add((p,i))
-        if row.get('identity') == 'UNKNOWN' and (h or i):
-            raise ValueError('Unknown slot cannot contain routable identity')
+        if row.get('identity') in {'UNKNOWN','OWNER_REPORTED_NOT_VERIFIED','OWNER_REPORTED_MISSING',
+                                     'OWNER_REPORTED_AMBIGUOUS','OWNER_PROFILE_ROLE_UNCONFIRMED'} and (h or i):
+            raise ValueError('Unverified slot cannot contain routable identity')
+        if row.get('identity') == 'OWNER_HANDLE_MISMATCH_BLOCKED' and h:
+            raise ValueError('Wrong-brand handle cannot be routable')
+        if row.get('id_kind') == 'META_MANAGED_PAGE_ID' and row.get('identity') != 'OWNER_META_PROFILE_ID_ONLY':
+            raise ValueError('Page-center ID is not proof of Graph API ID/write scope')
         if row.get('legacy_adapter') and 'metricool' in row['legacy_adapter'].casefold():
             raise ValueError('Metricool adapter forbidden')
     return {b: [x for x in rows if x['brand']==b] for b in brands}
@@ -162,8 +167,12 @@ def make_plan(manifest, packet, receipts):
     for row in registry[b]:
         p = row['platform']
         existing = existing_receipt(receipts, row, packet)
-        if existing:
+        if row['identity'] in {'OWNER_HANDLE_MISMATCH_BLOCKED','OWNER_PROFILE_ROLE_UNCONFIRMED'}:
+            status = 'BLOCKED_HANDLE_NORMALIZATION'
+        elif existing:
             status = existing
+        elif row['identity'] == 'OWNER_META_PROFILE_ID_ONLY':
+            status = 'BLOCKED_NATIVE_API_ID_OR_AUTH'
         elif not row.get('handle') and not row.get('account_id'):
             status = 'BLOCKED_EXACT_IDENTITY'
         elif not row.get('account_id') or row['identity'] not in {'OWNER_LOCKED_API_HISTORY','HISTORICAL_PAGE_ID'}:
@@ -172,7 +181,9 @@ def make_plan(manifest, packet, receipts):
             status = 'BLOCKED_NATIVE_ADAPTER'
         else:
             status = 'REVIEW_PACKET_ONLY_NEEDS_LIVE_AUTH_AND_ADAPTER_INPUT'
-        destinations.append(dict(brand=b,platform=p,handle=row.get('handle'),account_id=row.get('account_id'),
+        destinations.append(dict(brand=b,platform=p,handle=row.get('handle'),account_id=row.get('account_id'),id_kind=row.get('id_kind'),
+                     claimed_handle=row.get('claimed_handle'),observed_handle=row.get('observed_handle'),
+                     legacy_account_id=row.get('legacy_account_id'),
                      adapter=row.get('legacy_adapter'),adapter_status=row['adapter_status'],legacy_key=row.get('legacy_key'),
                      source_id=packet['source_id'],asset_sha256=packet['asset_sha256'],
                      receipt_key=key(b,p,packet['source_id']),date_kst=packet['date_kst'],
@@ -221,6 +232,10 @@ def main(argv=None):
                 'owner_reported_open_counts':manifest['owner_reported_open_counts'],
                 'owner_reported_open_total':total,'owner_reported_gap':55-total,
                 'fixed_account_id_rows':sum(bool(x.get('account_id')) for x in manifest['destinations']),
+                'official_meta_profile_id_rows':sum(str(x.get('id_kind','')).startswith('META_') and bool(x.get('account_id')) for x in manifest['destinations']),
+                'unassigned_observed_profile_ids':sum(bool(x.get('observed_profile_id')) and not x.get('account_id') for x in manifest['destinations']),
+                'owner_claimed_handle_only_rows':sum(bool(x.get('claimed_handle')) and not x.get('handle') for x in manifest['destinations']),
+                'handle_mismatch_or_unconfirmed_role_rows':sum(x.get('identity') in {'OWNER_HANDLE_MISMATCH_BLOCKED','OWNER_PROFILE_ROLE_UNCONFIRMED'} for x in manifest['destinations']),
                 'known_handle_rows':sum(bool(x.get('handle')) for x in manifest['destinations']),
                 'verified_current_write_count':0,'publication_attempted':False,'dispatch_enabled':False,'paid_calls':0}
     rendered=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
