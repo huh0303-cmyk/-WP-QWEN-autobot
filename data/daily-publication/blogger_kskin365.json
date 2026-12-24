@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_kskin365-2aa1662b", "claimed_at": "2026-12-24T09:33:35.706518+09:00", "run_id": 51474116864, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/adansonia-digitata-seed-oil-and-omega.html", "published_at": "2026-12-23T16:34:49.674-08:00"}
