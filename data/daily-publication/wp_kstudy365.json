@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-wp_kstudy365-d7d83c99", "claimed_at": "2026-12-24T08:09:03.426272+09:00", "run_id": 51460422319, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://kstudy365.com/guide-to-south-korean-university-admissions-and-admin-procedures/", "published_at": "2026-12-23T23:12:00Z"}
