@@ -1,0 +1,62 @@
+{
+  "brand": "seoul_topik",
+  "source_id": "review-20261224-01",
+  "asset_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "date_kst": "2026-12-24",
+  "editorial_approved": true,
+  "rights_cleared": true,
+  "affiliate": false,
+  "variants": {
+    "facebook": {
+      "brand": "seoul_topik",
+      "source_id": "review-20261224-01",
+      "format": "text",
+      "caption": "오늘의 수업",
+      "media": [
+        "https://example.invalid/review.mp4"
+      ],
+      "variant_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "instagram": {
+      "brand": "seoul_topik",
+      "source_id": "review-20261224-01",
+      "format": "reel",
+      "caption": "오늘의 수업",
+      "media": [
+        "https://example.invalid/review.mp4"
+      ],
+      "variant_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "threads": {
+      "brand": "seoul_topik",
+      "source_id": "review-20261224-01",
+      "format": "text",
+      "caption": "오늘의 표현을 배워요.\n따라 말해 봐요!",
+      "media": [
+        "https://example.invalid/review.mp4"
+      ],
+      "variant_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "tiktok": {
+      "brand": "seoul_topik",
+      "source_id": "review-20261224-01",
+      "format": "video",
+      "caption": "오늘의 수업",
+      "media": [
+        "https://example.invalid/review.mp4"
+      ],
+      "variant_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "x": {
+      "brand": "seoul_topik",
+      "source_id": "review-20261224-01",
+      "format": "text",
+      "caption": "오늘의 수업",
+      "media": [
+        "https://example.invalid/review.mp4"
+      ],
+      "variant_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "note": "TEST ONLY: example.invalid placeholder media; not a real post or proof of rights."
+}
