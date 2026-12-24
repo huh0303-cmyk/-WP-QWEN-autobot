@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-wp_koreataxlaw-fc0b4055", "claimed_at": "2026-12-24T19:52:49.396252+09:00", "run_id": 51569705711, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.com/korea-legal-entity-comparison-foreigners-branch-vs-subsidiary/", "published_at": "2026-12-24T10:57:50Z"}
