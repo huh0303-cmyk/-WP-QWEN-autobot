@@ -1,5 +1,26 @@
 {
   "site": "https://koreanews365.com",
   "secret": "KOREANEWS365COM",
-  "patches": []
+  "patches": [
+    {
+      "id": 1999365,
+      "title_replace": [
+        [
+          "영국 총리, 스페인 국민당 알베르토 누녜스 페이호 대표와 회담…양국 경제·방위 산업 협력 논의",
+          "영국 총리, 스페인 국민당 대표와 통화…경제 협력과 유럽 관계 논의"
+        ]
+      ],
+      "replace": [
+        [
+          "<!-- newsroom-category:start --><p class=\"newsroom-category\" style=\"margin:0 0 20px;\"><a href=\"https://koreanews365.com/?cat=787\" rel=\"category tag\" style=\"display:inline-block;background:#1151d3;color:#ffffff;padding:6px 11px;border-radius:4px;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0.04em;text-decoration:none;\">경제 (ECONOMY)</a></p><!-- newsroom-category:end -->\n<p>영국 정부는 영국 총리와 스페인 국민당 대표이자 미래의 스페인 총리로 거론되는 알베르토 누녜스 페이호가 전화 회담을 가졌다고 공식 발표했다. 양측은 지방정치 경험을 공유하고, 이를 국가 지도력에 반영하는 방안과 함께 양국 관계를 심화할 경제·방위 분야 협력 의제를 다뤘다.</p>\n<h2>지방정치 경험과 양국 관계 심화 방안</h2>\n<p>이번 회담에서 양국 지도자는 지역 정치에서 쌓은 공통의 경험이 국가를 이끄는 데 얼마나 귀중한 시각을 제공하는지 의견을 나눴다. 영국과 스페인 간의 긴밀한 유대를 재확인하고, 새로운 경제적 기회를 창출하는 등 관계를 한층 더 발전시키겠다는 공동의 목표를 확인했다. 양국은 국가 운영 과정에서 지방정치가 지닌 의미를 되새기며 상호 이해를 넓혔다.</p>\n<ul>\n<li>지방정치 경험이 국가 운영에 미치는 긍정적 영향 공유</li>\n<li>영국과 스페인 간 긴밀한 전통적 유대관계 재확인</li>\n<li>신규 경제 기회 발굴을 통한 양국 관계 심화 추진</li>\n<li>양국 국민을 위한 경제적 번영 추구 의지 공감</li>\n</ul>\n<h2>방위 산업 협력 및 해군 조선 분야 강화</h2>\n<p>방위 부문과 관련해 양측은 집단 안보를 강화하기 위해 양국 방위 산업 간의 협력을 긴밀히 다져야 한다는 점에 의견을 같이했다. 특히 해군 조선 분야에서 이미 진행 중인 협력 작업의 성과를 평가하고, 이를 더욱 확대하는 방안의 이점에 주목했다. 양국 안보의 핵심 축인 방산 연대를 공고히 하는 계기가 되었다.</p>\n<blockquote>양국은 집단 안보 확립을 위한 방위 산업 연대를 강조하며, 해군 조선 협력의 가치를 재확인했다.</blockquote>\n<h2>우크라이나 정세 및 대러시아 압박 공조</h2>\n<p>우크라이나 현안에 대해서도 심도 있는 논의가 이어졌다. 영국 총리는 우크라이나를 향한 스페인의 지속적인 지원에 감사를 표했다. 양측은 러시아의 우크라이나 침공에 대응해 블라디미르 푸틴 러시아 대통령에 대한 압박을 계속 유지해야 한다는 데 뜻을 모았다. 국제 사회의 평화와 안정을 위한 공조 방안도 함께 점검했다.</p>\n<h2>유럽 관계 개선 및 지브롤터 합의 강조</h2>\n<p>영국 총리는 영국과 유럽 간의 관계를 강화하겠다는 의지를 밝혔다. 이는 영·유럽연합(EU) 정상회담의 성공적 성과를 바탕으로 한 것이다. 아울러 지브롤터에 대한 영국의 오랜 입장을 재확인하고, 영·EU 간 지브롤터 관련 합의를 철저히 이행하는 것의 중요성을 강조했다. 양측은 조만간 직접 만날 것을 기대하며 회담을 마무리했다.</p><p><em>출처: <a href=\"https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-and-future-prime-minister-of-spain-alberto-nunez-feijoo-21-december-2026\" rel=\"nofollow noopener\" target=\"_blank\">UK Government 원문</a>. 위 매체의 보도를 바탕으로 작성한 요약 기사입니다.</em></p>\n<!-- SEOULSHOP-LINE-START --><p class=\"seoulshop-line\"><a href=\"https://influencers.coupang.com/s/seoulshop\" target=\"_blank\" rel=\"sponsored nofollow noopener\">서울샵에서 관련 상품 둘러보기</a></p><p class=\"coupang-disclosure\" style=\"font-size:.85em;color:#666\">※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p><!-- SEOULSHOP-LINE-END -->",
+          "<!-- newsroom-category:start --><p class=\"newsroom-category\" style=\"margin:0 0 20px;\"><a href=\"https://koreanews365.com/?cat=787\" rel=\"category tag\" style=\"display:inline-block;background:#1151d3;color:#ffffff;padding:6px 11px;border-radius:4px;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:0.04em;text-decoration:none;\">경제 (ECONOMY)</a></p><!-- newsroom-category:end --><p>영국 총리실은 2026년 12월 21일 영국 총리가 스페인 국민당(PP) 대표 알베르토 누녜스 페이호와 전화 통화를 했다고 밝혔다. 발표문에는 양국 경제 관계, 방위 산업 협력, 우크라이나 지원 문제와 지브롤터 합의가 주요 의제로 담겼다.</p><h2>경제 관계와 유럽 협력</h2><p>총리실에 따르면 양측은 지방정치 경험을 바탕으로 국가 운영에 관한 의견을 교환했다. 두 나라 관계를 강화하고 새로운 경제적 협력 기회를 찾자는 데 의견을 모았다. 영국 총리는 영국과 유럽연합(EU)의 정상회의 성과를 바탕으로 유럽과의 관계를 개선하겠다는 구상도 설명했다.</p><h2>방위 산업과 우크라이나</h2><p>두 사람은 집단 안보 차원의 산업 협력 필요성을 논의하고 기존 해군 조선 협력의 중요성을 확인했다. 영국 총리는 스페인의 우크라이나 지원에 감사를 표했으며, 양측은 러시아의 침공에 맞선 외교적 압박을 유지할 필요가 있다는 데 공감했다.</p><h2>지브롤터: 발표문이 확인한 범위</h2><p>영국 총리는 지브롤터에 대한 기존 영국 정부의 입장과 영국·EU 간 관련 합의를 지킬 필요성을 다시 강조했다. 총리실 발표문에는 새 합의문 서명, 예산, 사업 계약 또는 구체적인 시행 일정은 기재되지 않았다.</p><h2>왜 주목할 만한가</h2><p>이번 통화는 두 나라의 현안에 대한 정치적 대화라는 점에서 의미가 있다. 다만 스페인 정부 간의 새로운 공식 협정이 체결됐다는 뜻은 아니다. 후속 조치의 실제 내용은 관계 부처나 양국 정부의 추가 발표를 통해 확인할 필요가 있다.</p><p><strong>자료:</strong> <a href=\"https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-alberto-nunez-feijoo-21-december-2026\" rel=\"noopener\">영국 총리실 2026년 12월 21일 공식 발표</a>. 기사에서 발표된 사실과 향후 확인할 사항을 구분했으며, 직접 확인되지 않은 발언을 인용문처럼 표시하지 않았다.</p>"
+        ]
+      ],
+      "excerpt": "영국 총리실 12월 21일 발표를 바탕으로 통화 의제와 실제 합의 여부를 구분했다.",
+      "must_absent": [
+        "미래의 스페인 총리",
+        "SEOULSHOP-LINE-START"
+      ]
+    }
+  ]
 }
