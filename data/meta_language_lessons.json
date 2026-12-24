@@ -522,5 +522,13 @@
     "pronunciation_note": "Korean pronunciation line shows connected reading: 어떻게 [어떠케], 살이에요 [사리에요], 같아요 [가타요]. Original age-example lesson; no actual personal-age claim.",
     "model": "reviewed-lesson-013-2026-12-23",
     "lesson_number": 13
+  },
+  "2026-12-24:chinese_sos1": {
+    "caption": "Let's learn how to talk about age in Chinese! Knowing how to ask and state your age is fundamental for introductions and daily conversations. Practice these phrases to build your confidence.\n\n#ChineseSOS #LearnChinese #ChineseLesson #Mandarin #BeginnerChinese #ChinesePhrases #AgeInChinese #LanguageLearning #DailyChinese",
+    "card_text": "① 你多大了？ · nǐ duō dà le?\n니 뚜오 따 러 | 당신은 몇 살인가요?\nHow old are you?\n\n② 我今年十二岁。 · wǒ jīnnián shí'èr suì\n워 진니엔 스얼 쑤이 | 저는 올해 12살입니다.\nI am twelve years old this year.\n\n③ 我是学生，我十四岁。 · wǒ shì xuésheng, wǒ shísì suì\n워 스 쉬에셩 워 스쓰 쑤이 | 저는 학생이고, 14살입니다.\nI am a student, I am fourteen years old.",
+    "image_title": "나이",
+    "image_subtitle": "Asking and stating age in Chinese",
+    "model": "gemini-2.5-flash-lite",
+    "lesson_number": 13
   }
 }
