@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_kinsurance365-7c10f18f", "claimed_at": "2026-12-24T16:13:00.590837+09:00", "run_id": 51533726783, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://koreainsurance365.blogspot.com/2026/12/dual-health-auto-and-trip-coverages-for.html", "published_at": "2026-12-24T16:14:44.581+09:00"}
