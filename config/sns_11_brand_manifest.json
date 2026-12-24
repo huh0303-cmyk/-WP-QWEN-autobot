@@ -10,7 +10,7 @@
     "tiktok": 4,
     "x": 3
   },
-  "owner_count_note": "Owner total only; no attribution to unverified brand slots; 55 slots are desired inventory, not connected accounts.",
+  "owner_count_note": "12/24 owner total: 37/55; 18 missing (Threads 3, TikTok 7, X 8). Official managed FB 11, IG Account Center 6 + 5 owner-claimed; Threads 6 observed + 2 owner-claimed (legacy handles conflict), TikTok 1 editor + 3 claimed; X 2 named + third KLife/KDrama ambiguous. Counts are not write-ready.",
   "native_only": true,
   "metricool_allowed": false,
   "paid_allowed": false,
@@ -94,14 +94,26 @@
       "brand": "seoul_topik",
       "platform": "facebook",
       "handle": null,
-      "account_id": "1128119143729384",
-      "identity": "HISTORICAL_PAGE_ID",
-      "evidence": "12/02 account master; native current identity and write task need recheck",
+      "account_id": "100070759362607",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": "scripts/social_publish.py",
       "legacy_key": "TOPIK",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_MANUAL_DRAFT_ONLY",
-      "public_profile_id": "61588777439380"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "public_profile_id": "61588777439380",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "account_id": "1128119143729384",
+        "identity": "HISTORICAL_PAGE_ID",
+        "evidence": "12/02 account master; native current identity and write task need recheck",
+        "legacy_adapter": "scripts/social_publish.py",
+        "legacy_key": "TOPIK",
+        "adapter_status": "LEGACY_MANUAL_DRAFT_ONLY",
+        "public_profile_id": "61588777439380"
+      },
+      "legacy_account_id": "1128119143729384",
+      "observed_display_name": "Seoul TOPIK",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "seoul_topik",
@@ -109,23 +121,44 @@
       "handle": "seoultopik1",
       "account_id": "17841410825136018",
       "identity": "OWNER_LOCKED_API_HISTORY",
-      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; same as prior 12/22 API receipt ID, current native write requires recheck",
       "legacy_adapter": "scripts/meta_12_publisher.py",
       "legacy_key": "korean_sos1",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      "adapter_status": "LEGACY_SCHEDULE_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "seoultopik1",
+        "account_id": "17841410825136018",
+        "identity": "OWNER_LOCKED_API_HISTORY",
+        "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+        "legacy_adapter": "scripts/meta_12_publisher.py",
+        "legacy_key": "korean_sos1",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "seoul_topik",
       "platform": "threads",
       "handle": "seoultopik365",
-      "account_id": "29799482952988243",
-      "identity": "OWNER_LOCKED_API_HISTORY",
-      "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+      "account_id": "17841443859544848",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center handle/profile ID, public profile verified; historic native API ID differs; current API scope not checked",
       "legacy_adapter": "scripts/meta_12_publisher.py",
       "legacy_key": "korean_sos1",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "seoultopik365",
+        "account_id": "29799482952988243",
+        "identity": "OWNER_LOCKED_API_HISTORY",
+        "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+        "legacy_adapter": "scripts/meta_12_publisher.py",
+        "legacy_key": "korean_sos1",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      },
+      "legacy_account_id": "29799482952988243",
+      "id_kind": "META_THREADS_PROFILE_ID"
     },
     {
       "brand": "seoul_topik",
@@ -133,11 +166,19 @@
       "handle": "seoultopik",
       "account_id": null,
       "identity": "OWNER_PROFILE_NO_FIXED_ID",
-      "evidence": "12/02 account master and 12/24 connected account verified; native creator scope and numeric ID not yet confirmed",
+      "evidence": "12/24 native profile editor confirmed @seoultopik, 31.2K followers; native creator scope and fixed ID not verified",
       "legacy_adapter": "scripts/social_publish.py",
       "legacy_key": "TOPIK",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_MANUAL_REVIEW_ONLY"
+      "adapter_status": "LEGACY_MANUAL_REVIEW_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "seoultopik",
+        "identity": "OWNER_PROFILE_NO_FIXED_ID",
+        "evidence": "12/02 account master and 12/24 connected account verified; native creator scope and numeric ID not yet confirmed",
+        "legacy_adapter": "scripts/social_publish.py",
+        "legacy_key": "TOPIK",
+        "adapter_status": "LEGACY_MANUAL_REVIEW_ONLY"
+      }
     },
     {
       "brand": "seoul_topik",
@@ -145,24 +186,42 @@
       "handle": "seoultopik",
       "account_id": null,
       "identity": "OWNER_PROFILE_NO_FIXED_ID",
-      "evidence": "12/24 connected account; standalone free X web blocked HTTP403; paid API forbidden",
+      "evidence": "12/24 owner confirms X handle; browser HTTP403, no free native write check or fixed ID",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "seoultopik",
+        "identity": "OWNER_PROFILE_NO_FIXED_ID",
+        "evidence": "12/24 connected account; standalone free X web blocked HTTP403; paid API forbidden",
+        "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      }
     },
     {
       "brand": "english_express",
       "platform": "facebook",
       "handle": null,
-      "account_id": "1247951015067104",
-      "identity": "HISTORICAL_PAGE_ID",
-      "evidence": "12/02 account master prior language role; exact current page and token need recheck",
+      "account_id": "61598006812245",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": "scripts/facebook_daily_lessons.py",
       "legacy_key": "english",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY",
-      "public_profile_id": "61592457107609"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "public_profile_id": "61592457107609",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "account_id": "1247951015067104",
+        "identity": "HISTORICAL_PAGE_ID",
+        "evidence": "12/02 account master prior language role; exact current page and token need recheck",
+        "legacy_adapter": "scripts/facebook_daily_lessons.py",
+        "legacy_key": "english",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY",
+        "public_profile_id": "61592457107609"
+      },
+      "legacy_account_id": "1247951015067104",
+      "observed_display_name": "English Express",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "english_express",
@@ -170,131 +229,190 @@
       "handle": "english_express3",
       "account_id": "17841441355349874",
       "identity": "OWNER_LOCKED_API_HISTORY",
-      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; same as prior 12/22 API receipt ID, current native write requires recheck",
       "legacy_adapter": "scripts/meta_12_publisher.py",
       "legacy_key": "english_sos1",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      "adapter_status": "LEGACY_SCHEDULE_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "english_express3",
+        "account_id": "17841441355349874",
+        "identity": "OWNER_LOCKED_API_HISTORY",
+        "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+        "legacy_adapter": "scripts/meta_12_publisher.py",
+        "legacy_key": "english_sos1",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "english_express",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 old alias observed K-Health, not English",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner counts and exact missing list; old wrong-brand handle not a substitute. Meta login KTrip/English rerouted to Japanese profile, no creation verified.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
-        "english_sos1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "12/21 old alias observed K-Health, not English",
+        "candidate_handles": [
+          "english_sos1"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      }
     },
     {
       "brand": "english_express",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "Historical multilingual/English SIS profile; verify owner role before adopting",
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms existing TikTok account; fixed ID/access not yet proven",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
-        "sis_languagecenter"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "Historical multilingual/English SIS profile; verify owner role before adopting",
+        "candidate_handles": [
+          "sis_languagecenter"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "english_express3"
     },
     {
       "brand": "english_express",
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "historical_candidate_handles": [
         "english_xpress1"
-      ],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      ]
     },
     {
       "brand": "japanese_express",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597401487631",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "Japanese Express",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "japanese_express",
       "platform": "instagram",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 identity mismatch; do not reuse prior Japanese token for K-Trip",
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms account and handle; profile ID/admin verification outstanding",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "12/21 identity mismatch; do not reuse prior Japanese token for K-Trip",
+        "candidate_handles": [
+          "japanese_sos1"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "japanese_express365",
+      "historical_candidate_handles": [
         "japanese_sos1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      ]
     },
     {
       "brand": "japanese_express",
       "platform": "threads",
       "handle": "japanese_express1",
-      "account_id": "29215504688106894",
-      "identity": "OWNER_LOCKED_API_HISTORY",
-      "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+      "account_id": "17841413573916402",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center handle/profile ID, direct profile editor verified and Japanese flag corrected; historic native API ID differs; current API scope not checked",
       "legacy_adapter": "scripts/meta_12_publisher.py",
       "legacy_key": "japanese_sos1",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "japanese_express1",
+        "account_id": "29215504688106894",
+        "identity": "OWNER_LOCKED_API_HISTORY",
+        "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+        "legacy_adapter": "scripts/meta_12_publisher.py",
+        "legacy_key": "japanese_sos1",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      },
+      "legacy_account_id": "29215504688106894",
+      "id_kind": "META_THREADS_PROFILE_ID"
     },
     {
       "brand": "japanese_express",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "Historical legacy account, not currently verified",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "historical_candidate_handles": [
         "_japanese_sos_1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      ]
     },
     {
       "brand": "japanese_express",
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "historical_candidate_handles": [
         "japanese_xpress"
-      ],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      ]
     },
     {
       "brand": "chinese_express",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597192667205",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "Chinese Express",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "chinese_express",
@@ -302,33 +420,49 @@
       "handle": "chinese_express1",
       "account_id": "17841411010918367",
       "identity": "OWNER_LOCKED_API_HISTORY",
-      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; same as prior 12/22 API receipt ID, current native write requires recheck",
       "legacy_adapter": "scripts/meta_12_publisher.py",
       "legacy_key": "chinese_sos1",
       "candidate_handles": [],
-      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      "adapter_status": "LEGACY_SCHEDULE_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "chinese_express1",
+        "account_id": "17841411010918367",
+        "identity": "OWNER_LOCKED_API_HISTORY",
+        "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+        "legacy_adapter": "scripts/meta_12_publisher.py",
+        "legacy_key": "chinese_sos1",
+        "adapter_status": "LEGACY_SCHEDULE_ONLY"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "chinese_express",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 old alias observed K-Life, not Chinese",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner counts and exact missing list; old wrong-brand handle not a substitute. Meta login KTrip/English rerouted to Japanese profile, no creation verified.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
-        "chinese.sos1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "12/21 old alias observed K-Life, not Chinese",
+        "candidate_handles": [
+          "chinese.sos1"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      }
     },
     {
       "brand": "chinese_express",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -339,58 +473,77 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "historical_candidate_handles": [
         "chinese_xpress"
-      ],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      ]
     },
     {
       "brand": "k_health365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597402660723",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "K-Health365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "k_health365",
       "platform": "instagram",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms account and handle; profile ID/admin verification outstanding",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "khealth_365"
     },
     {
       "brand": "k_health365",
       "platform": "threads",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "17841449212624942",
+      "identity": "OWNER_HANDLE_MISMATCH_BLOCKED",
+      "evidence": "12/24 official Meta Account Center profile ID and current public display; current handle belongs to this display role only, must normalize and reverify",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_HANDLE_NORMALIZATION",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_handle": "english_sos1",
+      "observed_display_name": "K-Health365",
+      "id_kind": "META_THREADS_PROFILE_ID"
     },
     {
       "brand": "k_health365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -401,8 +554,8 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -412,45 +565,65 @@
       "brand": "k_beauty365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "100070300231946",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "K Beauty 365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "k_beauty365",
       "platform": "instagram",
       "handle": "kbeauty365",
-      "account_id": null,
-      "identity": "OWNER_SWITCH_LIST_ONLY",
-      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "account_id": "17841404970616486",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; native posting credential/scope not yet checked",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "kbeauty365",
+        "identity": "OWNER_SWITCH_LIST_ONLY",
+        "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "k_beauty365",
       "platform": "threads",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "17841472145325611",
+      "identity": "OWNER_HANDLE_MISMATCH_BLOCKED",
+      "evidence": "12/24 official Meta Account Center profile ID and current public display; current handle belongs to this display role only, must normalize and reverify",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_HANDLE_NORMALIZATION",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_handle": "seoul_jisoo1",
+      "observed_display_name": "K-Beauty365",
+      "id_kind": "META_THREADS_PROFILE_ID"
     },
     {
       "brand": "k_beauty365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -461,8 +634,8 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -472,45 +645,63 @@
       "brand": "k_life365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61573001704373",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "K-Life365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "k_life365",
       "platform": "instagram",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms account and handle; profile ID/admin verification outstanding",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "klife365_kr"
     },
     {
       "brand": "k_life365",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_PROFILE_ROLE_UNCONFIRMED",
+      "evidence": "12/24 Meta Account Center observed handle/ID; previous mapping to K-Life, current display has not been independently reconfirmed",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_HANDLE_NORMALIZATION",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_handle": "chinese.sos1",
+      "observed_profile_id": "17841478047108255",
+      "id_kind": "META_THREADS_PROFILE_ID_UNASSIGNED"
     },
     {
       "brand": "k_life365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -521,58 +712,76 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "identity": "OWNER_REPORTED_AMBIGUOUS",
+      "evidence": "12/24 owner reports third existing X brand may be K-Life or K-Drama; do not create either until disambiguated.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "historical_candidate_handles": [
         "k_life365"
-      ],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      ]
     },
     {
       "brand": "k_trip365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "100070364164745",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "K Trip 365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "k_trip365",
       "platform": "instagram",
       "handle": "ktrip365",
-      "account_id": null,
-      "identity": "OWNER_SWITCH_LIST_ONLY",
-      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "account_id": "17841411813216531",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; native posting credential/scope not yet checked",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "ktrip365",
+        "identity": "OWNER_SWITCH_LIST_ONLY",
+        "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "k_trip365",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner counts and exact missing list; old wrong-brand handle not a substitute. Meta login KTrip/English rerouted to Japanese profile, no creation verified.",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      }
     },
     {
       "brand": "k_trip365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -583,8 +792,8 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -594,57 +803,82 @@
       "brand": "global_pick365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597908805986",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "Global Pick365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "global_pick365",
       "platform": "instagram",
       "handle": "globalpick365",
-      "account_id": null,
-      "identity": "OWNER_SWITCH_LIST_ONLY",
-      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "account_id": "17841449179626171",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center exact handle/Instagram profile ID; native posting credential/scope not yet checked",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "handle": "globalpick365",
+        "identity": "OWNER_SWITCH_LIST_ONLY",
+        "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "id_kind": "META_INSTAGRAM_PROFILE_ID"
     },
     {
       "brand": "global_pick365",
       "platform": "threads",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "17841455278645989",
+      "identity": "OWNER_HANDLE_MISMATCH_BLOCKED",
+      "evidence": "12/24 official Meta Account Center profile ID and current public display; current handle belongs to this display role only, must normalize and reverify",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_HANDLE_NORMALIZATION",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_handle": "seoul_journal1",
+      "observed_display_name": "Global Pick",
+      "id_kind": "META_THREADS_PROFILE_ID"
     },
     {
       "brand": "global_pick365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms existing TikTok account; fixed ID/access not yet proven",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "globalpick365"
     },
     {
       "brand": "global_pick365",
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports X 3 existing; not in confirmed two or ambiguous third. Browser HTTP403, no signup verified.",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -654,45 +888,61 @@
       "brand": "k_drama365",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597796671070",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "K-Drama365",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "k_drama365",
       "platform": "instagram",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms account and handle; profile ID/admin verification outstanding",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "koreadrama365"
     },
     {
       "brand": "k_drama365",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms existing Threads account; fixed ID/access not yet proven",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "koreadrama365"
     },
     {
       "brand": "k_drama365",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_MISSING",
+      "evidence": "12/24 owner reports 4 existing accounts; this remaining brand slot missing, account creation unverified; TikTok signup returned site error",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
@@ -703,78 +953,146 @@
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "identity": "OWNER_REPORTED_AMBIGUOUS",
+      "evidence": "12/24 owner reports third existing X brand may be K-Life or K-Drama; do not create either until disambiguated.",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "historical_candidate_handles": [
         "kdrama_365"
-      ],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      ]
     },
     {
       "brand": "seoul_journal",
       "platform": "facebook",
       "handle": null,
-      "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "account_id": "61597705271942",
+      "identity": "OWNER_META_PROFILE_ID_ONLY",
+      "evidence": "12/24 official Meta Account Center Pages you manage; current managed Page ID, not independently proven Graph API credential ID/write task",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "BLOCKED_NATIVE_API_ID_OR_AUTH",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "observed_display_name": "Seoul Journal",
+      "id_kind": "META_MANAGED_PAGE_ID"
     },
     {
       "brand": "seoul_journal",
       "platform": "instagram",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 identity mismatch; reverify",
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms account and handle; profile ID/admin verification outstanding",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "12/21 identity mismatch; reverify",
+        "candidate_handles": [
+          "seoul_journal1"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "seouljournal2",
+      "historical_candidate_handles": [
         "seoul_journal1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      ]
     },
     {
       "brand": "seoul_journal",
       "platform": "threads",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": "12/21 missing token; reverify",
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms existing Threads account; fixed ID/access not yet proven",
       "legacy_adapter": null,
       "legacy_key": null,
-      "candidate_handles": [
-        "seoul_journal1"
-      ],
-      "adapter_status": "UNCONFIGURED"
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "evidence": "12/21 missing token; reverify",
+        "candidate_handles": [
+          "seoul_journal1"
+        ],
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "seouljournal2"
     },
     {
       "brand": "seoul_journal",
       "platform": "tiktok",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms existing TikTok account; fixed ID/access not yet proven",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "UNCONFIGURED"
+      "adapter_status": "UNCONFIGURED",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "UNCONFIGURED"
+      },
+      "claimed_handle": "seouljournal2"
     },
     {
       "brand": "seoul_journal",
       "platform": "x",
       "handle": null,
       "account_id": null,
-      "identity": "UNKNOWN",
-      "evidence": null,
+      "identity": "OWNER_REPORTED_NOT_VERIFIED",
+      "evidence": "12/24 owner confirms X handle; browser HTTP403, no identity/access readback",
       "legacy_adapter": null,
       "legacy_key": null,
       "candidate_handles": [],
-      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY",
+      "prior_evidence_2026_12_24_before_account_center": {
+        "identity": "UNKNOWN",
+        "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+      },
+      "claimed_handle": "seouljournal2"
     }
-  ]
+  ],
+  "handle_naming_policy": {
+    "no_sos_new_handles": true,
+    "language_candidates": "express, express1, express2; availability and owner brand proof required",
+    "trip_candidates": [
+      "ktrip365",
+      "ktrip_365"
+    ],
+    "create_only_owner_confirmed_missing": true,
+    "no_automatic_registration": true
+  },
+  "unresolved_identities": [
+    {
+      "platform": "x",
+      "owner_reported_count": 1,
+      "possible_brands": [
+        "k_life365",
+        "k_drama365"
+      ],
+      "state": "BLOCKED until brand/handle disambiguated"
+    },
+    {
+      "platform": "threads",
+      "observed_handle": "chinese.sos1",
+      "observed_profile_id": "17841478047108255",
+      "previous_brand": "k_life365",
+      "state": "current display needs independent verification"
+    }
+  ],
+  "signup_blockers": {
+    "x": "HTTP403",
+    "tiktok": "site signup error",
+    "threads": "Meta KTrip/English login redirects to existing Japanese Threads; not new account"
+  },
+  "native_write_verified_count": 0
 }
