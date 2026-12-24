@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_medicaltour-17716b67", "claimed_at": "2026-12-24T17:49:03.335088+09:00", "run_id": 51549114516, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://medical.k-health365.com/2026/12/medical-tourism-baggage-and-transit.html", "published_at": "2026-12-24T17:50:23.705+09:00"}
