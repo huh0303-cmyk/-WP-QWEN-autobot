@@ -1,75 +1,48 @@
-# 사이트 건강도 리포트 (2026-12-22 11:42 KST)
+# 사이트 건강도 리포트 (2026-12-24 10:30 KST)
 
-- 점검 57곳 · 정상 36 · 경고 18 · 심각 3
+- 점검 57곳 · 정상 33 · 경고 0 · 심각 24
 - 자동수정 모드: ON
 
 ## 심각
 
-- **https://koreacrypto365.com** (wordpress): warn:robots_no_sitemap_line, critical:sitekit_disconnected
-  - 자동수정: {'indexnow_ping': True}
-  - 수동 필요: wp-admin > Site Kit > 설정에서 Google 계정으로 재연결(자동 불가: 구글 로그인 필요)
-- **https://kskin365.com** (wordpress): warn:robots_no_sitemap_line, critical:sitekit_disconnected, warn:zero_impressions_28d
-  - 자동수정: {'indexnow_ping': False}
-  - 수동 필요: wp-admin > Site Kit > 설정에서 Google 계정으로 재연결(자동 불가: 구글 로그인 필요)
+- **https://k-health365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreamedicaltour.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreainvest365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreainsurance365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://kfinance365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreataxnlaw.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreacrypto365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://krealestate365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://ktech365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://kskin365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://oliveyoungkorea.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://kworld365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://k-trip365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://k-visa365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreawedding365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://kstudy365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://studyinkorea365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://kieca-korea.org** (wordpress): critical:home_unreachable_ConnectionError
+- **https://jobkorea365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://jobinkorea365.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://jobkoreaglobal.com** (wordpress): critical:home_unreachable_ConnectionError
+- **https://korea365.org** (wordpress): critical:home_unreachable_ConnectionError
+- **https://koreanews365.com** (newsroom): critical:home_unreachable_ConnectionError
 - **https://theseouljournal.com** (newsroom): critical:home_unreachable_ConnectionError
-
-## 경고
-
-- **https://koreamedicaltour.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://koreainvest365.com** (wordpress): warn:robots_no_sitemap_line, warn:zero_impressions_28d
-  - 자동수정: {'indexnow_ping': True}
-- **https://koreainsurance365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': True}
-- **https://kfinance365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://koreataxnlaw.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://krealestate365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://ktech365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://oliveyoungkorea.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://kworld365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://k-visa365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': True}
-- **https://koreawedding365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://kstudy365.com** (wordpress): warn:robots_no_sitemap_line, warn:zero_impressions_28d
-  - 자동수정: {'indexnow_ping': False}
-- **https://studyinkorea365.com** (wordpress): warn:robots_no_sitemap_line, warn:zero_impressions_28d
-  - 자동수정: {'indexnow_ping': True}
-- **https://kieca-korea.org** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://jobkorea365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://jobinkorea365.com** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://korea365.org** (wordpress): warn:robots_no_sitemap_line
-  - 자동수정: {'indexnow_ping': False}
-- **https://koreanews365.com** (newsroom): warn:robots_no_sitemap_line, warn:zero_impressions_28d
-  - 자동수정: {'indexnow_ping': False}
-
-## 사람이 해야 하는 일
-
-- https://koreacrypto365.com: wp-admin > Site Kit > 설정에서 Google 계정으로 재연결(자동 불가: 구글 로그인 필요)
-- https://kskin365.com: wp-admin > Site Kit > 설정에서 Google 계정으로 재연결(자동 불가: 구글 로그인 필요)
 
 ## 최근 28일 검색 클릭 상위
 
-- https://korea365.org: 클릭 22 / 노출 917
-- https://koreawedding365.com: 클릭 4 / 노출 579
-- https://kieca-korea.org: 클릭 3 / 노출 103
-- https://k-trip365.com: 클릭 2 / 노출 21
-- https://koreamedicaltour.com: 클릭 1 / 노출 41
-- https://koreainsurance365.com: 클릭 1 / 노출 423
-- https://oliveyoungkorea.com: 클릭 1 / 노출 1149
-- https://jobkoreaglobal.com: 클릭 1 / 노출 256
-- https://k-health365.com: 클릭 0 / 노출 10
-- https://koreainvest365.com: 클릭 0 / 노출 0
+- https://k-trip365.blogspot.com: 클릭 0 / 노출 1
+- https://kworld365seoul.blogspot.com: 클릭 0 / 노출 0
+- https://jobkorea365.blogspot.com: 클릭 0 / 노출 0
+- https://kstudy365.blogspot.com: 클릭 0 / 노출 0
+- https://koreainsurance365.blogspot.com: 클릭 0 / 노출 0
+- https://kfinance365.blogspot.com: 클릭 0 / 노출 0
+- https://k-visa365.blogspot.com: 클릭 0 / 노출 0
+- https://koreanews365daily.blogspot.com: 클릭 0 / 노출 0
+- https://koreainvest365.blogspot.com: 클릭 0 / 노출 0
+- https://koreacrypto365.blogspot.com: 클릭 0 / 노출 0
 
 ## 주간 추이 (최근 7일 vs 직전 7일, 전체 사이트 합계)
 
-- 클릭 1 (직전 6) · 노출 504 (직전 793)
+- 클릭 0 (직전 0) · 노출 0 (직전 14)
