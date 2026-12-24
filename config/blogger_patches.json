@@ -1,1 +1,15 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "khealth365",
+      "post_id": "2656232124931515496",
+      "replace": [
+        [
+          "<p style=\"margin:0 0 1.15rem;line-height:1.85;\">오메가-3 지방산은 인체 세포막의 유연성을 유지하고 염증 반응을 조절하는 필수 영양소로, 체내에서 스스로 합성되지 않아 반드시 식품이나 보충제로 섭취해야 합니다. 이 글은 평소 균형 잡힌 식단을 통해 필요한 영양소를 채우고자 하는 일반 성인 독자를 대상으로, 오메가-3의 생리적 작용과 과학적 근거를 바탕으로 한 올바른 식단 구성 방법을 안내합니다. 특정한 질환을 치료하는 목적이 아니라 일상적인 영양 관리와 식생활 개선을 고민하는 분들에게 실질적인 도움이 되기를 바랍니다.</p>",
+          "<p style=\"margin:0 0 1.15rem;line-height:1.85;\">오메가-3 지방산은 인체 세포막의 유연성을 유지하고 염증 반응을 조절하는 필수 영양소로, 체내에서 스스로 합성되지 않아 반드시 식품이나 보충제로 섭취해야 합니다. 이 글은 평소 균형 잡힌 식단을 통해 필요한 영양소를 채우고자 하는 일반 성인 독자를 대상으로, 오메가-3의 생리적 작용과 과학적 근거를 바탕으로 한 올바른 식단 구성 방법을 안내합니다. 특정한 질환을 치료하는 목적이 아니라 일상적인 영양 관리와 식생활 개선을 고민하는 분들에게 실질적인 도움이 되기를 바랍니다.</p>\n<figure style=\"margin:1.2rem 0;text-align:center\"><img src=\"https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/omega3-salmon-walnut-pexels-32981281-6c517e047a512f0e.jpg\" alt=\"오메가-3 급원 식품인 구운 연어와 호두를 곁들인 샐러드\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"max-width:100%;height:auto;aspect-ratio:1/1\"/><figcaption style=\"font-size:.85rem;color:#475569\">사진: <a href=\"https://www.pexels.com/photo/delicious-salmon-dinner-with-fresh-salad-32981281/\" rel=\"noopener\">peri ✨ / Pexels</a></figcaption></figure>"
+        ]
+      ],
+      "must_absent": []
+    }
+  ]
+}
