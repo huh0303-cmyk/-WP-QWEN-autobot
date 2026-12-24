@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_kworld365_kpop-ae9fd388", "claimed_at": "2026-12-24T11:58:32.795927+09:00", "run_id": 51496193859, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-photocard-trading-etiquette.html", "published_at": "2026-12-23T18:59:33.987-08:00"}
