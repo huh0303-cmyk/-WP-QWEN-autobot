@@ -6526,7 +6526,19 @@
         "spread": 46.382748678792204
       },
       "run_id": "51599652483"
+    },
+    {
+      "owner_key": "7a6eb8233a42e7274ad7b19c281a59958f4687fe8eee7871651966a45d39dd02",
+      "source_key": "1fac90f55d99ed346b524d57e9a1dd63f9995a2aec3fb1236c09e7f3365bec73",
+      "reserved_at": "2026-12-24T15:21:31.718686+00:00",
+      "fingerprint": {
+        "sha": "6c517e047a512f0ef28b838270b1839a926f735533c33c60dd8822918ff88de1",
+        "dhash": 696336533975963800,
+        "ahash": 18229577333092186364,
+        "spread": 53.97597152733182
+      },
+      "run_id": "manual-reviewed-blogger-omega3"
     }
   ],
-  "updated_at": "2026-12-24T14:01:55.891401+00:00"
+  "updated_at": "2026-12-24T15:21:31.718686+00:00"
 }
