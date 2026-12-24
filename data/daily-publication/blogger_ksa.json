@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-24-blogger_ksa-bebc0b7b", "claimed_at": "2026-12-24T21:09:02.636989+09:00", "run_id": 51581936805, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://ksa-korea.blogspot.com/2026/12/blog-post_24.html", "published_at": "2026-12-24T04:10:27.355-08:00"}
