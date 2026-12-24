@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-24-blogger_korea365-31db8706", "claimed_at": "2026-12-24T16:44:45.550762+09:00", "run_id": 51538727539, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2026/12/opening-resident-bank-account-in-korea.html", "published_at": "2026-12-23T23:46:00.412-08:00"}
