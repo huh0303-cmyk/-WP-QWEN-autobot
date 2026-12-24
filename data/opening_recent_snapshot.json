@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-23T02:14:18.461366+00:00",
+  "generated_at": "2026-12-24T02:32:22.898889+00:00",
   "blogs": {
     "https://k-trip365.com": {
-      "opening_date": "2026-02-15",
-      "recent_publish_date": "2026-12-22T10:09"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://k-trip365.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-22T15:49+09:00"
+      "recent_publish_date": "2026-12-24T11:20+09:00"
     },
     "https://kworld365.com": {
-      "opening_date": "2026-09-22",
-      "recent_publish_date": "2026-12-21T07:52"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://kworld365seoul.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-21T07:21+09:00"
+      "recent_publish_date": "2026-12-23T18:20+09:00"
     },
     "https://jobkorea365.com": {
       "opening_date": "2026-06-11",
-      "recent_publish_date": "2026-12-22T06:45"
+      "recent_publish_date": "2026-12-24T08:49"
     },
     "https://jobkorea365.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-22T13:15+09:00"
+      "recent_publish_date": "2026-12-23T17:58+09:00"
     },
     "https://kstudy365.com": {
       "opening_date": "2026-06-27",
-      "recent_publish_date": "2026-12-21T09:04"
+      "recent_publish_date": "2026-12-24T08:12"
     },
     "https://kstudy365.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-22T18:41+09:00"
+      "recent_publish_date": "2026-12-24T09:46+09:00"
     },
     "https://koreainsurance365.com": {
-      "opening_date": "2026-06-16",
-      "recent_publish_date": "2026-12-21T18:32"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://koreainsurance365.blogspot.com": {
       "opening_date": "2026-09-24",
@@ -59,11 +59,11 @@
     },
     "https://k-visa365.com": {
       "opening_date": "2026-06-18",
-      "recent_publish_date": "2026-12-21T14:41"
+      "recent_publish_date": "2026-12-23T15:02"
     },
     "https://k-visa365.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-22T07:14+09:00"
+      "recent_publish_date": "2026-12-23T15:52+09:00"
     },
     "https://koreanews365.com": {
       "opening_date": "",
@@ -71,11 +71,11 @@
     },
     "https://koreanews365daily.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-22T11:16+09:00"
+      "recent_publish_date": "2026-12-23T14:49+09:00"
     },
     "https://koreainvest365.com": {
-      "opening_date": "2026-06-19",
-      "recent_publish_date": "2026-12-22T09:26"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://koreainvest365.blogspot.com": {
       "opening_date": "2026-09-24",
@@ -87,7 +87,7 @@
     },
     "https://oliveyoungkorea.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-22T21:48+09:00"
+      "recent_publish_date": "2026-12-23T13:15+09:00"
     },
     "https://koreacrypto365.com": {
       "opening_date": "",
@@ -95,15 +95,15 @@
     },
     "https://koreacrypto365.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-21T16:49+09:00"
+      "recent_publish_date": "2026-12-23T16:19+09:00"
     },
     "https://jobinkorea365.com": {
-      "opening_date": "2026-06-11",
-      "recent_publish_date": "2026-12-21T21:20"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://jobinkorea365.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-23T09:16+09:00"
+      "recent_publish_date": "2026-12-24T07:14+09:00"
     },
     "https://koreawedding365.com": {
       "opening_date": "",
@@ -111,7 +111,7 @@
     },
     "https://koreawedding365.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-22T20:14+09:00"
+      "recent_publish_date": "2026-12-23T14:16+09:00"
     },
     "https://theseouljournal.com": {
       "opening_date": "",
@@ -119,7 +119,7 @@
     },
     "https://theseouljournal.blogspot.com": {
       "opening_date": "2026-09-28",
-      "recent_publish_date": "2026-12-22T12:03+09:00"
+      "recent_publish_date": "2026-12-23T12:25+09:00"
     },
     "https://ktech365.com": {
       "opening_date": "",
@@ -127,15 +127,15 @@
     },
     "https://ktech365.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-23T07:47+09:00"
+      "recent_publish_date": "2026-12-24T08:21+09:00"
     },
     "https://kieca-korea.org": {
-      "opening_date": "",
-      "recent_publish_date": ""
+      "opening_date": "2026-07-04",
+      "recent_publish_date": "2026-12-20T08:01"
     },
     "https://kieca-korea.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-21T11:39+09:00"
+      "recent_publish_date": "2026-12-23T15:43+09:00"
     },
     "https://ki-korea.com": {
       "opening_date": "",
@@ -151,19 +151,19 @@
     },
     "https://ksa-korea.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-22T09:06+09:00"
+      "recent_publish_date": "2026-12-23T22:33+09:00"
     },
     "https://koreataxnlaw.com": {
-      "opening_date": "2026-04-01",
-      "recent_publish_date": "2026-12-22T08:39"
+      "opening_date": "",
+      "recent_publish_date": ""
     },
     "https://koreataxnlaw.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-21T17:48+09:00"
+      "recent_publish_date": "2026-12-23T12:50+09:00"
     },
     "https://jobkoreaglobal.com": {
       "opening_date": "2026-06-11",
-      "recent_publish_date": "2026-12-20T23:50"
+      "recent_publish_date": "2026-12-23T07:21"
     },
     "https://jobkoreaglobal.blogspot.com": {
       "opening_date": "2026-09-24",
@@ -175,7 +175,7 @@
     },
     "https://studyinkorea365.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-23T10:13+09:00"
+      "recent_publish_date": "2026-12-24T10:21+09:00"
     },
     "https://korea365.org": {
       "opening_date": "",
@@ -191,15 +191,15 @@
     },
     "https://sis-korea.blogspot.com": {
       "opening_date": "2026-09-23",
-      "recent_publish_date": "2026-12-21T11:43+09:00"
+      "recent_publish_date": "2026-12-23T17:20+09:00"
     },
     "https://krealestate365.com": {
-      "opening_date": "",
-      "recent_publish_date": ""
+      "opening_date": "2026-09-22",
+      "recent_publish_date": "2026-12-24T10:11"
     },
     "https://krealestate365.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-22T19:44+09:00"
+      "recent_publish_date": "2026-12-23T20:19+09:00"
     },
     "https://k-health365.com": {
       "opening_date": "",
@@ -207,7 +207,7 @@
     },
     "https://k-health365.blogspot.com": {
       "opening_date": "2026-08-28",
-      "recent_publish_date": "2026-12-22T07:06+09:00"
+      "recent_publish_date": "2026-12-23T21:51+09:00"
     },
     "https://kskin365.com": {
       "opening_date": "",
@@ -215,11 +215,11 @@
     },
     "https://skin.k-health365.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-22T10:49+09:00"
+      "recent_publish_date": "2026-12-24T09:34+09:00"
     },
     "https://glow.k-health365.com": {
       "opening_date": "2026-01-31",
-      "recent_publish_date": "2026-12-22T14:20+09:00"
+      "recent_publish_date": "2026-12-24T07:44+09:00"
     },
     "https://k-health365-edu.blogspot.com": {
       "opening_date": "2026-09-23",
@@ -231,15 +231,15 @@
     },
     "https://koreamedicaltour1.blogspot.com": {
       "opening_date": "2026-09-24",
-      "recent_publish_date": "2026-12-22T12:49+09:00"
+      "recent_publish_date": "2026-12-23T13:45+09:00"
     },
     "https://kworld365.blogspot.com": {
       "opening_date": "2026-09-03",
-      "recent_publish_date": "2026-12-22T21:20+09:00"
+      "recent_publish_date": "2026-12-23T21:21+09:00"
     },
     "https://seoulintlschoolguide.blogspot.com": {
       "opening_date": "2026-09-25",
-      "recent_publish_date": "2026-12-22T19:12+09:00"
+      "recent_publish_date": "2026-12-23T19:43+09:00"
     },
     "https://k-vietnam.tistory.com": {
       "opening_date": "2025-08-18",
@@ -277,38 +277,38 @@
   "youtube": {
     "UCbJfEtsffpgI5MsKkB7BYvQ": {
       "opening_date": "2025-06-21",
-      "recent_publish_date": "2026-12-13T18:20+09:00",
-      "recent_video_id": "xVq-ABf66j4",
-      "recent_video_title": "A Warm Cup, a Soft Song, and You | Golden Hour in Paris — Soft Romantic Pop for Two",
-      "recent_video_url": "https://www.youtube.com/watch?v=xVq-ABf66j4"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UC7yEsLM-HoXudngrD-4FIqg": {
       "opening_date": "2009-07-04",
-      "recent_publish_date": "2026-12-13T18:13+09:00",
-      "recent_video_id": "JP0Qr5UDEGw",
-      "recent_video_title": "Quiet Fireplace | 149 Minutes of Soft Crackling Fire Sounds, No Music",
-      "recent_video_url": "https://www.youtube.com/watch?v=JP0Qr5UDEGw"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UC_e-sbLkVgwJNYEeobolNog": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-10T13:40+09:00",
-      "recent_video_id": "YbjrM-f83nI",
-      "recent_video_title": "Easy Instrumentals for Slow Mornings — Owner-approved warm cafe jazz playlist",
-      "recent_video_url": "https://www.youtube.com/watch?v=YbjrM-f83nI"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UC7jOhyMa-FIrzZuea97z1Pw": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-13T18:10+09:00",
-      "recent_video_id": "QbZwooX-_Z0",
-      "recent_video_title": "Timeless Pieces for a Gentle Evening | Calm Classical Music for Reading & Relaxing",
-      "recent_video_url": "https://www.youtube.com/watch?v=QbZwooX-_Z0"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCKZsfAWyCmY0jckf4IWZrqw": {
       "opening_date": "2025-05-10",
-      "recent_publish_date": "2026-12-07T20:00+09:00",
-      "recent_video_id": "OajkPpUvc74",
-      "recent_video_title": "Seoul Lobby Café | Korean Acoustic Pop & K-pop Mix for Your Quiet Moments",
-      "recent_video_url": "https://www.youtube.com/watch?v=OajkPpUvc74"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCtNLZO07Oh3UnXPI2CjOgNg": {
       "opening_date": "",
@@ -319,24 +319,24 @@
     },
     "UCVBvZwodUF4s57KeNicxQ3w": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-05T21:08+09:00",
-      "recent_video_id": "vMKLsrH0EoY",
-      "recent_video_title": "December 5: One Day Became 381 | Montgomery #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=vMKLsrH0EoY"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCgNj-yS93A_fOHXXvG49fww": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-08-26T15:08+09:00",
-      "recent_video_id": "KUkPj90RfJQ",
-      "recent_video_title": "How the Assembly Line Changed America—One Moving Car at a Time",
-      "recent_video_url": "https://www.youtube.com/watch?v=KUkPj90RfJQ"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCLvy6kSpC8-7o3hnSrfQ47g": {
       "opening_date": "2026-08-08",
-      "recent_publish_date": "2026-08-25T23:30+09:00",
-      "recent_video_id": "bCQE1ogxmTE",
-      "recent_video_title": "How Hollywood’s Silent Studios Turned Dreams Into an Industry",
-      "recent_video_url": "https://www.youtube.com/watch?v=bCQE1ogxmTE"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCwh49EokdWFJqYFE_zA6XDQ": {
       "opening_date": "2026-08-08",
@@ -347,94 +347,94 @@
     },
     "UCdA24IuR-JE7qButWv5jLqA": {
       "opening_date": "2023-06-04",
-      "recent_publish_date": "2026-12-23T02:00+09:00",
-      "recent_video_id": "G_zFWxAjurY",
-      "recent_video_title": "Don't just memorize the answer. Try to explain why it's correct. Can you figure it out?",
-      "recent_video_url": "https://www.youtube.com/watch?v=G_zFWxAjurY"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-23T11:00+09:00",
-      "recent_video_id": "NgDZ5ObWxcE",
-      "recent_video_title": "Don't just memorize the answer. Try to explain why it's correct. Can you figure it out?",
-      "recent_video_url": "https://www.youtube.com/watch?v=NgDZ5ObWxcE"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "opening_date": "2021-02-20",
-      "recent_publish_date": "2026-12-22T22:00+09:00",
-      "recent_video_id": "YCtYfhFVriM",
-      "recent_video_title": "Don't just memorize the answer. Try to explain why it's correct. Can you figure it out?",
-      "recent_video_url": "https://www.youtube.com/watch?v=YCtYfhFVriM"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "opening_date": "2026-09-12",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "nYb5SwGprsY",
-      "recent_video_title": "B1-B2 中级词汇: 自信的 vs 缺乏安全感的 | 词义与发音 #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=nYb5SwGprsY"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCKvKhETLGPaRV3qfWv2bM2g": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "HqkCysBMPtQ",
-      "recent_video_title": "Vocabulário B1-B2: confiante vs inseguro | Significado e pronúncia #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=HqkCysBMPtQ"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCRZ0uc_bxKDMwz3noBBi9KQ": {
       "opening_date": "2025-05-10",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "urIpcM4KyDA",
-      "recent_video_title": "Từ vựng B1-B2: tự tin vs thiếu tự tin | Nghĩa & phát âm #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=urIpcM4KyDA"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UC91BpNSb4nUwD6jrpthK7FQ": {
       "opening_date": "2025-05-10",
-      "recent_publish_date": "2026-12-13T03:54+09:00",
-      "recent_video_id": "sz5RAOQctJk",
-      "recent_video_title": "Saw Palmetto After 60: What to Know Before You Buy",
-      "recent_video_url": "https://www.youtube.com/watch?v=sz5RAOQctJk"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCAizx0tPkRSol8sIhanN_QQ": {
       "opening_date": "2025-05-10",
-      "recent_publish_date": "2026-11-09T12:49+09:00",
-      "recent_video_id": "JnHN5Q1366E",
-      "recent_video_title": "시메오네 '오피셜' 작심 발언, 이강인 못해서 조기 교체 아니다...\"선수들 지적할 점 하나 없어, 활약 매우 만족\" #Shorts [SJ-SPORTS-20261109]",
-      "recent_video_url": "https://www.youtube.com/watch?v=JnHN5Q1366E"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCC_PcHMv-Uxpr00Pjw_J2Wg": {
       "opening_date": "2025-05-10",
-      "recent_publish_date": "2026-11-30T10:08+09:00",
-      "recent_video_id": "y02R0jdcM18",
-      "recent_video_title": "元気の味方、ビタミンCの秘密",
-      "recent_video_url": "https://www.youtube.com/watch?v=y02R0jdcM18"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCmt8f9yUT6iTxBys8eH4-Cg": {
       "opening_date": "2026-08-08",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "V-F5dpY6R48",
-      "recent_video_title": "Vocabulaire B1-B2: confiant vs peu sûr de soi | Sens et prononciation #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=V-F5dpY6R48"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCKF98zgzm7YRWlyMaoJJKIQ": {
       "opening_date": "2026-08-08",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "4bCLgPJXAB0",
-      "recent_video_title": "B1-B2-Wortschatz: selbstbewusst vs unsicher | Bedeutung & Aussprache #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=4bCLgPJXAB0"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UC9mvVEdL9Tllkit5v2Qv8UQ": {
       "opening_date": "2026-08-02",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "l_-sp_CNkII",
-      "recent_video_title": "Vocabulario B1-B2: seguro vs inseguro | Significado y pronunciación #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=l_-sp_CNkII"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     },
     "UCK8B-BM09Cz-ockaQYLL5LA": {
       "opening_date": "2026-09-12",
-      "recent_publish_date": "2026-12-03T08:17+09:00",
-      "recent_video_id": "seMxLUgKRTM",
-      "recent_video_title": "Vocabolario B1-B2: sicuro vs insicuro | Significato e pronuncia #Shorts",
-      "recent_video_url": "https://www.youtube.com/watch?v=seMxLUgKRTM"
+      "recent_publish_date": "",
+      "recent_video_id": "",
+      "recent_video_title": "",
+      "recent_video_url": ""
     }
   },
   "social": {}
