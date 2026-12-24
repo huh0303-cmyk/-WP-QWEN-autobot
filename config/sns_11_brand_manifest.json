@@ -1,0 +1,780 @@
+{
+  "schema_version": 1,
+  "as_of_kst": "2026-12-24",
+  "scope": "owner-approved 11 brands x 5 platforms = 55 slots",
+  "mode": "plan_only",
+  "owner_reported_open_counts": {
+    "facebook": 11,
+    "instagram": 11,
+    "threads": 8,
+    "tiktok": 4,
+    "x": 3
+  },
+  "owner_count_note": "Owner total only; no attribution to unverified brand slots; 55 slots are desired inventory, not connected accounts.",
+  "native_only": true,
+  "metricool_allowed": false,
+  "paid_allowed": false,
+  "brands": [
+    {
+      "key": "seoul_topik",
+      "name": "Seoul TOPIK",
+      "language": "ko",
+      "topic": "Korean vocabulary and TOPIK study"
+    },
+    {
+      "key": "english_express",
+      "name": "English Express",
+      "language": "en",
+      "topic": "Beginner practical English"
+    },
+    {
+      "key": "japanese_express",
+      "name": "Japanese Express",
+      "language": "ja",
+      "topic": "Beginner practical Japanese"
+    },
+    {
+      "key": "chinese_express",
+      "name": "Chinese Express",
+      "language": "zh",
+      "topic": "Beginner practical Chinese"
+    },
+    {
+      "key": "k_health365",
+      "name": "K-Health365",
+      "language": "ko",
+      "topic": "Evidence-based health and supplements"
+    },
+    {
+      "key": "k_beauty365",
+      "name": "K-Beauty365",
+      "language": "ko",
+      "topic": "Beauty and skincare"
+    },
+    {
+      "key": "k_life365",
+      "name": "K-Life365",
+      "language": "ko",
+      "topic": "Celebrity hot items and lifestyle"
+    },
+    {
+      "key": "k_trip365",
+      "name": "K-Trip365",
+      "language": "ko",
+      "topic": "Hotels and travel"
+    },
+    {
+      "key": "global_pick365",
+      "name": "Global Pick365",
+      "language": "ko",
+      "topic": "International reactions to Korea"
+    },
+    {
+      "key": "k_drama365",
+      "name": "K-Drama365",
+      "language": "ko",
+      "topic": "K-drama information"
+    },
+    {
+      "key": "seoul_journal",
+      "name": "Seoul Journal",
+      "language": "ko",
+      "topic": "Politics and current affairs"
+    }
+  ],
+  "platforms": [
+    "facebook",
+    "instagram",
+    "threads",
+    "tiktok",
+    "x"
+  ],
+  "destinations": [
+    {
+      "brand": "seoul_topik",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": "1128119143729384",
+      "identity": "HISTORICAL_PAGE_ID",
+      "evidence": "12/02 account master; native current identity and write task need recheck",
+      "legacy_adapter": "scripts/social_publish.py",
+      "legacy_key": "TOPIK",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_MANUAL_DRAFT_ONLY",
+      "public_profile_id": "61588777439380"
+    },
+    {
+      "brand": "seoul_topik",
+      "platform": "instagram",
+      "handle": "seoultopik1",
+      "account_id": "17841410825136018",
+      "identity": "OWNER_LOCKED_API_HISTORY",
+      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "legacy_adapter": "scripts/meta_12_publisher.py",
+      "legacy_key": "korean_sos1",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+    },
+    {
+      "brand": "seoul_topik",
+      "platform": "threads",
+      "handle": "seoultopik365",
+      "account_id": "29799482952988243",
+      "identity": "OWNER_LOCKED_API_HISTORY",
+      "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+      "legacy_adapter": "scripts/meta_12_publisher.py",
+      "legacy_key": "korean_sos1",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+    },
+    {
+      "brand": "seoul_topik",
+      "platform": "tiktok",
+      "handle": "seoultopik",
+      "account_id": null,
+      "identity": "OWNER_PROFILE_NO_FIXED_ID",
+      "evidence": "12/02 account master and 12/24 connected account verified; native creator scope and numeric ID not yet confirmed",
+      "legacy_adapter": "scripts/social_publish.py",
+      "legacy_key": "TOPIK",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_MANUAL_REVIEW_ONLY"
+    },
+    {
+      "brand": "seoul_topik",
+      "platform": "x",
+      "handle": "seoultopik",
+      "account_id": null,
+      "identity": "OWNER_PROFILE_NO_FIXED_ID",
+      "evidence": "12/24 connected account; standalone free X web blocked HTTP403; paid API forbidden",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "english_express",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": "1247951015067104",
+      "identity": "HISTORICAL_PAGE_ID",
+      "evidence": "12/02 account master prior language role; exact current page and token need recheck",
+      "legacy_adapter": "scripts/facebook_daily_lessons.py",
+      "legacy_key": "english",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY",
+      "public_profile_id": "61592457107609"
+    },
+    {
+      "brand": "english_express",
+      "platform": "instagram",
+      "handle": "english_express3",
+      "account_id": "17841441355349874",
+      "identity": "OWNER_LOCKED_API_HISTORY",
+      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "legacy_adapter": "scripts/meta_12_publisher.py",
+      "legacy_key": "english_sos1",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+    },
+    {
+      "brand": "english_express",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 old alias observed K-Health, not English",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "english_sos1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "english_express",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "Historical multilingual/English SIS profile; verify owner role before adopting",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "sis_languagecenter"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "english_express",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "english_xpress1"
+      ],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "japanese_express",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "japanese_express",
+      "platform": "instagram",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 identity mismatch; do not reuse prior Japanese token for K-Trip",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "japanese_sos1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "japanese_express",
+      "platform": "threads",
+      "handle": "japanese_express1",
+      "account_id": "29215504688106894",
+      "identity": "OWNER_LOCKED_API_HISTORY",
+      "evidence": "12/02 locked legacy numeric ID, 12/21 canonical handle, 12/24 profile verified; 12/23 API rejected",
+      "legacy_adapter": "scripts/meta_12_publisher.py",
+      "legacy_key": "japanese_sos1",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+    },
+    {
+      "brand": "japanese_express",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "Historical legacy account, not currently verified",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "_japanese_sos_1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "japanese_express",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "japanese_xpress"
+      ],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "chinese_express",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "chinese_express",
+      "platform": "instagram",
+      "handle": "chinese_express1",
+      "account_id": "17841411010918367",
+      "identity": "OWNER_LOCKED_API_HISTORY",
+      "evidence": "12/21 canonical account list + 12/23 readiness retained 12/22 exact API public receipt; 12/24 saved account switch list",
+      "legacy_adapter": "scripts/meta_12_publisher.py",
+      "legacy_key": "chinese_sos1",
+      "candidate_handles": [],
+      "adapter_status": "LEGACY_SCHEDULE_ONLY"
+    },
+    {
+      "brand": "chinese_express",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 old alias observed K-Life, not Chinese",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "chinese.sos1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "chinese_express",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "chinese_express",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "chinese_xpress"
+      ],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "k_health365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_health365",
+      "platform": "instagram",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_health365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_health365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_health365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "k_beauty365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_beauty365",
+      "platform": "instagram",
+      "handle": "kbeauty365",
+      "account_id": null,
+      "identity": "OWNER_SWITCH_LIST_ONLY",
+      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_beauty365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_beauty365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_beauty365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "k_life365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_life365",
+      "platform": "instagram",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_life365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_life365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_life365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "k_life365"
+      ],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "k_trip365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_trip365",
+      "platform": "instagram",
+      "handle": "ktrip365",
+      "account_id": null,
+      "identity": "OWNER_SWITCH_LIST_ONLY",
+      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_trip365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_trip365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_trip365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "global_pick365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "global_pick365",
+      "platform": "instagram",
+      "handle": "globalpick365",
+      "account_id": null,
+      "identity": "OWNER_SWITCH_LIST_ONLY",
+      "evidence": "12/24 current signed-in Instagram account switch list; numeric ID and API write unknown",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "global_pick365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "global_pick365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "global_pick365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "k_drama365",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_drama365",
+      "platform": "instagram",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_drama365",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_drama365",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "k_drama365",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 older profile/switch record; latest owner total only 3, exact active brand mapping unresolved",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "kdrama_365"
+      ],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    },
+    {
+      "brand": "seoul_journal",
+      "platform": "facebook",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "seoul_journal",
+      "platform": "instagram",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 identity mismatch; reverify",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "seoul_journal1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "seoul_journal",
+      "platform": "threads",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": "12/21 missing token; reverify",
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [
+        "seoul_journal1"
+      ],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "seoul_journal",
+      "platform": "tiktok",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "UNCONFIGURED"
+    },
+    {
+      "brand": "seoul_journal",
+      "platform": "x",
+      "handle": null,
+      "account_id": null,
+      "identity": "UNKNOWN",
+      "evidence": null,
+      "legacy_adapter": null,
+      "legacy_key": null,
+      "candidate_handles": [],
+      "adapter_status": "NATIVE_WEB_REVIEW_ONLY"
+    }
+  ]
+}
