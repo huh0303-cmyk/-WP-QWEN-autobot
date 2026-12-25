@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-25-wp_krealestate-4715eb1a", "claimed_at": "2026-12-25T20:43:49.105560+09:00", "run_id": 51779752340, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://krealestate365.com/foreign-resident-guide-to-apartment-leasing-and-property-purchasing-procedures-in-korea/", "published_at": "2026-12-25T11:48:32Z"}
