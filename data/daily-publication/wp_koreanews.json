@@ -1,1 +1,1 @@
-{"day": "2026-12-24", "status": "PUBLISHED", "public_url": "https://koreanews365.com/%EC%9C%A0%EC%97%94-%EC%95%88%EB%B3%B4%EB%A6%AC-%EC%86%8C%EB%A7%90%EB%A6%AC%EC%95%84-%EC%9E%84%EB%AC%B4-%EC%A7%80%EC%9B%90-%EA%B2%B0%EC%9D%98%EC%95%88-%EC%B1%84%ED%83%9D%EC%98%81%EA%B5%AD/", "published_at": "2026-12-23T22:07:47Z"}
+{"day": "2026-12-25", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-25-wp_koreanews-2fd92a1c", "claimed_at": "2026-12-25T12:39:17.275517+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "newsrooms-daily-publisher.yml"}
