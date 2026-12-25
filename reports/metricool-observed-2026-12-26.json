@@ -1,0 +1,9 @@
+{
+  "observed_at_kst": "2026-12-26T08:06:24.982440+09:00",
+  "brand_id": 7080348,
+  "connection_status": "REAUTHENTICATION_REQUIRED",
+  "error": "This app connection requires reauthentication before other actions on this app can succeed.",
+  "current_handles_verified": false,
+  "current_queue_verified": false,
+  "publication_attempted": false
+}

@@ -152,8 +152,8 @@
       "time_kst": "22:39"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "free_physical_memory_kib": 464680,
@@ -177,18 +177,15 @@
   "validation": "Four actualcards visuallyinspected: original/Latin/Hangulpronunciation+meaning/English/lesson/currentcanonicalhandle readable; fullCJK/pinyin present, no boxes/overlap. Strictthreephraseformat/render/glyph/width and sharedIGThreads checks passed; newage/numbers topics matchcourse. No codechange/redundanttests. ThreeactualLinux/GHApreviewJPEGs also visuallyinspected and match unchangeddailycache; clearCJK/pinyin/nooverlap.",
   "preview_run": 51194264620,
   "bounded_followup": {
-    "status": "ACTIVE",
-    "remaining_targets": [
-      "2026-12-23:instagram:chinese_sos1:1",
-      "2026-12-23:instagram:english_sos1:1",
-      "2026-12-23:instagram:korean_sos1:1"
-    ],
+    "status": "DELETED",
+    "remaining_targets": [],
     "automation_id": "3cfac195-c075-4d2b-b6a7-732d3ca06755",
     "checks_kst": [
       "2026-12-23T14:30:00+09:00",
       "2026-12-23T16:30:00+09:00"
     ],
-    "verification": "SupportedcreateACTIVE then exactlocalTOML id/kind/status/rule/targetthread readback; soleDec23temporarytask. Initialmissingdestination argument rejected beforecreation; corrected destination=thread. Daily sns-12 ACTIVE unchanged. Delete aftertargets terminal/final16:30/cutoff/datechange."
+    "verification": "RecoveredDec26: actualcompletedrun51270250364 threepublicreceipts; staleDec23temp deleted bysupportedAPI/localabsence. No oldslotredispatch.",
+    "reconciled_at_kst": "2026-12-26T08:06:24.982440+09:00"
   },
   "scope_evidence": "System-user credential metadata updated2026-12-12T11:05:05Z unchanged before actualsame-ID KO12/ZH11/EN12 publicwritesDec22. Currentreadonlypreview exactthreeID+canonicalhandle match; existingwriteproof retained. No credentialrenewal/currentdaypublic claimed.",
   "preview_ref": "codex/sns-daily-20261223",
@@ -211,5 +208,37 @@
     "threads:seoul_jisoo1": "Meta API HTTP 401",
     "threads:seoul_journal1": "missing_token"
   },
-  "preview_conclusion": "failure expected fromeligible12/prepared3/nineexistingholds; no publication/reservation. No extra retry. Preview branchref uses sameapprovedworker; due remainsmain."
+  "preview_conclusion": "failure expected fromeligible12/prepared3/nineexistingholds; no publication/reservation. No extra retry. Preview branchref uses sameapprovedworker; due remainsmain.",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "account_id": "17841411010918367",
+      "lesson_number": 12,
+      "id": "18112585616637577",
+      "public_url": "https://www.instagram.com/p/DhSB8HQDbEM/",
+      "published_at_kst": "2026-12-23T15:54:11.010622+09:00"
+    },
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "account_id": "17841441355349874",
+      "lesson_number": 13,
+      "id": "17984320655921220",
+      "public_url": "https://www.instagram.com/p/DhSB9rijTIK/",
+      "published_at_kst": "2026-12-23T15:54:23.011594+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "account_id": "17841410825136018",
+      "lesson_number": 13,
+      "id": "18420761995088216",
+      "public_url": "https://www.instagram.com/p/DhSB_KSDSrj/",
+      "published_at_kst": "2026-12-23T15:54:34.681373+09:00"
+    }
+  ]
 }

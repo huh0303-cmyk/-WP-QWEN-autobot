@@ -530,5 +530,28 @@
     "image_subtitle": "Asking and stating age in Chinese",
     "model": "gemini-2.5-flash-lite",
     "lesson_number": 13
+  },
+  "2026-12-26:english_sos1": {
+    "card_text": "① What is your phone number? · wuht iz yor fohn nuhm-ber\n왓 이즈 요어 폰 넘버 | 전화번호가 뭐예요?\nWhat is your phone number?\n\n② Here is my number. · heer iz mai nuhm-ber\n히어 이즈 마이 넘버 | 여기 제 번호예요\nHere is my number.\n\n③ Could you repeat the last four digits? · kood yoo ri-peet dhuh last for dij-its\n쿠드 유 리피트 더 라스트 포어 디지츠 | 마지막 네 자리를 다시 말해 주시겠어요?\nCould you repeat the last four digits?",
+    "model": "reviewed-lesson-014-2026-12-26",
+    "lesson_number": 14
+  },
+  "2026-12-26:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-26:chinese_sos1": {
+    "card_text": "① 你的电话号码是多少？ · nǐ de diànhuà hàomǎ shì duōshao\n니 더 뎬화 하오마 스 뚜오샤오 | 전화번호가 뭐예요?\nWhat is your phone number?\n\n② 这是我的号码。 · zhè shì wǒ de hàomǎ\n저 스 워 더 하오마 | 이것은 제 번호예요\nThis is my number.\n\n③ 请再说一遍后四位数字。 · qǐng zài shuō yí biàn hòu sì wèi shùzì\n칭 짜이 슈어 이 뺀 허우 쓰 웨이 슈쯔 | 끝 네 자리 숫자를 다시 말해 주세요\nPlease repeat the last four digits.",
+    "model": "reviewed-lesson-014-2026-12-26",
+    "lesson_number": 14
+  },
+  "2026-12-26:korean_sos1": {
+    "card_text": "① 전화번호가 뭐예요? · jeonhwabeonhoga mwoyeyo\n전화번호가 뭐예요 | 전화번호를 묻는 말\nWhat is your phone number?\n\n② 제 번호를 적어 주세요. · je beonhoreul jeogeo juseyo\n제 번호를 저거 주세요 | 내 번호를 써 달라는 부탁\nPlease write down my number.\n\n③ 전화번호를 다시 확인해 주세요. · jeonhwabeonhoreul dasi hwaginhae juseyo\n전화번호를 다시 화긴해 주세요 | 번호가 맞는지 다시 봐 달라는 부탁\nPlease check the phone number again.",
+    "model": "reviewed-lesson-014-2026-12-26",
+    "lesson_number": 14
   }
 }
