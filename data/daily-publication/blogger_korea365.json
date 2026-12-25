@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-25-blogger_korea365-c7c701c2", "claimed_at": "2026-12-25T21:42:47.476171+09:00", "run_id": 51786877953, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2026/12/chunsei-rental-deposit-safeguards-and.html", "published_at": "2026-12-25T04:43:57.659-08:00"}
