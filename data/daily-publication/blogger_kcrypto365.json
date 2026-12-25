@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-25-blogger_kcrypto365-05744ff4", "claimed_at": "2026-12-25T11:14:44.540928+09:00", "run_id": 51707777014, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://koreacrypto365.blogspot.com/2026/12/virtual-asset-committee-deliberation.html", "published_at": "2026-12-25T11:16:13.317+09:00"}
