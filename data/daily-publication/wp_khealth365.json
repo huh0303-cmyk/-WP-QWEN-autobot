@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-25-wp_khealth365-24cd9e80", "claimed_at": "2026-12-25T19:54:49.809419+09:00", "run_id": 51773766378, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://k-health365.com/%EC%95%84%EB%A5%B4%EA%B8%B0%EB%8B%8C-%EB%A7%88%EC%B9%B4-%EB%B3%B5%EC%9A%A9-%ED%9A%A8%EA%B3%BC-%ED%98%88%EC%95%A1-%EC%88%9C%ED%99%98%EA%B3%BC-%ED%99%9C%EB%A0%A5-%EC%A6%9D%EC%A7%84/", "published_at": "2026-12-25T10:59:43Z"}
