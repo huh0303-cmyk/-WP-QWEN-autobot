@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-blogger_kworld365_kpop-ee7a81a9", "claimed_at": "2026-12-26T06:14:52.993151+09:00", "run_id": 51849015996, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-album-unboxing-aesthetics-and.html", "published_at": "2026-12-25T13:16:01.964-08:00"}
