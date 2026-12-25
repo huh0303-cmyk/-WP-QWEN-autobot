@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-24T11:32:24.993696+09:00",
+  "checked_at_kst": "2026-12-25T11:35:26.486977+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -40,7 +40,7 @@
       "name": "CAFE_KPOP",
       "handle": "kpop_studio7",
       "subscribers": 7,
-      "views": 1125,
+      "views": 1128,
       "videos": 14,
       "connected": true
     },
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 424321,
-      "videos": 1408,
+      "views": 424709,
+      "videos": 1410,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 88,
-      "views": 65634,
-      "videos": 134,
+      "subscribers": 92,
+      "views": 68141,
+      "videos": 135,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 69,
-      "views": 44461,
-      "videos": 174,
+      "subscribers": 71,
+      "views": 46691,
+      "videos": 176,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 179,
+      "views": 181,
       "videos": 24,
       "connected": true
     },
@@ -176,7 +176,7 @@
       "name": "SPANISH_EXPRESS",
       "handle": "SIS_SpanishSurvival",
       "subscribers": 1,
-      "views": 1312,
+      "views": 1313,
       "videos": 23,
       "connected": true
     },

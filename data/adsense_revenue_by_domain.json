@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-24T11:21:18.674746+09:00",
+  "checked_at_kst": "2026-12-25T11:21:06.523459+09:00",
   "date_range": "YEAR_TO_DATE",
   "currency": "USD",
   "domains": {
@@ -18,7 +18,7 @@
     },
     {
       "domain": "jobkoreaglobal.com",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": null
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "domain": "korea365.org",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": null
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "domain": "koreainsurance365.com",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": null
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "domain": "koreanews365.com",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": true
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "domain": "koreawedding365.com",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": true
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "domain": "oliveyoungkorea.com",
-      "state": "NEEDS_ATTENTION",
+      "state": "GETTING_READY",
       "auto_ads_enabled": true
     },
     {
