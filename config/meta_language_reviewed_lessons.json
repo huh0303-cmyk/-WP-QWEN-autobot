@@ -238,5 +238,19 @@
       "card_text": "① How old are you? · hau ohld ar yoo\n하우 오울드 아 유 | 몇 살이에요?\nHow old are you?\n\n② I am twenty years old. · ai am twen-tee yeerz ohld\n아이 앰 트웬티 이어즈 오울드 | 저는 스무 살이에요\nI am twenty years old.\n\n③ My friend is nineteen years old. · mai frend iz nain-teen yeerz ohld\n마이 프렌드 이즈 나인틴 이어즈 오울드 | 제 친구는 열아홉 살이에요\nMy friend is nineteen years old.",
       "model": "reviewed-lesson-013-2026-12-23"
     }
+  },
+  "14": {
+    "korean_sos1": {
+      "card_text": "① 전화번호가 뭐예요? · jeonhwabeonhoga mwoyeyo\n전화번호가 뭐예요 | 전화번호를 묻는 말\nWhat is your phone number?\n\n② 제 번호를 적어 주세요. · je beonhoreul jeogeo juseyo\n제 번호를 저거 주세요 | 내 번호를 써 달라는 부탁\nPlease write down my number.\n\n③ 전화번호를 다시 확인해 주세요. · jeonhwabeonhoreul dasi hwaginhae juseyo\n전화번호를 다시 화긴해 주세요 | 번호가 맞는지 다시 봐 달라는 부탁\nPlease check the phone number again.",
+      "model": "reviewed-lesson-014-2026-12-26"
+    },
+    "english_sos1": {
+      "card_text": "① What is your phone number? · wuht iz yor fohn nuhm-ber\n왓 이즈 요어 폰 넘버 | 전화번호가 뭐예요?\nWhat is your phone number?\n\n② Here is my number. · heer iz mai nuhm-ber\n히어 이즈 마이 넘버 | 여기 제 번호예요\nHere is my number.\n\n③ Could you repeat the last four digits? · kood yoo ri-peet dhuh last for dij-its\n쿠드 유 리피트 더 라스트 포어 디지츠 | 마지막 네 자리를 다시 말해 주시겠어요?\nCould you repeat the last four digits?",
+      "model": "reviewed-lesson-014-2026-12-26"
+    },
+    "chinese_sos1": {
+      "card_text": "① 你的电话号码是多少？ · nǐ de diànhuà hàomǎ shì duōshao\n니 더 뎬화 하오마 스 뚜오샤오 | 전화번호가 뭐예요?\nWhat is your phone number?\n\n② 这是我的号码。 · zhè shì wǒ de hàomǎ\n저 스 워 더 하오마 | 이것은 제 번호예요\nThis is my number.\n\n③ 请再说一遍后四位数字。 · qǐng zài shuō yí biàn hòu sì wèi shùzì\n칭 짜이 슈어 이 뺀 허우 쓰 웨이 슈쯔 | 끝 네 자리 숫자를 다시 말해 주세요\nPlease repeat the last four digits.",
+      "model": "reviewed-lesson-014-2026-12-26"
+    }
   }
 }
