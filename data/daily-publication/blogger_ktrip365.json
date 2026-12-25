@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-25-blogger_ktrip365-2aed0c2a", "claimed_at": "2026-12-25T09:43:43.377488+09:00", "run_id": 51696099833, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://k-trip365.blogspot.com/2026/12/four-day-independent-seoul-to-chuncheon.html", "published_at": "2026-12-25T09:44:49.346+09:00"}
