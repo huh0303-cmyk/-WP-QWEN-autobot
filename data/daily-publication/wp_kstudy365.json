@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-wp_kstudy365-f575027b", "claimed_at": "2026-12-26T07:12:22.934564+09:00", "run_id": 51855692122, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://kstudy365.com/common-document-verification-errors-in-university-admissions/", "published_at": "2026-12-25T22:16:26Z"}
