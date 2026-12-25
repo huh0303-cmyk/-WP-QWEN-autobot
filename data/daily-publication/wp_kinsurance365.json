@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-25-wp_kinsurance365-c1b54bb2", "claimed_at": "2026-12-25T15:42:08.741083+09:00", "run_id": 51741501718, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/statutory-health-insurance-rules-and-expat-enrollment-standards-in-korea/", "published_at": "2026-12-25T06:45:32Z"}
