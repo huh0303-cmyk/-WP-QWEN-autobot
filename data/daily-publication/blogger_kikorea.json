@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-blogger_kikorea-3fc0aa4a", "claimed_at": "2026-12-26T16:39:37.855872+09:00", "run_id": 51916746783, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://ki-korea.blogspot.com/2026/12/quantitative-review-of-inbound-foreign.html", "published_at": "2026-12-25T23:40:54.881-08:00"}
