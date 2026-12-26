@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-26-blogger_koreataxlaw-2c49479e", "claimed_at": "2026-12-26T22:06:33.095040+09:00", "run_id": 51951981844, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/foreign-worker-severance-pay-claims-and.html", "published_at": "2026-12-26T05:07:37.230-08:00"}
