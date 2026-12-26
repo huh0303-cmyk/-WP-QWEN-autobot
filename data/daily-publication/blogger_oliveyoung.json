@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-blogger_oliveyoung-9ec17998", "claimed_at": "2026-12-26T11:42:51.670233+09:00", "run_id": 51885604088, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://beauty.k-health365.com/2026/12/selecting-korean-skincare-formulations.html", "published_at": "2026-12-26T11:44:13.933+09:00"}
