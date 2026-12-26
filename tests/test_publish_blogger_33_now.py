@@ -20,6 +20,25 @@ def test_result_artifact_uses_workflow_artifacts_directory():
     assert RESULT.as_posix().endswith("/artifacts/blogger-33-public-results.json")
 
 
+def test_tax_blog_prompt_uses_character_based_english_word_budget(monkeypatch):
+    import pytest
+    from scripts import publish_blogger_33_now as publisher
+
+    site = next(site for site in load_sites() if site["key"] == "koreataxlaw")
+    prompts = []
+
+    def capture(prompt, **_kwargs):
+        prompts.append(prompt)
+        raise RuntimeError("captured prompt")
+
+    monkeypatch.setattr(publisher, "blogger_generate_with_fallback", capture)
+    with pytest.raises(RuntimeError, match="captured prompt"):
+        publisher.generate(site)
+
+    assert "375-462 words TOTAL" in prompts[0]
+    assert "3000-3700 visible characters" in prompts[0]
+
+
 def test_expired_affiliate_catalog_is_an_optional_footer_not_a_publication_gate():
     source = Path(__file__).resolve().parents[1].joinpath("scripts", "publish_blogger_33_now.py").read_text(encoding="utf-8")
     assert "BLOGGER_AFFILIATE_FOOTER_OMITTED" in source
