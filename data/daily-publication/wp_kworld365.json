@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-wp_kworld365-44b6743e", "claimed_at": "2026-12-26T21:25:24.623902+09:00", "run_id": 51947423220, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://kworld365.com/verified-release-schedules-and-agency-touring-protocols-for-major-k-pop-artists/", "published_at": "2026-12-26T12:28:51Z"}
