@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-blogger_ktrip365-a11908dd", "claimed_at": "2026-12-26T14:34:42.170028+09:00", "run_id": 51903690444, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://k-trip365.blogspot.com/2026/12/seoul-to-boseong-green-tea-fields-two.html", "published_at": "2026-12-26T14:35:45.800+09:00"}
