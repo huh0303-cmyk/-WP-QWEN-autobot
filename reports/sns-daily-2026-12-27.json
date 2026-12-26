@@ -1,0 +1,187 @@
+{
+  "day_kst": "2026-12-27",
+  "prepared_lessons": {
+    "english_sos1": 15,
+    "japanese_sos1": 8,
+    "chinese_sos1": 15,
+    "korean_sos1": 15
+  },
+  "slots": [
+    {
+      "slot_id": "2026-12-27:threads:korean_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "seoultopik365",
+      "slot": 1,
+      "time_kst": "08:48"
+    },
+    {
+      "slot_id": "2026-12-27:threads:seoul_journal1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "10:16"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "10:30"
+    },
+    {
+      "slot_id": "2026-12-27:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "11:22"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "11:49"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "slot": 1,
+      "time_kst": "12:25"
+    },
+    {
+      "slot_id": "2026-12-27:threads:english_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "12:41"
+    },
+    {
+      "slot_id": "2026-12-27:threads:chinese_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "13:37"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "15:37"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "16:05"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "17:31"
+    },
+    {
+      "slot_id": "2026-12-27:threads:seoul_journal1:2",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "18:07"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:english_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "slot": 1,
+      "time_kst": "18:47"
+    },
+    {
+      "slot_id": "2026-12-27:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-27",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "19:50"
+    },
+    {
+      "slot_id": "2026-12-27:threads:japanese_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_express1",
+      "slot": 1,
+      "time_kst": "20:29"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:korean_sos1:1",
+      "date_kst": "2026-12-27",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "slot": 1,
+      "time_kst": "21:55"
+    }
+  ],
+  "publication_attempted": false,
+  "published_destination_count": 0,
+  "total_destination_count": 12,
+  "all_scope_completed": false,
+  "rendered_cards": [
+    "artifacts/sns-2026-12-27/english_sos1.png",
+    "artifacts/sns-2026-12-27/japanese_sos1.png",
+    "artifacts/sns-2026-12-27/chinese_sos1.png",
+    "artifacts/sns-2026-12-27/korean_sos1.png"
+  ],
+  "visually_checked_cards": [
+    "artifacts/sns-2026-12-27/english_sos1.png",
+    "artifacts/sns-2026-12-27/japanese_sos1.png",
+    "artifacts/sns-2026-12-27/chinese_sos1.png",
+    "artifacts/sns-2026-12-27/korean_sos1.png"
+  ],
+  "preview_run": null,
+  "tts_attempted": false,
+  "free_physical_memory_kib": 4190528,
+  "tts_status": "HOLD: D: unavailable again; bothHFhubjunctiontargets inaccessible, Qwenoffline snapshotunavailable. Whispertinyexists. No torch/modelimport/retry/download/volumechange. CPUruntimehold also remains aftercache restoration pending meaningfulresourcechange.",
+  "native_status": "CurrentMetricool supportedbrand/queue reads restored: brand7080348 IGseoultopik differs approvedseoultopik1, TikTokseoultopik, FBabsent; queriedDec26-27queueempty. No newqueue/retry/payment. No verifiednewKoreanvideo dueTTS hold.",
+  "native_current_verified": true,
+  "source_provenance": "ActualacceptedDec26 threeIG14postIDs17893309005486567/18129384760898002/17903993529476637 yields allnext15(dates); Japanese8unpostedretained. No preview/reservationadvance.",
+  "validation": "Four actualcards visuallyinspected: original/Latin/Hangulpronunciation+meaning/English/visiblelesson/currentcanonicalhandle readable; fullCJK/pinyin complete, no boxes/overlap. Strictphrase/render/glyph/width/sharedIGThreads checks passed. Originaldate-question examples, no claimedactualpersonaldate. No codechange/redundanttests.",
+  "bounded_followup": {
+    "status": "NOT_CREATED_YET",
+    "remaining_targets": [
+      "2026-12-27:instagram:chinese_sos1:1",
+      "2026-12-27:instagram:english_sos1:1",
+      "2026-12-27:instagram:korean_sos1:1"
+    ]
+  }
+}
