@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -178,10 +178,8 @@
   "source_provenance": "ActualacceptedKO13/EN13Dec23 andZH13Dec24; allnext14(telephone numbers), Japanese8unposted. No inventedDec25progress.",
   "validation": "Four actualcards visuallyinspected: fullCJK/pinyin/Latin/Hangulpronunciation+meaning/English/visiblelesson/currenthandle readable; no boxes/overlap. Strictphrase/render/glyph/width/sharedIGThreads gates passed. Originalreviewedcopy avoids contentgeneration429; no codechange.",
   "bounded_followup": {
-    "status": "ACTIVE",
-    "remaining_targets": [
-      "2026-12-26:instagram:korean_sos1:1"
-    ],
+    "status": "DELETED",
+    "remaining_targets": [],
     "automation_id": "bc494453-258f-4976-812d-005cddef2e44",
     "checks_kst": [
       "2026-12-26T15:00:00+09:00",
@@ -189,7 +187,9 @@
     ],
     "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread confirmed. No todaytemporarytask beforecreate; daily sns-12 ACTIVE. Delete allterminal/final21:00/cutoff/datechange.",
     "first_check": "Late15:00check arrived16:44KST. CN14/EN14 alreadypublic via naturalschedule51910075036; no dispatch. Korean14 future20:36 and noattempt. Keep existing final21:00 ACTIVE.",
-    "last_checked_at_kst": "2026-12-26T16:46:14.850546+09:00"
+    "last_checked_at_kst": "2026-12-26T16:46:14.850546+09:00",
+    "deleted_at_kst": "2026-12-26T21:07:55.012255+09:00",
+    "final_check": "21:00finalcheck afterKorean20:36; no currenttargetreservation/uncertainrow and no queued/running publisher. main due dispatchedonce51944731460. Allthree14 exactpublic; supportedAPI deleteStatusdeleted/localTOMLabsent; daily sns-12 ACTIVE."
   },
   "preview_ref": "codex/sns-daily-20261226",
   "preview_reverify_identity": true,
@@ -233,11 +233,19 @@
       "public_url": "https://www.instagram.com/p/DhZuY15DcqX/",
       "lesson_number": 14,
       "published_at_kst": "2026-12-26T15:37:15.951392+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "account_id": "17841410825136018",
+      "expected_handle": "seoultopik1",
+      "id": "17903993529476637",
+      "public_url": "https://www.instagram.com/p/DhaUCyZncsN/",
+      "lesson_number": 14,
+      "published_at_kst": "2026-12-26T21:06:19.401167+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-26:instagram:korean_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 51910075036,
@@ -248,6 +256,16 @@
       "skipped_blocked_due_destinations": 5,
       "unexpected_failures": 0,
       "meaning": "Two currentdaypublic destinations; Korean14 future, ninewhole-scopeholds unchanged. No additionalworkflowcall."
+    },
+    {
+      "run_id": 51944731460,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 7,
+      "unexpected_failures": 0,
+      "meaning": "Korean14 exactcurrentdaypublic; CN14/EN14 preserved withoutrepeat. Today3/12; ninewhole-scopeholds unchanged."
     }
   ]
 }

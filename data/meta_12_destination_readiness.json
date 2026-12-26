@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-26T16:46:14.850546+09:00",
+  "updated_at_kst": "2026-12-26T21:07:55.012255+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -51,13 +51,13 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T19:38:30.568224+09:00",
       "test_published_at_kst": "2026-11-23T19:38:46.021980+09:00",
-      "last_checked_run_id": "51861917616",
-      "current_readiness": "PREVIEW_READY; latestactualsame-IDwriteproof retained, no Dec26publicyet",
-      "last_verified_public_id": "18420761995088216",
-      "last_verified_public_url": "https://www.instagram.com/p/DhSB_KSDSrj/",
+      "last_checked_run_id": "51944731460",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "17903993529476637",
+      "last_verified_public_url": "https://www.instagram.com/p/DhaUCyZncsN/",
       "last_verified_account_id": "17841410825136018",
       "expected_handle": "seoultopik1",
-      "write_scope_evidence": "ActualMetaAPIpublication/readback 2026-12-23T15:54:34.681373+09:00 https://www.instagram.com/p/DhSB_KSDSrj/; systemusercredentialmetadata unchangedDec12; Dec26identitymatch"
+      "write_scope_evidence": "Actual2026-12-26 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhaUCyZncsN/"
     },
     {
       "test_public_url": "",
