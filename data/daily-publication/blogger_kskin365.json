@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-blogger_kskin365-b2028519", "claimed_at": "2026-12-26T20:27:40.799748+09:00", "run_id": 51941130230, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/beta-sitosterol-and-plant-sterol.html", "published_at": "2026-12-26T03:28:35.880-08:00"}
