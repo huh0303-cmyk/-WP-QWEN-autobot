@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_kinsurance365-ff4bba26", "claimed_at": "2026-12-27T07:10:28.567352+09:00", "run_id": 52016117321, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/expats-losing-nhis-coverage-reasons-why-foreign-residents-risk-public-health-suspension/", "published_at": "2026-12-26T22:12:20Z"}
