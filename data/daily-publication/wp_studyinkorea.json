@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-26-wp_studyinkorea-6f93823a", "claimed_at": "2026-12-26T10:19:52.747076+09:00", "run_id": 51876661103, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/presenting-at-an-academic-student-conference-in-korea-requires-managing-presentation-grants-and-language-support/", "published_at": "2026-12-26T01:23:10Z"}
