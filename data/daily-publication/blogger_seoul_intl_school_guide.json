@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-26-blogger_seoul_intl_school_guide-4b799d95", "claimed_at": "2026-12-26T10:41:42.642220+09:00", "run_id": 51879020968, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://seoulintlschoolguide.blogspot.com/2026/12/seoul-foreign-academy-selection-ib.html", "published_at": "2026-12-25T17:42:59.665-08:00"}
