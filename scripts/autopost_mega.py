@@ -4113,23 +4113,30 @@ def main():
 
     ok=fail=skip=0
 
+    # An isolated run needs only its own title history. Preloading every site
+    # delays the target and can exhaust the job timeout during remote outages.
+    target_site_url = os.getenv("TARGET_SITE_URL", "").strip()
+    site_filter_url = os.getenv("SITE_FILTER_URL", "").strip()
+
     # ★ 2026-07-28: 예전엔 뉴스모드 2개 사이트만 최근 제목을 미리 불러왔음.
     #   블로그모드 26개 사이트는 이 캐시가 없어 load_keyword()의 중복주제
     #   방지(_keyword_recently_covered)가 작동하지 않았다 — 전체 사이트로 확장.
-    print("📋 전체 사이트 최근 발행 제목 사전 로드 (중복 주제 방지)...")
+    print("📋 발행 대상 사이트 최근 제목 사전 로드 (중복 주제 방지)...")
     for s in SITES_CONFIG:
+        if target_site_url and s["url"] != target_site_url:
+            continue
+        if site_filter_url and s["url"] != site_filter_url:
+            continue
         pw=os.getenv(s["wp_pass_env"],"")
         if pw: fetch_recent_wp_titles(s["url"],pw)
 
     # 2026-08-17: 특정 사이트 하나만 지금 바로 글 1건 발행하고 싶을 때
     # (예: k-health365.com 단발 테스트) 슬롯 로직을 무시하고 강제 발행.
-    target_site_url = os.getenv("TARGET_SITE_URL", "").strip()
     # 2026-08-19: 27개 사이트가 하루 한 순간에 몰려서 발행되면 "같은 운영자가
     # 굴리는 네트워크"라는 신호를 구글에 그대로 주는 꼴이라(사용자 지적),
     # publish_scheduler.py가 사이트마다 각자 다른 랜덤 시각을 잡아 이 스크립트를
     # 사이트 하나씩 개별 디스패치한다. TARGET_SITE_URL(강제발행, n=1로 슬롯 무시)과
     # 달리 이건 get_slot_posts의 주기/페이싱 로직은 그대로 존중하고 대상 사이트만 좁힌다.
-    site_filter_url = os.getenv("SITE_FILTER_URL", "").strip()
 
     for site in SITES_CONFIG:
         url=site["url"]; theme=site["theme"]
