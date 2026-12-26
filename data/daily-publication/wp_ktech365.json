@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-26-wp_ktech365-71e5a3c4", "claimed_at": "2026-12-26T16:39:41.971411+09:00", "run_id": 51916752762, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://ktech365.com/south-korea-sets-strict-compliance-metrics-for-ai-fast-track-program-eligibility/", "published_at": "2026-12-26T07:43:35Z"}
