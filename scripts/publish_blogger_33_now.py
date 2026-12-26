@@ -179,8 +179,13 @@ def generate(site: dict, hint: str = "", recent_titles: list[str] | None = None)
     plan, formats = editorial_plan(site["key"])
     lo, hi = (plan.get("chars") or [3000, 3500])[:2]
     cap = min(4400, max(3800, hi + 400))
+    # The word budget includes headings, lists and FAQ. The old 6.3-character
+    # divisor repeatedly produced 4,500+ visible characters on legal articles,
+    # even after the length-repair retries. Keep the explicit character gate;
+    # this is only a more realistic first-draft budget for English prose.
+    english_words = f"{int(lo / 8)}-{int(hi / 8)} words"
     lang_rule = (lang_rule.replace("3000-3500", f"{lo}-{hi}").replace("3000~3500", f"{lo}~{hi}")
-                 .replace("3800", str(cap)).replace("480-540 words", f"{int(lo / 6.3)}-{int(hi / 6.3)} words"))
+                 .replace("3800", str(cap)).replace("480-540 words", english_words))
     fmt = plan.get("format", "")
     fmt_rule = NEWS_BRIEF if fmt == "news_brief" else formats.get(fmt, "")
     requested_topic = os.environ.get("BLOGGER_TOPIC_HINT", "").strip()
