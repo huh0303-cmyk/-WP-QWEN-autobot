@@ -1,0 +1,17 @@
+{
+  "observed_at_kst": "2026-12-27T08:07:21.872792+09:00",
+  "brand_id": 7080348,
+  "connection_status": "READ_ACCESS_RESTORED",
+  "current_handles": {
+    "instagram": "seoultopik",
+    "tiktok": "seoultopik",
+    "facebook": null
+  },
+  "range_kst": [
+    "2026-12-26T00:00:00+09:00",
+    "2026-12-27T23:59:59+09:00"
+  ],
+  "scheduled_posts": [],
+  "publication_attempted": false,
+  "note": "Supportedbrand/queue reads succeeded; no tokenrenewal or writepermission inferred. Historicalaccountlimit not claimedcurrenterror."
+}
