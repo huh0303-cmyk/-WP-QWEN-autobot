@@ -71,6 +71,28 @@ def indexed_sitemap_count(h, prop):
     return None, "GSC_PAGE_INDEXING_REPORT_UI_ONLY"
 
 
+def apply_core_index(rows, records):
+    """Overlay fresh URL-Inspection published-post counts on dashboard rows.
+
+    This is deliberately a separate metric from google_indexed (the Page
+    Indexing report total, which the API does not expose and which is only
+    refreshed by a manual UI snapshot). google_indexed_posts can be collected
+    every day, so its delta is the daily index movement signal.
+    """
+    by_url = {str(r.get("url", "")).rstrip("/").lower(): r for r in records}
+    for row in rows:
+        metric = by_url.get(str(row.get("url", "")).rstrip("/").lower(), {})
+        row["google_indexed_posts"] = metric.get("indexed")
+        row["google_indexed_posts_delta"] = metric.get("indexed_delta")
+        row["google_indexed_posts_confirmed"] = metric.get("index_confirmed")
+        row["google_indexed_posts_unknown"] = metric.get("index_unknown")
+        row["google_indexed_posts_total"] = metric.get("index_total")
+        row["google_indexed_posts_partial"] = bool(metric.get("index_partial", True))
+        row["google_indexed_posts_checked_at"] = metric.get("index_checked_at")
+        row["google_indexed_posts_source"] = metric.get("index_source")
+    return rows
+
+
 def kst_publish_date(value, *, assume_utc=False):
     """Normalize a public publication timestamp before taking its Korean date."""
     if not isinstance(value, str) or not value.strip():
@@ -434,6 +456,7 @@ def main():
     # sourced from the Blogger Total Pageviews widget/API, not conflated here.
     try:
         metrics = json.loads((ROOT / "data" / "core_metrics_latest.json").read_text(encoding="utf-8"))
+        apply_core_index(rows, metrics.get("records", []))
         visitor_by_url = {str(x.get("url", "")).rstrip("/").lower(): x for x in metrics.get("records", [])}
         for row in rows:
             metric = visitor_by_url.get(str(row.get("url", "")).rstrip("/").lower(), {})
@@ -442,7 +465,7 @@ def main():
                 row["total_visitors_delta"] = metric.get("total_delta")
                 row["visitor_total_checked_at"] = metric.get("visitor_checked_at") or metrics.get("generated_at")
     except (OSError, ValueError, TypeError):
-        pass
+        apply_core_index(rows, [])
     rows.sort(key=lambda r: (r["clicks"] is None, -(r["clicks"] or 0), -(r["impressions"] or 0), r["site"]))
     for i, r in enumerate(rows, 1):
         r["rank"] = i
@@ -464,9 +487,10 @@ def main():
         "generated_at": now.isoformat(), "reference_date": ref.isoformat(),
         "blogspot_content_metadata_checked_at": now.isoformat(),
         "blogger_pageviews": blogger_pageviews,
-        "basis": "매일 07:00 KST 갱신 · GSC 검색 클릭·노출 기준일은 3일 전(GSC 지연 반영) · 클릭수는 사이트 방문자 수가 아님 · 색인수는 GSC 사이트맵 보고값이며 노출 페이지 수가 아님.",
+        "basis": "매일 07:00 KST 갱신 · GSC 검색 클릭·노출 기준일은 3일 전(GSC 지연 반영) · 클릭수는 사이트 방문자 수가 아님 · google_indexed는 GSC 페이지 색인 보고서 총수(수동 UI 스냅샷, checked_at 확인) · google_indexed_posts는 매일 URL Inspection으로 검사한 발행글 색인 수이며 카테고리·태그 포함 전체 페이지 수와 다름.",
         "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
-    hist[ref.isoformat()] = {r["site"]: {"content": r["content"], "google_indexed": r.get("google_indexed")} for r in rows}
+    hist[ref.isoformat()] = {r["site"]: {"content": r["content"], "google_indexed": r.get("google_indexed"),
+        "google_indexed_posts": r.get("google_indexed_posts")} for r in rows}
     for k in sorted(hist)[:-60]:
         del hist[k]
     HIST.write_text(json.dumps(hist, ensure_ascii=False), encoding="utf-8")

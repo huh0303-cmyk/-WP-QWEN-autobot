@@ -33,6 +33,50 @@ def published_wordpress_urls(url, with_dates=False):
     return posts if with_dates else urls
 
 
+def parse_blogger_feed(payload):
+    """Return (alternate post URLs, total) from Blogger's public JSON feed."""
+    feed = payload.get("feed", {}) if isinstance(payload, dict) else {}
+    total = int(feed.get("openSearch$totalResults", {}).get("$t", 0))
+    urls = []
+    for entry in feed.get("entry", []) or []:
+        for link in entry.get("link", []) or []:
+            if link.get("rel") == "alternate" and link.get("href"):
+                urls.append(link["href"])
+                break
+    return urls, total
+
+
+def published_blogger_urls(url):
+    """Collect every published Blogger post URL from the public feed.
+
+    The Blogger API OAuth grant used by the daily workflow currently fails for
+    the portfolio, which left every Blogspot row without an inspection
+    inventory. Public blogs expose the same published-post inventory through
+    the Atom JSON feed, so index inspection does not need that grant.
+    """
+    urls, start, expected = [], 1, None
+    while True:
+        response = requests.get(
+            url.rstrip("/") + "/feeds/posts/default",
+            params={"alt": "json", "max-results": 500, "start-index": start},
+            timeout=30,
+        )
+        response.raise_for_status()
+        page_urls, total = parse_blogger_feed(response.json())
+        if expected is not None and total != expected:
+            raise ValueError("Publication inventory changed during collection")
+        expected = total
+        urls.extend(page_urls)
+        if len(urls) >= expected:
+            break
+        if not page_urls:
+            raise ValueError("Incomplete publication inventory")
+        start += len(page_urls)
+    if len(set(urls)) != expected:
+        raise ValueError("Incomplete or duplicate publication inventory")
+    return urls
+
+
 def unavailable(row, reason):
     row.update(indexed=None, indexed_delta=None, index_partial=True,
                index_checked_at=None, index_total=row.get("total_posts"),
@@ -73,6 +117,16 @@ def refresh(report, history):
                 row["posts_delta"] = delta(row["total_posts"], old.get(url, {}).get("total_posts"))
             except (requests.RequestException, ValueError, KeyError):
                 return unavailable(row, "색인 검사 대상 글 목록 수집 실패")
+        if row["platform"] == "blogger" and len(row.get("published_urls", [])) != row.get("total_posts"):
+            try:
+                row["published_urls"] = published_blogger_urls(url)
+                row["total_posts"] = len(row["published_urls"])
+                row["posts_checked_at"] = datetime.now(KST).isoformat()
+                row["posts_delta"] = delta(row["total_posts"], old.get(url, {}).get("total_posts"))
+                row["errors"] = [e for e in row.get("errors", [])
+                                 if e not in ("Blogger API 수집 실패·권한 확인", "색인 검사 대상 글 수 미확인")]
+            except (requests.RequestException, ValueError, KeyError):
+                return unavailable(row, "색인 검사 대상 글 목록 수집 실패")
         if row.get("total_posts") is None:
             return unavailable(row, "색인 검사 대상 글 수 미확인")
         urls = row.get("published_urls", [])
@@ -111,6 +165,9 @@ def refresh(report, history):
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         prepared = [item for item in pool.map(prepare, report["records"]) if isinstance(item, tuple)]
+    # URL Inspection quota is 2,000/day and 600/min per property. Keep a
+    # safety margin; any inventory above the cap stays explicitly unknown.
+    prepared = [(row, prop, urls[:1900]) for row, prop, urls in prepared]
     counts_by_site = [Counter(indexed=0, unindexed=0, unknown=0) for _ in prepared]
     reasons_by_site = [Counter() for _ in prepared]
     # Interleave one URL per site before submitting the next URL from any site.
@@ -122,8 +179,10 @@ def refresh(report, history):
     for index, (row, prop, urls) in enumerate(prepared):
         url = row["url"].rstrip("/")
         counts, reasons = counts_by_site[index], reasons_by_site[index]
+        counts["unknown"] += max(0, (row.get("total_posts") or len(urls)) - len(urls))
         row.update(indexed=counts["indexed"] if not counts["unknown"] else None, index_confirmed=counts["indexed"],
-            index_unknown=counts["unknown"], index_unindexed=counts["unindexed"], index_total=len(urls),
+            index_unknown=counts["unknown"], index_unindexed=counts["unindexed"],
+            index_total=row.get("total_posts") or len(urls),
             index_partial=bool(counts["unknown"]), index_checked_at=datetime.now(KST).isoformat(),
             index_source="Google URL Inspection API · published posts only", index_reasons=dict(reasons), index_property=prop)
         previous = old.get(url, {})
