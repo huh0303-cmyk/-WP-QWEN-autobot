@@ -1545,7 +1545,7 @@
     "published_at_kst": "2026-12-26T15:37:15.951392+09:00"
   },
   "2026-12-26:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -1569,6 +1569,9 @@
     },
     "lesson_number": 14,
     "caption": "📚 오늘의 한국어 초급 · 14강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 전화번호가 뭐예요? · jeonhwabeonhoga mwoyeyo\n전화번호가 뭐예요 | 전화번호를 묻는 말\nWhat is your phone number?\n\n② 제 번호를 적어 주세요. · je beonhoreul jeogeo juseyo\n제 번호를 저거 주세요 | 내 번호를 써 달라는 부탁\nPlease write down my number.\n\n③ 전화번호를 다시 확인해 주세요. · jeonhwabeonhoreul dasi hwaginhae juseyo\n전화번호를 다시 화긴해 주세요 | 번호가 맞는지 다시 봐 달라는 부탁\nPlease check the phone number again."
+    "card_text": "① 전화번호가 뭐예요? · jeonhwabeonhoga mwoyeyo\n전화번호가 뭐예요 | 전화번호를 묻는 말\nWhat is your phone number?\n\n② 제 번호를 적어 주세요. · je beonhoreul jeogeo juseyo\n제 번호를 저거 주세요 | 내 번호를 써 달라는 부탁\nPlease write down my number.\n\n③ 전화번호를 다시 확인해 주세요. · jeonhwabeonhoreul dasi hwaginhae juseyo\n전화번호를 다시 화긴해 주세요 | 번호가 맞는지 다시 봐 달라는 부탁\nPlease check the phone number again.",
+    "id": "17903993529476637",
+    "public_url": "https://www.instagram.com/p/DhaUCyZncsN/",
+    "published_at_kst": "2026-12-26T21:06:19.401167+09:00"
   }
 }
