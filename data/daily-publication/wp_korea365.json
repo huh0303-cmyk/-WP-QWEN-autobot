@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-26-wp_korea365-5cf6a567", "claimed_at": "2026-12-26T12:43:01.867409+09:00", "run_id": 51892029366, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://korea365.org/2026-transit-card-top-up-methods-for-daily-commuters-in-korea/", "published_at": "2026-12-26T03:46:36Z"}
