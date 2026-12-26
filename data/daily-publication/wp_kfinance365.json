@@ -1,1 +1,1 @@
-{"day": "2026-12-25", "status": "PUBLISHED", "public_url": "https://kfinance365.com/foreign-resident-bank-verification-rules-and-daily-transfer-caps/", "published_at": "2026-12-25T12:46:30Z"}
+{"day": "2026-12-26", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-26-wp_kfinance365-8e24970f", "claimed_at": "2026-12-26T19:27:00.343671+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
