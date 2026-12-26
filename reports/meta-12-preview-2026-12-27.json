@@ -1,0 +1,89 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-27:instagram:chinese_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese_express1",
+      "at_kst": "2026-12-27T08:08:54.775626+09:00",
+      "content_sha256": "19321c8de61edf01713ab6b58d1eb418f7cc1dbd34a06d3c254d10a9916bd15a",
+      "content_model": "reviewed-lesson-015-2026-12-27",
+      "operation": "preview",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-27_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-27_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "今天几月几号？",
+          "请写下日期。",
+          "我想确认预约日期。"
+        ]
+      },
+      "lesson_number": 15,
+      "caption": "📚 오늘의 중국어 초급 · 15강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 今天几月几号？ · jīntiān jǐ yuè jǐ hào\n진톈 지 위에 지 하오 | 오늘은 몇 월 며칠이에요?\nWhat is the date today?\n\n② 请写下日期。 · qǐng xiě xià rìqī\n칭 셰 샤 르치 | 날짜를 적어 주세요\nPlease write down the date.\n\n③ 我想确认预约日期。 · wǒ xiǎng quèrèn yùyuē rìqī\n워 샹 췌런 위위에 르치 | 예약 날짜를 확인하고 싶어요\nI would like to confirm the reservation date."
+    },
+    {
+      "slot_id": "2026-12-27:instagram:english_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_express3",
+      "at_kst": "2026-12-27T08:08:54.775626+09:00",
+      "content_sha256": "5094ceee853b38335278a5660f3d98357c79f6affb9014ebe47ef16a6a0065f3",
+      "content_model": "reviewed-lesson-015-2026-12-27",
+      "operation": "preview",
+      "account_id": "17841441355349874",
+      "image_path": "demo_assets/meta_12/2026-12-27_instagram_english_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-27_instagram_english_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "What is the date?",
+          "Please write the date.",
+          "Could you confirm the reservation date?"
+        ]
+      },
+      "lesson_number": 15,
+      "caption": "📚 오늘의 영어 초급 · 15강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① What is the date? · wuht iz dhuh dayt\n왓 이즈 더 데이트 | 날짜가 어떻게 돼요?\nWhat is the date?\n\n② Please write the date. · pleez rait dhuh dayt\n플리즈 라이트 더 데이트 | 날짜를 적어 주세요\nPlease write the date.\n\n③ Could you confirm the reservation date? · kood yoo kuhn-ferm dhuh rez-er-vay-shuhn dayt\n쿠드 유 컨펌 더 레저베이션 데이트 | 예약 날짜를 확인해 주시겠어요?\nCould you confirm the reservation date?"
+    },
+    {
+      "slot_id": "2026-12-27:instagram:korean_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "seoultopik1",
+      "at_kst": "2026-12-27T08:08:54.775626+09:00",
+      "content_sha256": "569663ce6a7b10b517731b0f90be8740adef74647b897cfbd2162febb23f03e6",
+      "content_model": "reviewed-lesson-015-2026-12-27",
+      "operation": "preview",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-27_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-27_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "오늘은 며칠이에요?",
+          "날짜를 적어 주세요.",
+          "달력에서 날짜를 확인해 주세요."
+        ]
+      },
+      "lesson_number": 15,
+      "caption": "📚 오늘의 한국어 초급 · 15강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 오늘은 며칠이에요? · oneureun myeochirieyo\n오느른 며치리에요 | 오늘 날짜를 묻는 말\nWhat is the date today?\n\n② 날짜를 적어 주세요. · naljjareul jeogeo juseyo\n날짜를 저거 주세요 | 날짜를 써 달라는 부탁\nPlease write down the date.\n\n③ 달력에서 날짜를 확인해 주세요. · dallyeogeseo naljjareul hwaginhae juseyo\n달려게서 날짜를 화긴해 주세요 | 달력을 보고 날짜를 확인하는 부탁\nPlease check the date on the calendar."
+    }
+  ]
+}
