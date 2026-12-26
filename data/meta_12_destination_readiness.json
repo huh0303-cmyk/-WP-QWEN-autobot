@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-26T08:09:46.827383+09:00",
+  "updated_at_kst": "2026-12-26T16:46:14.850546+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,13 +8,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "51861917616",
-      "current_readiness": "PREVIEW_READY; latestactualsame-IDwriteproof retained, no Dec26publicyet",
-      "last_verified_public_id": "17984320655921220",
-      "last_verified_public_url": "https://www.instagram.com/p/DhSB9rijTIK/",
+      "last_checked_run_id": "51910075036",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18129384760898002",
+      "last_verified_public_url": "https://www.instagram.com/p/DhZuY15DcqX/",
       "last_verified_account_id": "17841441355349874",
       "expected_handle": "english_express3",
-      "write_scope_evidence": "ActualMetaAPIpublication/readback 2026-12-23T15:54:23.011594+09:00 https://www.instagram.com/p/DhSB9rijTIK/; systemusercredentialmetadata unchangedDec12; Dec26identitymatch"
+      "write_scope_evidence": "Actual2026-12-26 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhZuY15DcqX/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFUQEhFRxK/",
@@ -34,13 +34,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "51861917616",
-      "current_readiness": "PREVIEW_READY; latestactualsame-IDwriteproof retained, no Dec26publicyet",
-      "last_verified_public_id": "17990191467129987",
-      "last_verified_public_url": "https://www.instagram.com/p/DhUvHHlCbsQ/",
+      "last_checked_run_id": "51910075036",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "17893309005486567",
+      "last_verified_public_url": "https://www.instagram.com/p/DhZuXHqjbcj/",
       "last_verified_account_id": "17841411010918367",
       "expected_handle": "chinese_express1",
-      "write_scope_evidence": "ActualMetaAPIpublication/readback 2026-12-24T17:07:24.128507+09:00 https://www.instagram.com/p/DhUvHHlCbsQ/; systemusercredentialmetadata unchangedDec12; Dec26identitymatch"
+      "write_scope_evidence": "Actual2026-12-26 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhZuXHqjbcj/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFLy1yG_7m/",

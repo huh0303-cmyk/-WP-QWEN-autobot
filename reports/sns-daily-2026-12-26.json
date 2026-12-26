@@ -152,8 +152,8 @@
       "time_kst": "22:23"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -180,8 +180,6 @@
   "bounded_followup": {
     "status": "ACTIVE",
     "remaining_targets": [
-      "2026-12-26:instagram:chinese_sos1:1",
-      "2026-12-26:instagram:english_sos1:1",
       "2026-12-26:instagram:korean_sos1:1"
     ],
     "automation_id": "bc494453-258f-4976-812d-005cddef2e44",
@@ -189,7 +187,9 @@
       "2026-12-26T15:00:00+09:00",
       "2026-12-26T21:00:00+09:00"
     ],
-    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread confirmed. No todaytemporarytask beforecreate; daily sns-12 ACTIVE. Delete allterminal/final21:00/cutoff/datechange."
+    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread confirmed. No todaytemporarytask beforecreate; daily sns-12 ACTIVE. Delete allterminal/final21:00/cutoff/datechange.",
+    "first_check": "Late15:00check arrived16:44KST. CN14/EN14 alreadypublic via naturalschedule51910075036; no dispatch. Korean14 future20:36 and noattempt. Keep existing final21:00 ACTIVE.",
+    "last_checked_at_kst": "2026-12-26T16:46:14.850546+09:00"
   },
   "preview_ref": "codex/sns-daily-20261226",
   "preview_reverify_identity": true,
@@ -212,5 +212,42 @@
     "threads:seoul_journal1": "missing_token"
   },
   "scope_evidence": "Currentexact3ID/handle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-ID publicwrites KO13/EN13Dec23 andZH13Dec24. Existingwriteproof retained, no tokenrenewal/currentdaypublic claimed.",
-  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/knownholds9. No publication/reservation/retry. CurrentMetricoolindependentreauthblock notified; do not inferemptyqueue."
+  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/knownholds9. No publication/reservation/retry. CurrentMetricoolindependentreauthblock notified; do not inferemptyqueue.",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "17893309005486567",
+      "public_url": "https://www.instagram.com/p/DhZuXHqjbcj/",
+      "lesson_number": 14,
+      "published_at_kst": "2026-12-26T15:37:02.926128+09:00"
+    },
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "account_id": "17841441355349874",
+      "expected_handle": "english_express3",
+      "id": "18129384760898002",
+      "public_url": "https://www.instagram.com/p/DhZuY15DcqX/",
+      "lesson_number": 14,
+      "published_at_kst": "2026-12-26T15:37:15.951392+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-26:instagram:korean_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 51910075036,
+      "event": "schedule",
+      "dispatched_by_this_followup": false,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 5,
+      "unexpected_failures": 0,
+      "meaning": "Two currentdaypublic destinations; Korean14 future, ninewhole-scopeholds unchanged. No additionalworkflowcall."
+    }
+  ]
 }
