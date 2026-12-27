@@ -266,5 +266,19 @@
       "card_text": "① 今天几月几号？ · jīntiān jǐ yuè jǐ hào\n진톈 지 위에 지 하오 | 오늘은 몇 월 며칠이에요?\nWhat is the date today?\n\n② 请写下日期。 · qǐng xiě xià rìqī\n칭 셰 샤 르치 | 날짜를 적어 주세요\nPlease write down the date.\n\n③ 我想确认预约日期。 · wǒ xiǎng quèrèn yùyuē rìqī\n워 샹 췌런 위위에 르치 | 예약 날짜를 확인하고 싶어요\nI would like to confirm the reservation date.",
       "model": "reviewed-lesson-015-2026-12-27"
     }
+  },
+  "16": {
+    "korean_sos1": {
+      "card_text": "① 월요일, 화요일, 수요일. · woryoil, hwayoil, suyoil\n워료일, 화요일, 수요일 | 월요일부터 수요일까지\nMonday, Tuesday, Wednesday.\n\n② 목요일, 금요일, 토요일, 일요일. · mogyoil, geumyoil, toyoil, iryoil\n모교일, 그묘일, 토요일, 이료일 | 목요일부터 일요일까지\nThursday, Friday, Saturday, Sunday.\n\n③ 토요일에 만나요. · toyoire mannayo\n토요이레 만나요 | 토요일에 만나자는 말\nSee you on Saturday.",
+      "model": "reviewed-lesson-016-2026-12-28"
+    },
+    "english_sos1": {
+      "card_text": "① Monday, Tuesday, Wednesday. · muhn-day, tooz-day, wenz-day\n먼데이, 튜즈데이, 웬즈데이 | 월요일, 화요일, 수요일\nMonday, Tuesday, Wednesday.\n\n② Thursday, Friday, Saturday, Sunday. · therz-day, frai-day, sat-er-day, suhn-day\n서즈데이, 프라이데이, 새터데이, 선데이 | 목요일, 금요일, 토요일, 일요일\nThursday, Friday, Saturday, Sunday.\n\n③ See you on Saturday. · see yoo on sat-er-day\n씨 유 온 새터데이 | 토요일에 봐요\nSee you on Saturday.",
+      "model": "reviewed-lesson-016-2026-12-28"
+    },
+    "chinese_sos1": {
+      "card_text": "① 星期一、星期二、星期三。 · xīngqīyī, xīngqī'èr, xīngqīsān\n싱치이, 싱치얼, 싱치싼 | 월요일, 화요일, 수요일\nMonday, Tuesday, Wednesday.\n\n② 星期四、星期五、星期六、星期日。 · xīngqīsì, xīngqīwǔ, xīngqīliù, xīngqīrì\n싱치쓰, 싱치우, 싱치리우, 싱치르 | 목요일, 금요일, 토요일, 일요일\nThursday, Friday, Saturday, Sunday.\n\n③ 星期六见！ · xīngqīliù jiàn\n싱치리우 졘 | 토요일에 봐요\nSee you on Saturday!",
+      "model": "reviewed-lesson-016-2026-12-28"
+    }
   }
 }
