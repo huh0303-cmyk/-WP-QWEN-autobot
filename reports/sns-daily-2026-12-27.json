@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 1,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -177,11 +177,8 @@
   "source_provenance": "ActualacceptedDec26 threeIG14postIDs17893309005486567/18129384760898002/17903993529476637 yields allnext15(dates); Japanese8unpostedretained. No preview/reservationadvance.",
   "validation": "Four actualcards visuallyinspected: original/Latin/Hangulpronunciation+meaning/English/visiblelesson/currentcanonicalhandle readable; fullCJK/pinyin complete, no boxes/overlap. Strictphrase/render/glyph/width/sharedIGThreads checks passed. Originaldate-question examples, no claimedactualpersonaldate. No codechange/redundanttests.",
   "bounded_followup": {
-    "status": "ACTIVE",
-    "remaining_targets": [
-      "2026-12-27:instagram:english_sos1:1",
-      "2026-12-27:instagram:korean_sos1:1"
-    ],
+    "status": "DELETED",
+    "remaining_targets": [],
     "automation_id": "0460d093-cd79-4c06-a242-350623a41549",
     "checks_kst": [
       "2026-12-27T13:15:00+09:00",
@@ -189,7 +186,9 @@
     ],
     "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec27temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final22:15/cutoff/datechange.",
     "first_check": "Actual13:17KST afterCN12:25; no targetMeta/native reservation or uncertainrow and no queued/running publisher. Dispatchedmain due once52055908681. Chinese15public; English18:47/Korean21:55 future/noattempt; keep final22:15 ACTIVE.",
-    "last_checked_at_kst": "2026-12-27T13:22:03.600725+09:00"
+    "last_checked_at_kst": "2026-12-27T13:22:03.600725+09:00",
+    "deleted_at_kst": "2026-12-27T22:16:44.067303+09:00",
+    "final_check": "Finalcheck arrived22:13KST, afteractualEN18:47/KO21:55slots and before22:50cutoff. No reserved/uncertain targetrow or queued/running publisher; main due dispatchedonce52113922554. Allthree15public; supportedAPIdeleteStatusdeleted/localTOMLabsent; daily sns-12 ACTIVE."
   },
   "preview_ref": "codex/sns-daily-20261227",
   "preview_reverify_identity": true,
@@ -223,12 +222,29 @@
       "public_url": "https://www.instagram.com/p/DhcDhWbj4KY/",
       "lesson_number": 15,
       "published_at_kst": "2026-12-27T13:20:20.736496+09:00"
+    },
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "account_id": "17841441355349874",
+      "expected_handle": "english_express3",
+      "id": "18462861193123195",
+      "public_url": "https://www.instagram.com/p/DhdAsUlD02M/",
+      "lesson_number": 15,
+      "published_at_kst": "2026-12-27T22:14:54.327904+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "account_id": "17841410825136018",
+      "expected_handle": "seoultopik1",
+      "id": "18125281717971775",
+      "public_url": "https://www.instagram.com/p/DhdAttaFS20/",
+      "lesson_number": 15,
+      "published_at_kst": "2026-12-27T22:15:02.535059+09:00"
     }
   ],
-  "remaining_future_ready_slots": [
-    "2026-12-27:instagram:english_sos1:1",
-    "2026-12-27:instagram:korean_sos1:1"
-  ],
+  "remaining_future_ready_slots": [],
   "followup_runs": [
     {
       "run_id": 52055908681,
@@ -239,6 +255,16 @@
       "skipped_blocked_due_destinations": 6,
       "unexpected_failures": 0,
       "meaning": "Chinese15 exactcurrentdaypublic; English15/Korean15future. Today1/12, ninewhole-scopeholds unchanged."
+    },
+    {
+      "run_id": 52113922554,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 9,
+      "unexpected_failures": 0,
+      "meaning": "English15/Korean15 exactcurrentdaypublic; Chinese15 preserved withoutrepeat. Today3/12, ninewhole-scopeholds unchanged."
     }
   ]
 }
