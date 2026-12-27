@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_ktech365-0dfd3e3f", "claimed_at": "2026-12-27T12:22:26.226422+09:00", "run_id": 52050092123, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://ktech365.com/north-korean-hackers-target-semiconductor-plants/", "published_at": "2026-12-27T03:24:33Z"}
