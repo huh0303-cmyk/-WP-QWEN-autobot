@@ -1,1 +1,1 @@
-{"day": "2026-12-26", "status": "PUBLISHED", "public_url": "https://kieca-korea.org/%EA%B5%AD%EC%A0%9C-%ED%95%99%EA%B5%90-%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95%EA%B3%BC-%EC%9E%85%ED%95%99-%EA%B8%B0%EC%A4%80-%EA%B0%9C%ED%8E%B8%EC%9D%B4-%ED%95%9C%EA%B5%AD-%EB%8C%80%ED%95%99-%EC%9C%A0/", "published_at": "2026-12-26T11:44:55Z"}
+{"day": "2026-12-27", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-27-wp_kieca-f8865ecc", "claimed_at": "2026-12-27T15:22:29.589229+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
