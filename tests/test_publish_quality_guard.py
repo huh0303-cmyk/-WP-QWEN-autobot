@@ -84,3 +84,4 @@ def test_foreigner_initial_registration_guard():
                body_issues(korean + "<p>신규 외국인 등록은 주민센터에 방문해 신청합니다.</p>"))
     assert not body_issues("<h2>Foreign resident address change</h2><p>Newly arrived foreign nationals with a foreigner registration card can report a change of address at their community service center.</p>")
     assert not body_issues("<p>Apply for a resident registration certificate at the community center if you are a Korean citizen.</p>")
+    assert not body_issues("<h2>Housing and leases</h2><p>Foreign students should choose campus accommodation and budget for rent.</p><p>After arrival, students should obtain a residence card within 90 days of entry.</p>")
