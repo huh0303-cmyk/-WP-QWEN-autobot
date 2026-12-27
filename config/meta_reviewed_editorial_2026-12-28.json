@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-28",
+  "posts": {
+    "2026-12-28:threads:seoul_jisoo1:1": {
+      "caption": "파우치는 입구가 열리는 폭도 같이 봐.\n넣을 물건의 두꺼운 부분과 비교해 둬.\n어떤 물건을 넣고 다닐 거야?",
+      "card_text": "1. 물건의 두께 재기\n가장 두꺼운 부분의 치수를 확인해.\n\n2. 입구 구조 살피기\n지퍼가 어느 면까지 열리는지 봐.\n\n3. 내부 공간 비교\n표시 치수가 안쪽 기준인지 확인해.",
+      "image_title": "지퍼 파우치 열림 폭 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-28:instagram:seoul_jisoo1:1": {
+      "caption": "파우치는 입구가 열리는 폭도 같이 봐.\n넣을 물건의 두꺼운 부분과 비교해 둬.\n어떤 물건을 넣고 다닐 거야?",
+      "card_text": "1. 물건의 두께 재기\n가장 두꺼운 부분의 치수를 확인해.\n\n2. 입구 구조 살피기\n지퍼가 어느 면까지 열리는지 봐.\n\n3. 내부 공간 비교\n표시 치수가 안쪽 기준인지 확인해.",
+      "image_title": "지퍼 파우치 열림 폭 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-28:threads:seoul_jisoo1:2": {
+      "caption": "책받침은 노트 안쪽 크기와 비교해 봐.\n모서리 모양과 두께도 사진으로 살펴봐.\n어떤 크기의 노트에 쓸 거야?",
+      "card_text": "1. 노트 안쪽 재기\n펼친 종이의 가로와 세로를 봐.\n\n2. 책받침 치수 비교\n표시된 크기가 들어맞는지 대조해.\n\n3. 모양과 두께 확인\n모서리와 두께 안내를 함께 확인해.",
+      "image_title": "책받침 크기 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-28:instagram:seoul_jisoo1:2": {
+      "caption": "책받침은 노트 안쪽 크기와 비교해 봐.\n모서리 모양과 두께도 사진으로 살펴봐.\n어떤 크기의 노트에 쓸 거야?",
+      "card_text": "1. 노트 안쪽 재기\n펼친 종이의 가로와 세로를 봐.\n\n2. 책받침 치수 비교\n표시된 크기가 들어맞는지 대조해.\n\n3. 모양과 두께 확인\n모서리와 두께 안내를 함께 확인해.",
+      "image_title": "책받침 크기 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    }
+  }
+}
