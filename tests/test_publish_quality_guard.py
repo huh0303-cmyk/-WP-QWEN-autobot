@@ -54,3 +54,33 @@ def test_blogger_reworded_twins_are_same_topic():
                       "Domestic Job Portals Versus Global Networks: Comparing Channels for Professional Roles")
     assert not same_topic("Seven-Day Independent Seoul and Sokcho Coastal Route With Express Buses and Seafood Stops",
                           "Ten-Day Independent Seoul, Jeonju, and Busan Route With Rail Passes")
+
+
+def test_foreigner_initial_registration_guard():
+    bad = """<p>Newly arrived foreign nationals who plan to stay long-term must visit
+    their local community service center to complete resident registration and receive
+    an official identification number.</p><p>Submit your application at the district office.</p>"""
+    assert any("jurisdictional immigration office" in issue for issue in body_issues(bad))
+    assert any("guide must state" in issue for issue in body_issues(bad))
+    source = '<a href="https://www.immigration.go.kr/bbs/moj/189/559234/artclView.do">Official source</a>'
+    correct = """<h2>Initial foreigner registration for new arrivals</h2>
+    <p>Foreign nationals intending to stay more than 90 days must register within 90 days of entry, unless exempt.
+    Book an appointment via HiKorea and apply at the jurisdictional immigration office.</p>
+    <p>Do not apply at a community service center for initial foreigner registration.
+    Do not apply for a Korean resident registration number.</p>
+    <p>Report a change of address at a community service center if eligible.</p>""" + source
+    assert not body_issues(correct)
+    assert any("not a Korean resident registration number" in issue for issue in
+               body_issues(correct + "<p>Apply for a Korean resident registration number.</p>"))
+    assert any("not a community/district office" in issue for issue in
+               body_issues(correct + "<p>Visit the neighborhood administrative center to submit registration.</p>"))
+    korean = """<h2>입국 후 최초 외국인등록</h2>
+    <p>90일을 초과하여 체류하려는 외국인은 예외가 없다면 입국한 날부터 90일 이내에
+    하이코리아에서 방문예약 후 체류지 관할 출입국·외국인관서에 신청합니다.</p>
+    <p>최초 외국인등록은 주민센터에서 신청할 수 없습니다.</p>
+    <p>체류지 변경 신고는 주민센터에서도 가능합니다.</p>""" + source
+    assert not body_issues(korean)
+    assert any("not a community/district office" in issue for issue in
+               body_issues(korean + "<p>신규 외국인 등록은 주민센터에 방문해 신청합니다.</p>"))
+    assert not body_issues("<h2>Foreign resident address change</h2><p>Newly arrived foreign nationals with a foreigner registration card can report a change of address at their community service center.</p>")
+    assert not body_issues("<p>Apply for a resident registration certificate at the community center if you are a Korean citizen.</p>")
