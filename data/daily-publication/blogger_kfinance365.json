@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-28-blogger_kfinance365-bfd01d4d", "claimed_at": "2026-12-28T06:20:51.630882+09:00", "run_id": 52173266348, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://kfinance365.blogspot.com/2026/12/inheritance-tax-brackets-and-asset.html", "published_at": "2026-12-27T13:22:15.827-08:00"}
