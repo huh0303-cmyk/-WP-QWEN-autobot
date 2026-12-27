@@ -122,11 +122,15 @@ def foreigner_registration_issues(article_html: str) -> list[str]:
     markup = str(article_html or "").replace("\r", " ").replace("\n", " ")
     text = unescape(re.sub(r"</(?:p|li|h[1-6]|td|th|div|tr)>|<br\s*/?>", "\n", markup, flags=re.I))
     text = re.sub(r"<[^>]+>", " ", text)
-    if not (_FOREIGN_REG.search(text) and _INITIAL.search(text) and _FOREIGNERS.search(text)):
+    # Scope the strict source/deadline requirement to the opening two blocks of
+    # a registration how-to, not an incidental ARC mention in a housing guide.
+    blocks = [block.strip() for block in text.splitlines() if block.strip()]
+    intro = " ".join(blocks[:2])
+    if not (_FOREIGN_REG.search(intro) and _INITIAL.search(intro) and _FOREIGNERS.search(intro)):
         return []
     # An address-change or certificate-only article is not an initial how-to
     # simply because it refers to a card and a newcomer's arrival.
-    lead = " ".join(text.strip().splitlines()[:4])
+    lead = intro
     if _ADDRESS_ONLY.search(lead) and not re.search(
             r"\binitial (?:foreigner |foreign resident |alien )?registration\b|\bfirst(?:-time| time)? (?:foreigner |foreign resident |alien )?registration\b|최초\s*(?:외국인\s*)?등록|신규\s*(?:외국인\s*)?등록", lead, re.I):
         return []
