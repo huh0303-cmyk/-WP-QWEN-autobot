@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_kstudy365-9f5f7f5c", "claimed_at": "2026-12-27T09:25:54.310976+09:00", "run_id": 52031303828, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://kstudy365.com/global-korea-scholarship-rd-focus-graduate-track/", "published_at": "2026-12-27T00:27:41Z"}
