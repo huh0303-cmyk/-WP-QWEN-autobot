@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-blogger_jobglobal-ec97a240", "claimed_at": "2026-12-27T20:14:11.071233+09:00", "run_id": 52100077657, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.blogspot.com/2026/12/social-media-channels-versus.html", "published_at": "2026-12-27T03:15:04.697-08:00"}
