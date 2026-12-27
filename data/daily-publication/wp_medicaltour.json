@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_medicaltour-45725ab4", "claimed_at": "2026-12-27T11:43:29.143587+09:00", "run_id": 52046055069, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/financial-structures-and-pricing-standards-for-overseas-patients-navigating-korean-hospital-treatment-prices/", "published_at": "2026-12-27T02:45:55Z"}
