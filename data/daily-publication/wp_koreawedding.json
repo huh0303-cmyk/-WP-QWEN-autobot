@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-27-wp_koreawedding-01d782b3", "claimed_at": "2026-12-27T22:07:30.205246+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_koreawedding-01d782b3", "claimed_at": "2026-12-27T22:07:30.205246+09:00", "run_id": 52113147534, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
