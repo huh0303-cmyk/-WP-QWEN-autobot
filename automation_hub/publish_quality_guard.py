@@ -93,6 +93,62 @@ def title_issues(title: str, lang: str = "en", now=None) -> list[str]:
     return out
 
 
+
+# Korea immigration registration rule (2026-12-27). Source:
+# https://www.immigration.go.kr/bbs/moj/189/559234/artclView.do
+# Limit this to first-registration guides, not routine address changes or
+# requests for certificates, which may legitimately mention a community centre.
+_FOREIGN_REG = re.compile(r"\b(?:foreigner|foreign(?:er| resident| national)|alien) registration\b|\b(?:resident registration(?: number)?|residence card|ARC)\b|외국인\s*등록(?:증|번호)?|외국인\s*거주\s*등록", re.I)
+_INITIAL = re.compile(r"\b(?:newly arriv(?:ed|ing)|new arrivals?|after (?:your |their )?arrival|initial registration|first(?:-time| time)? registration|first (?:residence card|ARC)|within 90 days of (?:entry|arrival))\b|최초\s*(?:외국인\s*)?등록|신규\s*(?:외국인\s*)?등록|입국(?:한 날|일)?(?:로부터|부터| 후| 이후)|처음\s*(?:외국인\s*)?등록", re.I)
+_FOREIGNERS = re.compile(r"\bforeign(?:er[s]?| nationals?| residents?| students?| workers?)\b|\baliens?\b|외국인|유학생", re.I)
+_LOCAL = re.compile(r"\b(?:community (?:service )?cent(?:er|re)|neighbou?rhood (?:administrative )?cent(?:er|re)|district office|municipal office|local government office|town hall)\b|주민\s*센터|행정\s*복지\s*센터|읍[·ㆍ.]?면[·ㆍ.]?동\s*(?:사무소|주민센터)|구청|시청|동사무소", re.I)
+_IMMIGRATION = re.compile(r"\b(?:immigration (?:office|branch|service)|immigration authorities|Korea Immigration Service)\b|출입국\s*(?:[·ㆍㆍㆍ.・/]\s*)?(?:외국인\s*)?(?:관서|사무소|청|출장소)", re.I)
+_APPLY = re.compile(r"\b(?:apply|application|submit|visit|file|register|registration|issue|obtain|go to|bring|receive)\b|신청|접수|방문|제출|등록|발급", re.I)
+_ADDRESS_ONLY = re.compile(r"\b(?:change of (?:address|residence|place of stay)|address change|moving(?:-in| in) report|report (?:a |your )?new address|certificate of (?:alien|foreigner) registration)\b|체류지\s*변경|주소\s*변경|전입\s*신고|외국인\s*등록\s*사실증명", re.I)
+_NEGATION = re.compile(r"\b(?:not|never|cannot|can't|do not|don't|instead of|rather than|as opposed to|wrong|incorrect|myth)\b|아니|않|없|불가|아님|잘못|대신|혼동", re.I)
+_REG_NUM = re.compile(r"\b(?:Korean )?resident registration number\b|주민\s*등록\s*번호", re.I)
+_DEADLINE = re.compile(r"(?:within|in)\s+(?:90|ninety)\s+days(?:\s+(?:of|from|after))?\s+(?:the date of |your |their )?(?:entry|arrival)|입국(?:한 날|일)?\s*(?:로부터|부터|후|이후)?\s*90\s*일\s*이내", re.I)
+_LONG_STAY = re.compile(r"(?:more than|longer than|over|exceed(?:ing|s)?)\s+(?:90|ninety)\s+days|90\s*일\s*(?:을|이)?\s*(?:초과|넘|보다 길)", re.I)
+_EXEMPTION = re.compile(r"\b(?:exemptions?|exempt|exceptions?|unless)\b|면제|예외", re.I)
+_APPOINTMENT = re.compile(r"\b(?:appointment|book(?:ing)?|reserv(?:e|ation))\b|방문\s*예약|예약", re.I)
+_OFFICIAL_LINK = re.compile(r"""href\s*=\s*["']https?://(?:www\.)?(?:immigration\.go\.kr|hikorea\.go\.kr)(?:/|["'])""", re.I)
+
+
+def foreigner_registration_issues(article_html: str) -> list[str]:
+    """Guard primary initial-registration instructions; return actionable rewrite hints."""
+    # Preserve boundaries so a legitimate address-change note is not fused with
+    # an adjacent initial-registration paragraph.
+    from html import unescape
+    markup = str(article_html or "").replace("\r", " ").replace("\n", " ")
+    text = unescape(re.sub(r"</(?:p|li|h[1-6]|td|th|div|tr)>|<br\s*/?>", "\n", markup, flags=re.I))
+    text = re.sub(r"<[^>]+>", " ", text)
+    if not (_FOREIGN_REG.search(text) and _INITIAL.search(text) and _FOREIGNERS.search(text)):
+        return []
+    # An address-change or certificate-only article is not an initial how-to
+    # simply because it refers to a card and a newcomer's arrival.
+    lead = " ".join(text.strip().splitlines()[:4])
+    if _ADDRESS_ONLY.search(lead) and not re.search(
+            r"\binitial (?:foreigner |foreign resident |alien )?registration\b|\bfirst(?:-time| time)? (?:foreigner |foreign resident |alien )?registration\b|최초\s*(?:외국인\s*)?등록|신규\s*(?:외국인\s*)?등록", lead, re.I):
+        return []
+    problems = []
+    sentences = re.split(r"[\n.!?。！？;]+", text)
+    for sentence in sentences:
+        if _ADDRESS_ONLY.search(sentence) or _NEGATION.search(sentence):
+            continue
+        if _LOCAL.search(sentence) and _APPLY.search(sentence):
+            problems.append("initial foreigner registration must be at the jurisdictional immigration office, not a community/district office; address-change reports are separate")
+            break
+    for sentence in sentences:
+        if _REG_NUM.search(sentence) and _APPLY.search(sentence) and not _NEGATION.search(sentence):
+            problems.append("initial foreigner registration gives a foreigner registration number/card, not a Korean resident registration number")
+            break
+    if not (_IMMIGRATION.search(text) and _DEADLINE.search(text) and _LONG_STAY.search(text)
+            and _EXEMPTION.search(text) and _APPOINTMENT.search(text) and re.search(r"\bhi\s*korea\b|하이코리아", text, re.I)
+            and _OFFICIAL_LINK.search(markup)):
+        problems.append("initial foreigner registration guide must state: intended stay over 90 days, register within 90 days of entry unless exempt; book via HiKorea and apply at jurisdictional immigration office; cite https://www.immigration.go.kr/bbs/moj/189/559234/artclView.do")
+    return problems
+
+
 def body_issues(html: str) -> list[str]:
     out = []
     text = str(html or "")
@@ -110,6 +166,7 @@ def body_issues(html: str) -> list[str]:
     blank_rows = [r for r in rows if r and all(_blank(c) for c in r)]
     if blank_rows or (cells and len(empty) * 2 >= len(cells) and len(cells) >= 4):
         out.append(f"{len(empty)} of {len(cells)} table cells are empty ({len(blank_rows)} blank rows)")
+    out.extend(foreigner_registration_issues(text))
     return out
 
 
