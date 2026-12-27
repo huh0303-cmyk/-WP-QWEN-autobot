@@ -1605,7 +1605,7 @@
     "published_at_kst": "2026-12-27T13:20:20.736496+09:00"
   },
   "2026-12-27:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -1629,10 +1629,13 @@
     },
     "lesson_number": 15,
     "caption": "📚 오늘의 영어 초급 · 15강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① What is the date? · wuht iz dhuh dayt\n왓 이즈 더 데이트 | 날짜가 어떻게 돼요?\nWhat is the date?\n\n② Please write the date. · pleez rait dhuh dayt\n플리즈 라이트 더 데이트 | 날짜를 적어 주세요\nPlease write the date.\n\n③ Could you confirm the reservation date? · kood yoo kuhn-ferm dhuh rez-er-vay-shuhn dayt\n쿠드 유 컨펌 더 레저베이션 데이트 | 예약 날짜를 확인해 주시겠어요?\nCould you confirm the reservation date?"
+    "card_text": "① What is the date? · wuht iz dhuh dayt\n왓 이즈 더 데이트 | 날짜가 어떻게 돼요?\nWhat is the date?\n\n② Please write the date. · pleez rait dhuh dayt\n플리즈 라이트 더 데이트 | 날짜를 적어 주세요\nPlease write the date.\n\n③ Could you confirm the reservation date? · kood yoo kuhn-ferm dhuh rez-er-vay-shuhn dayt\n쿠드 유 컨펌 더 레저베이션 데이트 | 예약 날짜를 확인해 주시겠어요?\nCould you confirm the reservation date?",
+    "id": "18462861193123195",
+    "public_url": "https://www.instagram.com/p/DhdAsUlD02M/",
+    "published_at_kst": "2026-12-27T22:14:54.327904+09:00"
   },
   "2026-12-27:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -1656,6 +1659,9 @@
     },
     "lesson_number": 15,
     "caption": "📚 오늘의 한국어 초급 · 15강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 오늘은 며칠이에요? · oneureun myeochirieyo\n오느른 며치리에요 | 오늘 날짜를 묻는 말\nWhat is the date today?\n\n② 날짜를 적어 주세요. · naljjareul jeogeo juseyo\n날짜를 저거 주세요 | 날짜를 써 달라는 부탁\nPlease write down the date.\n\n③ 달력에서 날짜를 확인해 주세요. · dallyeogeseo naljjareul hwaginhae juseyo\n달려게서 날짜를 화긴해 주세요 | 달력을 보고 날짜를 확인하는 부탁\nPlease check the date on the calendar."
+    "card_text": "① 오늘은 며칠이에요? · oneureun myeochirieyo\n오느른 며치리에요 | 오늘 날짜를 묻는 말\nWhat is the date today?\n\n② 날짜를 적어 주세요. · naljjareul jeogeo juseyo\n날짜를 저거 주세요 | 날짜를 써 달라는 부탁\nPlease write down the date.\n\n③ 달력에서 날짜를 확인해 주세요. · dallyeogeseo naljjareul hwaginhae juseyo\n달려게서 날짜를 화긴해 주세요 | 달력을 보고 날짜를 확인하는 부탁\nPlease check the date on the calendar.",
+    "id": "18125281717971775",
+    "public_url": "https://www.instagram.com/p/DhdAttaFS20/",
+    "published_at_kst": "2026-12-27T22:15:02.535059+09:00"
   }
 }
