@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-26T19:27:54.672483+09:00",
+  "checked_at_kst": "2026-12-27T10:41:00.441130+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2126,
+      "views": 2128,
       "videos": 41,
       "connected": true
     },
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 425211,
-      "videos": 1412,
+      "views": 425288,
+      "videos": 1414,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 93,
-      "views": 71545,
-      "videos": 138,
+      "subscribers": 97,
+      "views": 72095,
+      "videos": 139,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
       "subscribers": 78,
-      "views": 48984,
-      "videos": 179,
+      "views": 49205,
+      "videos": 180,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -168,7 +168,7 @@
       "name": "German_Express",
       "handle": "SIS_GermanSurvival",
       "subscribers": 8,
-      "views": 1270,
+      "views": 1271,
       "videos": 22,
       "connected": true
     },
