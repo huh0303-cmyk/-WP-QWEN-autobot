@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_korea365-8da87517", "claimed_at": "2026-12-27T10:11:42.623256+09:00", "run_id": 52036331150, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://korea365.org/foreigner-health-insurance-rates-2026-public-services/", "published_at": "2026-12-27T01:15:37Z"}
