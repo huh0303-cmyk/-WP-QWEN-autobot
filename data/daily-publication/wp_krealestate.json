@@ -1,1 +1,1 @@
-{"day": "2026-12-27", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-27-wp_krealestate-a3b3e055", "claimed_at": "2026-12-27T20:22:33.706196+09:00", "run_id": 52101044965, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-27", "status": "PUBLISHED", "public_url": "https://krealestate365.com/korean-apartment-leases-foreign-resident-procedures-and-finances/", "published_at": "2026-12-27T11:28:27Z"}
