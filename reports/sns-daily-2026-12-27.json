@@ -152,8 +152,8 @@
       "time_kst": "21:55"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -179,7 +179,6 @@
   "bounded_followup": {
     "status": "ACTIVE",
     "remaining_targets": [
-      "2026-12-27:instagram:chinese_sos1:1",
       "2026-12-27:instagram:english_sos1:1",
       "2026-12-27:instagram:korean_sos1:1"
     ],
@@ -188,7 +187,9 @@
       "2026-12-27T13:15:00+09:00",
       "2026-12-27T22:15:00+09:00"
     ],
-    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec27temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final22:15/cutoff/datechange."
+    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec27temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final22:15/cutoff/datechange.",
+    "first_check": "Actual13:17KST afterCN12:25; no targetMeta/native reservation or uncertainrow and no queued/running publisher. Dispatchedmain due once52055908681. Chinese15public; English18:47/Korean21:55 future/noattempt; keep final22:15 ACTIVE.",
+    "last_checked_at_kst": "2026-12-27T13:22:03.600725+09:00"
   },
   "preview_ref": "codex/sns-daily-20261227",
   "preview_reverify_identity": true,
@@ -211,5 +212,33 @@
     "threads:seoul_journal1": "missing_token"
   },
   "scope_evidence": "Currentexact3ID/handle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-ID Dec26IG14writes. Existingwriteproof retained; no tokenrenewal/currentdaypublic claimed.",
-  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. RestoredMetricoolreadonlyaccess distinct fromheldMeta destinations."
+  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. RestoredMetricoolreadonlyaccess distinct fromheldMeta destinations.",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "17920056687575518",
+      "public_url": "https://www.instagram.com/p/DhcDhWbj4KY/",
+      "lesson_number": 15,
+      "published_at_kst": "2026-12-27T13:20:20.736496+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-27:instagram:english_sos1:1",
+    "2026-12-27:instagram:korean_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 52055908681,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 6,
+      "unexpected_failures": 0,
+      "meaning": "Chinese15 exactcurrentdaypublic; English15/Korean15future. Today1/12, ninewhole-scopeholds unchanged."
+    }
+  ]
 }
