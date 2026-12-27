@@ -1,0 +1,98 @@
+name: Repair one Korea365 Guide foreigner registration article
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_post_id:
+        description: "Exact post ID 5337276817433128371"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: korea365-foreigner-registration-single-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.event.inputs.confirm_post_id == '5337276817433128371'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+      BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+      BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Confirm exact target and save backup
+        env:
+          REPAIR_MODE: backup
+        run: |
+          cat > single_repair.py <<'PY'
+          import json, os, pathlib, requests, hashlib
+          ROOT="https://www.googleapis.com/blogger/v3"
+          BLOG="242870255610398021"
+          POST="5337276817433128371"
+          URL="https://korea365guide.blogspot.com/2026/12/resident-registration-number.html"
+          OLD="Resident Registration Number Application Pathways and Local Office Procedures for Newly Arrived Foreign Nationals"
+          NEW="Foreigner Registration in Korea: Where to Apply and What to Prepare"
+          BODY="<p>Foreign nationals planning to stay in the Republic of Korea for more than 90 days generally need to complete <strong>foreigner registration (외국인등록)</strong> within 90 days of entering Korea, unless an official exemption applies. This is not the same as obtaining the resident registration number issued under the Korean citizen registration system. The application is made at the immigration office responsible for your place of stay, not at a neighborhood community service center.</p>\n<figure style=\"margin:1.2em 0\"><img src=\"https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/korea365-foreigner-registration-20261227.png\" alt=\"Three steps for applying for foreigner registration in Korea: check eligibility, book a HiKorea visit, and apply at the immigration office\" width=\"1200\" height=\"630\" style=\"width:100%;height:auto;display:block\" /><figcaption>Initial registration procedure; check visa-specific requirements and exemptions with the Korea Immigration Service.</figcaption></figure>\n<h2>1. Check whether you must register</h2>\n<p>If your planned stay exceeds 90 days from entry, the ordinary registration deadline is within the first 90 days. Certain foreign nationals may be exempt; your visa status can also determine which registration or domestic residence reporting procedure applies. Foreign nationals of Korean heritage with F-4 status should confirm whether a domestic residence report is appropriate. Do not assume a short-term visitor or a person with a different status follows the same process.</p>\n<h2>2. Book a visit to the immigration office</h2>\n<ol><li>Use <a href=\"https://www.hikorea.go.kr/\">HiKorea</a> to make a visit reservation and identify the immigration office that covers your residential address.</li><li>Check the current required documents and fee for your permission or visa category. If uncertain, contact the Immigration Contact Center at 1345 before visiting.</li><li>Attend the appointment at the jurisdictional immigration office. The staff will review the application and advise you about any further information and the residence card collection process.</li></ol>\n<p>Make the appointment early enough to comply with the registration deadline. A booking is not the same as completed registration; ask immigration for guidance if no appointment is available in time.</p>\n<h2>3. Prepare documents for your specific status</h2>\n<table style=\"border-collapse:collapse;width:100%\"><thead><tr><th scope=\"col\">Document</th><th scope=\"col\">What to verify</th></tr></thead><tbody><tr><td>Passport</td><td>Bring the original and any copies requested for your status.</td></tr><tr><td>Application form</td><td>Use the official integrated application/report form provided by HiKorea.</td></tr><tr><td>Photo</td><td>Check the official registration photo specifications before taking or submitting a photo.</td></tr><tr><td>Proof of accommodation</td><td>Bring the applicable lease, accommodation confirmation, or other evidence of your place of stay.</td></tr><tr><td>Other documents and fee</td><td>Check the immigration office requirements for your visa category; student and employment-related evidence may differ.</td></tr></tbody></table>\n<h2>4. Avoid common mistakes and plan for card issuance</h2>\n<p>Confirm jurisdiction before traveling, use the current official form, and check whether your accommodation documentation is acceptable. Bring any required originals and copies specified by the immigration office. If there is an issue with your deadline, seek guidance promptly rather than assuming that a delay has been excused. Keep the application receipt and follow the immigration office instructions on card issuance and collection. Banking and mobile-phone providers may require the physical residence card or different identification; confirm acceptance with the particular provider instead of assuming an application receipt is sufficient.</p>\n<h2>5. Initial registration versus a later change of address</h2>\n<p>A later report of a registered foreigner's change of place of stay is a different procedure. It may be handled by the local immigration office or the designated local administrative office according to the applicable rules. Confirm the reporting deadline and accepted method with HiKorea or 1345. This option does not turn the neighborhood office into the correct place for first-time foreigner registration.</p>\n<h2>Common questions</h2>\n<h3>Do I apply for a Korean resident registration number?</h3><p>Ordinary foreigner registration is separate from Korean citizen resident registration. Review the category that applies to your immigration status; the immigration office can clarify your documentation.</p>\n<h3>Can a community center accept my first registration application?</h3><p>For ordinary initial foreigner registration, apply at the jurisdictional immigration office after arranging the visit through HiKorea. Community service centers may handle other civil services or certain later address reports.</p>\n<h3>What if my family members are accompanying me?</h3><p>Ask the immigration office which registration or exemption applies to each family member, and prepare the required documents for each person.</p>\n<h2>Official information</h2>\n<ul><li><a href=\"https://www.immigration.go.kr/bbs/moj/189/559234/artclView.do\">Korea Immigration Service: foreigner registration eligibility and application route</a></li><li><a href=\"https://www.immigration.go.kr/bbs/immigration/209/561864/artclView.do\">Official integrated immigration application form</a></li><li><a href=\"https://www.hikorea.go.kr/\">HiKorea: official appointment and stay information</a></li><li><a href=\"https://www.immigration.go.kr/immigration_eng/1862/subview.do\">Immigration Contact Center (1345)</a></li></ul>\n<p><em>Editorial correction, December 27, 2026: clarified the initial registration office, applicable deadline, and distinction between foreigner registration and Korean resident registration. This guide is general information; verify your own visa-specific requirements with the immigration authorities.</em></p>"
+          def token():
+              r=requests.post("https://oauth2.googleapis.com/token", data={"client_id":os.environ["BLOGGER_GOOGLE_CLIENT_ID"],"client_secret":os.environ["BLOGGER_GOOGLE_CLIENT_SECRET"],"refresh_token":os.environ["BLOGGER_GOOGLE_REFRESH_TOKEN"],"grant_type":"refresh_token"}, timeout=30)
+              if not r.ok: raise RuntimeError(f"OAuth refresh HTTP {r.status_code}")
+              return {"Authorization":"Bearer "+r.json()["access_token"]}
+          def read(headers):
+              r=requests.get(f"{ROOT}/blogs/{BLOG}/posts/{POST}",headers=headers,params={"view":"ADMIN","fetchBody":"true"},timeout=30)
+              if not r.ok: raise RuntimeError(f"Post read HTTP {r.status_code}")
+              p=r.json()
+              if str(p.get("id"))!=POST or str(p.get("blog",{}).get("id"))!=BLOG or p.get("url","").replace("http:","https:",1)!=URL or p.get("status","LIVE")!="LIVE":
+                  raise RuntimeError("Target post identity or visibility mismatch")
+              return p
+          def report(p):
+              return {"id":p["id"],"blog":p["blog"]["id"],"title":p["title"],"url":p["url"],"status":p.get("status"),"published":p.get("published"),"content_sha256":hashlib.sha256(p["content"].encode()).hexdigest()}
+          h=token()
+          blog=requests.get(f"{ROOT}/blogs/{BLOG}",headers=h,timeout=30)
+          if not blog.ok or blog.json().get("url","").replace("http:","https:",1).rstrip("/")!="https://korea365guide.blogspot.com":
+              raise RuntimeError("Blog identity mismatch")
+          p=read(h)
+          mode=os.environ["REPAIR_MODE"]
+          folder=pathlib.Path("foreigner-registration-before")
+          folder.mkdir(exist_ok=True)
+          path=folder/"post-before.json"
+          if mode=="backup":
+              if p["title"]!=OLD and not (p["title"]==NEW and p["content"]==BODY):
+                  raise RuntimeError("Unexpected post version; stop")
+              path.write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding="utf-8")
+              print(json.dumps({"backup":report(p)},ensure_ascii=False))
+          elif mode=="apply":
+              old=json.loads(path.read_text(encoding="utf-8"))
+              if p["title"]==NEW and p["content"]==BODY:
+                  print("Already corrected; no duplicate write")
+              else:
+                  if p["title"]!=OLD or p["title"]!=old["title"] or p["content"]!=old["content"] or p.get("updated")!=old.get("updated"):
+                      raise RuntimeError("Post changed since backup; stop")
+                  image=requests.get("https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/assets/blogger_images/korea365-foreigner-registration-20261227.png",timeout=20)
+                  if not image.ok or not image.headers.get("content-type","").startswith("image/") or len(image.content)<1024:
+                      raise RuntimeError("Illustration not accessible; stop")
+                  patched=requests.patch(f"{ROOT}/blogs/{BLOG}/posts/{POST}",headers=h,params={"revert":"false"},json={"title":NEW,"content":BODY},timeout=30)
+                  if not patched.ok: raise RuntimeError(f"Update HTTP {patched.status_code}")
+              after=read(h)
+              if after.get("title")!=NEW or "jurisdictional immigration office" not in after["content"] or "initial registration" not in after["content"] or "korea365-foreigner-registration-20261227.png" not in after["content"] or after.get("published")!=old.get("published") or after.get("labels",[])!=old.get("labels",[]):
+                  raise RuntimeError("Readback mismatch")
+              print(json.dumps({"updated":report(after)},ensure_ascii=False))
+          else: raise RuntimeError("Unsupported mode")
+          
+          PY
+          python -m py_compile single_repair.py
+          python single_repair.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: korea365-foreigner-registration-before
+          path: foreigner-registration-before/post-before.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Correct and verify only the authorized post
+        env:
+          REPAIR_MODE: apply
+        run: python single_repair.py
