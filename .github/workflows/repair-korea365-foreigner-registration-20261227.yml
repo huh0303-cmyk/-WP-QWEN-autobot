@@ -15,6 +15,7 @@ jobs:
   repair:
     if: github.event.inputs.confirm_post_id == '5337276817433128371'
     runs-on: ubuntu-latest
+    environment: blogger
     timeout-minutes: 8
     env:
       BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
