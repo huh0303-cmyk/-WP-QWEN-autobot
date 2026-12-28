@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-blogger_kskin365-2264c10d", "claimed_at": "2026-12-28T10:50:55.629559+09:00", "run_id": 52205138555, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/hexylresorcinol-and-resveratrol-co.html", "published_at": "2026-12-27T17:52:13.617-08:00"}
