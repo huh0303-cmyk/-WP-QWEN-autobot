@@ -599,5 +599,28 @@
     "card_text": "① 월요일, 화요일, 수요일. · woryoil, hwayoil, suyoil\n워료일, 화요일, 수요일 | 월요일부터 수요일까지\nMonday, Tuesday, Wednesday.\n\n② 목요일, 금요일, 토요일, 일요일. · mogyoil, geumyoil, toyoil, iryoil\n모교일, 그묘일, 토요일, 이료일 | 목요일부터 일요일까지\nThursday, Friday, Saturday, Sunday.\n\n③ 토요일에 만나요. · toyoire mannayo\n토요이레 만나요 | 토요일에 만나자는 말\nSee you on Saturday.",
     "model": "reviewed-lesson-016-2026-12-28",
     "lesson_number": 16
+  },
+  "2026-12-29:english_sos1": {
+    "card_text": "① What time is it? · wuht taim iz it\n왓 타임 이즈 잇 | 몇 시예요?\nWhat time is it?\n\n② It is three o'clock. · it iz three uh-klok\n잇 이즈 쓰리 어클록 | 세 시예요\nIt is three o'clock.\n\n③ Could you tell me the time, please? · kood yoo tel mee dhuh taim pleez\n쿠드 유 텔 미 더 타임 플리즈 | 시간을 알려 주시겠어요?\nCould you tell me the time, please?",
+    "model": "reviewed-lesson-017-2026-12-29",
+    "lesson_number": 17
+  },
+  "2026-12-29:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2026-12-29:chinese_sos1": {
+    "card_text": "① 现在几点？ · xiànzài jǐ diǎn\n셴짜이 지 뎬 | 지금 몇 시예요?\nWhat time is it now?\n\n② 现在三点。 · xiànzài sān diǎn\n셴짜이 싼 뎬 | 지금은 세 시예요\nIt is three o'clock now.\n\n③ 请告诉我现在的时间。 · qǐng gàosu wǒ xiànzài de shíjiān\n칭 까오쑤 워 셴짜이 더 스졘 | 지금 시간을 알려 주세요\nPlease tell me the time now.",
+    "model": "reviewed-lesson-017-2026-12-29",
+    "lesson_number": 17
+  },
+  "2026-12-29:korean_sos1": {
+    "card_text": "① 지금 몇 시예요? · jigeum myeot ssiyeyo\n지금 멷 씨예요 | 현재 시간을 묻는 말\nWhat time is it now?\n\n② 세 시예요. · se siyeyo\n세 시예요 | 세 시라고 답하는 예문\nIt is three o'clock.\n\n③ 지금 시간을 확인해 주세요. · jigeum siganeul hwaginhae juseyo\n지금 시가늘 화긴해 주세요 | 현재 시간을 확인해 달라는 부탁\nPlease check the time now.",
+    "model": "reviewed-lesson-017-2026-12-29",
+    "lesson_number": 17
   }
 }

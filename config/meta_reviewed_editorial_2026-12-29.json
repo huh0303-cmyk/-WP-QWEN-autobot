@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-29",
+  "posts": {
+    "2026-12-29:threads:seoul_jisoo1:1": {
+      "caption": "장갑은 판매자가 안내한 재는 방법부터 봐.\n손바닥 폭과 손가락 길이를 비교해 둬.\n어떤 용도로 쓸 장갑이야?",
+      "card_text": "1. 측정 기준 읽기\n손바닥 폭인지 둘레인지 확인해.\n\n2. 길이 비교하기\n안내에 따라 손가락 길이를 재 봐.\n\n3. 치수표 대조하기\n내 측정값과 상품 치수표를 비교해.",
+      "image_title": "장갑 치수 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-29:instagram:seoul_jisoo1:1": {
+      "caption": "장갑은 판매자가 안내한 재는 방법부터 봐.\n손바닥 폭과 손가락 길이를 비교해 둬.\n어떤 용도로 쓸 장갑이야?",
+      "card_text": "1. 측정 기준 읽기\n손바닥 폭인지 둘레인지 확인해.\n\n2. 길이 비교하기\n안내에 따라 손가락 길이를 재 봐.\n\n3. 치수표 대조하기\n내 측정값과 상품 치수표를 비교해.",
+      "image_title": "장갑 치수 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-29:instagram:seoul_jisoo1:2": {
+      "caption": "테이블 러너는 놓을 상판 크기부터 재 봐.\n끝부분을 얼마나 내릴지도 같이 생각해 둬.\n테이블 전체를 덮을 거야, 가운데만 놓을 거야?",
+      "card_text": "1. 상판 크기 재기\n가로와 세로 길이를 각각 확인해.\n\n2. 놓을 모양 정하기\n끝부분을 얼마나 내릴지 정해 봐.\n\n3. 상품 치수 비교\n표시된 가로와 세로를 대조해.",
+      "image_title": "테이블 러너 길이 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-29:threads:seoul_jisoo1:2": {
+      "caption": "테이블 러너는 놓을 상판 크기부터 재 봐.\n끝부분을 얼마나 내릴지도 같이 생각해 둬.\n테이블 전체를 덮을 거야, 가운데만 놓을 거야?",
+      "card_text": "1. 상판 크기 재기\n가로와 세로 길이를 각각 확인해.\n\n2. 놓을 모양 정하기\n끝부분을 얼마나 내릴지 정해 봐.\n\n3. 상품 치수 비교\n표시된 가로와 세로를 대조해.",
+      "image_title": "테이블 러너 길이 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    }
+  }
+}
