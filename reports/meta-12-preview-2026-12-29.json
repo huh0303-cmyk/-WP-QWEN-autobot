@@ -1,0 +1,89 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-29:instagram:chinese_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese_express1",
+      "at_kst": "2026-12-29T08:05:26.978920+09:00",
+      "content_sha256": "f9cdb16bec17ef48367be495652e2d12a3a350fd6c37414d5c15ab67097a3b52",
+      "content_model": "reviewed-lesson-017-2026-12-29",
+      "operation": "preview",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-29_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-29_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "现在几点？",
+          "现在三点。",
+          "请告诉我现在的时间。"
+        ]
+      },
+      "lesson_number": 17,
+      "caption": "📚 오늘의 중국어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 现在几点？ · xiànzài jǐ diǎn\n셴짜이 지 뎬 | 지금 몇 시예요?\nWhat time is it now?\n\n② 现在三点。 · xiànzài sān diǎn\n셴짜이 싼 뎬 | 지금은 세 시예요\nIt is three o'clock now.\n\n③ 请告诉我现在的时间。 · qǐng gàosu wǒ xiànzài de shíjiān\n칭 까오쑤 워 셴짜이 더 스졘 | 지금 시간을 알려 주세요\nPlease tell me the time now."
+    },
+    {
+      "slot_id": "2026-12-29:instagram:english_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_express3",
+      "at_kst": "2026-12-29T08:05:26.978920+09:00",
+      "content_sha256": "294616a89db9d5ea63cd3feaddd009a44b46406da46f3ca3d7732b00f9a12825",
+      "content_model": "reviewed-lesson-017-2026-12-29",
+      "operation": "preview",
+      "account_id": "17841441355349874",
+      "image_path": "demo_assets/meta_12/2026-12-29_instagram_english_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-29_instagram_english_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "What time is it?",
+          "It is three o'clock.",
+          "Could you tell me the time, please?"
+        ]
+      },
+      "lesson_number": 17,
+      "caption": "📚 오늘의 영어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① What time is it? · wuht taim iz it\n왓 타임 이즈 잇 | 몇 시예요?\nWhat time is it?\n\n② It is three o'clock. · it iz three uh-klok\n잇 이즈 쓰리 어클록 | 세 시예요\nIt is three o'clock.\n\n③ Could you tell me the time, please? · kood yoo tel mee dhuh taim pleez\n쿠드 유 텔 미 더 타임 플리즈 | 시간을 알려 주시겠어요?\nCould you tell me the time, please?"
+    },
+    {
+      "slot_id": "2026-12-29:instagram:korean_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "seoultopik1",
+      "at_kst": "2026-12-29T08:05:26.978920+09:00",
+      "content_sha256": "763b5b190cab4f06d8a0fae8fe39a0f6461068aa1ab645f29c2801aa0ec1bb01",
+      "content_model": "reviewed-lesson-017-2026-12-29",
+      "operation": "preview",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-29_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-29_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "지금 몇 시예요?",
+          "세 시예요.",
+          "지금 시간을 확인해 주세요."
+        ]
+      },
+      "lesson_number": 17,
+      "caption": "📚 오늘의 한국어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 지금 몇 시예요? · jigeum myeot ssiyeyo\n지금 멷 씨예요 | 현재 시간을 묻는 말\nWhat time is it now?\n\n② 세 시예요. · se siyeyo\n세 시예요 | 세 시라고 답하는 예문\nIt is three o'clock.\n\n③ 지금 시간을 확인해 주세요. · jigeum siganeul hwaginhae juseyo\n지금 시가늘 화긴해 주세요 | 현재 시간을 확인해 달라는 부탁\nPlease check the time now."
+    }
+  ]
+}
