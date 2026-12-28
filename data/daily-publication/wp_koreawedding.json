@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-wp_koreawedding-1f0db6e2", "claimed_at": "2026-12-28T16:29:17.544929+09:00", "run_id": 52248215902, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://koreawedding365.com/2026/12/28/self-wedding-korea-planning-guide-for-foreign-couples/", "published_at": "2026-12-28T07:31:53Z"}
