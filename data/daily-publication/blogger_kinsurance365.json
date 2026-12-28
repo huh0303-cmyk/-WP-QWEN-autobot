@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "CLAIMED", "attempts": 2, "claim": "daily-2026-12-28-blogger_kinsurance365-46504727", "claimed_at": "2026-12-28T18:12:46.662384+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-28-blogger_kinsurance365-46504727", "claimed_at": "2026-12-28T18:12:46.662384+09:00", "run_id": 52263699989, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
