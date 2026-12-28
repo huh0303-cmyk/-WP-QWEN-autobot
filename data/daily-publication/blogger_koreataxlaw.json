@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-blogger_koreataxlaw-5006a064", "claimed_at": "2026-12-28T18:34:36.306586+09:00", "run_id": 52267300967, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2026/12/foreign-expatriate-housing-allowance.html", "published_at": "2026-12-28T01:35:57.962-08:00"}
