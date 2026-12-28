@@ -168,7 +168,7 @@
     "artifacts/sns-2026-12-29/chinese_sos1.png",
     "artifacts/sns-2026-12-29/korean_sos1.png"
   ],
-  "preview_run": null,
+  "preview_run": 52404854848,
   "tts_attempted": false,
   "free_physical_memory_kib": 1225500,
   "tts_status": "HOLD: D/cache files accessible, bothQwenoffline safetensors andWhispertiny present; sameCPU/freeRAM1225500KiB below prior3294884KiB runtimeoverrun. No heavyimport/modelretry/audio/video/download/volumechange.",
@@ -177,11 +177,39 @@
   "source_provenance": "ActualDec28 IG16postIDs18003366594115825/18115028006251054/18343754986273492 yields allnext17(askingtime); Japanese8unposted retained. No preview/reservationadvance.",
   "validation": "Four actualcards visuallyinspected: fullCJK/pinyin/Latin/Hangulpronunciation+meaning/English/visiblelesson/currenthandle readable, no boxes/overlap. Strictphrase/render/glyph/width/sharedcache gates passed; originalaskingtime lessonmatchescourse. Teachingexamples do not assertactualcurrenttime. No codechange/redundanttests.",
   "bounded_followup": {
-    "status": "NOT_CREATED_YET",
+    "status": "ACTIVE",
     "remaining_targets": [
       "2026-12-29:instagram:english_sos1:1",
       "2026-12-29:instagram:korean_sos1:1",
       "2026-12-29:instagram:chinese_sos1:1"
-    ]
-  }
+    ],
+    "automation_id": "a216fe2c-420d-4985-a544-b9af0dbc43df",
+    "checks_kst": [
+      "2026-12-29T12:30:00+09:00",
+      "2026-12-29T14:30:00+09:00"
+    ],
+    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec29temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final14:30/cutoff/datechange."
+  },
+  "preview_ref": "codex/sns-daily-20261229",
+  "preview_reverify_identity": true,
+  "preview_prepared_destinations": 3,
+  "preview_total_destinations": 12,
+  "prepared_destinations": [
+    "2026-12-29:instagram:chinese_sos1:1",
+    "2026-12-29:instagram:english_sos1:1",
+    "2026-12-29:instagram:korean_sos1:1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "scope_evidence": "Currentexact3ID/handle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-ID Dec28IG16writes. Existingwriteproof retained; no tokenrenewal/currentdaypublic claimed.",
+  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Routineknownholds unchanged."
 }
