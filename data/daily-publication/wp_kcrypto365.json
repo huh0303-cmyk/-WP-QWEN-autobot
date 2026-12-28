@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-28-wp_kcrypto365-401eb595", "claimed_at": "2026-12-28T11:39:32.739580+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-wp_kcrypto365-401eb595", "claimed_at": "2026-12-28T11:39:32.739580+09:00", "run_id": 52211108770, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
