@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-wp_studyinkorea-e3c15cc8", "claimed_at": "2026-12-28T19:12:33.872045+09:00", "run_id": 52273411891, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/university-living-in-korea-your-practical-guide-to-housing-budgeting-and-campus-life/", "published_at": "2026-12-28T10:15:10Z"}
