@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:20:00.888362+09:00",
+  "generated_at": "2026-12-28T10:59:48.148629+09:00",
   "count": 121,
   "properties": [
     {
@@ -68,7 +68,7 @@
     },
     {
       "siteUrl": "https://jobkorea365.com/",
-      "permissionLevel": "siteUnverifiedUser"
+      "permissionLevel": "siteOwner"
     },
     {
       "siteUrl": "https://jobkoreaglobal.blogspot.com/",
@@ -388,7 +388,7 @@
     },
     {
       "siteUrl": "sc-domain:jobkorea365.com",
-      "permissionLevel": "siteUnverifiedUser"
+      "permissionLevel": "siteOwner"
     },
     {
       "siteUrl": "sc-domain:jobkoreaglobal.com",

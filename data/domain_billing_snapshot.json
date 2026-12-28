@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:41:01.592579+00:00",
+  "generated_at": "2026-12-28T02:21:05.490651+00:00",
   "domains": {
     "k-trip365.com": {
       "provider": "GoDaddy.com, LLC",
@@ -104,16 +104,16 @@
       "error": ""
     },
     "ki-korea.com": {
-      "provider": "Gabia, Inc.",
-      "registered_date": "2025-10-12",
-      "expiry_date": "2026-10-12",
-      "error": ""
+      "provider": "",
+      "registered_date": "",
+      "expiry_date": "",
+      "error": "HTTPError"
     },
     "ksa-korea.org": {
-      "provider": "Gabia, Inc.",
-      "registered_date": "2025-10-13",
-      "expiry_date": "2026-10-13",
-      "error": ""
+      "provider": "",
+      "registered_date": "",
+      "expiry_date": "",
+      "error": "HTTPError"
     },
     "koreataxnlaw.com": {
       "provider": "HOSTINGER operations, UAB",
@@ -140,10 +140,10 @@
       "error": ""
     },
     "sis-korea.com": {
-      "provider": "Gabia, Inc.",
-      "registered_date": "2025-10-12",
-      "expiry_date": "2026-10-12",
-      "error": ""
+      "provider": "",
+      "registered_date": "",
+      "expiry_date": "",
+      "error": "HTTPError"
     },
     "krealestate365.com": {
       "provider": "Gabia, Inc.",
