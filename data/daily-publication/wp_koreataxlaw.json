@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-28-wp_koreataxlaw-bed2a9b5", "claimed_at": "2026-12-28T17:43:12.872524+09:00", "run_id": 52259135225, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.com/korean-law-changes-affecting-foreigners-to-become-law/", "published_at": "2026-12-28T08:46:02Z"}
