@@ -152,8 +152,8 @@
       "time_kst": "20:37"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -179,8 +179,6 @@
   "bounded_followup": {
     "status": "ACTIVE",
     "remaining_targets": [
-      "2026-12-29:instagram:english_sos1:1",
-      "2026-12-29:instagram:korean_sos1:1",
       "2026-12-29:instagram:chinese_sos1:1"
     ],
     "automation_id": "a216fe2c-420d-4985-a544-b9af0dbc43df",
@@ -188,7 +186,9 @@
       "2026-12-29T12:30:00+09:00",
       "2026-12-29T14:30:00+09:00"
     ],
-    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec29temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final14:30/cutoff/datechange."
+    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec29temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final14:30/cutoff/datechange.",
+    "first_check": "Actual12:33KST afterEN10:26/KO10:54 beforeCN13:36. No targetMeta/native reservation/uncertainrow and no queued/running publisher. Dispatchedmain due once52441949323; English17/Korean17public, Chinese17future/noattempt. Keep final14:30 ACTIVE.",
+    "last_checked_at_kst": "2026-12-29T12:36:32.701924+09:00"
   },
   "preview_ref": "codex/sns-daily-20261229",
   "preview_reverify_identity": true,
@@ -211,5 +211,42 @@
     "threads:seoul_journal1": "missing_token"
   },
   "scope_evidence": "Currentexact3ID/handle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-ID Dec28IG16writes. Existingwriteproof retained; no tokenrenewal/currentdaypublic claimed.",
-  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Routineknownholds unchanged."
+  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Routineknownholds unchanged.",
+  "published": [
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "account_id": "17841441355349874",
+      "expected_handle": "english_express3",
+      "id": "18101977478397843",
+      "public_url": "https://www.instagram.com/p/DhhH6uXj3fA/",
+      "lesson_number": 17,
+      "published_at_kst": "2026-12-29T12:34:57.325893+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "account_id": "17841410825136018",
+      "expected_handle": "seoultopik1",
+      "id": "17920914579569462",
+      "public_url": "https://www.instagram.com/p/DhhH7u1j0TP/",
+      "lesson_number": 17,
+      "published_at_kst": "2026-12-29T12:35:05.566505+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    "2026-12-29:instagram:chinese_sos1:1"
+  ],
+  "followup_runs": [
+    {
+      "run_id": 52441949323,
+      "event": "workflow_dispatch",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 6,
+      "unexpected_failures": 0,
+      "meaning": "English17/Korean17 exactcurrentdaypublic; Chinese17future. Today2/12, ninewhole-scopeholds unchanged."
+    }
+  ]
 }
