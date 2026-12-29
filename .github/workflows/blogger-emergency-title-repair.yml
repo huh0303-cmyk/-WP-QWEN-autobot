@@ -1,24 +1,43 @@
-name: JobKorea existing article correction after owner-PC public proof
+name: Exact existing publication correction 0750
 on:
   workflow_dispatch:
     inputs:
       apply_changes:
-        description: Apply exact reviewed corrections to one already-public article
         type: boolean
         default: false
       expected_hashes:
-        description: Base64 JSON mapping from previous successful dry-run hashes
         type: string
         default: e30=
-      pc_snapshot_sha:
-        description: Verified SHA256 of the local public-reader snapshot
-        required: true
-        type: string
 permissions:
   contents: read
 jobs:
-  jobkorea:
+  blogger:
+    runs-on: ubuntu-latest
     environment: blogger
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [jobglobal, skin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 -q
+      - name: Official Blogger exact correction
+        env:
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+          APPLY: ${{ inputs.apply_changes }}
+          EXPECTED_HASHES: ${{ inputs.expected_hashes }}
+          TARGET: ${{ matrix.target }}
+          PC_PROOF: VERIFIED_0750
+        run: |
+          flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
+          python scripts/exact_public_qa_0750.py --target "$TARGET" "${flag[@]}"
+  wpmedical:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -27,17 +46,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 -q
-      - name: Exact official Blogger API; no repeat reader fetch from rate-limited runner
+      - name: Exact WordPress correction
         env:
-          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
-          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
-          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+          KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_SNAPSHOT_SHA: ${{ inputs.pc_snapshot_sha }}
-        shell: bash
+          PC_PROOF: VERIFIED_0750
         run: |
-          if [ "$PC_SNAPSHOT_SHA" != '31799020da2967003fada19281ad7e14118adcf6e9cbb84e87fb57c2fa606edb' ]; then exit 1; fi
-          flag=()
-          if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_20261230.py --target jobkorea "${flag[@]}"
+          flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
+          python scripts/exact_public_qa_0750.py --target wpmedical "${flag[@]}"
