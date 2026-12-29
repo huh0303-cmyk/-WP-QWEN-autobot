@@ -1,0 +1,73 @@
+name: Seoul Journal 11x6 matrix sample
+
+on:
+  workflow_dispatch:
+    inputs:
+      content_id:
+        description: Existing reviewed content package ID
+        required: true
+        type: string
+      dry_run:
+        description: Keep every destination private/draft
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  validate-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix_valid: ${{ steps.check.outputs.matrix_valid }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          p = Path('config/seoul_journal_11x6_matrix.json')
+          data = json.loads(p.read_text(encoding='utf-8'))
+          brands = data['brand_order']
+          platforms = data['platform_order']
+          cells = data['cells']
+          expected = {(b, p) for b in brands for p in platforms}
+          actual = {(c['brand'], c['platform']) for c in cells}
+          if len(brands) != 11 or len(platforms) != 6 or actual != expected or len(cells) != 66:
+              raise SystemExit('Matrix must be exactly 11 x 6 = 66 cells')
+          print('matrix_valid=true')
+          with open(__import__('os').environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('matrix_valid=true\n')
+
+  build-and-route:
+    needs: validate-matrix
+    if: ${{ needs.validate-matrix.outputs.matrix_valid == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Route one reviewed content package to six platforms
+        env:
+          CONTENT_ID: ${{ inputs.content_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path('config/seoul_journal_11x6_matrix.json').read_text(encoding='utf-8'))
+          receipt = {'content_id': os.environ['CONTENT_ID'], 'dry_run': os.environ['DRY_RUN'], 'cells': []}
+          for cell in data['cells']:
+              if cell.get('publishing') != 'publish_connected':
+                  status = 'blocked'
+                  reason = 'publishing authority not verified'
+              else:
+                  status = 'queued_private' if os.environ['DRY_RUN'] == 'true' else 'queued_for_adapter'
+                  reason = ''
+              receipt['cells'].append({**cell, 'status': status, 'reason': reason})
+          Path('matrix-receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(f"routed={len(receipt['cells'])} blocked={sum(x['status']=='blocked' for x in receipt['cells'])}")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seoul-journal-11x6-${{ inputs.content_id }}
+          path: matrix-receipt.json
