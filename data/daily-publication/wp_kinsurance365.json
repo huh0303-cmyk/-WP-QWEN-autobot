@@ -1,1 +1,1 @@
-{"day": "2026-12-28", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/root-canal-treatment-coverage-nhis-korea-statutory-benefits-and-patient-costs-for-foreign-residents/", "published_at": "2026-12-28T02:14:45Z"}
+{"day": "2026-12-29", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-29-wp_kinsurance365-5f441b15", "claimed_at": "2026-12-29T20:43:51.954801+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
