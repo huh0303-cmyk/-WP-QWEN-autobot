@@ -1,0 +1,4 @@
+# Optional local caption geometry analysis. Install into ./vendor, not the system Python.
+# python -m pip install --target vendor -r requirements-ocr.txt
+rapidocr==3.10.1
+onnxruntime==1.32.0
