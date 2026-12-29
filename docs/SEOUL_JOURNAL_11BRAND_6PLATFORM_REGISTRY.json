@@ -57,14 +57,15 @@
   ],
   "summary": {
     "total": 66,
-    "verified_or_evidenced": 34,
-    "unverified": 32,
-    "authority_checked": 0
+    "evidenced": 35,
+    "unverified": 31,
+    "publishing_authority_checked": 0
   },
-  "rules": [
-    "Do not treat a public URL as publishing authorization.",
-    "Do not guess missing handles or create accounts without owner approval.",
-    "Unverified rows remain blocked from automated publishing."
+  "notes": [
+    "Threads recheck: @chinese_express1 is a public K-Life365 profile, not a dedicated Chinese Express profile.",
+    "Threads recheck: @seoultopikcn exists as Seoul TOPIK CN with 0 followers and no posts; dedicated Chinese Express identity is not confirmed.",
+    "Threads recheck: @english_express1 and @ktrip365 are not found pages.",
+    "Public profile existence is not publishing authorization."
   ],
   "accounts": [
     {
@@ -273,7 +274,7 @@
       "platform": "Threads",
       "handle_or_id": "seoultopikcn",
       "url": "https://www.threads.com/@seoultopikcn",
-      "verification_status": "exists_old_profile_empty_2026-12-29",
+      "verification_status": "candidate_old_name_zero_posts_not_dedicated_2026-12-29",
       "checked_at": "2026-12-29",
       "publishing_authority": "NOT_CHECKED"
     },
@@ -331,9 +332,9 @@
       "brand_key": "k_life_365",
       "brand_name": "K-Life 365",
       "platform": "Threads",
-      "handle_or_id": null,
-      "url": null,
-      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "handle_or_id": "chinese_express1",
+      "url": "https://www.threads.com/@chinese_express1",
+      "verification_status": "public_profile_is_KLife365_handle_mismatch_2026-12-29",
       "checked_at": "2026-12-29",
       "publishing_authority": "NOT_CHECKED"
     },
