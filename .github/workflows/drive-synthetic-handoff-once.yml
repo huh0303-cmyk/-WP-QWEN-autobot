@@ -1,0 +1,72 @@
+name: One-time private Drive folder metadata audit
+on:
+  push:
+    branches: ["audit/drive-synthetic-handoff-20261230-015627"]
+    paths: [".github/workflows/drive-synthetic-handoff-once.yml"]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Official Google Drive read-only folder metadata
+        env:
+          CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          TEST_NAME: test-only-9b86c680-e1b1-4912-abc1-83d8e2afe040.txt
+          EXPECTED_SHA: 4e562eb7672d6eb1d4b8509c6650818a1ccd6d163dd9a53d1a7ea4954910b46a
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse,urllib.error
+          def emit(**v):print(json.dumps(v,ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           headers={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:headers['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=headers),timeout=15) as r:return r.status,json.load(r)
+           except urllib.error.HTTPError as e:
+            try:
+             er=json.load(e).get('error')
+             if isinstance(er,dict):er=er.get('status')
+            except:er=None
+            return e.code,{'error':er if er in {'invalid_grant','invalid_client','unauthorized_client','invalid_scope','PERMISSION_DENIED','UNAUTHENTICATED','NOT_FOUND','RESOURCE_EXHAUSTED'} else 'redacted'}
+           except Exception:return 0,{'error':'network_error'}
+          data={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(data.values()):emit(stage='config_missing');exit()
+          status,v=req('https://oauth2.googleapis.com/token',dict(data,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=v.get('error'));exit()
+          scope=set(v.get('scope','').split());full='https://www.googleapis.com/auth/drive' in scope
+          read=full or bool(scope&{'https://www.googleapis.com/auth/drive.readonly','https://www.googleapis.com/auth/drive.file','https://www.googleapis.com/auth/drive.metadata.readonly'})
+          if not read or not v.get('access_token'):emit(stage='scope',drive_scope=full,read_scope=read,scope_reported=bool(scope));exit()
+          fields='files(id,mimeType,trashed,shared,ownedByMe,driveId,capabilities(canAddChildren,canListChildren,canShare),permissions(type,role,allowFileDiscovery,deleted)),nextPageToken'
+          url='https://www.googleapis.com/drive/v3/files?'+urllib.parse.urlencode({'q':"name = '쇼츠1218 비공개 발행 대기열' and 'root' in parents and trashed = false and mimeType = 'application/vnd.google-apps.folder'",'fields':fields,'pageSize':5})
+          status,r=req(url,token=v['access_token'])
+          if status!=200:emit(stage='folder_metadata',http=status,drive_scope=full,read_scope=read,error=r.get('error'));exit()
+          import hashlib
+          matched=[x for x in r.get('files',[]) if hashlib.sha256(x.get('id','').encode()).hexdigest()=='4a2c75ee8e0f9252db7d4b7a47c17daa6ac6f70cdc76ab994535c2c6ef245c17']
+          if len(matched)!=1 or r.get('nextPageToken'):emit(stage='exact_folder',http=200,expected_folder_match=False);exit()
+          r=matched[0]
+          perms=[{k:x.get(k) for k in ('type','role','allowFileDiscovery','deleted')} for x in r.get('permissions',[])]
+          private=(r.get('mimeType')=='application/vnd.google-apps.folder' and r.get('shared') is False and r.get('ownedByMe') is True and not r.get('trashed') and not r.get('driveId') and len(perms)==1 and perms[0]['type']=='user' and perms[0]['role']=='owner' and not perms[0]['deleted'])
+          if not private:emit(stage='folder',private_owner_only=False);exit()
+          fid=r['id']
+          test_name=os.environ['TEST_NAME'];expected_sha=os.environ['EXPECTED_SHA']
+          fields='files(id,name,parents,mimeType,trashed,shared,ownedByMe,size,sha256Checksum,permissions(type,role,deleted)),nextPageToken'
+          q="name = '"+test_name+"' and '"+fid+"' in parents and trashed = false"
+          url='https://www.googleapis.com/drive/v3/files?'+urllib.parse.urlencode({'q':q,'fields':fields,'pageSize':5})
+          status,m=req(url,token=v['access_token'])
+          if status!=200:emit(stage='file_metadata',http=status,error=m.get('error'));exit()
+          files=m.get('files',[])
+          if len(files)!=1 or m.get('nextPageToken'):emit(stage='file_metadata',exact_file_found=False,http=200);exit()
+          f=files[0];pp=f.get('permissions',[])
+          safe=(f.get('parents')==[fid] and f.get('name')==test_name and f.get('ownedByMe') is True and f.get('shared') is False and not f.get('trashed') and len(pp)==1 and pp[0].get('type')=='user' and pp[0].get('role')=='owner' and not pp[0].get('deleted') and int(f.get('size',0))<200)
+          if not safe:emit(stage='file_metadata',exact_file_found=True,private_owner_only=False);exit()
+          try:
+           u='https://www.googleapis.com/drive/v3/files/'+urllib.parse.quote(f['id'],safe='')+'?alt=media'
+           with urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+v['access_token']}),timeout=15) as response:raw=response.read(201);status=response.status
+          except Exception:emit(stage='synthetic_readback',error='media_read_failed');exit()
+          emit(stage='synthetic_readback',http=status,expected_folder_match=True,folder_private_owner_only=True,exact_file_found=True,file_private_owner_only=True,sha256_match=hashlib.sha256(raw).hexdigest()==expected_sha,api_metadata_sha256_match=f.get('sha256Checksum')==expected_sha,bytes=len(raw),same_owner=True)
+          PY
