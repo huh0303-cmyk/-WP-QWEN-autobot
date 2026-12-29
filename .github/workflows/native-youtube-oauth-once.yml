@@ -1,0 +1,404 @@
+name: Isolated native YouTube OAuth read-only audit
+on:
+  push:
+    branches: ["audit/youtube-native-20261229-012711"]
+    paths: [".github/workflows/native-youtube-oauth-once.yml"]
+permissions:
+  contents: read
+jobs:
+  topik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: TOPIK
+          EXPECTED_ID: UCdA24IuR-JE7qButWv5jLqA
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_KO }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_KO }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_KO }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  english:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: ENGLISH
+          EXPECTED_ID: UCrjkKWMHzAAvpLIFgHnwcWg
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_EN }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_EN }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_EN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  japanese:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: JAPANESE
+          EXPECTED_ID: UCOWoNH_d6p45ywQ6W0Z1Jng
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_JA }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_JA }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_JA }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  chinese:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: CHINESE
+          EXPECTED_ID: UCGTd7RhfaUaGGbVRsNPUN6Q
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_LANGUAGE_ZH }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_LANGUAGE_ZH }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_LANGUAGE_ZH }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  globalpick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels-2
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: GLOBALPICK
+          EXPECTED_ID: UCDzwab28u621kYJ2AfBKOQQ
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_GLOBALPICK365 }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_GLOBALPICK365 }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_GLOBALPICK365 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  klife:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels-2
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: KLIFE
+          EXPECTED_ID: UCH1NozWpSV5fHiEK3hAhhgA
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KLIFE365 }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KLIFE365 }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KLIFE365 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  khealth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels-2
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: KHEALTH
+          EXPECTED_ID: UCDEOzxqqeGxJTHKm9KTK4HQ
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KHEALTH365 }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KHEALTH365 }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KHEALTH365 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  ktrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels-2
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: KTRIP
+          EXPECTED_ID: UCiZ3ICOVk7W7p5vWeX9OJ7A
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KTRIP365 }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KTRIP365 }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KTRIP365 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
+  kbeauty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: youtube-channels-2
+    steps:
+      - name: Official Google read-only check
+        env:
+          BRAND: KBEAUTY
+          EXPECTED_ID: UCqxL3ZXZzOpVYaGQj8CUqMQ
+          CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID_KBEAUTY365 }}
+          CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET_KBEAUTY365 }}
+          REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN_KBEAUTY365 }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,os
+          b=os.environ['BRAND']; expected=os.environ['EXPECTED_ID']
+          def emit(**v): print(json.dumps(dict(brand=b,expected_id=expected,**v),ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           h={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:h['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=h),timeout=15) as response:return response.status,json.load(response)
+           except urllib.error.HTTPError as e:
+            try:
+             a=json.load(e);err=a.get('error')
+             if isinstance(err,dict):err=err.get('status')
+            except:err=None
+            return e.code,{'error':err if err in ['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','PERMISSION_DENIED','UNAUTHENTICATED','RESOURCE_EXHAUSTED','NOT_FOUND'] else 'redacted_error'}
+           except Exception:return 0,{'error':'network_error'}
+          fields={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          if not all(fields.values()): emit(stage='credential_metadata',status='missing');exit()
+          status,j=req('https://oauth2.googleapis.com/token',dict(fields,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=j.get('error'));exit()
+          token=j.get('access_token')
+          scope=j.get('scope','').split()
+          if not token:emit(stage='refresh',status='no_access_token');exit()
+          status,k=req('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',token=token)
+          if status!=200:emit(stage='channels.mine',refresh_ok=True,http=status,error=k.get('error'));exit()
+          items=k.get('items',[]); ids=[i.get('id','') for i in items]
+          item=next((i for i in items if i.get('id')==expected),{})
+          write=bool(set(scope)&{'https://www.googleapis.com/auth/youtube','https://www.googleapis.com/auth/youtube.upload','https://www.googleapis.com/auth/youtube.force-ssl'})
+          emit(stage='channels.mine',refresh_ok=True,http=200,exact_id=ids==[expected],returned_id=ids,handle=item.get('snippet',{}).get('customUrl'),upload_scope=('https://www.googleapis.com/auth/youtube.upload' in scope),write_scope=write,scope_reported=bool(scope))
+          PY
