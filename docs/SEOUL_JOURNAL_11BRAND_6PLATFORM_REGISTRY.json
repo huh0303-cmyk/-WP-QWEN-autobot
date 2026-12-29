@@ -1,0 +1,731 @@
+{
+  "generated_at": "2026-12-29",
+  "scope": "Seoul Journal 11 brands x 6 platforms",
+  "platforms": [
+    "Facebook",
+    "Instagram",
+    "Threads",
+    "TikTok",
+    "X",
+    "YouTube"
+  ],
+  "brands": [
+    {
+      "key": "seoul_topik",
+      "name": "Seoul TOPIK"
+    },
+    {
+      "key": "english_express",
+      "name": "English Express"
+    },
+    {
+      "key": "japanese_express",
+      "name": "Japanese Express"
+    },
+    {
+      "key": "chinese_express",
+      "name": "Chinese Express"
+    },
+    {
+      "key": "k_life_365",
+      "name": "K-Life 365"
+    },
+    {
+      "key": "k_trip_365",
+      "name": "K-Trip 365"
+    },
+    {
+      "key": "k_beauty_365",
+      "name": "K-Beauty 365"
+    },
+    {
+      "key": "k_health_365",
+      "name": "K-Health 365"
+    },
+    {
+      "key": "k_drama_365",
+      "name": "K-Drama 365"
+    },
+    {
+      "key": "global_pick_365",
+      "name": "Global Pick 365"
+    },
+    {
+      "key": "seoul_journal",
+      "name": "Seoul Journal"
+    }
+  ],
+  "summary": {
+    "total": 66,
+    "verified_or_evidenced": 34,
+    "unverified": 32,
+    "authority_checked": 0
+  },
+  "rules": [
+    "Do not treat a public URL as publishing authorization.",
+    "Do not guess missing handles or create accounts without owner approval.",
+    "Unverified rows remain blocked from automated publishing."
+  ],
+  "accounts": [
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "Facebook",
+      "handle_or_id": "profile.php?id=61588777439380",
+      "url": "https://www.facebook.com/profile.php?id=61588777439380",
+      "verification_status": "public_name_verified_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "Instagram",
+      "handle_or_id": "seoultopik1",
+      "url": "https://www.instagram.com/seoultopik1/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "TikTok",
+      "handle_or_id": "seoultopik",
+      "url": "https://www.tiktok.com/@seoultopik",
+      "verification_status": "public_profile_verified_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "X",
+      "handle_or_id": "seoultopik",
+      "url": "https://x.com/seoultopik",
+      "verification_status": "public_registry_verified_2026-12-16",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_topik",
+      "brand_name": "Seoul TOPIK",
+      "platform": "YouTube",
+      "handle_or_id": "UCdA24IuR-JE7qButWv5jLqA",
+      "url": "https://www.youtube.com/channel/UCdA24IuR-JE7qButWv5jLqA",
+      "verification_status": "exact_channel_id_verified_2026-12-01",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "Facebook",
+      "handle_or_id": "profile.php?id=61597365282403",
+      "url": "https://www.facebook.com/profile.php?id=61597365282403",
+      "verification_status": "public_name_verified_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "Instagram",
+      "handle_or_id": "english_express3",
+      "url": "https://www.instagram.com/english_express3/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "TikTok",
+      "handle_or_id": "sis_languagecenter",
+      "url": "https://www.tiktok.com/@sis_languagecenter",
+      "verification_status": "public_profile_registered_old_name_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "X",
+      "handle_or_id": "english_xpress1",
+      "url": "https://x.com/english_xpress1",
+      "verification_status": "public_registry_verified_2026-12-16",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "english_express",
+      "brand_name": "English Express",
+      "platform": "YouTube",
+      "handle_or_id": "UCrjkKWMHzAAvpLIFgHnwcWg",
+      "url": "https://www.youtube.com/channel/UCrjkKWMHzAAvpLIFgHnwcWg",
+      "verification_status": "exact_channel_id_verified_2026-12-01",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "Facebook",
+      "handle_or_id": "seoultopikjp",
+      "url": "https://www.facebook.com/seoultopikjp",
+      "verification_status": "page_roster_confirmed_url_unverified_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "Instagram",
+      "handle_or_id": "seoultopikjp",
+      "url": "https://www.instagram.com/seoultopikjp/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "Threads",
+      "handle_or_id": "japanese_express1",
+      "url": "https://www.threads.com/@japanese_express1",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "japanese_express",
+      "brand_name": "Japanese Express",
+      "platform": "YouTube",
+      "handle_or_id": "UCOWoNH_d6p45ywQ6W0Z1Jng",
+      "url": "https://www.youtube.com/channel/UCOWoNH_d6p45ywQ6W0Z1Jng",
+      "verification_status": "exact_channel_id_verified_2026-12-01",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "Facebook",
+      "handle_or_id": "profile.php?id=61597192667205",
+      "url": "https://www.facebook.com/profile.php?id=61597192667205",
+      "verification_status": "page_asset_request_pending_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "Instagram",
+      "handle_or_id": "seoultopikcn",
+      "url": "https://www.instagram.com/seoultopikcn/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "Threads",
+      "handle_or_id": "seoultopikcn",
+      "url": "https://www.threads.com/@seoultopikcn",
+      "verification_status": "exists_old_profile_empty_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "chinese_express",
+      "brand_name": "Chinese Express",
+      "platform": "YouTube",
+      "handle_or_id": "UCGTd7RhfaUaGGbVRsNPUN6Q",
+      "url": "https://www.youtube.com/channel/UCGTd7RhfaUaGGbVRsNPUN6Q",
+      "verification_status": "exact_channel_id_verified_2026-12-01",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "Instagram",
+      "handle_or_id": "chinese.sos1",
+      "url": "https://www.instagram.com/chinese.sos1/",
+      "verification_status": "public_unavailable_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "TikTok",
+      "handle_or_id": "klife365",
+      "url": "https://www.tiktok.com/@klife365",
+      "verification_status": "public_registry_verified_2026-12-15",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "X",
+      "handle_or_id": "k_life365",
+      "url": "https://x.com/k_life365",
+      "verification_status": "public_registry_verified_2026-12-16",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_life_365",
+      "brand_name": "K-Life 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "Instagram",
+      "handle_or_id": "ktrip365",
+      "url": "https://www.instagram.com/ktrip365/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "TikTok",
+      "handle_or_id": "ktrip365",
+      "url": "https://www.tiktok.com/@ktrip365",
+      "verification_status": "public_registry_verified_2026-12-15",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_trip_365",
+      "brand_name": "K-Trip 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "Instagram",
+      "handle_or_id": "kbeauty365",
+      "url": "https://www.instagram.com/kbeauty365/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_beauty_365",
+      "brand_name": "K-Beauty 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "Instagram",
+      "handle_or_id": "khealth365",
+      "url": "https://www.instagram.com/khealth365/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "Threads",
+      "handle_or_id": "khealth365",
+      "url": "https://www.threads.com/@khealth365",
+      "verification_status": "exists_old_name_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_health_365",
+      "brand_name": "K-Health 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "Facebook",
+      "handle_or_id": "profile.php?id=61597637264950",
+      "url": "https://www.facebook.com/profile.php?id=61597637264950",
+      "verification_status": "public_name_verified_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "Instagram",
+      "handle_or_id": "kdrama365",
+      "url": "https://www.instagram.com/kdrama365/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "Threads",
+      "handle_or_id": "kdrama_365",
+      "url": "https://www.threads.com/@kdrama_365",
+      "verification_status": "wrong_profile_name_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "X",
+      "handle_or_id": "kdrama_365",
+      "url": "https://x.com/kdrama_365",
+      "verification_status": "public_registry_verified_2026-12-16",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "k_drama_365",
+      "brand_name": "K-Drama 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "Instagram",
+      "handle_or_id": "globalpick365",
+      "url": "https://www.instagram.com/globalpick365/",
+      "verification_status": "verified_public_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "TikTok",
+      "handle_or_id": "globalpick365",
+      "url": "https://www.tiktok.com/@globalpick365",
+      "verification_status": "public_registry_verified_2026-12-15",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "global_pick_365",
+      "brand_name": "Global Pick 365",
+      "platform": "YouTube",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "Facebook",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "Instagram",
+      "handle_or_id": "seoul_journal1",
+      "url": "https://www.instagram.com/seoul_journal1/",
+      "verification_status": "public_unavailable_2026-12-29",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "Threads",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "TikTok",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "X",
+      "handle_or_id": null,
+      "url": null,
+      "verification_status": "UNVERIFIED_NOT_FOUND_IN_CURRENT_EVIDENCE",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    },
+    {
+      "brand_key": "seoul_journal",
+      "brand_name": "Seoul Journal",
+      "platform": "YouTube",
+      "handle_or_id": "UChRUdHZlXSjftAqBtdDNEWA",
+      "url": "https://www.youtube.com/channel/UChRUdHZlXSjftAqBtdDNEWA",
+      "verification_status": "authenticated_exact_channel_id_verified_2026-12-01",
+      "checked_at": "2026-12-29",
+      "publishing_authority": "NOT_CHECKED"
+    }
+  ]
+}
