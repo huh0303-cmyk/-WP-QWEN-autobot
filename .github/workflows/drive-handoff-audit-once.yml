@@ -1,0 +1,51 @@
+name: One-time private Drive folder metadata audit
+on:
+  push:
+    branches: ["audit/drive-handoff-20261230-015315"]
+    paths: [".github/workflows/drive-handoff-audit-once.yml"]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Official Google Drive read-only folder metadata
+        env:
+          CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse,urllib.error
+          def emit(**v):print(json.dumps(v,ensure_ascii=False),flush=True)
+          def req(url,data=None,token=None):
+           headers={'Content-Type':'application/x-www-form-urlencoded'} if data else {}
+           if token:headers['Authorization']='Bearer '+token
+           try:
+            with urllib.request.urlopen(urllib.request.Request(url,data=urllib.parse.urlencode(data).encode() if data else None,headers=headers),timeout=15) as r:return r.status,json.load(r)
+           except urllib.error.HTTPError as e:
+            try:
+             er=json.load(e).get('error')
+             if isinstance(er,dict):er=er.get('status')
+            except:er=None
+            return e.code,{'error':er if er in {'invalid_grant','invalid_client','unauthorized_client','invalid_scope','PERMISSION_DENIED','UNAUTHENTICATED','NOT_FOUND','RESOURCE_EXHAUSTED'} else 'redacted'}
+           except Exception:return 0,{'error':'network_error'}
+          data={k:os.getenv(k.upper(),'') for k in ['client_id','client_secret','refresh_token']}
+          fid=os.getenv('FOLDER_ID','')
+          if not all(data.values()) or not fid:emit(stage='config_missing');exit()
+          status,v=req('https://oauth2.googleapis.com/token',dict(data,grant_type='refresh_token'))
+          if status!=200:emit(stage='refresh',http=status,error=v.get('error'));exit()
+          scope=set(v.get('scope','').split());full='https://www.googleapis.com/auth/drive' in scope
+          read=full or bool(scope&{'https://www.googleapis.com/auth/drive.readonly','https://www.googleapis.com/auth/drive.file','https://www.googleapis.com/auth/drive.metadata.readonly'})
+          if not read or not v.get('access_token'):emit(stage='scope',drive_scope=full,read_scope=read,scope_reported=bool(scope));exit()
+          fields='mimeType,trashed,shared,ownedByMe,driveId,capabilities(canAddChildren,canListChildren,canShare),permissions(type,role,allowFileDiscovery,deleted)'
+          url='https://www.googleapis.com/drive/v3/files/'+urllib.parse.quote(fid,safe='')+'?'+urllib.parse.urlencode({'fields':fields,'supportsAllDrives':'true'})
+          status,r=req(url,token=v['access_token'])
+          if status!=200:emit(stage='folder_metadata',http=status,drive_scope=full,read_scope=read,error=r.get('error'));exit()
+          perms=[{k:x.get(k) for k in ('type','role','allowFileDiscovery','deleted')} for x in r.get('permissions',[])]
+          private=(r.get('mimeType')=='application/vnd.google-apps.folder' and r.get('shared') is False and r.get('ownedByMe') is True and not r.get('trashed') and not r.get('driveId') and len(perms)==1 and perms[0]['type']=='user' and perms[0]['role']=='owner' and not perms[0]['deleted'])
+          emit(stage='folder_metadata',http=200,drive_scope=full,read_scope=read,folder=r.get('mimeType')=='application/vnd.google-apps.folder',trashed=r.get('trashed'),shared=r.get('shared'),owned_by_me=r.get('ownedByMe'),shared_drive=bool(r.get('driveId')),permission_roles=perms,capabilities=r.get('capabilities',{}),private_owner_only=private,can_accept_private_upload=private and full and r.get('capabilities',{}).get('canAddChildren') is True)
+          PY
