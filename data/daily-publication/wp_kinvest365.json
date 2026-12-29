@@ -1,1 +1,1 @@
-{"day": "2026-12-29", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-29-wp_kinvest365-f0e2c16d", "claimed_at": "2026-12-29T13:48:25.424944+09:00", "run_id": 52451507294, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-29", "status": "PUBLISHED", "public_url": "https://koreainvest365.com/international-portfolio-withholding-rates-and-korea-dividend-tax-treaty-benefits-for-cross-border-investors/", "published_at": "2026-12-29T04:50:36Z"}
