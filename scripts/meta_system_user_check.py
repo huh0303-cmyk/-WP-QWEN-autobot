@@ -1,7 +1,7 @@
 """Official native Page assignment audit. GET only; never publishes or prints access tokens."""
 import json
 from meta_system_user import _get, system_token
-pages={"Seoul TOPIK":"107816761568723","English Express":"1436980456174440","Japanese Express":"1428355023705379","Chinese Express":"1539459732583650","K-Health365":"1605146799340611","K-Beauty365":"103960881944000","K-Life365":"506143789257995","K-Trip365":"108765758127846","K-Drama365":"1612296035289970","Global Pick365":"1486927167839408","Seoul Journal":"1427883437085721"}
+pages={"Seoul TOPIK":"100070759362607","English Express":"61598006812245","Japanese Express":"61597401487631","Chinese Express":"61597192667205","K-Health365":"61597402660723","K-Beauty365":"100070300231946","K-Life365":"61573001704373","K-Trip365":"100070364164745","K-Drama365":"61597796671070","Global Pick365":"61597908805986","Seoul Journal":"61597705271942"}
 token=system_token(); assert token
 results=[]
 for brand,id_ in pages.items():
