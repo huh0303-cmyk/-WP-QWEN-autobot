@@ -294,5 +294,19 @@
       "card_text": "① 现在几点？ · xiànzài jǐ diǎn\n셴짜이 지 뎬 | 지금 몇 시예요?\nWhat time is it now?\n\n② 现在三点。 · xiànzài sān diǎn\n셴짜이 싼 뎬 | 지금은 세 시예요\nIt is three o'clock now.\n\n③ 请告诉我现在的时间。 · qǐng gàosu wǒ xiànzài de shíjiān\n칭 까오쑤 워 셴짜이 더 스졘 | 지금 시간을 알려 주세요\nPlease tell me the time now.",
       "model": "reviewed-lesson-017-2026-12-29"
     }
+  },
+  "18": {
+    "korean_sos1": {
+      "card_text": "① 몇 시에 만날까요? · myeot ssie mannalkkayo\n멷 씨에 만날까요 | 만날 시간을 묻는 말\nWhat time shall we meet?\n\n② 두 시에 만나요. · du sie mannayo\n두 시에 만나요 | 두 시에 만나자는 말\nLet's meet at two.\n\n③ 오후 세 시로 바꿔도 될까요? · ohu se siro bakkwodo doelkkayo\n오후 세 시로 바꿔도 될까요 | 약속 시간을 바꾸는 부탁\nCould we change it to three in the afternoon?",
+      "model": "reviewed-lesson-018-2026-12-30"
+    },
+    "english_sos1": {
+      "card_text": "① What time shall we meet? · wuht taim shal wee meet\n왓 타임 셸 위 미트 | 몇 시에 만날까요?\nWhat time shall we meet?\n\n② Let's meet at two. · lets meet at too\n렛츠 미트 앳 투 | 두 시에 만나요\nLet's meet at two.\n\n③ Could we meet at three instead? · kood wee meet at three in-sted\n쿠드 위 미트 앳 쓰리 인스테드 | 대신 세 시에 만날 수 있을까요?\nCould we meet at three instead?",
+      "model": "reviewed-lesson-018-2026-12-30"
+    },
+    "chinese_sos1": {
+      "card_text": "① 我们几点见面？ · wǒmen jǐ diǎn jiànmiàn\n워먼 지 뎬 졘몐 | 우리 몇 시에 만날까요?\nWhat time shall we meet?\n\n② 两点见。 · liǎng diǎn jiàn\n량 뎬 졘 | 두 시에 봐요\nSee you at two.\n\n③ 可以改到下午三点吗？ · kěyǐ gǎi dào xiàwǔ sān diǎn ma\n커이 가이 따오 샤우 싼 뎬 마 | 오후 세 시로 바꿔도 될까요?\nCould we change it to three in the afternoon?",
+      "model": "reviewed-lesson-018-2026-12-30"
+    }
   }
 }
