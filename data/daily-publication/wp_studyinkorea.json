@@ -1,1 +1,1 @@
-{"day": "2026-12-29", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-29-wp_studyinkorea-77d98ae3", "claimed_at": "2026-12-29T11:06:27.964764+09:00", "run_id": 52430453394, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-29", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/essential-arrival-and-settlement-steps-for-indian-students-at-korean-universities/", "published_at": "2026-12-29T02:08:38Z"}
