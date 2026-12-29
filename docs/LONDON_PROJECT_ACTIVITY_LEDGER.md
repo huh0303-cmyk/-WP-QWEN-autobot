@@ -2242,3 +2242,4 @@ Owner confirmed all ten connections three posts/day. Verified three existing tok
 - Finding: the installed folder reached 0.5.1 during inspection. Its popup loaded duplicate PC production controls and rendered stored title/link fields as HTML. Local PC API `/ping` reported `beauty`, `health`, and `hotitem`; `/jobs` was empty.
 - Change: version 0.5.2 removes the duplicate control script, renders queue values as text, and gets the review screen version from the manifest. Existing installation path and extension ID remain the same.
 - Verification and deployment outcome: see `docs/SHORTS1218_EXTENSION_2026-12-29.md`. No production job, MP4 approval, or publication was initiated. User's Chrome Reload and visual confirmation remain the next action.
+- GitHub: runtime and documentation commit `f5f97d00f` was pushed and fetched back with matching SHA and manifest version 0.5.2; draft PR #534 contains the review and remaining action.
