@@ -1,4 +1,4 @@
-name: Exact existing publication correction 0750
+name: Exact KIECA existing publication correction 0850
 on:
   workflow_dispatch:
     inputs:
@@ -15,10 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     environment: blogger
     timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [jobglobal, skin]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,26 +28,7 @@ jobs:
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          TARGET: ${{ matrix.target }}
-          PC_PROOF: VERIFIED_0750
+          PC_PROOF: VERIFIED_0850
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_0750.py --target "$TARGET" "${flag[@]}"
-  wpmedical:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install requests beautifulsoup4 -q
-      - name: Exact WordPress correction
-        env:
-          KOREAMEDICALTOURCOM: ${{ secrets.KOREAMEDICALTOURCOM }}
-          APPLY: ${{ inputs.apply_changes }}
-          EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_0750
-        run: |
-          flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_0750.py --target wpmedical "${flag[@]}"
+          python scripts/exact_public_qa_0850.py --target kieca "${flag[@]}"
