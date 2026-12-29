@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact, reversible correction of three already-public articles only."""
-import argparse, hashlib, json, os, re, sys, tempfile
+import base64, argparse, hashlib, json, os, re, sys, tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 import requests
@@ -96,7 +96,7 @@ def blogger(key,target,apply):
     backup(key,raw)
     print(json.dumps({"key":key,"mode":"apply" if apply else "dry-run","id":str(original["id"]),"url":target["url"],"before_sha256":signature(raw),"changes":len(target["patches"]),"images_preserved":len(images(raw))}),flush=True)
     if not apply: return
-    if json.loads(os.environ.get("EXPECTED_HASHES", "{}" )).get(key)!=signature(raw): raise ValueError("Dry-run hash missing or different")
+    if expected_hashes().get(key)!=signature(raw): raise ValueError("Dry-run hash missing or different")
     # Recheck current content just before the single write.
     again=req("GET",endpoint,headers=h,params={"view":"ADMIN"}).json()
     if again.get("content")!=raw or again.get("url")!=original.get("url") or again.get("title")!=original.get("title"): raise ValueError("Changed since review")
@@ -117,13 +117,16 @@ def wordpress(key,target,apply):
     backup(key,raw)
     print(json.dumps({"key":key,"mode":"apply" if apply else "dry-run","id":original["id"],"url":target["url"],"before_sha256":signature(raw),"changes":len(target["patches"]),"featured_media":original["featured_media"]}),flush=True)
     if not apply: return
-    if json.loads(os.environ.get("EXPECTED_HASHES", "{}" )).get(key)!=signature(raw): raise ValueError("Dry-run hash missing or different")
+    if expected_hashes().get(key)!=signature(raw): raise ValueError("Dry-run hash missing or different")
     again=req("GET",endpoint,auth=auth,params={"context":"edit"}).json()
     if again["content"]["raw"]!=raw or any(again[x]!=original[x] for x in ["id","link","status","title","featured_media","date"]): raise ValueError("Changed since review")
     req("POST",endpoint,auth=auth,json={"content":new})
     done=req("GET",endpoint,auth=auth,params={"context":"edit"}).json()
     if done["content"]["raw"]!=new or any(done[x]!=original[x] for x in ["id","link","status","title","featured_media","date"]): raise ValueError("Admin readback mismatch; do not retry blindly")
     print(json.dumps({"key":key,"state":"ADMIN_VERIFIED","url":target["url"]}),flush=True)
+
+def expected_hashes():
+    return json.loads(base64.b64decode(os.environ.get("EXPECTED_HASHES", "e30=") or "e30=", validate=True))
 
 def main():
     a=argparse.ArgumentParser()
@@ -134,7 +137,7 @@ def main():
     keys=list(SPEC) if ns.target=="all" else [ns.target]
     fail=0
     for key in keys:
-        if ns.apply and not json.loads(os.environ.get("EXPECTED_HASHES", "{}")).get(key):
+        if ns.apply and not expected_hashes().get(key):
             print(key,"SKIP_NO_REVIEW_HASH",flush=True); continue
         try:
             if ns.local_snapshots:
