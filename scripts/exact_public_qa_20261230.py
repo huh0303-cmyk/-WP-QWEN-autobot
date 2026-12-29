@@ -134,6 +134,8 @@ def main():
     keys=list(SPEC) if ns.target=="all" else [ns.target]
     fail=0
     for key in keys:
+        if ns.apply and not json.loads(os.environ.get("EXPECTED_HASHES", "{}")).get(key):
+            print(key,"SKIP_NO_REVIEW_HASH",flush=True); continue
         try:
             if ns.local_snapshots:
                 b=BeautifulSoup((ns.local_snapshots/(key+"-public-before.html")).read_bytes(),"html.parser")
