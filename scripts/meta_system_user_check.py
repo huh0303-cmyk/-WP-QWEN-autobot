@@ -1,7 +1,7 @@
 """Current-brand audit: read-only GET requests; never publishes or prints tokens."""
 import json
 from meta_system_user import _get, known_ids, system_token
-EXPECTED={"seoultopik1":"Seoul TOPIK","english_express3":"English Express","japanese_express365":"Japanese Express","chinese_express1":"Chinese Express","khealth_365":"K-Health365","kbeauty365":"K-Beauty365","klife365_kr":"K-Life365","ktrip365":"K-Trip365","globalpick365":"Global Pick365","koreadrama365":"K-Drama365","seouljournal2":"Seoul Journal"}
+EXPECTED={"seoultopik1":"Seoul TOPIK","english_express3":"English Express","japanese_express365":"Japanese Express","chinese_express1":"Chinese Express","khealth_365":"K-Health365","kbeauty365":"K-Beauty365","klife365_kr":"K-Life365","ktrip365":"K-Trip365","k_trip365":"K-Trip365","globalpick365":"Global Pick365","koreadrama365":"K-Drama365","seouljournal2":"Seoul Journal"}
 token=system_token()
 if not token: raise SystemExit("MISSING_CREDENTIAL")
 out={"publication_attempted":False,"pages":[],"instagram":[]}
