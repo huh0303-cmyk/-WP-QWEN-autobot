@@ -1,1 +1,1 @@
-{"day": "2026-12-29", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-29-blogger_korea_life_support365-39c1ffec", "claimed_at": "2026-12-29T20:58:47.885831+09:00", "run_id": 52515744808, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-29", "status": "PUBLISHED", "public_url": "https://korea-life-support365.blogspot.com/2026/12/blog-post_29.html", "published_at": "2026-12-29T04:00:17.288-08:00"}
