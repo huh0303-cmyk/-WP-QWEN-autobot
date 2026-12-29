@@ -1813,5 +1813,32 @@
     "id": "17920914579569462",
     "public_url": "https://www.instagram.com/p/DhhH7u1j0TP/",
     "published_at_kst": "2026-12-29T12:35:05.566505+09:00"
+  },
+  "2026-12-29:instagram:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese_express1",
+    "at_kst": "2026-12-29T14:34:34.813315+09:00",
+    "content_sha256": "f9cdb16bec17ef48367be495652e2d12a3a350fd6c37414d5c15ab67097a3b52",
+    "content_model": "reviewed-lesson-017-2026-12-29",
+    "operation": "due",
+    "account_id": "17841411010918367",
+    "image_path": "demo_assets/meta_12/2026-12-29_instagram_chinese_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-29_instagram_chinese_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "现在几点？",
+        "现在三点。",
+        "请告诉我现在的时间。"
+      ]
+    },
+    "lesson_number": 17,
+    "caption": "📚 오늘의 중국어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 现在几点？ · xiànzài jǐ diǎn\n셴짜이 지 뎬 | 지금 몇 시예요?\nWhat time is it now?\n\n② 现在三点。 · xiànzài sān diǎn\n셴짜이 싼 뎬 | 지금은 세 시예요\nIt is three o'clock now.\n\n③ 请告诉我现在的时间。 · qǐng gàosu wǒ xiànzài de shíjiān\n칭 까오쑤 워 셴짜이 더 스졘 | 지금 시간을 알려 주세요\nPlease tell me the time now."
   }
 }
