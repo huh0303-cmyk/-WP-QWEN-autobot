@@ -1,1 +1,1 @@
-{"day": "2026-12-29", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-29-blogger_jobglobal-fbadef57", "claimed_at": "2026-12-29T18:20:37.887037+09:00", "run_id": 52490040052, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-29", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.blogspot.com/2026/12/koreas-hiring-channels-navigating.html", "published_at": "2026-12-29T01:21:32.142-08:00"}
