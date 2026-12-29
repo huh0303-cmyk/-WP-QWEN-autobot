@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_kskin365-8fdda148", "claimed_at": "2026-12-30T07:36:54.731178+09:00", "run_id": 52628959533, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2026/12/sodium-carboxymethyl-beta-glucan-and.html", "published_at": "2026-12-29T14:37:59.543-08:00"}
