@@ -1755,7 +1755,7 @@
     "published_at_kst": "2026-12-28T19:41:16.514001+09:00"
   },
   "2026-12-29:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -1779,10 +1779,13 @@
     },
     "lesson_number": 17,
     "caption": "📚 오늘의 영어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① What time is it? · wuht taim iz it\n왓 타임 이즈 잇 | 몇 시예요?\nWhat time is it?\n\n② It is three o'clock. · it iz three uh-klok\n잇 이즈 쓰리 어클록 | 세 시예요\nIt is three o'clock.\n\n③ Could you tell me the time, please? · kood yoo tel mee dhuh taim pleez\n쿠드 유 텔 미 더 타임 플리즈 | 시간을 알려 주시겠어요?\nCould you tell me the time, please?"
+    "card_text": "① What time is it? · wuht taim iz it\n왓 타임 이즈 잇 | 몇 시예요?\nWhat time is it?\n\n② It is three o'clock. · it iz three uh-klok\n잇 이즈 쓰리 어클록 | 세 시예요\nIt is three o'clock.\n\n③ Could you tell me the time, please? · kood yoo tel mee dhuh taim pleez\n쿠드 유 텔 미 더 타임 플리즈 | 시간을 알려 주시겠어요?\nCould you tell me the time, please?",
+    "id": "18101977478397843",
+    "public_url": "https://www.instagram.com/p/DhhH6uXj3fA/",
+    "published_at_kst": "2026-12-29T12:34:57.325893+09:00"
   },
   "2026-12-29:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -1806,6 +1809,9 @@
     },
     "lesson_number": 17,
     "caption": "📚 오늘의 한국어 초급 · 17강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 지금 몇 시예요? · jigeum myeot ssiyeyo\n지금 멷 씨예요 | 현재 시간을 묻는 말\nWhat time is it now?\n\n② 세 시예요. · se siyeyo\n세 시예요 | 세 시라고 답하는 예문\nIt is three o'clock.\n\n③ 지금 시간을 확인해 주세요. · jigeum siganeul hwaginhae juseyo\n지금 시가늘 화긴해 주세요 | 현재 시간을 확인해 달라는 부탁\nPlease check the time now."
+    "card_text": "① 지금 몇 시예요? · jigeum myeot ssiyeyo\n지금 멷 씨예요 | 현재 시간을 묻는 말\nWhat time is it now?\n\n② 세 시예요. · se siyeyo\n세 시예요 | 세 시라고 답하는 예문\nIt is three o'clock.\n\n③ 지금 시간을 확인해 주세요. · jigeum siganeul hwaginhae juseyo\n지금 시가늘 화긴해 주세요 | 현재 시간을 확인해 달라는 부탁\nPlease check the time now.",
+    "id": "17920914579569462",
+    "public_url": "https://www.instagram.com/p/DhhH7u1j0TP/",
+    "published_at_kst": "2026-12-29T12:35:05.566505+09:00"
   }
 }
