@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "쇼츠 1218 조종석",
+  "version": "0.5.2",
+  "version_name": "0.5.2 (2026-12-29)",
+  "description": "11개 브랜드 계정 매트릭스, PC 즉시 제작, 대기열·명령문 복사, MP4 검수.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "쇼츠 1218 콘솔 열기",
+    "default_popup": "popup.html"
+  },
+  "options_page": "review.html",
+  "host_permissions": [
+    "http://127.0.0.1:12180/*"
+  ]
+}
