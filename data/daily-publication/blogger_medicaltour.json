@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_medicaltour-c4f6bf5e", "claimed_at": "2026-12-30T06:44:12.148920+09:00", "run_id": 52620295150, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://medical.k-health365.com/2026/12/medical-tourism-flight-schedules-and.html", "published_at": "2026-12-30T06:45:27.000+09:00"}
