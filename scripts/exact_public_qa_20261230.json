@@ -1,0 +1,169 @@
+{
+  "jobkorea": {
+    "url": "https://jobkorea365.blogspot.com/2026/12/corporate-background-check-clearances.html",
+    "title": "Corporate Background Check Clearances and Document Authentication Rules for Foreign Hires in Korea",
+    "patches": [
+      [
+        "Corporate hiring panels in Korea require specific credential",
+        "Hiring checks for foreign professionals in Korea depend on the employer, occupation and immigration status. Ask the employer which evidence it needs, and confirm any separate immigration documents with the responsible authority before paying for authentication."
+      ],
+      [
+        "Authentication protocols require apostilles or consular legalization for all",
+        "Authentication is required only where the receiving employer or immigration authority specifies it; it is not universal for foreign degrees and criminal records."
+      ],
+      [
+        "Background screening agencies verify employment history",
+        "An employer or screening provider may verify relevant credentials and references; the scope and lawful basis vary by role."
+      ],
+      [
+        "Submission deadlines are strictly enforced",
+        "Confirm employer and visa-application deadlines separately before ordering documents."
+      ],
+      [
+        "Discrepancies between application claims",
+        "Correct discrepancies promptly and explain them honestly; consequences depend on the employer and applicable immigration requirements."
+      ],
+      [
+        "Foreign educational degrees and criminal background records must",
+        "If authentication is required, the method depends on the document's issuing country and the receiving authority. Check whether an apostille is accepted or consular authentication is needed. Compare the <a href=\"https://overseas.mofa.go.kr/ca-en/brd/m_5238/view.do?seq=727689\">Canadian E-7 visa guidance</a> with the <a href=\"https://overseas.mofa.go.kr/bd-en/brd/m_23302/view.do?page=1&amp;seq=13\">Bangladesh E-7 checklist</a>, which specifically lists a police clearance. Use the instructions applicable to your own case."
+      ],
+      [
+        "Request a national-level criminal background check",
+        "Order a criminal-record certificate only if requested; confirm the issuing jurisdiction, validity period and format first."
+      ],
+      [
+        "Submit documents to the designated government office",
+        "Authenticate only the requested documents through the appropriate authority."
+      ],
+      [
+        "Corporate employers utilize third-party screening firms",
+        "Some companies use screening providers, while others verify references internally. Ask which qualifications and employment dates are necessary, who receives the data, and how to submit it securely. Avoid sending salary history or criminal-record data unless it is relevant and lawfully requested."
+      ],
+      [
+        "Misalignments between resume entries",
+        "Inconsistent dates or job titles can delay an application. Confirm dates against records, explain discrepancies, and respond to employer requests without overstating your experience."
+      ],
+      [
+        "[ ] Order national criminal record check",
+        "[ ] Verify whether a criminal-record certificate is required, including the applicable residence period and issue-date limit."
+      ],
+      [
+        "[ ] Verify whether your home country requires apostille",
+        "[ ] Confirm the authentication route for the document's issuing jurisdiction."
+      ],
+      [
+        "Most employers require criminal background checks",
+        "There is no single validity period for every employer or visa. For example, the Korean Embassy in Bangladesh lists a three-month validity period for the police clearance in its E-7 application guidance. Follow your own consulate and employer checklist."
+      ],
+      [
+        "Scans are acceptable for initial evaluations",
+        "Ask the employer whether a scan is sufficient for screening and the immigration authority whether originals or certified copies are required."
+      ],
+      [
+        "Candidates must provide tax documents",
+        "Ask which alternative evidence the employer accepts, such as a reference letter or employment certificate. Avoid sharing unnecessary sensitive financial records."
+      ]
+    ]
+  },
+  "medical": {
+    "url": "https://medical.k-health365.com/2026/12/medical-tourism-flight-schedules-and.html",
+    "title": "Medical Tourism Flight Schedules and Airport Transfer Protocols for Foreign Clinic Visitors",
+    "patches": [
+      [
+        "Reserving specialized medical transport",
+        "Ask your treating clinician whether an ordinary accessible vehicle, assisted transport or medically staffed transfer is appropriate."
+      ],
+      [
+        "Contact your clinic's international patient center",
+        "Ask the clinic's international patient center about accessible transport options, availability, fees and the provider's qualifications."
+      ],
+      [
+        "Standard taxis may lack space for specialized luggage",
+        "Vehicle choice depends on mobility, clinical stability, luggage and the assistance needed. A pre-booked accessible car may suffice for some visitors; others need clinically appropriate medical transport arranged with their treatment team."
+      ],
+      [
+        "Jet lag combined with surgical intervention",
+        "Allow a practical buffer before appointments, but do not treat a fixed arrival interval as medical advice. Plan arrival and return flights with your treating clinician, especially around surgery. The <a href=\"https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html\">CDC medical tourism guidance</a> notes that surgery and air travel both increase blood-clot risk; safe timing varies by procedure and personal health."
+      ],
+      [
+        "International patients carrying drainage bulbs",
+        "If you need mobility aids or medical equipment, confirm airline rules, airport assistance and vehicle capacity in advance. Ask your clinician how to manage medical devices safely throughout the journey."
+      ],
+      [
+        "Many licensed medical institutions provide complimentary",
+        "Some clinics can help arrange pickups, but availability, fees and level of assistance vary. Confirm arrangements in writing before departure."
+      ],
+      [
+        "Buses are reliable for pre-treatment arrivals",
+        "Before or after a procedure, choose transport according to medical advice, mobility and accessibility. A private car is not a substitute for medically supervised transport when required."
+      ]
+    ]
+  },
+  "kstudy": {
+    "url": "https://kstudy365.com/kaist-international-student-funding-eligibility-rules/",
+    "id": 2421,
+    "title": "KAIST international student funding eligibility rules",
+    "patches": [
+      [
+        "Prospective enrollees targeting KAIST international student funding",
+        "KAIST reviews applicants under the criteria for their degree level and admissions track. Check the current official application guide for the required academic records, recommendations and optional test evidence instead of assuming a universal SAT or quantitative score requirement."
+      ],
+      [
+        "Applicants holding dual citizenship where one nationality includes South Korea",
+        "KAIST's international undergraduate admissions excludes applicants who hold Korean citizenship, including dual nationals with Korean citizenship. The special overseas-schooling route applies to eligible applicants of Korean origin; foreign students graduating from domestic Korean high schools may also apply if they meet the other conditions. See the <a href=\"https://admission.kaist.ac.kr/intl-undergraduate/before/sub02\">official undergraduate eligibility page</a> and the separate <a href=\"https://admission.kaist.ac.kr/intl-graduate/Admission/Eligibility\">graduate admission rules</a>."
+      ],
+      [
+        "Maintaining financial awards requires continuous adherence",
+        "For the international undergraduate KAIST Scholarship, the school specifies a GPA above 2.7 on the 4.3 scale after the first year. Graduate funding terms vary by program and award. Review the <a href=\"https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist\">undergraduate scholarship criteria</a> and the written graduate award terms."
+      ],
+      [
+        "Demonstrating proficiency in English or Korean",
+        "KAIST uses English for international graduate instruction and publishes English-proficiency requirements and exemptions. Check the degree-specific guide; a TOPIK score does not imply priority in laboratory placement or guaranteed financial support."
+      ],
+      [
+        "The institutional funding application process occurs concurrently",
+        "For the undergraduate KAIST Scholarship, select KAIST scholarship in the financial resources section of the admissions application. Graduate applicants selecting KAIST scholarship are considered for awards based on their degree or major. Check the current guide for documentation and separate scholarship programs."
+      ],
+      [
+        "Late document submissions permanently disqualify",
+        "Submit the required materials by the official application deadline. Late or incomplete submissions may affect admission or scholarship consideration; ask the admissions office about the relevant intake and any alternate application route."
+      ],
+      [
+        "Submitting official academic records requires apostille",
+        "Follow the current admissions guide regarding original, certified, apostilled or legalized documents. Proof of funds may depend on the admissions, scholarship and visa process; do not assume that all scholarship applicants need the same bank balance documents."
+      ],
+      [
+        "All submitted certificates undergo rigorous third-party",
+        "The admissions office may verify documents and request further evidence. Submit authentic academic records and follow instructions about corrections or missing documentation."
+      ],
+      [
+        "Full funding packages provided by the institute",
+        "The undergraduate KAIST Scholarship covers tuition for eight semesters and includes a living allowance and health insurance under its stated terms. <a href=\"https://admission.kaist.ac.kr/intl-graduate/FinancialSupport/Scholarship/KAISTScholarship/\">Graduate KAIST scholarships</a> have program-specific coverage and stipend arrangements; confirm your individual award."
+      ],
+      [
+        "Students seeking broader financial contexts",
+        "Compare dormitory costs, insurance and living expenses using KAIST's published cost-of-attendance information and award notice. Do not assume extra grants or housing subsidies are guaranteed."
+      ],
+      [
+        "Finalizing the acceptance offer requires submitting",
+        "Follow the admission offer's enrollment instructions and applicable fee requirements. For a student visa, obtain the university's admission documents and check the <a href=\"https://www.visa.go.kr/\">Korea Visa Portal</a> and the relevant Korean embassy or consulate."
+      ],
+      [
+        "Yes, undergraduate and graduate applicants are automatically",
+        "Select KAIST scholarship as the funding source during the appropriate admissions application. Eligible applicants are considered in the admissions process; the requirements of separate funding programs may differ."
+      ],
+      [
+        "Recipients must sustain a minimum cumulative grade point",
+        "The undergraduate scholarship page specifies a GPA above 2.7/4.3 after the first year. Graduate recipients should follow their specific award terms."
+      ],
+      [
+        "Institutional funding packages typically include full or partial coverage",
+        "A living allowance may help cover housing costs. Dormitory fees and any housing subsidy depend on the award and actual accommodation. Check the official cost-of-attendance page."
+      ],
+      [
+        "Official visa guidelines and policy updates are published directly",
+        "Consult the Korea Visa Portal, the Korean embassy or consulate responsible for your application, and KAIST's international student office for current visa instructions."
+      ]
+    ]
+  }
+}
