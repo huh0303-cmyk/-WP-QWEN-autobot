@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_jobkorea365-13ac6ab7", "claimed_at": "2026-12-30T06:18:37.674055+09:00", "run_id": 52615969351, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://jobkorea365.blogspot.com/2026/12/corporate-background-check-clearances.html", "published_at": "2026-12-30T06:19:55.268+09:00"}
