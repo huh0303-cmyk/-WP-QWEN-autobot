@@ -1,19 +1,32 @@
 const BRANDS=[
-{id:'seoultopik',name:'Seoul TOPIK',purpose:'한국어',a:{youtube:['UCdA24IuR-JE7qButWv5jLqA','확인'],tiktok:['@seoultopik','확인'],instagram:['@seoultopik1','확인'],threads:['없음','보류'],facebook:['profile.php?id=61588777439380','확인'],x:['@seoultopik','기록']}},
-{id:'english',name:'English Express',purpose:'영어',a:{youtube:['UCrjkKWMHzAAvpLIFgHnwcWg','확인'],tiktok:['@sis_languagecenter','기록'],instagram:['@english_express3','확인'],threads:['없음','보류'],facebook:['profile.php?id=61597365282403','확인'],x:['@english_xpress1','기록']}},
-{id:'japanese',name:'Japanese Express',purpose:'일본어',a:{youtube:['UCOWoNH_d6p45ywQ6W0Z1Jng','확인'],tiktok:['미확인','보류'],instagram:['@japanese_express365','기록'],threads:['@japanese_express1','확인'],facebook:['@seoultopikjp','기록'],x:['미확인','보류']}},
-{id:'chinese',name:'Chinese Express',purpose:'중국어',a:{youtube:['UCGTd7RhfaUaGGbVRsNPUN6Q','확인'],tiktok:['미확인','보류'],instagram:['@chinese_express1','기록'],threads:['@seoultopikcn','보류'],facebook:['profile.php?id=61597192667205','보류'],x:['미확인','보류']}},
-{id:'khealth365',name:'K-Health 365',purpose:'건강기능식품',a:{youtube:['@khealth365','기록'],tiktok:['미확인','보류'],instagram:['@khealth365','확인'],threads:['@khealth365','보류'],facebook:['미확인','보류'],x:['미확인','보류']}},
-{id:'kbeauty365',name:'K-Beauty 365',purpose:'뷰티·화장품',a:{youtube:['@Kbeauty365','기록'],tiktok:['미확인','보류'],instagram:['@kbeauty365','확인'],threads:['@kbeauty365','확인'],facebook:['미확인','보류'],x:['미확인','보류']}},
-{id:'klife365',name:'K-Life 365',purpose:'생활 핫아이템',a:{youtube:['@korealife365','기록'],tiktok:['@klife365','기록'],instagram:['@klife365_kr','기록'],threads:['@chinese_express1','오매칭'],facebook:['미확인','보류'],x:['@k_life365','기록']}},
-{id:'ktrip365',name:'K-Trip 365',purpose:'호텔·여행 판매',a:{youtube:['@Ktrip365','기록'],tiktok:['@ktrip365','기록'],instagram:['@ktrip365','확인'],threads:['없음','보류'],facebook:['미확인','보류'],x:['미확인','보류']}},
-{id:'kdrama365',name:'K-Drama 365',purpose:'한국 드라마 소개',a:{youtube:['@koreadrama365','기록'],tiktok:['미확인','보류'],instagram:['@koreadrama365','기록'],threads:['@kdrama_365','오매칭'],facebook:['profile.php?id=61597637264950','확인'],x:['@kdrama_365','기록']}},
-{id:'globalpick365',name:'Global Pick 365',purpose:'외국인 반응',a:{youtube:['미확인','보류'],tiktok:['@globalpick365','기록'],instagram:['@globalpick365','확인'],threads:['미확인','보류'],facebook:['미확인','보류'],x:['미확인','보류']}},
-{id:'seouljournal',name:'Seoul Journal',purpose:'정치 쇼츠·시사',a:{youtube:['UChRUdHZlXSjftAqBtdDNEWA','확인'],tiktok:['미확인','보류'],instagram:['@seoul_journal1','보류'],threads:['미확인','보류'],facebook:['미확인','보류'],x:['미확인','보류']}}
-];
-const PS=[['youtube','YouTube'],['tiktok','TikTok'],['instagram','Instagram'],['threads','Threads'],['facebook','Facebook'],['x','X']],$=id=>document.getElementById(id);let queue=[];
+{id:'seoultopik',name:'Seoul TOPIK',purpose:'한국어',a:{tiktok:['@seoultopik','확인'],facebook:['@englishexpress365','기록'],instagram:['@seoultopik1','중복확인'],threads:['@seoultopik365','기록'],x:['@seoultopik','기록'],youtube:['@SEOULTOPIK','확인']}},
+{id:'english',name:'English Express',purpose:'영어',a:{tiktok:['@english_express3','중복확인'],facebook:['@englishexpress365','기록'],instagram:['@english_express3','기록'],threads:['@english_sos1','기록'],x:['@english_xpress3','중복확인'],youtube:['@english_express3','확인']}},
+{id:'japanese',name:'Japanese Express',purpose:'일본어',a:{tiktok:['@japanese_express1','확인'],facebook:['@japaneseexpress365','기록'],instagram:['@japanese_express365','기록'],threads:['@japanese_express1','기록'],x:['@japanese_xpress','기록'],youtube:['@Japanese_Express','확인']}},
+{id:'chinese',name:'Chinese Express',purpose:'중국어',a:{tiktok:['@chinese_express1','확인'],facebook:['@chineseexpress365','기록'],instagram:['@chinese_express1','중복확인'],threads:['@chinese_express1','중복확인'],x:['@chinese_xpress2','기록'],youtube:['@CHINESE_EXPRESS1','확인']}},
+{id:'khealth365',name:'K-Health 365',purpose:'건강기능식품',a:{tiktok:['@khealth365','확인'],facebook:['@khealth365','기록'],instagram:['@khealth_365','기록'],threads:['@k_health365','기록'],x:['@khealth365','기록'],youtube:['@khealth365','확인']}},
+{id:'kbeauty365',name:'K-Beauty 365',purpose:'뷰티·화장품',a:{tiktok:['@k_beauty365','중복확인'],facebook:['@kbeauty365','기록'],instagram:['@kbeauty365','기록'],threads:['@kbeauty365','기록'],x:['@KBeauty365','기록'],youtube:['@Kbeauty365','확인']}},
+{id:'klife365',name:'K-Life 365',purpose:'생활 핫아이템',a:{tiktok:['@klife365','확인'],facebook:['@klife3651','기록'],instagram:['@klife365_kr','기록'],threads:['@chinese_express1','중복확인'],x:['@k_life365','기록'],youtube:['@korealife365','확인']}},
+{id:'ktrip365',name:'K-Trip 365',purpose:'호텔·여행 판매',a:{tiktok:['@ktrip365','확인'],facebook:['@ktrip365','기록'],instagram:['@ktrip365','기록'],threads:['@ktrip365','확인'],x:['@KTrip365','기록'],youtube:['@Ktrip365','확인']}},
+{id:'kdrama365',name:'K-Drama 365',purpose:'한국 드라마 소개',a:{tiktok:['@koreadrama365','확인'],facebook:['@koreadrama365','기록'],instagram:['@koreadrama365','기록'],threads:['@koreadrama365','기록'],x:['@kdrama_365','기록'],youtube:['@koreadrama365','확인']}},
+{id:'globalpick365',name:'Global Pick 365',purpose:'외국인 반응',a:{tiktok:['@globalpick365','확인'],facebook:['@globalpick365','기록'],instagram:['@globalpick365','기록'],threads:['@globalpick365','기록'],x:['@globalpick365','기록'],youtube:['@globalpick365','확인']}},
+{id:'seouljournal',name:'서울저널',purpose:'정치 쇼츠·시사',a:{tiktok:['@seouljournal2','중복확인'],facebook:['서울저널','기록'],instagram:['@seouljournal2','기록'],threads:['@seouljournal2','기록'],x:['@seouljournal2','기록'],youtube:['@seouljournal1','확인']}}
+];const PS=[['youtube','YouTube'],['tiktok','TikTok'],['instagram','Instagram'],['threads','Threads'],['facebook','Facebook'],['x','X']],$=id=>document.getElementById(id);let queue=[];
 const current=()=>BRANDS[+$('brand').value]||BRANDS[0];
-function render(){const b=current();$('accounts').innerHTML=PS.map(([k,n])=>{const [h,s]=b.a[k];const c=s==='확인'?'ok':(s==='보류'||s==='기록'?'hold':'bad');return `<div class="acct"><b>${n}</b><span>${h}</span><span class="${c}">● ${s}</span></div>`}).join('');$('matrixState').textContent=`${b.name} · ${b.purpose}`}
+function render(){
+ const b=current(),snapshot=typeof PUBLISHING_SNAPSHOT==='undefined'?null:PUBLISHING_SNAPSHOT;
+ $('accounts').replaceChildren();
+ for(const [k,n] of PS){
+  const [h,s]=b.a[k],connected=Boolean(snapshot?.accounts?.[b.id]?.[k]);
+  const box=document.createElement('div'),name=document.createElement('b'),handle=document.createElement('span'),state=document.createElement('span');
+  box.className='acct';name.textContent=n;handle.textContent=h;
+  state.className=connected?'ok':s==='중복확인'?'dup':s==='미개설'?'bad':'hold';
+  state.textContent=connected?`● 발행 연결 확인 (${snapshot.checked})`:`● ${s==='확인'?'주소 확인':s} · 발행 미확인`;
+  box.append(name,handle,state);$('accounts').append(box);
+ }
+ const counts={확인:0,기록:0,중복확인:0,미개설:0};
+ if(typeof MATRIX!=='undefined')for(const row of MATRIX)for(const [key] of MATRIX_PLATFORMS)counts[row.a[key][1]]++;
+ $('matrixState').textContent=`${b.name} · ${b.purpose} | 주소 확인 ${counts.확인} · 기록 ${counts.기록} · 중복 ${counts.중복확인} · 미개설 ${counts.미개설}`;
+}
 function msg(t,c=''){ $('msg').textContent=t;$('msg').className='status '+c }
 function paintQ(){
  $('count').textContent=`${queue.length}건`;
