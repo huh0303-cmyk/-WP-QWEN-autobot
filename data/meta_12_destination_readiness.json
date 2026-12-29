@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-29T08:07:34.743715+09:00",
+  "updated_at_kst": "2026-12-29T12:36:32.701924+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,13 +8,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "52404854848",
-      "current_readiness": "PREVIEW_READY; actualDec28same-IDwriteproof retained, no Dec29publicyet",
-      "last_verified_public_id": "18343754986273492",
-      "last_verified_public_url": "https://www.instagram.com/p/DhfT6Okjom9/",
+      "last_checked_run_id": "52441949323",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "18101977478397843",
+      "last_verified_public_url": "https://www.instagram.com/p/DhhH6uXj3fA/",
       "last_verified_account_id": "17841441355349874",
       "expected_handle": "english_express3",
-      "write_scope_evidence": "Actual2026-12-28 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhfT6Okjom9/"
+      "write_scope_evidence": "Actual2026-12-29 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhhH6uXj3fA/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFUQEhFRxK/",
@@ -51,13 +51,13 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T19:38:30.568224+09:00",
       "test_published_at_kst": "2026-11-23T19:38:46.021980+09:00",
-      "last_checked_run_id": "52404854848",
-      "current_readiness": "PREVIEW_READY; actualDec28same-IDwriteproof retained, no Dec29publicyet",
-      "last_verified_public_id": "18115028006251054",
-      "last_verified_public_url": "https://www.instagram.com/p/DhfT42YDwQ0/",
+      "last_checked_run_id": "52441949323",
+      "current_readiness": "PUBLICATION_VERIFIED",
+      "last_verified_public_id": "17920914579569462",
+      "last_verified_public_url": "https://www.instagram.com/p/DhhH7u1j0TP/",
       "last_verified_account_id": "17841410825136018",
       "expected_handle": "seoultopik1",
-      "write_scope_evidence": "Actual2026-12-28 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhfT42YDwQ0/"
+      "write_scope_evidence": "Actual2026-12-29 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhhH7u1j0TP/"
     },
     {
       "test_public_url": "",
