@@ -27,10 +27,19 @@ def patch_content(content, target):
     changed=0
     for prefix,replacement in target["patches"]:
         matches=[m for m in RE.finditer(content) if normalize(m[3]).startswith(prefix)]
-        if len(matches)!=1:
-            raise ValueError("Expected one exact paragraph/list match: "+prefix+" count="+str(len(matches)))
-        m=matches[0]
-        content=content[:m.start()]+m[1]+replacement+m[4]+content[m.end():]
+        if len(matches)==1:
+            m=matches[0]
+            content=content[:m.start()]+m[1]+replacement+m[4]+content[m.end():]
+        elif len(matches)==0:
+            # WordPress wpautop adds paragraph wrappers to bare public text lines.
+            # Match a single exact beginning of a raw line, with no embedded block tags.
+            lines=[m for m in re.finditer(r"(?m)^[^\r\n]+",content)
+                   if m[0].startswith(prefix) and normalize(m[0]).startswith(prefix)
+                   and not re.search(r"</?(?:p|div|h[1-6]|table|tr|td|li|ul|ol)\b",m[0],re.I)]
+            if len(lines)!=1: raise ValueError("Expected one raw public paragraph line: "+prefix+" count="+str(len(lines)))
+            m=lines[0]
+            content=content[:m.start()]+replacement+content[m.end():]
+        else: raise ValueError("Multiple exact paragraph matches: "+prefix)
         changed+=1
     if images(old)!=images(content) or headings(old)!=headings(content):
         raise ValueError("Unexpected media or heading change")
@@ -114,12 +123,6 @@ def wordpress(key,target,apply):
     original=req("GET",endpoint,auth=auth,params={"context":"edit"}).json()
     if original["id"]!=target["id"] or original["status"]!="publish" or not same_url(original["link"],target["url"]) or normalize(original["title"]["raw"])!=target["title"]: raise ValueError("Wrong WP destination")
     raw=original["content"]["raw"]
-    if not apply:
-        print("RAW_SHAPE",len(raw),len(list(RE.finditer(raw))),"public-intro-present",target["patches"][0][0] in raw,flush=True)
-        q=raw.find(target["patches"][0][0])
-        if q>=0:
-            print("INTRO_CONTEXT",repr(raw[max(0,q-120):q+len(target["patches"][0][0])+40]),flush=True)
-        print("RAW_PUBLIC_MATCHES",[(p[:40],sum(normalize(m[3]).startswith(p) for m in RE.finditer(raw))) for p,v in target["patches"]],flush=True)
     new=patch_content(raw,target)
     if target.get("snapshot") and os.environ.get("PC_PROOF")=="VERIFIED_1050_wpvisa":
         print("PUBLIC_VERIFIED_BY_OWNER_PC_SNAPSHOT",flush=True)
