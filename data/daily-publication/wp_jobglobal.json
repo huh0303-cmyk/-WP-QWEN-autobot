@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-30-wp_jobglobal-6a0a4bc5", "claimed_at": "2026-12-30T22:01:47.030163+09:00", "run_id": 52755420074, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://jobkoreaglobal.com/e-7-visa-caps-and-corporate-sponsorship-thresholds-for-tech-firms/", "published_at": "2026-12-30T13:05:38Z"}
