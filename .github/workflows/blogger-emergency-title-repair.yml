@@ -1,4 +1,4 @@
-name: Exact visa existing publication correction 1020
+name: Exact estate existing publication correction 1050
 on:
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ jobs:
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1020_visa
+          PC_PROOF: VERIFIED_1050
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1020_visa.py --target visa "${flag[@]}"
+          python scripts/exact_public_qa_1050.py --target estate "${flag[@]}"
