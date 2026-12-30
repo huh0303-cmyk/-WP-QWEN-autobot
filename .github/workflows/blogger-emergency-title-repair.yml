@@ -1,4 +1,4 @@
-name: Exact estate existing publication correction 1050
+name: Exact WP visa existing publication correction 1050
 on:
   workflow_dispatch:
     inputs:
@@ -11,9 +11,9 @@ on:
 permissions:
   contents: read
 jobs:
-  blogger:
+  wordpress:
     runs-on: ubuntu-latest
-    environment: blogger
+
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -21,14 +21,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 -q
-      - name: Official Blogger exact correction
+      - name: Official WordPress exact correction
         env:
-          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
-          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
-          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+          KVISA365COM: ${{ secrets.KVISA365COM }}
+
+
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1050
+          PC_PROOF: VERIFIED_1050_wpvisa
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1050.py --target estate "${flag[@]}"
+          python scripts/exact_public_qa_1050_wpvisa.py --target wpvisa "${flag[@]}"
