@@ -1843,5 +1843,32 @@
     "id": "18661840369016421",
     "public_url": "https://www.instagram.com/p/DhhVoLhjXQm/",
     "published_at_kst": "2026-12-29T14:34:49.834202+09:00"
+  },
+  "2026-12-30:instagram:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese_express1",
+    "at_kst": "2026-12-30T17:15:21.517222+09:00",
+    "content_sha256": "3adcdbc44b6e2c2815068f8b6658623b13aba547e759b111023b53bca8b3d948",
+    "content_model": "reviewed-lesson-018-2026-12-30",
+    "operation": "due",
+    "account_id": "17841411010918367",
+    "image_path": "demo_assets/meta_12/2026-12-30_instagram_chinese_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-30_instagram_chinese_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "我们几点见面？",
+        "两点见。",
+        "可以改到下午三点吗？"
+      ]
+    },
+    "lesson_number": 18,
+    "caption": "📚 오늘의 중국어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 我们几点见面？ · wǒmen jǐ diǎn jiànmiàn\n워먼 지 뎬 졘몐 | 우리 몇 시에 만날까요?\nWhat time shall we meet?\n\n② 两点见。 · liǎng diǎn jiàn\n량 뎬 졘 | 두 시에 봐요\nSee you at two.\n\n③ 可以改到下午三点吗？ · kěyǐ gǎi dào xiàwǔ sān diǎn ma\n커이 가이 따오 샤우 싼 뎬 마 | 오후 세 시로 바꿔도 될까요?\nCould we change it to three in the afternoon?"
   }
 }
