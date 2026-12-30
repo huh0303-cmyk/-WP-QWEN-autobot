@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-wp_krealestate-b35ff850", "claimed_at": "2026-12-30T15:20:28.322873+09:00", "run_id": 52693831250, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://krealestate365.com/institutional-frameworks-and-registration-rules-for-foreign-resident-housing-in-korea/", "published_at": "2026-12-30T06:23:12Z"}
