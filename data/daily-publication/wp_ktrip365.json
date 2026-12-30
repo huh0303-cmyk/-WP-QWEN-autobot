@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-wp_ktrip365-2e6ff637", "claimed_at": "2026-12-30T09:40:12.537827+09:00", "run_id": 52647776761, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://k-trip365.com/travel-stocks-weigh-on-transit-and-tourisms-future/", "published_at": "2026-12-30T00:42:18Z"}
