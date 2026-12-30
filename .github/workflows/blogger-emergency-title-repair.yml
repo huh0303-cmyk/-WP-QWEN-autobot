@@ -1,4 +1,4 @@
-name: Exact one existing reader correction 1250
+name: Exact job visa factual correction 1320
 on:
   workflow_dispatch:
     inputs:
@@ -11,9 +11,9 @@ on:
 permissions:
   contents: read
 jobs:
-  blogger:
+  wordpress:
     runs-on: ubuntu-latest
-    environment: blogger
+
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -21,14 +21,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 -q
-      - name: Official Blogger exact correction
+      - name: Official WordPress exact correction
         env:
-          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
-          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
-          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+          JOBINKOREA365COM: ${{ secrets.JOBINKOREA365COM }}
+
+
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1250
+          PC_PROOF: VERIFIED_1320
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1250.py --target all "${flag[@]}"
+          python scripts/exact_public_qa_1320.py --target job "${flag[@]}"

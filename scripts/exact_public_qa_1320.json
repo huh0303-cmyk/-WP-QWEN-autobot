@@ -1,0 +1,87 @@
+{
+  "job": {
+    "url": "https://jobinkorea365.com/visa-rules-key-to-securing-youth-jobs-in-korea/",
+    "title": "Visa Rules Key to Securing Youth Jobs in Korea",
+    "id": 1819,
+    "patches": [
+      [
+        "Most corporate employers require",
+        "Full-time work requires a status that permits the actual occupation. E-7 may suit designated professional or skilled jobs; teaching or research may instead require E-1, E-2, E-3 or another appropriate status. Some residence statuses also permit employment, subject to their particular conditions. <a href=\"https://was1.studyinkorea.go.kr/ko/work/aboutForeignerEmploymentSystem.do\">Government employment guidance</a>."
+      ],
+      [
+        "Graduates holding a D-10",
+        "D-10-1 permits job-seeking and eligible internships in professional fields; it does not by itself authorize unrestricted full-time employment. For eligible graduates of Korean universities, the Ministry of Justice announced an expanded maximum job-seeking period of three years, with extensions of up to one year at a time and a single-company internship limit of one year. Confirm individual eligibility and reporting requirements with immigration before starting or extending an internship. <a href=\"https://www.moj.go.kr/bbs/moj/189/601114/artclView.do\">Ministry of Justice D-10 update</a>."
+      ],
+      [
+        "Failing to secure a valid visa match before signing",
+        "A conditional job offer or contract may be part of a change-of-status application. Obtain the appropriate permission before commencing work; signing an offer alone does not authorize employment. <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1031822093\">Immigration Control Act Article 20</a>."
+      ],
+      [
+        "Professional fields matching degree",
+        "Designated occupations; qualifications, employer and applicable wage requirements vary. <a href=\"https://www.moj.go.kr/bbs/immigration/211/601892/artclView.do\">2026 E-7 wage notice</a>."
+      ],
+      [
+        "Tied to specific sponsoring employer",
+        "Check permitted employer, occupation and any required workplace-change approval or reporting."
+      ],
+      [
+        "Internships and administrative job hunts",
+        "Job-seeking and eligible professional internships; not unrestricted employment."
+      ],
+      [
+        "Strict activity reporting timelines",
+        "Check internship, stay-extension and reporting requirements with immigration."
+      ],
+      [
+        "Open market employment",
+        "Employment may be permitted, depending on the specific residence category."
+      ],
+      [
+        "No employer sponsorship required",
+        "Verify subcategory, conditions and any restrictions; F-2 status is not uniform."
+      ],
+      [
+        "Official channels provide verified employer credentials",
+        "Official portals are useful for finding vacancies, but an advertisement does not guarantee sponsorship or a compliant contract. Check the employer, occupation and conditions independently."
+      ],
+      [
+        "Including a standard passport-style photograph",
+        "Follow the lawful employer-specific application instructions. Korean fair-hiring law applies to covered employers with at least 30 workers and prohibits demanding unrelated physical characteristics; do not assume a resume photograph is mandatory. <a href=\"https://www.law.go.kr/LSW/LsiJoLinkP.do?docType=&amp;joNo=&amp;languageType=KO&amp;lsNm=%EC%B1%84%EC%9A%A9%EC%A0%88%EC%B0%A8%EC%9D%98%20%EA%B3%B5%EC%A0%95%ED%99%94%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0&amp;paras=1\">Fair Hiring Procedure Act</a>."
+      ],
+      [
+        "Proof of language proficiency",
+        "Include TOPIK or English-language test evidence when the employer or visa category requires it; not every application requires official scores."
+      ],
+      [
+        "Most foreign professionals require an E-7 visa",
+        "The suitable status depends on occupation and individual circumstances. E-7 is one route, not the only one; check the official visa category before starting work."
+      ],
+      [
+        "Yes, internships undertaken on a D-10 visa",
+        "An eligible D-10-1 internship can provide experience but does not guarantee an offer. If hired, obtain the appropriate employment status before starting regular work."
+      ],
+      [
+        "Traditional Korean companies often expect",
+        "A photo is not universally mandatory. Check the specific lawful application instructions and avoid providing unnecessary personal information."
+      ]
+    ],
+    "expected": {
+      "Most corporate employers require": "Most corporate employers require an E-7 (Specific Activity) visa or an F-series residency status that permits full-time employment.",
+      "Graduates holding a D-10": "Graduates holding a D-10 (Job Seeking) visa must track their permitted activity periods and report internship extensions to local immigration offices immediately.",
+      "Failing to secure a valid visa match before signing": "Failing to secure a valid visa match before signing a contract can lead to immediate visa rejection by the Ministry of Justice.",
+      "Professional fields matching degree": "Professional fields matching degree",
+      "Tied to specific sponsoring employer": "Tied to specific sponsoring employer",
+      "Internships and administrative job hunts": "Internships and administrative job hunts",
+      "Strict activity reporting timelines": "Strict activity reporting timelines",
+      "Open market employment": "Open market employment",
+      "No employer sponsorship required": "No employer sponsorship required",
+      "Official channels provide verified employer credentials": "Official channels provide verified employer credentials and legally compliant employment contracts for young professionals.",
+      "Including a standard passport-style photograph": "Including a standard passport-style photograph is optional for global firms but remains customary for traditional domestic corporations.",
+      "Proof of language proficiency": "Proof of language proficiency, such as TOPIK (Test of Proficiency in Korean) score sheets or English test results, must be attached as official verification.",
+      "Most foreign professionals require an E-7 visa": "Most foreign professionals require an E-7 visa sponsored by their employer, unless they hold an F-series residency visa.",
+      "Yes, internships undertaken on a D-10 visa": "Yes, internships undertaken on a D-10 visa often lead to direct full-time job offers if performance meets company standards.",
+      "Traditional Korean companies often expect": "Traditional Korean companies often expect a neat photo, whereas multinational corporations and tech startups frequently omit this requirement."
+    },
+    "snapshot": "5bedf8d7db691cd5b948e025103034d3fa7f3ff009b9d321b77967b5b1fd11c9"
+  }
+}
