@@ -1,0 +1,30 @@
+{
+  "buyeo": {
+    "url": "https://k-trip365.blogspot.com/2026/12/seoul-to-buyeo-baekje-heritage-three.html",
+    "title": "Seoul to Buyeo Baekje Heritage Three-Day Route With Intercity Bus Connections and Regional Food Stops",
+    "id": "6565337581273251088",
+    "patches": [
+      [
+        "Tickets: Purchase intercity bus tickets",
+        "Tickets: Check intercity bus departure and ticket availability first; admission at heritage sites may be separate. The Korea Tourism Organization lists adult admission to Busosanseong Fortress at KRW 2,000. <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=81876\">Official fortress information</a>."
+      ],
+      [
+        "Start your second day early at Gungnamji Pond",
+        "Start at Gungnamji Pond and enjoy the waterside paths. For lunch, try lotus-leaf rice at a local restaurant. In the afternoon, take a current local bus or taxi to Busosanseong Fortress and the adjacent Gwanbuk-ri archaeological site. Allow time for walking and check the route with local staff; do not rely on an unverified bus number. The Goransa Ferry is a separate paid activity and may depend on operating conditions. <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=68305\">Official ferry information</a>."
+      ],
+      [
+        "Check bus schedules posted inside Buyeo Intercity Bus Terminal",
+        "Check the current county bus timetables before departure. The county's published regular adult fare within the county is KRW 1,500 in cash or KRW 1,400 with a transit card; routes outside the county can differ. <a href=\"https://www.buyeo.go.kr/html/kr/refo/refo_060502.html\">Buyeo county official bus guide</a>."
+      ],
+      [
+        "Spend your final morning at the Buyeo National Museum",
+        "Visit the Buyeo National Museum, home to important Baekje artifacts. Official visitor information lists free admission, 09:00\u201318:00 (last admission 17:30), with Monday and major holiday closures. Check individual galleries and free timed-ticket requirements before visiting. <a href=\"https://buyeo.museum.go.kr/content.do?key=2305160010&amp;multiType=en\">Museum visitor information</a>. Then allow time to return to Buyeo Intercity Bus Terminal."
+      ],
+      [
+        "Yes, major sites like the Buyeo National Museum",
+        "English information is available at some major sites, but signage, printed materials and guided tours vary. Check the attraction's current visitor information; the Korea Tourism Organization offers the multilingual 1330 travel helpline."
+      ]
+    ],
+    "snapshot": "0ec2e0f97a3520d35a128ce212abe92b1a67c613691596d051991b462987bdf0"
+  }
+}

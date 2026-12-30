@@ -1,4 +1,4 @@
-name: Exact two existing reader corrections 1220
+name: Exact one existing reader correction 1250
 on:
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ jobs:
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1220
+          PC_PROOF: VERIFIED_1250
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1220.py --target all "${flag[@]}"
+          python scripts/exact_public_qa_1250.py --target all "${flag[@]}"
