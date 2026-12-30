@@ -1,4 +1,4 @@
-name: Exact KoreaWedding existing publication correction 0920
+name: Exact two existing publication corrections 0950
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,27 @@ on:
 permissions:
   contents: read
 jobs:
+  blogger:
+    runs-on: ubuntu-latest
+    environment: blogger
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 -q
+      - name: Official Blogger exact correction
+        env:
+          BLOGGER_GOOGLE_CLIENT_ID: ${{ secrets.BLOGGER_GOOGLE_CLIENT_ID }}
+          BLOGGER_GOOGLE_CLIENT_SECRET: ${{ secrets.BLOGGER_GOOGLE_CLIENT_SECRET }}
+          BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
+          APPLY: ${{ inputs.apply_changes }}
+          EXPECTED_HASHES: ${{ inputs.expected_hashes }}
+          PC_PROOF: VERIFIED_0950
+        run: |
+          flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
+          python scripts/exact_public_qa_0950.py --target medtour1 "${flag[@]}"
   wordpress:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -22,10 +43,10 @@ jobs:
       - run: pip install requests beautifulsoup4 -q
       - name: Official WordPress exact correction
         env:
-          KOREAWEDDING365COM: ${{ secrets.KOREAWEDDING365COM }}
+          KTRIP365COM: ${{ secrets.KTRIP365COM }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_0920
+          PC_PROOF: VERIFIED_0950
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_0920.py --target wedding "${flag[@]}"
+          python scripts/exact_public_qa_0950.py --target trip "${flag[@]}"
