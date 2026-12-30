@@ -1,4 +1,4 @@
-# 사이트 건강도 리포트 (2026-12-28 10:14 KST)
+# 사이트 건강도 리포트 (2026-12-30 10:53 KST)
 
 - 점검 57곳 · 정상 36 · 경고 18 · 심각 3
 - 자동수정 모드: ON
@@ -59,17 +59,17 @@
 
 ## 최근 28일 검색 클릭 상위
 
-- https://korea365.org: 클릭 17 / 노출 599
-- https://koreawedding365.com: 클릭 5 / 노출 508
-- https://k-trip365.com: 클릭 2 / 노출 13
-- https://kieca-korea.org: 클릭 2 / 노출 91
-- https://koreamedicaltour.com: 클릭 1 / 노출 54
-- https://oliveyoungkorea.com: 클릭 1 / 노출 1128
-- https://jobkoreaglobal.com: 클릭 1 / 노출 228
+- https://korea365.org: 클릭 14 / 노출 472
+- https://koreawedding365.com: 클릭 3 / 노출 474
+- https://k-trip365.com: 클릭 2 / 노출 9
+- https://kieca-korea.org: 클릭 2 / 노출 82
+- https://koreamedicaltour.com: 클릭 1 / 노출 68
 - https://k-health365.com: 클릭 0 / 노출 8
 - https://koreainvest365.com: 클릭 0 / 노출 0
-- https://koreainsurance365.com: 클릭 0 / 노출 324
+- https://koreainsurance365.com: 클릭 0 / 노출 285
+- https://kfinance365.com: 클릭 0 / 노출 12
+- https://koreataxnlaw.com: 클릭 0 / 노출 5
 
 ## 주간 추이 (최근 7일 vs 직전 7일, 전체 사이트 합계)
 
-- 클릭 2 (직전 3) · 노출 524 (직전 537)
+- 클릭 0 (직전 3) · 노출 512 (직전 479)
