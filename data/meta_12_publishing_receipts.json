@@ -1845,7 +1845,7 @@
     "published_at_kst": "2026-12-29T14:34:49.834202+09:00"
   },
   "2026-12-30:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -1869,6 +1869,9 @@
     },
     "lesson_number": 18,
     "caption": "📚 오늘의 중국어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 我们几点见面？ · wǒmen jǐ diǎn jiànmiàn\n워먼 지 뎬 졘몐 | 우리 몇 시에 만날까요?\nWhat time shall we meet?\n\n② 两点见。 · liǎng diǎn jiàn\n량 뎬 졘 | 두 시에 봐요\nSee you at two.\n\n③ 可以改到下午三点吗？ · kěyǐ gǎi dào xiàwǔ sān diǎn ma\n커이 가이 따오 샤우 싼 뎬 마 | 오후 세 시로 바꿔도 될까요?\nCould we change it to three in the afternoon?"
+    "card_text": "① 我们几点见面？ · wǒmen jǐ diǎn jiànmiàn\n워먼 지 뎬 졘몐 | 우리 몇 시에 만날까요?\nWhat time shall we meet?\n\n② 两点见。 · liǎng diǎn jiàn\n량 뎬 졘 | 두 시에 봐요\nSee you at two.\n\n③ 可以改到下午三点吗？ · kěyǐ gǎi dào xiàwǔ sān diǎn ma\n커이 가이 따오 샤우 싼 뎬 마 | 오후 세 시로 바꿔도 될까요?\nCould we change it to three in the afternoon?",
+    "id": "18148072777614082",
+    "public_url": "https://www.instagram.com/p/DhkM1EXG-Ti/",
+    "published_at_kst": "2026-12-30T17:15:35.671751+09:00"
   }
 }
