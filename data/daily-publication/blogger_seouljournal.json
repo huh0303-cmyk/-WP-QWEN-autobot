@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_seouljournal-a29612a6", "claimed_at": "2026-12-30T13:37:30.449102+09:00", "run_id": 52680377777, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/cnn-reports-trump-defends-force-use-and.html", "published_at": "2026-12-29T20:38:27.936-08:00"}
