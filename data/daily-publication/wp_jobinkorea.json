@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-30-wp_jobinkorea-01845f78", "claimed_at": "2026-12-30T13:05:33.763624+09:00", "run_id": 52676145960, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://jobinkorea365.com/visa-rules-key-to-securing-youth-jobs-in-korea/", "published_at": "2026-12-30T04:08:44Z"}
