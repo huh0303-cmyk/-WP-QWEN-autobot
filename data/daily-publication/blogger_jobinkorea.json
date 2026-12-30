@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_jobinkorea-2663853e", "claimed_at": "2026-12-31T06:15:35.006995+09:00", "run_id": 52841518199, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://jobinkorea365.blogspot.com/2026/12/changing-employers-on-e-7-visa-release.html", "published_at": "2026-12-30T13:16:47.318-08:00"}
