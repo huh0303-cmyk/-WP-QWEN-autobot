@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_ktech365-4af86952", "claimed_at": "2026-12-30T18:40:06.253620+09:00", "run_id": 52723208263, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://ktech365.blogspot.com/2026/12/koreas-digital-content-localization.html", "published_at": "2026-12-30T01:41:07.610-08:00"}
