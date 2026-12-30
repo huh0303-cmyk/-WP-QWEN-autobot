@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_kinvest365-6b40e26e", "claimed_at": "2026-12-30T17:52:38.669835+09:00", "run_id": 52715676203, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2026/12/koreas-corporate-value-up-program.html", "published_at": "2026-12-30T00:53:37.848-08:00"}
