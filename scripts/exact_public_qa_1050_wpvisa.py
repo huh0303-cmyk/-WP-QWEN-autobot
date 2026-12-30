@@ -114,6 +114,12 @@ def wordpress(key,target,apply):
     original=req("GET",endpoint,auth=auth,params={"context":"edit"}).json()
     if original["id"]!=target["id"] or original["status"]!="publish" or not same_url(original["link"],target["url"]) or normalize(original["title"]["raw"])!=target["title"]: raise ValueError("Wrong WP destination")
     raw=original["content"]["raw"]
+    if not apply:
+        print("RAW_SHAPE",len(raw),len(list(RE.finditer(raw))),"public-intro-present",target["patches"][0][0] in raw,flush=True)
+        q=raw.find(target["patches"][0][0])
+        if q>=0:
+            print("INTRO_CONTEXT",repr(raw[max(0,q-120):q+len(target["patches"][0][0])+40]),flush=True)
+        print("RAW_PUBLIC_MATCHES",[(p[:40],sum(normalize(m[3]).startswith(p) for m in RE.finditer(raw))) for p,v in target["patches"]],flush=True)
     new=patch_content(raw,target)
     if target.get("snapshot") and os.environ.get("PC_PROOF")=="VERIFIED_1050_wpvisa":
         print("PUBLIC_VERIFIED_BY_OWNER_PC_SNAPSHOT",flush=True)
