@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-29T13:31:25.828843+09:00",
+  "checked_at_kst": "2026-12-30T11:54:59.810852+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -8,7 +8,7 @@
       "name": "CAFE_ROMANTIC",
       "handle": "cafe_romantic",
       "subscribers": 12,
-      "views": 2127,
+      "views": 2128,
       "videos": 41,
       "connected": true
     },
@@ -56,7 +56,7 @@
       "name": "HISTORY-TV2",
       "handle": "HISTORY_TV_TODAY",
       "subscribers": 2,
-      "views": 56,
+      "views": 57,
       "videos": 10,
       "connected": true
     },
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 425596,
-      "videos": 1417,
+      "views": 425784,
+      "videos": 1418,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 100,
-      "views": 75479,
-      "videos": 142,
+      "subscribers": 102,
+      "views": 77916,
+      "videos": 143,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 80,
-      "views": 51594,
-      "videos": 183,
+      "subscribers": 85,
+      "views": 53628,
+      "videos": 184,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -113,7 +113,7 @@
       "handle": "SIS_ChineseSurvival",
       "subscribers": 21,
       "views": 3183,
-      "videos": 25,
+      "videos": 27,
       "connected": true
     },
     "UCKvKhETLGPaRV3qfWv2bM2g": {
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 193,
+      "views": 195,
       "videos": 24,
       "connected": true
     },
