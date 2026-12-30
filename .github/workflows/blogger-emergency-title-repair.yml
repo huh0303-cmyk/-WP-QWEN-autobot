@@ -1,4 +1,4 @@
-name: Exact tech factual correction 1150
+name: Exact E9 exact public-to-raw correction 1150
 on:
   workflow_dispatch:
     inputs:
@@ -23,12 +23,12 @@ jobs:
       - run: pip install requests beautifulsoup4 -q
       - name: Official WordPress exact correction
         env:
-          KTECH365COM: ${{ secrets.KTECH365COM }}
+          KVISA365COM: ${{ secrets.KVISA365COM }}
 
 
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1150
+          PC_PROOF: VERIFIED_1150_e9
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1150.py --target tech "${flag[@]}"
+          python scripts/exact_public_qa_1150_e9.py --target wpvisa "${flag[@]}"
