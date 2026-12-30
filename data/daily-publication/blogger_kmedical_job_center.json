@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_kmedical_job_center-b878331c", "claimed_at": "2026-12-30T12:13:33.800844+09:00", "run_id": 52669189682, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://job.k-health365.com/2026/12/blog-post_30.html", "published_at": "2026-12-30T12:14:51.000+09:00"}
