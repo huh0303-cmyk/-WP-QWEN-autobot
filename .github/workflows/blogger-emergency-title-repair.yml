@@ -1,4 +1,4 @@
-name: Exact finance existing publication correction 1020
+name: Exact visa existing publication correction 1020
 on:
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ jobs:
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_1020
+          PC_PROOF: VERIFIED_1020_visa
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_1020.py --target finance "${flag[@]}"
+          python scripts/exact_public_qa_1020_visa.py --target visa "${flag[@]}"
