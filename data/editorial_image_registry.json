@@ -12,30 +12,6 @@
   ],
   "entries": [
     {
-      "owner_key": "7ad7bb1bfe1c0b7435db118996b3761326b2d0ee228c2bfb750842001a5ad5a6",
-      "source_key": "afc7352474b48bc712c98fd3ffcfbfe4420424e6987f7083bec00c65c48f0814",
-      "reserved_at": "2026-12-16T07:50:51.817666+00:00",
-      "fingerprint": {
-        "sha": "7c0c3f1fa36a0759e6a0bff99ecc2a11dfc090faa708ca0dc2a1db9937972114",
-        "dhash": 5189438402281982918,
-        "ahash": 36304774437396979,
-        "spread": 42.34892941712688
-      },
-      "run_id": "49747328621"
-    },
-    {
-      "owner_key": "d54628f44cd5432cc0ae9b87e1987d263273a1b93a54256b151e1cc5eaf74150",
-      "source_key": "52459cb342b90ff2e917cce60baca836c30b45a5d1afc41d6f9e9fc78066adeb",
-      "reserved_at": "2026-12-16T07:52:52.766779+00:00",
-      "fingerprint": {
-        "sha": "635c3acc059427fd9e1b78f120942938aad267e6d33201c6bff0c9a47d22972e",
-        "dhash": 1087334228203450844,
-        "ahash": 14118507806551972991,
-        "spread": 44.691287092315584
-      },
-      "run_id": "49747299293"
-    },
-    {
       "owner_key": "6e13f0527872ce18f85afc710c33bf795a4c7c499b808780341ed79a78a7cabe",
       "source_key": "92d3ed1ece913c7425d759955eb25d30b4f868101c054f9b33276af0e79d7e30",
       "reserved_at": "2026-12-16T08:14:39.269653+00:00",
@@ -7414,7 +7390,19 @@
         "spread": 24.687362149010653
       },
       "run_id": "52705386086"
+    },
+    {
+      "owner_key": "0a0541685712e074bb149939063c143fd71580980b17a0a1c745388d3e36c3a4",
+      "source_key": "18d8201099d07ac602f2239594c2ef79660474c2a31b8d7a6c15d968ff5ea54f",
+      "reserved_at": "2026-12-30T07:53:37.077733+00:00",
+      "fingerprint": {
+        "sha": "09af2757f7ad3ba18d6a1199ca3e4a9ed1cc83da2310f4380241d79d411efc40",
+        "dhash": 11158673940095217957,
+        "ahash": 13844144631764180991,
+        "spread": 54.71177724770935
+      },
+      "run_id": "52706654762"
     }
   ],
-  "updated_at": "2026-12-30T07:45:46.829299+00:00"
+  "updated_at": "2026-12-30T07:53:37.077733+00:00"
 }
