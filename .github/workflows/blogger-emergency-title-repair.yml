@@ -1,4 +1,4 @@
-name: Exact two existing publication corrections 0950
+name: Exact finance existing publication correction 1020
 on:
   workflow_dispatch:
     inputs:
@@ -28,25 +28,7 @@ jobs:
           BLOGGER_GOOGLE_REFRESH_TOKEN: ${{ secrets.BLOGGER_GOOGLE_REFRESH_TOKEN }}
           APPLY: ${{ inputs.apply_changes }}
           EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_0950
+          PC_PROOF: VERIFIED_1020
         run: |
           flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_0950.py --target medtour1 "${flag[@]}"
-  wordpress:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install requests beautifulsoup4 -q
-      - name: Official WordPress exact correction
-        env:
-          KTRIP365COM: ${{ secrets.KTRIP365COM }}
-          APPLY: ${{ inputs.apply_changes }}
-          EXPECTED_HASHES: ${{ inputs.expected_hashes }}
-          PC_PROOF: VERIFIED_0950
-        run: |
-          flag=(); if [ "$APPLY" = "true" ]; then flag=(--apply); fi
-          python scripts/exact_public_qa_0950.py --target trip "${flag[@]}"
+          python scripts/exact_public_qa_1020.py --target finance "${flag[@]}"
