@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-30-blogger_kvisa365-bbb3d305", "claimed_at": "2026-12-30T10:13:28.133775+09:00", "run_id": 52652661560, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://k-visa365.blogspot.com/2026/12/d-8-2-startup-visa-business-plan.html", "published_at": "2026-12-30T10:14:46.000+09:00"}
