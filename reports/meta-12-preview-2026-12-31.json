@@ -1,0 +1,89 @@
+{
+  "publication_attempted": false,
+  "posts": [
+    {
+      "slot_id": "2026-12-31:instagram:chinese_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "chinese_sos1",
+      "expected_handle": "chinese_express1",
+      "at_kst": "2026-12-31T12:33:35.563322+09:00",
+      "content_sha256": "d79e428d6719258899bf86ff343efabbaf917346767f26ede0cb16aaf80cc310",
+      "content_model": "reviewed-lesson-019-2026-12-31",
+      "operation": "preview",
+      "account_id": "17841411010918367",
+      "image_path": "demo_assets/meta_12/2026-12-31_instagram_chinese_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-31_instagram_chinese_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Chinese",
+        "repetitions": 3,
+        "texts": [
+          "今天星期几？",
+          "星期五见。",
+          "你星期六有空吗？"
+        ]
+      },
+      "lesson_number": 19,
+      "caption": "📚 오늘의 중국어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:english_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "english_sos1",
+      "expected_handle": "english_express3",
+      "at_kst": "2026-12-31T12:33:35.563322+09:00",
+      "content_sha256": "8844c694dfb775e99be0e5695a056554a1a2bd873d2da11769f782b333cf1579",
+      "content_model": "reviewed-lesson-018-2026-12-31",
+      "operation": "preview",
+      "account_id": "17841441355349874",
+      "image_path": "demo_assets/meta_12/2026-12-31_instagram_english_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-31_instagram_english_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "English",
+        "repetitions": 3,
+        "texts": [
+          "Are you free at four?",
+          "Let's meet at five.",
+          "Can we meet tomorrow at noon?"
+        ]
+      },
+      "lesson_number": 18,
+      "caption": "📚 오늘의 영어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① Are you free at four? · ar yoo free at for\n아 유 프리 앳 포 | 네 시에 시간 괜찮아요?\nAre you free at four?\n\n② Let's meet at five. · lets meet at faiv\n렛츠 미트 앳 파이브 | 다섯 시에 만나요\nLet's meet at five.\n\n③ Can we meet tomorrow at noon? · kan wee meet tuh-mor-oh at noon\n캔 위 미트 터모로 앳 눈 | 내일 정오에 만날 수 있을까요?\nCan we meet tomorrow at noon?"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:korean_sos1:1",
+      "status": "PREVIEW",
+      "platform": "instagram",
+      "account_key": "korean_sos1",
+      "expected_handle": "seoultopik1",
+      "at_kst": "2026-12-31T12:33:35.563322+09:00",
+      "content_sha256": "d2746d80dbce7ae0cccbe3c16ac7d87d9ef47e4deac7ab9eb620ebedf9f0a418",
+      "content_model": "reviewed-lesson-018-2026-12-31",
+      "operation": "preview",
+      "account_id": "17841410825136018",
+      "image_path": "demo_assets/meta_12/2026-12-31_instagram_korean_sos1_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-31_instagram_korean_sos1_1.jpg",
+      "tts": {
+        "requested_provider": "Pinokio-installed TTS",
+        "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+        "language": "Korean",
+        "repetitions": 3,
+        "texts": [
+          "몇 시가 좋아요?",
+          "네 시에 만나요.",
+          "내일 다섯 시에 만날까요?"
+        ]
+      },
+      "lesson_number": 18,
+      "caption": "📚 오늘의 한국어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+      "card_text": "① 몇 시가 좋아요? · myeot ssiga joayo\n멷 씨가 조아요 | 원하는 약속 시간을 묻는 말\nWhat time works for you?\n\n② 네 시에 만나요. · ne sie mannayo\n네 시에 만나요 | 네 시에 만나자는 말\nLet's meet at four.\n\n③ 내일 다섯 시에 만날까요? · naeil daseot ssie mannalkkayo\n내일 다섣 씨에 만날까요 | 내일 다섯 시 약속을 제안하는 말\nShall we meet tomorrow at five?"
+    }
+  ]
+}

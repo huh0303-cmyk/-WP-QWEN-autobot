@@ -163,7 +163,7 @@
     "demo_assets/meta_12/2026-12-31-korean_sos1-review.png"
   ],
   "visually_checked_cards": true,
-  "preview_run": null,
+  "preview_run": 52894616555,
   "tts_attempted": false,
   "free_physical_memory_kib": 1341124,
   "tts_status": "HELD_SAME_CPU_LOWER_MEMORY_THAN_OBSERVED_600S_OVERRUN; offline caches accessible, no meaningful resource improvement; no heavy import/load/download/voice substitution",
@@ -197,5 +197,27 @@
     "cause": "Chinese19 content API HTTP429 before reservation/publication; actual durable receipt absent. Manual reviewed same-topic cache prepared without API call; not an OAuth failure.",
     "external_write_attempted": false
   },
-  "next_action": "Visually inspect four cards, once-daily exact12 readonly identity preview, save/fetch canonical state, then normal main due only for exact due/absent/unreserved destinations; future EN17:38/KO19:45 stay future."
+  "next_action": "Visually inspect four cards, once-daily exact12 readonly identity preview, save/fetch canonical state, then normal main due only for exact due/absent/unreserved destinations; future EN17:38/KO19:45 stay future.",
+  "preview_ref": "codex/sns-daily-20261231",
+  "preview_reverify_identity": true,
+  "preview_prepared_destinations": 3,
+  "preview_total_destinations": 12,
+  "prepared_destinations": [
+    "instagram:english_sos1",
+    "instagram:korean_sos1",
+    "instagram:chinese_sos1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "scope_evidence": "Fresh exact3ID/canonicalhandle readonlymatch; META_SYSTEM_USER_TOKEN metadata unchangedDec12 before actualsame-ID Dec29/30 public writes. Prior writeproof retained; no tokenrenewal/currentdaypublic claimed.",
+  "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Generic HTTP401 cause unproven."
 }
