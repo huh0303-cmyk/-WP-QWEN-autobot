@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://kfinance365.com/kakao-bank-receiving-fees-exemption-rules-for-foreign-residents-managing-everyday-transfers/", "published_at": "2026-12-30T05:40:54Z"}
+{"day": "2026-12-31", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-31-wp_kfinance365-ea3f71c8", "claimed_at": "2026-12-31T20:13:39.071324+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
