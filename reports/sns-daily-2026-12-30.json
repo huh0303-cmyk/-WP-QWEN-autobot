@@ -152,8 +152,8 @@
       "time_kst": "21:56"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -177,18 +177,21 @@
   "source_provenance": "ActualDec29 IG17postIDs18101977478397843/17920914579569462/18661840369016421 yields allnext18(appointmenttime); Japanese8unposted retained. No preview/reservationadvance.",
   "validation": "Four actualcards visuallyinspected: fullCJK/pinyin/Latin/Hangulpronunciation+meaning/English/visiblelesson/currenthandle readable, no boxes/overlap. Strictphrase/render/glyph/width/sharedcache gates passed; originalappointmenttime lessonmatchescourse. No codechange/redundanttests.",
   "bounded_followup": {
-    "status": "ACTIVE",
-    "remaining_targets": [
-      "2026-12-30:instagram:chinese_sos1:1",
-      "2026-12-30:instagram:korean_sos1:1",
-      "2026-12-30:instagram:english_sos1:1"
-    ],
+    "status": "DELETED",
+    "remaining_targets": [],
     "automation_id": "c8e0bc06-68ce-4d7a-834e-0e30ee43c631",
     "checks_kst": [
       "2026-12-30T18:15:00+09:00",
       "2026-12-30T22:15:00+09:00"
     ],
-    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec30temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final22:15/cutoff/datechange."
+    "verification": "SupportedAPI createACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec30temporaryinventory confirmed; daily sns-12 ACTIVE. Delete allterminal/final22:15/cutoff/datechange.",
+    "deleted_at_kst": "2026-12-31T12:23:31.671397+09:00",
+    "termination_reason": "DATE_CHANGED_AND_CUTOFF_PASSED",
+    "unresolved_targets": [
+      "2026-12-30:instagram:korean_sos1:1",
+      "2026-12-30:instagram:english_sos1:1"
+    ],
+    "final_check": "Trigger timestamp2026-12-30T23:28:46+09:00 alreadyafter22:50cutoff; actual executionDec31 afterdatechange. CN18 alreadyPUBLISHED by natural52709867719; EN18/KO18 no attempted/publicrow. No workflowdispatch or olddatecatchup. SupportedAPIdeleteStatusdeleted/localTOMLabsent; daily sns-12 ACTIVE."
   },
   "preview_ref": "codex/sns-daily-20261230",
   "preview_reverify_identity": true,
@@ -211,5 +214,45 @@
     "threads:seoul_journal1": "missing_token"
   },
   "scope_evidence": "Currentexact3ID/handle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-ID Dec29IG17writes. Existingwriteproof retained; no tokenrenewal/currentdaypublic claimed.",
-  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Routineknownholds unchanged."
+  "preview_conclusion": "ExpectedoverallFAIL: eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Routineknownholds unchanged.",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "18148072777614082",
+      "public_url": "https://www.instagram.com/p/DhkM1EXG-Ti/",
+      "lesson_number": 18,
+      "published_at_kst": "2026-12-30T17:15:35.671751+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [],
+  "unpublished_targets": [
+    {
+      "slot_id": "2026-12-30:instagram:korean_sos1:1",
+      "status": "MISSED_DATE_CUTOFF_NO_PUBLIC_RECEIPT",
+      "publication_attempt_evidence": "No exactslot row in canonicalMeta registry and no matchingnative receipt; no replacementrow fabricated.",
+      "automatic_retry_allowed": false
+    },
+    {
+      "slot_id": "2026-12-30:instagram:english_sos1:1",
+      "status": "MISSED_DATE_CUTOFF_NO_PUBLIC_RECEIPT",
+      "publication_attempt_evidence": "No exactslot row in canonicalMeta registry and no matchingnative receipt; no replacementrow fabricated.",
+      "automatic_retry_allowed": false
+    }
+  ],
+  "followup_runs": [
+    {
+      "run_id": 52709867719,
+      "event": "schedule",
+      "dispatched_by_this_followup": false,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 8,
+      "unexpected_failures": 0,
+      "meaning": "HistoricalDec30 CN18 exactpublic only; EN18/KO18 remainedfuture atthatrun. OverallSUCCESS not whole-day3/12 or all12."
+    }
+  ],
+  "next_action": "Existingdaily sns-12/mainpublisher only; derive futurelessons fromaccepted actualreceipts (EN/KO still18, Chinese19), no expiredslotretry/date-onlyreissue ofpublishedcontent. Thisexpiredfollowup creates no newdaycontent/schedule."
 }
