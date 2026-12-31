@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-wp_krealestate-4fbea55b", "claimed_at": "2026-12-31T17:44:04.613057+09:00", "run_id": 52933635109, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://krealestate365.com/foreign-residents-apartment-leases-and-purchases-in-korea-key-procedures-and-considerations/", "published_at": "2026-12-31T08:46:31Z"}
