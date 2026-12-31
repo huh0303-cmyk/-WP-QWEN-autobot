@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_medicaltour-06f48aff", "claimed_at": "2026-12-31T12:45:33.840665+09:00", "run_id": 52896193985, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://medical.k-health365.com/2026/12/international-patient-recovery-stay.html", "published_at": "2026-12-31T12:46:57.801+09:00"}
