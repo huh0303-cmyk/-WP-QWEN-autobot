@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-30T08:14:10.412343+09:00",
+  "updated_at_kst": "2026-12-31T12:23:31.671397+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -34,13 +34,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "52634332661",
-      "current_readiness": "PREVIEW_READY; actualDec29same-IDwriteproof retained, no Dec30publicyet",
-      "last_verified_public_id": "18661840369016421",
-      "last_verified_public_url": "https://www.instagram.com/p/DhhVoLhjXQm/",
+      "last_checked_run_id": "52709867719",
+      "current_readiness": "PUBLICATION_VERIFIED; actualDec30 historicalproof reconciledDec31, not Dec31publication",
+      "last_verified_public_id": "18148072777614082",
+      "last_verified_public_url": "https://www.instagram.com/p/DhkM1EXG-Ti/",
       "last_verified_account_id": "17841411010918367",
       "expected_handle": "chinese_express1",
-      "write_scope_evidence": "Actual2026-12-29 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/DhhVoLhjXQm/"
+      "write_scope_evidence": "ActualDec30 MetaAPIpublication/permalinkreadback: https://www.instagram.com/p/DhkM1EXG-Ti/; historicalreceipt reconciledDec31, no newidentity/token action."
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFLy1yG_7m/",
