@@ -1935,7 +1935,7 @@
     "published_at_kst": "2026-12-31T18:11:44.385800+09:00"
   },
   "2026-12-31:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -1959,6 +1959,9 @@
     },
     "lesson_number": 18,
     "caption": "📚 오늘의 한국어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 몇 시가 좋아요? · myeot ssiga joayo\n멷 씨가 조아요 | 원하는 약속 시간을 묻는 말\nWhat time works for you?\n\n② 네 시에 만나요. · ne sie mannayo\n네 시에 만나요 | 네 시에 만나자는 말\nLet's meet at four.\n\n③ 내일 다섯 시에 만날까요? · naeil daseot ssie mannalkkayo\n내일 다섣 씨에 만날까요 | 내일 다섯 시 약속을 제안하는 말\nShall we meet tomorrow at five?"
+    "card_text": "① 몇 시가 좋아요? · myeot ssiga joayo\n멷 씨가 조아요 | 원하는 약속 시간을 묻는 말\nWhat time works for you?\n\n② 네 시에 만나요. · ne sie mannayo\n네 시에 만나요 | 네 시에 만나자는 말\nLet's meet at four.\n\n③ 내일 다섯 시에 만날까요? · naeil daseot ssie mannalkkayo\n내일 다섣 씨에 만날까요 | 내일 다섯 시 약속을 제안하는 말\nShall we meet tomorrow at five?",
+    "id": "18682713517006784",
+    "public_url": "https://www.instagram.com/p/DhnFkPgDXah/",
+    "published_at_kst": "2026-12-31T20:09:57.565321+09:00"
   }
 }
