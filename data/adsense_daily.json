@@ -9002,7 +9002,7 @@
     },
     "2026-12-30": {
       "jobinkorea365.com": {
-        "page_views": 3,
+        "page_views": 5,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9014,15 +9014,15 @@
         "clicks": 0
       },
       "jobkoreaglobal.com": {
-        "page_views": 23,
+        "page_views": 27,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "k-health365.com": {
-        "page_views": 9,
-        "ad_requests": 19,
-        "impressions": 4,
+        "page_views": 16,
+        "ad_requests": 50,
+        "impressions": 5,
         "clicks": 0
       },
       "k-trip365.com": {
@@ -9032,13 +9032,13 @@
         "clicks": 0
       },
       "k-visa365.com": {
-        "page_views": 5,
+        "page_views": 7,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "kfinance365.com": {
-        "page_views": 15,
+        "page_views": 16,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9050,7 +9050,7 @@
         "clicks": 0
       },
       "korea365.org": {
-        "page_views": 14,
+        "page_views": 15,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9062,19 +9062,19 @@
         "clicks": 0
       },
       "koreainsurance365.com": {
-        "page_views": 8,
+        "page_views": 10,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "koreainvest365.com": {
-        "page_views": 23,
+        "page_views": 25,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "koreamedicaltour.com": {
-        "page_views": 5,
+        "page_views": 8,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9086,37 +9086,37 @@
         "clicks": 0
       },
       "koreataxnlaw.com": {
-        "page_views": 4,
+        "page_views": 5,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "koreawedding365.com": {
-        "page_views": 6,
+        "page_views": 7,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "krealestate365.com": {
-        "page_views": 2,
+        "page_views": 3,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "kskin365.com": {
-        "page_views": 21,
+        "page_views": 23,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "kstudy365.com": {
-        "page_views": 1,
+        "page_views": 2,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "ktech365.com": {
-        "page_views": 10,
+        "page_views": 13,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9128,13 +9128,13 @@
         "clicks": 0
       },
       "oliveyoungkorea.com": {
-        "page_views": 2,
+        "page_views": 3,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
       },
       "studyinkorea365.com": {
-        "page_views": 17,
+        "page_views": 22,
         "ad_requests": 0,
         "impressions": 0,
         "clicks": 0
@@ -9156,7 +9156,7 @@
     }
   ],
   "policy_issues": [],
-  "checked_at_kst": "2026-12-31T11:24:03.885015+09:00",
+  "checked_at_kst": "2026-12-31T14:09:05.565255+09:00",
   "currency": "USD",
   "start_date": "2026-10-22",
   "end_date": "2026-12-31",

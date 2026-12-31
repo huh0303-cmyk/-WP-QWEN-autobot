@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-31T11:44:28.866371+09:00",
+  "checked_at_kst": "2026-12-31T14:29:29.245068+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -89,7 +89,7 @@
       "handle": "seoul_topik1",
       "subscribers": 5830,
       "views": 425947,
-      "videos": 1420,
+      "videos": 1421,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
@@ -97,7 +97,7 @@
       "handle": "english_sos1",
       "subscribers": 105,
       "views": 78721,
-      "videos": 145,
+      "videos": 146,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
@@ -105,15 +105,15 @@
       "handle": "seoul_japanese1",
       "subscribers": 87,
       "views": 55434,
-      "videos": 186,
+      "videos": 187,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
       "name": "CHINESE-SCHOOL",
       "handle": "SIS_ChineseSurvival",
       "subscribers": 21,
-      "views": 3183,
-      "videos": 29,
+      "views": 3184,
+      "videos": 30,
       "connected": true
     },
     "UCKvKhETLGPaRV3qfWv2bM2g": {
@@ -144,7 +144,7 @@
       "name": "Seoul Jisoo",
       "handle": "jisoopicks",
       "subscribers": 4,
-      "views": 5006,
+      "views": 5007,
       "videos": 6,
       "connected": true
     },
@@ -152,7 +152,7 @@
       "name": "Health_Clinic_Japan",
       "handle": "Health_Clinic_Japan",
       "subscribers": 4,
-      "views": 195,
+      "views": 197,
       "videos": 24,
       "connected": true
     },
