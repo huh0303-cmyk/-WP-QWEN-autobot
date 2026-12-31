@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_jobkorea365-0b041cde", "claimed_at": "2026-12-31T15:12:30.903982+09:00", "run_id": 52914055605, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://jobkorea365.blogspot.com/2026/12/mandatory-health-examination.html", "published_at": "2026-12-31T15:13:39.809+09:00"}
