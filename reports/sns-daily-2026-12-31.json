@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -198,7 +198,7 @@
     "external_write_attempted": false,
     "resolution": "Reviewed shared daily cache merged551921b5; main due52895021663 used CN19 reviewed card without content-model call and verified exact public18132117206001879. No API/TTS/credential/provider change."
   },
-  "next_action": "Keep existing temporary final20:10KST for Korean18 approved19:45slot. Read current exact receipts/concurrency first; existing main due only if due/absent/unreserved. Never repeat publishedCN19/EN18 or retry uncertain writes. Delete existingtemporary after allterminal/final20:10/cutoff/datechange; daily sns-12 remains ACTIVE. Nineknownholds and earlierTTS/native mapping holds unchanged.",
+  "next_action": "All three ready currentday Instagram posts public; no repeated publication or new temporary check. Expired/completed temporary deleted; daily sns-12 remains ACTIVE and derives later lessons only from accepted actual receipts. Nine known identity/auth holds and earlier TTS/native mapping holds remain unresolved; no unsupported write/uncertain retry/credential or provider substitution.",
   "preview_ref": "codex/sns-daily-20261231",
   "preview_reverify_identity": true,
   "preview_prepared_destinations": 3,
@@ -241,34 +241,35 @@
       "public_url": "https://www.instagram.com/p/Dhm4CfODRoq/",
       "lesson_number": 18,
       "published_at_kst": "2026-12-31T18:11:44.385800+09:00"
-    }
-  ],
-  "remaining_future_ready_slots": [
+    },
     {
-      "slot_id": "2026-12-31:instagram:korean_sos1:1",
-      "date_kst": "2026-12-31",
       "account_key": "korean_sos1",
       "platform": "instagram",
+      "account_id": "17841410825136018",
       "expected_handle": "seoultopik1",
-      "slot": 1,
-      "time_kst": "19:45"
+      "id": "18682713517006784",
+      "public_url": "https://www.instagram.com/p/DhnFkPgDXah/",
+      "lesson_number": 18,
+      "published_at_kst": "2026-12-31T20:09:57.565321+09:00"
     }
   ],
+  "remaining_future_ready_slots": [],
   "main_due_run": 52895021663,
   "main_due_conclusion": "SUCCESS;1PUBLISHED/7knownblocked_due_skips/0unexpectedfailure; EN17:38/KO19:45stillfuture, not whole12success",
   "bounded_followup": {
-    "status": "ACTIVE",
+    "status": "DELETED",
     "automation_id": "fedbac09-7037-4dc8-855a-1d378833391b",
-    "remaining_targets": [
-      "2026-12-31:instagram:korean_sos1:1"
-    ],
+    "remaining_targets": [],
     "checks_kst": [
       "2026-12-31T18:10:00+09:00",
       "2026-12-31T20:10:00+09:00"
     ],
     "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec31temporary verified; daily sns-12 ACTIVE unchanged. Delete allterminal/final20:10/cutoff/datechange.",
-    "last_checked_at_kst": "2026-12-31T18:12:55.635322+09:00",
-    "first_check_result": "EN18 exactpublic post17881327419587565 verified; CN19priorpublic retained; KO18future19:45. Existingtemporary ACTIVE for final20:10; daily sns-12 ACTIVE."
+    "last_checked_at_kst": "2026-12-31T20:12:12.716813+09:00",
+    "first_check_result": "EN18 exactpublic post17881327419587565 verified; CN19priorpublic retained; KO18future19:45. Existingtemporary ACTIVE for final20:10; daily sns-12 ACTIVE.",
+    "deleted_at_kst": "2026-12-31T20:12:12.716813+09:00",
+    "termination_reason": "ALL_TARGETS_PUBLIC_AND_FINAL_CHECK_COMPLETE",
+    "final_check_result": "KO18 exactpost18682713517006784/account17841410825136018/handle seoultopik1 verified by MetaAPI worker; EN18/CN19 priorpublic retained. SupportedautomationAPI deleteStatusdeleted; localTOMLabsent and daily sns-12 ACTIVE verified. No furtherdispatch/temporarytask."
   },
   "followup_runs": [
     {
@@ -280,6 +281,16 @@
       "skipped_blocked_due_destinations": 8,
       "unexpected_failures": 0,
       "meaning": "English18 exactpublic only; Chinese19 priorpublic retained; Korean18 stillfuture19:45. OverallSUCCESS is not all12recovery."
+    },
+    {
+      "run_id": 52953684519,
+      "operation": "due",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 9,
+      "unexpected_failures": 0,
+      "meaning": "Korean18 exactpublic only; English18/Chinese19 priorpublic retained. Currentday3/12; overallSUCCESS is not all12recovery or tokenrenewal."
     }
   ]
 }
