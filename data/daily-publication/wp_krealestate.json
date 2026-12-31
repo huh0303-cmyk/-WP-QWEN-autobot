@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-wp_krealestate-8a62fd32", "claimed_at": "2026-12-31T22:23:13.197529+09:00", "run_id": 52972418723, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://krealestate365.com/korean-apartment-options-jeonse-rent-buy-for-foreigners/", "published_at": "2026-12-31T11:38:47Z"}
