@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2026-12-31-wp_kworld365-99f92619", "claimed_at": "2026-12-31T15:42:29.484770+09:00", "run_id": 52917796955, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://kworld365.com/what-are-the-latest-production-schedules-and-chart-rules-for-new-k-pop-songs/", "published_at": "2026-12-31T06:45:03Z"}
