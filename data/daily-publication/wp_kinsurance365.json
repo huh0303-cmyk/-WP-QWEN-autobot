@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/nhis-coverage-who-qualifies-for-foreign-residents/", "published_at": "2026-12-30T11:56:23Z"}
+{"day": "2026-12-31", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-31-wp_kinsurance365-50ecfa28", "claimed_at": "2026-12-31T20:42:35.889920+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
