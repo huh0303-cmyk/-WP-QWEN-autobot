@@ -152,8 +152,8 @@
       "time_kst": "19:56"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 1,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -195,9 +195,10 @@
     "checked_at_kst": "2026-12-31T11:50:24.529353+09:00",
     "failed": 1,
     "cause": "Chinese19 content API HTTP429 before reservation/publication; actual durable receipt absent. Manual reviewed same-topic cache prepared without API call; not an OAuth failure.",
-    "external_write_attempted": false
+    "external_write_attempted": false,
+    "resolution": "Reviewed shared daily cache merged551921b5; main due52895021663 used CN19 reviewed card without content-model call and verified exact public18132117206001879. No API/TTS/credential/provider change."
   },
-  "next_action": "Visually inspect four cards, once-daily exact12 readonly identity preview, save/fetch canonical state, then normal main due only for exact due/absent/unreserved destinations; future EN17:38/KO19:45 stay future.",
+  "next_action": "Existing main due publisher only for EN18 17:38 and KO18 19:45; bounded18:10/20:10checks read actual receipts/concurrency first. No earlybootstrap/repeatedCN19/uncertainretry. Nine existing identity/auth holds, sameCPU-TTS/native mapping holds remain. Save/fetch and public receipt evidence required.",
   "preview_ref": "codex/sns-daily-20261231",
   "preview_reverify_identity": true,
   "preview_prepared_destinations": 3,
@@ -219,5 +220,52 @@
     "threads:seoul_journal1": "missing_token"
   },
   "scope_evidence": "Fresh exact3ID/canonicalhandle readonlymatch; META_SYSTEM_USER_TOKEN metadata unchangedDec12 before actualsame-ID Dec29/30 public writes. Prior writeproof retained; no tokenrenewal/currentdaypublic claimed.",
-  "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Generic HTTP401 cause unproven."
+  "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Generic HTTP401 cause unproven.",
+  "published": [
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "18132117206001879",
+      "public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
+      "lesson_number": 19,
+      "published_at_kst": "2026-12-31T12:36:59.351627+09:00"
+    }
+  ],
+  "remaining_future_ready_slots": [
+    {
+      "slot_id": "2026-12-31:instagram:english_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "slot": 1,
+      "time_kst": "17:38"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:korean_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "slot": 1,
+      "time_kst": "19:45"
+    }
+  ],
+  "main_due_run": 52895021663,
+  "main_due_conclusion": "SUCCESS;1PUBLISHED/7knownblocked_due_skips/0unexpectedfailure; EN17:38/KO19:45stillfuture, not whole12success",
+  "bounded_followup": {
+    "status": "ACTIVE",
+    "automation_id": "fedbac09-7037-4dc8-855a-1d378833391b",
+    "remaining_targets": [
+      "2026-12-31:instagram:english_sos1:1",
+      "2026-12-31:instagram:korean_sos1:1"
+    ],
+    "checks_kst": [
+      "2026-12-31T18:10:00+09:00",
+      "2026-12-31T20:10:00+09:00"
+    ],
+    "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleDec31temporary verified; daily sns-12 ACTIVE unchanged. Delete allterminal/final20:10/cutoff/datechange."
+  }
 }
