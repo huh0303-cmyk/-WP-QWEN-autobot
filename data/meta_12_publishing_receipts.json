@@ -1875,7 +1875,7 @@
     "published_at_kst": "2026-12-30T17:15:35.671751+09:00"
   },
   "2026-12-31:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -1899,6 +1899,9 @@
     },
     "lesson_number": 19,
     "caption": "📚 오늘의 중국어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?"
+    "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?",
+    "id": "18132117206001879",
+    "public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
+    "published_at_kst": "2026-12-31T12:36:59.351627+09:00"
   }
 }
