@@ -456,8 +456,8 @@ def apply_footer(content, title, site_id="", lang="en"):
     from .adsense_preapproval import strip_affiliate
     clean = re.sub(re.escape(SEOULSHOP_START) + r".*?" + re.escape(SEOULSHOP_END), "", clean, flags=re.S)
     clean = strip_affiliate(clean)[0].rstrip()
-    if _resolve_site_key(site_id) in KHEALTH_WP_KEYS:
-        text = str(title or "")
-        if not _SUPPLEMENT_TITLE.search(text) or _DISEASE_TITLE.search(text):
-            return clean
-    return clean + ("\n" if clean else "") + render_seoulshop_line(lang)
+    # 2026-12-31 owner decision: stop automatic Coupang/SeoulShop link
+    # insertion into new WordPress/Blogger posts (AdSense approval priority).
+    # Existing posts are untouched; managed affiliate blocks above are still
+    # stripped so re-publishing a post removes the old footer.
+    return clean
