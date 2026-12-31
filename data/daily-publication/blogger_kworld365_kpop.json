@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_kworld365_kpop-0fb2c969", "claimed_at": "2027-01-01T07:33:24.708640+09:00", "run_id": 53049145922, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://kworld365.blogspot.com/2026/12/k-pop-album-photocard-grading.html", "published_at": "2026-12-31T14:34:20.717-08:00"}
