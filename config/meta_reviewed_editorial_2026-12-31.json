@@ -1,0 +1,37 @@
+{
+  "date_kst": "2026-12-31",
+  "posts": {
+    "2026-12-31:instagram:seoul_jisoo1:1": {
+      "caption": "케이블 타이는 묶을 선의 굵기부터 봐.\n여러 선을 모았을 때 둘레와 타이 길이를 비교해 둬.\n한 가닥에 쓸 거야, 여러 가닥에 쓸 거야?",
+      "card_text": "1. 묶을 선 모아 보기\n함께 정리할 선을 먼저 골라 봐.\n\n2. 묶음 둘레 재기\n선이 모인 부분의 둘레를 확인해.\n\n3. 길이와 사용 안내 읽기\n타이 길이와 여닫는 방식을 비교해.",
+      "image_title": "케이블 타이 길이 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-31:threads:seoul_jisoo1:1": {
+      "caption": "케이블 타이는 묶을 선의 굵기부터 봐.\n여러 선을 모았을 때 둘레와 타이 길이를 비교해 둬.\n한 가닥에 쓸 거야, 여러 가닥에 쓸 거야?",
+      "card_text": "1. 묶을 선 모아 보기\n함께 정리할 선을 먼저 골라 봐.\n\n2. 묶음 둘레 재기\n선이 모인 부분의 둘레를 확인해.\n\n3. 길이와 사용 안내 읽기\n타이 길이와 여닫는 방식을 비교해.",
+      "image_title": "케이블 타이 길이 비교",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-31:instagram:seoul_jisoo1:2": {
+      "caption": "연필꽂이는 넣을 물건을 나눠서 봐.\n긴 자와 짧은 펜이 들어갈 칸의 높이를 비교해 둬.\n책상에서 자주 꺼내는 건 뭐야?",
+      "card_text": "1. 넣을 물건 골라 보기\n펜과 자 등 자주 쓰는 것을 모아 봐.\n\n2. 칸의 폭과 깊이 확인\n물건 치수와 안쪽 공간을 비교해.\n\n3. 책상 자리 재기\n바닥 크기와 둘 자리의 폭을 확인해.",
+      "image_title": "연필꽂이 칸 크기 살피기",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2026-12-31:threads:seoul_jisoo1:2": {
+      "caption": "연필꽂이는 넣을 물건을 나눠서 봐.\n긴 자와 짧은 펜이 들어갈 칸의 높이를 비교해 둬.\n책상에서 자주 꺼내는 건 뭐야?",
+      "card_text": "1. 넣을 물건 골라 보기\n펜과 자 등 자주 쓰는 것을 모아 봐.\n\n2. 칸의 폭과 깊이 확인\n물건 치수와 안쪽 공간을 비교해.\n\n3. 책상 자리 재기\n바닥 크기와 둘 자리의 폭을 확인해.",
+      "image_title": "연필꽂이 칸 크기 살피기",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    }
+  }
+}
