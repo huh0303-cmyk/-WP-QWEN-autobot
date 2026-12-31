@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-wp_kskin365-4dc45fa7", "claimed_at": "2026-12-31T16:39:46.699686+09:00", "run_id": 52925114993, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://kskin365.com/fermented-filtrates-versus-retinoids-to-share-k-beauty/", "published_at": "2026-12-31T07:42:02Z"}
