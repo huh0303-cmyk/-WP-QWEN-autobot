@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-wp_ktech365-f52241d3", "claimed_at": "2026-12-31T12:27:32.826037+09:00", "run_id": 52893977416, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://ktech365.com/south-korea-semiconductor-tax-windfall-funds-ai-and-packaging/", "published_at": "2026-12-31T03:30:22Z"}
