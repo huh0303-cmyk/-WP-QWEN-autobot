@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-01-wp_koreanews-13f355ca", "claimed_at": "2027-01-01T06:50:13.114836+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "newsrooms-daily-publisher.yml"}
+{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_koreanews-13f355ca", "claimed_at": "2027-01-01T06:50:13.114836+09:00", "run_id": 53043880491, "child_run_id": null, "child_job_id": null, "workflow": "newsrooms-daily-publisher.yml"}
