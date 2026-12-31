@@ -1,0 +1,17 @@
+{
+  "observed_at_kst": "2026-12-31T12:31:29.871622+09:00",
+  "brand_id": 7080348,
+  "connection_status": "READ_ACCESS_VERIFIED",
+  "current_handles": {
+    "instagram": "seoultopik",
+    "tiktok": "seoultopik",
+    "facebook": null
+  },
+  "range_kst": [
+    "2026-12-30T00:00:00+09:00",
+    "2026-12-31T23:59:59+09:00"
+  ],
+  "scheduled_posts": [],
+  "publication_attempted": false,
+  "note": "Supported current reads succeeded; IG seoultopik differs from approved seoultopik1; Facebook absent. No inferred token renewal/native write scope; historical account-limit/reauth not current error."
+}

@@ -1,0 +1,201 @@
+{
+  "day_kst": "2026-12-31",
+  "prepared_lessons": {
+    "english_sos1": 18,
+    "korean_sos1": 18,
+    "chinese_sos1": 19,
+    "japanese_sos1": 8
+  },
+  "slots": [
+    {
+      "slot_id": "2026-12-31:instagram:chinese_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "slot": 1,
+      "time_kst": "08:29"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:japanese_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "japanese_sos1",
+      "platform": "instagram",
+      "expected_handle": "japanese_sos1",
+      "slot": 1,
+      "time_kst": "09:25"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:seoul_jisoo1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "09:27"
+    },
+    {
+      "slot_id": "2026-12-31:threads:japanese_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "japanese_sos1",
+      "platform": "threads",
+      "expected_handle": "japanese_express1",
+      "slot": 1,
+      "time_kst": "10:45"
+    },
+    {
+      "slot_id": "2026-12-31:threads:seoul_jisoo1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 1,
+      "time_kst": "10:50"
+    },
+    {
+      "slot_id": "2026-12-31:threads:english_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "english_sos1",
+      "platform": "threads",
+      "expected_handle": "english_sos1",
+      "slot": 1,
+      "time_kst": "10:53"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:seoul_journal1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "10:58"
+    },
+    {
+      "slot_id": "2026-12-31:threads:seoul_journal1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 1,
+      "time_kst": "11:33"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:seoul_journal1:2",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_journal1",
+      "platform": "instagram",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "14:06"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:seoul_jisoo1:2",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_jisoo1",
+      "platform": "instagram",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "16:23"
+    },
+    {
+      "slot_id": "2026-12-31:threads:korean_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "korean_sos1",
+      "platform": "threads",
+      "expected_handle": "seoultopik365",
+      "slot": 1,
+      "time_kst": "17:09"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:english_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "slot": 1,
+      "time_kst": "17:38"
+    },
+    {
+      "slot_id": "2026-12-31:threads:seoul_journal1:2",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_journal1",
+      "platform": "threads",
+      "expected_handle": "seoul_journal1",
+      "slot": 2,
+      "time_kst": "18:51"
+    },
+    {
+      "slot_id": "2026-12-31:instagram:korean_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "slot": 1,
+      "time_kst": "19:45"
+    },
+    {
+      "slot_id": "2026-12-31:threads:chinese_sos1:1",
+      "date_kst": "2026-12-31",
+      "account_key": "chinese_sos1",
+      "platform": "threads",
+      "expected_handle": "chinese.sos1",
+      "slot": 1,
+      "time_kst": "19:56"
+    },
+    {
+      "slot_id": "2026-12-31:threads:seoul_jisoo1:2",
+      "date_kst": "2026-12-31",
+      "account_key": "seoul_jisoo1",
+      "platform": "threads",
+      "expected_handle": "seoul_jisoo1",
+      "slot": 2,
+      "time_kst": "19:56"
+    }
+  ],
+  "publication_attempted": false,
+  "published_destination_count": 0,
+  "total_destination_count": 12,
+  "all_scope_completed": false,
+  "rendered_cards": [
+    "demo_assets/meta_12/2026-12-31-english_sos1-review.png",
+    "demo_assets/meta_12/2026-12-31-japanese_sos1-review.png",
+    "demo_assets/meta_12/2026-12-31-chinese_sos1-review.png",
+    "demo_assets/meta_12/2026-12-31-korean_sos1-review.png"
+  ],
+  "visually_checked_cards": true,
+  "preview_run": null,
+  "tts_attempted": false,
+  "free_physical_memory_kib": 1341124,
+  "tts_status": "HELD_SAME_CPU_LOWER_MEMORY_THAN_OBSERVED_600S_OVERRUN; offline caches accessible, no meaningful resource improvement; no heavy import/load/download/voice substitution",
+  "native_status": "READ_ACCESS_VERIFIED; IG mismatch seoultopik vs approved seoultopik1, Facebook absent, no validated fresh TTS video; no external scheduling",
+  "native_current_verified": true,
+  "source_provenance": {
+    "english_sos1": {
+      "last_accepted_lesson": 17,
+      "post_id": "18101977478397843",
+      "public_url": "https://www.instagram.com/p/DhhH6uXj3fA/",
+      "next_lesson": 18
+    },
+    "korean_sos1": {
+      "last_accepted_lesson": 17,
+      "post_id": "17920914579569462",
+      "public_url": "https://www.instagram.com/p/DhhH7u1j0TP/",
+      "next_lesson": 18
+    },
+    "chinese_sos1": {
+      "last_accepted_lesson": 18,
+      "post_id": "18148072777614082",
+      "public_url": "https://www.instagram.com/p/DhkM1EXG-Ti/",
+      "next_lesson": 19
+    }
+  },
+  "validation": "Four actual rendered cards visually checked: original, Latin/pinyin tones, Hangul pronunciation/meaning, English and visible lesson/100/current handle readable without boxes or overlap. Strict phrase/render/glyph/width/shared-cache/duplicate gates passed. New EN18/KO18 appointment examples and CN19 weekdays; Japanese8 unposted retained. Shopping two original exact-slot items reviewed; no price, efficacy or rights claims. Journal source-backed queue empty.",
+  "natural_failure": {
+    "run_id": 52889192573,
+    "checked_at_kst": "2026-12-31T11:50:24.529353+09:00",
+    "failed": 1,
+    "cause": "Chinese19 content API HTTP429 before reservation/publication; actual durable receipt absent. Manual reviewed same-topic cache prepared without API call; not an OAuth failure.",
+    "external_write_attempted": false
+  },
+  "next_action": "Visually inspect four cards, once-daily exact12 readonly identity preview, save/fetch canonical state, then normal main due only for exact due/absent/unreserved destinations; future EN17:38/KO19:45 stay future."
+}
