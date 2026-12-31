@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_studyinkorea-fb9bd82f", "claimed_at": "2026-12-31T08:48:32.366718+09:00", "run_id": 52865048905, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://studyinkorea365.blogspot.com/2026/12/traditional-market-grocery-shopping.html", "published_at": "2026-12-30T15:49:27.970-08:00"}
