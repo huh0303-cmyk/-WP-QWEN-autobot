@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_sis-33ddb72a", "claimed_at": "2026-12-31T09:47:38.984529+09:00", "run_id": 52873377795, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://sis-korea.blogspot.com/2026/12/topik-exam-day-registration-slip.html", "published_at": "2026-12-30T16:48:44.417-08:00"}
