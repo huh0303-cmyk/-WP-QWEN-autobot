@@ -1,1 +1,1 @@
-{"day": "2026-12-30", "status": "PUBLISHED", "public_url": "https://koreainvest365.com/foreign-investor-registration-for-korean-investment-securities/", "published_at": "2026-12-30T07:45:51Z"}
+{"day": "2026-12-31", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-31-wp_kinvest365-ac9dc22d", "claimed_at": "2026-12-31T18:44:04.457762+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
