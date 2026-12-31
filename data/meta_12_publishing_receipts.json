@@ -1873,5 +1873,32 @@
     "id": "18148072777614082",
     "public_url": "https://www.instagram.com/p/DhkM1EXG-Ti/",
     "published_at_kst": "2026-12-30T17:15:35.671751+09:00"
+  },
+  "2026-12-31:instagram:chinese_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "chinese_sos1",
+    "expected_handle": "chinese_express1",
+    "at_kst": "2026-12-31T12:36:47.748350+09:00",
+    "content_sha256": "d79e428d6719258899bf86ff343efabbaf917346767f26ede0cb16aaf80cc310",
+    "content_model": "reviewed-lesson-019-2026-12-31",
+    "operation": "due",
+    "account_id": "17841411010918367",
+    "image_path": "demo_assets/meta_12/2026-12-31_instagram_chinese_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2026-12-31_instagram_chinese_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "Chinese",
+      "repetitions": 3,
+      "texts": [
+        "今天星期几？",
+        "星期五见。",
+        "你星期六有空吗？"
+      ]
+    },
+    "lesson_number": 19,
+    "caption": "📚 오늘의 중국어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?"
   }
 }
