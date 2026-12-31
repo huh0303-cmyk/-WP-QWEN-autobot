@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2026-12-31-blogger_kvisa365-0b4c772b", "claimed_at": "2026-12-31T13:19:34.457621+09:00", "run_id": 52900402027, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://k-visa365.blogspot.com/2026/12/d-10-1-job-seeking-visa-training-plan.html", "published_at": "2026-12-31T13:20:53.121+09:00"}
