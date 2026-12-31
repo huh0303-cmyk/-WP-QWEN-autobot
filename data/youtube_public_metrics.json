@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-30T11:54:59.810852+09:00",
+  "checked_at_kst": "2026-12-31T11:44:28.866371+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 425784,
-      "videos": 1418,
+      "views": 425947,
+      "videos": 1420,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
-      "subscribers": 102,
-      "views": 77916,
-      "videos": 143,
+      "subscribers": 105,
+      "views": 78721,
+      "videos": 145,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 85,
-      "views": 53628,
-      "videos": 184,
+      "subscribers": 87,
+      "views": 55434,
+      "videos": 186,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -113,14 +113,14 @@
       "handle": "SIS_ChineseSurvival",
       "subscribers": 21,
       "views": 3183,
-      "videos": 27,
+      "videos": 29,
       "connected": true
     },
     "UCKvKhETLGPaRV3qfWv2bM2g": {
       "name": "Portuguese_Express",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1424,
+      "views": 1425,
       "videos": 26,
       "connected": true
     },
@@ -136,7 +136,7 @@
       "name": "Health Clinic USA",
       "handle": "health_clinic_USA",
       "subscribers": 3,
-      "views": 50,
+      "views": 51,
       "videos": 38,
       "connected": true
     },
@@ -160,7 +160,7 @@
       "name": "French_Express",
       "handle": "SIS_FrenchSurvival",
       "subscribers": 3,
-      "views": 839,
+      "views": 841,
       "videos": 26,
       "connected": true
     },
@@ -176,7 +176,7 @@
       "name": "SPANISH_EXPRESS",
       "handle": "SIS_SpanishSurvival",
       "subscribers": 1,
-      "views": 1323,
+      "views": 1324,
       "videos": 23,
       "connected": true
     },
