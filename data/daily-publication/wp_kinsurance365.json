@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "CLAIMED", "attempts": 1, "claim": "daily-2026-12-31-wp_kinsurance365-50ecfa28", "claimed_at": "2026-12-31T20:42:35.889920+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/foreign-resident-guidance-through-the-korean-insurance-association-and-regulatory-frameworks/", "published_at": "2026-12-31T11:45:12Z"}
