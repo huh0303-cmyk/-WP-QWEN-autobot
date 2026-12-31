@@ -1905,7 +1905,7 @@
     "published_at_kst": "2026-12-31T12:36:59.351627+09:00"
   },
   "2026-12-31:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -1929,6 +1929,9 @@
     },
     "lesson_number": 18,
     "caption": "📚 오늘의 영어 초급 · 18강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① Are you free at four? · ar yoo free at for\n아 유 프리 앳 포 | 네 시에 시간 괜찮아요?\nAre you free at four?\n\n② Let's meet at five. · lets meet at faiv\n렛츠 미트 앳 파이브 | 다섯 시에 만나요\nLet's meet at five.\n\n③ Can we meet tomorrow at noon? · kan wee meet tuh-mor-oh at noon\n캔 위 미트 터모로 앳 눈 | 내일 정오에 만날 수 있을까요?\nCan we meet tomorrow at noon?"
+    "card_text": "① Are you free at four? · ar yoo free at for\n아 유 프리 앳 포 | 네 시에 시간 괜찮아요?\nAre you free at four?\n\n② Let's meet at five. · lets meet at faiv\n렛츠 미트 앳 파이브 | 다섯 시에 만나요\nLet's meet at five.\n\n③ Can we meet tomorrow at noon? · kan wee meet tuh-mor-oh at noon\n캔 위 미트 터모로 앳 눈 | 내일 정오에 만날 수 있을까요?\nCan we meet tomorrow at noon?",
+    "id": "17881327419587565",
+    "public_url": "https://www.instagram.com/p/Dhm4CfODRoq/",
+    "published_at_kst": "2026-12-31T18:11:44.385800+09:00"
   }
 }
