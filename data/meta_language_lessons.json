@@ -659,9 +659,34 @@
   "2026-12-31:chinese_sos1": {
     "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?",
     "model": "reviewed-lesson-019-2026-12-31",
-    "lesson_number": 19
+    "lesson_number": 19,
+    "quality_status": "REJECTED_TOPIC_MISMATCH",
+    "quality_reason": "Course19 birthday mismatch: weekdays card preserved for audit only; never reuse or count as progress."
   },
   "2026-12-31:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
+  },
+  "2027-01-01:english_sos1": {
+    "card_text": "① When is your birthday? · wen iz yor burth-day\n웬 이즈 유어 버스데이 | 생일이 언제예요?\nWhen is your birthday?\n\n② My birthday is in May. · mai burth-day iz in may\n마이 버스데이 이즈 인 메이 | 제 생일은 오월이에요\nMy birthday is in May.\n\n③ Can you come to my birthday party? · kan yoo kum tuh mai burth-day par-tee\n캔 유 컴 투 마이 버스데이 파티 | 제 생일 파티에 올 수 있어요?\nCan you come to my birthday party?",
+    "model": "reviewed-lesson-019-2027-01-01",
+    "lesson_number": 19
+  },
+  "2027-01-01:korean_sos1": {
+    "card_text": "① 생일이 언제예요? · saengiri eonjeyeyo\n생이리 언제예요 | 생일 날짜를 묻는 말\nWhen is your birthday?\n\n② 제 생일은 오월이에요. · je saengireun oworieyo\n제 생이른 오워리에요 | 생일이 오월이라는 말\nMy birthday is in May.\n\n③ 생일 파티에 올 수 있어요? · saengil patie ol ssu isseoyo\n생일 파티에 올 쑤 이써요 | 생일 파티에 초대하는 말\nCan you come to my birthday party?",
+    "model": "reviewed-lesson-019-2027-01-01",
+    "lesson_number": 19
+  },
+  "2027-01-01:chinese_sos1": {
+    "card_text": "① 生日快乐！ · shēngrì kuàilè\n성르 콰이러 | 생일 축하해요!\nHappy birthday!\n\n② 我的生日是五月十号。 · wǒ de shēngrì shì wǔ yuè shí hào\n워 더 성르 스 우 위에 스 하오 | 제 생일은 5월 10일이에요\nMy birthday is May 10.\n\n③ 你能来我的生日聚会吗？ · nǐ néng lái wǒ de shēngrì jùhuì ma\n니 넝 라이 워 더 성르 쥐후이 마 | 제 생일 모임에 올 수 있어요?\nCan you come to my birthday party?",
+    "model": "reviewed-lesson-019-2027-01-01",
+    "lesson_number": 19
+  },
+  "2027-01-01:japanese_sos1": {
     "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
     "caption": "오늘의 초급 표현",
     "image_title": "오늘의 초급 표현",

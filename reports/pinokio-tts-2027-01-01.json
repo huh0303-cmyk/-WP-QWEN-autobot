@@ -1,0 +1,30 @@
+{
+  "day_kst": "2027-01-01",
+  "status": "HELD_SAME_CPU_LOWER_MEMORY_THAN_RUNTIME_OVERRUN",
+  "provider": "Existing Pinokio Qwen3-TTS0.6B CPUbfloat16/Whispertiny offline",
+  "preflight": {
+    "D_available": true,
+    "both_junction_targets_accessible": true,
+    "model_config_present": true,
+    "safetensors_sizes_bytes": [
+      1811626576,
+      682293092
+    ],
+    "whisper_tiny_present": true,
+    "whisper_tiny_bytes": 75572083,
+    "cpu": "11th Gen Intel Core i5-1135G7,4cores/8logical",
+    "free_memory_kib": 1819216
+  },
+  "comparison": "Same CPU and less free memory than Dec20 3294884KiB/observed runtimeoverrun with zero verified WAV; no meaningfulperformanceimprovement. Cache access alone does not justify repeated heavy load.",
+  "model_imported": false,
+  "tts_attempted": false,
+  "wav_count": 0,
+  "asr_verified_count": 0,
+  "human_listening_claimed": false,
+  "video_generated": false,
+  "downloads": false,
+  "paid_calls": 0,
+  "voice_substitution": false,
+  "volume_changed": false,
+  "static_cards_independent": true
+}

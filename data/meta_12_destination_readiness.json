@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2026-12-31T20:12:12.716813+09:00",
+  "updated_at_kst": "2027-01-01T08:15:42.818589+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,8 +8,8 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "52937245165",
-      "current_readiness": "PUBLICATION_VERIFIED; actualDec31 exactsame-ID publicpost verified by MetaAPI readback",
+      "last_checked_run_id": "53053707688",
+      "current_readiness": "PREVIEW_READY; exactJan1 ID/handle readonlymatch; unchangedDec12 credentialmetadata and actualDec31 same-ID technical public writeproof retained; no Jan1 publicyet",
       "last_verified_public_id": "17881327419587565",
       "last_verified_public_url": "https://www.instagram.com/p/Dhm4CfODRoq/",
       "last_verified_account_id": "17841441355349874",
@@ -25,7 +25,7 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T20:52:25.477312+09:00",
       "test_published_at_kst": "2026-11-23T20:52:39.842932+09:00",
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: identity mismatch"
     },
     {
@@ -34,8 +34,8 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "52895021663",
-      "current_readiness": "PUBLICATION_VERIFIED; actualDec31 same-ID public post verified by MetaAPI readback",
+      "last_checked_run_id": "53053707688",
+      "current_readiness": "PREVIEW_READY; exactJan1 ID/handle readonlymatch; unchangedDec12 credentialmetadata and actualDec31 same-ID technical public writeproof retained; no Jan1 publicyet; Dec31wrongtopic content rejected for lessonprogress, technicalwriteproof only",
       "last_verified_public_id": "18132117206001879",
       "last_verified_public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
       "last_verified_account_id": "17841411010918367",
@@ -51,8 +51,8 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T19:38:30.568224+09:00",
       "test_published_at_kst": "2026-11-23T19:38:46.021980+09:00",
-      "last_checked_run_id": "52953684519",
-      "current_readiness": "PUBLICATION_VERIFIED; actualDec31 exactsame-ID publicpost verified by MetaAPI readback",
+      "last_checked_run_id": "53053707688",
+      "current_readiness": "PREVIEW_READY; exactJan1 ID/handle readonlymatch; unchangedDec12 credentialmetadata and actualDec31 same-ID technical public writeproof retained; no Jan1 publicyet",
       "last_verified_public_id": "18682713517006784",
       "last_verified_public_url": "https://www.instagram.com/p/DhnFkPgDXah/",
       "last_verified_account_id": "17841410825136018",
@@ -65,7 +65,7 @@
       "platform": "instagram",
       "write_scope_verified": false,
       "identity_verified": false,
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: identity mismatch"
     },
     {
@@ -77,7 +77,7 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-23T21:37:15.380284+09:00",
       "test_published_at_kst": "2026-11-23T21:37:29.852925+09:00",
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: identity mismatch"
     },
     {
@@ -86,7 +86,7 @@
       "platform": "threads",
       "write_scope_verified": false,
       "identity_verified": false,
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: Meta API HTTP 401"
     },
     {
@@ -98,7 +98,7 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-25T12:24:01.096192+09:00",
       "test_published_at_kst": "2026-11-25T12:24:14.530940+09:00",
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: Meta API HTTP 401"
     },
     {
@@ -107,7 +107,7 @@
       "platform": "threads",
       "write_scope_verified": false,
       "identity_verified": false,
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: Meta API HTTP 401"
     },
     {
@@ -119,7 +119,7 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-25T12:25:44.168748+09:00",
       "test_published_at_kst": "2026-11-25T12:26:00.183772+09:00",
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: Meta API HTTP 401"
     },
     {
@@ -131,7 +131,7 @@
       "test_status": "PUBLISHED",
       "test_attempted_at_kst": "2026-11-25T12:27:10.668841+09:00",
       "test_published_at_kst": "2026-11-25T12:27:22.677072+09:00",
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: Meta API HTTP 401"
     },
     {
@@ -140,7 +140,7 @@
       "platform": "threads",
       "write_scope_verified": false,
       "identity_verified": false,
-      "last_checked_run_id": "52894616555",
+      "last_checked_run_id": "53053707688",
       "current_readiness": "BLOCKED: missing_token"
     }
   ]

@@ -1902,7 +1902,10 @@
     "card_text": "① 今天星期几？ · jīntiān xīngqī jǐ\n진톈 싱치 지 | 오늘 무슨 요일이에요?\nWhat day of the week is it today?\n\n② 星期五见。 · xīngqīwǔ jiàn\n싱치우 젠 | 금요일에 봐요\nSee you on Friday.\n\n③ 你星期六有空吗？ · nǐ xīngqīliù yǒu kòng ma\n니 싱치리우 여우 콩 마 | 토요일에 시간 있어요?\nAre you free on Saturday?",
     "id": "18132117206001879",
     "public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
-    "published_at_kst": "2026-12-31T12:36:59.351627+09:00"
+    "published_at_kst": "2026-12-31T12:36:59.351627+09:00",
+    "quality_status": "REJECTED_TOPIC_MISMATCH",
+    "quality_reason": "Canonical course19 is birthday; this published card taught weekdays. Preserve public receipt, exclude from progress and cross-platform reuse; correct same lesson on next normal date.",
+    "quality_reviewed_at_kst": "2027-01-01T08:11:26.786986+09:00"
   },
   "2026-12-31:instagram:english_sos1:1": {
     "status": "PUBLISHED",
