@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_kskin365-76570ce9", "claimed_at": "2027-01-01T06:23:03.680436+09:00", "run_id": 53040510920, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://kskin365.com/digital-label-verification-and-safety-standards-under-the-k-beauty-e-labeling-system-2028/", "published_at": "2026-12-31T21:25:16Z"}
