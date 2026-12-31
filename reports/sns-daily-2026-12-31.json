@@ -198,7 +198,7 @@
     "external_write_attempted": false,
     "resolution": "Reviewed shared daily cache merged551921b5; main due52895021663 used CN19 reviewed card without content-model call and verified exact public18132117206001879. No API/TTS/credential/provider change."
   },
-  "next_action": "All three ready currentday Instagram posts public; no repeated publication or new temporary check. Expired/completed temporary deleted; daily sns-12 remains ACTIVE and derives later lessons only from accepted actual receipts. Nine known identity/auth holds and earlier TTS/native mapping holds remain unresolved; no unsupported write/uncertain retry/credential or provider substitution.",
+  "next_action": "Preserve all3 actual Dec31 public posts, but reject Chinese19 weekdays for course19 birthday mismatch. Do not advance or reuse it. Prepare corrected birthday19 on Jan1 normal slot; no same-date duplicate/delete. Existing daily sns-12 stays ACTIVE; previous temporary remains deleted.",
   "preview_ref": "codex/sns-daily-20261231",
   "preview_reverify_identity": true,
   "preview_prepared_destinations": 3,
@@ -230,7 +230,9 @@
       "id": "18132117206001879",
       "public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
       "lesson_number": 19,
-      "published_at_kst": "2026-12-31T12:36:59.351627+09:00"
+      "published_at_kst": "2026-12-31T12:36:59.351627+09:00",
+      "quality_status": "REJECTED_TOPIC_MISMATCH",
+      "progress_accepted": false
     },
     {
       "account_key": "english_sos1",
@@ -291,6 +293,19 @@
       "skipped_blocked_due_destinations": 9,
       "unexpected_failures": 0,
       "meaning": "Korean18 exactpublic only; English18/Chinese19 priorpublic retained. Currentday3/12; overallSUCCESS is not all12recovery or tokenrenewal."
+    }
+  ],
+  "quality_rejections": [
+    {
+      "slot_id": "2026-12-31:instagram:chinese_sos1:1",
+      "id": "18132117206001879",
+      "public_url": "https://www.instagram.com/p/DhmRvTDj5Il/",
+      "quality_status": "REJECTED_TOPIC_MISMATCH",
+      "expected_course_topic": "생일",
+      "observed_card_topic": "요일",
+      "progress_accepted": false,
+      "correction_date_kst": "2027-01-01",
+      "public_receipt_preserved": true
     }
   ]
 }
