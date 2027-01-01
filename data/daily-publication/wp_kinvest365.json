@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-01-wp_kinvest365-6a2a37cc", "claimed_at": "2027-01-01T14:43:33.745932+09:00", "run_id": 53096117499, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://koreainvest365.com/kospi-reforms-shape-foreign-stock-allocation-strategies/", "published_at": "2027-01-01T05:46:25Z"}
