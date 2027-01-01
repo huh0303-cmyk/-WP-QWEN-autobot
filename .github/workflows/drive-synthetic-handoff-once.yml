@@ -1,7 +1,7 @@
 name: One-time private Drive folder metadata audit
 on:
   push:
-    branches: ["audit/drive-synthetic-handoff-20261230-015627"]
+    branches: ["audit/drive-synthetic-20270102-0855-7ad2f9c1"]
     paths: [".github/workflows/drive-synthetic-handoff-once.yml"]
 permissions:
   contents: read
@@ -15,8 +15,8 @@ jobs:
           CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
-          TEST_NAME: test-only-9b86c680-e1b1-4912-abc1-83d8e2afe040.txt
-          EXPECTED_SHA: 4e562eb7672d6eb1d4b8509c6650818a1ccd6d163dd9a53d1a7ea4954910b46a
+          TEST_NAME: test-only-synthetic-20270102-0855-7ad2f9c1.txt
+          EXPECTED_SHA: 0855d99030ddb7b6e4c04fdc9e95d1aa3df11638849bd72929533f754f3e9549
         shell: bash
         run: |
           python3 - <<'PY'
