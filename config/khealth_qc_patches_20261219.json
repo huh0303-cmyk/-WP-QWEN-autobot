@@ -1,0 +1,46 @@
+{
+ "site": "https://k-health365.com",
+ "secret": "KHEALTH365COM",
+ "note": "2026-12-19 daily QC routine: unverified source claim, meaningless phrase, dangling reference. Posts stay published; backups in run artifact.",
+ "patches": [
+  {
+   "id": 19031,
+   "replace": [
+    [
+     "질병관리청과 대한의학회의 공식 임상 권고에 따르면, 해당 질환은",
+     "질병관리청 안내에 따르면, 노로바이러스는"
+    ]
+   ],
+   "must_absent": [
+    "대한의학회의 공식 임상 권고"
+   ]
+  },
+  {
+   "id": 17942,
+   "replace_any": [
+    [
+     [
+      "과정은 <a href=\"https://k-health365.com\" title=\"건강 정보 홈\">건강 정보 홈</a>에서 제공하는 체계적인 가이드를 통해 더욱 원활해질 수 있습니다.",
+      "과정은 <a href='https://k-health365.com' title='건강 정보 홈'>건강 정보 홈</a>에서 제공하는 체계적인 가이드를 통해 더욱 원활해질 수 있습니다."
+     ],
+     "과정은 공공기관의 공식 자료를 기준으로 삼으면 훨씬 수월해집니다."
+    ]
+   ],
+   "must_absent": [
+    "건강 정보 홈</a>에서"
+   ]
+  },
+  {
+   "id": 17095,
+   "replace": [
+    [
+     "이대서울병원은 이러한 시대적 요구에 부응하여, 각 질환별",
+     "이대서울병원은 각 질환별"
+    ]
+   ],
+   "must_absent": [
+    "시대적 요구에 부응하여"
+   ]
+  }
+ ]
+}
