@@ -24,4 +24,8 @@ out["businesses"]=[slim(x,["id","name"]) for x in biz["data"]] if "data" in biz 
 if str(data.get("app_id","")).isdigit():
     app=get("/"+str(data["app_id"]),fields="id,name,owner_business")
     out["app"]=slim(app,["id","name","owner_business"])
+out["page_business"]=[]
+for id_ in ["1128119143729384","1236641259534475","1247951015067104"]:
+    r=get("/"+id_,fields="id,name,business")
+    out["page_business"].append(slim(r,["id","name","business"]))
 print(json.dumps(out,ensure_ascii=False,indent=2))
