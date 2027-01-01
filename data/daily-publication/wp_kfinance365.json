@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_kfinance365-1d725770", "claimed_at": "2027-01-01T18:27:55.512442+09:00", "run_id": 53119333586, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://kfinance365.com/build-korean-credit-with-commercial-bank-products/", "published_at": "2027-01-01T09:31:11Z"}
