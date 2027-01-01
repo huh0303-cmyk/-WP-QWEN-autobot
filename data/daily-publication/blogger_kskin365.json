@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_kskin365-dcfc0536", "claimed_at": "2027-01-01T17:23:07.205131+09:00", "run_id": 53112617870, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://skin.k-health365.com/2027/01/what-is-snail-mucin-in-k-beauty-and.html", "published_at": "2027-01-01T00:24:05.616-08:00"}
