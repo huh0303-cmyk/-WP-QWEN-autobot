@@ -322,5 +322,19 @@
       "card_text": "① 생일이 언제예요? · saengiri eonjeyeyo\n생이리 언제예요 | 생일 날짜를 묻는 말\nWhen is your birthday?\n\n② 제 생일은 오월이에요. · je saengireun oworieyo\n제 생이른 오워리에요 | 생일이 오월이라는 말\nMy birthday is in May.\n\n③ 생일 파티에 올 수 있어요? · saengil patie ol ssu isseoyo\n생일 파티에 올 쑤 이써요 | 생일 파티에 초대하는 말\nCan you come to my birthday party?",
       "model": "reviewed-lesson-019-2027-01-01"
     }
+  },
+  "20": {
+    "english_sos1": {
+      "card_text": "① It is seven thirty. · it iz sev-uhn thur-tee\n잇 이즈 세븐 써티 | 일곱 시 삼십 분이에요\nIt is seven thirty.\n\n② Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nTwo tickets, please.\n\n③ Let's meet at eight fifteen. · lets meet at ayt fif-teen\n렛츠 미트 앳 에이트 피프틴 | 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+      "model": "reviewed-lesson-020-2027-01-02"
+    },
+    "korean_sos1": {
+      "card_text": "① 지금 일곱 시 반이에요. · jigeum ilgop ssi banieyo\n지금 일곱 씨 바니에요 | 지금 일곱 시 삼십 분이라는 말\nIt is seven thirty now.\n\n② 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 두 장을 요청하는 말\nTwo tickets, please.\n\n③ 여덟 시 십오 분에 만나요. · yeodeol ssi sibo bune mannayo\n여덜 씨 시보 부네 만나요 | 여덟 시 십오 분 약속을 정하는 말\nLet's meet at eight fifteen.",
+      "model": "reviewed-lesson-020-2027-01-02"
+    },
+    "chinese_sos1": {
+      "card_text": "① 现在七点半。 · xiànzài qī diǎn bàn\n시엔짜이 치 뎬 빤 | 지금 일곱 시 반이에요\nIt is seven thirty now.\n\n② 我要两张票。 · wǒ yào liǎng zhāng piào\n워 야오 량 장 퍄오 | 표 두 장 주세요\nI'd like two tickets.\n\n③ 我们八点十五分见。 · wǒmen bā diǎn shíwǔ fēn jiàn\n워먼 빠 뎬 스우 펀 젠 | 우리 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+      "model": "reviewed-lesson-020-2027-01-02"
+    }
   }
 }
