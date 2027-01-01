@@ -1,1 +1,1 @@
-{"day": "2026-12-31", "status": "PUBLISHED", "public_url": "https://k-trip365.com/bus-and-rail-itineraries-for-car-free-korea-tourism/", "published_at": "2026-12-30T23:51:34Z"}
+{"day": "2027-01-01", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-01-wp_ktrip365-3ec690b8", "claimed_at": "2027-01-01T12:27:35.910188+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
