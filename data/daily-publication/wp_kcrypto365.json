@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_kcrypto365-46a969fd", "claimed_at": "2027-01-01T13:05:32.876677+09:00", "run_id": 53086133070, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/billion-crypto-platforms-face-strict-compliance-and-consumer-safeguards-under-financial-authority-mandates/", "published_at": "2027-01-01T04:07:50Z"}
