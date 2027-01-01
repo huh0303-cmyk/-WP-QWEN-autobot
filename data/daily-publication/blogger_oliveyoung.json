@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_oliveyoung-1959996d", "claimed_at": "2027-01-01T09:24:36.590374+09:00", "run_id": 53061852411, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://beauty.k-health365.com/2027/01/ginseng-root-extracts-versus-hanbang.html", "published_at": "2027-01-01T09:25:50.683+09:00"}
