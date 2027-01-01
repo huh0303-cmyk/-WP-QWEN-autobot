@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_seouljournal-690c37af", "claimed_at": "2027-01-01T13:49:40.181497+09:00", "run_id": 53090651492, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://theseouljournal.blogspot.com/2026/12/defense-minister-conducts-kf-21-command.html", "published_at": "2026-12-31T20:51:13.120-08:00"}
