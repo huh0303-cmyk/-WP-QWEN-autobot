@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_ktrip365-3c481e92", "claimed_at": "2027-01-01T16:17:48.453588+09:00", "run_id": 53105877345, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://k-trip365.blogspot.com/2027/01/seoul-to-hadong-green-tea-plantations.html", "published_at": "2027-01-01T16:18:59.351+09:00"}
