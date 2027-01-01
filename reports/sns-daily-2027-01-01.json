@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 1,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -200,7 +200,7 @@
     "course_topic": "생일"
   },
   "validation": "Four actual cards visually checked: original/Latin/pinyin tones/Hangul pronunciation+meaning/English/visible lesson/currenthandle readable without boxes/overlap. Canonical course19 birthday matched individually across English/Korean/Chinese phrases; Japanese8 repeats/repetition topic matched. Birthday dates are teaching examples, not real-person claims. Strictformat/glyph/width/sharedcache/duplicate/style gates passed. Dec31Chinese19wrongweekday publicreceipt+cache preserved/rejected/excluded; corrected newday card differs. Two exact-slot shopping items original reviewed; Journal queue empty.",
-  "next_action": "Keep existing final17:15temporary for future Chinese19birthday14:30/Korean19birthday16:51. Read exactdate/time/receipts/concurrency first; main due only if due/absent/unreserved. Never repeat English19 or retry uncertain writes. Preserve Dec31Chinese19wrongweekday rejection and correctJan1birthday19cache, noChinese20advance. Delete existingtemporary allterminal/final17:15/cutoff/datechange; daily sns-12 stays ACTIVE. Nineknownholds and earlierTTS/native mappingholds unchanged.",
+  "next_action": "All3readyJan1Instagram birthday19posts public; no furtherpublication/repeatedEnglish/temporarycheck. Completedtemporary deleted; daily sns-12 ACTIVE. Preserve Dec31Chinese19wrongweekday rejection and its original receipt/cache, exclude fromprogress/reuse; Jan1correct19public is now accepted. Nineexistingidentity/authholds and earlierTTS/native mappingholds remain; no unsupportedwrite/uncertainretry/provider or credential change.",
   "course_topic_match": {
     "english_sos1": "19:생일",
     "korean_sos1": "19:생일",
@@ -230,40 +230,21 @@
   "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineexistingholds. No publication/reservation/retry. Generic HTTP401 causeunproven.",
   "scope_evidence": "Fresh exact3ID/currenthandle readonlymatch; unchangedDec12systemusercredentialmetadata precedes actualsame-IDDec31writes. Technical writeproof retained; wrongtopicChinese19 remains rejected for progress. No tokenrenewal/newwritescope/currentdaypublic claim.",
   "bounded_followup": {
-    "status": "ACTIVE",
+    "status": "DELETED",
     "automation_id": "d222e7bf-a19c-4acb-b1cf-c2f79f9f1240",
-    "remaining_targets": [
-      "2027-01-01:instagram:chinese_sos1:1",
-      "2027-01-01:instagram:korean_sos1:1"
-    ],
+    "remaining_targets": [],
     "checks_kst": [
       "2027-01-01T13:15:00+09:00",
       "2027-01-01T17:15:00+09:00"
     ],
     "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleJan1temporary verified; daily sns-12 ACTIVE. Delete allterminal/final17:15/cutoff/datechange.",
-    "last_checked_at_kst": "2027-01-01T13:12:34.179414+09:00",
-    "first_check_result": "Natural main due53083943229 already published exactEN19 birthday post17896557744685982 at12:45:29KST. No dispatch by this followup. CN14:30/KO16:51future; preserve existing temporary ACTIVE for final17:15 and daily sns-12 ACTIVE."
+    "last_checked_at_kst": "2027-01-01T17:15:36.318407+09:00",
+    "first_check_result": "Natural main due53083943229 already published exactEN19 birthday post17896557744685982 at12:45:29KST. No dispatch by this followup. CN14:30/KO16:51future; preserve existing temporary ACTIVE for final17:15 and daily sns-12 ACTIVE.",
+    "deleted_at_kst": "2027-01-01T17:15:36.318407+09:00",
+    "termination_reason": "ALL_TARGETS_PUBLIC",
+    "final_check_result": "Main due53111549634 verified exactCN19birthday post17916658890306468 and KO19birthday post18175555744483853; EN19 priorpublic retained. SupportedautomationAPI deleteStatusdeleted/localTOMLabsent; daily sns-12 ACTIVE. No furtherdispatch/newtemporary."
   },
-  "remaining_future_ready_slots": [
-    {
-      "slot_id": "2027-01-01:instagram:chinese_sos1:1",
-      "date_kst": "2027-01-01",
-      "account_key": "chinese_sos1",
-      "platform": "instagram",
-      "expected_handle": "chinese_express1",
-      "slot": 1,
-      "time_kst": "14:30"
-    },
-    {
-      "slot_id": "2027-01-01:instagram:korean_sos1:1",
-      "date_kst": "2027-01-01",
-      "account_key": "korean_sos1",
-      "platform": "instagram",
-      "expected_handle": "seoultopik1",
-      "slot": 1,
-      "time_kst": "16:51"
-    }
-  ],
+  "remaining_future_ready_slots": [],
   "published": [
     {
       "account_key": "english_sos1",
@@ -274,6 +255,26 @@
       "public_url": "https://www.instagram.com/p/Dho3gDDDU3L/",
       "lesson_number": 19,
       "published_at_kst": "2027-01-01T12:45:29.745003+09:00"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "17916658890306468",
+      "public_url": "https://www.instagram.com/p/DhpWPSdCUjt/",
+      "lesson_number": 19,
+      "published_at_kst": "2027-01-01T17:14:05.458300+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "account_id": "17841410825136018",
+      "expected_handle": "seoultopik1",
+      "id": "18175555744483853",
+      "public_url": "https://www.instagram.com/p/DhpWQ4_CQP1/",
+      "lesson_number": 19,
+      "published_at_kst": "2027-01-01T17:14:14.054140+09:00"
     }
   ],
   "followup_runs": [
@@ -287,6 +288,16 @@
       "skipped_blocked_due_destinations": 5,
       "unexpected_failures": 0,
       "meaning": "English19 birthday exactpublic by natural main; Chinese19/Korean19 remainfuture. OverallSUCCESS is not all12recovery or tokenrenewal."
+    },
+    {
+      "run_id": 53111549634,
+      "operation": "due",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 6,
+      "unexpected_failures": 0,
+      "meaning": "Chinese19/Korean19 birthday exactpublic; English19 priorpublic retained. Today3/12 not all12recovery/tokenrenewal."
     }
   ]
 }
