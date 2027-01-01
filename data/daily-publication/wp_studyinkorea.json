@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_studyinkorea-cba3ea34", "claimed_at": "2027-01-01T20:11:54.594075+09:00", "run_id": 53130287757, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/settling-into-your-first-semester-at-a-korean-university-housing-budgets-and-campus-services/", "published_at": "2027-01-01T11:13:54Z"}
