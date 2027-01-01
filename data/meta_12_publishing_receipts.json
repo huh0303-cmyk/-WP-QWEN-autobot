@@ -1998,7 +1998,7 @@
     "published_at_kst": "2027-01-01T12:45:29.745003+09:00"
   },
   "2027-01-01:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -2022,10 +2022,13 @@
     },
     "lesson_number": 19,
     "caption": "📚 오늘의 중국어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 生日快乐！ · shēngrì kuàilè\n성르 콰이러 | 생일 축하해요!\nHappy birthday!\n\n② 我的生日是五月十号。 · wǒ de shēngrì shì wǔ yuè shí hào\n워 더 성르 스 우 위에 스 하오 | 제 생일은 5월 10일이에요\nMy birthday is May 10.\n\n③ 你能来我的生日聚会吗？ · nǐ néng lái wǒ de shēngrì jùhuì ma\n니 넝 라이 워 더 성르 쥐후이 마 | 제 생일 모임에 올 수 있어요?\nCan you come to my birthday party?"
+    "card_text": "① 生日快乐！ · shēngrì kuàilè\n성르 콰이러 | 생일 축하해요!\nHappy birthday!\n\n② 我的生日是五月十号。 · wǒ de shēngrì shì wǔ yuè shí hào\n워 더 성르 스 우 위에 스 하오 | 제 생일은 5월 10일이에요\nMy birthday is May 10.\n\n③ 你能来我的生日聚会吗？ · nǐ néng lái wǒ de shēngrì jùhuì ma\n니 넝 라이 워 더 성르 쥐후이 마 | 제 생일 모임에 올 수 있어요?\nCan you come to my birthday party?",
+    "id": "17916658890306468",
+    "public_url": "https://www.instagram.com/p/DhpWPSdCUjt/",
+    "published_at_kst": "2027-01-01T17:14:05.458300+09:00"
   },
   "2027-01-01:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -2049,6 +2052,9 @@
     },
     "lesson_number": 19,
     "caption": "📚 오늘의 한국어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 생일이 언제예요? · saengiri eonjeyeyo\n생이리 언제예요 | 생일 날짜를 묻는 말\nWhen is your birthday?\n\n② 제 생일은 오월이에요. · je saengireun oworieyo\n제 생이른 오워리에요 | 생일이 오월이라는 말\nMy birthday is in May.\n\n③ 생일 파티에 올 수 있어요? · saengil patie ol ssu isseoyo\n생일 파티에 올 쑤 이써요 | 생일 파티에 초대하는 말\nCan you come to my birthday party?"
+    "card_text": "① 생일이 언제예요? · saengiri eonjeyeyo\n생이리 언제예요 | 생일 날짜를 묻는 말\nWhen is your birthday?\n\n② 제 생일은 오월이에요. · je saengireun oworieyo\n제 생이른 오워리에요 | 생일이 오월이라는 말\nMy birthday is in May.\n\n③ 생일 파티에 올 수 있어요? · saengil patie ol ssu isseoyo\n생일 파티에 올 쑤 이써요 | 생일 파티에 초대하는 말\nCan you come to my birthday party?",
+    "id": "18175555744483853",
+    "public_url": "https://www.instagram.com/p/DhpWQ4_CQP1/",
+    "published_at_kst": "2027-01-01T17:14:14.054140+09:00"
   }
 }
