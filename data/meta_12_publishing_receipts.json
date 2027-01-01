@@ -1966,5 +1966,32 @@
     "id": "18682713517006784",
     "public_url": "https://www.instagram.com/p/DhnFkPgDXah/",
     "published_at_kst": "2026-12-31T20:09:57.565321+09:00"
+  },
+  "2027-01-01:instagram:english_sos1:1": {
+    "status": "ATTEMPT_RESERVED",
+    "platform": "instagram",
+    "account_key": "english_sos1",
+    "expected_handle": "english_express3",
+    "at_kst": "2027-01-01T12:45:14.019399+09:00",
+    "content_sha256": "a8ced48156f0df423cd3c0a0eb9cd6615a1cc70a505c621e3d2a76516134060c",
+    "content_model": "reviewed-lesson-019-2027-01-01",
+    "operation": "due",
+    "account_id": "17841441355349874",
+    "image_path": "demo_assets/meta_12/2027-01-01_instagram_english_sos1_1.jpg",
+    "image_url": "https://raw.githubusercontent.com/huh0303-cmyk/-WP-QWEN-autobot/main/demo_assets/meta_12/2027-01-01_instagram_english_sos1_1.jpg",
+    "tts": {
+      "requested_provider": "Pinokio-installed TTS",
+      "status": "AWAITING_CONNECTED_PC_AND_VERIFIED_ENGINE",
+      "language": "English",
+      "repetitions": 3,
+      "texts": [
+        "When is your birthday?",
+        "My birthday is in May.",
+        "Can you come to my birthday party?"
+      ]
+    },
+    "lesson_number": 19,
+    "caption": "📚 오늘의 영어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
+    "card_text": "① When is your birthday? · wen iz yor burth-day\n웬 이즈 유어 버스데이 | 생일이 언제예요?\nWhen is your birthday?\n\n② My birthday is in May. · mai burth-day iz in may\n마이 버스데이 이즈 인 메이 | 제 생일은 오월이에요\nMy birthday is in May.\n\n③ Can you come to my birthday party? · kan yoo kum tuh mai burth-day par-tee\n캔 유 컴 투 마이 버스데이 파티 | 제 생일 파티에 올 수 있어요?\nCan you come to my birthday party?"
   }
 }
