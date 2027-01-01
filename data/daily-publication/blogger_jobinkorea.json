@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_jobinkorea-a0415a7e", "claimed_at": "2027-01-02T07:20:38.658522+09:00", "run_id": 53208524679, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://jobinkorea365.blogspot.com/2027/01/probationary-period-dismissals-in-seoul.html", "published_at": "2027-01-01T14:21:47.340-08:00"}
