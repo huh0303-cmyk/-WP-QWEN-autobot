@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_kst": "2027-01-01T08:15:42.818589+09:00",
+  "updated_at_kst": "2027-01-01T13:12:34.179414+09:00",
   "targets": [
     {
       "test_public_url": "https://www.instagram.com/p/DgFGOG7lSYt/",
@@ -8,13 +8,13 @@
       "platform": "instagram",
       "write_scope_verified": true,
       "identity_verified": true,
-      "last_checked_run_id": "53053707688",
-      "current_readiness": "PREVIEW_READY; exactJan1 ID/handle readonlymatch; unchangedDec12 credentialmetadata and actualDec31 same-ID technical public writeproof retained; no Jan1 publicyet",
-      "last_verified_public_id": "17881327419587565",
-      "last_verified_public_url": "https://www.instagram.com/p/Dhm4CfODRoq/",
+      "last_checked_run_id": "53083943229",
+      "current_readiness": "PUBLICATION_VERIFIED; actualJan1 exactsame-ID birthday19 publicpost verified by MetaAPI readback",
+      "last_verified_public_id": "17896557744685982",
+      "last_verified_public_url": "https://www.instagram.com/p/Dho3gDDDU3L/",
       "last_verified_account_id": "17841441355349874",
       "expected_handle": "english_express3",
-      "write_scope_evidence": "Actual2026-12-31 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/Dhm4CfODRoq/"
+      "write_scope_evidence": "Actual2027-01-01 MetaAPIpublication/permalinkreadback on same numericID/canonicalhandle: https://www.instagram.com/p/Dho3gDDDU3L/"
     },
     {
       "test_public_url": "https://www.instagram.com/p/DgFUQEhFRxK/",
