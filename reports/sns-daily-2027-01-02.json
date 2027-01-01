@@ -163,7 +163,7 @@
     "demo_assets/meta_12/2027-01-02-korean_sos1-review.png"
   ],
   "visually_checked_cards": true,
-  "preview_run": null,
+  "preview_run": 53214143575,
   "tts_attempted": false,
   "free_physical_memory_kib": 1931452,
   "tts_status": "HELD_SAME_CPU_LOWER_MEMORY_THAN_RUNTIME_OVERRUN; offline caches accessible, no meaningfulperformanceimprovement/heavyimport/load/download",
@@ -197,5 +197,70 @@
     "chinese_sos1": "20:숫자와 시간 복습"
   },
   "validation": "All4 actualcards visually checked: original/Latin/pinyin tones/Hangul pronunciation+meaning/English/visiblelesson/currenthandle readable withoutboxes/overlap. Canonical20 numbers/time review individually matched; JA8 repetitiontopic retainedunposted. Strictformat/render/glyph/width/sharedcache/duplicate/style passed. Times/counts are teachingexamples, not actualclock/booking claims. Originalshopping2 exactslots reviewed; Journalqueueempty.",
-  "next_action": "Visualcheck/once-dailyexact12readonlypreview/save-fetch. Future readyIG EN21:56/KO22:15/CN22:50; honor cutoff/no earlypublication. CN22:50 boundary is not permission for late publication; receipt/concurrency/time guards remain."
+  "next_action": "Keep reviewed20numbers/time cache/cards/IDs. Main due only at actual EN21:56/KO22:15/CN22:50 after receipts/concurrency checks. Bounded22:20/22:50checks; if final arrives early wait in under60second segments untilactual22:50, never earlydispatch. Do not extend cutoff or retry late/uncertain; honestly record absentpublic if deadline/runner delay prevents publication. Nineknownholds and sameCPU-TTS/native mappingholds unchanged. Today0/12public.",
+  "preview_ref": "codex/sns-daily-20270102",
+  "preview_reverify_identity": true,
+  "preview_prepared_destinations": 3,
+  "preview_total_destinations": 12,
+  "prepared_destinations": [
+    "instagram:english_sos1",
+    "instagram:korean_sos1",
+    "instagram:chinese_sos1"
+  ],
+  "other_status": {
+    "instagram:japanese_sos1": "identity mismatch",
+    "instagram:seoul_jisoo1": "identity mismatch",
+    "instagram:seoul_journal1": "identity mismatch",
+    "threads:chinese_sos1": "Meta API HTTP 401",
+    "threads:english_sos1": "Meta API HTTP 401",
+    "threads:japanese_sos1": "Meta API HTTP 401",
+    "threads:korean_sos1": "Meta API HTTP 401",
+    "threads:seoul_jisoo1": "Meta API HTTP 401",
+    "threads:seoul_journal1": "missing_token"
+  },
+  "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineknownholds. No publication/reservation/retry; HTTP401causeunproven.",
+  "scope_evidence": "Fresh exact3ID/handle readonlymatch; systemusercredentialmetadata unchangedDec12 before acceptedJan1same-IDwrites; technicalwriteproof retained. No tokenrenewal/newwritescope/currentdaypublic claim.",
+  "bounded_followup": {
+    "status": "ACTIVE",
+    "automation_id": "492d28d9-2120-4c3d-ba10-79b236df8c9b",
+    "remaining_targets": [
+      "2027-01-02:instagram:english_sos1:1",
+      "2027-01-02:instagram:korean_sos1:1",
+      "2027-01-02:instagram:chinese_sos1:1"
+    ],
+    "checks_kst": [
+      "2027-01-02T22:20:00+09:00",
+      "2027-01-02T22:50:00+09:00"
+    ],
+    "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleJan2temporary verified; daily sns-12 ACTIVE. LastCNslot is22:50cutoffboundary: no earlypublish/extension/late retry. Delete allterminal/final22:50/cutoff/datechange."
+  },
+  "remaining_future_ready_slots": [
+    {
+      "slot_id": "2027-01-02:instagram:english_sos1:1",
+      "date_kst": "2027-01-02",
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "expected_handle": "english_express3",
+      "slot": 1,
+      "time_kst": "21:56"
+    },
+    {
+      "slot_id": "2027-01-02:instagram:korean_sos1:1",
+      "date_kst": "2027-01-02",
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "expected_handle": "seoultopik1",
+      "slot": 1,
+      "time_kst": "22:15"
+    },
+    {
+      "slot_id": "2027-01-02:instagram:chinese_sos1:1",
+      "date_kst": "2027-01-02",
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "expected_handle": "chinese_express1",
+      "slot": 1,
+      "time_kst": "22:50"
+    }
+  ]
 }
