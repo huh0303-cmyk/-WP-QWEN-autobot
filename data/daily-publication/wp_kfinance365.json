@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_kfinance365-892d2313", "claimed_at": "2027-01-02T07:42:34.178109+09:00", "run_id": 53211086574, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://kfinance365.com/hana-bank-fast-fit-remittance-review-for-foreign-residents-sending-money-abroad/", "published_at": "2027-01-01T22:45:05Z"}
