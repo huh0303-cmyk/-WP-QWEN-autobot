@@ -1968,7 +1968,7 @@
     "published_at_kst": "2026-12-31T20:09:57.565321+09:00"
   },
   "2027-01-01:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -1992,6 +1992,9 @@
     },
     "lesson_number": 19,
     "caption": "📚 오늘의 영어 초급 · 19강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① When is your birthday? · wen iz yor burth-day\n웬 이즈 유어 버스데이 | 생일이 언제예요?\nWhen is your birthday?\n\n② My birthday is in May. · mai burth-day iz in may\n마이 버스데이 이즈 인 메이 | 제 생일은 오월이에요\nMy birthday is in May.\n\n③ Can you come to my birthday party? · kan yoo kum tuh mai burth-day par-tee\n캔 유 컴 투 마이 버스데이 파티 | 제 생일 파티에 올 수 있어요?\nCan you come to my birthday party?"
+    "card_text": "① When is your birthday? · wen iz yor burth-day\n웬 이즈 유어 버스데이 | 생일이 언제예요?\nWhen is your birthday?\n\n② My birthday is in May. · mai burth-day iz in may\n마이 버스데이 이즈 인 메이 | 제 생일은 오월이에요\nMy birthday is in May.\n\n③ Can you come to my birthday party? · kan yoo kum tuh mai burth-day par-tee\n캔 유 컴 투 마이 버스데이 파티 | 제 생일 파티에 올 수 있어요?\nCan you come to my birthday party?",
+    "id": "17896557744685982",
+    "public_url": "https://www.instagram.com/p/Dho3gDDDU3L/",
+    "published_at_kst": "2027-01-01T12:45:29.745003+09:00"
   }
 }
