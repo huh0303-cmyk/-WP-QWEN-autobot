@@ -1,0 +1,17 @@
+{
+  "observed_at_kst": "2027-01-02T08:08:18.477899+09:00",
+  "brand_id": 7080348,
+  "connection_status": "READ_ACCESS_VERIFIED",
+  "current_handles": {
+    "instagram": "seoultopik",
+    "tiktok": "seoultopik",
+    "facebook": null
+  },
+  "range_kst": [
+    "2027-01-01T00:00:00+09:00",
+    "2027-01-02T23:59:59+09:00"
+  ],
+  "scheduled_posts": [],
+  "publication_attempted": false,
+  "note": "Current supported reads succeeded; IG mismatch and Facebook absent. No inferred tokenrenewal/nativewritescope; historical accountlimit/reauth not currenterror."
+}

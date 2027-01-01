@@ -1,0 +1,37 @@
+{
+  "date_kst": "2027-01-02",
+  "posts": {
+    "2027-01-02:instagram:seoul_jisoo1:1": {
+      "caption": "명함 케이스는 넣을 카드 크기부터 봐.\n겉 치수와 안쪽 치수를 나눠서 확인해 둬.\n명함만 넣을 거야, 다른 카드도 넣을 거야?",
+      "card_text": "1. 넣을 카드 치수 재기\n사용할 카드의 가로와 세로를 확인해.\n\n2. 안쪽 크기 읽어 보기\n외부 치수와 내부 치수를 구분해 봐.\n\n3. 여닫는 방식 확인\n제품의 여닫는 방법과 보관 안내를 읽어 봐.",
+      "image_title": "명함 케이스 안쪽 크기",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2027-01-02:threads:seoul_jisoo1:1": {
+      "caption": "명함 케이스는 넣을 카드 크기부터 봐.\n겉 치수와 안쪽 치수를 나눠서 확인해 둬.\n명함만 넣을 거야, 다른 카드도 넣을 거야?",
+      "card_text": "1. 넣을 카드 치수 재기\n사용할 카드의 가로와 세로를 확인해.\n\n2. 안쪽 크기 읽어 보기\n외부 치수와 내부 치수를 구분해 봐.\n\n3. 여닫는 방식 확인\n제품의 여닫는 방법과 보관 안내를 읽어 봐.",
+      "image_title": "명함 케이스 안쪽 크기",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2027-01-02:instagram:seoul_jisoo1:2": {
+      "caption": "도시락 가방은 담을 용기와 같이 비교해 봐.\n용기 높이와 가방 입구 크기를 함께 확인해 둬.\n평소 어떤 용기를 들고 다녀?",
+      "card_text": "1. 용기 전체 치수 재기\n뚜껑을 닫은 상태의 높이도 확인해.\n\n2. 가방 내부 공간 확인\n안쪽 치수와 입구 크기를 비교해.\n\n3. 관리 표시 살피기\n제품의 세척 방법과 사용 안내를 읽어 봐.",
+      "image_title": "도시락 가방 안쪽 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    },
+    "2027-01-02:threads:seoul_jisoo1:2": {
+      "caption": "도시락 가방은 담을 용기와 같이 비교해 봐.\n용기 높이와 가방 입구 크기를 함께 확인해 둬.\n평소 어떤 용기를 들고 다녀?",
+      "card_text": "1. 용기 전체 치수 재기\n뚜껑을 닫은 상태의 높이도 확인해.\n\n2. 가방 내부 공간 확인\n안쪽 치수와 입구 크기를 비교해.\n\n3. 관리 표시 살피기\n제품의 세척 방법과 사용 안내를 읽어 봐.",
+      "image_title": "도시락 가방 안쪽 확인",
+      "image_subtitle": "",
+      "expected_handle": "seoul_jisoo1",
+      "editorially_checked": true
+    }
+  }
+}

@@ -693,5 +693,28 @@
     "image_subtitle": "",
     "model": "reviewed-lesson-008-2026-12-08",
     "lesson_number": 8
+  },
+  "2027-01-02:english_sos1": {
+    "card_text": "① It is seven thirty. · it iz sev-uhn thur-tee\n잇 이즈 세븐 써티 | 일곱 시 삼십 분이에요\nIt is seven thirty.\n\n② Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nTwo tickets, please.\n\n③ Let's meet at eight fifteen. · lets meet at ayt fif-teen\n렛츠 미트 앳 에이트 피프틴 | 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+    "model": "reviewed-lesson-020-2027-01-02",
+    "lesson_number": 20
+  },
+  "2027-01-02:korean_sos1": {
+    "card_text": "① 지금 일곱 시 반이에요. · jigeum ilgop ssi banieyo\n지금 일곱 씨 바니에요 | 지금 일곱 시 삼십 분이라는 말\nIt is seven thirty now.\n\n② 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 두 장을 요청하는 말\nTwo tickets, please.\n\n③ 여덟 시 십오 분에 만나요. · yeodeol ssi sibo bune mannayo\n여덜 씨 시보 부네 만나요 | 여덟 시 십오 분 약속을 정하는 말\nLet's meet at eight fifteen.",
+    "model": "reviewed-lesson-020-2027-01-02",
+    "lesson_number": 20
+  },
+  "2027-01-02:chinese_sos1": {
+    "card_text": "① 现在七点半。 · xiànzài qī diǎn bàn\n시엔짜이 치 뎬 빤 | 지금 일곱 시 반이에요\nIt is seven thirty now.\n\n② 我要两张票。 · wǒ yào liǎng zhāng piào\n워 야오 량 장 퍄오 | 표 두 장 주세요\nI'd like two tickets.\n\n③ 我们八点十五分见。 · wǒmen bā diǎn shíwǔ fēn jiàn\n워먼 빠 뎬 스우 펀 젠 | 우리 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+    "model": "reviewed-lesson-020-2027-01-02",
+    "lesson_number": 20
+  },
+  "2027-01-02:japanese_sos1": {
+    "card_text": "① もう一度お願いします。 · mou ichido onegaishimasu\n모 이치도 오네가이시마스 | 한 번 더 부탁합니다\nOnce more, please.\n\n② ゆっくりお願いします。 · yukkuri onegaishimasu\n윳쿠리 오네가이시마스 | 천천히 부탁합니다\nSlowly, please.\n\n③ もう一度言ってください。 · mou ichido itte kudasai\n모 이치도 잇테 쿠다사이 | 한 번 더 말해 주세요\nPlease say it again.",
+    "caption": "오늘의 초급 표현",
+    "image_title": "오늘의 초급 표현",
+    "image_subtitle": "",
+    "model": "reviewed-lesson-008-2026-12-08",
+    "lesson_number": 8
   }
 }
