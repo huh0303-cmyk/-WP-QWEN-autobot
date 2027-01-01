@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-wp_ktech365-1a358dde", "claimed_at": "2027-01-01T22:07:34.122621+09:00", "run_id": 53142797243, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://ktech365.com/analyzing-north-korean-leadership-signals-and-advanced-semiconductor-security-protocols/", "published_at": "2027-01-01T13:09:49Z"}
