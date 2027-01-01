@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-01-blogger_kinvest365-90d2b1f6", "claimed_at": "2027-01-01T20:44:32.379773+09:00", "run_id": 53133770841, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://koreainvest365.blogspot.com/2027/01/kospi-200-options-understanding-implied.html", "published_at": "2027-01-01T03:45:31.601-08:00"}
