@@ -1,1 +1,170 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "korea_life_support365",
+      "post_id": "2328513244813604265",
+      "replace": [
+        [
+          "정부 지원금 신청 후 탈락 통보를 받았을 때는 선정 기준에서 제외된 구체적인 사유를 먼저 확인한 뒤 누락된 증빙 서류를 보완해 이의신청이나 재신청을 진행해야 합니다.",
+          "정부 지원금 탈락 통보를 받으면 결정 사유와 불복 기한을 먼저 확인하세요. 기존 결정이 잘못됐다고 다투는 이의신청과 새로 변경된 사정으로 신청하는 재신청은 다릅니다. 재신청만 하면 기존 처분의 불복 기한이 보존되는 것은 아닙니다."
+        ],
+        [
+          "보완 가능한 서류가 있다면 기간 내에 이의신청이나 재신청을 접수합니다.",
+          "이의신청 기한과 접수처를 별도로 확인하고, 필요하다면 신청서와 자료를 기한 내 제출합니다. 재신청 가능 여부는 별도 확인합니다."
+        ],
+        [
+          "또한 가구원 범위 산정 과정에서 주민등록상 함께 거주하지만 실제 생계를 달리하는 가구원이 포함되었는지 여부도 중요한 확인 대상입니다.",
+          "가구원 범위는 지원 사업별 법정 기준이 다릅니다. 주민등록이나 실제 생계가 같거나 다르다는 사실만으로 일률적으로 포함·제외되는 것은 아니므로 적용 근거와 증빙을 확인하세요."
+        ],
+        [
+          "이 과정에서 행정청의 단순 전산 입력 실수나 반영 시점의 차이로 인해 탈락 처리된 사실이 발견되는 경우, 별도의 복잡한 이의신청 절차 없이 담당자의 직권 정정을 통해 곧바로 대상자로 선정되는 사례도 존재합니다.",
+          "전산 오류가 확인되면 관할 기관에 정정과 재검토를 요청할 수 있지만, 직권 정정이나 선정은 자동으로 보장되지 않습니다. 정정 요청 중에도 불복 기한을 별도로 확인하고 필요한 절차를 밟으세요."
+        ],
+        [
+          "특히 복지 전산망에 반영되는 공적 자료는 매달 주기적으로 갱신되므로, 조회 시점에 따라 실제 상황과 미세한 오차가 발생할 수 있습니다.",
+          "공적 자료별 갱신 주기와 기준 시점은 서로 다를 수 있습니다. 자료의 실제 기준일, 해당 사업의 소득·재산 산정기간 및 정정 가능한 근거를 확인하세요."
+        ],
+        [
+          "반려 사유 통지서를 수령한 날로부터 규정된 기한 내에 이의신청서 양식을 확보합니다.",
+          "통지일을 기록하고 해당 법령과 통지서가 정한 접수 기한을 확인합니다. 서류를 확보하는 것만으로 기한 준수가 되지는 않습니다."
+        ],
+        [
+          "실제 소득 감소나 재산 변동을 증명할 수 있는 객관적인 증빙 서류를 수집합니다.",
+          "기존 결정 기준일의 오류를 보여주는 자료와 결정 이후 변경된 사정을 보여주는 자료를 구분하여 수집합니다."
+        ],
+        [
+          "관할 행정 기관 민원실 또는 온라인 접수 창구를 통해 이의신청서를 제출합니다.",
+          "결정 통지서에 명시된 법정 접수기관에 서면·구두 또는 허용된 온라인 방식으로 제출하고 접수증을 보관합니다. 모든 사업이 온라인 이의신청을 허용하지는 않습니다."
+        ],
+        [
+          "임의의 형식으로 작성된 문서는 반려될 수 있으므로 담당 부서에서 제공하는 표준 양식을 사용하는 것이 안전합니다.",
+          "표준 서식을 우선 활용하되 해당 법령의 허용 방식도 확인하세요. 국민기초생활 보장법 제38조는 서면뿐 아니라 구두 이의신청도 인정합니다."
+        ],
+        [
+          "소득이나 재산 기준 초과로 탈락했을 때 가장 흔하게 발생하는 문제는 시점의 차이와 자산 가치 평가의 기준입니다. 자동차의 경우 차량 가액이 연식에 따라 감가상각되어야 함에도 구형 전산 데이터가 적용되었거나, 전월세 보증금 변화가 반영되지 않은 경우가 있습니다.",
+          "소득·재산 기준 초과라면 평가 기준일, 재산 종류별 산정 방법과 공제 조건을 확인하세요. 자동차 가액이나 보증금은 사업별 평가 기준에 따라 달라지므로 현재 거래가나 개인 계산이 곧바로 인정되는 것은 아닙니다."
+        ],
+        [
+          "특히 최근의 경제적 변동 사항이 전산에 반영되는 데 통상 수개월의 시차가 존재하므로 이를 증명할 서류를 별도로 첨부하는 것이 필수적입니다.",
+          "자료의 갱신 시점과 필요한 증빙은 사업마다 다릅니다. 담당 기관이 지정한 서류를 제출하고 기준일 이후 변동은 재신청이나 변경신고 대상인지 확인하세요."
+        ],
+        [
+          "대개의 정부 지원 사업은 탈락 통보를 받은 날부터 정해진 기한 내에만 이의신청이 가능합니다. 보통 30일 이내인 경우가 많으므로 통보를 받은 즉시 기한을 확인해야 합니다.",
+          "기한은 법률과 사업마다 다릅니다. 행정기본법 제36조의 일반 이의신청은 해당 법이 적용되는 처분에 대해 받은 날부터 30일입니다. 사회보장급여법 제17조는 처분을 받은 날부터 90일로 보장기관장에게, 국민기초생활 보장법 제38조는 결정 통지일부터 90일로 해당 보장기관을 거쳐 시·도지사 등에게 신청하도록 정합니다. 행정심판은 원칙적으로 처분을 안 날부터 90일 및 처분일부터 180일 이내이며 예외가 있습니다. 통지서와 개별 법령을 확인하고 필요하면 129 또는 관할 기관에 문의하세요."
+        ],
+        [
+          "단순 유선 통화로 해결되지 않을 때는 정보공개포털 등을 통해 본인에 대한 소득·재산 조사 결과에 대한 정보공개청구를 진행하여 공식적인 산식과 데이터를 받아볼 수 있습니다.",
+          "필요하면 자료 열람이나 정보공개청구를 할 수 있지만 공개 범위와 제한은 법령에 따릅니다. 정보공개 결과를 기다린다고 이의신청 기한이 자동 연장되는 것은 아닙니다."
+        ],
+        [
+          "기관의 명백한 행정 오류인 경우에는 소급 지급되는 경우가 많습니다.",
+          "행정 오류가 인정되더라도 지급 시작일과 소급 범위는 해당 급여의 법령, 신청일 및 결정 내용에 따라 달라지므로 자동 지급으로 단정할 수 없습니다."
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> 정부 지원 서비스 통합 신청 및 행정 처분 관련 민원 정보 확인</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1024684271\" rel=\"noopener\" target=\"_blank\">행정기본법 제36조</a>, <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1024099339\" rel=\"noopener\" target=\"_blank\">사회보장급여법 제17조</a>, <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031365131\" rel=\"noopener\" target=\"_blank\">기초생활보장법 제38~40조</a>.</li>\n<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1007710795\" rel=\"noopener\" target=\"_blank\">행정심판법 제27조</a> 및 <a href=\"https://www.129.go.kr/\" rel=\"noopener\" target=\"_blank\">보건복지상담센터 129</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "정부 지원금 신청 후 탈락 통보를 받았을 때는 선정 기준에서 제외된 구체적인 사유를 먼저 확인한 뒤 누락된 증빙 서류를 보완해 이의신청이나 재신청을 진행해야 합니다.",
+        "보완 가능한 서류가 있다면 기간 내에 이의신청이나 재신청을 접수합니다.",
+        "또한 가구원 범위 산정 과정에서 주민등록상 함께 거주하지만 실제 생계를 달리하는 가구원이 포함되었는지 여부도 중요한 확인 대상입니다.",
+        "이 과정에서 행정청의 단순 전산 입력 실수나 반영 시점의 차이로 인해 탈락 처리된 사실이 발견되는 경우, 별도의 복잡한 이의신청 절차 없이 담당자의 직권 정정을 통해 곧바로 대상자로 선정되는 사례도 존재합니다.",
+        "특히 복지 전산망에 반영되는 공적 자료는 매달 주기적으로 갱신되므로, 조회 시점에 따라 실제 상황과 미세한 오차가 발생할 수 있습니다.",
+        "반려 사유 통지서를 수령한 날로부터 규정된 기한 내에 이의신청서 양식을 확보합니다.",
+        "실제 소득 감소나 재산 변동을 증명할 수 있는 객관적인 증빙 서류를 수집합니다.",
+        "관할 행정 기관 민원실 또는 온라인 접수 창구를 통해 이의신청서를 제출합니다.",
+        "임의의 형식으로 작성된 문서는 반려될 수 있으므로 담당 부서에서 제공하는 표준 양식을 사용하는 것이 안전합니다.",
+        "소득이나 재산 기준 초과로 탈락했을 때 가장 흔하게 발생하는 문제는 시점의 차이와 자산 가치 평가의 기준입니다. 자동차의 경우 차량 가액이 연식에 따라 감가상각되어야 함에도 구형 전산 데이터가 적용되었거나, 전월세 보증금 변화가 반영되지 않은 경우가 있습니다.",
+        "특히 최근의 경제적 변동 사항이 전산에 반영되는 데 통상 수개월의 시차가 존재하므로 이를 증명할 서류를 별도로 첨부하는 것이 필수적입니다.",
+        "대개의 정부 지원 사업은 탈락 통보를 받은 날부터 정해진 기한 내에만 이의신청이 가능합니다. 보통 30일 이내인 경우가 많으므로 통보를 받은 즉시 기한을 확인해야 합니다.",
+        "단순 유선 통화로 해결되지 않을 때는 정보공개포털 등을 통해 본인에 대한 소득·재산 조사 결과에 대한 정보공개청구를 진행하여 공식적인 산식과 데이터를 받아볼 수 있습니다.",
+        "기관의 명백한 행정 오류인 경우에는 소급 지급되는 경우가 많습니다.",
+        "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> 정부 지원 서비스 통합 신청 및 행정 처분 관련 민원 정보 확인</li>"
+      ]
+    },
+    {
+      "site_key": "kstudy365",
+      "post_id": "4040358597759460994",
+      "replace": [
+        [
+          "The key to a successful application lies in meeting academic benchmarks and providing comprehensive proof of your qualifications and financial need.",
+          "Scholarships differ in academic, nationality, language and financial criteria. Evidence of financial need is required only when the award's rules say so; satisfying minimum eligibility does not guarantee funding."
+        ],
+        [
+          "Strong letters of recommendation from academic or professional mentors.",
+          "A recommendation from an appropriate referee if the scheme requires it."
+        ],
+        [
+          "For instance, government-sponsored scholarships like the Global Korea Scholarship (GKS) typically require applicants to be citizens of specific countries and to have achieved a high GPA.",
+          "For example, the 2027 Global Korea Scholarship for undergraduates (GKS-U) has its own citizenship, age, previous education and academic criteria. Ordinary applicants and their parents generally must not hold Korean citizenship; participating nationalities and exceptions depend on the track. The 2027 undergraduate age limit is under 25, and separate graduate calls have different conditions."
+        ],
+        [
+          "A minimum GPA is usually required, often above 3.0 or 3.5 on a 4.0 scale.",
+          "The 2027 GKS-U guideline accepts a previous-program score of at least 80/100, the top 20% of the class, or CGPA of at least 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0. University scholarships may set different thresholds, and official grading-system evidence may be needed."
+        ],
+        [
+          "While not always a direct eligibility requirement, strong Korean or English language skills can enhance your application.",
+          "TOPIK and TOEFL/IELTS certificates are optional in the 2027 GKS-U general rules, but individual universities or departments may impose specific language requirements."
+        ],
+        [
+          "Academic transcripts and degree certificates (often requiring legalization).",
+          "Academic transcripts and graduation or expected-graduation certificates, with authentication if required. GKS-U also calls for citizenship and family-relationship evidence, subject to its official checklist."
+        ],
+        [
+          "Personal statement or study plan, tailored to the scholarship.",
+          "Personal statement and study plan as required; GKS-U requires both, plus applicant agreement, self medical assessment and data consent forms."
+        ],
+        [
+          "Letters of recommendation (usually 2-3).",
+          "Recommendation letter: GKS-U requires one, accepts up to two, and requires a date within one year of the deadline. Other schemes vary."
+        ],
+        [
+          "Proof of language proficiency (TOPIK or IELTS/TOEFL scores).",
+          "Language results where required or as optional supporting evidence, according to the program."
+        ],
+        [
+          "Copy of passport.",
+          "Identity and citizenship proof in the format stated by the award (for GKS-U, evidence concerning applicant and parents may be required)."
+        ],
+        [
+          "Some universities have a unified application portal, while others require separate submissions for admissions and scholarships.",
+          "Some university awards are considered with admission, while others require a separate form. For the 2027 GKS-U, the embassy-track application window was 15–30 September 2026, closing at 18:00 KST via Study in Korea; university-track applications ran according to each university's September–November 2026 timetable. The published selection schedule expected final results by 7 January 2027, subject to updates. These application periods have passed; check official notices for the next call. NIIED does not accept direct individual applications."
+        ],
+        [
+          "A: Yes, you can typically apply for multiple scholarships at the same university, provided you meet the eligibility criteria for each. Ensure you are aware of any restrictions on combining scholarships.",
+          "A: Only if the applicable rules allow it. Separate applications and receiving multiple awards are different. GKS-U restricts overlapping tracks and university applications; check the current official rules before submitting."
+        ],
+        [
+          "A: You will need to obtain official translations of your academic documents from a certified translation service. These translations will then need to be legalized along with the original documents.",
+          "A: Follow the precise call. For GKS-U required certificates not in Korean or English, submit the original-language certificate with a certified Korean or English translation and follow apostille or consular-confirmation rules. The first-round scanned copies and later authenticated documents have distinct deadlines and formats."
+        ],
+        [
+          "<li><a href=\"https://studyinkorea.go.kr/\" rel=\"noopener\" target=\"_blank\">Study in Korea</a>: Find information on various scholarships available for international students in Korea.</li>",
+          "<li><a href=\"https://www.studyinkorea.go.kr/ko/plan/scholarship.do\" rel=\"noopener\" target=\"_blank\">Study in Korea scholarship notices</a>: official current calls and application instructions.</li>\n<li><a href=\"https://oia.ewha.ac.kr/sites/oisa/contents/images/2026/09/20260910_114730397_72854.pdf\" rel=\"noopener\" target=\"_blank\">NIIED 2027 GKS-U guidelines hosted by Ewha Womans University</a>, with eligibility, documents, authentication and dates.</li>"
+        ],
+        [
+          "National Institute for International Education Development (NIED)",
+          "National Institute for International Education (NIIED)"
+        ]
+      ],
+      "must_absent": [
+        "The key to a successful application lies in meeting academic benchmarks and providing comprehensive proof of your qualifications and financial need.",
+        "Strong letters of recommendation from academic or professional mentors.",
+        "For instance, government-sponsored scholarships like the Global Korea Scholarship (GKS) typically require applicants to be citizens of specific countries and to have achieved a high GPA.",
+        "A minimum GPA is usually required, often above 3.0 or 3.5 on a 4.0 scale.",
+        "While not always a direct eligibility requirement, strong Korean or English language skills can enhance your application.",
+        "Academic transcripts and degree certificates (often requiring legalization).",
+        "Personal statement or study plan, tailored to the scholarship.",
+        "Letters of recommendation (usually 2-3).",
+        "Proof of language proficiency (TOPIK or IELTS/TOEFL scores).",
+        "Copy of passport.",
+        "Some universities have a unified application portal, while others require separate submissions for admissions and scholarships.",
+        "A: Yes, you can typically apply for multiple scholarships at the same university, provided you meet the eligibility criteria for each. Ensure you are aware of any restrictions on combining scholarships.",
+        "A: You will need to obtain official translations of your academic documents from a certified translation service. These translations will then need to be legalized along with the original documents.",
+        "<li><a href=\"https://studyinkorea.go.kr/\" rel=\"noopener\" target=\"_blank\">Study in Korea</a>: Find information on various scholarships available for international students in Korea.</li>",
+        "National Institute for International Education Development (NIED)"
+      ]
+    }
+  ]
+}
