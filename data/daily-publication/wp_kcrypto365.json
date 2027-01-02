@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_kcrypto365-88ffbd2f", "claimed_at": "2027-01-02T10:22:28.266868+09:00", "run_id": 53228948166, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://koreacrypto365.com/police-probe-bithumb-triggers-compliance-checks/", "published_at": "2027-01-02T01:25:16Z"}
