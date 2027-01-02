@@ -1,1 +1,97 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kvisa365",
+      "post_id": "1420916495196799370",
+      "replace": [
+        [
+          "Foreign nationals working in manufacturing, agriculture, or fisheries on specific temporary permits can transition to the E-7-4 skilled worker visa by meeting cumulative scoring thresholds set by immigration authorities.",
+          "E-7-4 is a change-of-status pathway for qualifying foreign workers already in Korea, generally holding E-9, E-10 or H-2 status. It is not a general overseas recruitment visa. Approval depends on the current immigration rules, employment, points and other conditions, not points alone."
+        ],
+        [
+          "Applicants must satisfy basic prerequisites regarding continuous employment duration and annual income before immigration officers evaluate their accumulated points across education, Korean language proficiency, and skilled experience metrics.",
+          "The Ministry of Justice's November 2026 guidance describes the general route as at least four years of qualifying residence during the preceding ten years. Regional and industry-specific pathways may differ. The 2027 intake and wage requirements should be checked against the current official notice before applying."
+        ],
+        [
+          "Requires a minimum period of prior legal employment in eligible blue-collar industries.",
+          "Generally requires four years of eligible E-9, E-10 or H-2 residence within ten years, and qualifying current employment; check any regional exceptions."
+        ],
+        [
+          "Points are calculated based on income level, Korean language ability, and technical qualifications.",
+          "The published 2026 point table used income, Korean language, age, bonus and deduction items; qualifications may count as bonuses rather than substitute for income or language requirements."
+        ],
+        [
+          "Approved candidates receive multi-year residency privileges with family accompaniment options.",
+          "E-7-4 remains a time-limited employment status; family accompaniment requires a separate eligibility assessment and permission."
+        ],
+        [
+          "Foreign nationals currently holding E-9, E-10, or H-2 statuses who have maintained valid employment for designated durations qualify to apply. For workers navigating immigration pathways, verifying current industry codes and employer tax compliance before submission prevents administrative delays.",
+          "The November 2026 official guide lists E-9, E-10 and H-2 workers with four years of qualifying residence. Under the 2026 published criteria applicants also needed current lawful employment, generally employer recommendation after at least one year with the employer, and a contract of at least two years. Certain criminal records, unpaid taxes, serious or repeated immigration violations, or unlawful stay can make an applicant ineligible. Verify the applicable 2027 criteria and any exceptions with immigration."
+        ],
+        [
+          "Immigration officials assess candidates using a standardized scoring matrix that awards points across several distinct categories:",
+          "For reference only, the Ministry's 2026 K-point E74 matrix required 200 of 300 points, including at least 50 each for income and language. Korean proficiency included TOPIK level 2 or equivalent KIIP pathways; the official 2026 conditional language deferral was time-limited and must not be assumed to continue in 2027. Check the current official calculator and notice before relying on these thresholds:"
+        ],
+        [
+          "Duration of technical experience accumulated within domestic enterprises.",
+          "Age, employer and eligible regional recommendations, and specified long-service bonus criteria."
+        ],
+        [
+          "Holder status of recognized technical certificates or domestic academic degrees.",
+          "Recognized qualifications and other eligible bonus items, with points deductions where applicable."
+        ],
+        [
+          "Preparing accurate records ensures the review process proceeds without requests for supplemental evidence.",
+          "Preparing documents reduces avoidable delays, but immigration may request supplementary evidence. Check the official current checklist."
+        ],
+        [
+          "Tax payment certificates verifying annual earnings.",
+          "Income certificate (소득금액증명) and separate proof of tax payment where required; a tax payment certificate alone does not establish annual earnings."
+        ],
+        [
+          "Employers are also required to demonstrate that the employment of foreign skilled workers does not displace local labor forces, complying with sector-specific quotas established by labor regulators.",
+          "The employer must meet immigration criteria for eligible activity, recommendation, staffing and foreign-worker ratios. A dated 2026 wage notice specified KRW 26 million for E-7-4, with separately designated exceptions, and applied only through 31 December 2026. Do not use that expired figure as the 2027 requirement. The Ministry discussed 2027 wage and intake reforms in December 2026; verify the operative notice before signing. The separate 2027 statutory minimum wage is KRW 10,700 per hour; a standard 209-paid-hour monthly calculation gives KRW 2,236,300 per month, subject to the legal wage calculation rules and actual employment arrangement."
+        ],
+        [
+          "Submissions must be filed through designated immigration offices having jurisdiction over the applicant's workplace. Applicants or their authorized legal representatives present the physical document bundle alongside applicable processing fees.",
+          "Use the official HiKorea electronic civil-service route if the current E-7-4 procedure permits it, or the designated immigration office using the required appointment. Confirm the jurisdiction, application form, employer recommendation, document submission and fee for your case before applying. Do not start work under the new status until authorized."
+        ],
+        [
+          "Yes, qualified workers meeting specific income and residency duration thresholds may invite dependent family members on derivative statuses.",
+          "Eligible holders can apply to bring qualifying spouses and unmarried minor children, subject to separate family status, financial capability, housing and other requirements. Conversion alone does not provide automatic family admission."
+        ],
+        [
+          "Job transfers are strictly regulated and require prior authorization from immigration authorities under defined circumstances.",
+          "The E-7-4 employment arrangement carries specific restrictions. Before changing jobs, check the workplace-change permission procedure and any exception with immigration; do not assume a general 15-day post-change report is sufficient for this subtype."
+        ],
+        [
+          "<li><a href=\"https://immigration.go.kr/\" rel=\"noopener\" target=\"_blank\">immigration.go.kr</a> Verify local office jurisdictions and policy announcements.</li>",
+          "<li><a href=\"https://www.immigration.go.kr/sites/immigration/file/e7guide.html\" rel=\"noopener\" target=\"_blank\">Ministry of Justice E-7/E-7-4 guide (November 2026)</a> and <a href=\"https://www.immigration.go.kr/bbs/immigration/214/495389/download.do\" rel=\"noopener\" target=\"_blank\">2026 point table</a>. Verify the applicable 2027 rules at 1345.</li>"
+        ],
+        [
+          "<li><a href=\"https://moj.go.kr/\" rel=\"noopener\" target=\"_blank\">moj.go.kr</a> Review statutory updates concerning residency rules.</li>",
+          "<li><a href=\"https://www.immigration.go.kr/bbs/moj/184/488811/download.do\" rel=\"noopener\" target=\"_blank\">2026 wage notice (expired 31 December 2026)</a>; <a href=\"https://www.moj.go.kr/bbs/moj/182/503630/download.do\" rel=\"noopener\" target=\"_blank\">Ministry's December discussion of 2027 visa policy</a>; <a href=\"https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774\" rel=\"noopener\" target=\"_blank\">2027 statutory minimum wage notice</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Foreign nationals working in manufacturing, agriculture, or fisheries on specific temporary permits can transition to the E-7-4 skilled worker visa by meeting cumulative scoring thresholds set by immigration authorities.",
+        "Applicants must satisfy basic prerequisites regarding continuous employment duration and annual income before immigration officers evaluate their accumulated points across education, Korean language proficiency, and skilled experience metrics.",
+        "Requires a minimum period of prior legal employment in eligible blue-collar industries.",
+        "Points are calculated based on income level, Korean language ability, and technical qualifications.",
+        "Approved candidates receive multi-year residency privileges with family accompaniment options.",
+        "Foreign nationals currently holding E-9, E-10, or H-2 statuses who have maintained valid employment for designated durations qualify to apply. For workers navigating immigration pathways, verifying current industry codes and employer tax compliance before submission prevents administrative delays.",
+        "Immigration officials assess candidates using a standardized scoring matrix that awards points across several distinct categories:",
+        "Duration of technical experience accumulated within domestic enterprises.",
+        "Holder status of recognized technical certificates or domestic academic degrees.",
+        "Preparing accurate records ensures the review process proceeds without requests for supplemental evidence.",
+        "Tax payment certificates verifying annual earnings.",
+        "Employers are also required to demonstrate that the employment of foreign skilled workers does not displace local labor forces, complying with sector-specific quotas established by labor regulators.",
+        "Submissions must be filed through designated immigration offices having jurisdiction over the applicant's workplace. Applicants or their authorized legal representatives present the physical document bundle alongside applicable processing fees.",
+        "Yes, qualified workers meeting specific income and residency duration thresholds may invite dependent family members on derivative statuses.",
+        "Job transfers are strictly regulated and require prior authorization from immigration authorities under defined circumstances.",
+        "<li><a href=\"https://immigration.go.kr/\" rel=\"noopener\" target=\"_blank\">immigration.go.kr</a> Verify local office jurisdictions and policy announcements.</li>",
+        "<li><a href=\"https://moj.go.kr/\" rel=\"noopener\" target=\"_blank\">moj.go.kr</a> Review statutory updates concerning residency rules.</li>"
+      ]
+    }
+  ]
+}
