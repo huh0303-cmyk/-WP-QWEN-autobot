@@ -1,0 +1,102 @@
+{
+  "site": "https://jobkorea365.com",
+  "secret": "JOBKOREA365COM",
+  "patches": [
+    {
+      "id": 2672,
+      "title": "Korean payroll deductions for foreign workers: tax, pension and insurance",
+      "excerpt": "Check current Korean payroll deduction rates, foreign-worker insurance exceptions, pension refunds, income tax and how to verify your itemized wage statement.",
+      "replace": [
+        [
+          "International personnel working in the country face standard statutory subtractions from their monthly gross earnings that mirror local employee obligations. Employers are legally mandated to calculate these withholdings directly from the monthly salary before disbursement.",
+          "Foreign employees in Korea may have income tax, local income tax and applicable social insurance withheld from wages. Eligibility depends on the individual’s employment, residence status, nationality and insurance rules. Under <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029729647\">Labor Standards Act Article 43</a>, wages are normally paid in full; deductions must have a legal or collective-agreement basis."
+        ],
+        [
+          "The National Health Insurance system requires mandatory enrollment for all expatriate workers residing in the country for more than six months. Monthly premiums are split evenly between the employer and the employee, providing comprehensive medical coverage.",
+          "Covered foreign employees generally enter workplace health insurance from the employment eligibility date; the six-month rule generally concerns foreign regional subscribers, not workplace enrollment. Exceptions can apply, including approved equivalent coverage. The official <a href=\"https://edi.nhis.or.kr/portal/images/popup/20261208_pop01longdesc.html\">2027 NHIS rates</a> give 7.19% on monthly remuneration, split 3.595% each; applicable long-term care premiums are additional (0.9994% total equivalent remuneration rate)."
+        ],
+        [
+          "The National Pension scheme operates as a compulsory long-term savings program designed to provide retirement, disability, or survivor benefits. Participation depends heavily on reciprocal social security agreements between the home country and the national government.",
+          "National Pension generally covers eligible foreign workers aged 18 to under 60 in covered workplaces, subject to nationality reciprocity, social security agreements and statutory exclusions. Check the <a href=\"https://www.nps.or.kr/eng/ntnlpnsplan/frgnrlpsmrfnd/getOHAI0015M0.do\">NPS foreigner coverage and refund rules</a>. The <a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108\">NPS contribution schedule</a> sets 2027 workplace contributions at 10% of standard monthly income, split 5% each, subject to applicable income bounds."
+        ],
+        [
+          "<th>Refund Eligibility for Departures</th>",
+          "<th>Departure and eligibility notes</th>"
+        ],
+        [
+          "<td>4.5 percent of standard remuneration</td>\n<td>4.5 percent of standard remuneration</td>",
+          "<td>5% of standard monthly income (2027)</td>\n<td>5% of standard monthly income (2027)</td>"
+        ],
+        [
+          "<td>Available for specific nationalities via totalization or lump-sum refund</td>",
+          "<td>Lump-sum refund only if treaty, reciprocity or E-8/E-9/H-2 visa rules qualify; totalization is not automatically a refund</td>"
+        ],
+        [
+          "<td>Approximately 3.545 percent of earnings</td>\n<td>Approximately 3.545 percent of earnings</td>",
+          "<td>3.595% of monthly remuneration in 2027, plus applicable long-term care premium</td>\n<td>3.595% of monthly remuneration in 2027, plus applicable long-term care premium</td>"
+        ],
+        [
+          "<td>Not refundable upon departure; covers active residency period</td>",
+          "<td>No general departure refund; final premium reconciliation may apply</td>"
+        ],
+        [
+          "<td>0.9 percent of total monthly wage</td>",
+          "<td>0.9% if covered by unemployment-benefit insurance; confirm eligibility</td>"
+        ],
+        [
+          "<td>0.9 to 1.5 percent based on company size</td>",
+          "<td>Employer pays applicable unemployment contribution and separate employment-stability/training contribution</td>"
+        ],
+        [
+          "<td>Subject to specific visa classifications and bilateral pacts</td>",
+          "<td>Not a departure savings refund; unemployment benefits require actual coverage and eligibility</td>"
+        ],
+        [
+          "Employment Insurance provides job-seeking allowances and vocational training support in the event of involuntary termination.",
+          "Employment Insurance has distinct unemployment-benefit and employment-stability/training components. E-9 and H-2 workers are generally subject to the latter, while unemployment-benefit coverage requires separate enrollment; other statuses have different rules. See <a href=\"https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110202&amp;flSeq=123107595&amp;gubun=\">official foreign-worker enrollment instructions</a>. Benefits are not automatic after termination."
+        ],
+        [
+          "This fund guarantees medical care and wage replacement for work-related injuries or occupational illnesses.",
+          "Qualifying work-related injuries and occupational illnesses can receive benefits after assessment; workers should not be charged an industrial accident insurance payroll premium."
+        ],
+        [
+          "Income tax withholdings depend on residential status, annual earnings brackets, and applicable tax treaties designed to prevent double taxation. Employers deduct simplified income tax monthly based on the tax office withholding schedule.",
+          "Income tax withholding depends on taxable wages, residence status and applicable treaty provisions. Local income tax is generally 10% of national income tax. Eligible foreign employees may choose the 19% national flat rate for up to 20 tax years from initial qualifying Korean employment (subject to statutory conditions); local tax generally makes the combined rate 20.9%. Choosing the flat rate removes ordinary tax exemptions, deductions and credits. Compare both methods using the <a href=\"https://i.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&amp;nttSn=1356941\">NTS 2026 year-end guidance</a>."
+        ],
+        [
+          "Annual tax settlement occurs early in the new year, requiring employees to submit documentation for medical expenses, education costs, and housing deductions.",
+          "The annual payroll reconciliation for 2026 income normally occurs in early 2027. Residents and non-residents have different deduction eligibility; gather evidence only for applicable deductions and check whether a tax treaty applies."
+        ],
+        [
+          "Discrepancies between contractual agreements and actual pay stub deductions require immediate internal review with the company human resources department. Clear documentation prevents long-term compliance issues regarding tax declarations and social security records.",
+          "Request an itemized wage statement under <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025590421\">Labor Standards Act Article 48</a>. Compare gross salary, overtime, income/local taxes, pension, health/long-term care, employment insurance and the net bank deposit. Ask payroll for the legal basis of unusual deductions and verify actual enrollment with NPS, NHIS and the relevant employment insurance authority. Contact MOEL 1350 for unresolved wage concerns or NTS 126 for tax questions."
+        ],
+        [
+          "Yes, unless their home country holds a reciprocal social security agreement that exempts them or allows temporary coverage continuation.",
+          "Generally yes for eligible foreign employees, unless nationality reciprocity, treaty coverage, age or statutory status exclusions apply. Verify individually with NPS."
+        ],
+        [
+          "Citizens of countries with a bilateral social security agreement or specific lump-sum refund provisions can claim their accumulated funds upon departure.",
+          "A refund is available only under a qualifying treaty, reciprocal national rule, or qualifying insured E-8, E-9 or H-2 period. Ask NPS whether the departure and application conditions are met before relying on a refund."
+        ],
+        [
+          "Mandatory health insurance enrollment typically applies to foreign residents who stay in the country for more than six consecutive months.",
+          "Visitors are not the same as covered employees. Workplace coverage generally begins on qualifying employment; six months is generally the regional-subscriber rule, with exceptions by status."
+        ],
+        [
+          "Employees should cross-reference their monthly pay stubs with the official withholding tables and consult the human resources department or official labor offices.",
+          "Compare each deduction against the applicable official rate, enrollment record and wage statement; consult payroll, the relevant insurer or NTS for taxes. A rate alone does not prove a deduction is owed."
+        ]
+      ],
+      "tags_remove": [
+        615,
+        1125
+      ],
+      "meta_set": {
+        "rank_math_description": "Check current Korean payroll deduction rates, foreign-worker insurance exceptions, pension refunds, income tax and how to verify your itemized wage statement.",
+        "rank_math_focus_keyword": "Korean payroll deductions foreign workers,national pension foreign staff,pay stub verification guide"
+      }
+    }
+  ],
+  "note": "Official 2027 NPS/NHIS rates and statutory eligibility. Existing post correction only."
+}
