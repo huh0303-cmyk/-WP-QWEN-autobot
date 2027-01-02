@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-02-blogger_seoul_intl_school_guide-5d570b98", "claimed_at": "2027-01-02T13:19:39.495373+09:00", "run_id": 53247348698, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://seoulintlschoolguide.blogspot.com/2027/01/dual-language-expatriate-households-in.html", "published_at": "2027-01-01T20:20:48.771-08:00"}
