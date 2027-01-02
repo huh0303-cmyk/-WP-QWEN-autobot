@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2027-01-01T11:59:04.090345+09:00",
+  "checked_at_kst": "2027-01-02T11:54:14.366103+09:00",
   "source": "YouTube Data API v3 public statistics",
   "confirmed_channels": 23,
   "connected_channels": 22,
@@ -24,7 +24,7 @@
       "name": "Cafe_Stabucksvibes",
       "handle": "Starbucksvibes",
       "subscribers": 4,
-      "views": 153,
+      "views": 154,
       "videos": 7,
       "connected": true
     },
@@ -64,7 +64,7 @@
       "name": "INVENTION_TV2",
       "handle": "INVENTION_STORY1",
       "subscribers": 2,
-      "views": 169,
+      "views": 171,
       "videos": 10,
       "connected": true
     },
@@ -88,24 +88,24 @@
       "name": "SEOUL-TOPIK",
       "handle": "seoul_topik1",
       "subscribers": 5830,
-      "views": 426187,
-      "videos": 1422,
+      "views": 426345,
+      "videos": 1424,
       "connected": true
     },
     "UCrjkKWMHzAAvpLIFgHnwcWg": {
       "name": "English-Express",
       "handle": "english_sos1",
       "subscribers": 106,
-      "views": 80896,
-      "videos": 147,
+      "views": 81821,
+      "videos": 149,
       "connected": true
     },
     "UCOWoNH_d6p45ywQ6W0Z1Jng": {
       "name": "Japanese_Express",
       "handle": "seoul_japanese1",
-      "subscribers": 91,
-      "views": 57806,
-      "videos": 188,
+      "subscribers": 97,
+      "views": 60312,
+      "videos": 190,
       "connected": true
     },
     "UCGTd7RhfaUaGGbVRsNPUN6Q": {
@@ -120,7 +120,7 @@
       "name": "Portuguese_Express",
       "handle": "Portuguese_survival",
       "subscribers": 6,
-      "views": 1425,
+      "views": 1427,
       "videos": 26,
       "connected": true
     },
@@ -184,7 +184,7 @@
       "name": "Italian_SOS",
       "handle": "SIS_ItalianSurvival",
       "subscribers": 3,
-      "views": 1234,
+      "views": 1235,
       "videos": 22,
       "connected": true
     }

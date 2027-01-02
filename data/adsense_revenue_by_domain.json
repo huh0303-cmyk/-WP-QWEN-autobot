@@ -1,9 +1,9 @@
 {
-  "checked_at_kst": "2027-01-01T11:35:56.367117+09:00",
+  "checked_at_kst": "2027-01-02T11:33:28.878202+09:00",
   "date_range": "YEAR_TO_DATE",
   "currency": "USD",
   "domains": {
-    "k-health365.com": 7.39
+    "k-health365.com": 0.0
   },
   "sites": [
     {
