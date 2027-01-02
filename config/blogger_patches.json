@@ -1,1 +1,118 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "krealestate",
+      "post_id": "989643999506909899",
+      "replace": [
+        [
+          "depends entirely on the length of your local assignment and available liquid capital.",
+          "depends on assignment length, available liquid capital, financing costs, deposit security and legal protections."
+        ],
+        [
+          "Jeonse demands high upfront capital but eliminates monthly rent overhead.",
+          "Jeonse typically replaces monthly base rent with a large deposit; management fees, financing costs and deposit-recovery risks may still apply."
+        ],
+        [
+          "Assignment duration acts as the primary driver for selecting the optimal housing structure.",
+          "Assignment duration is one factor; verified deposit safety and affordable total cost are equally important."
+        ],
+        [
+          "For assignees staying precisely two to four years, this model avoids monthly rent payments entirely. However, recovering the deposit at the end of the term relies heavily on the landlord finding a subsequent tenant or liquidating funds, which introduces liquidity risks during market downturns.",
+          "A conventional jeonse lease generally has no monthly base rent, but large deposits create liquidity and default risks. A landlord's obligation to return the deposit is not conditional on securing another tenant. Under Article 4(2) of the Housing Lease Protection Act the lease relationship is deemed to continue until the deposit is returned; ask a qualified adviser about preserving rights if moving out."
+        ],
+        [
+          "While cash flow remains predictable, monthly rental overhead is entirely non-recoverable, unlike jeonse deposits returned at lease expiration.",
+          "Monthly rent is an expense, while a deposit is generally returnable subject to the contract and lawful deductions. Both jeonse and wolse deposits carry recovery risk."
+        ],
+        [
+          "Zero rent (Maintenance only)",
+          "Usually no base rent; fees and financing may apply"
+        ],
+        [
+          "2 to 4 years</td>",
+          "Illustrative: 2 to 4 years</td>"
+        ],
+        [
+          "Verify property registry records and debt limits before signing any lease or purchase contract.",
+          "Verify the owner, registry and senior mortgages or claims before signing any lease or purchase contract. For a jeonse lease, check your priority rights, applicable address registration and fixed date, and whether a deposit return guarantee can be issued. The HUG product has specific property, debt, deposit, and application conditions; for a new lease the deadline generally falls before half the lease period has elapsed after the later of balance payment and move-in reporting, so confirm the exact applicable calculation and eligibility before relying on coverage."
+        ],
+        [
+          "Tenants must rely on deposit return guarantee insurance or legal registry mechanisms to claim funds, making advance due diligence essential.",
+          "Notify the landlord in writing, confirm termination and the unpaid amount, and protect your priority rights. A tenant may pursue a deposit claim or, when eligible under Article 3-3 of the Housing Lease Protection Act, apply for a leasehold registration order after termination. Confirm registration is completed before relinquishing existing protections. A deposit guarantee claim is available only when qualifying coverage and claim conditions are met. Neither registration nor a guarantee application alone assures full repayment."
+        ],
+        [
+          "<li><a href=\"https://molit.go.kr/\" rel=\"noopener\" target=\"_blank\">molit.go.kr</a> Review official housing policies and real transaction price disclosures.</li>",
+          "<li><a href=\"https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabId=1\" rel=\"noopener\" target=\"_blank\">HUG deposit return guarantee product</a>: application deadlines and eligibility.</li><li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031734279\" rel=\"noopener\" target=\"_blank\">Housing Lease Protection Act, Article 3-2</a>: priority repayment.</li><li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031734045\" rel=\"noopener\" target=\"_blank\">Article 3-3</a>: leasehold registration order.</li><li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032047959\" rel=\"noopener\" target=\"_blank\">Article 4</a>: lease period and unpaid deposit.</li><li><a href=\"https://molit.go.kr/\" rel=\"noopener\" target=\"_blank\">molit.go.kr</a> Official housing policies and transaction prices.</li>"
+        ]
+      ],
+      "must_absent": [
+        "relies heavily on the landlord finding a subsequent tenant",
+        "Tenants must rely on deposit return guarantee insurance",
+        "unlike jeonse deposits returned at lease expiration"
+      ]
+    },
+    {
+      "site_key": "jobinkorea",
+      "post_id": "1679554126790358174",
+      "replace": [
+        [
+          "Probationary period dismissals in Seoul media agencies require written notice delivered in advance and documented performance evaluations linked to specific job descriptions.",
+          "Probationary dismissals in Seoul media agencies may be subject to several distinct rules under Korean labor law. The advance-notice requirement, written reasons and valid grounds must be considered separately, with the worker's continuous service and the workplace size taken into account."
+        ],
+        [
+          "Probationary terms must be explicitly stated in the signed employment contract.",
+          "Review the written contract and employment rules for the agreed probation conditions and duration."
+        ],
+        [
+          "Employers generally must provide advance notice or payment in lieu of notice for dismissals after three months.",
+          "Article 26 generally requires at least 30 days' notice or at least 30 days of ordinary wages in lieu unless a statutory exception applies, including continuous employment of less than three months. This is not a blanket exemption from other dismissal rules."
+        ],
+        [
+          "Foreign staff retain standard labor law protections regarding written reasons for dismissal.",
+          "Foreign staff also have applicable labor protections. Articles 23(1), 27 and 28 generally apply to workplaces regularly employing at least five workers; check the law and applicable exceptions for smaller workplaces."
+        ],
+        [
+          "Verify whether the agreement permits unilateral termination without severance eligibility during the initial phase. Standard practice requires that evaluation criteria, such as article output quotas or translation accuracy benchmarks, are communicated in writing upon starting.",
+          "No contract can override mandatory labor protections. Confirm the probation and review conditions; ask for clear written evaluation criteria such as article output or translation accuracy. Retirement benefits and statutory dismissal notice are separate issues."
+        ],
+        [
+          "Employers must issue written notice containing exact reasons for the decision. The following steps outline how to handle an unexpected performance review meeting:",
+          "Where Article 27 applies, the employer must notify the employee in writing of the grounds and effective date; this is distinct from Article 26's advance-notice/pay rule. A probation-related termination is not automatically lawful merely because a contract permits it; where Article 23(1) applies, it requires justifiable grounds. The following steps can help you respond:"
+        ],
+        [
+          "Confirm whether the termination date respects the required notice period specified in company bylaws or labor standards.",
+          "Confirm service length, the applicable statutory 30-day notice or ordinary-wage payment rule, and whether any statutory exception applies."
+        ],
+        [
+          "Refrain from signing immediate resignation documents if forced to quit voluntarily rather than facing dismissal.",
+          "Do not sign a resignation document you do not understand or agree with; obtain independent advice first if you believe the employer is pressuring you to resign."
+        ],
+        [
+          "</sist>",
+          "</ol>"
+        ],
+        [
+          "Extensions generally require mutual agreement and must not exceed reasonable limits defined in company employment rules.",
+          "Whether a probation period may be extended depends on the agreed contract, employment rules, circumstances and applicable law. Seek independent advice if an extension is disputed."
+        ],
+        [
+          "Severance eligibility typically applies only after completing one full year of continuous employment with the same employer.",
+          "Under Article 4 of the Employee Retirement Benefit Security Act, the general statutory requirement excludes workers with less than one year of continuous employment or average scheduled weekly hours under 15 over four weeks. Probation alone does not determine eligibility; confirm your actual service and schedule."
+        ],
+        [
+          "Ask management to provide the formal reasons in writing to ensure clarity for any subsequent labor board consultation.",
+          "Request written reasons and the effective date, retain records, and seek independent advice promptly. Where Article 28 applies, an unfair-dismissal remedy application to the Labor Relations Commission generally must be made within three months of dismissal. For guidance, call the labor consultation line at 1350."
+        ],
+        [
+          "<li><a href=\"https://moel.go.kr/\" rel=\"noopener\" target=\"_blank\">moel.go.kr</a> Verify official labor standards, dismissal notice regulations, and statutory employer obligations.</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;datClsCd=010102&amp;gubun=admRul&amp;joNo=001100000%5E002300000%5E002400000%5E002500000%5E002600000%5E002700000%5E002800000%5E003000000&amp;lsId=61380&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=10\" rel=\"noopener\" target=\"_blank\">Labor Standards Act, Articles 11, 23, 26–28</a>: scope, dismissal grounds, notice and remedies.</li><li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033846229\" rel=\"noopener\" target=\"_blank\">Employee Retirement Benefit Security Act, Article 4</a>: eligibility.</li><li><a href=\"https://moel.go.kr/\" rel=\"noopener\" target=\"_blank\">Ministry of Employment and Labor</a>: labor consultation, 1350.</li>"
+        ]
+      ],
+      "must_absent": [
+        "require written notice delivered in advance",
+        "dismissals after three months",
+        "</sist>"
+      ]
+    }
+  ]
+}
