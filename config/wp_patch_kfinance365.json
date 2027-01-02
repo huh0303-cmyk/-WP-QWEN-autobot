@@ -99,7 +99,11 @@
         645,
         1474
       ],
-      "fix_meta": true
+      "fix_meta": true,
+      "meta_set": {
+        "rank_math_description": "Compare Hana EZ overseas remittance options for foreign residents, including eligibility, estimated delivery, exchange rates, fees and official bank terms.",
+        "rank_math_focus_keyword": "Hana EZ, Hana Bank overseas remittance, foreign residents, remittance fees, transfer eligibility"
+      }
     }
   ],
   "note": "Correct unsupported product name and timing/fee/eligibility assumptions from official Hana Bank information. Exact post5314; preserve URL, image, status; remove only irrelevant/misleading tags."
