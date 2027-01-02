@@ -1,1 +1,82 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kworld365_kpop",
+      "post_id": "3537350880008731022",
+      "replace": [
+        [
+          "These specialized tools aggregate official agency timelines into localized alerts so global followers never miss a midnight teaser, concept photo reveal, or live music broadcast.",
+          "Some fan tools collect agency announcements, but updates, coverage and notifications vary. The most reliable starting point is the artist's official notice, followed by a calendar event with the stated time zone and reminders you can test."
+        ],
+        [
+          "Accurate time zone conversion from Korean Standard Time to local schedules without manual calculation errors.",
+          "Enter the announced date and time in the Asia/Seoul time zone (KST, UTC+9) and check the converted local date before saving."
+        ],
+        [
+          "Real-time synchronization with official agency social media feeds and verified platform announcements.",
+          "Fan schedules are secondary sources. An imported calendar file is a snapshot, and even subscribed feeds may update with a delay."
+        ],
+        [
+          "Entertainment agencies publish intricate teaser schedules weeks before an official album release to build momentum. Dedicated community developers extract these complex dates and milestone hours to populate synchronized digital calendars used by international supporters. These applications parse official announcements from agency portals and translate them into standardized digital formats that can be imported directly into personal productivity software or mobile device reminder apps used by fans worldwide.",
+          "Start from an official agency or artist community announcement. For example, JYP's December 23, 2026 notice for Lee Know's KNOW timetable specifies a pre-release on January 19, 2027 at 2 p.m. KST. Save the notice link with each event. If a fan calendar offers an .ics file, importing it adds events but does not keep them automatically in sync. A trusted public calendar URL can instead be subscribed to; verify that it is maintained and recheck important dates at the original source."
+        ],
+        [
+          "Configuring notification filters ensures that followers receive pushes only for specific content categories, such as concept photos, tracklist reveals, or album highlights, while avoiding unnecessary clutter on personal devices. Users can adjust lead times for reminders, setting alerts anywhere from fifteen minutes before a live broadcast to a full day ahead of physical album pre-order deadlines. This granular customization helps busy supporters manage multiple artist comebacks simultaneously without missing critical windows for physical purchases or digital streaming goals.",
+          "In Google Calendar, create a separate calendar for each artist if desired. Create an event, open More options, enter the source time zone and add the official notice URL in the description. Set a reminder such as 15 minutes before the release or one day before a pre-order deadline. Notification choices vary by calendar app; test them on your devices and check that permission is enabled."
+        ],
+        [
+          "Because Korean midnight releases translate to varying local hours across global regions, modern scheduler applications automatically adjust countdown timers to match the user's specific geographical location. Fandom members no longer need to manually compute the difference between Korean Standard Time and Western time zones or account for sudden changes caused by seasonal shifts. The software handles daylight saving adjustments seamlessly, ensuring that countdowns to global music video premieres remain accurate throughout the entire promotional cycle.",
+          "Korea uses UTC+9 year-round. A midnight KST release on January 20 is January 19 at 15:00 UTC and 10:00 in New York (EST). In summer, New York may use EDT instead, so use the calendar's named time zone rather than a fixed offset. Google Calendar converts timed events for the displayed local zone, but incorrect source time, all-day entries, changed time-zone rules or outdated schedules may still cause errors."
+        ],
+        [
+          "Large fandom networks utilize shared cloud calendars where specialized sub-teams update voting windows, streaming goals, and music show airtimes simultaneously for global participants. When a broadcasting station alters its weekly airing order or delays a live vote, designated administrators update the master schedule instantly. This centralized update propagates across all connected client applications, keeping thousands of international supporters aligned on voting deadlines and live streaming links without requiring constant manual checking of disparate social media channels.",
+          "A community calendar can be useful if maintainers link to current announcements and correct changes. Google Calendar supports adding a public calendar from a URL in a computer browser; Apple Calendar supports adding a subscription from an .ics URL. Do not assume external feeds refresh instantly, and do not grant unknown apps access to your personal calendar if a read-only subscription is sufficient."
+        ],
+        [
+          "Setting up redundant alerts across both desktop and mobile calendar applications ensures reliable notification delivery during peak comeback seasons.",
+          "Reminders across devices may reduce missed alerts, but do not guarantee delivery. Check application and operating-system notification permissions and use an official final broadcast or release notice before the event."
+        ],
+        [
+          "Most community-driven calendar tools and basic tracking applications are entirely free, though some third-party platforms feature optional ad-free upgrades or cosmetic interface customizations.",
+          "You can use basic personal calendar apps, such as Google Calendar or Apple Calendar, without purchasing a dedicated fan tracker. Third-party apps may charge for features or subscriptions; verify current store terms before installing."
+        ],
+        [
+          "Applications linked to synchronized time servers automatically adjust schedules when regional daylight saving rules take effect, preventing scheduling errors during spring and autumn transitions.",
+          "Named event and display time zones let calendar apps account for known daylight-saving rules. Nevertheless, confirm the original date, time zone and local date; updates to time-zone rules or source data can still require correction."
+        ],
+        [
+          "Yes, multi-group dashboard applications allow users to toggle different artist feeds on a single unified interface, making it easy to manage concurrent promotional cycles.",
+          "Yes. Create separate artist calendars in your calendar app, then select which ones to display. For a public .ics subscription, add the trusted URL instead of repeatedly importing the same file, which can create duplicates."
+        ],
+        [
+          "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> Check general cultural event timelines, public exhibition schedules, and major entertainment festivals hosted in Seoul.</li>",
+          "<li><a href=\"https://straykids.jype.com/notice/mjf3fwyr\" rel=\"noopener\" target=\"_blank\">JYP official artist timetable example (Lee Know, December 23, 2026)</a>.</li><li><a href=\"https://weverse.io/bts/notice/32916\" rel=\"noopener\" target=\"_blank\">Official BTS Weverse notice example: dated release and pre-order announcement</a>. These are examples of source notices, not a complete current comeback list.</li>"
+        ],
+        [
+          "<li><a href=\"https://kocis.go.kr/\" rel=\"noopener\" target=\"_blank\">kocis.go.kr</a> Review official public announcements regarding national cultural exports, global Hallyu events, and international exchange programs.</li>",
+          "<li><a href=\"https://support.google.com/calendar/answer/37064?hl=en\" rel=\"noopener\" target=\"_blank\">Google Calendar time-zone settings</a>; <a href=\"https://support.google.com/calendar/answer/37118?hl=en\" rel=\"noopener\" target=\"_blank\">import .ics files (one-time import)</a>; <a href=\"https://support.google.com/calendar/answer/37100?hl=en\" rel=\"noopener\" target=\"_blank\">subscribe to a public calendar</a>; <a href=\"https://support.google.com/calendar/answer/37242?hl=en\" rel=\"noopener\" target=\"_blank\">notification settings</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://mcst.go.kr/\" rel=\"noopener\" target=\"_blank\">mcst.go.kr</a> Explore government oversight policies concerning the domestic entertainment industry, media standards, and cultural content creation.</li>",
+          "<li><a href=\"https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios\" rel=\"noopener\" target=\"_blank\">Apple Calendar: multiple calendars and subscription instructions</a>; <a href=\"https://world.kbs.co.kr/\" rel=\"noopener\" target=\"_blank\">KBS WORLD: official programme and broadcast information</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "These specialized tools aggregate official agency timelines into localized alerts so global followers never miss a midnight teaser, concept photo reveal, or live music broadcast.",
+        "Accurate time zone conversion from Korean Standard Time to local schedules without manual calculation errors.",
+        "Real-time synchronization with official agency social media feeds and verified platform announcements.",
+        "Entertainment agencies publish intricate teaser schedules weeks before an official album release to build momentum. Dedicated community developers extract these complex dates and milestone hours to populate synchronized digital calendars used by international supporters. These applications parse official announcements from agency portals and translate them into standardized digital formats that can be imported directly into personal productivity software or mobile device reminder apps used by fans worldwide.",
+        "Configuring notification filters ensures that followers receive pushes only for specific content categories, such as concept photos, tracklist reveals, or album highlights, while avoiding unnecessary clutter on personal devices. Users can adjust lead times for reminders, setting alerts anywhere from fifteen minutes before a live broadcast to a full day ahead of physical album pre-order deadlines. This granular customization helps busy supporters manage multiple artist comebacks simultaneously without missing critical windows for physical purchases or digital streaming goals.",
+        "Because Korean midnight releases translate to varying local hours across global regions, modern scheduler applications automatically adjust countdown timers to match the user's specific geographical location. Fandom members no longer need to manually compute the difference between Korean Standard Time and Western time zones or account for sudden changes caused by seasonal shifts. The software handles daylight saving adjustments seamlessly, ensuring that countdowns to global music video premieres remain accurate throughout the entire promotional cycle.",
+        "Large fandom networks utilize shared cloud calendars where specialized sub-teams update voting windows, streaming goals, and music show airtimes simultaneously for global participants. When a broadcasting station alters its weekly airing order or delays a live vote, designated administrators update the master schedule instantly. This centralized update propagates across all connected client applications, keeping thousands of international supporters aligned on voting deadlines and live streaming links without requiring constant manual checking of disparate social media channels.",
+        "Setting up redundant alerts across both desktop and mobile calendar applications ensures reliable notification delivery during peak comeback seasons.",
+        "Most community-driven calendar tools and basic tracking applications are entirely free, though some third-party platforms feature optional ad-free upgrades or cosmetic interface customizations.",
+        "Applications linked to synchronized time servers automatically adjust schedules when regional daylight saving rules take effect, preventing scheduling errors during spring and autumn transitions.",
+        "Yes, multi-group dashboard applications allow users to toggle different artist feeds on a single unified interface, making it easy to manage concurrent promotional cycles.",
+        "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> Check general cultural event timelines, public exhibition schedules, and major entertainment festivals hosted in Seoul.</li>",
+        "<li><a href=\"https://kocis.go.kr/\" rel=\"noopener\" target=\"_blank\">kocis.go.kr</a> Review official public announcements regarding national cultural exports, global Hallyu events, and international exchange programs.</li>",
+        "<li><a href=\"https://mcst.go.kr/\" rel=\"noopener\" target=\"_blank\">mcst.go.kr</a> Explore government oversight policies concerning the domestic entertainment industry, media standards, and cultural content creation.</li>"
+      ]
+    }
+  ]
+}
