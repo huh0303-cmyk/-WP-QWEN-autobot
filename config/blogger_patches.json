@@ -1,1 +1,223 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kvisa365",
+      "post_id": "5355713965502434943",
+      "title": "D-10-2 Technology Startup Preparation Visa: Purpose, Application and Documents",
+      "replace": [
+        [
+          "The D-10-2 Job Seeking visa allows eligible foreign nationals to enter South Korea for the purpose of seeking employment. To qualify, applicants must demonstrate a clear intention to find work and meet specific educational or professional criteria.",
+          "D-10-2 is a technology startup preparation status in Korea, not the ordinary job-seeking category D-10-1. It is intended for prospective entrepreneurs preparing a business that may qualify for the D-8-4 technology startup status. Applicants should confirm their eligibility and current requirements with Korean immigration."
+        ],
+        [
+          "The D-10-2 visa is for individuals actively seeking employment in Korea.",
+          "D-10-2 is for technology startup preparation; D-10-1 is the ordinary professional job-seeking category."
+        ],
+        [
+          "A comprehensive job seeking plan is a mandatory component of the application.",
+          "Prepare a startup activity plan, not an ordinary job search plan."
+        ],
+        [
+          "Proof of financial stability is required to cover living expenses during the job search period.",
+          "Confirm what evidence of financial means is required for your application."
+        ],
+        [
+          "The visa typically has an initial validity period of one year, with potential for extension.",
+          "The official startup support guidance describes six-month extensions based on progress, up to two years. Confirm the conditions and duration applicable to you."
+        ],
+        [
+          ">The Job Seeking Plan: A Crucial Component</a>",
+          ">The Startup Preparation Plan: A Crucial Component</a>"
+        ],
+        [
+          ">The Job Seeking Plan: A Crucial Component</h2>",
+          ">The Startup Preparation Plan: A Crucial Component</h2>"
+        ],
+        [
+          "To be considered for the D-10-2 visa, applicants generally need to have completed at least a bachelor's degree or possess equivalent professional qualifications. Specific fields of study or professional experience may be prioritized depending on current labor market needs in South Korea. The applicant must not have any criminal record or be deemed a risk to public order or national security.",
+          "Eligibility is based on preparing a qualifying technology startup rather than labor-market demand. The official government startup guidance describes completion of at least one OASIS course. Ask immigration to verify the precise conditions, including evidence of qualifications and startup progress."
+        ],
+        [
+          "Applicants must provide evidence of sufficient funds to support themselves while in Korea. This typically includes bank statements showing a minimum balance, which can vary. The exact amount is subject to change and should be verified with the relevant immigration authorities.",
+          "Financial evidence may be requested. Check the current application checklist with the relevant immigration office or diplomatic mission rather than relying on a universal minimum balance."
+        ],
+        [
+          "A detailed and realistic job seeking plan is essential for a successful D-10-2 visa application. This plan should outline the applicant's target industries or companies, specific job roles they are pursuing, and a timeline for their job search activities. It should demonstrate a genuine commitment to finding employment within South Korea.",
+          "Use the official startup activity plan form to describe the proposed technology business, preparation milestones and evidence of concrete progress. The consular forms distinguish D-10-1 job search and D-10-2 startup plans."
+        ],
+        [
+          "<strong>Target Industries/Companies:</strong> Clearly identify the sectors or specific businesses you intend to apply to.",
+          "<strong>Business concept:</strong> Describe the planned technology product or service and its target market."
+        ],
+        [
+          "<strong>Desired Positions:</strong> Specify the types of roles you are qualified for and seeking.",
+          "<strong>Qualifications:</strong> Explain relevant qualifications, experience and technical capabilities."
+        ],
+        [
+          "<strong>Job Search Strategy:</strong> Detail how you will conduct your search (e.g., online platforms, networking events, direct applications).",
+          "<strong>Preparation:</strong> Explain planned OASIS training, intellectual property work or company formation preparation as relevant."
+        ],
+        [
+          "<strong>Timeline:</strong> Provide a projected schedule for your job search activities.",
+          "<strong>Timeline:</strong> Provide a realistic schedule of business preparation milestones."
+        ],
+        [
+          "<strong>Language Proficiency:</strong> Mention your Korean language skills and how they will aid your job search.",
+          "<strong>Practical resources:</strong> Identify language and business support needed for your preparation."
+        ],
+        [
+          "The application process for the D-10-2 visa involves submitting an application form along with supporting documents to a South Korean embassy or consulate abroad. Common required documents include:",
+          "Applications may involve a consular visa application or an eligible change of status within Korea. Before applying, ask the competent office for its current D-10-2 checklist. Illustrative documents include:"
+        ],
+        [
+          "<td>Job Seeking Plan</td>",
+          "<td>Startup Activity Plan</td>"
+        ],
+        [
+          "<td>Issued by the applicant's home country.</td>",
+          "<td>Only when required by the competent office; confirm the applicable documentation rules.</td>"
+        ],
+        [
+          "The D-10-2 visa is typically issued for a period of one year. If employment is secured during this period, the visa holder may be eligible to change their status to an appropriate work visa, such as the E-7 visa. Extensions of the D-10-2 visa are possible but require demonstrating continued active job seeking efforts and sufficient financial resources.",
+          "The official startup support guide describes extensions every six months based on startup progress, up to two years. D-8-4 is the relevant potential subsequent category if the technology startup requirements are satisfied; it is not automatic. Any change of status or extension must be separately approved."
+        ],
+        [
+          "Generally, the D-10-2 visa is for the purpose of seeking full-time employment. Part-time work may be permitted under specific conditions and requires separate authorization from immigration authorities.",
+          "D-10-2 is for startup preparation. Do not assume it authorizes ordinary employment or paid work. Ask immigration whether separate permission or another status is required before undertaking any paid activity."
+        ],
+        [
+          "What happens if I cannot find a job before my D-10-2 visa expires?",
+          "What happens if startup preparations are incomplete when my D-10-2 expires?"
+        ],
+        [
+          "If you are unable to secure employment before your visa expires, you may need to depart South Korea or explore options for a different visa category if eligible.",
+          "Check eligibility for extension or another status before expiration. If you cannot obtain permission to remain, make arrangements to depart within the authorized period."
+        ],
+        [
+          "Typically, the D-10-2 visa must be applied for at a South Korean embassy or consulate in your country of residence. Applying from within Korea is usually not permitted unless you are changing from a specific other visa type.",
+          "An eligible applicant already in Korea may be able to apply for a change of status. Ask HiKorea or the Immigration Contact Center (1345) about the conditions applicable to your existing status."
+        ],
+        [
+          "<a href=\"https://immigration.go.kr/\" rel=\"noopener\" target=\"_blank\">HiKorea</a>: Verify current visa requirements and application procedures.",
+          "<a href=\"https://www.hikorea.go.kr/\" rel=\"noopener\" target=\"_blank\">HiKorea</a>: Verify current visa requirements and application procedures.</li><li><a href=\"https://www.easylaw.go.kr/CSP/csp7/intlLifeLawDetail/getIntlLifeLawDetail.do?csmfldSeq=2564&amp;lang=en\" rel=\"noopener\" target=\"_blank\">Government startup support guide</a>: D-10-2 and D-8-4 distinction.</li><li><a href=\"https://overseas.mofa.go.kr/cn-ko/brd/m_1247/view.do?seq=1132655\" rel=\"noopener\" target=\"_blank\">Official D-10 activity plan forms</a>: Separate job-seeking and startup activity plans."
+        ],
+        [
+          "South Korean immigration office desk - D-10-2 Job Seeking Visa: Understanding the Application Process and Required Docum",
+          "South Korean immigration office desk - D-10-2 technology startup preparation visa"
+        ]
+      ],
+      "must_absent": [
+        "The D-10-2 visa is for individuals actively seeking employment",
+        "The D-10-2 visa is typically issued for a period of one year",
+        "D-10-2 Job Seeking visa"
+      ]
+    },
+    {
+      "site_key": "kinsurance365",
+      "post_id": "7727500077300347015",
+      "title": "Mandatory Auto Liability and Optional Own-Damage Insurance in Korea",
+      "replace": [
+        [
+          "Registered vehicle owners in Korea must choose between mandatory baseline auto indemnity and optional collision riders when registering a car.",
+          "Vehicle owners in Korea generally must carry statutory liability insurance or mutual aid; own-damage coverage is an optional addition, not an alternative to compulsory insurance."
+        ],
+        [
+          "Optional collision riders compensate for damage to your own vehicle regardless of fault percentages.",
+          "Optional own-damage cover can compensate covered damage to your vehicle, subject to policy terms, exclusions, deductibles and claim circumstances."
+        ],
+        [
+          "Claim processing requires a formal traffic accident report issued by local police authorities for major collisions.",
+          "Police reporting and claims documentation depend on the accident and applicable legal and insurance requirements."
+        ],
+        [
+          "By statutory requirement, every registered vehicle must carry baseline liability protection. This baseline component covers medical expenses for injured third parties and property repair costs up to legally defined thresholds. Operating a vehicle without this minimum coverage results in administrative penalties and heavy daily fines enforced by municipal authorities.",
+          "Article 5 of the Motor Vehicle Compensation Guarantee Act generally requires vehicle owners to carry compulsory bodily-injury and property-damage liability coverage or mutual aid, subject to statutory exceptions. Confirm the applicable statutory limits and any additional requirements for commercial vehicles. Noncompliance can lead to sanctions."
+        ],
+        [
+          "These optional provisions pay for repairing your own car after a single-vehicle accident, weather damage, or collisions where fault is shared.",
+          "Own-damage coverage may respond to specified accidents. Single-vehicle damage, weather events and theft may require particular terms or extensions; compare exclusions, deductibles and insured amounts."
+        ],
+        [
+          "Select your deductible level, keeping in mind that higher deductibles lower annual premiums.",
+          "Compare the offered deductible options and premiums; do not assume every higher deductible necessarily reduces the premium."
+        ],
+        [
+          "Your own medical treatment following a crash requires separate personal injury protection riders or your national health affiliation.",
+          "Your own medical expenses may be covered by separate motor insurance benefits or other applicable coverage; check eligibility and exclusions with the insurer."
+        ],
+        [
+          "Exchange contact and insurance details, take photographs of vehicle positions, and call your insurer's dispatch service before moving cars if traffic allows.",
+          "Stop safely, assist injured people and provide personal details. Call emergency services as appropriate and notify the police where required by Article 54 of the Road Traffic Act; the reporting exception applies only where it is clear that vehicles alone were damaged and necessary road-safety measures have been taken. Photograph the scene only when safe, contact the insurer and avoid obstructing traffic."
+        ],
+        [
+          "<li><a href=\"https://fss.or.kr/\"",
+          "<li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029372957\">Motor Vehicle Compensation Guarantee Act, Article 5</a>: compulsory insurance.</li><li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1022172815\">Road Traffic Act, Article 54</a>: accident duties and reporting.</li><li><a href=\"https://fss.or.kr/\""
+        ]
+      ],
+      "must_absent": [
+        "regardless of fault percentages",
+        "must choose between mandatory baseline",
+        "requires a formal traffic accident report"
+      ]
+    },
+    {
+      "site_key": "koreataxlaw",
+      "post_id": "8420452954627137959",
+      "replace": [
+        [
+          "When a commercial lease expires and a landlord fails to return the security deposit, foreign tenants must formally request deposit return through certified mail before vacating the premises to preserve their legal standing. Remaining in physical possession of the property or filing for a registration of leasehold right guarantees priority repayment rights under civil execution laws.",
+          "When a commercial lease has ended and the deposit remains unpaid, tenants may apply for a leasehold registration order under Article 6 of the Commercial Building Lease Protection Act. A certified written demand can help document notice but is not universally mandatory. Possession alone or merely filing an application does not guarantee priority or actual repayment. Check your existing priority, registration status and prior creditors with a qualified adviser."
+        ],
+        [
+          "Issuing official content-certified postal notification before lease expiration",
+          "Keeping written evidence of termination and deposit demands, including certified mail where useful"
+        ],
+        [
+          "Filing for leasehold right registration if vacating prior to deposit receipt",
+          "Applying for a leasehold registration order after termination if the deposit remains unpaid, and confirming registration is completed before relinquishing existing protections"
+        ],
+        [
+          "Attach the original lease agreement bearing the fixed-date stamp and official resident registration or corporate registration documents.",
+          "Provide the lease agreement, evidence of termination and unpaid deposit, and the applicable business-registration and fixed-date records. Confirm the required documents with the competent court; commercial lease protections depend on building delivery and business registration rather than residential registration."
+        ],
+        [
+          "Pay the required registration tax and local education tax at the designated banking institution.",
+          "Confirm the filing fees, registration costs and payment methods with the competent court."
+        ],
+        [
+          "</siv>",
+          "</ol>"
+        ],
+        [
+          "Tenants must notify the landlord of non-renewal intentions within statutory notice windows. Failing to provide timely notice can trigger automatic contract renewal clauses, complicating deposit recovery timelines.",
+          "Check the contract and applicable statutory renewal and termination rules and retain evidence of effective notice. Renewal periods and notice requirements depend on the circumstances."
+        ],
+        [
+          "If a landlord withholds funds unlawfully, tenants can request statutory interest accruals alongside principal recovery. Court fees and attorney service costs associated with formal litigation or payment orders can typically be claimed from the opposing party upon a successful judgment.",
+          "Interest and recoverable costs depend on the contract, legal basis, delay and court determination. Article 6(8) specifically allows tenants to claim costs of applying for and completing leasehold registration from the landlord; other litigation fees and attorney costs are not automatically reimbursed in full."
+        ],
+        [
+          "Dispatch content-certified mail demanding deposit return.",
+          "Keep evidence of deposit demands; certified mail is one option."
+        ],
+        [
+          "Vacating without securing a leasehold right registration or leaving personal property behind may cause you to lose your legal priority status for repayment.",
+          "Moving out before completing leasehold registration may jeopardize existing protections. Under Articles 3, 5 and 6, delivery and business registration are key to opposability, a fixed date is relevant to preferential repayment, and completed leasehold registration can preserve previously acquired rights. It does not guarantee full recovery or override earlier-ranking creditors. Check the register and obtain tailored legal guidance before moving."
+        ],
+        [
+          "Landlords can only deduct documented repair costs for damages exceeding ordinary wear and tear specified in the original agreement.",
+          "Review the lease, evidence of damage, responsibility, ordinary wear and tear and applicable law. Ask for an itemized explanation of deductions; liability and recoverable amounts depend on the facts."
+        ],
+        [
+          "<li><a href=\"https://law.go.kr/\" rel=\"noopener\" target=\"_blank\">law.go.kr</a> Statutory texts governing commercial building lease protections</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031458183\" rel=\"noopener\" target=\"_blank\">Commercial Building Lease Protection Act, Article 6</a> Leasehold registration order</li><li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033113837\" rel=\"noopener\" target=\"_blank\">Article 3</a> Delivery and business registration</li>"
+        ]
+      ],
+      "must_absent": [
+        "guarantees priority repayment rights",
+        "</siv>",
+        "official resident registration"
+      ]
+    }
+  ]
+}
