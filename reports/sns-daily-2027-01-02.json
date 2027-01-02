@@ -152,8 +152,8 @@
       "time_kst": "22:50"
     }
   ],
-  "publication_attempted": false,
-  "published_destination_count": 0,
+  "publication_attempted": true,
+  "published_destination_count": 2,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -197,7 +197,7 @@
     "chinese_sos1": "20:숫자와 시간 복습"
   },
   "validation": "All4 actualcards visually checked: original/Latin/pinyin tones/Hangul pronunciation+meaning/English/visiblelesson/currenthandle readable withoutboxes/overlap. Canonical20 numbers/time review individually matched; JA8 repetitiontopic retainedunposted. Strictformat/render/glyph/width/sharedcache/duplicate/style passed. Times/counts are teachingexamples, not actualclock/booking claims. Originalshopping2 exactslots reviewed; Journalqueueempty.",
-  "next_action": "Keep reviewed20numbers/time cache/cards/IDs. Main due only at actual EN21:56/KO22:15/CN22:50 after receipts/concurrency checks. Bounded22:20/22:50checks; if final arrives early wait in under60second segments untilactual22:50, never earlydispatch. Do not extend cutoff or retry late/uncertain; honestly record absentpublic if deadline/runner delay prevents publication. Nineknownholds and sameCPU-TTS/native mappingholds unchanged. Today0/12public.",
+  "next_action": "Keep existingfinal22:50temporary for Chinese20 approved22:50slot/cutoffboundary. Read exactdate/time/receipts/concurrency first; main due only if due/absent/unreserved. If finalarrivesearly wait in under60second segments untilactual22:50; never earlydispatch/extendcutoff/late-or-uncertainretry. If runner/clock prevents verifiedpublic, record missed/uncertain honestly. NeverrepeatEN20/KO20. Delete existingtemporary allterminal/final22:50/cutoff/datechange; daily sns-12 ACTIVE. Preserve reviewed20cache/IDs and Dec31wrongCN19rejection; nineknownholds/earlierTTS-nativeholds unchanged.",
   "preview_ref": "codex/sns-daily-20270102",
   "preview_reverify_identity": true,
   "preview_prepared_destinations": 3,
@@ -224,35 +224,17 @@
     "status": "ACTIVE",
     "automation_id": "492d28d9-2120-4c3d-ba10-79b236df8c9b",
     "remaining_targets": [
-      "2027-01-02:instagram:english_sos1:1",
-      "2027-01-02:instagram:korean_sos1:1",
       "2027-01-02:instagram:chinese_sos1:1"
     ],
     "checks_kst": [
       "2027-01-02T22:20:00+09:00",
       "2027-01-02T22:50:00+09:00"
     ],
-    "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleJan2temporary verified; daily sns-12 ACTIVE. LastCNslot is22:50cutoffboundary: no earlypublish/extension/late retry. Delete allterminal/final22:50/cutoff/datechange."
+    "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleJan2temporary verified; daily sns-12 ACTIVE. LastCNslot is22:50cutoffboundary: no earlypublish/extension/late retry. Delete allterminal/final22:50/cutoff/datechange.",
+    "last_checked_at_kst": "2027-01-02T22:25:03.927967+09:00",
+    "first_check_result": "EN20 exactpublic18048611867845346 and KO20 exactpublic18124648103082601 verified by main due53303216900; CN20slot22:50future/absent. Existingtemporary ACTIVE for22:50boundary check, daily sns-12 ACTIVE."
   },
   "remaining_future_ready_slots": [
-    {
-      "slot_id": "2027-01-02:instagram:english_sos1:1",
-      "date_kst": "2027-01-02",
-      "account_key": "english_sos1",
-      "platform": "instagram",
-      "expected_handle": "english_express3",
-      "slot": 1,
-      "time_kst": "21:56"
-    },
-    {
-      "slot_id": "2027-01-02:instagram:korean_sos1:1",
-      "date_kst": "2027-01-02",
-      "account_key": "korean_sos1",
-      "platform": "instagram",
-      "expected_handle": "seoultopik1",
-      "slot": 1,
-      "time_kst": "22:15"
-    },
     {
       "slot_id": "2027-01-02:instagram:chinese_sos1:1",
       "date_kst": "2027-01-02",
@@ -261,6 +243,40 @@
       "expected_handle": "chinese_express1",
       "slot": 1,
       "time_kst": "22:50"
+    }
+  ],
+  "published": [
+    {
+      "account_key": "english_sos1",
+      "platform": "instagram",
+      "account_id": "17841441355349874",
+      "expected_handle": "english_express3",
+      "id": "18048611867845346",
+      "public_url": "https://www.instagram.com/p/DhseaT7DFlO/",
+      "lesson_number": 20,
+      "published_at_kst": "2027-01-02T22:23:14.176795+09:00"
+    },
+    {
+      "account_key": "korean_sos1",
+      "platform": "instagram",
+      "account_id": "17841410825136018",
+      "expected_handle": "seoultopik1",
+      "id": "18124648103082601",
+      "public_url": "https://www.instagram.com/p/Dhseb9dDPoD/",
+      "lesson_number": 20,
+      "published_at_kst": "2027-01-02T22:23:27.322675+09:00"
+    }
+  ],
+  "followup_runs": [
+    {
+      "run_id": 53303216900,
+      "operation": "due",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 2,
+      "skipped_blocked_due_destinations": 9,
+      "unexpected_failures": 0,
+      "meaning": "English20/Korean20 exactpublic; Chinese20stillfuture22:50. Today2/12, not all12recovery/tokenrenewal."
     }
   ]
 }
