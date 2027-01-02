@@ -1,1 +1,97 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "jobkorea365",
+      "post_id": "652015785172044571",
+      "replace": [
+        [
+          "Corporate onboarding in Korea frequently requires newly hired professionals to submit specific written security oaths and, in certain traditional firms, personal guarantor documents. For foreign professionals navigating local hiring workflows, understanding these administrative obligations prevents unexpected onboarding delays.",
+          "Some Korean employers request confidentiality pledges or personal guarantor agreements during onboarding. Neither document is a universal statutory requirement for all hires. Distinguish employment paperwork required by law from role-specific company requests before signing or sharing an applicant's or guarantor's personal information."
+        ],
+        [
+          "Traditional guarantor requests may require domestic residents with stable income to act as financial security guarantors.",
+          "A personal guarantor is not a statutory requirement for all jobs; request the written scope, legal basis, financial cap, duration and alternatives."
+        ],
+        [
+          "Failing to submit required onboarding paperwork before the designated start date can stall employment registration.",
+          "Missing legally necessary information can delay specific payroll, tax, immigration or social-insurance processes, but a company's internal guarantor form is not itself a general government employment-registration requirement."
+        ],
+        [
+          "Many enterprises ask incoming staff to execute a written security pledge upon contract signing. This document details confidentiality protocols regarding proprietary technology, client lists, and internal operational data. Violating these pledges can trigger disciplinary action or civil liability under local laws.",
+          "A confidentiality agreement can define legitimate protections for proprietary technology, client information and internal data. Disciplinary action and civil liability depend on the facts, applicable law and enforceability. Article 20 of the Labor Standards Act prohibits contracts predetermining penalties or damages for breach of employment contracts; this differs from a lawful claim for proven actual losses."
+        ],
+        [
+          "While declining among modern tech firms and multinational corporations, traditional Korean businesses sometimes demand a personal guarantor for new hires handling financial assets or sensitive inventory. Guarantors legally promise to cover financial damages caused by the employee's gross negligence or intentional misconduct.",
+          "Some employers may request a personal guarantee for roles handling assets. Korea's Personal Guarantee Act (신원보증법) limits the guarantor's responsibility to damage arising from the employee's intentional conduct or gross negligence. If no term is stated the guarantee lasts two years; a specified term is subject to statutory limits. The court must consider factors including the employer's own supervision and the circumstances of the guarantee when assessing damages. Statutory notice and termination rights also apply."
+        ],
+        [
+          "Identify whether the company accepts corporate guarantee insurance policies as an alternative to individual human guarantors.",
+          "Ask whether a fidelity insurance policy or a narrower role-specific arrangement is acceptable; acceptance depends on the employer and the actual insurance terms."
+        ],
+        [
+          "Confirm the financial liability limits specified within the text before forwarding the document to your guarantor.",
+          "Ask for a clear written liability cap, effective dates and covered conduct. Let the prospective guarantor independently examine the agreement and decide whether to sign."
+        ],
+        [
+          "Return the completed, notarized or stamped form to the human resources department prior to your official start date.",
+          "Do not assume notarization or a personal seal is universally required. Ask HR to identify any specific legal or contractual requirement and acceptable signing method before incurring fees or providing sensitive information."
+        ],
+        [
+          "Completed personal information collection and utilization consent forms.",
+          "Necessary payroll and employment data, accompanied by a clear data-processing notice; consent forms only where consent is the applicable legal basis."
+        ],
+        [
+          "Written security oath or corporate compliance pledge.",
+          "A role-specific confidentiality or compliance pledge, where justified and lawful."
+        ],
+        [
+          "Guarantor documentation or alternative insurance certificate, if explicitly required by company policy.",
+          "Guarantor or insurance documentation only after reviewing the role-specific justification, applicable law and the proposed terms; do not treat company policy alone as proof of legality."
+        ],
+        [
+          "Do not sign blank administrative forms or documents lacking clear liability caps. Ensure that any personal information collected complies with local privacy regulations regarding data retention and third-party sharing.",
+          "Do not sign blank forms. Under Articles 15 and 16 of the Personal Information Protection Act, processing needs a valid legal basis and must be confined to data necessary for that purpose. Where consent is used, request the purpose, categories, retention period and consequences of refusal. Article 4-3 of the Fair Hiring Procedure Act also prohibits covered employers from collecting certain job-irrelevant personal or family information in initial screening; this includes specified relatives' education, occupation and assets. The Act generally applies to workplaces with at least 30 regular employees."
+        ],
+        [
+          "You can negotiate with human resources, but company policies vary, and some traditional employers treat it as a mandatory hiring condition.",
+          "Ask HR for the job-specific necessity and legal basis, negotiate a narrower alternative, and do not sign on another person's behalf. Whether refusal has lawful employment consequences depends on the actual contract, recruitment stage and applicable law. If unclear, seek labor or legal advice before agreeing."
+        ],
+        [
+          "Non-compete clauses must be reasonable in duration, geographic scope, and compensation to be enforceable under local labor standards.",
+          "Under Supreme Court decision 2009Da82244, enforceability depends on the combined circumstances: the employer's legitimate protectable interest, the employee's role, duration, geographical and occupational scope, whether consideration was provided, departure circumstances and public interests. An excessively restrictive agreement can be void; compensation alone is not an automatic validity test."
+        ],
+        [
+          "Employees typically cover any notary or administrative fees associated with compiling their own onboarding documents.",
+          "There is no general rule that every employee must pay guarantee notarization fees. Ask who requires the notarization and who will bear its cost, in writing. Article 9 of the Fair Hiring Procedure Act separately restricts charging applicants recruitment screening expenses, apart from costs of submitting application documents, subject to statutory exceptions."
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Official portal for public administrative services and civil application guidelines.</li>",
+          "<li><a href=\"https://www.law.go.kr/LSW/LsiJoLinkP.do?docType=JO&amp;joNo=000800000&amp;languageType=KO&amp;lsNm=%EC%8B%A0%EC%9B%90%EB%B3%B4%EC%A6%9D%EB%B2%95&amp;paras=1\" rel=\"noopener\" target=\"_blank\">Personal Guarantee Act, Articles 2–8</a>.</li><li><a href=\"https://www.law.go.kr/lsLinkProc.do?joNo=002000&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=10\" rel=\"noopener\" target=\"_blank\">Labor Standards Act, Article 20: predetermined penalties</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">korea.kr</a> Central government announcements and national employment policy updates.</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1034516315\" rel=\"noopener\" target=\"_blank\">Personal Information Protection Act, Articles 15–16</a>.</li><li><a href=\"https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsId=011990\" rel=\"noopener\" target=\"_blank\">Fair Hiring Procedure Act, Articles 3, 4-3 and 9</a>.</li><li><a href=\"https://www.law.go.kr/precInfoP.do?precSeq=215665\" rel=\"noopener\" target=\"_blank\">Supreme Court decision 2009Da82244: non-compete assessment</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Corporate onboarding in Korea frequently requires newly hired professionals to submit specific written security oaths and, in certain traditional firms, personal guarantor documents. For foreign professionals navigating local hiring workflows, understanding these administrative obligations prevents unexpected onboarding delays.",
+        "Traditional guarantor requests may require domestic residents with stable income to act as financial security guarantors.",
+        "Failing to submit required onboarding paperwork before the designated start date can stall employment registration.",
+        "Many enterprises ask incoming staff to execute a written security pledge upon contract signing. This document details confidentiality protocols regarding proprietary technology, client lists, and internal operational data. Violating these pledges can trigger disciplinary action or civil liability under local laws.",
+        "While declining among modern tech firms and multinational corporations, traditional Korean businesses sometimes demand a personal guarantor for new hires handling financial assets or sensitive inventory. Guarantors legally promise to cover financial damages caused by the employee's gross negligence or intentional misconduct.",
+        "Identify whether the company accepts corporate guarantee insurance policies as an alternative to individual human guarantors.",
+        "Confirm the financial liability limits specified within the text before forwarding the document to your guarantor.",
+        "Return the completed, notarized or stamped form to the human resources department prior to your official start date.",
+        "Completed personal information collection and utilization consent forms.",
+        "Written security oath or corporate compliance pledge.",
+        "Guarantor documentation or alternative insurance certificate, if explicitly required by company policy.",
+        "Do not sign blank administrative forms or documents lacking clear liability caps. Ensure that any personal information collected complies with local privacy regulations regarding data retention and third-party sharing.",
+        "You can negotiate with human resources, but company policies vary, and some traditional employers treat it as a mandatory hiring condition.",
+        "Non-compete clauses must be reasonable in duration, geographic scope, and compensation to be enforceable under local labor standards.",
+        "Employees typically cover any notary or administrative fees associated with compiling their own onboarding documents.",
+        "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Official portal for public administrative services and civil application guidelines.</li>",
+        "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">korea.kr</a> Central government announcements and national employment policy updates.</li>"
+      ]
+    }
+  ]
+}
