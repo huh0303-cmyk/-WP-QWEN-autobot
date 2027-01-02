@@ -2058,7 +2058,7 @@
     "published_at_kst": "2027-01-01T17:14:14.054140+09:00"
   },
   "2027-01-02:instagram:english_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "english_sos1",
     "expected_handle": "english_express3",
@@ -2082,10 +2082,13 @@
     },
     "lesson_number": 20,
     "caption": "📚 오늘의 영어 초급 · 20강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① It is seven thirty. · it iz sev-uhn thur-tee\n잇 이즈 세븐 써티 | 일곱 시 삼십 분이에요\nIt is seven thirty.\n\n② Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nTwo tickets, please.\n\n③ Let's meet at eight fifteen. · lets meet at ayt fif-teen\n렛츠 미트 앳 에이트 피프틴 | 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen."
+    "card_text": "① It is seven thirty. · it iz sev-uhn thur-tee\n잇 이즈 세븐 써티 | 일곱 시 삼십 분이에요\nIt is seven thirty.\n\n② Two tickets, please. · too tik-its pleez\n투 티킷츠 플리즈 | 표 두 장 주세요\nTwo tickets, please.\n\n③ Let's meet at eight fifteen. · lets meet at ayt fif-teen\n렛츠 미트 앳 에이트 피프틴 | 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+    "id": "18048611867845346",
+    "public_url": "https://www.instagram.com/p/DhseaT7DFlO/",
+    "published_at_kst": "2027-01-02T22:23:14.176795+09:00"
   },
   "2027-01-02:instagram:korean_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "korean_sos1",
     "expected_handle": "seoultopik1",
@@ -2109,6 +2112,9 @@
     },
     "lesson_number": 20,
     "caption": "📚 오늘의 한국어 초급 · 20강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 지금 일곱 시 반이에요. · jigeum ilgop ssi banieyo\n지금 일곱 씨 바니에요 | 지금 일곱 시 삼십 분이라는 말\nIt is seven thirty now.\n\n② 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 두 장을 요청하는 말\nTwo tickets, please.\n\n③ 여덟 시 십오 분에 만나요. · yeodeol ssi sibo bune mannayo\n여덜 씨 시보 부네 만나요 | 여덟 시 십오 분 약속을 정하는 말\nLet's meet at eight fifteen."
+    "card_text": "① 지금 일곱 시 반이에요. · jigeum ilgop ssi banieyo\n지금 일곱 씨 바니에요 | 지금 일곱 시 삼십 분이라는 말\nIt is seven thirty now.\n\n② 표 두 장 주세요. · pyo du jang juseyo\n표 두 장 주세요 | 표 두 장을 요청하는 말\nTwo tickets, please.\n\n③ 여덟 시 십오 분에 만나요. · yeodeol ssi sibo bune mannayo\n여덜 씨 시보 부네 만나요 | 여덟 시 십오 분 약속을 정하는 말\nLet's meet at eight fifteen.",
+    "id": "18124648103082601",
+    "public_url": "https://www.instagram.com/p/Dhseb9dDPoD/",
+    "published_at_kst": "2027-01-02T22:23:27.322675+09:00"
   }
 }
