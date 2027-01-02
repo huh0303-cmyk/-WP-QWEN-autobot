@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_ktrip365-23aa30ba", "claimed_at": "2027-01-02T11:07:55.975775+09:00", "run_id": 53233746202, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://k-trip365.com/high-speed-regional-commuting-via-the-seoul-subway-gtx-a-opening/", "published_at": "2027-01-02T02:12:01Z"}
