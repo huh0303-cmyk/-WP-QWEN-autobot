@@ -1,1 +1,113 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "seouljournal",
+      "post_id": "8298279278410800134",
+      "title": "Iran Escalation: Leadership Reports Remain Uncertain as South Korea Issues Safety Guidance",
+      "replace": [
+        [
+          "Recent international reports indicate that Iran's Supreme Leader was among the targets of joint Israeli military strikes, alongside widespread structural damage documented across Iranian territory following renewed operations by the United States and Israel. For international observers tracking overseas developments from Seoul, this independent wire-service explainer details the reported military actions and their broader regional footprint.",
+          "As of 2 January 2027, renewed hostilities involving the United States, Israel and Iran have prompted South Korean diplomatic missions to issue safety warnings. Reuters reported that Iran's Supreme Leader, Mojtaba Khamenei, was targeted, but his condition remained unclear. This is a Seoul Journal summary of attributed reporting and official safety guidance, not an independently verified field or wire-service dispatch."
+        ],
+        [
+          "CNN reports Iranian leadership figures, including the Supreme Leader, were targeted in military strikes.",
+          "Reuters reported that Iran's Supreme Leader was targeted; his condition was not independently established by this publication."
+        ],
+        [
+          "Renewed joint operations by the United States and Israel resulted in observable structural damage across Iran.",
+          "South Korean embassy notices confirm renewed regional hostilities; the extent of damage has not been independently verified by Seoul Journal."
+        ],
+        [
+          "According to coverage broadcast by CNN, coordinated military operations involving Israeli forces targeted key high-ranking figures within Iran's political and religious hierarchy, specifically identifying Iran's Supreme Leader. These actions form part of an ongoing series of security engagements involving allied Western and Middle Eastern strategies.",
+          "Reuters published reporting on 2 January about uncertainty over Iran's leadership following renewed U.S.-Israeli operations. Seoul Journal could not independently authenticate the CNN article attributed in the earlier version or confirm the leader's condition. The report should not be read as confirmation of a death or injury."
+        ],
+        [
+          "Documented Regional Damage",
+          "Limits of Damage Verification"
+        ],
+        [
+          "Field reports and satellite imagery cited by major networks show significant structural damage across various provinces in Iran. While specific tactical objectives remain restricted by operational security, local monitoring stations have registered heightened tensions and defensive maneuvers.",
+          "No original imagery, verified location-specific damage assessment or field report was available to this publication when checking the earlier version. The claim of widespread documented structural damage has therefore been removed. Individual claims from parties to the conflict should be independently corroborated."
+        ],
+        [
+          "The escalation prompts immediate reassessments among diplomatic missions and security analysts tracking geopolitical stability. International policy centers evaluate how sustained military exchanges might influence petroleum markets, trade routes, and diplomatic alliances across Asia and Europe.",
+          "For Korean readers, the confirmed practical issue is consular safety. South Korea's Ministry of Foreign Affairs announced a regional safety review involving 15 missions on 2 January. Effects on energy prices, transport or trade are possible, but this article does not establish particular market moves or forecasts."
+        ],
+        [
+          "Readers seeking verified administrative updates and statistical context regarding national policy measures can consult primary government data repositories.",
+          "South Korea's travel safety portal lists Iran under a level-4 travel prohibition, extended through 31 July 2027. Check current official notices and contact the consular safety call center at +82-2-3210-0404 if assistance is needed. The prohibition and emergency advice are separate from news claims about military events."
+        ],
+        [
+          "Monitor verified international wire services and established news agencies for primary event reports.",
+          "Distinguish attributed news reports from official statements and independent evidence; neither is automatically proof of all claims."
+        ],
+        [
+          "Check multiple independent international outlets to corroborate specific tactical claims and damage assessments.",
+          "Cross-check material factual claims, publication dates and source provenance; avoid treating repeated claims as independent confirmation."
+        ],
+        [
+          "CNN reported that Iran's Supreme Leader was among the explicit targets of the military actions.",
+          "Reuters reported that Iran's Supreme Leader Mojtaba Khamenei was targeted. His fate was uncertain in the report; this publication has not independently verified it."
+        ],
+        [
+          "Reports attribute the renewed strikes to coordinated efforts by the United States and Israel.",
+          "The South Korean diplomatic safety notices and Reuters both attribute renewed operations to the United States and Israel, and report a subsequent regional escalation."
+        ],
+        [
+          "Where was structural damage observed?",
+          "Is the scale of damage confirmed?"
+        ],
+        [
+          "Major news networks documented widespread damage across multiple locations within Iran.",
+          "This publication has not verified the scale or location of damage, so no damage estimate is presented."
+        ],
+        [
+          "alt=\"Damaged buildings in Tehran - CNN Reports Iranian Leadership Targets and Infrastructure Damage Following Joint Strikes\"",
+          "alt=\"Illustrative image of damaged buildings; location and date not independently verified\""
+        ],
+        [
+          "height=\"1080\"/></div>",
+          "height=\"1080\"/><p style=\"font-size:.9rem;color:#4b5563;\">Illustrative image; not verified as a photograph of the current events in Iran.</p></div>"
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Official portal for public administrative announcements.</li>",
+          "<li><a href=\"https://www.mofa.go.kr/ye-ko/index.do\" rel=\"noopener\" target=\"_blank\">South Korean Embassy in Yemen</a>: 2 January regional safety notice and Foreign Ministry safety review.</li>"
+        ],
+        [
+          "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">korea.kr</a> Central government news and policy disclosures.</li>",
+          "<li><a href=\"https://www.0404.go.kr/bbs/embsyNtc/1344622/detail?ntnCd=69\" rel=\"noopener\" target=\"_blank\">South Korean Foreign Ministry travel prohibition extension notice</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a> National statistical data and demographic records.</li>",
+          "<li><a href=\"https://www.reuters.com/world/middle-east/us-israel-attacks-raise-question-over-fate-irans-new-supreme-leader-2027-01-02/\" rel=\"noopener\" target=\"_blank\">Reuters, 2 January: uncertainty over Iran's leadership</a> (attributed news reporting, not official confirmation).</li>"
+        ],
+        [
+          "This article is provided for informational purposes only, does not constitute professional security or financial advice, and readers should consult qualified professionals for specific guidance.",
+          "Editorial correction (2 January 2027): the earlier headline and body attributed claims to CNN and asserted widespread damage without providing verifiable original material. Those claims have been narrowed, reporting is explicitly attributed, and the safety guidance is linked to official Korean sources. This article is not professional security or financial advice."
+        ]
+      ],
+      "must_absent": [
+        "Recent international reports indicate that Iran's Supreme Leader was among the targets of joint Israeli military strikes, alongside widespread structural damage documented across Iranian territory following renewed operations by the United States and Israel. For international observers tracking overseas developments from Seoul, this independent wire-service explainer details the reported military actions and their broader regional footprint.",
+        "CNN reports Iranian leadership figures, including the Supreme Leader, were targeted in military strikes.",
+        "Renewed joint operations by the United States and Israel resulted in observable structural damage across Iran.",
+        "According to coverage broadcast by CNN, coordinated military operations involving Israeli forces targeted key high-ranking figures within Iran's political and religious hierarchy, specifically identifying Iran's Supreme Leader. These actions form part of an ongoing series of security engagements involving allied Western and Middle Eastern strategies.",
+        "Documented Regional Damage",
+        "Field reports and satellite imagery cited by major networks show significant structural damage across various provinces in Iran. While specific tactical objectives remain restricted by operational security, local monitoring stations have registered heightened tensions and defensive maneuvers.",
+        "The escalation prompts immediate reassessments among diplomatic missions and security analysts tracking geopolitical stability. International policy centers evaluate how sustained military exchanges might influence petroleum markets, trade routes, and diplomatic alliances across Asia and Europe.",
+        "Readers seeking verified administrative updates and statistical context regarding national policy measures can consult primary government data repositories.",
+        "Monitor verified international wire services and established news agencies for primary event reports.",
+        "Check multiple independent international outlets to corroborate specific tactical claims and damage assessments.",
+        "CNN reported that Iran's Supreme Leader was among the explicit targets of the military actions.",
+        "Reports attribute the renewed strikes to coordinated efforts by the United States and Israel.",
+        "Where was structural damage observed?",
+        "Major news networks documented widespread damage across multiple locations within Iran.",
+        "alt=\"Damaged buildings in Tehran - CNN Reports Iranian Leadership Targets and Infrastructure Damage Following Joint Strikes\"",
+        "height=\"1080\"/></div>",
+        "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Official portal for public administrative announcements.</li>",
+        "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">korea.kr</a> Central government news and policy disclosures.</li>",
+        "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a> National statistical data and demographic records.</li>",
+        "This article is provided for informational purposes only, does not constitute professional security or financial advice, and readers should consult qualified professionals for specific guidance."
+      ]
+    }
+  ]
+}
