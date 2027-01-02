@@ -1,34 +1,106 @@
 {
- "site": "https://kfinance365.com",
- "secret": "KFINANCE365COM",
- "patches": [
-  {
-   "id": 5275,
-   "title": "Building a Credit History in Korea as a Foreign Expat"
-  },
-  {
-   "id": 5017,
-   "title": "Korea's Stock Market Stabilization Fund: Purpose, Activation, and Market Impact",
-   "replace": [
-    [
-     "the 증안펀드 (Stock Market Stabilization Fund)",
-     "the Stock Market Stabilization Fund (known in Korean as 증안펀드)"
-    ],
-    [
-     "the 증안펀드",
-     "the stabilization fund"
-    ],
-    [
-     "The 증안펀드",
-     "The stabilization fund"
-    ],
-    [
-     "With 증안펀드 Activation",
-     "With Fund Activation"
-    ]
-   ],
-   "fix_meta": true
-  }
- ],
- "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
+  "site": "https://kfinance365.com",
+  "secret": "KFINANCE365COM",
+  "patches": [
+    {
+      "id": 5314,
+      "title": "Hana Bank Overseas Remittance: Hana EZ Options for Foreign Residents",
+      "excerpt": "Compare Hana Bank’s documented Hana EZ remittance methods, their eligibility, fees, exchange rates and transfer conditions. Verify current terms before transferring money overseas.",
+      "replace": [
+        [
+          "What is the core mechanism of the Hana Bank Fast-Fit remittance service?",
+          "Which overseas remittance services does Hana Bank document?"
+        ],
+        [
+          "Hana Bank Fast-Fit remittance review highlights a streamlined international money transfer channel designed for expatriates who need speed and predictable pricing. This digital service integrates directly into the bank mobile application to reduce manual paperwork and shorten processing windows. Users can execute cross-border transfers without visiting a physical branch by completing identity checks digitally. Foreign residents often utilize this mechanism to send living allowances or salary savings back to their home countries. The underlying network connects major international banking clearing houses to minimize intermediary fees.",
+          "<strong>Editorial correction:</strong> The earlier article used an unverified product name. Hana Bank's official documentation describes <a href=\"https://m.kebhana.com/cont/hidden/html/page/IFC-NM-05.html\">Hana EZ overseas remittance options</a>, including transfers to an overseas bank account and certain Western Union services. We review these documented options rather than treating an unverified service as a bank product. Eligibility, costs and delivery times depend on the transfer route, destination and customer status."
+        ],
+        [
+          "Digital remittance channels require stable authentication credentials issued by authorized domestic telecommunication providers or resident registration cards.",
+          "Check the bank's identity verification and mobile banking registration instructions. Eligibility differs by account, recipient, nationality/residency, purpose and designated foreign-exchange bank status."
+        ],
+        [
+          "Hana Bank applies tiered service charges based on the transfer volume and the destination currency. Exchange rate markups vary daily according to interbank currency market fluctuations observed during market hours.",
+          "Hana Bank's available fee and conversion arrangements differ by service. Compare the amount paid in KRW and the actual amount expected at the destination; a bank-account transfer can involve intermediary and receiving-bank charges, while a specific Western Union option may use a separate fee and currency conversion arrangement."
+        ],
+        [
+          "What is the maximum transfer limit for the Hana Bank Fast-Fit service?",
+          "What is the maximum transfer limit?"
+        ],
+        [
+          "Hana Bank Fast-Fit",
+          "Hana EZ / eligible Western Union options"
+        ],
+        [
+          "1 to 3 Business Days",
+          "Depends on receiving bank, route and checks"
+        ],
+        [
+          "Same Day or Instant",
+          "Depends on service and eligibility; not guaranteed"
+        ],
+        [
+          "Branch Visit Required",
+          "Online, app or branch depending on eligibility"
+        ],
+        [
+          "Upfront Fee Display",
+          "Check quoted fees and expected amount received"
+        ],
+        [
+          "Extensive Paperwork",
+          "Documentation varies by purpose and customer"
+        ],
+        [
+          "Digital Verification",
+          "App verification and supporting documents when required"
+        ],
+        [
+          "Accessing digital remittance platforms requires a valid alien registration card and an active domestic bank account. Foreign residents must complete an initial identity verification process within the mobile application. Employment verification documents or proof of domestic income may be requested for large annual transfer volumes.",
+          "Eligible foreign residents should check their valid identification, own account and foreign-exchange designation requirements. For example, Hana Bank's <a href=\"https://image.kebhana.com/cont/download/documents/manual/0000020250718_20250718_m.pdf\">2025 Western Union wallet transfer disclosure</a> describes wage remittances by eligible foreign customers with Hana designated for that foreign-exchange purpose; it sets a maximum of USD 7,000 equivalent per transfer in that specific published version. Other routes have different limits, documentation and destination eligibility. Confirm the currently applicable disclosure before sending."
+        ],
+        [
+          "Foreign nationals must ensure their registered salary details match the declared remittance purposes. Exceeding designated annual limits without proper supporting documentation can trigger temporary account suspensions.",
+          "Declare the actual purpose of the transfer, and check any applicable designation or documentary requirement. The bank may request additional information, delay or decline a transfer when eligibility or regulatory checks are unresolved; an account suspension is not an automatic outcome."
+        ],
+        [
+          "Initiating a transfer begins by logging into the official mobile banking application and navigating to the global transfer menu. Users select the destination country, input the recipient account details, and specify the exact transfer amount. The system automatically calculates the applicable exchange rate and total fees in real time. Final authorization requires entering a secure mobile PIN or completing biometric verification. Transaction tracking tools allow senders to monitor the progress of funds until delivery.",
+          "Open Hana EZ only through Hana Bank's official app information and choose an eligible transfer option. Confirm the recipient name, bank/country or eligible receiving channel, currency, amount and purpose. Review the exchange rate, fees, estimated receipt and any cancellation restrictions before authorizing. Hana's official guide describes tracking for eligible account remittances. If the route or customer status needs additional checks, consult the bank's branch or official customer service."
+        ],
+        [
+          "Transfer limits depend on the user",
+          "Limits depend on the transfer product and purpose; they also depend on the user"
+        ],
+        [
+          "How long does a Fast-Fit transfer take to reach an overseas account?",
+          "How long does an overseas remittance take?"
+        ],
+        [
+          "Most transfers process within minutes or on the same business day depending on the destination country and receiving bank operating hours.",
+          "There is no universal delivery guarantee. The wallet service documentation describes possible rapid delivery after successful authentication for eligible routes, while ordinary bank transfers can take longer due to weekends, intermediaries, recipient checks or bank processing."
+        ],
+        [
+          "The mobile application displays upfront exchange rates and service fees before final confirmation, minimizing unexpected costs.",
+          "Review the quoted rate and fee before authorizing, and ask whether intermediary or receiving-bank deductions can affect the actual amount received. Some specific wallet options have their own published fees and conversion terms."
+        ],
+        [
+          "Users must hold an active resident account and valid identification, though specific documentation requirements vary by visa type and transfer volume.",
+          "Eligibility depends on the chosen transfer product and purpose, including whether it is a salary remittance and whether a designated foreign-exchange bank is required. Verify the appropriate documentation on Hana Bank's <a href=\"https://m.kebhana.com/cont/hidden/html/page/IFC-NM-08.html\">official remittance designation guide</a>."
+        ]
+      ],
+      "must_absent": [
+        "Fast-Fit",
+        "Same Day or Instant",
+        "Branch Visit Required",
+        "can trigger temporary account suspensions"
+      ],
+      "tags_remove": [
+        10,
+        645,
+        1474
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Correct unsupported product name and timing/fee/eligibility assumptions from official Hana Bank information. Exact post5314; preserve URL, image, status; remove only irrelevant/misleading tags."
 }
