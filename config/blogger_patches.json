@@ -1,1 +1,159 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "jobkorea365",
+      "post_id": "4828002028846956597",
+      "replace": [
+        [
+          "Female employees undergoing childbirth in South Korea are legally guaranteed a minimum of 90 consecutive days of statutory maternity leave, with at least 45 calendar days allocated immediately following the delivery date. Wage compensation during maternity leave is paid through a combination of employer payroll and the Employment Insurance Fund, ensuring that qualifying workers receive financial support based on statutory calculation standards. Male and female employees with children under eight years old or in the second grade of elementary school or below are additionally entitled to up to one year of childcare leave per child, provided they meet minimum enrollment conditions under the Employment Insurance Act.",
+          "Under Article 74 of the Labor Standards Act, maternity leave is 90 days, 100 days for a qualifying premature birth, or 120 days for a multiple pregnancy. At least 45 days are allocated after birth, or 60 days for multiple pregnancy. Under Article 19 of the Equal Employment and Work-Family Balance Act, eligible workers caring for a child aged eight or younger or in grade two or below may request up to one year of childcare leave, extendable by up to six months in specified cases. Entitlement to leave is distinct from eligibility for Employment Insurance benefits."
+        ],
+        [
+          "Maternity leave lasts a mandatory minimum of 90 consecutive calendar days, which increases to 120 days for multiple births such as twins or triplets.",
+          "Maternity leave is 90 calendar days, 100 days for a qualifying premature birth, or 120 days for a multiple pregnancy."
+        ],
+        [
+          "At least 45 consecutive calendar days of maternity leave must be scheduled after the delivery date to protect maternal recovery.",
+          "At least 45 days of maternity leave must be scheduled after birth, or at least 60 days for multiple pregnancy."
+        ],
+        [
+          "Employer wage obligations cover the first 60 days of maternity leave for standard employers, while the Employment Insurance Fund covers the remaining 30 days and provides allowance support for qualifying small and medium enterprises.",
+          "The first 60 days (75 for multiple pregnancy) are legally paid leave. Employment Insurance can fund eligible benefits subject to applicable limits, including support to qualifying priority-support enterprises; employers must cover any required difference during the paid period."
+        ],
+        [
+          "Childcare leave allows eligible parents up to 12 months of leave per child, supported by monthly childcare leave allowances calculated from average ordinary wages.",
+          "Eligible childcare leave is generally up to 12 months per child, with an additional six months for specified qualifying cases. Benefit eligibility and amounts are assessed separately."
+        ],
+        [
+          "Employers are strictly prohibited from terminating employees during maternity or childcare leave, or within 30 days after the employee returns to active service.",
+          "Different protections apply: dismissal during maternity leave and the following 30 days is generally prohibited subject to statutory exceptions; dismissal or disadvantageous treatment because of childcare leave and dismissal during childcare leave are prohibited subject to the statutory exception."
+        ],
+        [
+          "When an employee gives birth to twins, triplets, or more, the mandatory maternity leave duration expands to 120 consecutive calendar days.",
+          "A qualifying premature birth permits 100 days, while a multiple pregnancy permits 120 days."
+        ],
+        [
+          "the post-delivery block of 45 mandatory days remains strictly protected under statutory regulations.",
+          "the required post-delivery period of at least 45 days (60 for multiple pregnancy) remains protected."
+        ],
+        [
+          "Statutory protection also extends to employees who experience a miscarriage or stillbirth after 16 weeks of pregnancy. The length of statutory leave granted in such cases depends on the gestational age at the time of the event. For example, a miscarriage occurring between 16 and 21 weeks guarantees 30 days of statutory leave, while a loss occurring at 28 weeks or beyond guarantees 90 calendar days of protective leave to facilitate physical and psychological recovery.",
+          "Eligible miscarriage or stillbirth leave also applies before 16 weeks. Under Article 43 of the Enforcement Decree, qualifying cases at 15 weeks or less receive up to 10 days from the event; 16–21 weeks up to 30 days, 22–27 weeks up to 60 days, and 28 weeks or more up to 90 days. The worker should request leave with the required medical documentation and confirm the statutory conditions."
+        ],
+        [
+          "Each qualifying parent working at an enterprise is individually entitled to up to one year of childcare leave per child, meaning both eligible parents can utilize their respective one-year entitlements sequentially or concurrently, subject to statutory filing procedures.",
+          "Each qualifying parent may generally take up to one year per child. An additional period of up to six months is available where both parents each use at least three months for the same child, or for qualifying single parents or parents of children with a qualifying disability. The employer may refuse the application in the statutory continuous-employment exception (less than six months); verify with the labor authority."
+        ],
+        [
+          "a cumulative employment insurance enrollment period of at least 180 days prior to the start date of the requested leave.",
+          "at least 180 aggregate insured-unit days before the start of eligible childcare leave, not simply 180 calendar days of enrollment."
+        ],
+        [
+          "<td>Employer (Days 1–60) / Employment Insurance (Days 61–90)</td>\n<td>100% Ordinary Wage Level</td>",
+          "<td>Employer (Days 1–60) / qualifying Employment Insurance support</td>\n<td>Employer paid-leave obligations; government benefit is subject to eligibility and caps</td>"
+        ],
+        [
+          "<td>Employer (Days 1–75) / Employment Insurance (Days 76–120)</td>\n<td>100% Ordinary Wage Level</td>",
+          "<td>Employer (Days 1–75) / qualifying Employment Insurance support</td>\n<td>Employer paid-leave obligations; government benefit is subject to eligibility and caps</td>"
+        ],
+        [
+          "<td>Up to 12 Months per Parent per Child</td>",
+          "<td>Up to 12 months; up to 18 months if extension conditions are met</td>"
+        ],
+        [
+          "The employee must submit a written request for maternity or childcare leave to their employer at least 30 days before the intended start date. In emergency situations such as sudden labor or hospitalization, this notice period can be reduced.",
+          "Submit the applicable application and supporting evidence. Childcare leave application is generally due 30 days before commencement, with defined shorter-deadline exceptions. Maternity and miscarriage leave have distinct procedures; do not assume the same notice rule applies to both."
+        ],
+        [
+          "Article 23 of the Labor Standards Act and Article 19 of the Gender Equality Employment Act state that an employer cannot dismiss or terminate an employee during maternity leave or childcare leave. Furthermore, this dismissal ban extends for 30 days immediately following the conclusion of the statutory leave period.",
+          "Article 23 of the Labor Standards Act generally prohibits dismissal during maternity leave and for 30 days thereafter, with statutory exceptions. Article 19 of the Equal Employment and Work-Family Balance Act separately prohibits dismissal and other disadvantageous treatment for taking childcare leave, and dismissal during the leave except where business continuation is impossible. The 30-day post-leave rule is not a blanket childcare-leave rule."
+        ],
+        [
+          "Any dismissal, involuntary retirement, or adverse administrative action taken against an employee during this restricted period is legally void and constitutes a criminal violation under labor legislation, carrying penalties including severe fines or imprisonment.",
+          "A violation may lead to legal remedies and penalties depending on the provision and facts. Seek independent labor advice rather than assuming every action is automatically resolved or criminal."
+        ],
+        [
+          "Confirm that total employment insurance enrollment exceeds 180 cumulative days prior to the start of statutory leave.",
+          "Verify the applicable Employment Insurance insured-unit-day requirement: generally at least 180 before childcare leave begins or at least 180 by the end of maternity leave, with additional benefit-specific conditions."
+        ],
+        [
+          "Verify that the requested maternity leave schedule guarantees at least 45 consecutive days after the actual date of childbirth.",
+          "Verify the required minimum post-birth maternity period: 45 days, or 60 days for multiple pregnancy."
+        ],
+        [
+          "Yes. Foreign employees working under lawful employment status who are enrolled in the national Employment Insurance system are entitled to the exact same statutory maternity leave protections and childcare leave allowances as local workers, provided they meet the minimum 180-day insurance coverage threshold.",
+          "Foreign workers may benefit from applicable statutory leave protections. Employment Insurance benefit eligibility must be checked separately, including visa-specific insurance coverage, insured-unit days and other conditions. The 180-day rule is not a universal prerequisite to statutory maternity leave itself."
+        ],
+        [
+          "For qualifying small and medium enterprises designated as priority support enterprises, the Employment Insurance Fund pays the maternity leave allowance for the entire 90-day period up to statutory monthly maximum caps, relieving the employer of direct wage payments provided insurance filing steps are properly completed.",
+          "For qualifying priority-support enterprises, Employment Insurance can provide benefits during the full applicable leave period, subject to eligibility and caps. During the first 60 days (75 for multiple pregnancy), the employer still owes any difference between legally required ordinary wages and the benefit paid. Confirm the current allowance cap and details through Work24."
+        ],
+        [
+          "<p>As of: March 2026</p>",
+          "<p>Legal references checked: January 2, 2027. <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025590483\">Labor Standards Act Article 74</a>; <a href=\"https://www.law.go.kr/lsLinkProc.do?joNo=004300&amp;lsClsCd=L&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11\">Enforcement Decree Article 43</a>; <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1034869287\">Childcare leave Article 19</a>; <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1031433897\">Employment Insurance Article 70</a>; <a href=\"https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&amp;recordCountPerPage=12&amp;systClId=SC00000246&amp;systId=SI00000406\">Work24 maternity leave benefits</a>.</p>"
+        ]
+      ],
+      "must_absent": [
+        "after 16 weeks of pregnancy",
+        "this dismissal ban extends for 30 days immediately following the conclusion of the statutory leave period",
+        "relieving the employer of direct wage payments"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "7837911950811151731",
+      "replace": [
+        [
+          "Employers are legally obligated to register foreign staff within 14 days of the commencement of their employment contract.",
+          "Reporting deadlines vary by insurance scheme. For example, the National Pension Service generally requires applicable workplace and acquisition reports by the 15th of the following month; verify the deadline for each required scheme."
+        ],
+        [
+          "As of February 2026, foreign employees who hold valid work visas and are formally employed by a company are required to participate in the social insurance system.",
+          "Foreign employees may be covered by the major schemes, but the exact requirements depend on employment, residence status, reciprocity, treaties and other statutory conditions. A work visa alone does not establish identical eligibility under all schemes."
+        ],
+        [
+          "Enrollment is generally mandatory for foreign workers aged 18 to 60. However, if a worker's home country has a social security agreement with Korea, they may be exempt from contributions if they provide a certificate of coverage from their home nation.",
+          "National Pension workplace coverage generally concerns eligible foreign workers aged at least 18 and under 60. Exclusions may follow from visa status, reciprocity, social security agreements and other rules; check the NPS country and coverage guidance, including any required certificate."
+        ],
+        [
+          "Foreign residents who have stayed in Korea for more than six months are typically required to enroll in the National Health Insurance scheme as workplace subscribers if they are employed.",
+          "Eligible foreign employees of covered workplaces may qualify for workplace health insurance without a universal six-month waiting period. The six-month residence condition generally relates to regional subscribers, subject to exceptions. Confirm eligibility or an approved exemption with NHIS."
+        ],
+        [
+          "This is mandatory for all employees, regardless of nationality or visa status.",
+          "Industrial accident insurance generally covers employees in covered work regardless of nationality, subject to statutory scope and exceptions."
+        ],
+        [
+          "Submit the \"Acquisition of Eligibility\" report to the relevant insurance office within 14 days of the employment start date.",
+          "Submit the acquisition reports and any other required documents by the applicable deadline for each insurance scheme."
+        ],
+        [
+          "Register the employee with the four major insurance offices within the 14-day statutory window.",
+          "Identify the applicable insurance schemes, exemptions and individual reporting deadlines, and register eligible employees accordingly."
+        ],
+        [
+          "<td>4.5%</td>\n<td>4.5%</td>",
+          "<td>5.0% (2027)</td>\n<td>5.0% (2027)</td>"
+        ],
+        [
+          "<td>Approx. 3.5%</td>\n<td>Approx. 3.5%</td>",
+          "<td>3.595% (2027)</td>\n<td>3.595% (2027)</td>"
+        ],
+        [
+          "Exemption is not automatic; it requires documentation from the home country's social security authority.",
+          "An exclusion can arise from different statutory rules; a certificate of coverage may be needed under an applicable social security agreement. Confirm the grounds and documentation with NPS."
+        ],
+        [
+          "<p>As of: February 2026</p>",
+          "<p>Checked January 2, 2027: <a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0035M0.do?menuId=MN24001112\">NPS foreigner coverage</a>; <a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108\">NPS 2027 pension rates</a> (10% total, 5% each); <a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do\">NPS reporting deadlines</a>; <a href=\"https://www.nhis.or.kr/english/wbheaa02900m01.do\">NHIS foreigner eligibility</a>; <a href=\"https://edi.nhis.or.kr/portal/images/popup/20261208_pop01longdesc.html\">NHIS 2027 rates</a> (7.19% health insurance, split equally for covered employees, with separate long-term care premium); <a href=\"https://www.law.go.kr/lsInfoP.do?efYd=20260918&amp;lsiSeq=288717\">Employment Insurance Enforcement Decree</a>. Contribution rates depend on the applicable scheme and individual circumstances.</p>"
+        ]
+      ],
+      "must_absent": [
+        "Employers are legally obligated to register foreign staff within 14 days",
+        "within the 14-day statutory window",
+        "<td>4.5%</td>",
+        "who have stayed in Korea for more than six months are typically required to enroll"
+      ]
+    }
+  ]
+}
