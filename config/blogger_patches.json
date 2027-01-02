@@ -1,1 +1,156 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kcrypto365",
+      "post_id": "2576625325240816734",
+      "replace": [
+        [
+          "Crypto asset staking rewards and yield-generating deposit products on regulated Korean exchanges operate under strict financial oversight designed to separate user custody from corporate balance sheets.",
+          "Virtual asset staking and other yield offerings may be subject to Korean user protection requirements depending on their structure. Not every product marketed as staking is permitted, available, or safe; returns and principal value can both fall."
+        ],
+        [
+          "Exchanges are required to separate customer deposits and staked assets from operational funds.",
+          "Korean virtual asset service providers have statutory custody and actual-holding duties; the FSC distinguishes permitted structures from those that transfer entrusted user assets to a third party."
+        ],
+        [
+          "On regulated Korean exchanges, platform-facilitated staking allows users to participate in these network mechanisms directly through their verified exchange accounts. Unlike decentralized finance protocols operating outside domestic jurisdiction, exchange-backed yield and staking products integrate compliance checks, real-name account linkages, and asset segregation mandates established by financial regulators.",
+          "A registered Korean exchange may offer staking services only within the applicable regulatory requirements. The FSC explains that staking is not prohibited in every form, but entrusted user assets must be actually held in the same type and quantity under Article 7(2) of the Virtual Asset User Protection Act; structures transferring those assets to a third party for operation or staking are prohibited. Verify the particular arrangement instead of assuming all exchange products are authorized."
+        ],
+        [
+          "When a user opts into a staking program on a licensed exchange, the platform delegates the digital assets to supported proof-of-stake networks or validator nodes. The network generates rewards proportionally to the locked volume, which the exchange distributes to participants after deducting operational fees. Regulatory standards require exchanges to maintain transparent disclosures regarding validator performance, slashing risks, and exact payout schedules so users can evaluate potential asset lockups.",
+          "Staking mechanisms vary by network and product. A platform may calculate rewards, deductions and withdrawal restrictions according to its terms and network rules, subject to legal custody requirements. Check relevant disclosures, fees, validator or protocol risks, possible penalties or loss, and lock-up conditions; neither the reward rate nor the asset's market value is guaranteed."
+        ],
+        [
+          "For individual users, participating in domestic yield programs requires completing mandatory real-name account verification tied to partnered commercial banks.",
+          "Identity verification and applicable banking requirements depend on the service and transaction type. Check the specific platform's lawful registration and terms; a registered service provider is not automatically authorized to offer every yield product."
+        ],
+        [
+          ">Steps to participate safely in exchange staking</a>",
+          ">Risk checks before considering exchange staking</a>"
+        ],
+        [
+          ">Steps to participate safely in exchange staking</h2>",
+          ">Risk checks before considering exchange staking</h2>"
+        ],
+        [
+          "should follow a structured verification process to minimize operational risks",
+          "should check these factors, which do not eliminate investment risks"
+        ],
+        [
+          "Complete real-name banking authentication through the platform's partner commercial bank.",
+          "Confirm legitimate identity and banking requirements for the specific service; never disclose credentials to an intermediary."
+        ],
+        [
+          "Monitor distributed rewards through the platform account dashboard and maintain transaction records for tax compliance.",
+          "Retain records of rewards, costs, disposal and lending transactions. Under the December 22, 2026 Income Tax Act amendment, the new individual virtual asset transfer and lending income tax provisions apply from January 1, 2029; the 2027–2028 preparatory transaction-reporting period is separate. The treatment of individual staking rewards or other income depends on the arrangement and taxpayer circumstances, so consult a qualified tax adviser rather than assuming every reward is tax-free until 2029."
+        ],
+        [
+          "Confirm the exchange maintains a one-to-one reserve ratio for staked assets.",
+          "Check evidence that the provider complies with its statutory actual-holding duty and the specific product structure with Korean regulatory guidance; this is not a guarantee of solvency or reimbursement."
+        ],
+        [
+          "No, rewards depend on blockchain network performance and protocol rules, meaning payout rates fluctuate constantly.",
+          "No. Reward rates depend on network rules, product terms and fees, while token prices can fall sharply. Slashing, access restrictions, protocol failure, and provider risks may lead to loss of principal."
+        ],
+        [
+          "Most platforms enforce unbonding periods determined by the underlying blockchain network before assets become available for withdrawal.",
+          "Some networks and providers impose unbonding or withdrawal delays; check the exact terms, including circumstances in which access can be limited or suspended."
+        ],
+        [
+          "<li><a href=\"https://fsc.go.kr/\" rel=\"noopener\" target=\"_blank\">fsc.go.kr</a> Policy updates regarding virtual asset business oversight and market regulations</li>",
+          "<li><a href=\"https://www.fsc.go.kr/po020201/83942\" rel=\"noopener\" target=\"_blank\">Financial Services Commission: virtual asset staking and actual-holding requirements</a>.</li><li><a href=\"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292829\" rel=\"noopener\" target=\"_blank\">Income Tax Act, amended December 22, 2026</a>: check the supplementary provisions on timing of virtual asset income tax and reporting.</li>"
+        ]
+      ],
+      "must_absent": [
+        "When a user opts into a staking program on a licensed exchange",
+        "the platform delegates the digital assets",
+        "participating in domestic yield programs requires completing mandatory",
+        "one-to-one reserve ratio for staked assets"
+      ]
+    },
+    {
+      "site_key": "oliveyoung",
+      "post_id": "6534208651889391227",
+      "replace": [
+        [
+          "Galactomyces filtrates provide a watery texture that absorbs instantly without heavy surface residue.",
+          "Many galactomyces essences are lightweight, but absorption and residue depend on the whole formula."
+        ],
+        [
+          "Snail mucin secretions feature a high-viscosity stringy texture that forms a protective hydrating cushion.",
+          "Many snail secretion filtrate essences feel viscous or stringy; the finished product's humectants and other ingredients influence hydration."
+        ],
+        [
+          "Ferment formulas target dullness and mild sebum regulation through nutrient-dense yeast byproducts.",
+          "Some ferment formulations are marketed for a brighter-looking complexion; results depend on the specific product, and sebum regulation is not established for every formula."
+        ],
+        [
+          "Secretion formulas focus on moisture retention and physical barrier smoothing using natural glycoprotein complexes.",
+          "Some snail secretion filtrate formulas are marketed as moisturizing products, but texture or ingredient origin alone does not establish skin-barrier repair."
+        ],
+        [
+          "Ideal Skin Type",
+          "Potential texture preference"
+        ],
+        [
+          "Oily, combination, and dull complexions",
+          "People preferring a lighter finish"
+        ],
+        [
+          "Dry, dehydrated, and compromised barriers",
+          "People preferring a thicker moisturizing feel (not treatment for irritated skin)"
+        ],
+        [
+          "Yeast peptide byproducts and amino acids",
+          "Ferment filtrate; composition varies"
+        ],
+        [
+          "Mucin glycoproteins, hyaluronic acid traces",
+          "Snail secretion filtrate; composition varies"
+        ],
+        [
+          "Galactomyces ferment filtrate derives from fermented yeast cultivation, producing a liquid rich in vitamins, amino acids, and organic acids. This ingredient is typically chosen by shoppers seeking a clear, non-sticky finish that layers easily beneath heavier creams and sunscreens.",
+          "Galactomyces ferment filtrate is derived from fermentation; the precise composition and sensory feel depend on the process and finished formula. Laboratory research on keratinocytes and skin explants has investigated potential barrier-related effects, but this does not demonstrate universal clinical effects in finished cosmetics. A separate pigmentation study used a combination serum, so it cannot isolate the effect of galactomyces."
+        ],
+        [
+          "Snail secretion filtrate utilizes purified mucin harvested under controlled conditions. Its complex protein structure creates a dense web on the skin surface, making it a reliable option for individuals dealing with localized flaking or minor surface irritation.",
+          "Snail secretion filtrate is a cosmetic ingredient; some products feel thick or moisturizing. A small controlled study of specific snail-secretion products reported changes in photoaged skin texture, but this does not establish that all snail mucin products treat flaking, irritation or a damaged skin barrier. Stop an irritating product rather than using it to treat a reaction."
+        ],
+        [
+          "Patch test the essence on the inner forearm for forty-eight hours to check for individual yeast or protein sensitivities.",
+          "Following American Academy of Dermatology guidance, test a normal amount on a small area of the forearm or elbow twice daily for seven to ten days, using the product as directed. Stop and gently wash it off if a reaction occurs; seek care if severe or persistent. This home test cannot rule out all allergies."
+        ],
+        [
+          "Apply a single drop to clean, damp skin after cleansing and toning to maximize fluid absorption.",
+          "Follow the product's directions and introduce only one new product at a time to help identify any reaction."
+        ],
+        [
+          "Check ingredient deck order to ensure the named ferment or secretion appears within the first three positions.",
+          "Read the full ingredient list; position alone does not establish an ingredient's concentration, effectiveness or tolerability."
+        ],
+        [
+          "Assess climate humidity; watery galactomyces suits humid weather, while mucin excels in dry environments.",
+          "Compare the finished product's feel, moisturizing ingredients and your skin's needs in the local climate."
+        ],
+        [
+          "Neither ingredient acts as a direct chemical exfoliant, so they generally do not cause structural skin purging.",
+          "Neither ingredient name alone identifies an exfoliating formula. Other actives or irritants in the product may trigger reactions; do not assume redness, burning or new breakouts are beneficial purging. Stop an irritating product and consult a dermatologist if symptoms persist."
+        ],
+        [
+          "A standard one-hundred-milliliter bottle lasts approximately two to three months with standard twice-daily application.",
+          "Bottle life varies with dispensing size, frequency and the amount used; follow the label and do not rely on a universal duration."
+        ],
+        [
+          "<li><a href=\"https://mfds.go.kr/\" rel=\"noopener\" target=\"_blank\">mfds.go.kr</a> verify cosmetic safety guidelines and ingredient regulatory standards in South Korea</li>",
+          "<li><a href=\"https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products\" rel=\"noopener\" target=\"_blank\">American Academy of Dermatology</a>: skin care product testing and signs of reactions.</li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/38924095/\" rel=\"noopener\" target=\"_blank\">Galactomyces laboratory research</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/33938432/\" rel=\"noopener\" target=\"_blank\">combination serum trial</a>: ingredient-specific effects cannot be generalized to all products.</li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/23652894/\" rel=\"noopener\" target=\"_blank\">Small randomized trial of specific snail secretion products</a>.</li><li><a href=\"https://mfds.go.kr/\" rel=\"noopener\" target=\"_blank\">MFDS</a>: South Korean cosmetic safety and ingredient regulations.</li>"
+        ]
+      ],
+      "must_absent": [
+        "for forty-eight hours",
+        "making it a reliable option for individuals",
+        "excels in dry environments",
+        "appears within the first three positions"
+      ]
+    }
+  ]
+}
