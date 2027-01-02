@@ -1,1 +1,175 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kskin365",
+      "post_id": "3841435977076339461",
+      "replace": [
+        [
+          "Epidermal Growth Factor (EGF), designated as Oligopeptide-1 in cosmetic nomenclature, functions as a cell-signaling protein that binds to specific receptors on keratinocytes and fibroblasts to stimulate cellular proliferation and tissue repair. For skincare readers examining active formulations, understanding this peptide's biochemical pathways helps clarify how advanced K-Beauty serums support surface renewal without mechanical exfoliation.",
+          "Epidermal growth factor (EGF) is a signaling protein that can activate the epidermal growth factor receptor (EGFR) in responsive cells. Some cosmetic formulations contain recombinant EGF or related peptide ingredients; verify the exact ingredient name and identity on the product. Biological activity in cells is not proof that a serum reaches living skin cells or repairs damaged tissue. This guide distinguishes the proposed mechanism from the evidence for cosmetic use."
+        ],
+        [
+          "Oligopeptide-1 acts through specific tyrosine kinase receptors to trigger downstream cellular regeneration pathways.",
+          "EGF activates EGFR, a receptor tyrosine kinase, in responsive cells; ingredient identity, potency and delivery determine whether a specific preparation is active."
+        ],
+        [
+          "Formulation vehicle pH and preservative systems directly influence peptide longevity and bio-availability on the stratum corneum.",
+          "Formulation pH, preservatives and storage can affect stability, but skin penetration and clinical performance require separate product-specific evidence."
+        ],
+        [
+          "When applied topically, Oligopeptide-1 interacts primarily with the epidermal growth factor receptor located on the outer membrane of target skin cells. This binding action initiates a cascade of intracellular phosphorylation events, signaling basal cells to divide and migrate toward the upper layers of the skin. Laboratory assays demonstrate that this receptor-mediated signaling supports normal epidermal turnover rates, which naturally decline with chronological aging.",
+          "In cellular systems, EGF binding to EGFR can activate intracellular signaling involved in growth and migration. An intact stratum corneum is a barrier to proteins, however, so a topical cosmetic does not necessarily expose basal keratinocytes to biologically active EGF. Laboratory mechanisms should not be presented as demonstrated increases in skin renewal from every cosmetic serum."
+        ],
+        [
+          "To address this, formulators often encapsulate Oligopeptide-1 within liposomal carriers or protective lipid matrices. These delivery systems safeguard the peptide from ambient oxidation and premature hydrolysis, ensuring the active constituent remains intact until it reaches the upper epidermis.",
+          "Some formulations investigate encapsulation or other protective vehicles. Such methods may improve stability in particular preparations, but no delivery system guarantees that active EGF reaches living epidermis. Stability and penetration need to be demonstrated for the finished product."
+        ],
+        [
+          "Unlike simple humectants, effective concentrations of growth factor peptides are typically measured in microgram amounts rather than broad percentage ranges. High-purity raw materials require precise verification via high-performance liquid chromatography to confirm molecular size consistency. Consumers reviewing ingredient decks should note that peptide efficacy depends heavily on upstream purification standards rather than mere label placement.",
+          "There is no established universal effective cosmetic EGF concentration. Micrograms, percentage concentration and biological activity are distinct measurements. Analytical purity tests do not by themselves establish biological potency or clinical benefit. Look for the ingredient identity, finished-product stability data and controlled human studies of the specific formulation rather than assuming efficacy from ingredient order or concentration."
+        ],
+        [
+          "Apply water-based essences or low-viscosity toners to prep the stratum corneum for subsequent actives.",
+          "A toner or essence is optional; it is not necessary to make EGF penetrate the skin."
+        ],
+        [
+          "Dispense a measured amount of the EGF serum and press gently into clean skin until fully absorbed.",
+          "If choosing a cosmetic EGF serum, use it on intact skin as instructed by the manufacturer. Do not use ordinary cosmetics on open wounds or immediately after invasive skin procedures unless a clinician advises it."
+        ],
+        [
+          "Verify that the product packaging utilizes airless pumps to minimize air and microbial contamination.",
+          "Check packaging integrity, expiry and the manufacturer's storage directions. An airless pump alone does not establish product stability or safety."
+        ],
+        [
+          "Avoid combining concentrated growth factor serums directly with low-pH acids that might denature peptide structures.",
+          "Avoid mixing products in the same container. Strong acids or retinoids can cause irritation; follow the manufacturer's compatibility directions instead of assuming a universal chemical incompatibility."
+        ],
+        [
+          "Perform a patch test behind the ear or on the inner arm before applying the formulation to the entire face.",
+          "The American Academy of Dermatology recommends trying a new skincare product on a small area twice daily for 7–10 days, following the product's normal use instructions. Stop if redness, itching or swelling occurs; seek professional advice for severe or persistent reactions."
+        ],
+        [
+          "No, clinical studies indicate that EGF supports normal epidermal thickness and cellular cohesion rather than causing structural thinning.",
+          "Available studies of particular growth-factor products do not establish a universal long-term effect on skin thickness. A 2018 randomized study of one topical EGF serum examined melasma in 15 women over eight weeks, not long-term barrier thickness. Different preparations cannot be assumed equivalent."
+        ],
+        [
+          "It is generally recommended to separate them into alternating routines or different times of day to prevent potential interaction interference.",
+          "There is no universal evidence that every EGF product must be separated from retinol. Retinol can irritate skin; introduce products gradually, follow labels and seek a dermatologist's advice if you have an active skin condition or are receiving treatment."
+        ],
+        [
+          "Noticeable improvements in surface smoothness typically align with the skin's natural 28-day cellular turnover cycle.",
+          "No reliable universal 28-day timeline exists. A 2023 review of topical growth-factor preparations found generally modest changes across varied products, but treatment averaged about three months and direct comparative trials were inconsistent. That evidence does not guarantee a result for any individual EGF cosmetic."
+        ],
+        [
+          "<li><a href=\"https://mfds.go.kr/\" rel=\"noopener\" target=\"_blank\">mfds.go.kr</a>: Verify functional cosmetic ingredient definitions and regulatory safety standards.</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028760253\" rel=\"noopener\" target=\"_blank\">Korean Cosmetics Act, Article 13</a>: cosmetics must not be advertised as medicines or falsely represented as approved functional cosmetics.</li>"
+        ],
+        [
+          "<li><a href=\"https://nih.gov/\" rel=\"noopener\" target=\"_blank\">nih.gov</a>: Access peer-reviewed literature regarding peptide receptor binding and dermatological research.</li>",
+          "<li><a href=\"https://pubmed.ncbi.nlm.nih.gov/30235384/\" rel=\"noopener\" target=\"_blank\">2018 randomized split-face trial of a specific topical EGF serum</a>.</li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/37222303/\" rel=\"noopener\" target=\"_blank\">2023 systematic review of topical growth-factor formulations and facial appearance</a>.</li><li><a href=\"https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products\" rel=\"noopener\" target=\"_blank\">American Academy of Dermatology: testing new skincare products</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Epidermal Growth Factor (EGF), designated as Oligopeptide-1 in cosmetic nomenclature, functions as a cell-signaling protein that binds to specific receptors on keratinocytes and fibroblasts to stimulate cellular proliferation and tissue repair. For skincare readers examining active formulations, understanding this peptide's biochemical pathways helps clarify how advanced K-Beauty serums support surface renewal without mechanical exfoliation.",
+        "Oligopeptide-1 acts through specific tyrosine kinase receptors to trigger downstream cellular regeneration pathways.",
+        "Formulation vehicle pH and preservative systems directly influence peptide longevity and bio-availability on the stratum corneum.",
+        "When applied topically, Oligopeptide-1 interacts primarily with the epidermal growth factor receptor located on the outer membrane of target skin cells. This binding action initiates a cascade of intracellular phosphorylation events, signaling basal cells to divide and migrate toward the upper layers of the skin. Laboratory assays demonstrate that this receptor-mediated signaling supports normal epidermal turnover rates, which naturally decline with chronological aging.",
+        "To address this, formulators often encapsulate Oligopeptide-1 within liposomal carriers or protective lipid matrices. These delivery systems safeguard the peptide from ambient oxidation and premature hydrolysis, ensuring the active constituent remains intact until it reaches the upper epidermis.",
+        "Unlike simple humectants, effective concentrations of growth factor peptides are typically measured in microgram amounts rather than broad percentage ranges. High-purity raw materials require precise verification via high-performance liquid chromatography to confirm molecular size consistency. Consumers reviewing ingredient decks should note that peptide efficacy depends heavily on upstream purification standards rather than mere label placement.",
+        "Apply water-based essences or low-viscosity toners to prep the stratum corneum for subsequent actives.",
+        "Dispense a measured amount of the EGF serum and press gently into clean skin until fully absorbed.",
+        "Verify that the product packaging utilizes airless pumps to minimize air and microbial contamination.",
+        "Avoid combining concentrated growth factor serums directly with low-pH acids that might denature peptide structures.",
+        "Perform a patch test behind the ear or on the inner arm before applying the formulation to the entire face.",
+        "No, clinical studies indicate that EGF supports normal epidermal thickness and cellular cohesion rather than causing structural thinning.",
+        "It is generally recommended to separate them into alternating routines or different times of day to prevent potential interaction interference.",
+        "Noticeable improvements in surface smoothness typically align with the skin's natural 28-day cellular turnover cycle.",
+        "<li><a href=\"https://mfds.go.kr/\" rel=\"noopener\" target=\"_blank\">mfds.go.kr</a>: Verify functional cosmetic ingredient definitions and regulatory safety standards.</li>",
+        "<li><a href=\"https://nih.gov/\" rel=\"noopener\" target=\"_blank\">nih.gov</a>: Access peer-reviewed literature regarding peptide receptor binding and dermatological research.</li>"
+      ]
+    },
+    {
+      "site_key": "kmedical_job_center",
+      "post_id": "4618224481962430418",
+      "replace": [
+        [
+          "국가자격증 사본, 경력증명서, 4대보험 가입내역 확인서 등 필수 증빙 서류를 누락 없이 구비합니다.",
+          "국가자격증 사본, 경력증명서 및 보험 이력 등은 공고가 요구하는 항목과 제출 단계에 한해 준비합니다."
+        ],
+        [
+          "공공기관이나 지방자치단체 산하 사회서비스원 채용 공고는 일반 기업과 달리 엄격한 법적 자격 기준을 적용합니다.",
+          "사회서비스원이나 복지관 채용은 기관과 직무별 기준이 다릅니다. 법령이 자격증을 요구하는 업무와 기관 자체 우대 조건을 구분해야 합니다."
+        ],
+        [
+          "발급 시 주민등록번호 뒷자리 표시 여부 등 세부 발급 옵션까지 공고 기준에 맞춰 설정해야 합니다.",
+          "개인정보 보호법 제16조의 최소수집 원칙과 제24조의2의 주민등록번호 처리 제한을 확인하세요. 법적 근거 없이 전체 주민등록번호를 제공하지 말고, 필요한 개인정보만 공식 제출 경로에 제출합니다."
+        ],
+        [
+          "이때 경력 기간이 중복되거나 단절된 경우 4대 사회보험 가입내역 확인서를 함께 제출하여 경력의 신뢰성을 입증해야 합니다.",
+          "근로기준법 제39조 및 시행령 제19조에 따라 계속 30일 이상 근무한 근로자는 퇴직 후 3년 이내 사용증명서를 청구할 수 있으며 사용자는 요청한 사항을 사실대로 즉시 발급해야 합니다. 보험 이력은 공고가 요구하거나 대체 자료로 인정하는 경우 준비하되 보험 가입 여부만으로 담당 업무나 근무 시간을 입증할 수는 없습니다."
+        ],
+        [
+          "관련 법령에 따른 시설 근무 경력만 인정되는 경우가 많으므로 단순 보조 업무나 비상근 경력은 제외될 수 있으며, 주간 근로 시간이 일정 기준을 충족하는지 증빙해야 합니다.",
+          "기관별 채용·호봉 기준을 확인하세요. 비상근 또는 단시간 근무 경력의 인정 여부와 시간 비례 환산 등은 해당 공고나 적용되는 보수 기준에 따라 달라지며, 모든 비상근 경력이 배제되는 것은 아닙니다."
+        ],
+        [
+          "또한 경력증명서만으로는 실제 근무 형태를 파악하기 어려운 경우 건강보험 자격득실확인서나 국민연금 가입자 가입증명서를 보조 자료로 첨부하여 신뢰성을 높여야 합니다. 모든 증빙 서류는 공고일 이후에 발급된 최신본을 원칙으로 하며, 사본 제출 시 원본대조필이나 스캔 상태가 선명한지 확인해야 합니다.",
+          "경력증명서만으로 불충분한 경우 공고에 명시된 보조 자료를 확인하세요. 건강보험 자격득실확인서와 국민연금 가입증명서는 보험 가입 이력을 보여 주지만 직무와 근무시간까지 증명하지는 않습니다. 공고일 이후 발급본이나 원본대조필 등은 기관이 명시한 경우에만 요구되는 기준이므로 공고별 확인이 필요합니다."
+        ],
+        [
+          "이메일로 서류를 제출할 때는 모든 파일을 하나의 PDF 형식으로 병합하고 파일명을 기관 지침에 맞게 지정해야 오류를 막을 수 있습니다.",
+          "이메일 접수는 공고가 지정한 파일 형식, 병합 여부, 파일명 및 용량 제한을 따르세요. 모든 공고가 단일 PDF를 요구하는 것은 아닙니다."
+        ],
+        [
+          "전체 이력 또는 해당 기간 출력",
+          "공고가 요구하는 기간과 필요한 항목만 출력"
+        ],
+        [
+          "[ ] 모든 증빙 서류의 발급일자가 공고일 이후 또는 유효기간 이내인가?",
+          "[ ] 공고가 특정 발급일 또는 유효기간을 요구한 서류가 그 조건을 충족하는가?"
+        ],
+        [
+          "특히 경력증명서에 주 40시간 상근 여부가 적혀 있지 않거나 대표자 직인이 날인되지 않으면 경력 점수를 인정받지 못할 수 있으므로 발급 즉시 내용을 대조해야 합니다.",
+          "경력증명서에 실제 근무시간과 담당 업무가 명시되어야 하는지, 전자발급 확인이나 기관 직인이 필요한지 공고별 기준을 확인하세요. 주 40시간 근무와 대표자 직인이 모든 경력 심사의 공통 조건은 아닙니다."
+        ],
+        [
+          "A. 폐업된 시설의 경우 국민연금 가입자 가입증명서나 건강보험 자격득실확인서 등 공적 증빙 자료를 통해 근무 사실을 대체 소명하고, 관할 지자체나 국민연금공단 지사를 통해 경력 확인을 요청할 수 있습니다.",
+          "A. 폐업 시설의 보험 가입 이력이나 보유 중인 근로계약서 등을 확보하고, 지원 기관에 대체 자료 및 담당 업무 증명 인정 여부를 먼저 문의하세요. 국민연금공단은 가입 이력의 확인 창구이지 실제 업무 내용의 증명 기관은 아닙니다."
+        ],
+        [
+          "A. 원칙적으로 서류 심사 단계에서는 사본을 제출하며, 최종 합격자 발표 후 임용 등록 과정에서 원본 대조를 요구하는 경우가 일반적이므로 공고문의 안내 문구를 반드시 확인해야 합니다.",
+          "A. 제출 단계는 공고별로 다릅니다. 채용절차법 제13조는 적용 대상 사업장이 서류·면접 등으로 절차를 나눈 경우 서류심사 합격자에게 입증자료와 심층심사자료를 제출하도록 노력할 것을 규정합니다. 지원 초기부터 모든 증빙 원본을 보내지 말고 요구 시점과 반환 절차를 확인하세요."
+        ],
+        [
+          "A. 공고문 자격 요건란에 최종 시험 합격자나 자격증 발급 완료자로 명시된 경우, 원서 접수 마감일까지 자격증 번호가 나오지 않았다면 지원이 제한될 수 있습니다.",
+          "A. 최종시험 합격자도 허용하는 공고와 실제 자격 취득 완료가 필요한 공고는 다릅니다. 자격 기준일(접수 마감일, 임용 예정일 등)과 합격확인서 인정 여부를 채용기관에 확인하세요. 자격이 법적으로 필요한 업무는 실제 자격 없이 수행할 수 없습니다."
+        ],
+        [
+          "<li><a href=\"https://work.go.kr/\" rel=\"noopener\" target=\"_blank\">work.go.kr</a>: 전국 공공 및 민간 보건복지 분야 채용 공고 통합 검색 및 지원</li>",
+          "<li><a href=\"https://www.work24.go.kr/\" rel=\"noopener\" target=\"_blank\">고용24</a>: 공공·민간 채용 검색 및 공고 원문 확인</li><li><a href=\"https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsId=011990\" rel=\"noopener\" target=\"_blank\">채용절차법 제4조의3·제13조</a>: 직무 무관 정보와 증빙 제출 단계</li>"
+        ],
+        [
+          "<li><a href=\"https://hrdkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">hrdkorea.or.kr</a>: 국가자격증 시험 일정 및 자격 취득 내역 조회 방법 확인</li>",
+          "<li><a href=\"https://www.kuksiwon.or.kr/\" rel=\"noopener\" target=\"_blank\">국시원</a>: 보건의료인 자격 시험 및 면허·자격 안내</li><li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029727913\" rel=\"noopener\" target=\"_blank\">근로기준법 제39조 사용증명서</a> 및 <a href=\"https://www.law.go.kr/lsLinkProc.do?joNo=001900&amp;lsClsCd=E&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11\" rel=\"noopener\" target=\"_blank\">시행령 제19조 청구 기간</a>.</li><li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029334857\" rel=\"noopener\" target=\"_blank\">개인정보 보호법 제24조의2 주민등록번호 처리 제한</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "국가자격증 사본, 경력증명서, 4대보험 가입내역 확인서 등 필수 증빙 서류를 누락 없이 구비합니다.",
+        "공공기관이나 지방자치단체 산하 사회서비스원 채용 공고는 일반 기업과 달리 엄격한 법적 자격 기준을 적용합니다.",
+        "발급 시 주민등록번호 뒷자리 표시 여부 등 세부 발급 옵션까지 공고 기준에 맞춰 설정해야 합니다.",
+        "이때 경력 기간이 중복되거나 단절된 경우 4대 사회보험 가입내역 확인서를 함께 제출하여 경력의 신뢰성을 입증해야 합니다.",
+        "관련 법령에 따른 시설 근무 경력만 인정되는 경우가 많으므로 단순 보조 업무나 비상근 경력은 제외될 수 있으며, 주간 근로 시간이 일정 기준을 충족하는지 증빙해야 합니다.",
+        "또한 경력증명서만으로는 실제 근무 형태를 파악하기 어려운 경우 건강보험 자격득실확인서나 국민연금 가입자 가입증명서를 보조 자료로 첨부하여 신뢰성을 높여야 합니다. 모든 증빙 서류는 공고일 이후에 발급된 최신본을 원칙으로 하며, 사본 제출 시 원본대조필이나 스캔 상태가 선명한지 확인해야 합니다.",
+        "이메일로 서류를 제출할 때는 모든 파일을 하나의 PDF 형식으로 병합하고 파일명을 기관 지침에 맞게 지정해야 오류를 막을 수 있습니다.",
+        "전체 이력 또는 해당 기간 출력",
+        "[ ] 모든 증빙 서류의 발급일자가 공고일 이후 또는 유효기간 이내인가?",
+        "특히 경력증명서에 주 40시간 상근 여부가 적혀 있지 않거나 대표자 직인이 날인되지 않으면 경력 점수를 인정받지 못할 수 있으므로 발급 즉시 내용을 대조해야 합니다.",
+        "A. 폐업된 시설의 경우 국민연금 가입자 가입증명서나 건강보험 자격득실확인서 등 공적 증빙 자료를 통해 근무 사실을 대체 소명하고, 관할 지자체나 국민연금공단 지사를 통해 경력 확인을 요청할 수 있습니다.",
+        "A. 원칙적으로 서류 심사 단계에서는 사본을 제출하며, 최종 합격자 발표 후 임용 등록 과정에서 원본 대조를 요구하는 경우가 일반적이므로 공고문의 안내 문구를 반드시 확인해야 합니다.",
+        "A. 공고문 자격 요건란에 최종 시험 합격자나 자격증 발급 완료자로 명시된 경우, 원서 접수 마감일까지 자격증 번호가 나오지 않았다면 지원이 제한될 수 있습니다.",
+        "<li><a href=\"https://work.go.kr/\" rel=\"noopener\" target=\"_blank\">work.go.kr</a>: 전국 공공 및 민간 보건복지 분야 채용 공고 통합 검색 및 지원</li>",
+        "<li><a href=\"https://hrdkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">hrdkorea.or.kr</a>: 국가자격증 시험 일정 및 자격 취득 내역 조회 방법 확인</li>"
+      ]
+    }
+  ]
+}
