@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-02-wp_kskin365-ad91a13a", "claimed_at": "2027-01-02T20:39:33.303414+09:00", "run_id": 53292156882, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://kskin365.com/k-beauty-e-labeling-system-2028-shifts-digital-data/", "published_at": "2027-01-02T11:42:11Z"}
