@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_koreataxlaw-64bbbd26", "claimed_at": "2027-01-02T10:11:16.965802+09:00", "run_id": 53227713972, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://koreataxnlaw.blogspot.com/2027/01/commercial-real-estate-lease-deposit.html", "published_at": "2027-01-01T17:12:32.497-08:00"}
