@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_ktech365-d62e0f69", "claimed_at": "2027-01-02T14:42:49.278032+09:00", "run_id": 53255675959, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://ktech365.blogspot.com/2027/01/5g-standalone-core-network-architecture.html", "published_at": "2027-01-01T21:43:51.000-08:00"}
