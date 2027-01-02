@@ -1,0 +1,98 @@
+{
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6038,
+      "title": "Busan public transport guide: metro, bus fares and coastal routes",
+      "excerpt": "Plan Busan without a car: current metro and bus fares, 30-minute transfer rules, Haeundae, Gwangalli and Gamcheon directions, and pass limits.",
+      "replace": [
+        [
+          "Who Benefits Most From Busan Local Transit Planning 2026?",
+          "How to get around Busan without a car"
+        ],
+        [
+          "Independent travelers visiting southeastern South Korea frequently encounter complex municipal transport networks that combine heavy rail, light metro systems, and municipal buses. Mastering Busan local transit planning 2026 suits visitors aiming to bypass taxi queues while maintaining strict schedule control across coastal topography and steep residential hillsides. Budget-conscious explorers pairing regional movement with specialized local interests will find that structured route management maximizes daily sightseeing windows.",
+          "Busan is straightforward to explore by combining Metro Lines 1 and 2 with buses for hillside neighborhoods. Start with a reloadable transport card, group attractions by area, and allow extra walking or bus time for the steep streets. The current fares and transfer rules below were checked on January 2, 2027."
+        ],
+        [
+          "The municipal rail network consists of multiple heavy rapid transit lines intersecting at key transfer hubs such as Seomyeon and Yeonsan stations. Surface mobility relies heavily on trunk and feeder bus routes that navigate narrow coastal roads where subway expansion remains impractical. Visitors must map out interchange stations accurately to minimize platform walking times during peak commuting hours.",
+          "From Busan Station take Line 1 toward Nopo to Seomyeon for Line 2. For Haeundae or Gwangalli, take Line 2 toward Jangsan; Gwangan Station Exit 5 is about a 13-minute walk to Gwangalli Beach as described in <a href=\"https://www.visitbusan.net/index.do?lang_cd=en&amp;menuCd=DOM_000000302011001000&amp;uc_seq=1469\">Visit Busan's itinerary</a>. For Gamcheon Culture Village, take Line 1 to Toseong Exit 6, then village bus Saha 1-1, Seo-gu 2 or 2-2 to Gamjeong Elementary School and walk approximately five minutes; see the <a href=\"https://www.visitbusan.net/kr/index.do?lang_cd=en&amp;menuCd=DOM_000000301001001000&amp;uc_seq=365\">official directions</a>."
+        ],
+        [
+          "09:00 to 11:00 offers optimal conditions for boarding coastal buses toward scenic lookouts.",
+          "Consider Gukje Market and Nampo on Line 1 before the hillside bus journey; do not treat a particular departure hour as guaranteed less crowded."
+        ],
+        [
+          "13:00 to 16:00 facilitates efficient transfers through major underground subway interchanges.",
+          "Group Haeundae and Gwangalli on the same Line 2 day rather than crossing town repeatedly."
+        ],
+        [
+          "Post-19:00 provides stable transit flows for returning toward central accommodation districts.",
+          "Check the last train for your direction and final bus before leaving the beach; service intervals vary by day and route."
+        ],
+        [
+          "Municipal transport fare structures depend on distance zones and transfer configurations between subway lines and city buses. Standard contactless smart cards provide discounted transfer rates when tapped upon entering and exiting vehicles.",
+          "The <a href=\"https://work.humetro.busan.kr/homepage/english/page/subLocation.do?menu_no=100601040101\">official Metro fare table</a> lists adult card fares of KRW 1,600 up to 10 km and KRW 1,800 beyond 10 km; ordinary Busan city buses generally cost KRW 1,550 by card. Under the <a href=\"https://work.humetro.busan.kr/homepage/english/page/subLocation.do?menu_no=100601040201\">official downtown transfer rules</a>, qualifying changes are within 30 minutes with up to two transfers. Tap the same card when boarding and alighting. A short Metro ride plus ordinary city bus costs KRW 1,600 in the published adult example, but distance and express bus supplements can apply."
+        ],
+        [
+          "Cash Bee / T-Money",
+          "Cashbee / T-money"
+        ],
+        [
+          "Valid across subway and bus networks with automated transfer discounts",
+          "Qualifying bus and metro transfers; tap out and transfer within 30 minutes"
+        ],
+        [
+          "Single Journey Token",
+          "Single Metro ticket"
+        ],
+        [
+          "Higher per-trip cost with no multi-modal transfer rebates",
+          "Adult KRW 1,700 or 1,900; no cross-mode card discount"
+        ],
+        [
+          "Tourist Pass Variants",
+          "Metro-only passes / Visit Busan Pass"
+        ],
+        [
+          "Bundled attraction and transport access",
+          "Metro day pass KRW 6,000; three-day pass KRW 13,000"
+        ],
+        [
+          "Includes predefined transit credits alongside cultural site admissions",
+          "Metro passes exclude buses, Donghae Line and Busan-Gimhae light rail. Visit Busan Pass physical card has a separate reloadable transport function; mobile attraction pass does not include this card. See <a href=\"https://www.visitbusanpass.com/guidebook/en/visitbusanpass_guidebook_1.pdf\">official guide</a>."
+        ],
+        [
+          "review regulatory updates published by the <a href=\"https://english.seoul.go.kr\" rel=\"noopener\" target=\"_blank\">Seoul Metropolitan Government</a> regarding nationwide smart card interoperability standards.",
+          "check Busan's own <a href=\"https://bus.busan.go.kr/busanbims/\">real-time bus information service</a> and the <a href=\"https://work.humetro.busan.kr/homepage/english/page/subLocation.do?menu_no=100601040101\">Metro fare and station guide</a> for current route, station and access information."
+        ],
+        [
+          "Yes, transfers between municipal buses and subway lines are discounted or free when completed within a specific timeframe using a registered contactless smart card.",
+          "Not always free. The ordinary 1-section Metro-to-bus adult example totals KRW 1,600 using the same card within 30 minutes. Higher fare and distance supplements may be charged, and the published scheme permits up to two transfers."
+        ],
+        [
+          "Real-time arrival information is available through official municipal transit apps and digital platform displays installed at major bus shelters across the city.",
+          "Use Busan BIMS at <a href=\"https://bus.busan.go.kr/busanbims/\">bus.busan.go.kr</a> to search by route or bus stop name/number. Check again before the final bus."
+        ],
+        [
+          "All subway stations feature prominent English signage, automated bilingual audio announcements, and clear numerical station coding for easy navigation.",
+          "The Busan Metro offers English station names and announcements on its network; keep the Korean destination name and route number handy, especially at village-bus stops."
+        ],
+        [
+          "Cards can be purchased and topped up at subway station ticket vending machines, convenience store chains throughout the city, and designated tourist information counters.",
+          "Look for supported T-money or Cashbee cards at participating convenience stores. Check a recharge machine or ask store staff about supported top-up payment methods rather than assuming every machine or counter sells every card."
+        ]
+      ],
+      "tags_remove": [
+        3882,
+        3629
+      ],
+      "meta_set": {
+        "rank_math_description": "Plan Busan without a car: current metro and bus fares, 30-minute transfer rules, Haeundae, Gwangalli and Gamcheon directions, and pass limits.",
+        "rank_math_focus_keyword": "Busan public transport,Busan metro bus fares,Busan transit,coastal routes"
+      }
+    }
+  ],
+  "note": "Official Busan transit and tourism guidance. Keep existing article URL and image."
+}
