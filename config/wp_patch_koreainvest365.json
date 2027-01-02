@@ -1,11 +1,110 @@
 {
- "site": "https://koreainvest365.com",
- "secret": "KOREAINVEST365COM",
- "patches": [
-  {
-   "id": 4806,
-   "set_private": true
-  }
- ],
- "note": "2026-12-20 owner decision (총장: \"7개 모두 비공개\"): product-box-only posts and a whole Korean article on an English site set to private. Backups in run artifact."
+  "site": "https://koreainvest365.com",
+  "secret": "KOREAINVEST365COM",
+  "patches": [
+    {
+      "id": 5011,
+      "title": "South Korea Dividend Withholding Tax: Standard Rates and Treaty Relief",
+      "excerpt": "Korean-source dividends paid to non-residents generally face 20% national withholding plus local income tax without treaty relief. Check residency, beneficial ownership, treaty limits and relief documentation.",
+      "replace": [
+        [
+          "International investors allocating capital to domestic enterprises face mandatory tax deductions applied directly at the source of distribution. Navigating the South Korea dividend withholding tax requires a precise understanding of statutory baseline rates and bilateral tax treaty provisions.",
+          "Korean-source dividends paid to a nonresident individual or foreign corporation, where the dividends are not attributable to a Korean permanent establishment, generally face 20% national withholding tax under <a href=\"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292829\">Income Tax Act Article 156</a> or <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031192959\">Corporate Tax Act Article 98</a>. In the ordinary no-treaty example, local income tax is 10% of the national withholding, or an additional 2 percentage points on the gross dividend, for 22% in total. A treaty or specific statutory treatment may change the result."
+        ],
+        [
+          "Official guidelines from the Financial Services Commission (https://www.fsc.go.kr/eng) outline specific obligations for non-resident taxpayers receiving corporate distributions.",
+          "Use the <a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7922&amp;mi=6642\">National Tax Service (NTS) guidance on withholding and treaty relief</a> for the tax procedure, not the Financial Services Commission's market supervision guidance."
+        ],
+        [
+          "The standard domestic withholding rate applied to corporate earnings distributed to foreign investors is established by national tax statutes. However, an investor residing in a jurisdiction with a formal tax treaty with the Republic of Korea can frequently claim a reduced preferential rate.",
+          "A treaty cap depends on the investor's tax residence, beneficial ownership, income category, ownership tests and relevant treaty conditions. Tax residency is not determined merely by nationality or having a foreign brokerage account. Korean domestic residency generally depends on domicile or at least 183 days of residence, with further factual and treaty tests where applicable. See <a href=\"https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000024108\">the NTS explanation of tax-residency rules</a>."
+        ],
+        [
+          "Invest Korea (https://www.investkorea.org) provides detailed documentation regarding the procedural steps required to benefit from reduced tax treaty rates. Investors must submit valid residence certificates and appropriate application forms through their local custodian institutions before the distribution date.",
+          "The <a href=\"https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1344917\">NTS treaty-rate summary (August 2025)</a> is a useful starting point, but always check the relevant treaty and protocols effective on the payment date. For example, the <a href=\"https://www.irs.gov/pub/irs-trty/korea.pdf\">Korea-US treaty, Article 12</a>, generally caps covered dividends at 15%; a 10% rate can apply to a corporation meeting the specified voting-share ownership period and payer-income conditions. The <a href=\"https://www.mof.go.jp/tax_policy/summary/international/tax_convention/SynthesizedTextforJapan_Korea_EN.pdf\">Korea-Japan treaty, Article 10</a>, provides a 15% general cap and a 5% cap for a company meeting the 25% voting-share and six-month ownership test. These are treaty caps, not unconditional investor rates. Under the <a href=\"https://g.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7921&amp;mi=6485\">NTS local-tax explanation</a>, most treaties include Korean local income tax within the cap, while certain treaties such as the US treaty do not; the local tax must then be calculated separately."
+        ],
+        [
+          "Different entity types and residency statuses encounter distinct withholding obligations when collecting corporate distributions. The structure below compares the primary investor categories and their applicable taxation frameworks.",
+          "These categories are illustrative only for ordinary Korean-source dividends not attributable to a Korean permanent establishment. A treaty rate is a ceiling; a lower domestic rate or a particular exemption may apply if legally available."
+        ],
+        [
+          "Treaty-Adjusted Rate Range",
+          "Treaty cap / applicable conditions"
+        ],
+        [
+          "Standard statutory rate",
+          "20% national + normally 2% local before relief"
+        ],
+        [
+          "Varies by treaty (typically 10 to 15 percent)",
+          "Use the exact treaty's general dividend cap; no universal range"
+        ],
+        [
+          "Subject to specific treaty limits",
+          "Depends on the fund and recognized beneficial owner's treaty eligibility"
+        ],
+        [
+          "Exempt Institutional Body",
+          "Institution seeking special treaty treatment"
+        ],
+        [
+          "Statutory exemption available",
+          "Check specific statutory or treaty provision"
+        ],
+        [
+          "Zero percent under qualifying treaties",
+          "Exemption only if a specific provision applies and all conditions are met"
+        ],
+        [
+          "Advanced tax clearance approval",
+          "Applicable relief application and supporting evidence; confirm with the withholding agent"
+        ],
+        [
+          "Full statutory rate",
+          "20% national + normally 2% local"
+        ],
+        [
+          "Ensuring proper documentation prevents delayed remittances and eliminates the need for complex retroactive refund claims.",
+          "Before payment, submit the applicable reduced-rate request and proof of beneficial ownership/residency to the withholding agent, commonly via your broker or custodian. If documentation is missing or insufficient, domestic rates may be withheld. The current <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1030566639\">Income Tax Act Article 156-6</a> and corresponding Corporate Tax Act Article 98-6 provide a correction-claim route where an eligible treaty rate was missed or applied incorrectly. In ordinary eligible cases the statutory period is five years from the 11th day of the following month after withholding; statutory exceptions apply. Consult the withholding agent or a licensed tax adviser rather than assuming an automatic refund."
+        ],
+        [
+          "The standard statutory withholding tax rate applied to dividends paid to non-resident individuals and entities is established by national tax laws, though it is frequently reduced through bilateral tax treaties.",
+          "For an ordinary Korean-source dividend not attributable to a Korean permanent establishment, the national withholding rate is generally 20%; local income tax generally adds 10% of the national tax, producing a 22% no-relief example. For instance, a KRW 100,000 gross dividend would ordinarily leave KRW 78,000 after KRW 22,000 in withholding, before other costs. A qualifying treaty may lower the rate, depending on whether local income tax falls within its limit."
+        ],
+        [
+          "Investors must submit a valid certificate of tax residence and required application documentation through their designated local custodian prior to the dividend distribution date.",
+          "Confirm the treaty and beneficial-owner conditions with the withholding agent. Submit the applicable reduced-rate request and supporting evidence before payment; a residence certificate may be required. Funds may need additional investment-vehicle or beneficial-owner documentation."
+        ],
+        [
+          "Which official agency regulates financial services and market compliance in the jurisdiction?",
+          "Where should I confirm Korean dividend withholding rules?"
+        ],
+        [
+          "The Financial Services Commission oversees regulatory frameworks and compliance standards for capital markets and financial institutions.",
+          "The National Tax Service administers national tax guidance. For current tax rules, use the NTS, the statute and the applicable treaty text; ask your withholding agent or a qualified tax professional about individual circumstances."
+        ],
+        [
+          "While underlying distributions face standard withholding at the corporate level, the distribution of fund-level returns to international holders depends on the fund structure and applicable tax treaties.",
+          "A fund distribution may have a different tax classification from a directly held dividend. Its domicile, legal structure, beneficial ownership and treaty eligibility must be checked separately."
+        ],
+        [
+          "Invest Korea provides comprehensive resources and documentation guidelines for international enterprises and portfolio investors.",
+          "Use the <a href=\"https://taxlaw.nts.go.kr/\">NTS tax-law and treaty database</a>, and consult a qualified professional for treaty eligibility and any residence-country tax credits."
+        ]
+      ],
+      "must_absent": [
+        "typically 10 to 15 percent",
+        "Zero percent under qualifying treaties",
+        "Advanced tax clearance approval",
+        "eliminates the need for complex retroactive refund claims",
+        "Official guidelines from the Financial Services Commission"
+      ],
+      "tags_remove": [
+        1136,
+        876
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Correct exact post5011 using official Income Tax/Coporate Tax/local tax/beneficial ownership and treaty documents; preserve URL/status/featured image, avoid arbitrary rate advice. No new article."
 }
