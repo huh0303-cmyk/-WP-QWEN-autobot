@@ -1,1 +1,185 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "koreamedicaltour1",
+      "post_id": "6119555248325998875",
+      "replace": [
+        [
+          "Minimally invasive spine procedures performed by international medical travelers vary significantly depending on whether care is delivered in a large university general hospital or a dedicated orthopedic specialty center.",
+          "Minimally invasive spine surgery uses smaller surgical access where appropriate, but it is still surgery and is not automatically safer, necessary or superior. A qualified spine specialist should establish the diagnosis and discuss non-surgical alternatives, expected benefits, risks and the possibility of further treatment before international travel."
+        ],
+        [
+          "General hospitals integrate multi-specialty emergency support and intensive care units.",
+          "Check actual emergency capability and intensive care availability; a general hospital designation alone does not establish every service."
+        ],
+        [
+          "Specialized orthopedic centers often streamline admission protocols and dedicated rehabilitation wards.",
+          "Specialty facilities vary in staffing, rehabilitation services and escalation arrangements; verify each institution."
+        ],
+        [
+          "Patients evaluating Korean medical facilities for spinal interventions generally encounter two primary institutional models. The following table contrasts university-affiliated general hospitals with standalone specialized orthopedic clinics.",
+          "Korean hospitals and clinics vary by license, staffing, specialty and available services. University affiliation and a specialty marketing description are not substitutes for checking the registered institution and its actual capability. The table lists questions to verify, not guarantees."
+        ],
+        [
+          "Comprehensive multi-organ support systems",
+          "Verify multidisciplinary support"
+        ],
+        [
+          "High volume of targeted spinal interventions",
+          "Ask for surgeon-specific experience; volume is not proof of outcomes"
+        ],
+        [
+          "Full in-house critical care and surgical ICU teams",
+          "Confirm ICU and 24-hour emergency support"
+        ],
+        [
+          "Transfer protocols required for major complications",
+          "Confirm on-site care and emergency transfer arrangements"
+        ],
+        [
+          "Patients with complex pre-existing systemic conditions",
+          "May be appropriate where specialist and critical-care resources are confirmed"
+        ],
+        [
+          "Patients seeking focused elective spinal procedures",
+          "May be considered for clinically suitable elective cases"
+        ],
+        [
+          "University medical centers house broad diagnostic inventories and large multidisciplinary teams capable of managing complex underlying pathologies. Conversely, specialized orthopedic hospitals concentrate resources on specific spinal navigation systems and dedicated physical therapy units. International visitors must weigh the presence of extensive backup infrastructure against the streamlined administrative processes often found in smaller specialty centers.",
+          "Capabilities differ by provider. The NICE low back pain and sciatica guideline recommends considering decompression for sciatica when non-surgical care has not improved symptoms or function and imaging findings fit the symptoms; it does not recommend routine fusion for low back pain alone outside a randomized trial. This is not a blanket rule for all spinal diagnoses. Ask about infection, bleeding, nerve injury, dural tear, persistent symptoms and the need for repeat surgery. New bladder or bowel dysfunction, saddle-area numbness or rapidly worsening leg weakness needs urgent local emergency assessment, not a planned journey abroad."
+        ],
+        [
+          "General hospitals bill according to standardized statutory schedules combined with international patient service markups. Specialized clinics often bundle initial consultations, imaging, and post-operative physical therapy into structured packages.",
+          "Charges depend on the facility, insurance coverage, individual procedure and whether care is covered or non-covered. No uniform markup or package can be assumed. Ask whether implants, imaging, anesthesia, interpretation, complications, additional inpatient days and follow-up are included."
+        ],
+        [
+          "Evaluate post-discharge accommodation needs against the facility's expected inpatient recovery timeline.",
+          "Agree on post-discharge care, rehabilitation, the surgeon's individual travel clearance and what to do if pain, fever or new neurological symptoms develop; do not book an inflexible return flight before medical advice."
+        ],
+        [
+          "Obtain complete, translated diagnostic imaging files, including recent MRI scans.",
+          "Ask the treating team which medical records and existing imaging are needed; MRI is not mandatory for every back-pain patient. Use a secure method for transferring personal health information."
+        ],
+        [
+          "Recovery timelines depend primarily on the specific surgical technique rather than the facility type, though specialized centers often feature dedicated rehabilitation protocols.",
+          "Recovery depends on diagnosis, procedure, health status and complications, rehabilitation and home support. Smaller incisions do not guarantee faster recovery or earlier fitness to fly."
+        ],
+        [
+          "General hospital pricing varies based on institutional overhead and mandatory multi-specialty care fees, whereas specialized clinics may offer competitive package rates for uncomplicated elective procedures.",
+          "Neither type is necessarily cheaper. Compare written estimates for the same proposed procedure and confirm exclusions, cancellation terms, insurance coverage and unexpected costs."
+        ],
+        [
+          "International patients can request official registration details through facility international patient centers or consult official accreditation records.",
+          "Verify the doctor's specialty and experience directly with the institution. Medical Korea's foreign-patient registration and separate accreditation listings help verify the facility, but do not establish an individual surgeon's credentials or guarantee clinical outcomes."
+        ],
+        [
+          "<li><a href=\"https://medicalkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">medicalkorea.or.kr</a> Official portal for verifying accredited medical institutions and support services.</li>",
+          "<li><a href=\"https://www.medicalkorea.or.kr/en/registeredsystem\" rel=\"noopener\" target=\"_blank\">Medical Korea registration system</a> and <a href=\"https://www.medicalkorea.or.kr/en/kahfAccreditedHospitals\" rel=\"noopener\" target=\"_blank\">separate accreditation listing</a>.</li>\n<li><a href=\"https://www.nice.org.uk/guidance/ng59/chapter/recommendations\" rel=\"noopener\" target=\"_blank\">NICE clinical recommendations for low back pain and sciatica</a> and <a href=\"https://roh.nhs.uk/services-information/musculoskeletal/cauda-equina\" rel=\"noopener\" target=\"_blank\">NHS spinal emergency information</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Minimally invasive spine procedures performed by international medical travelers vary significantly depending on whether care is delivered in a large university general hospital or a dedicated orthopedic specialty center.",
+        "General hospitals integrate multi-specialty emergency support and intensive care units.",
+        "Specialized orthopedic centers often streamline admission protocols and dedicated rehabilitation wards.",
+        "Patients evaluating Korean medical facilities for spinal interventions generally encounter two primary institutional models. The following table contrasts university-affiliated general hospitals with standalone specialized orthopedic clinics.",
+        "Comprehensive multi-organ support systems",
+        "High volume of targeted spinal interventions",
+        "Full in-house critical care and surgical ICU teams",
+        "Transfer protocols required for major complications",
+        "Patients with complex pre-existing systemic conditions",
+        "Patients seeking focused elective spinal procedures",
+        "University medical centers house broad diagnostic inventories and large multidisciplinary teams capable of managing complex underlying pathologies. Conversely, specialized orthopedic hospitals concentrate resources on specific spinal navigation systems and dedicated physical therapy units. International visitors must weigh the presence of extensive backup infrastructure against the streamlined administrative processes often found in smaller specialty centers.",
+        "General hospitals bill according to standardized statutory schedules combined with international patient service markups. Specialized clinics often bundle initial consultations, imaging, and post-operative physical therapy into structured packages.",
+        "Evaluate post-discharge accommodation needs against the facility's expected inpatient recovery timeline.",
+        "Obtain complete, translated diagnostic imaging files, including recent MRI scans.",
+        "Recovery timelines depend primarily on the specific surgical technique rather than the facility type, though specialized centers often feature dedicated rehabilitation protocols.",
+        "General hospital pricing varies based on institutional overhead and mandatory multi-specialty care fees, whereas specialized clinics may offer competitive package rates for uncomplicated elective procedures.",
+        "International patients can request official registration details through facility international patient centers or consult official accreditation records.",
+        "<li><a href=\"https://medicalkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">medicalkorea.or.kr</a> Official portal for verifying accredited medical institutions and support services.</li>"
+      ]
+    },
+    {
+      "site_key": "kfinance365",
+      "post_id": "2256933944916206254",
+      "replace": [
+        [
+          "Generally, if you reside in Korea for 183 days or more within a tax year, you are considered a tax resident.",
+          "Under Income Tax Act Article 1-2, residency can arise from a Korean domicile or a Korean place of residence lasting at least 183 days. The domicile test can apply before day 183; from 2026, a continuous 183-day period spanning two tax years can also count under Enforcement Decree Article 4."
+        ],
+        [
+          "Tax residency hinges on the duration of your stay (183 days or more).",
+          "A domestic domicile or a qualifying 183-day stay can establish tax residency."
+        ],
+        [
+          "Residents are taxed on global income; non-residents on Korean-sourced income.",
+          "Residents generally face tax on taxable worldwide income, subject to the short-term foreign-resident remittance exception; non-residents generally face tax on Korean-source income."
+        ],
+        [
+          "Your visa type and intent to reside can also influence status.",
+          "Immigration status does not automatically determine tax residency; objective living circumstances matter."
+        ],
+        [
+          "If you are a resident, Korea has the right to tax your income from all sources, both domestic and foreign.",
+          "Under Article 3, residents generally face Korean income tax on taxable income from worldwide sources. A foreign national resident whose aggregate Korean domicile or residence is five years or less in the ten-year period ending on the last day of the tax year is taxed on foreign-source income only if paid in Korea or remitted to Korea. Korean-source income remains taxable regardless of remittance."
+        ],
+        [
+          "This means that income earned from investments, employment, or business activities outside of Korea must be reported to the Korean National Tax Service (NTS). This can include foreign dividends, interest, capital gains, and salary earned while temporarily working abroad. Proper reporting and potential tax treaties between Korea and other countries are essential to avoid double taxation.",
+          "Taxable foreign earnings depend on income category, residence status, the short-term foreign-resident exception and the applicable treaty. A treaty may determine residence for treaty purposes or limit taxing rights; a qualifying foreign tax credit under Article 57 may reduce double taxation within statutory limits. General income reporting, when required, is usually in May of the following year; employment settlement and capital gains can follow separate rules."
+        ],
+        [
+          "This can be evidenced by factors such as having a permanent home, family residing in Korea, engaging in economic activities, and holding long-term visas.",
+          "Relevant facts include family living arrangements, assets, employment and the expected duration of residence. A long-term visa alone is not conclusive."
+        ],
+        [
+          "For instance, if you initially came to Korea on a short-term visa but decide to extend your stay beyond 183 days, your residency status will likely change. Conversely, if you leave Korea with the intention of not returning to reside, your status as a resident will cease.",
+          "The effective date depends on facts and the Enforcement Decree. For the stay calculation, the period normally runs from the day after entry through departure; temporary overseas trips can count under prescribed conditions. A qualifying continuous period across two tax years is also recognized. Departure alone does not automatically end Korean residency if a Korean domicile remains. Confirm the date and any departure-year return requirements with NTS."
+        ],
+        [
+          "As a tax resident, your Korean National Pension Service (NPS) contributions and any pension income received are subject to Korean tax laws. Similarly, international money transfers and remittances are generally permissible, but large or frequent transfers may attract scrutiny and require proper documentation to prove their source and purpose, especially if they involve foreign-sourced income that needs to be declared.",
+          "National Pension coverage, deductibility of contributions and taxation of pension payments are separate questions; pension type and tax treaty provisions matter. Moving pre-existing savings between your own accounts is not automatically taxable income, but income, gifts or other underlying transactions may have tax consequences. Retain evidence of source, dates and amounts and distinguish remitted foreign-source income from capital."
+        ],
+        [
+          "<li><strong>Review visa status:</strong> Understand how your visa type impacts residency rules.</li>",
+          "<li><strong>Check residence and remittance:</strong> For foreign nationals, record all periods of Korean residence within the relevant ten years, and document whether foreign-source income was paid in or remitted to Korea. Check any applicable treaty.</li>"
+        ],
+        [
+          "No, while visa type can be an indicator, the 183-day rule and demonstration of domicile are primary factors.",
+          "No. A Korean domicile or the statutory stay test is sufficient under domestic law; a particular visa is not a prerequisite for tax residency."
+        ],
+        [
+          "If you are considered a tax resident, this income is generally taxable in Korea.",
+          "Employment physically performed in Korea is generally Korean-source under Article 119, even if the foreign employer pays into an overseas account; a treaty may provide limited exceptions. Immigration work authorization is a separate issue."
+        ],
+        [
+          "You should notify the NTS and provide documentation such as departure records and proof of establishing residency elsewhere.",
+          "Keep departure records and evidence of residence, family and economic ties abroad; ask NTS or a qualified adviser whether non-resident status applies and whether a departure-year return is required. Filing or notification alone does not change factual residence."
+        ],
+        [
+          "<li>National Tax Service (NTS): Official information on tax laws, residency, and filing obligations.</li>",
+          "<li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029492085\" rel=\"noopener\" target=\"_blank\">Income Tax Act Article 3</a>: scope and foreign-resident exception.</li>\n<li><a href=\"https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=900406583\" rel=\"noopener\" target=\"_blank\">Enforcement Decree Article 4</a>: residence period and <a href=\"https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000021872\" rel=\"noopener\" target=\"_blank\">NTS clarification on the two-tax-year rule</a>.</li>\n<li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1034036619\" rel=\"noopener\" target=\"_blank\">Income Tax Act Article 119</a>: Korean-source income; <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033240233\" rel=\"noopener\" target=\"_blank\">Article 57</a>: foreign tax credit.</li>"
+        ],
+        [
+          "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">Korea.kr</a>: General government information, including immigration and residency guidelines.</li>",
+          "<li><a href=\"https://www.nts.go.kr/english/main.do\" rel=\"noopener\" target=\"_blank\">National Tax Service English</a> and <a href=\"https://www.hometax.go.kr/\" rel=\"noopener\" target=\"_blank\">Hometax</a> for individual filing guidance.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Generally, if you reside in Korea for 183 days or more within a tax year, you are considered a tax resident.",
+        "Tax residency hinges on the duration of your stay (183 days or more).",
+        "Residents are taxed on global income; non-residents on Korean-sourced income.",
+        "Your visa type and intent to reside can also influence status.",
+        "If you are a resident, Korea has the right to tax your income from all sources, both domestic and foreign.",
+        "This means that income earned from investments, employment, or business activities outside of Korea must be reported to the Korean National Tax Service (NTS). This can include foreign dividends, interest, capital gains, and salary earned while temporarily working abroad. Proper reporting and potential tax treaties between Korea and other countries are essential to avoid double taxation.",
+        "This can be evidenced by factors such as having a permanent home, family residing in Korea, engaging in economic activities, and holding long-term visas.",
+        "For instance, if you initially came to Korea on a short-term visa but decide to extend your stay beyond 183 days, your residency status will likely change. Conversely, if you leave Korea with the intention of not returning to reside, your status as a resident will cease.",
+        "As a tax resident, your Korean National Pension Service (NPS) contributions and any pension income received are subject to Korean tax laws. Similarly, international money transfers and remittances are generally permissible, but large or frequent transfers may attract scrutiny and require proper documentation to prove their source and purpose, especially if they involve foreign-sourced income that needs to be declared.",
+        "<li><strong>Review visa status:</strong> Understand how your visa type impacts residency rules.</li>",
+        "No, while visa type can be an indicator, the 183-day rule and demonstration of domicile are primary factors.",
+        "If you are considered a tax resident, this income is generally taxable in Korea.",
+        "You should notify the NTS and provide documentation such as departure records and proof of establishing residency elsewhere.",
+        "<li>National Tax Service (NTS): Official information on tax laws, residency, and filing obligations.</li>",
+        "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">Korea.kr</a>: General government information, including immigration and residency guidelines.</li>"
+      ]
+    }
+  ]
+}
