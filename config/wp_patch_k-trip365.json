@@ -1,30 +1,76 @@
 {
- "site": "https://k-trip365.com",
- "secret": "KTRIP365COM",
- "patches": [
-  {
-   "id": 5912,
-   "title": "Maximizing K-Pass Tourist Benefits on Public Transport Itineraries Across Korea",
-   "replace": [
-    [
-     "K-Pass tourist benefits September 2026",
-     "K-Pass tourist benefits"
-    ]
-   ],
-   "must_absent": [
-    "September 2026"
-   ],
-   "fix_meta": true
-  },
-  {
-   "id": 5908,
-   "title": "K-Pass Tourist Benefits for Transit Savings in Korea",
-   "fix_meta": true
-  },
-  {
-   "id": 5916,
-   "title": "Transit Facts Reshaping Tourism in Korea"
-  }
- ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 4772,
+      "expected_title": "September 2026 Travel Checklist for Your Korea Itinerary",
+      "expected_old_tags": [],
+      "tags_add": [
+        {
+          "id": 2976,
+          "slug": "autumn-travel-tips"
+        },
+        {
+          "id": 3281,
+          "slug": "korea-itinerary"
+        },
+        {
+          "id": 3627,
+          "slug": "korea-travel-planning"
+        },
+        {
+          "id": 3363,
+          "slug": "seasonal-travel"
+        }
+      ]
+    },
+    {
+      "id": 4768,
+      "expected_title": "A One-Month Stay in Korea: Compare the Room You Will Live In, Not Just the Nightly Rate",
+      "expected_old_tags": [],
+      "tags_add": [
+        {
+          "id": 2710,
+          "slug": "korea-long-term-accommodation"
+        },
+        {
+          "id": 3230,
+          "slug": "hotels-in-korea"
+        },
+        {
+          "id": 3530,
+          "slug": "korea-travel-budget"
+        },
+        {
+          "id": 3627,
+          "slug": "korea-travel-planning"
+        }
+      ]
+    },
+    {
+      "id": 4765,
+      "expected_title": "Seoul on a Rainy Day: Two Museum Plans Without Rushing Across the City",
+      "expected_old_tags": [],
+      "tags_add": [
+        {
+          "id": 3784,
+          "slug": "museum-admission"
+        },
+        {
+          "id": 2825,
+          "slug": "seoul-tourism"
+        },
+        {
+          "id": 2878,
+          "slug": "seoul-travel"
+        },
+        {
+          "id": 3450,
+          "slug": "itinerary-planning"
+        }
+      ]
+    }
+  ],
+  "note": "Tag-only QC; all 12 IDs validated as existing exact taxonomy terms, no new terms. Exact titles and empty current tags are required; unchanged status/title/content/excerpt/permalink/featured image required on readback."
 }
