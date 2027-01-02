@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://medical.k-health365.com/2027/01/international-patient-appointment.html", "published_at": "2027-01-01T21:44:14.804+09:00"}
+{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-blogger_medicaltour-1464fd5d", "claimed_at": "2027-01-02T11:07:51.485585+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
