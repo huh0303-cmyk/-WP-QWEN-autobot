@@ -141,3 +141,32 @@ def test_active_run_never_needs_completed_job_reconciliation():
     api.request=Mock(return_value=Mock(json=lambda:{'status':'in_progress','conclusion':None}))
     assert api.run(123)['status']=='in_progress'
     assert api.request.call_count==1
+
+@pytest.mark.parametrize('site',[WP,BLOG])
+@pytest.mark.parametrize('inventory',[{'status':'DUE'},{'status':'READ_ERROR','reason':'timeout'}])
+def test_same_day_public_receipt_survives_inventory_regression(site,inventory):
+    receipt={'day':NOW.date().isoformat(),'status':'PUBLISHED','public_url':site['url']+'/post','published_at':NOW.isoformat()}
+    api=API(receipt)
+    row,used=floor.reconcile(site,inventory,api,NOW,True)
+    assert row['status']=='PUBLISHED_INVENTORY_UNCONFIRMED' and row['inventory_status']==inventory['status']
+    assert row['receipt_url']==receipt['public_url'] and row['receipt_published_at']==receipt['published_at']
+    assert not used and not api.sent and not api.saved and api.state==receipt
+
+def test_same_day_incomplete_published_receipt_blocks_ambiguous_retry():
+    api=API({'day':NOW.date().isoformat(),'status':'PUBLISHED'})
+    row,used=floor.reconcile(BLOG,{'status':'DUE'},api,NOW,True)
+    assert row['status']=='PUBLISHED_RECEIPT_AMBIGUOUS' and not used and not api.sent and not api.saved
+
+def test_next_day_public_receipt_does_not_block_due_site(monkeypatch):
+    from datetime import timedelta
+    monkeypatch.setenv('EXAMPLE_PASS','test-not-real')
+    api=API({'day':NOW.date().isoformat(),'status':'PUBLISHED','public_url':WP['url']+'/post','published_at':NOW.isoformat()})
+    row,used=floor.reconcile(WP,{'status':'DUE'},api,NOW+timedelta(days=1),True)
+    assert used and row['status']=='DISPATCHED' and api.sent
+    assert api.saved[-1]['day']==(NOW+timedelta(days=1)).date().isoformat()
+
+def test_current_public_verification_still_updates_receipt():
+    api=API({'day':NOW.date().isoformat(),'status':'PUBLISHED','public_url':WP['url']+'/previous','published_at':NOW.isoformat()})
+    row,used=floor.reconcile(WP,{'status':'PUBLISHED','url':WP['url']+'/actual','published_at':NOW.isoformat()},api,NOW,True)
+    assert row['status']=='PUBLISHED' and not used and not api.sent
+    assert api.saved[-1]['public_url']==WP['url']+'/actual'
