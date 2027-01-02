@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_studyinkorea-62f7e3fa", "claimed_at": "2027-01-02T11:34:30.299061+09:00", "run_id": 53236557695, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://studyinkorea365.blogspot.com/2027/01/part-time-job-hourly-wage-calculations.html", "published_at": "2027-01-01T18:35:35.859-08:00"}
