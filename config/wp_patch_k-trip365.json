@@ -1,30 +1,103 @@
 {
- "site": "https://k-trip365.com",
- "secret": "KTRIP365COM",
- "patches": [
-  {
-   "id": 5912,
-   "title": "Maximizing K-Pass Tourist Benefits on Public Transport Itineraries Across Korea",
-   "replace": [
-    [
-     "K-Pass tourist benefits September 2026",
-     "K-Pass tourist benefits"
-    ]
-   ],
-   "must_absent": [
-    "September 2026"
-   ],
-   "fix_meta": true
-  },
-  {
-   "id": 5908,
-   "title": "K-Pass Tourist Benefits for Transit Savings in Korea",
-   "fix_meta": true
-  },
-  {
-   "id": 5916,
-   "title": "Transit Facts Reshaping Tourism in Korea"
-  }
- ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6057,
+      "title": "GTX-A Travel Guide: Current Routes, Fares and Transfers Before Full Connection",
+      "excerpt": "GTX-A currently runs two separate sections: Dongtan–Suseo and Unjeong Jungang–Seoul Station. Check route, fares, transfers and the conditional connection timeline before traveling.",
+      "replace": [
+        [
+          "Who benefits most from the Seoul subway GTX-A opening?",
+          "Which GTX-A routes are open now?"
+        ],
+        [
+          "The launch of the Great Train Express line directly serves long-distance commuters, regional travelers, and international visitors moving between the capital core and surrounding Gyeonggi province cities. Passengers who previously relied on congested highway buses or slower local metro lines can now bypass road traffic entirely.",
+          "<strong>Updated January 2, 2027:</strong> GTX-A operates in two separate sections: Dongtan–Suseo in the south and Unjeong Jungang–Seoul Station in the north. There is no direct GTX-A service between Dongtan and Seoul Station at present."
+        ],
+        [
+          "According to the Seoul Metropolitan Government (<a href=\"https://english.seoul.go.kr\" target=\"_blank\" rel=\"noopener\">https://english.seoul.go.kr</a>), this new rail infrastructure drastically cuts cross-boundary transit times, making residential hubs like Suseo, Dongtan, and Paju far more accessible.",
+          "The <a href=\"https://www.molit.go.kr/USR/NEWS/dtl.jsp?id=95092773\">December 21, 2026 joint government announcement</a> sets out structural repairs at Samseong Station, with non-stop passage expected around May–June 2027, subject to safety tests and approvals. Samseong passenger stops are a separate opening milestone. <a href=\"https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1051&amp;q_bbscttSn=20261223085320340&amp;q_deptCode=55306620000\">Hwaseong City's December 23 notice</a> projects a future Dongtan–Seoul Station trip in the 30-minute range, not a current service time."
+        ],
+        [
+          "Key terminals on the current operational segments link major commercial districts directly with southern and northern satellite cities.",
+          "The southern stops are Dongtan, Guseong, Seongnam and Suseo. The northern stops are Unjeong Jungang, KINTEX, Daegok, Yeonsinnae and Seoul Station. For a trip across the disconnected sections, change to conventional transit at Suseo or choose an alternative route."
+        ],
+        [
+          "Board the morning train from a southern suburban station toward the city center before standard rush hour peaks.",
+          "From Dongtan, board GTX-A toward its current terminus, Suseo."
+        ],
+        [
+          "Arrive at the central hub within twenty minutes, then transfer to local metro lines to reach morning sightseeing destinations.",
+          "Allow approximately 20 minutes for the Dongtan–Suseo rail segment only, then transfer to local public transport. For Seoul Station, one possible route is Line 3 to Chungmuro and Line 4 to Seoul Station; use a current transit planner to compare total travel time."
+        ],
+        [
+          "Catch an afternoon departure northward or southward depending on accommodation plans, avoiding road traffic bottlenecks entirely.",
+          "For a return from Seoul Station to Dongtan, allow time for transfers and the southbound GTX-A departure. Northbound GTX-A from Seoul Station serves the separate northern section."
+        ],
+        [
+          "Travelers should verify platform schedules via official portals such as Visit Korea KTO (<a href=\"https://english.visitkorea.or.kr\" target=\"_blank\" rel=\"noopener\">https://english.visitkorea.or.kr</a>) before departure.",
+          "Check the <a href=\"https://www.gtx-a.com/\">official GTX-A operator website</a> for station timetables, first and last trains, platform notices and fare information before leaving. The <a href=\"https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95090542\">northern section opening notice</a> gives approximately 21.5 minutes from Unjeong Jungang to Seoul Station, separate from the southern route."
+        ],
+        [
+          "Standard contactless transit cards, including T-money and specialized visitor passes, work smoothly across all automated entry gates.",
+          "Use a supported Korean transport card such as T-money, and verify any mobile product with the provider. Do not assume a tourist sightseeing pass includes GTX-A. The <a href=\"https://news.seoul.go.kr/traffic/archives/510651?listPage=1\">Seoul Climate Card short-term guidance</a> explicitly excludes GTX."
+        ],
+        [
+          "Covers initial boarding distances up to a set baseline kilometer limit before incremental charges apply.",
+          "The <a href=\"https://news.seoul.go.kr/traffic/transfer_discount\">Seoul integrated fare guide</a> specifies a GTX-A base distance of 10 km, with supplements beyond that. At the 2024 opening the full Dongtan–Suseo fare was KRW 4,450; see the operator's fare calculator for the current station pair, passenger category and day."
+        ],
+        [
+          "Standard multi-modal transfer discounts apply when moving between the high-speed rail and local buses or conventional subways within designated time windows.",
+          "Eligible transfers using the same transport card can receive integrated discounts. Tap in and out; Seoul's guide lists 30 minutes for daytime transfers and 60 minutes from 21:00 until 07:00, subject to participating routes and fare rules."
+        ],
+        [
+          "Pre-loaded IC cards and smartphone-based mobile transit applications are accepted at all turnstiles.",
+          "Check supported physical or registered mobile transit cards before travel. A payment app on a foreign phone is not automatically compatible."
+        ],
+        [
+          "<li><strong>Entry Requirements:</strong> Foreign nationals should ensure proper documentation and valid travel permissions as outlined by official guidelines on <a href=\"https://k-visa365.com\" title=\"Visa\" target=\"_blank\" rel=\"noopener\">Visa</a> requirements before embarking on extended regional itineraries.</li>",
+          "<li><strong>Visitor ticket:</strong> If you do not have a supported transport card, ask the station staff about a single-journey ticket and refund procedure. Single-journey cards do not qualify for integrated transfer discounts.</li>"
+        ],
+        [
+          "Purchasing physical single-journey tokens at station kiosks remains an option for occasional riders, though digital contactless cards offer faster gate clearance and lower overall transfer costs.",
+          "Use the operator's fare guide and station ticket machines or information desk to check supported single-journey tickets and any deposit. Keep enough balance on a compatible transport card for onward journeys."
+        ],
+        [
+          "Modern subterranean infrastructure guarantees high standards of physical accessibility, including wide elevators, tactile paving, and unobstructed wheelchair pathways from street level to platform edges. Escalators operate continuously, though passengers with heavy luggage should look for designated elevator signs to avoid stair-only exits.",
+          "Elevators, tactile paving and accessible routes are designed into the stations, but service interruptions, long corridors and individual entrances can affect access. Check the operator's station maps and lift status, and ask staff for assistance when needed. Do not assume all exits are step-free or all escalators are running."
+        ],
+        [
+          "Yes, standard contactless transit cards and integrated mobile payment options are fully compatible with the fare gates across all operating stations.",
+          "Standard compatible Korean transit cards such as T-money are generally accepted. Mobile and foreign payment products vary; verify eligibility with the operator. The Climate Card short-term pass excludes GTX."
+        ],
+        [
+          "The journey takes roughly twenty minutes, drastically reducing previous commute times achieved via highway buses or older rail links.",
+          "There is no direct GTX-A journey between Dongtan and Seoul Station as of January 2, 2027. The Dongtan–Suseo ride is roughly 20 minutes; budget additional transfers and waiting time for Seoul Station. The official connection plan was revised to an expected May–June 2027 non-stop passage through Samseong, subject to safety testing. Hwaseong City projects a future ride in the 30-minute range."
+        ],
+        [
+          "Major stations along the corridor feature electronic locker banks and customer service desks to assist travelers with baggage management.",
+          "Locker availability, location, operating hours and size vary by station. Check the operator's station facilities guide or ask a station attendant before relying on storage."
+        ],
+        [
+          "<li><a href=\"https://k-visa365.com\" target=\"_blank\" rel=\"noopener\">Visa</a></li>",
+          ""
+        ]
+      ],
+      "must_absent": [
+        "within twenty minutes, then transfer",
+        "The journey takes roughly twenty minutes",
+        "guarantees high standards",
+        "fully compatible with the fare gates",
+        "accepted at all turnstiles",
+        "specialized visitor passes, work smoothly"
+      ],
+      "tags_remove": [
+        3882,
+        3972
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Exact post6057. Correct false direct service/time and blanket card/accessibility/locker assumptions using recent MOLIT/Hwaseong/Seoul official sources; preserve URL/visibility/image. No unrelated modifications."
 }
