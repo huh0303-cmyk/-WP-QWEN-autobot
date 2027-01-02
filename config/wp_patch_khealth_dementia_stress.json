@@ -149,6 +149,10 @@
         [
           "리더뿐만 아니라 일반인 역시 고강도 스트레스 환경에 처해 있다면 다음의 관리 원칙을 준수할 필요가 있습니다.",
           "고강도 스트레스에 노출된 사람이라면 다음의 생활 관리 원칙을 참고할 수 있습니다."
+        ],
+        [
+          "<figure style=\"margin:20px 0;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);\"><img src=\"https://svgsilh.com/png/1704831-009688.png\" alt=\"고강도 스트레스 환경에서의 신체 항상성 유지와 심뇌혈관 관리 전략\" loading=\"lazy\" style=\"width:100%;height:auto;display:block;\"><figcaption style=\"padding:8px 14px;font-size:13px;color:#666;text-align:center;\">고강도 스트레스 환경에서의 신체 항상성 유지와 심뇌혈관 관리 전략</figcaption></figure>",
+          ""
         ]
       ],
       "tags_remove": [
@@ -158,7 +162,10 @@
       "meta_set": {
         "rank_math_description": "고강도 스트레스와 혈압·심혈관 건강의 관련성, 수면 및 혈당 관리, 흉통·뇌졸중 등 응급 위험 신호와 119 대응을 확인하세요.",
         "rank_math_focus_keyword": "스트레스 관리, 심혈관 건강, 혈압 관리, 심근경색, 뇌졸중 응급 증상"
-      }
+      },
+      "must_absent": [
+        "https://svgsilh.com/png/1704831-009688.png"
+      ]
     }
   ],
   "note": "Exact 6985 and 7602 repairs using HIRA, official Korean policy source, AHA/NIH. No image, affiliate, status, URL changes."
