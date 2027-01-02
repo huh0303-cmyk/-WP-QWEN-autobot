@@ -1,1 +1,87 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "jobinkorea",
+      "post_id": "5911392436996046299",
+      "replace": [
+        [
+          "Successfully changing employers in Korea while maintaining your work visa requires understanding specific procedures and documentation. This process is manageable if you prepare thoroughly and adhere to the guidelines set by the Korean immigration authorities.",
+          "Changing employers under a Korean E-7 work status requires checking whether your occupation and circumstances qualify for a workplace-change report or require prior permission. The rules differ for other statuses, including E-9, and are not a single universal visa-transfer procedure."
+        ],
+        [
+          "Obtain a recommendation letter from your current employer.",
+          "Check whether consent from your former employer is required or an exception applies."
+        ],
+        [
+          "Submit your application to the nearest immigration office.",
+          "Use the designated immigration office or authorized electronic filing route; observe the procedure and deadlines that apply to your status."
+        ],
+        [
+          "Your current E-7 visa is tied to your sponsoring employer. When you decide to move to a new company, you'll need to initiate a visa transfer process. This isn't an automatic change; it involves a formal application to immigration. The key is demonstrating that your new role aligns with the visa category and that the new employer meets sponsorship requirements.",
+          "Immigration Act Article 21 generally requires prior permission to change or add a workplace within your current status. An exception for eligible professionals meeting prescribed requirements allows a report within 15 days after changing or adding the workplace. E-7 includes both reporting and prior-permission cases (including restricted occupations); ask immigration which applies before starting. The new employer and role must meet the applicable occupation, wage and staffing requirements. Changing to work outside the authorized status may require a separate change of status."
+        ],
+        [
+          "A recommendation letter from your current employer, confirming your resignation and acknowledging the transfer.",
+          "Former workplace's consent (이적동의서), if required. The official document rules provide exceptions, for example closure or employment continuing to the contractual or mutually agreed ending date."
+        ],
+        [
+          "Documents proving the new employer's financial stability and need for your skills.",
+          "Employment-necessity evidence or a competent-authority employment recommendation, where required for your occupation; other employer records as the official checklist specifies."
+        ],
+        [
+          "A completed application form for visa change.",
+          "The correct workplace-change permission application or workplace-change report; a change-of-status form is not always appropriate."
+        ],
+        [
+          "While you are initiating the move, your current employer plays a role. They are expected to provide a letter of recommendation or a release letter. This document often confirms your employment period, your position, and your voluntary departure. It's good practice to discuss your intentions openly and professionally to facilitate this step.",
+          "Former workplace consent and an employment-history certificate are different documents. Under the immigration regulations the consent requirement has exceptions, such as when the workplace has closed or employment continued through the contract end or agreed departure date. If you cannot obtain consent, explain the facts and ask immigration which evidence is accepted; do not assume employer refusal makes every case impossible. Labor Standards Act Article 39 provides for a factual employment certificate within its legal conditions. The former employer also has a separate duty to report qualifying employment changes within 15 days under Immigration Act Article 19."
+        ],
+        [
+          "Once you have all your documents, the next step is to file your application. This is done at a local immigration office. Appointments are often required, so check the immigration service website to book a slot. Be prepared for potential interviews or requests for additional documentation. The processing time can vary, so apply well in advance of your current visa's expiry.",
+          "Before resigning or starting at the new workplace, contact 1345 or the responsible immigration office and confirm whether prior permission or the 15-day reporting exception applies. Use HiKorea's eligible electronic service or the designated office with a reservation if required. Prepare the correct records, keep the receipt or permission, and maintain lawful status before expiration. A job offer or filing receipt alone does not extend a stay."
+        ],
+        [
+          "<td>Recommendation Letter</td>\n      <td>Confirms your departure from the previous employer.</td>",
+          "<td>Former employer consent or evidence of exemption</td>\n      <td>Supports the applicable workplace-change procedure; not a universal personal recommendation requirement.</td>"
+        ],
+        [
+          "A1: Generally, no. You must wait for the visa transfer to be officially approved before commencing employment with the new company to avoid violating immigration laws.",
+          "A1: If prior permission applies, obtain it before starting. Eligible reporting cases within the authorized status follow the statutory report deadline of 15 days after the workplace change. If uncertain which route applies, obtain official guidance before starting work."
+        ],
+        [
+          "A2: If denied, you may need to consult with immigration for the specific reasons and explore options, which could include leaving Korea or applying for a different visa type if eligible.",
+          "A2: Ask immigration for the specific reason and the effective date, stop any unauthorized work, and confirm lawful-stay options before expiry. A D-10 job-seeking status, extension or departure may be relevant only if individually eligible."
+        ],
+        [
+          "A3: Processing times can vary, but it typically takes a few weeks to a couple of months. It's best to start the process as soon as you have a confirmed job offer.",
+          "A3: The reporting and permission procedures have different processing requirements; a fixed duration cannot be promised. For E-9 workers, the separate employment-permit framework generally requires applying for a workplace change within one month after contract termination and obtaining immigration permission within three months of applying, subject to statutory exceptions. Contact the employment center and immigration promptly."
+        ],
+        [
+          "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">Korea.kr</a>: Find official government information and services, including links to immigration procedures.</li>",
+          "<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028074457\" rel=\"noopener\" target=\"_blank\">Immigration Act Article 21</a> and <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031815259\" rel=\"noopener\" target=\"_blank\">Enforcement Decree Article 26-2</a>; <a href=\"https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=157814773\" rel=\"noopener\" target=\"_blank\">Enforcement Rule Annex 5-2: supporting documents</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://work.go.kr/\" rel=\"noopener\" target=\"_blank\">Work.go.kr</a>: Access employment services and information, which may include details on visa-related employment.</li>",
+          "<li><a href=\"https://www.immigration.go.kr/sites/immigration/file/e7guide.html\" rel=\"noopener\" target=\"_blank\">Ministry of Justice E-7/E-7-4 guide</a> and <a href=\"https://www.hikorea.go.kr/\" rel=\"noopener\" target=\"_blank\">HiKorea</a> (1345).</li>\n<li><a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1028131559\" rel=\"noopener\" target=\"_blank\">Foreign Workers Employment Act Article 25</a> and <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027161207\" rel=\"noopener\" target=\"_blank\">Labor Standards Act Article 39</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Successfully changing employers in Korea while maintaining your work visa requires understanding specific procedures and documentation. This process is manageable if you prepare thoroughly and adhere to the guidelines set by the Korean immigration authorities.",
+        "Obtain a recommendation letter from your current employer.",
+        "Submit your application to the nearest immigration office.",
+        "Your current E-7 visa is tied to your sponsoring employer. When you decide to move to a new company, you'll need to initiate a visa transfer process. This isn't an automatic change; it involves a formal application to immigration. The key is demonstrating that your new role aligns with the visa category and that the new employer meets sponsorship requirements.",
+        "A recommendation letter from your current employer, confirming your resignation and acknowledging the transfer.",
+        "Documents proving the new employer's financial stability and need for your skills.",
+        "A completed application form for visa change.",
+        "While you are initiating the move, your current employer plays a role. They are expected to provide a letter of recommendation or a release letter. This document often confirms your employment period, your position, and your voluntary departure. It's good practice to discuss your intentions openly and professionally to facilitate this step.",
+        "Once you have all your documents, the next step is to file your application. This is done at a local immigration office. Appointments are often required, so check the immigration service website to book a slot. Be prepared for potential interviews or requests for additional documentation. The processing time can vary, so apply well in advance of your current visa's expiry.",
+        "<td>Recommendation Letter</td>\n      <td>Confirms your departure from the previous employer.</td>",
+        "A1: Generally, no. You must wait for the visa transfer to be officially approved before commencing employment with the new company to avoid violating immigration laws.",
+        "A2: If denied, you may need to consult with immigration for the specific reasons and explore options, which could include leaving Korea or applying for a different visa type if eligible.",
+        "A3: Processing times can vary, but it typically takes a few weeks to a couple of months. It's best to start the process as soon as you have a confirmed job offer.",
+        "<li><a href=\"https://korea.kr/\" rel=\"noopener\" target=\"_blank\">Korea.kr</a>: Find official government information and services, including links to immigration procedures.</li>",
+        "<li><a href=\"https://work.go.kr/\" rel=\"noopener\" target=\"_blank\">Work.go.kr</a>: Access employment services and information, which may include details on visa-related employment.</li>"
+      ]
+    }
+  ]
+}
