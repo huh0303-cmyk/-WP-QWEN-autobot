@@ -2,33 +2,70 @@
   "patches": [
     {
       "site_key": "jobkorea365",
-      "post_id": "9170998150201536292",
-      "expected_title": "Job Seeker Allowance Registration Steps and Eligibility Verification Protocols",
+      "post_id": "4828002028846956597",
+      "expected_title": "Maternity and Childcare Leave in Korea: Duration and Pay",
       "expected_labels": [],
-      "expected_url": "https://jobkorea365.blogspot.com/2026/12/job-seeker-allowance-registration-steps.html",
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/statutory-maternity-leave-and-childcare.html",
       "labels": [
-        "Employment"
+        "Labor Law",
+        "Worker Rights"
       ]
     },
     {
       "site_key": "jobkorea365",
-      "post_id": "6558967756040939245",
-      "expected_title": "Selective Working Hour Arrangements and Overtime Calculation Rules Under the Labor Standards Act",
+      "post_id": "7837911950811151731",
+      "expected_title": "Social Insurance for Foreign Employees in Korea: The Four Major Schemes",
       "expected_labels": [],
-      "expected_url": "https://jobkorea365.blogspot.com/2026/11/selective-working-hour-arrangements-and.html",
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/workplace-social-insurance-enrollment.html",
       "labels": [
-        "Labor Law"
+        "Employment",
+        "Foreign Worker"
       ]
     },
     {
       "site_key": "jobkorea365",
-      "post_id": "1172907680261454912",
-      "expected_title": "Employment Contracts in Korea: Definition and Mandatory Clauses",
+      "post_id": "2736768389091829698",
+      "expected_title": "Fixed-Term Contracts in Korea: The Two-Year Rule and Exceptions",
       "expected_labels": [],
-      "expected_url": "https://jobkorea365.blogspot.com/2026/11/standard-labor-contracts-and-mandatory.html",
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/fixed-term-employment-contract-rules.html",
       "labels": [
         "Employment Contracts",
         "Labor Law"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "5585691990571699835",
+      "expected_title": "EPS Employment Permit System: Framework and Contract Standards",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/foreigner-employment-permit-system.html",
+      "labels": [
+        "Foreign Worker",
+        "Employment Contracts",
+        "Work Visa"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "2294580984868062055",
+      "expected_title": "Workplace Harassment in Korea: Definition and Documenting Incidents",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/workplace-harassment-reporting.html",
+      "labels": [
+        "Worker Rights",
+        "Workplace",
+        "Labor Law"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "484153739244728774",
+      "expected_title": "Wage Payment and Mandatory Deductions in Korea",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/workplace-wage-deduction-rules-and.html",
+      "labels": [
+        "Labor Law",
+        "Worker Rights"
       ]
     }
   ]
