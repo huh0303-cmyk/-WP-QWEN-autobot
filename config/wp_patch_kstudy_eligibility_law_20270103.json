@@ -1,0 +1,82 @@
+{
+  "site": "https://kstudy365.com",
+  "secret": "KSTUDY365COM",
+  "patches": [
+    {
+      "id": 2411,
+      "title": "Korean university international admission standards: law and eligibility",
+      "excerpt": "Understand the actual Korean higher education admissions law, university-specific foreign-student routes, application deadlines and visa compliance.",
+      "replace": [
+        [
+          "International degree candidates applying under policies like 대학 여곳도 대법원장 must align their prior academic achievements with institutional expectations. Prospective students originating from diverse secondary or tertiary educational backgrounds require precise credential equivalency evaluations.",
+          "Correction (January 3, 2027): The earlier headline attributed new foreign-student admission standards to the Supreme Court without a verifiable judgment reference. We found no supporting court ruling for that claim. The relevant published admissions rules are the Higher Education Act, its Enforcement Decree, and the individual university's admissions guide. This article now explains those sources, not a court decision."
+        ],
+        [
+          "Admissions committees evaluate applicant transcripts against Ministry of Education frameworks to determine academic readiness for undergraduate or graduate coursework. Candidates must demonstrate consistent performance metrics in quantitative and qualitative subjects relevant to their chosen major.",
+          "Under <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026851357\">Higher Education Act Article 33</a>, undergraduate applicants generally need high-school graduation or legally recognized equivalent education; graduate education has degree-level prerequisites. The university selects eligible applicants under Article 34. <a href=\"https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=900255865\">Enforcement Decree Article 29(2)</a> provides separate admission quota categories including foreign applicants with two foreign parents and qualifying students who completed the equivalent of Korean primary and secondary education abroad. These are distinct routes; nationality, school history and evidence must match the chosen university's rules."
+        ],
+        [
+          "Applicants must satisfy rigorous prerequisite standards established by individual faculties before submission windows open. Language proficiency serves as a fundamental filtering criterion for non-native speakers entering Korean-medium or English-medium programs.",
+          "As one example, <a href=\"https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf\">SNU's Spring 2027 international undergraduate guide</a> lists International Admissions I for eligible foreign applicants with foreign parents and International Admissions II for eligible applicants who completed the whole equivalent primary and secondary curriculum abroad. Korean high-school graduates can qualify in route I, not route II; evidence and nationality acquisition/renunciation conditions must be checked individually."
+        ],
+        [
+          "Certain specialized departments maintain elevated score thresholds to ensure students can comprehend advanced technical lectures.",
+          "The <a href=\"https://was1.studyinkorea.go.kr/ko/plan/examAndKoreanStudy.do\">NIIED language guidance</a> says Korean- or English-language proof depends on the program. Some departments accept different certificates or require higher scores. Verify score validity and acceptable alternatives; language evidence alone does not establish admission eligibility."
+        ],
+        [
+          "Spring semester intakes generally require application submissions during the preceding autumn, while autumn semester intakes process documents in the spring.",
+          "March and September are common entry periods, but submission windows differ. For example, the <a href=\"https://admission.snu.ac.kr/international/notice?bbsidx=170603&amp;md=v\">SNU Spring 2027 notice</a> opened undergraduate applications July 6–9, 2026. Check the current intake announcement rather than assuming autumn applications for all spring entry programs."
+        ],
+        [
+          "Document authentication is a mandatory step that verifies the legitimacy of academic credentials issued outside the Republic of Korea. Submissions typically require apostilled or consular-verified diplomas, transcripts, and financial proof statements.",
+          "The exact documents and certification stage depend on the university. For example, SNU allows online scans initially and later requires authenticated originals for designated overseas school records; Korean school records are exempt from apostille under that guide. Financial statements are separate visa evidence and are not automatically subject to diploma authentication rules. Check the issuing country and accepted translation format."
+        ],
+        [
+          "Financial documentation must verify sufficient liquid assets to cover tuition expenses and living costs for the duration of the academic year.",
+          "The visa category, responsible consulate, nationality, scholarship and institution determine the applicable financial evidence. Check the <a href=\"https://www.visa.go.kr/\">Korea Visa Portal</a> and responsible embassy: one annual bank-balance requirement does not fit every student."
+        ],
+        [
+          "Successful recipients must maintain a minimum grade point average each semester to retain their financial awards.",
+          "Check each award letter for renewal criteria, payment timing and eligible costs. Some admissions awards have GPA conditions, but there is no universal threshold for every scholarship."
+        ],
+        [
+          "Finalizing enrollment requires paying initial tuition deposits and submitting physical copies of all previously uploaded application materials to the university administrative office. Students must also secure mandatory national health insurance coverage upon arrival to comply with domestic legal requirements.",
+          "After the admission decision, follow the institution's exact original-document, payment and enrollment instructions. A long-stay foreign student must normally register with immigration within 90 days of entry. According to the <a href=\"https://was3.studyinkorea.go.kr/ko/life/livingAndHousing.do\">government student living guide</a>, first-entry D-2 students normally acquire regional health insurance on foreigner registration, while other statuses have different dates. Verify applicable insurance coverage and any interim arrangements with the university and NHIS."
+        ],
+        [
+          "Adhering to part-time employment regulations and residency reporting obligations ensures uninterrupted study progress.",
+          "Student status does not automatically permit work. Check the <a href=\"https://www.studyinkorea.go.kr/public/res/guide/employment_en.pdf\">official student employment rules</a> and obtain required university confirmation and immigration permission before eligible part-time work. Maintain residence records and report address changes upon applicable legal deadlines."
+        ],
+        [
+          "Applicants must submit officially authenticated high school or university transcripts and diplomas that meet Ministry of Education equivalency standards.",
+          "Undergraduate eligibility starts with high-school graduation or recognized equivalent qualifications; universities determine documents, nationality/category and proof within the law. Some require authenticated foreign records only after preliminary admission."
+        ],
+        [
+          "Non-native speakers must provide valid test scores satisfying minimum departmental thresholds, often measured through standardized language assessments.",
+          "The admissions guide defines accepted Korean or English evidence. Test certificates are common, but some programs provide alternative proof or exemptions. Check the department."
+        ],
+        [
+          "Applications for the spring semester generally occur during the prior autumn, while autumn semester intakes process during the spring.",
+          "The university sets separate intake deadlines. SNU Spring 2027 undergraduate applications opened July 6–9, 2026, so the prior-autumn assumption is unsafe. Use the current admissions calendar."
+        ],
+        [
+          "Candidates must document liquid financial assets sufficient to cover full annual tuition and living expenses through official bank statements.",
+          "Financial proof varies between admission and visa processing, visa category, mission and scholarship. Use the responsible consular checklist instead of a universal balance figure."
+        ],
+        [
+          "Authoritative policies and portal links are maintained by the Study in Korea NIIED and the Ministry of Education Korea.",
+          "Use the official National Law Information Center, Study in Korea and current university admissions notice; use the Visa Portal and applicable diplomatic mission for immigration requirements."
+        ]
+      ],
+      "tags_remove": [
+        348,
+        1016
+      ],
+      "meta_set": {
+        "rank_math_description": "Understand the actual Korean higher education admissions law, university-specific foreign-student routes, application deadlines and visa compliance.",
+        "rank_math_focus_keyword": "Korean university international admission standards,Higher Education Act,foreign student eligibility,international admissions"
+      }
+    }
+  ],
+  "note": "Remove unsupported Supreme Court attribution with transparent correction, preserve URL and factual legal context."
+}
