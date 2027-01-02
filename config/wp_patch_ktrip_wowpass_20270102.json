@@ -1,0 +1,102 @@
+{
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6040,
+      "title": "WOWPASS in Korea: separate transit balance, top-ups and withdrawals",
+      "excerpt": "A practical WOWPASS guide: passport and activation, separate Tmoney transit funds, offline card payments, cash withdrawal limits and refunds.",
+      "replace": [
+        [
+          "Integrating automated currency exchange with a prepaid payment card simplifies daily logistics for independent travelers navigating unfamiliar systems.",
+          "WOWPASS combines currency exchange, a prepaid payment card and Tmoney transit functionality on one physical card, but the shopping and transportation balances remain separate. This distinction is important for avoiding insufficient fare balances."
+        ],
+        [
+          "First-time visitors and those moving frequently between metropolitan rail systems and regional express lines save considerable time by avoiding ticket vending machine queues.",
+          "Visitors can use the Tmoney balance for supported public transport without buying each local ticket. For reserved rail services such as KTX or other services requiring a ticket, reserve and pay separately through the relevant operator."
+        ],
+        [
+          "Utilizing a dual-purpose payment instrument eliminates confusion regarding local bus and subway fee calculations.",
+          "One physical card may simplify payments, but local fares still vary; confirm the fare and transit operator when planning trips."
+        ],
+        [
+          "Acquiring and loading a multi-function travel card involves specific kiosk interactions located at major transit stations and international airports. Users insert foreign banknotes into automated kiosks to exchange currency at competitive daily rates without visiting traditional bank counters. The kiosk dispenses a physical card preloaded with South Korean Won, ready for immediate activation.",
+          "Purchase and activate the physical card at a participating WOWPASS machine or reserve it through the official app and collect it at a designated location. Bring your passport; the standard card price listed by the Korea Tourism Organization is KRW 5,000 as checked January 2, 2027. Check the actual machine exchange rate and applicable fees before loading. Separately load the Tmoney account before riding. See <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663\">VISITKOREA transportation card guide</a>."
+        ],
+        [
+          "Built-in T-money functionality",
+          "Separate reloadable Tmoney balance"
+        ],
+        [
+          "Retail, transit, and dining",
+          "Offline retail payment plus separate Tmoney transit"
+        ],
+        [
+          "Retail stores only",
+          "Cash accepted where permitted, including transport ticket purchases"
+        ],
+        [
+          "Cardholders can monitor balances and execute secondary currency exchanges via dedicated mobile applications linked to their physical chip numbers.",
+          "Register the physical card in the official WOWPASS app. Monitor the two balances separately. The app may allow transferring WOWPASS funds into Tmoney, and the transit balance can be topped up at supported local recharge points. See the <a href=\"https://wowpass.io/en/guide\">official WOWPASS user guide</a>."
+        ],
+        [
+          "The physical card functions as both a standard T-money transit pass and a Mastercard-affiliated prepaid debit card. Users tap the card upon boarding and alighting from public transport vehicles, where distance-based fares deduct automatically from the integrated transit balance.",
+          "The card provides a Korean prepaid card payment service and a separately loaded Tmoney feature. Insert the chip into the merchant's payment terminal for eligible retail purchases and tap the transit reader when using supported transport; fares use the separate Tmoney balance, not the WOWPASS shopping balance."
+        ],
+        [
+          "Use the chip or contactless function at convenience stores, restaurants, and bakeries.",
+          "Insert the card's chip at compatible offline merchants such as convenience stores and restaurants. Do not assume contactless or online acceptance."
+        ],
+        [
+          "Verify remaining funds instantly at station recharge terminals or mobile apps.",
+          "Check WOWPASS retail balance in the app and the Tmoney balance separately in the app or a compatible transit terminal."
+        ],
+        [
+          "Visitors planning excursions to island destinations like Jeju or attending seasonal events should confirm that their card balance covers anticipated regional transport costs before boarding long-distance services. Maintaining a sufficient reserve prevents unexpected entry rejections at automated barriers.",
+          "On Jeju or other regional trips, check local bus compatibility and load enough Tmoney before departure. For long-distance or reserved rail services, verify ticketing and fare payment separately; a Tmoney balance alone is not a seat reservation."
+        ],
+        [
+          "Users must retain their physical receipts and card pin numbers to process any remaining balance refunds at authorized airport service desks prior to departure.",
+          "WOWPASS retail funds may be withdrawn in Korean won at supported WOWPASS machines. The operator currently lists up to KRW 100,000 per withdrawal and a KRW 1,000 fee per transaction. Tmoney refunds follow separate rules. Check both balances and withdrawal options in the <a href=\"https://www.wowpass.io/en\">official operator information</a> before departure; never share your PIN."
+        ],
+        [
+          "emphasize that travelers should verify terminal compatibility before initiating large transactions or attempting cash withdrawals from linked foreign accounts.",
+          "explains card acquisition and usage. WOWPASS is a prepaid balance, not a linked foreign bank account. For transport balance refunds, use the <a href=\"https://pay.tmoney.co.kr/\">Tmoney official guide</a> and check available locations and limits before traveling."
+        ],
+        [
+          "Proper planning ensures uninterrupted mobility throughout the duration of the journey.",
+          "Keep a small alternative payment option and check both balances before traveling, since some terminals or routes may not accept the card."
+        ],
+        [
+          "Automated exchange kiosks are located at major international arrival airports, central subway stations, and designated hotel lobbies across major cities.",
+          "Use the official app or a participating WOWPASS machine at selected major airports, stations or hotels. Check the operator's current machine map and opening hours before arriving; bring your passport."
+        ],
+        [
+          "Yes, the integrated T-money transit function is compatible with municipal bus and subway networks nationwide.",
+          "Tmoney is accepted on many municipal buses and subways nationwide, but the transit balance must be loaded separately and specific operators or reserved services may use other ticketing arrangements."
+        ],
+        [
+          "Kiosks convert foreign banknotes directly into South Korean Won based on real-time automated exchange rates displayed at the terminal.",
+          "The machine displays its own rate for accepted banknotes before you confirm. Compare the offered rate and applicable fees; the operator's rate is not necessarily the interbank rate."
+        ],
+        [
+          "Cardholders can withdraw local currency from designated domestic ATMs by paying a standard service fee.",
+          "Withdraw KRW from supported WOWPASS machines, not arbitrary bank ATMs. The operator lists a KRW 100,000 per-transaction limit and KRW 1,000 fee; confirm current terms in the official app."
+        ],
+        [
+          "Remaining funds can be refunded in South Korean Won at designated airport service desks or station refund machines before departure.",
+          "Withdraw remaining WOWPASS retail funds through supported WOWPASS machines. The embedded Tmoney balance is refunded under separate Tmoney rules; check the provider's instructions before leaving. The card purchase fee need not be refundable."
+        ]
+      ],
+      "tags_remove": [
+        3843,
+        3958
+      ],
+      "meta_set": {
+        "rank_math_description": "WOWPASS Korea travel card guide: separate Tmoney and retail balances, passport, activation, top-up, KRW cash withdrawals and transit refunds.",
+        "rank_math_focus_keyword": "WOWPASS Korea travel card,Tmoney balance,WOWPASS top up,WOWPASS withdrawal,Korea transport"
+      }
+    }
+  ],
+  "note": "Correct separate balance, withdrawal and payment claims with official operator/KTO sources; preserve existing content URL, affiliate block, status and media."
+}
