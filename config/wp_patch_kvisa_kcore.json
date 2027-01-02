@@ -1,0 +1,166 @@
+{
+  "site": "https://k-visa365.com",
+  "secret": "KVISA365COM",
+  "patches": [
+    {
+      "id": 3925,
+      "title": "K-CORE E-7-M Visa: Korea's Designated College Graduate Route, Not General Farm Recruitment",
+      "excerpt": "Korea's K-CORE E-7-M employment status is a designated Korean junior-college graduate pathway. Check the pilot eligibility, language and contract requirements, current wage guidance and the separate agricultural visa policy.",
+      "replace": [
+        [
+          "Regional labor shortages across agricultural production facilities and specialized manufacturing plants require structured employment options for foreign workers. The E-7-M manufacturing agriculture visa establishes distinct criteria for hiring skilled foreign personnel to fill critical domestic workforce gaps. Ministry of Justice guidelines govern these specialty occupation permits to balance industrial productivity with controlled immigration management.",
+          "Korea introduced the K-CORE employment status (E-7-M) in March 2026 for qualified graduates of designated technical programs at Korean junior colleges. It is designed to develop mid-skilled personnel in Korea and help meet regional manufacturing needs, not to recruit general overseas agricultural workers. The Ministry of Justice confirmed the introduction in its <a href=\"https://www.moj.go.kr/bbs/immigration/214/607306/artclView.do\">2026 policy update</a>. The separate agricultural and fisheries skilled-worker initiative announced in the <a href=\"https://www.korea.kr/news/policyNewsView.do?newsId=148960240\">2030 immigration strategy</a> should not be confused with K-CORE."
+        ],
+        [
+          "Designated Industry Sectors and Workforce Allocation",
+          "Designated college programs and eligible employment"
+        ],
+        [
+          "Mandatory Applicant Qualifications and Credentialing",
+          "Applicant qualifications under the K-CORE pilot"
+        ],
+        [
+          "Candidates must possess verified technical degrees or documented professional experience matching the designated job code. Educational credentials often require formal consular authentication or apostille verification depending on the applicant’s home country. Language proficiency assessment results from recognized programs such as the Test of Proficiency in Korea demonstrate baseline communication capabilities for workplace safety.",
+          "The published K-CORE pilot pathway requires graduation or expected graduation from a designated Korean junior college technical program, plus completion of KIIP level 4 or above (TOPIK level 5 is also recognized) and qualifying employment related to the major. The <a href=\"https://www.moj.go.kr/bbs/immigration/211/488583/download.do\">MOJ notice 2025-379</a> lists these criteria. Entrance language requirements for participating academic programs are different from the graduation-stage visa requirements."
+        ],
+        [
+          "Employment contracts must feature compensation packages meeting or exceeding the national minimum wage standards. Job descriptions submitted to immigration offices must align strictly with approved occupational classifications for technical manufacturing and farming duties. Employers bear the legal responsibility of verifying all submitted qualification certificates prior to formal submission.",
+          "The original pilot notice specifies an employment contract lasting at least one year with a starting annual salary of at least KRW 26 million, subject to adjustment as wage criteria change. That amount is the published 2026 pilot benchmark, not a separately verified 2027 wage rule; confirm the amount applicable on the filing date with immigration. The general minimum wage alone is not sufficient to establish E-7-M eligibility."
+        ],
+        [
+          "Requirement Category",
+          "Requirement under published pilot"
+        ],
+        [
+          "Primary Documentation",
+          "Evidence or condition to verify"
+        ],
+        [
+          "Verifying Authority",
+          "Official confirmation source"
+        ],
+        [
+          "Educational Background",
+          "Designated education"
+        ],
+        [
+          "University Degree or Technical Certificate",
+          "Graduation or expected graduation from an approved K-CORE technical program"
+        ],
+        [
+          "Consular Office / Apostille Agency",
+          "MOJ and participating college"
+        ],
+        [
+          "Work Experience",
+          "Employment contract"
+        ],
+        [
+          "Official Employment Certificates",
+          "Major-related qualifying job and contract of at least one year, with applicable salary"
+        ],
+        [
+          "Previous Employers",
+          "Employer and immigration"
+        ],
+        [
+          "Language Proficiency",
+          "Graduation-stage Korean proficiency"
+        ],
+        [
+          "TOPIK Score Report or Training Certificate",
+          "KIIP level 4 or higher, or TOPIK level 5 as accepted under pilot guidance"
+        ],
+        [
+          "National Institute for International Education",
+          "MOJ / official KIIP or TOPIK record"
+        ],
+        [
+          "Financial Standing",
+          "Employer eligibility and support"
+        ],
+        [
+          "Business Registration and Tax Records",
+          "Major-related position and applicable employer/contract requirements, including any quota relief"
+        ],
+        [
+          "National Tax Service",
+          "MOJ / relevant immigration office"
+        ],
+        [
+          "Document Preparation and Submission Protocol",
+          "Preparing for a change of residence status"
+        ],
+        [
+          "Sponsoring employers initiate the administrative workflow by filing standard visa issuance confirmation applications online or at local immigration offices. The complete dossier requires corporate tax clearances, facility blueprints, and detailed training schedules for the incoming worker. Individual applicants compile personal identification documents, criminal background checks, and health examination records.",
+          "Students already living in Korea should check the procedure for changing from their student status to E-7-M after satisfying the designated program and job requirements. The published pilot notice supports a simplified review, including eased employment necessity and major relevance checks; it does not provide a universal dossier consisting of facility plans, criminal checks and medical records. Ask the college and relevant immigration office for the current exact document list."
+        ],
+        [
+          "Medical evaluations must occur at designated hospitals authorized by immigration authorities to test for specific infectious conditions. Translation and notarization of foreign-language certificates must be executed by certified translation professionals. Missing or incomplete paperwork frequently results in immediate rejection or extended administrative delays during the preliminary review phase.",
+          "Confirm documentation, any necessary authentication or translation, applicable filing channel and fees directly with immigration before applying. Do not assume that every applicant needs a designated hospital examination or notarized translation, or that incomplete documents always result in immediate rejection."
+        ],
+        [
+          "Immigration Review and Issuance Procedures",
+          "Immigration review and official channels"
+        ],
+        [
+          "Immigration officers evaluate each petition based on document authenticity, employer eligibility, and labor market impact assessments. Processing durations typically range from three to six weeks depending on seasonal application volumes at regional offices. Government processing fees must be paid in full at the time of initial filing through designated financial institutions.",
+          "A qualifying academic program or employment offer does not automatically grant a visa. Immigration reviews the individual application. A universal three-to-six-week E-7-M processing time is not established in the reviewed official sources. Use <a href=\"https://www.hikorea.go.kr/\">HiKorea</a> or phone 1345 to confirm current processing, fees and required appointments."
+        ],
+        [
+          "Approved candidates receive a visa issuance confirmation number required to complete final entry procedures at consular missions abroad. Successful applicants must register for mandatory alien registration cards within ninety days of arrival. Employers must report any material changes in employment status or contract terms to immigration authorities within strict statutory deadlines.",
+          "The pilot notice provides potential residence (F-2) application opportunities after five years of continuous E-7-M employment, or three years at the same company in a designated population-decline area. This is an eligibility route, not automatic approval. Foreigners planning a new stay of more than 90 days generally must register within 90 days of entry under <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031823049\">Immigration Control Act Article 31</a>; existing residents changing status should check the relevant change procedure instead."
+        ],
+        [
+          "The framework addresses critical labor shortages in regional agricultural and manufacturing sectors by admitting qualified foreign workers with specific technical skills.",
+          "K-CORE aims to train international students in designated domestic technical programs and connect qualified graduates to regional employment, especially manufacturing. General agricultural recruitment is a separate question."
+        ],
+        [
+          "No, sponsoring enterprises must maintain mandated domestic worker ratios and demonstrate compliance with local labor laws before receiving foreign labor quotas.",
+          "Do not assume one uniform domestic-worker ratio. The <a href=\"https://www.moj.go.kr/bbs/immigration/214/607306/artclView.do\">MOJ 2026 policy update</a> confirms that the domestic-to-foreign employee hiring ratio can be eased for qualifying K-CORE graduate employment. Confirm the current employer-specific conditions with immigration."
+        ],
+        [
+          "Sponsoring employers file applications electronically through the HiKorea portal or physically at local immigration offices having jurisdiction over the business location.",
+          "For a qualifying graduate already in Korea, ask the participating college and the immigration office responsible for the applicant about the status-change process. Use <a href=\"https://www.hikorea.go.kr/\">HiKorea</a> or 1345 to confirm the filing channel and documents before submitting."
+        ],
+        [
+          "Candidates often present verified scores from standardized Korean language tests to ensure adequate communication for workplace safety and operational efficiency.",
+          "Under the official pilot notice, graduation-stage E-7-M language eligibility is KIIP level 4 or above or TOPIK level 5. Admission requirements differ: TOPIK level 3 or equivalent options specified by the program. Confirm current eligibility at the time of application."
+        ],
+        [
+          "Have questions about your specific situation? Reach out anytime for a personal consultation.",
+          "For general information or article feedback, contact our editorial desk. For an immigration decision or individual visa application, check with the participating college and official immigration service."
+        ],
+        [
+          "Qualified business entities must operate within specific industrial classifications recognized by domestic labor authorities. Production facilities and agricultural enterprises must meet minimum domestic employee ratios before sponsoring foreign nationals. Employers often transition workers from simpler programs such as the <a href=\"https://k-visa365.com/?s=E-7\" title=\"E-7 Work\">E-7 Work</a> framework when specific technical tasks require specialized credentials. Enterprises must also demonstrate stable financial standing and clear compliance with local labor standards.",
+          "The <a href=\"https://www.moj.go.kr/bbs/moj/182/490464/download.do\">MOJ February 2026 designation list</a> identified 16 pilot college programs, covering fields such as automotive engineering, machinery, textiles and smart agri-food technology. Entry to a designated field does not automatically allow general farm work. The published pilot was scheduled through December 31, 2027, subject to evaluation and potential change."
+        ],
+        [
+          "Regional development zones receive priority consideration for labor allocations under current immigration directives. Agricultural cooperatives and rural manufacturing hubs submit annual workforce projections to determine regional quotas. This targeted approach prevents overconcentration in metropolitan centers while supporting vital primary and secondary sectors.",
+          "The designated academic route prioritizes training and subsequent regional employment rather than directly allocating a general foreign labor quota. The policy update confirms relaxed occupation and hiring review for qualifying graduates."
+        ],
+        [
+          "Applicants seeking broader career alternatives often evaluate options like a",
+          "Other statuses serve different purposes. A"
+        ],
+        [
+          "arrangement or a",
+          "status or a"
+        ],
+        [
+          "track before entering specialized production industries. International visitors exploring general healthcare or wellness services frequently utilize pathways connected to",
+          "status does not automatically authorize E-7-M employment. A separate"
+        ],
+        [
+          "during transitional periods.",
+          "purpose likewise does not confer employment authorization."
+        ]
+      ],
+      "meta_set": {
+        "rank_math_description": "Understand Korea’s K-CORE E-7-M designated college graduate route, pilot qualifications, language and job contract criteria, and why it differs from general agricultural work visas.",
+        "rank_math_focus_keyword": "K-CORE E-7-M visa, designated junior college, graduate employment Korea, skilled technical workers, immigration eligibility"
+      }
+    }
+  ],
+  "note": "Correct conflation of K-CORE domestic graduate route with agriculture; exact post3925; preserve URL, image, tags, status."
+}
