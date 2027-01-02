@@ -2118,7 +2118,7 @@
     "published_at_kst": "2027-01-02T22:23:27.322675+09:00"
   },
   "2027-01-02:instagram:chinese_sos1:1": {
-    "status": "ATTEMPT_RESERVED",
+    "status": "PUBLISHED",
     "platform": "instagram",
     "account_key": "chinese_sos1",
     "expected_handle": "chinese_express1",
@@ -2142,6 +2142,9 @@
     },
     "lesson_number": 20,
     "caption": "📚 오늘의 중국어 초급 · 20강/100강\n①② 기초 표현 + ③ 실생활 한마디 ✨\n카드 보고 세 번 따라 해 봐! 💬 어떤 문장부터 써볼래?",
-    "card_text": "① 现在七点半。 · xiànzài qī diǎn bàn\n시엔짜이 치 뎬 빤 | 지금 일곱 시 반이에요\nIt is seven thirty now.\n\n② 我要两张票。 · wǒ yào liǎng zhāng piào\n워 야오 량 장 퍄오 | 표 두 장 주세요\nI'd like two tickets.\n\n③ 我们八点十五分见。 · wǒmen bā diǎn shíwǔ fēn jiàn\n워먼 빠 뎬 스우 펀 젠 | 우리 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen."
+    "card_text": "① 现在七点半。 · xiànzài qī diǎn bàn\n시엔짜이 치 뎬 빤 | 지금 일곱 시 반이에요\nIt is seven thirty now.\n\n② 我要两张票。 · wǒ yào liǎng zhāng piào\n워 야오 량 장 퍄오 | 표 두 장 주세요\nI'd like two tickets.\n\n③ 我们八点十五分见。 · wǒmen bā diǎn shíwǔ fēn jiàn\n워먼 빠 뎬 스우 펀 젠 | 우리 여덟 시 십오 분에 만나요\nLet's meet at eight fifteen.",
+    "id": "17920891818488040",
+    "public_url": "https://www.instagram.com/p/DhshnIwDbjr/",
+    "published_at_kst": "2027-01-02T22:51:16.165623+09:00"
   }
 }
