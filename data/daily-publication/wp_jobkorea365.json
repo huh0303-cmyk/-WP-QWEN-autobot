@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-02-wp_jobkorea365-a0c3fc4b", "claimed_at": "2027-01-02T21:44:18.706207+09:00", "run_id": 53299146912, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://jobkorea365.com/korean-payroll-deductions-foreign-workers-what-applies/", "published_at": "2027-01-02T12:47:05Z"}
