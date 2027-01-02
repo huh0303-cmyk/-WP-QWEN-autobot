@@ -83,11 +83,23 @@ def main() -> int:
             continue
         post = r.json()
         (OUT / f"backup-{key}-{pid}.json").write_text(json.dumps(
-            {"title": post.get("title"), "content": post.get("content"), "status": post.get("status")},
+            {"title": post.get("title"), "content": post.get("content"), "status": post.get("status"), "labels": post.get("labels") or [], "url": post.get("url"), "published": post.get("published")},
             ensure_ascii=False), encoding="utf-8")
         if post.get("status") != "LIVE":
             row["error"] = "not live; skipped"; report.append(row); failed += 1
             continue
+        label_only = "labels" in patch
+        labels = patch.get("labels", [])
+        old_labels = post.get("labels") or []
+        if label_only:
+            if (key != "jobkorea365" or patch.get("title") or patch.get("replace") or
+                not isinstance(labels, list) or not (1 <= len(labels) <= 3) or len(set(labels)) != len(labels) or
+                not all(isinstance(x, str) and x.strip() == x and x for x in labels) or
+                patch.get("expected_labels") != [] or old_labels != [] or
+                post.get("title") != patch.get("expected_title") or post.get("url") != patch.get("expected_url")):
+                row["error"] = "labels-only precondition failed; no write"; report.append(row); failed += 1
+                continue
+            row.update(old_labels=old_labels, new_labels=labels, link=post.get("url"))
         title, content = post.get("title", ""), post.get("content", "")
         missing = False
         row["pairs"] = []
@@ -111,6 +123,8 @@ def main() -> int:
             body["title"] = title
         if content != post.get("content"):
             body["content"] = content
+        if label_only:
+            body["labels"] = labels
         if not body:
             row["result"] = "nothing-to-change"; report.append(row)
             continue
@@ -122,6 +136,10 @@ def main() -> int:
         back = requests.get(url(key, pid), headers=head, timeout=60, params={"view": "ADMIN"}).json()
         ok = back.get("status") == "LIVE" and back.get("title") == title and not any(
             w in back.get("content", "") for w in patch.get("must_absent", []))
+        if label_only:
+            ok = ok and sorted(back.get("labels") or []) == sorted(labels) and all(back.get(k) == post.get(k) for k in ("title", "content", "url", "published", "status"))
+            row["readback_labels"] = back.get("labels") or []
+            row["preserved"] = all(back.get(k) == post.get(k) for k in ("title", "content", "url", "published", "status"))
         row["link"] = back.get("url")
         row["result"] = "fixed" if ok else "check"
         failed += 0 if ok else 1
