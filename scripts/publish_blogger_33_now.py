@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from blogger_free_text import blogger_generate_with_fallback  # noqa: E402
-from automation_hub.blogger_search_description import build_search_description, validate_search_description
+from automation_hub.blogger_search_description import build_search_description, validate_search_description, public_search_description_receipt
 from automation_hub.editorial_language_policy import body_cliches, language_mismatch_fields, title_cliches, scrub_body_cliches
 from automation_hub.repetition_guard import repetition_issues
 from automation_hub.kinvest_title_guard import kinvest_title_issues
@@ -368,7 +368,21 @@ def main() -> int:
                     results.append({"site": site["key"], "status": "drafted_existing",
                                     "review_url": review_url, "post_id": match.get("id", "")})
                 else:
-                    results.append({"site": site["key"], "status": "existing", "url": match.get("url", ""), "post_id": match.get("id", "")})
+                    # Recover the same post, never create another for metadata repair.
+                    match_url = match.get("url", "")
+                    editor_url = f"https://www.blogger.com/blog/post/edit/{site['id']}/{match.get('id', '')}"
+                    receipt = public_search_description_receipt(editor_url=editor_url)
+                    if str(match.get("status", "")).upper() == "LIVE" and match_url:
+                        try:
+                            meta_read = requests.get(match_url, timeout=30)
+                            receipt = public_search_description_receipt(
+                                html_source=meta_read.text, http_status=meta_read.status_code,
+                                page_identity_verified=marker in meta_read.text and str(match.get("title", "")) in meta_read.text,
+                                editor_url=editor_url)
+                        except requests.RequestException:
+                            pass
+                    results.append({"site": site["key"], "status": "existing", "url": match_url,
+                                    "post_id": match.get("id", ""), **receipt})
                 RESULT.write_text(json.dumps({"run_key": run_key, "updated_at": datetime.now(timezone.utc).isoformat(), "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
                 continue
             hint = ""
@@ -475,7 +489,10 @@ def main() -> int:
                 results.append({"site": site["key"], "status": "scheduled" if ok else "verification_failed",
                                 "url": post.get("url", url), "post_id": post.get("id", ""),
                                 "scheduled_at": scheduled_kst.strftime("%Y-%m-%dT%H:%M"),
-                                "seo_readiness_score": seo_score, "seo_check_failures": seo_failures})
+                                "seo_readiness_score": seo_score, "seo_check_failures": seo_failures,
+                                **public_search_description_receipt(expected=description,
+                                    editor_url=f"https://www.blogger.com/blog/post/edit/{site['id']}/{post.get('id', '')}"),
+                                "search_description_status": "required_in_blogger_editor_before_publication"})
             elif draft_mode:
                 review_url = f"https://www.blogger.com/blog/post/edit/{site['id']}/{post.get('id', '')}"
                 queued = append_review_rows([{
@@ -512,7 +529,11 @@ def main() -> int:
                         pass
                     ok = api_status == "LIVE" and bool(post.get("id"))
                     print(f"verify {site['key']}: public HTTP {check.status_code}, api status {api_status}")
-                results.append({"site": site["key"], "status": "published" if ok else "verification_failed", "image_engine": (found or {}).get("provider", "none") if "found" in locals() else "none", "url": url, "post_id": post.get("id", ""), "http": check.status_code, "seo_readiness_score": seo_score, "seo_check_failures": seo_failures})
+                metadata = public_search_description_receipt(
+                    html_source=check.text, http_status=check.status_code,
+                    page_identity_verified=marker in check.text and bool(title) and title in check.text,
+                    expected=description, editor_url=f"https://www.blogger.com/blog/post/edit/{site['id']}/{post.get('id', '')}")
+                results.append({"site": site["key"], "status": "published" if ok else "verification_failed", "image_engine": (found or {}).get("provider", "none") if "found" in locals() else "none", "url": url, "post_id": post.get("id", ""), "http": check.status_code, "seo_readiness_score": seo_score, "seo_check_failures": seo_failures, "seo_readiness_scope": "generated_draft_not_public_metadata", **metadata})
             failed = failed or not ok
         except Exception as exc:
             failed = True
