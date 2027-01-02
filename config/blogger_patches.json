@@ -1,1 +1,116 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kskin365",
+      "post_id": "2812565817610213294",
+      "replace": [
+        [
+          "Snail mucin, also known as snail secretion filtrate, is a popular ingredient in K-beauty for its purported hydrating and skin-repairing properties. Evidence suggests it contains beneficial compounds like hyaluronic acid and glycoproteins that can support skin barrier function.",
+          "Snail mucin, also called snail secretion filtrate, is used in K-beauty moisturizers and serums. Its composition and concentration vary by species, processing method and finished formula. Small clinical studies suggest possible improvements in skin hydration and texture, but they do not establish a treatment for wounds or skin disease."
+        ],
+        [
+          "Hydration and moisture retention",
+          "Possible hydration and moisture retention in some finished formulas"
+        ],
+        [
+          "Skin barrier support and repair",
+          "Potential cosmetic support for dry skin; not proven restoration of damaged skin"
+        ],
+        [
+          "Soothing and anti-inflammatory effects",
+          "Soothing effects are possible but individual irritation or allergy can occur"
+        ],
+        [
+          "Potential for wound healing acceleration",
+          "Do not apply an ordinary cosmetic to an open wound or rely on it for wound care"
+        ],
+        [
+          "Snail mucin is collected from the trails left by snails. Its complex composition includes water, hyaluronic acid, glycoproteins, proteoglycans, and glycolic acid. These components are thought to contribute to its emollient and humectant properties, helping to draw moisture to the skin and maintain its hydration levels.",
+          "Snail mucin is a processed secretion from snails. Depending on the species and processing, it can contain water, glycoproteins, glycosaminoglycans and other constituents. The actual amounts are variable; a label that lists snail secretion filtrate does not demonstrate that it contains effective quantities of hyaluronic acid, glycolic acid or any other specific substance."
+        ],
+        [
+          "Specific glycoproteins and peptides within snail mucin have been investigated for their role in stimulating fibroblast activity, which is crucial for collagen and elastin production. This suggests a potential for improving skin texture and reducing the appearance of fine lines over time, though robust clinical trials are still emerging.",
+          "Laboratory studies on snail-derived materials have investigated cell activity, but cell-culture findings do not demonstrate that a face serum stimulates collagen in living human skin. A small, 25-person split-face randomized trial found improved eye-area wrinkles and texture after 12 weeks with specific snail-secretion products versus placebo. The result cannot be generalized to every snail mucin product."
+        ],
+        [
+          "The skin barrier is our first line of defense against environmental stressors. Snail mucin's ability to hydrate and its natural content of components similar to those found in the skin's own extracellular matrix can help reinforce this barrier. By improving moisture levels and potentially aiding in the repair of minor damage, it can lead to a more resilient complexion.",
+          "The outer skin barrier limits water loss. A moisturizing formula may help dry skin feel more comfortable. One 50-participant trial studied a particular regimen combining snail secretion and egg extract, finding reduced water loss and improvements in some measures of skin appearance. Since the ingredients were combined, it does not establish the effect of mucin alone."
+        ],
+        [
+          "Studies have indicated that certain compounds in snail mucin possess anti-inflammatory properties. This can be beneficial for calming redness and irritation, making it a suitable ingredient for individuals with sensitive or reactive skin types. The natural healing properties attributed to snails may translate to a reduction in visible inflammation.",
+          "Laboratory and small clinical investigations are not enough to establish snail mucin as a reliable treatment for inflammation or redness. Sensitive skin can react to the filtrate or other ingredients, including fragrance and preservatives. Stop if irritation appears; persistent redness merits assessment rather than continued cosmetic experimentation."
+        ],
+        [
+          "The concentration can vary significantly, impacting the product's efficacy and price point. Higher concentrations are typically found in premium products aimed at intensive repair and hydration.",
+          "The listed concentration can vary, but a higher percentage or higher price does not demonstrate better clinical results. Compare the complete formula, instructions and tolerability rather than treating concentration as a potency score."
+        ],
+        [
+          "Look for products that list snail secretion filtrate high on the ingredient list. Additionally, assess other beneficial ingredients present, such as ceramides or panthenol, which can further enhance barrier support.",
+          "Review the complete ingredient list, including allergens or irritants you already know. Ceramides, humectants or panthenol in a finished moisturizer may contribute to how it feels and works; these effects cannot necessarily be attributed to mucin."
+        ],
+        [
+          "Intense hydration, humectant",
+          "Humectant when present in a suitably formulated product"
+        ],
+        [
+          "Skin repair, collagen stimulation",
+          "Laboratory mechanisms investigated; clinical collagen stimulation not established"
+        ],
+        [
+          "Gentle exfoliation, improved texture",
+          "Exfoliation depends on concentration and pH; not established for every snail filtrate"
+        ],
+        [
+          "Soothing, wound healing support",
+          "Possible cosmetic soothing; not a wound treatment"
+        ],
+        [
+          "Always perform a patch test before applying to your entire face, especially if you have sensitive skin.",
+          "Test the finished product on a small area twice daily for 7–10 days, following its directions. If redness, itching or swelling develops, wash it off and stop use."
+        ],
+        [
+          "Monitor your skin for improvements in hydration, texture, and redness over several weeks.",
+          "Observe comfort and dryness without assuming a guaranteed improvement. Do not apply an ordinary cosmetic to damaged skin or seek to treat persistent redness with it."
+        ],
+        [
+          "While generally considered safe, individuals with specific allergies to snails or very sensitive skin should proceed with caution and patch test first. The concentration and formulation also play a role.",
+          "No skincare product is safe for everyone. If you have a known snail allergy, avoid snail-derived products and discuss the question with a clinician. A small-area test does not rule out all allergic reactions."
+        ],
+        [
+          "Reputable K-beauty brands often use methods that do not harm the snails, such as allowing them to roam freely on mesh nets where they leave their trails, which are then collected. Some brands may use ethical collection processes that ensure the well-being of the snails.",
+          "Collection practices differ among suppliers. A general claim of ethical or cruelty-free sourcing does not prove the specific collection method or animal-welfare conditions; check the manufacturer's documented policy and independent verification, if available."
+        ],
+        [
+          "Its anti-inflammatory and hydrating properties may help soothe acne-prone skin and reduce redness associated with breakouts. However, it is not a direct treatment for acne itself and should be used as part of a comprehensive acne-care routine.",
+          "A randomized trial of a combined snail filtrate, calendula and licorice serum reported an improvement in inflammatory acne lesions, but cannot isolate the effect of snail mucin. Ordinary snail cosmetics are not established acne treatments. If acne is persistent, seek evidence-based treatment from a clinician."
+        ],
+        [
+          "href=\"#official-sources-to-confirm\">Official sources to confirm</a>",
+          "href=\"#official-sources-to-confirm\">Medical guidance and primary research</a>"
+        ],
+        [
+          ">Official sources to confirm</h2>",
+          ">Medical guidance and primary research</h2>"
+        ],
+        [
+          "<a href=\"https://mfds.go.kr/\" rel=\"noopener\" target=\"_blank\">Ministry of Food and Drug Safety</a>: Information on cosmetic ingredient regulations and safety standards in Korea.",
+          "<a href=\"https://pubmed.ncbi.nlm.nih.gov/23652894/\" rel=\"noopener\" target=\"_blank\">2013 randomized split-face photoaging trial</a> — 25 participants, specific formulations."
+        ],
+        [
+          "<a href=\"https://nih.gov/\" rel=\"noopener\" target=\"_blank\">National Institutes of Health</a>: Access to scientific literature and research studies on skincare ingredients.",
+          "<a href=\"https://pubmed.ncbi.nlm.nih.gov/32308795/\" rel=\"noopener\" target=\"_blank\">2020 randomized combined snail-extract regimen trial</a> and <a href=\"https://pubmed.ncbi.nlm.nih.gov/35763437/\" rel=\"noopener\" target=\"_blank\">2022 combined serum acne trial</a> — formulation-specific evidence."
+        ],
+        [
+          "<a href=\"https://who.int/\" rel=\"noopener\" target=\"_blank\">World Health Organization</a>: General health and safety guidelines that may apply to cosmetic use.",
+          "<a href=\"https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products\" rel=\"noopener\" target=\"_blank\">American Academy of Dermatology: testing new skincare products</a> — practical irritation and allergy precautions."
+        ]
+      ],
+      "must_absent": [
+        "Potential for wound healing acceleration",
+        "Higher concentrations are typically found in premium",
+        "natural healing properties attributed to snails",
+        "wound healing support"
+      ]
+    }
+  ]
+}
