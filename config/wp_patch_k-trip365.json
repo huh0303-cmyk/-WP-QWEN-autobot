@@ -1,30 +1,47 @@
 {
- "site": "https://k-trip365.com",
- "secret": "KTRIP365COM",
- "patches": [
-  {
-   "id": 5912,
-   "title": "Maximizing K-Pass Tourist Benefits on Public Transport Itineraries Across Korea",
-   "replace": [
-    [
-     "K-Pass tourist benefits September 2026",
-     "K-Pass tourist benefits"
-    ]
-   ],
-   "must_absent": [
-    "September 2026"
-   ],
-   "fix_meta": true
-  },
-  {
-   "id": 5908,
-   "title": "K-Pass Tourist Benefits for Transit Savings in Korea",
-   "fix_meta": true
-  },
-  {
-   "id": 5916,
-   "title": "Transit Facts Reshaping Tourism in Korea"
-  }
- ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6047,
+      "title": "Discover Seoul Pass: When to Activate It and How to Budget for Transit",
+      "replace": [
+        [
+          "Pass Categories and Current Pricing Tiers",
+          "Pass Durations and What They Cover"
+        ],
+        [
+          "Sightseeing passes for the metropolitan district are issued in duration blocks of 24, 48, and 72 hours, alongside specialized transit-integrated editions. Selecting the correct duration depends entirely on how many designated partner landmarks you intend to visit within consecutive operating hours.",
+          "The official usage guide describes time-based passes of 24, 48, 72 and 120 consecutive hours. Product availability may vary, so compare the current pass options and prices on the <a href=\"https://www.discoverseoulpass.com/\">official Discover Seoul Pass website</a> before paying. Choose the duration by mapping the participating attractions you actually plan to visit, including their opening hours."
+        ],
+        [
+          "Official guidelines provided by the Seoul Metropolitan Government (https://english.seoul.go.kr) outline strict rules regarding validity periods, which begin immediately upon scanning at the first participating attraction or transit gate depending on the chosen configuration.",
+          "According to the <a href=\"https://discoverseoulpass.com/app/guide/index/how\">official usage guide</a>, a time-based pass starts its sightseeing countdown when you first enter a participating free attraction. The transportation and refund rules are separate; refer to the rules for the specific pass you buy."
+        ],
+        [
+          "The validity timer officially triggers the moment the pass scans at a designated free-access attraction or when the linked transport chip registers its initial barrier tap.",
+          "The sightseeing countdown officially starts at the first free participating attraction. For example, a 24-hour pass first used at 10:00 on Saturday expires at 09:59 on Sunday. Check the expiry in the app rather than treating your first subway ride as the start of the sightseeing timer."
+        ],
+        [
+          "The validity period starts the exact moment the card is scanned at its first participating attraction or used for transit ticketing.",
+          "For a time-based sightseeing pass, the countdown starts when you enter the first participating free attraction. Transit-card use may affect refund eligibility, which is a separate rule."
+        ],
+        [
+          "As verified during the article",
+          "As described in the official pass guidance reviewed for this article"
+        ],
+        [
+          "Present your digital confirmation voucher or mobile application screen to the venue staff for manual barcode scanning and verification.",
+          "Show the QR code in the app or on the card to the ticket office. If it does not scan, ask the venue or official pass support for assistance before buying a second ticket."
+        ]
+      ],
+      "must_absent": [
+        "or when the linked transport chip registers its initial barrier tap",
+        "or used for transit ticketing",
+        "or transit gate depending on the chosen configuration"
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "2027-01-02 owner-requested K-Trip AdSense quality remediation, exact post 6047 only. Correct misleading activation claims against official Discover Seoul Pass guidance and preserve permalink, status, images and existing article. No mass edits."
 }
