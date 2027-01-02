@@ -1,0 +1,74 @@
+{
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6032,
+      "title": "Seoul one-day itinerary: palace, Bukchon, Namsan and transit costs",
+      "excerpt": "Plan one day in Seoul with actual Climate Card prices, palace and tower admissions, Bukchon visiting restrictions and a public transport budget.",
+      "replace": [
+        [
+          "For a single-day excursion, the Seoul Climate Card offers unlimited subway and bus rides for 24, 48, or 72 hours at a fixed price, ideal for extensive travel. Alternatively, a T-Money card is economical for localized trips, offering fare discounts and convenience with rechargeable credit.",
+          "The <a href=\"https://english.seoul.go.kr/policy/transportation/climate-card/\">Seoul Climate Card</a> short-term passes cost KRW 5,000 for one day, 8,000 for two, 10,000 for three, 15,000 for five, and 20,000 for seven. A physical card costs KRW 3,000 separately. The charging date starts the calendar-day validity, not a rolling 24-hour period. Covered subway and Seoul-licensed bus rides are unlimited; check eligible stations and tap in and out. A rechargeable T-money card is often better for a walking-heavy day."
+        ],
+        [
+          "Start at Gyeongbokgung Palace (Subway: Gyeongbokgung Station, Line 3), allowing 2-3 hours. Then, walk to Bukchon Hanok Village to explore traditional houses.",
+          "Start at Gyeongbokgung Station (Line 3) and visit the palace from about 9 to 10:45. It normally closes Tuesdays; see <a href=\"https://royal.khs.go.kr/ENG/contents/E702000000.do?schGroupCode=gbg&amp;schGroupCodeNm=Gyeongbokgung\">official palace admission and hours</a>. In winter it normally closes at 17:00 (last entry 16:00). Then walk toward Bukchon after 10:00, when tourist access to the designated red zone is permitted. Allow time for the hillside walk rather than three hours at the palace."
+        ],
+        [
+          "From Insadong, take the subway to Myeongdong Station (Line 4) and then the cable car or bus to N Seoul Tower for panoramic city views.",
+          "From Anguk or Jongno 3-ga take Line 3 to Chungmuro, where the Seoul Namsan circular bus 01A serves the area near exits 3/4. Check <a href=\"https://english.seoul.go.kr/city-hall/directions/4-seoul-city-hall-namsan-building-2/\">official route details</a>, or transfer to Line 4 for Myeongdong and walk to the separate cable-car station. Cable car and observatory are separate paid services, not included in the Climate Card."
+        ],
+        [
+          "Adult (19-64). Free for under 18.",
+          "Adult ages 19–64; free for ages 18 and under, 65 and over, and qualifying hanbok wearers."
+        ],
+        [
+          "<td>21,000</td>",
+          "<td>29,000</td>"
+        ],
+        [
+          "Adult observatory admission.",
+          "Adult paid T5 observatory, as listed by <a href=\"https://www.seoultower.co.kr/en/tour/theme03\">Seoul Tower</a>; ground-level views and optional cable car are separate. Confirm current price before purchase."
+        ],
+        [
+          "Public access.",
+          "Free public streets, but the Bukchon-ro 11-gil red zone is closed to tourist visits 17:00–10:00; violations can incur KRW 100,000 fines. See <a href=\"https://english.seoul.go.kr/notice-on-restrictions-for-tourist-visits-to-bukchon-special-management-area-effective-from-november-2024/\">Seoul's official restricted-zone notice</a>."
+        ],
+        [
+          "A 24-hour Seoul Climate Card is approximately 10,000 KRW. A T-Money card costs around 4,000 KRW plus credit; 6-8 rides might cost 6,000-8,000 KRW. The Climate Card offers better value for travel-heavy days.",
+          "The first-day physical Climate Card total is KRW 8,000 (5,000 pass + 3,000 card); later one-day recharges cost KRW 5,000. The <a href=\"https://english.seoul.go.kr/policy/transportation/modes-of-transport/\">official subway fare table</a> lists adult base card fare KRW 1,550. Three separate basic subway rides cost KRW 4,650 before card purchase and any distance surcharge; six cost KRW 9,300. Actual transfers can reduce cost. For this walking-heavy itinerary, existing T-money typically makes sense. A physical Climate Card plus palace and tower entry totals KRW 40,000 for an adult before meals and optional cable car. International cards are accepted for short-term Climate Card purchase and recharge at equipped stations on Lines 1–8 as explained in the <a href=\"https://english.seoul.go.kr/climate-cards-and-single-journey-transit-tickets-now-accepting-international-credit-cards-no-cash-needed/\">Seoul city update</a>."
+        ],
+        [
+          "Seoul’s public transport is accessible with elevators, escalators, and wheelchair spaces on buses.",
+          "Many stations have lifts and many buses are accessible, but check station-specific entrances, operating lifts and bus types. Bukchon and the final walk up Namsan have steep sections; allow alternative routes and time."
+        ],
+        [
+          "Information is based on early 2026 data; verify specific details before your visit.",
+          "Rates and restrictions were checked against official information on January 2, 2027. Confirm holiday closures, transport disruptions and ticket changes before departure."
+        ],
+        [
+          "The T-Money card is a rechargeable smart card widely accepted on subways and buses. For extensive travel within a 24, 48, or 72-hour period, the Seoul Climate Card offers unlimited rides and can be more cost-effective.",
+          "T-money is convenient for a few short rides. For many eligible rides, a one-day Climate Card recharge costs KRW 5,000, with a KRW 3,000 physical-card purchase if needed. Its calendar-day validity ends after the last train, not 24 hours after purchase."
+        ],
+        [
+          "Yes, children under 18 years old are admitted free of charge to Gyeongbokgung Palace.",
+          "The palace lists free admission for ages 18 and under, seniors aged 65 and above, and eligible hanbok wearers, as well as monthly Culture Day. Bring evidence of eligibility if needed."
+        ],
+        [
+          "The Seoul Climate Card is valid for unlimited rides on subways and buses primarily within the Seoul Metropolitan Area. Its validity might be limited for travel to areas far outside this zone.",
+          "Coverage is specific to eligible stations and Seoul-licensed buses; the short-term pass is not a general metropolitan-area ticket. Shinbundang and airport express trains are excluded; designated airport terminal alighting is supported on eligible AREX all-stop journeys from the covered area, not unrestricted airport boarding. Check the official station-by-station list before travel."
+        ]
+      ],
+      "tags_remove": [
+        3882,
+        3105
+      ],
+      "meta_set": {
+        "rank_math_description": "Plan one day in Seoul with actual Climate Card prices, palace and tower admissions, Bukchon visiting restrictions and a public transport budget.",
+        "rank_math_focus_keyword": "Seoul one day itinerary,Seoul transit,Climate Card prices,Bukchon visiting hours"
+      }
+    }
+  ],
+  "note": "Correct exact existing article: official restrictions, admission and transit pricing."
+}
