@@ -1,0 +1,110 @@
+{
+  "site": "https://studyinkorea365.com",
+  "secret": "STUDYINKOREA365COM",
+  "patches": [
+    {
+      "id": 4863,
+      "title": "Foreign Student-Athletes in Korea: Visa, Academic and Sports Eligibility Checklist",
+      "excerpt": "Check residence registration, immigration permission for paid activities, student health insurance, university course and athletics eligibility, scholarships, and housing terms before studying and competing in Korea.",
+      "replace": [
+        [
+          "FOREIGN STUDENT-ATHLETES arriving at Korean universities face a unique blend of high-performance physical training schedules and rigorous academic requirements right from their first enrollment week. Navigating this dual commitment requires immediate synchronization with the university athletic department and the international student office to ensure all eligibility criteria are met without delay.",
+          "International student-athletes should confirm the university's admission and athletic team eligibility rules before enrolling. A university admission letter does not itself establish league eligibility, scholarship funding or permission for remunerated sports activity."
+        ],
+        [
+          "Initial registration demands careful attention to both institutional sports association rules and standard university enrollment milestones. Missing a single administrative filing deadline can temporarily suspend an athlete’s eligibility to compete in official collegiate leagues or receive athletic scholarship disbursements.",
+          "Check the exact enrollment and competition deadlines with the university athletics office. For KUSF U-League sports, the <a href=\"https://www.kusf.or.kr/news/news_view.html?board=notice&amp;page=1&amp;seq=1377\">KUSF 2026 student-athlete guidance</a> identifies Article 25 (C0 academic performance rule) as relevant; sports, first-semester circumstances, exceptions and competition eligibility should be checked with the current applicable rules."
+        ],
+        [
+          "Your first month involves completing mandatory alien registration, verifying your student visa conditions, and synchronizing your training hours with mandatory coursework attendance. Academic institutions in Korea strictly enforce attendance policies, meaning athletic practice schedules must be negotiated around classroom hours rather than the other way around.",
+          "Confirm the legal residence deadline and schedule early. Under <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031823049\">Immigration Control Act Article 31</a>, foreign nationals staying more than 90 days generally must register within 90 days of entry, subject to statutory exceptions. Course attendance and sports absences depend on each university and applicable league rules."
+        ],
+        [
+          "Beyond classroom attendance, you must secure your local mobile phone plan, open a domestic bank account for stipend deposits, and register with the university health clinic. International students must also maintain comprehensive health insurance coverage, which is particularly vital for individuals engaged in contact sports or high-impact training routines.",
+          "A local phone number, bank account and campus clinic information may be useful, but are not universal immigration requirements. Confirm university-specific scholarship disbursement and medical arrangements, the start date of National Health Insurance and any additional sports injury or private coverage."
+        ],
+        [
+          "<strong>Alien Registration Card:</strong> Must be applied for at the local immigration office within ninety days of arrival.",
+          "<strong>Residence registration:</strong> For stays exceeding 90 days, generally register within 90 days after arrival under Article 31; check your university group registration dates or the relevant immigration office."
+        ],
+        [
+          "<strong>Course Registration:</strong> Requires approval from both academic advisors and athletic coordinators to prevent timetable clashes.",
+          "<strong>Course registration:</strong> Follow university procedures and agree on timetable conflicts with your department, coaches and instructors. Academic or athletics office approval requirements vary."
+        ],
+        [
+          "<strong>National Health Insurance:</strong> Mandatory enrollment applies to all long-term residents staying over six months.",
+          "<strong>National Health Insurance:</strong> For D-2 students entering Korea for the first time, coverage generally starts on completion of foreigner registration, not after six months. General D-4 language trainees typically enroll after six months, subject to status-specific rules. Check <a href=\"https://www.gks.go.kr/ko/life/livingAndHousing.do?tab=health-insurance\">Study in Korea government insurance guidance</a> and ask whether the school requires separate private or accident insurance."
+        ],
+        [
+          "<strong>Visa Compliance:</strong> Standard student status permits limited part-time work, though varsity athletic scholarships often have specific external income restrictions.",
+          "<strong>Visa compliance:</strong> D-2 student status does not automatically authorize part-time employment. Eligible students must obtain advance immigration permission, following the <a href=\"https://www.studyinkorea.go.kr/public/res/guide/employment_en.pdf\">official Study in Korea employment guide</a>, including university confirmation and applicable language, hours and activity limits. Paid professional sports, coaching, prize payments or endorsements may require a different status or additional permission depending on the activity. Confirm with immigration before agreeing to a paid arrangement."
+        ],
+        [
+          "Average Initial Cost",
+          "Typical payment structure (verify actual fees)"
+        ],
+        [
+          "Monthly Expenses",
+          "Recurring costs (check contract)"
+        ],
+        [
+          "Low (semester fee)",
+          "Semester fee varies by university"
+        ],
+        [
+          "Minimal (meal plans extra)",
+          "Check meals, utilities and fees"
+        ],
+        [
+          "High (large deposit)",
+          "Deposit varies by contract"
+        ],
+        [
+          "Moderate (utilities separate)",
+          "Rent and utilities vary"
+        ],
+        [
+          "Low to Moderate",
+          "Deposit varies"
+        ],
+        [
+          "Fixed (includes meals)",
+          "Meals may or may not be included"
+        ],
+        [
+          "Yes, many universities offer partial or full scholarships covering tuition and housing based on athletic merit and team requirements, though specific terms depend on individual university athletic department policies.",
+          "Scholarships may be available, but international eligibility, sport, recruitment route, coverage, duration and renewal conditions are institution-specific. Ask for written terms from the admissions and athletics offices; do not assume an award includes housing or tuition."
+        ],
+        [
+          "Athletes must submit official athletic department travel documentation to their professors in advance to secure excused absences and arrange alternative assignments for missed lectures.",
+          "Request the university's official attendance and excused-absence rules in advance. Travel documentation may be necessary, but does not guarantee an excused absence or alternative assignments. Coordinate with instructors and academic staff before travel."
+        ],
+        [
+          "Most athletic scholarships and student visa regulations require prior approval from both the international office and the sports department before undertaking any external employment.",
+          "Immigration permission and scholarship terms are separate. Under <a href=\"https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000822894\">Immigration Control Act Article 20</a>, activities outside the permitted status generally require advance permission. For eligible student part-time work, obtain university confirmation and immigration authorization before starting; a coach or sports department approval alone is not enough. Professional sports arrangements need individual immigration review."
+        ],
+        [
+          "Official regulatory guidelines and procedural updates can be verified directly through the HiKorea Immigration portal and the Study in Korea NIIED website.",
+          "Use <a href=\"https://www.hikorea.go.kr/\">HiKorea</a> or the immigration contact center 1345 for immigration requirements, <a href=\"https://www.studyinkorea.go.kr/\">Study in Korea (NIIED)</a> for official student guidance, <a href=\"https://www.nhis.or.kr/english/wbheaa02900m01.do\">NHIS</a> for insurance and <a href=\"https://data.kusf.or.kr/kusf/portal/cmn/comintro/movePage.do\">KUSF public information</a> for league-related guidance. The university confirms scholarship and academic rules."
+        ],
+        [
+          "Have questions about your specific situation? Reach out anytime for a personal consultation.",
+          "Questions about general student resources? Contact our editorial desk. For immigration authorization, individual scholarship eligibility or medical coverage, use the relevant official authority or university office."
+        ],
+        [
+          "Always cross-reference immigration rules directly through",
+          "Use the following private informational site only as a secondary resource:"
+        ],
+        [
+          "documentation updates and official governmental platforms such as Study in Korea NIIED and HiKorea Immigration to maintain absolute legal compliance.",
+          "; confirm current requirements with the official government portals linked in the FAQ and your university office."
+        ]
+      ],
+      "meta_set": {
+        "rank_math_description": "A practical checklist for international student-athletes in Korea covering residence registration, D-2 work authorization, health insurance, university athletics rules, scholarships and housing.",
+        "rank_math_focus_keyword": "foreign student-athletes in Korea, D-2 visa, university athletics, academic eligibility, student health insurance"
+      }
+    }
+  ],
+  "note": "Exact post4863 correction; retain relevant taxonomy, URL, image, publish status."
+}
