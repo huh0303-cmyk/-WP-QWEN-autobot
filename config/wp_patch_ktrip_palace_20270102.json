@@ -1,0 +1,93 @@
+{
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 5922,
+      "title": "Seoul royal palace hopping: subway exits, closures and palace pass",
+      "excerpt": "Compare the four Seoul palaces and Jongmyo with official subway exits, closing days, the KRW 6,000 palace pass and timed Secret Garden tours.",
+      "replace": [
+        [
+          "Coordinating historical landmarks in the capital requires precise logistical planning, especially when utilizing Seoul palace hopping public transit during peak tourist seasons. Failing to map station exits or account for regional ticketing integration results in wasted time and unnecessary walking. According to guidelines provided by the Seoul Metropolitan Government (https://english.seoul.go.kr), understanding transfer structures and utilizing integrated transit cards significantly reduces transit friction.",
+          "The central royal sites are close enough to combine walking with a few subway journeys. Instead of trying to see every palace in one day, choose two or three and schedule the restricted tours first. This guide lists the official nearest exits, calendar closures, and palace-only tickets checked January 2, 2027."
+        ],
+        [
+          "A frequent error is assuming a station named after a historic site places travelers directly at ticket gates. Exiting Anguk Station for Changdeokgung or Gyeongbokgung Station for its namesake royal ground involves navigating long underground corridors. Travelers lose twenty minutes walking from platforms to surface exits by neglecting station maps. Check platform floor stickers for the optimal carriage and exit gate before the train halts.",
+          "Use the official access maps rather than assuming every station exit leads to the entrance. Gyeongbokgung Station Line 3 Exit 5 is approximately two minutes from the palace; Anguk Station Line 3 Exit 3 is about five minutes from Changdeokgung. Extra time depends on platform, lift and pedestrian route; there is no universal 20-minute underground walk."
+        ],
+        [
+          "Another pitfall involves confusing weekly closing schedules. Gyeongbokgung closes on Tuesdays, while Changdeokgung and Changgyeonggung close on Mondays. Structuring an itinerary requires cross-referencing these closure dates with your rail schedule.",
+          "The <a href=\"https://royal.khs.go.kr/ROYAL/contents/R702000000.do\">Royal Palaces and Tombs Center schedule</a> lists Monday closure for Changdeokgung, Changgyeonggung and Deoksugung, and Tuesday closure for Gyeongbokgung and Jongmyo. If a closure coincides with a public or substitute holiday, the site opens and closes on the next non-holiday instead. Winter Gyeongbokgung last entry is 16:00, Changdeokgung 16:30 in November–January; Deoksugung and Changgyeonggung general admission normally ends at 20:00."
+        ],
+        [
+          "Mapping a fluid route begins with utilizing subway lines 3 and 5, which intersect the primary historical district. Rather than backtracking, visitors should build a linear sequence flowing from west to east. The Visit Korea platform managed by the Korea Tourism Organization (https://english.visitkorea.or.kr) outlines recommended transit connections for cultural districts.",
+          "A practical Wednesday–Sunday route is Gyeongbokgung in the morning, Changdeokgung after lunch, then Jongmyo or Changgyeonggung. Book any timed tour before setting the sequence. Save Deoksugung for a separate evening starting from City Hall. On a Monday, choose Gyeongbokgung and a scheduled Jongmyo tour; on Tuesday, choose Changdeokgung and Deoksugung."
+        ],
+        [
+          "<strong>Line 3 Connection:</strong> Board at Gyeongbokgung Station to access the primary western dynastic compound and adjacent national museum grounds.",
+          "<strong>Gyeongbokgung:</strong> Line 3 Exit 5, approximately two minutes; see <a href=\"https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=gbg\">official access map</a>."
+        ],
+        [
+          "<strong>Line 3 to Line 1 Transfer:</strong> Ride one stop south to Jongno 3-ga Station, then transfer or walk east toward Jongmyo Shrine and Changdeokgung Palace.",
+          "<strong>Changdeokgung and Jongmyo:</strong> Anguk is one stop from Gyeongbokgung on Line 3; Jongno 3-ga is the next stop after Anguk, not one stop from Gyeongbokgung. Changdeokgung is reached from Anguk Exit 3 or Jongno 3-ga Exit 7 (<a href=\"https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cdg\">official map</a>). For Jongmyo use Jongno 3-ga Exit 11 or 8 (<a href=\"https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=jms\">official map</a>). No Line 1 train transfer is required if exiting there."
+        ],
+        [
+          "<strong>Line 5 Connection:</strong> Use Gwanghwamun Station to approach the broad plaza area before walking north toward the main royal gates.",
+          "<strong>Changgyeonggung:</strong> Line 4 Hyehwa Exit 4, approximately 12 minutes; see <a href=\"https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cgg\">official directions</a>. Check whether the inter-site gate is open before planning a shortcut."
+        ],
+        [
+          "<strong>Bus Integration:</strong> Supplement underground rail segments with local green buses for surface-level views of traditional neighborhoods.",
+          "<strong>Deoksugung:</strong> City Hall Station Lines 1/2 Exit 2, approximately two minutes; Line 5 Gwanghwamun Exit 2 is another option. See <a href=\"https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=dsg\">official access directions</a>."
+        ],
+        [
+          "Purchasing single-journey paper tickets incurs extra fees and wastes queueing time. Using a rechargeable T-money card or specialized short-term visitor transit pass ensures seamless transfers and applies distance-based fare discounts.",
+          "The <a href=\"https://english.seoul.go.kr/policy/transportation/modes-of-transport/\">Seoul transit fare table</a> lists KRW 1,550 adult base subway fare with a transport card versus 1,650 for a single journey. T-money applies eligible integrated bus-subway transfers if you tap in and out with the same card; distance supplements may apply. A Climate Card is a separate pass for eligible routes, not a general distance discount. Compare the number of expected paid rides before choosing."
+        ],
+        [
+          "Visitors frequently overlook financial benefits of combined cultural admission entries paired with public transit promotion cards. Certain municipal passes bundle transit credit with discounted or waived entrance fees for major historical sites.",
+          "The <a href=\"https://royal.khs.go.kr/ROYAL/contents/R703000000.do\">official Korean admission table</a> lists the Royal Palace Pass at KRW 6,000, valid for six months from purchase, with one admission per site at four palaces and Jongmyo. It excludes Changdeokgung Secret Garden and does not include transit. Individual adult admission (foreigners ages 19–64) is KRW 3,000 each for Gyeongbokgung and Changdeokgung, and KRW 1,000 each for Changgyeonggung, Deoksugung and Jongmyo. All five separately cost KRW 9,000 versus KRW 6,000 for the pass; two KRW 3,000 visits alone cost the same as the pass. Check individual free-admission eligibility before buying. Secret Garden is a separate timed admission of KRW 5,000 for adults plus palace entry, with online booking from 10:00 six days beforehand until the prior day, subject to availability. Jongmyo has timed guided tours Monday, Thursday and Friday (English 10:00, 12:00, 14:00, 16:00); general visits are normally weekends, public holidays and Wednesdays. Check the <a href=\"https://royal.khs.go.kr/ROYAL/contents/R702000000.do\">current hours</a> and site notices."
+        ],
+        [
+          "Older stations often lack elevators or direct escalators, presenting challenges for heavy luggage or mobility considerations. Checking station facility guides helps bypass steep staircases.",
+          "Elevators are available at many stations but not every exit; verify an accessible exit and route to the palace rather than assuming the nearest stairs are suitable. Older palace grounds and the Secret Garden can have gravel, uneven paths and slopes."
+        ],
+        [
+          "Buying single-trip paper tickets",
+          "Buying unnecessary separate single journeys"
+        ],
+        [
+          "Build a linear west-to-east route along Line 3",
+          "Group Gyeongbokgung and Changdeokgung, then time Jongmyo or Changgyeonggung separately"
+        ],
+        [
+          "Keeping your transit app updated guarantees real-time accuracy for all scheduled rail connections",
+          "A current transit app can help but cannot guarantee live accuracy; confirm service and planned maintenance"
+        ],
+        [
+          "Subway Line 3 provides the most direct access to key historical sites, including Gyeongbokgung and Anguk stations, which sit adjacent to the primary royal compounds.",
+          "Line 3 serves Gyeongbokgung Exit 5 and Anguk Exit 3 for Changdeokgung. For Changgyeonggung use Line 4 Hyehwa Exit 4; for Deoksugung use City Hall Lines 1/2 Exit 2; for Jongmyo use Jongno 3-ga Exit 11 or 8."
+        ],
+        [
+          "No, closure days vary by location. For example, Gyeongbokgung typically closes on Tuesdays, while Changdeokgung closes on Mondays, requiring careful schedule coordination.",
+          "Gyeongbokgung and Jongmyo normally close Tuesday; Changdeokgung, Changgyeonggung and Deoksugung normally close Monday. Holiday exceptions apply. Jongmyo also has guided-only days and the Secret Garden requires a separate timed ticket."
+        ],
+        [
+          "Using a rechargeable T-money card or short-term transit pass automatically applies distance-based transfer discounts when moving between subways and buses.",
+          "Using the same T-money card and tapping in and out allows eligible integrated transfers; extra distance charges can apply. The Climate Card covers eligible services, while the Royal Palace Pass covers admissions only. They are separate."
+        ],
+        [
+          "Official updates are maintained by the Seoul Metropolitan Government and the Korea Tourism Organization through their respective english portal websites.",
+          "Check the <a href=\"https://royal.khs.go.kr/ROYAL/contents/R702000000.do\">official heritage authority hours</a>, admission table and each site's access map first, then Seoul Metropolitan Government transport information. Verify current notices before a restricted tour."
+        ]
+      ],
+      "tags_remove": [
+        3882
+      ],
+      "meta_set": {
+        "rank_math_description": "Compare the four Seoul palaces and Jongmyo with official subway exits, closing days, the KRW 6,000 palace pass and timed Secret Garden tours.",
+        "rank_math_focus_keyword": "Seoul palace hopping,royal palace pass,Seoul palace subway exits,Jongmyo guided tour"
+      }
+    }
+  ],
+  "note": "Correct palace transport and admission facts with current Korean heritage authority sources."
+}
