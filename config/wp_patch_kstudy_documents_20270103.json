@@ -1,0 +1,90 @@
+{
+  "site": "https://kstudy365.com",
+  "secret": "KSTUDY365COM",
+  "patches": [
+    {
+      "id": 2413,
+      "title": "Korean university admission documents: apostille, language and D-2 visa checklist",
+      "excerpt": "Avoid application errors with a source-backed checklist for credential authentication, translations, language scores, financial proof and university deadlines.",
+      "replace": [
+        [
+          "International applicants frequently submit unverified academic records that fail to meet the strict credential evaluation standards enforced by local institutions. Admissions committees across the vibrant <strong>대학가</strong> (university districts) reject numerous files annually because transcripts lack proper apostille stamps or consular verification.",
+          "Start with the admissions guide for your degree, institution and intake. Name spelling, dates and issuing school details should match the passport and required records. Authentication, translation and recognized document types vary, and there is no verified national rejection count. The <a href=\"https://www.studyinkorea.go.kr/public/new/file/guideBook_en.pdf\">NIIED Study in Korea guide</a> explains the general process but directs applicants to the university's specific instructions."
+        ],
+        [
+          "Prospective students must secure formal recognition through designated educational evaluation bodies before submitting paperwork to any",
+          "Do not pay an outside credential evaluator unless the target institution explicitly requires one. Check the application requirements of the"
+        ],
+        [
+          "Relying on simple school-issued photocopies without official authentication guarantees immediate disqualification from the review pool.",
+          "For example, <a href=\"https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf\">SNU Spring 2027 international undergraduate guidance</a> allows initial online scans of original or notarized records, then requires specified originals with apostille or consular authentication after preliminary selection. Korean high-school graduates are exempt from apostille for those school records but must provide originals. Non-Korean/English records require notarized Korean or English translations under that guide. The authentication route depends on the issuing country and applicable treaty relationship; verify the <a href=\"https://www.hcch.net/en/instruments/conventions/status-table/?cid=41\">HCCH status table</a> and the receiving authority. Viet Nam's Convention entry into force was 11 September 2026; applicants should check current bilateral applicability and the university/consulate instructions rather than relying on older generic checklists."
+        ],
+        [
+          "Many candidates underestimate the precise linguistic benchmarks required for direct entry into undergraduate or graduate tracks. Submitting late test scores or failing to reach the minimum institutional score creates a fatal bottleneck during the initial screening phase.",
+          "Language requirements vary by program, and routes taught in English may accept English proficiency in place of Korean scores. The <a href=\"https://was1.studyinkorea.go.kr/ko/plan/examAndKoreanStudy.do\">government language guide</a> lists general TOPIK information and a two-year score validity period. Check what your department accepts, when the result must be valid, and whether official reporting or an alternative school-language certificate is allowed."
+        ],
+        [
+          "A frequent administrative failure involves presenting bank balances that fluctuate below the mandatory minimum deposit required for official visa issuance. Consular offices and university administrative teams cross-check financial statements rigorously to verify long-term funding stability.",
+          "Financial documentation is distinct from academic admission. D-2 applicants may need a standard admission letter and proof of funds; the exact balance, account type, issuing date, holding period and exemptions depend on the visa subtype, nationality, mission and university status. A scholarship or sponsor letter may affect what is required. Check the <a href=\"https://www.visa.go.kr/\">Korea Visa Portal</a> and the consulate responsible for your residence."
+        ],
+        [
+          "Students must maintain required funds in a stable account for a minimum duration specified by immigration guidelines before applying for sponsorship papers.",
+          "Do not assume one deposit amount or holding period applies nationwide. For example, the <a href=\"https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?page=1&amp;seq=761428\">Korean embassy in Singapore D-2 checklist</a> specifies recent three-month Singapore bank statements with certain institutional and nationality exceptions; the <a href=\"https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?page=1&amp;seq=1343485\">Vietnam embassy D-2/D-4 guidance</a> is a separate jurisdiction. If relying on a parent's funds, check whether proof of relationship and their bank documents are accepted. Do not transfer money solely on a blog's advice."
+        ],
+        [
+          "Admissions timelines in the region operate on strict seasonal cycles that leave zero margin for tardy submissions or missing supplementary paperwork. Assuming that universities accept rolling applications indefinitely leads to missed entry terms and wasted application fees.",
+          "Record the university's application deadline, fee payment, reference submission, test-report deadline and postal-original deadlines separately in Korea Standard Time. Some institutions have a later document stage; never assume it is an extension of the application itself. If the portal closes or originals are delayed, contact the admissions office promptly and retain any written guidance."
+        ],
+        [
+          "Applicants need to synchronize their personal schedules with the official publication windows issued by higher education authorities.",
+          "Use the specific university admissions announcement rather than assuming the Ministry of Education sets one application deadline for all institutions."
+        ],
+        [
+          "Candidates often assume that general academic admission automatically guarantees institutional financial aid or government-backed tuition reductions. Failing to submit separate scholarship applications within the designated window forfeits access to valuable tuition waivers.",
+          "Admission and scholarship decisions are separate unless a university explicitly combines them. Some awards are considered within the admissions application and others require a separate submission. The <a href=\"https://www.studyinkorea.go.kr/\">NIIED GKS notices</a> publish the applicable embassy or university track, eligible institutions and annual instructions. Verify the award letter, tuition coverage, renewal conditions and living allowance before budgeting."
+        ],
+        [
+          "Treating higher education admission as an isolated academic milestone rather than a long-term professional transition limits post-graduation success. Students who ignore local internship structures and regulatory employment frameworks struggle to secure relevant positions after graduation.",
+          "A student visa does not itself authorize employment. Eligible international students must generally obtain university confirmation and immigration permission before beginning part-time employment; limits and Korean-language requirements vary. See the <a href=\"https://www.studyinkorea.go.kr/public/res/guide/employment_en.pdf\">official student employment guide</a>. Post-graduation employment requires the applicable status and eligibility; ask the university's international office before working."
+        ],
+        [
+          "<td>Obtain apostille or consular authentication</td>",
+          "<td>Follow the required document, translation and applicable apostille/consular route; record the upload and original deadlines separately</td>"
+        ],
+        [
+          "<td>Maintain stable required deposits</td>",
+          "<td>Check mission-specific visa evidence, account holder, currency, date and holding period (if any); retain scholarship and sponsor documents</td>"
+        ],
+        [
+          "<td>Submit grant paperwork alongside admissions</td>",
+          "<td>Check whether award consideration is automatic, selected in the admission form, or separately submitted</td>"
+        ],
+        [
+          "Admissions offices require official apostille stamps or consular verification to authenticate foreign educational credentials and prevent academic fraud.",
+          "Required records and authentication stages vary by institution and issuing country. Some applications use initial scans and post-selection authenticated originals; domestic Korean school records may be exempt from apostille. Follow the target guide."
+        ],
+        [
+          "No, language proficiency scores must arrive within the official submission window to be considered valid for the current intake term.",
+          "Use the published deadline for the required evidence. Some programs allow alternative evidence or require later official reporting; do not assume a late result is accepted without written confirmation."
+        ],
+        [
+          "Denials typically occur when bank statements show unstable balances or fail to meet the minimum required deposit duration set by immigration authorities.",
+          "There is no verified single leading reason. Incorrect account holder, missing financial evidence or unmet mission-specific terms can affect the application. Check the consular checklist, visa subtype and any scholarship exemption."
+        ],
+        [
+          "Official updates and regulatory guidelines are published regularly through portals managed by the Ministry of Education Korea and the NIIED.",
+          "Start with the exact degree and intake guide, then NIIED Study in Korea and the responsible Korean mission for visa instructions. Check date, requirements and submission method against your own circumstances."
+        ]
+      ],
+      "tags_remove": [
+        348,
+        991
+      ],
+      "meta_set": {
+        "rank_math_description": "Avoid application errors with a source-backed checklist for credential authentication, translations, language scores, financial proof and university deadlines.",
+        "rank_math_focus_keyword": "Korean university admission documents,apostille,student visa financial proof,international admission checklist"
+      }
+    }
+  ],
+  "note": "Replace blanket document and visa rules with specific examples and official sources."
+}
