@@ -1,0 +1,30 @@
+{
+  "site": "https://k-health365.com",
+  "secret": "KHEALTH365COM",
+  "patches": [
+    {
+      "id": 6985,
+      "expected_title": "치매관리주치의 시범사업: 신청 대상과 이용 방법, 비용 확인사항",
+      "expected_old_tags": [],
+      "tags_add": [
+        {
+          "id": 4872,
+          "slug": "%ec%b9%98%eb%a7%a4"
+        },
+        {
+          "id": 5531,
+          "slug": "%ec%b9%98%eb%a7%a4%ea%b4%80%eb%a6%ac"
+        },
+        {
+          "id": 5532,
+          "slug": "%ec%9d%b8%ec%a7%80%ea%b8%b0%eb%8a%a5"
+        },
+        {
+          "id": 5502,
+          "slug": "%eb%85%b8%ec%9d%b8%ea%b1%b4%ea%b0%95"
+        }
+      ]
+    }
+  ],
+  "note": "Add four verified existing exact taxonomies to post6985 only after body patch readback; no new tags or fields."
+}
