@@ -287,10 +287,27 @@ def worker(site, attempt, claim_id, state):
 def reconcile(site, public, api, now, allow_dispatch, max_attempts=2):
     sid = site['site_id']
     row = {'site_id': sid, 'url': site['url'], **public}
-    if public['status'] == 'READ_ERROR':
-        return row, False
     state, sha = api.load(sid)
     day = now.date().isoformat()
+
+    # A durable, same-day publication receipt is not invalidated by cached
+    # inventory or a transient read failure. Do not erase it, retry a worker,
+    # or report fresh public verification without a fresh verified observation.
+    if state.get('day') == day and state.get('status') == 'PUBLISHED' and public['status'] != 'PUBLISHED':
+        receipt_url = state.get('public_url')
+        receipt_at = state.get('published_at')
+        try:
+            dt = datetime.fromisoformat(str(receipt_at).replace('Z', '+00:00'))
+            exact_receipt = (isinstance(receipt_url, str) and receipt_url.startswith(('https://', 'http://'))
+                             and dt.tzinfo is not None and dt.astimezone(KST).date() == now.date()
+                             and dt <= now)
+        except (ValueError, TypeError):
+            exact_receipt = False
+        return {**row, 'status': 'PUBLISHED_INVENTORY_UNCONFIRMED' if exact_receipt else 'PUBLISHED_RECEIPT_AMBIGUOUS',
+                'inventory_status': public['status'], 'receipt_url': receipt_url,
+                'receipt_published_at': receipt_at}, False
+    if public['status'] == 'READ_ERROR':
+        return row, False
 
     # A previous calendar day's orphaned claim must never block today's
     # required publication. If it has a real run that is still active, keep
