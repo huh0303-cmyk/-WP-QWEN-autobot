@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-02-blogger_koreanews-93d2f18c", "claimed_at": "2027-01-02T18:22:42.378313+09:00", "run_id": 53277903894, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://koreanews365daily.blogspot.com/2027/01/blog-post.html", "published_at": "2027-01-02T01:24:08.661-08:00"}
