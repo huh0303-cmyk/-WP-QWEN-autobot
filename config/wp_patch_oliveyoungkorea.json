@@ -1,15 +1,61 @@
 {
- "site": "https://oliveyoungkorea.com",
- "secret": "OLIVEYOUNGKOREACOM",
- "patches": [
-  {
-   "id": 1111,
-   "set_private": true
-  },
-  {
-   "id": 1121,
-   "set_private": true
-  }
- ],
- "note": "2026-12-20 owner decision (총장: \"7개 모두 비공개\"): product-box-only posts and a whole Korean article on an English site set to private. Backups in run artifact."
+  "site": "https://oliveyoungkorea.com",
+  "secret": "OLIVEYOUNGKOREACOM",
+  "patches": [
+    {
+      "id": 2293,
+      "title": "A Gentle K-Beauty Routine for Dry, Sensitive Skin",
+      "excerpt": "A practical routine for dry or reactive skin, with fragrance-free moisturizers, cautious product testing, and guidance on when to stop a product or consult a dermatologist.",
+      "replace": [
+        [
+          "Careful selection of soothing botanical extracts and barrier-identical lipids prevents further micro-tears during daily cleansing and hydration steps.",
+          "Choose a gentle, fragrance-free cleanser and a simple moisturizer. Skin reactions vary, and botanical extracts may also cause irritation or allergy."
+        ],
+        [
+          "Empirical data published by the Korea Cosmetic Association",
+          "A product’s formula and fragrance ingredients deserve careful attention. The Korea Cosmetic Association"
+        ],
+        [
+          "demonstrates that unrefined plant fractions can exacerbate dermatitis if formulation pH levels exceed natural skin thresholds.",
+          "offers industry information, but its general website does not establish that a particular botanical or pH causes dermatitis."
+        ],
+        [
+          "Dermatological science confirms that stinging signals compromised epidermal integrity that requires immediate palliation instead of stimulation.",
+          "Stinging can be a sign of irritation and is not proof of a particular barrier injury. Stop a non-prescribed product that causes persistent burning or irritation and seek medical advice if the reaction is severe or does not resolve."
+        ],
+        [
+          "Evaluating exact ingredient deck percentages remains the single most reliable method for predicting product tolerance.",
+          "Ingredient lists can help identify known allergens, but they cannot predict an individual skin reaction with certainty."
+        ],
+        [
+          "Patch testing new formulations behind the ear for forty-eight hours prevents widespread contact dermatitis.",
+          "Before adding a product, the <a href=\"https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products\">American Academy of Dermatology recommends a small-area home test</a>: use the product as directed twice a day on a discreet area of the forearm or elbow for 7–10 days. If irritation develops, wash it off gently and stop using it. This may help identify a reaction but cannot guarantee prevention of contact dermatitis; clinical patch testing is different."
+        ],
+        [
+          "Maintaining a minimalist regimen for at least two weeks allows the stratum corneum (the outermost layer of the epidermis) to stabilize before introducing supplemental antioxidant steps.",
+          "A simple routine can be easier to tolerate while skin is irritated. Reintroduce products gradually only when tolerated; recovery time is individual, not a fixed two-week period."
+        ],
+        [
+          "Stinging indicates micro-fissures in your epidermal barrier that react to even mild humectants or residual preservatives in the formula.",
+          "Stinging may reflect irritation, sensitivity or another skin condition; it does not identify a specific injury. Stop a non-prescribed product that stings or burns, and consult a dermatologist if symptoms persist or are severe."
+        ],
+        [
+          "Price often reflects proprietary delivery technologies or marketing overhead, whereas budget formulations with simple glycerin and ceramides can perform identically.",
+          "Price does not guarantee suitability. Simple moisturizers with glycerin or ceramides may be affordable options, but performance and tolerance vary by formula and person."
+        ],
+        [
+          "<li><a href=\"https://oliveyoungkorea.com/sourcing-global-k-beauty-skincare-while-navigating-security-disruptions-like-a-school-shooting-threat/\">Sourcing Global K-Beauty Skincare While Navigating Security Disruptions Like a School Shooting Threat</a></li>",
+          ""
+        ]
+      ],
+      "must_absent": [
+        "behind the ear for forty-eight hours prevents widespread contact dermatitis",
+        "Stinging indicates micro-fissures",
+        "stinging signals compromised epidermal integrity",
+        "school-shooting-threat"
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Exact post 2293: AAD primary guidance; no changes to status, permalink, featured image or relevant tags."
 }
