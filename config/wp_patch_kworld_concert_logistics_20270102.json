@@ -1,0 +1,114 @@
+{
+  "site": "https://kworld365.com",
+  "secret": "KWORLD365COM",
+  "patches": [
+    {
+      "id": 2270,
+      "title": "K-pop concerts in Seoul: venue transit and official ticket checks",
+      "excerpt": "Officially announced NCT WISH and CNBLUE concerts, Gocheok and KSPO DOME station directions, ticket verification and practical concert-day guidance.",
+      "replace": [
+        [
+          "Confirmed Venue Updates and Scheduling Frameworks",
+          "Seoul concert venues and confirmed examples"
+        ],
+        [
+          "Planning a major arena show requires careful coordination between artist management teams and international promoters. Major entertainment agencies in Seoul formally outline venue allocations months before tickets go on sale to the general public.",
+          "If you are visiting Seoul for a K-pop concert, start with an official event announcement rather than social media rumors. Two upcoming examples checked January 2, 2027: NCT WISH at Gocheok Sky Dome on January 15 (18:00) and January 16 (17:00); CNBLUE at KSPO DOME on February 20 (18:00) and February 21 (17:00). All times are Korean local time. See the <a href=\"https://weverse.io/nctwish/notice/40039\">NCT WISH notice</a> and <a href=\"https://weverse.io/cnblue/notice/40477\">FNC concert notice</a>. Ticket availability is not verified here."
+        ],
+        [
+          "Official announcements from production houses confirm that routing schedules depend heavily on local venue availability and technical setup requirements.",
+          "These are announced performances, not guarantees that tickets remain available or dates cannot change."
+        ],
+        [
+          "Artist Context and Global Performance Standards",
+          "Venue access by public transport"
+        ],
+        [
+          "Major touring acts maintain rigorous preparation cycles before embarking on multi-city itineraries. Performing complex choreography across diverse stage designs demands extensive stamina and precise technical rehearsals.",
+          "For KSPO DOME, the venue operator lists Olympic Park Station (Lines 5 and 9), Exit 3. For Gocheok Sky Dome, Seoul Facilities Corporation recommends Guil Station (Line 1), Exit 2, roughly a three-minute walk under normal conditions. Crowds can add time. See <a href=\"https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20301030800\">KSPO DOME venue guide</a> and <a href=\"https://sisul.or.kr/open_content/skydome/introduce/location.jsp\">Gocheok subway directions</a>."
+        ],
+        [
+          "highlights how systematic physical training directly improves live vocal stability during extended arena sets. Agencies apply these standardized benchmarks across all active touring groups to maintain consistent performance quality worldwide.",
+          "provides general industry information; it does not establish a universal concert rehearsal or vocal-performance standard. Plan a return route as well as the arrival route, and check service times for the actual concert date."
+        ],
+        [
+          "Chart Metrics and Release Data Integration",
+          "Before booking: confirm dates, tickets and venue rules"
+        ],
+        [
+          "Setlist curation is closely tied to recent streaming data and physical album sales figures. Promoters analyze regional popularity charts to determine which tracks receive extended performance segments during live sets.",
+          "Setlists are not generally guaranteed in advance. Instead of planning around an expected song or rumored appearance, check the event date, ticket vendor, purchase limits, identity requirements and cancellation policy."
+        ],
+        [
+          "indicate that international digital consumption patterns heavily influence global setlist arrangements. This data-driven approach ensures that audiences experience the most commercially successful tracks alongside classic repertoire.",
+          "provides general culture information rather than an official setlist. For these shows, the published notices specify different authorized booking channels: Melon Ticket Global for NCT WISH and ticketLINK, with designated additional general-sale partners, for CNBLUE."
+        ],
+        [
+          "Industry insiders emphasize that official ticketing platforms implement advanced security protocols to verify purchaser identities.",
+          "Verification requirements depend on the specific event. A presale may require an eligible membership plus advance verification on the ticket vendor's site, and ticket holders may need their own physical identification."
+        ],
+        [
+          "Official Weverse Shop",
+          "Event-designated ticket seller; membership may be verified via Weverse"
+        ],
+        [
+          "Membership ID match",
+          "Comply with the stated verification deadline and matching names"
+        ],
+        [
+          "CAPTCHA and queue",
+          "Check account, purchase limit and official sale window"
+        ],
+        [
+          "Promoter Portal",
+          "Ticket vendor or promoter designated in the notice"
+        ],
+        [
+          "Photo ID check at gate",
+          "Check event-specific ID and benefit collection rules"
+        ],
+        [
+          "Promoters only validate dates once contracts with stadium operators are fully executed.",
+          "A tour poster is not enough evidence of a contract or guaranteed performance; check the organizer's current notice."
+        ],
+        [
+          "Official tour dates, venue names, primary ticketing partners, and presale registration windows.",
+          "The event notice lists dates, venue and specified booking conditions. A sale listing does not guarantee remaining seats."
+        ],
+        [
+          "Strict baggage restrictions, entry timeline rules, and professional camera bans enforced at all gates.",
+          "Baggage, recording, ID and entry rules differ by event; consult the notice and follow venue staff instructions."
+        ],
+        [
+          "Next Scheduled Milestones on the Production Calendar",
+          "A practical concert-day checklist"
+        ],
+        [
+          "The upcoming performance season brings several critical operational deadlines for tour organizers and attendees alike. Final rehearsals commence three weeks prior to the opening night in Seoul.",
+          "Check the exact arena name and entrance on the ticket, allow additional time for queues, and bring the identification specified by the organizer. At Gocheok, ordinary parking is unavailable during events according to the <a href=\"https://sisul.or.kr/open_content/skydome/introduce/location_car.jsp\">official parking guide</a>; use public transport. Verify the last subway or bus back to your accommodation before the show."
+        ],
+        [
+          "Keeping track of these milestones helps supporters stay fully prepared for every major global tour deployment by BLACKPINK and other top-tier acts.",
+          "No BLACKPINK performance or rehearsal schedule is confirmed in this guide. Check the artist’s own announcement for any other event."
+        ],
+        [
+          "Agencies use regional streaming data, physical album sales metrics, and recent chart positions to curate balanced setlists that feature both new releases and fan-favorite tracks.",
+          "Artists may select tracks using many considerations, but official event announcements do not establish a universal method or guarantee a setlist. Treat fan-shared lists as speculative until confirmed."
+        ],
+        [
+          "Most venues enforce strict bans on professional recording equipment, oversized bags, unauthorized banners, and external food or beverages to ensure safety and security.",
+          "Recording equipment, large bags, outside food and other restrictions depend on the concert. Check the exact event notice rather than assuming every arena has the same rules."
+        ],
+        [
+          "While rare, schedule adjustments can occur due to unforeseen venue logistical conflicts or technical requirements, making official agency updates the most reliable source of information.",
+          "A performance may be rescheduled or canceled. Before travel, check the official organizer and booking platform for updates, refunds and event-specific instructions."
+        ]
+      ],
+      "tags_remove": [
+        721,
+        1182
+      ]
+    }
+  ],
+  "note": "Verified official organizer and venue sources. Replace unverified artist/setlist/rehearsal claims with useful travel details; preserve URL/media; excerpt supplies current HTML meta description."
+}
