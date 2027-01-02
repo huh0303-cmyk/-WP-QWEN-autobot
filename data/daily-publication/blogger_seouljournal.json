@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-blogger_seouljournal-b132b1ef", "claimed_at": "2027-01-02T21:48:37.415477+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_seouljournal-b132b1ef", "claimed_at": "2027-01-02T21:48:37.415477+09:00", "run_id": 53299605818, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
