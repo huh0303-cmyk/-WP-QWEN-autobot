@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-wp_koreataxlaw-31558054", "claimed_at": "2027-01-02T13:52:35.114341+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_koreataxlaw-31558054", "claimed_at": "2027-01-02T13:52:35.114341+09:00", "run_id": 53250650282, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
