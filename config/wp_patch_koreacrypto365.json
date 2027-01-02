@@ -1,11 +1,61 @@
 {
- "site": "https://koreacrypto365.com",
- "secret": "KOREACRYPTO365COM",
- "patches": [
-  {
-   "id": 4515,
-   "title": "Comprehensive Policy Shift Under Korea's Digital Asset Framework Act"
-  }
- ],
- "note": "2026-12-20 network QC round 2: stale-month and keyword-glued titles, Korean terms in English text, real-person health framing, off-topic cross-links. Posts stay published; backups in run artifact."
+  "site": "https://koreacrypto365.com",
+  "secret": "KOREACRYPTO365COM",
+  "patches": [
+    {
+      "id": 4544,
+      "title": "Bithumb Compliance: Confirmed FIU Findings and Consumer Protections",
+      "excerpt": "Review the Korean FIU’s March 2026 findings on Bithumb and the statutory protections for exchange customers. Recent police inquiry reports are separate, and their scope is not independently confirmed here.",
+      "replace": [
+        [
+          "Investigators from law enforcement authorities recently entered corporate offices to secure records regarding historical asset listings and internal governance practices. This investigative step places the prominent platform under intense scrutiny, testing how well major trading venues adhere to national financial laws. Market supervisors and policy bodies are closely monitoring these developments to ensure that systemic stability remains intact while legal inquiries proceed.",
+          "<strong>Editorial correction (January 2, 2027):</strong> We have not independently confirmed a recent police search of Bithumb offices over token listings. The <a href=\"https://www.fsc.go.kr/po010106/86467\">Financial Services Commission’s March 17, 2026 announcement</a> instead documents a separate FIU inspection and sanctions decision concerning anti-money-laundering duties, including customer verification and transactions involving unregistered overseas providers. This article explains those confirmed regulatory findings and the applicable consumer protections; they do not establish guilt in any separate police inquiry."
+        ],
+        [
+          "retain their licenses. When regulatory authorities discover potential discrepancies in token listing procedures or capital management, immediate enforcement actions often follow to maintain market integrity.",
+          "meet the reporting and AML obligations applicable to their operations. The FIU announcement described violations of restrictions on transactions with unregistered providers, customer due diligence and record retention."
+        ],
+        [
+          "The unfolding inquiry affects various market participants, ranging from institutional entities to everyday retail traders.",
+          "Regulatory action can affect market participants, from institutions to everyday retail traders; its practical effects depend on the exact measures imposed."
+        ],
+        [
+          "Verify whether user funds are segregated from corporate operating capital and stored securely in cold storage facilities.",
+          "Check the statutory safeguards separately: customer cash is held apart from exchange assets with designated institutions, and customer crypto is segregated from exchange-owned crypto. See <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1027796951\">Article 6</a> and <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1024558713\">Article 7</a> of the Virtual Asset User Protection Act."
+        ],
+        [
+          "What triggered the recent police investigation into Bithumb?",
+          "What did the FIU officially announce about Bithumb?"
+        ],
+        [
+          "Law enforcement authorities initiated the inquiry to examine historical asset listing procedures and internal corporate governance practices for potential legal violations.",
+          "On March 17, 2026, the FSC announced FIU findings and sanctions related to anti-money-laundering requirements. These findings are distinct from any later criminal allegations. Check current official notices for updates and the applicable scope of sanctions."
+        ],
+        [
+          "Locally licensed exchanges are legally required to segregate customer deposits from corporate funds and maintain strict reserve ratios, though participants should still practice risk diversification.",
+          "The Virtual Asset User Protection Act requires segregation of customer cash and crypto, holdings of the same type and quantity of entrusted crypto, and offline storage of a prescribed proportion. These safeguards do not guarantee investment returns or eliminate exchange risk."
+        ],
+        [
+          "The FSC oversees VASP licensing, anti-money laundering enforcement, and operational transparency standards across all domestic digital asset trading platforms.",
+          "The FSC oversees digital asset supervision; the FIU handles reporting and anti-money-laundering enforcement for virtual asset service providers. Registration is not a guarantee of safety."
+        ],
+        [
+          "https://koreinvest365.com",
+          "https://koreainvest365.com"
+        ]
+      ],
+      "must_absent": [
+        "Investigators from law enforcement authorities recently entered corporate offices",
+        "What triggered the recent police investigation into Bithumb?",
+        "Law enforcement authorities initiated the inquiry to examine historical asset listing procedures",
+        "https://koreinvest365.com"
+      ],
+      "tags_remove": [
+        705,
+        1142
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Exact post 4544; owner requested quality correction. Confirmed FSC/FIU facts and Virtual Asset User Protection Act; no slug, visibility or featured media changes."
 }
