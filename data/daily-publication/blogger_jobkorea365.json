@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_jobkorea365-4db9f8e2", "claimed_at": "2027-01-02T15:12:56.230557+09:00", "run_id": 53258654482, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://jobkorea365.blogspot.com/2027/01/corporate-written-oath-and-personal.html", "published_at": "2027-01-02T15:14:18.175+09:00"}
