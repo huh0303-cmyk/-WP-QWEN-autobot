@@ -1,1 +1,79 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kstudy365",
+      "post_id": "4123206034439164357",
+      "replace": [
+        [
+          "International applicants aiming for degree programs in Korea must submit official language test scores or medium of instruction certificates to prove they can handle university-level coursework. Admissions offices evaluate these credentials during the initial screening phase before academic qualifications are reviewed.",
+          "International degree applicants in Korea normally need language-proficiency evidence. The accepted form and screening procedure depend on the university, department, teaching language and intake. An institution may accept test scores, prior education in the relevant language or other specified qualifications."
+        ],
+        [
+          "TOPIK scores are required for Korean-medium tracks.",
+          "Korean-medium tracks commonly request TOPIK, but some institutions accept alternative Korean-language qualifications."
+        ],
+        [
+          "English-medium tracks accept tests like TOEFL or IELTS.",
+          "English-medium tracks may accept TOEFL or IELTS and other evidence specified by their admissions guides."
+        ],
+        [
+          "Score validity periods are strictly enforced by admissions staff.",
+          "Check each institution’s deadline for valid scores, together with the testing agency’s validity rules."
+        ],
+        [
+          "For tracks taught in Korean, universities generally require a specific Test of Proficiency in Korea level, often ranging from level three to level four depending on the major. For English-medium programs, institutions look for standardized English examinations. Each university sets its own minimum score threshold, and admissions guidelines publish these exact cutoffs for every intake cycle.",
+          "For regular Korean-medium degree courses, the government’s Study in Korea guide describes TOPIK level 3 for admission and level 4 for graduation as general benchmarks, not universal cutoffs. TOPIK stands for Test of Proficiency in Korean. Some departments and universities may accept KIIP, King Sejong Institute or other specified Korean-language qualifications; English-medium programs have their own requirements. Check both admission and graduation rules, as well as exemptions. As a concrete example, Seoul National University’s Spring 2027 international undergraduate guide accepts one of several language-proof options: TOPIK 3 or above, completion of level 4 at a Korean university language institute, TOEFL iBT 80 (4.0 on the revised scale for tests taken from January 21, 2026), IELTS Academic 6.0, TEPS 269, or qualifying evidence that the entire high-school program was taught in Korean or English. This is a specific intake example, not a nationwide rule."
+        ],
+        [
+          "Translate and notarize the letter if it is issued in a language other than English or Korean.",
+          "Check the current admissions guide for translation, certification and document authentication. Requirements and document types differ; do not assume a language letter needs an apostille or notarization."
+        ],
+        [
+          "Scholarship allocations, including institutional merit awards and government-sponsored grants, often tie funding tiers directly to language test scores. Higher TOPIK or English test bands can improve an applicant's chances of securing full tuition waivers or monthly stipend support. Reviewers compare these scores against the applicant pool to prioritize awards.",
+          "Some university scholarships specify language-based eligibility or awards, while government scholarships such as GKS have their own selection criteria. A high test score does not establish a tuition waiver or stipend entitlement. Consult the current scholarship notice for accepted evidence, points and renewal requirements."
+        ],
+        [
+          "Applicants frequently submit expired test score reports or unofficial printouts instead of verified electronic score transcripts. Another common mistake is assuming an English proficiency certificate is universally accepted without checking whether the specific department requires a standardized test score like TOEFL or IELTS.",
+          "TOPIK results are normally valid for two years from the result announcement date. Check when the university measures validity and whether a scanned score report, official online verification or direct reporting is required. SNU’s Spring 2027 undergraduate guide, for example, permits a scan or official verification screenshot at application and requires a later original or official score report for preliminary admits. Do not assume one school’s document process applies elsewhere."
+        ],
+        [
+          "Order official score reports directly from the testing agency well before the application window closes.",
+          "If direct reporting is required, arrange it before the relevant deadline and check the recipient code. Otherwise use the permitted evidence format."
+        ],
+        [
+          "Obtain a stamped medium of instruction certificate if relying on prior education language.",
+          "If the institution accepts prior-language evidence, obtain an official letter or school document specifying the program, language of instruction and relevant study period."
+        ],
+        [
+          "Most universities do not accept late language test scores once the official admissions window closes.",
+          "Do not count on late acceptance. Check whether the particular intake expressly permits supplementary results after the initial deadline."
+        ],
+        [
+          "Graduate tracks often require higher minimum scores, particularly for research-heavy majors.",
+          "There is no universal rule that graduate programs require higher scores. Departments set their own minimums, accepted tests, exemptions and sometimes additional interview or graduation requirements."
+        ],
+        [
+          "Only if the specific university explicitly lists an institutional exam option in its guidelines.",
+          "Yes, where the applicable admissions guide accepts a particular institutional test, language-center completion or other alternative evidence. Ask the admissions office if the guide is unclear."
+        ],
+        [
+          "<a href=\"https://studyinkorea.go.kr/\" rel=\"noopener\" target=\"_blank\">studyinkorea.go.kr</a> Official portal for national scholarship guidelines and university program language requirements.",
+          "<a href=\"https://www.studyinkorea.go.kr/ar/plan/examAndKoreanStudy.do\" rel=\"noopener\" target=\"_blank\">Study in Korea: language proficiency and TOPIK</a> — national information and alternative language proofs."
+        ],
+        [
+          "<a href=\"https://topik.go.kr/\" rel=\"noopener\" target=\"_blank\">topik.go.kr</a> Official test schedule, registration details, and score verification for the Test of Proficiency in Korea.",
+          "<a href=\"https://www.topik.go.kr/\" rel=\"noopener\" target=\"_blank\">TOPIK official site</a> — schedule, registration and Test of Proficiency in Korean score verification."
+        ],
+        [
+          "<a href=\"https://moe.go.kr/\" rel=\"noopener\" target=\"_blank\">moe.go.kr</a> General higher education policy announcements and institutional oversight frameworks.",
+          "<a href=\"https://admission.snu.ac.kr/international/undergraduate/spring/guide\" rel=\"noopener\" target=\"_blank\">SNU Spring undergraduate admissions guide</a> — check the current intake notice and downloadable official guide. <a href=\"https://www.studyinkorea.go.kr/public/new/file/guideBook_en.pdf#page=13\" rel=\"noopener\" target=\"_blank\">Study in Korea guide, language education</a> — general TOPIK benchmarks."
+        ]
+      ],
+      "must_absent": [
+        "Test of Proficiency in Korea level",
+        "Graduate tracks often require higher minimum scores",
+        "TOPIK scores are required for Korean-medium tracks"
+      ]
+    }
+  ]
+}
