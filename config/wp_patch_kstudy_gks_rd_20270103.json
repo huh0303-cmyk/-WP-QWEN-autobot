@@ -1,0 +1,106 @@
+{
+  "site": "https://kstudy365.com",
+  "secret": "KSTUDY365COM",
+  "patches": [
+    {
+      "id": 2415,
+      "title": "GKS graduate R&D scholarship: university track, eligibility and funding",
+      "excerpt": "Understand the GKS graduate R&D university-only track, prior-cycle GPA and funding rules, department selection and what to verify for the next intake.",
+      "replace": [
+        [
+          "Prospective master and doctoral candidates aiming to participate in the Global Korea Scholarship R&amp;D focus must possess strong academic records in science, technology, engineering, or mathematics disciplines. Selecting this specialized track requires applicants to align their proposed research topics with designated national strategic technology fields managed by participating Korean institutions.",
+          "The GKS-G Research and Development (R&amp;D) specialization is a university-track graduate degree option. Under the <a href=\"https://service.inu.ac.kr/sites/isc/files/2026%20GKS-G%20Application%20Guidelines%20%28English%29.pdf\">official 2026 NIIED guidelines</a>, R&amp;D had 403 places across 25 universities and was open to applicants worldwide, subject to the eligibility and department list. The 2027 graduate recruitment notice was not verified as of January 3, 2027; use these prior-cycle rules for preparation, not as confirmed 2027 quotas or deadlines."
+        ],
+        [
+          "Candidates must demonstrate exceptional undergraduate performance, typically maintaining a grade point average above the upper tier threshold required by the National Institute for International Education (NIIED).",
+          "For the 2026 cycle, previous-degree academic eligibility included an 80/100 percentile, top 20% class rank, or minimum cumulative GPA on an accepted scale (2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0). Doctoral applicants use their prior master's-degree record. The program generally required non-Korean citizenship for applicants and parents, age under 40 (specified professor exception), and excluded certain prior Korean education or government scholarship histories. Check the next official cycle and university-specific criteria."
+        ],
+        [
+          "Candidates must hold a bachelor degree for master programs or a master degree for doctoral programs prior to the official enrollment date.",
+          "A master's applicant needs a bachelor’s degree and a doctoral applicant a master’s degree. Expected graduates could apply in 2026 with available grades and an expected graduation certificate but had to submit the completed degree and final transcript by July 31, 2026. Do not assume the 2027 document cutoff is identical."
+        ],
+        [
+          "Meeting these baseline standards allows candidates to proceed toward formal",
+          "Check the selected department’s specific language criteria before proceeding toward formal"
+        ],
+        [
+          "screenings without administrative delays.",
+          "screenings; meeting minimums does not guarantee admission."
+        ],
+        [
+          "The selection schedule for government-sponsored research grants follows a strict multi-tiered timeline coordinated between embassies and host universities. The embassy track typically opens early in the calendar year, requiring applicants to submit physical dossiers months before the academic term begins.",
+          "R&amp;D is not an embassy-track option: apply directly to one participating university and department under University Track. The general embassy route was online in 2026 with originals requested after first-round selection. The university route followed the university's own submission process. Do not submit simultaneously to multiple tracks."
+        ],
+        [
+          "University track applicants navigate an institutional schedule that runs concurrently or slightly behind the embassy track deadlines. Adhering to these published dates ensures that academic credentials undergo proper verification through local diplomatic missions or institutional evaluation boards.",
+          "For a prior-cycle example, <a href=\"https://oia.ewha.ac.kr/oisa/1445/subview.do\">Ewha opened its 2026 graduate University Track February 6–March 19</a>, and published its eligible R&amp;D departments separately. The <a href=\"https://www.yu.ac.kr/main/intro/yu-news.do?articleNo=228629747&amp;mode=view\">Yeungnam 2026 notice</a> also provided a dedicated R&amp;D application form. Check the new cycle in the official <a href=\"https://www.studyinkorea.go.kr/ko/plan/scholarship.do\">Study in Korea GKS notice board</a> before sending documents or paying for delivery."
+        ],
+        [
+          "Assembling a complete application file requires notarized transcripts, detailed research proposals, and formal letters of recommendation from academic supervisors. Each document must undergo consular authentication or apostille verification to satisfy strict credential evaluation protocols enforced by Korean admissions offices.",
+          "The prior-cycle master’s and doctorate degree checklist required the application, personal statement, study plan, one recommendation, citizenship and family relationship evidence, and applicable degree certificates and transcripts. Formal research proposal and invitation letter forms belonged to the separate Research Program; an R&amp;D department may independently require its own research plan or lab preference. Authenticate the specified official certificates using the applicable apostille or consular route; not every form requires authentication."
+        ],
+        [
+          "Research proposals carry substantial weight in the evaluation process and must clearly outline methodology, expected outcomes, and technological relevance.",
+          "For R&amp;D degree applications, explain the intended study topic, relevant prior work and fit with a listed department or laboratory. Follow the university's required forms rather than assuming a universal proposal format."
+        ],
+        [
+          "<td>Overall academic merit and diplomatic recommendation</td>",
+          "<td>General/Overseas Korean routes; R&amp;D unavailable through Embassy Track</td>"
+        ],
+        [
+          "<td>Specific laboratory fit and research proposal viability</td>",
+          "<td>One listed university and department; institution-specific criteria</td>"
+        ],
+        [
+          "<td>Designated STEM Graduate Departments</td>",
+          "<td>One university and listed R&amp;D department</td>"
+        ],
+        [
+          "<td>Alignment with national strategic technology sectors</td>",
+          "<td>Department selection and program-specific admission rules; not a blanket strategic-sector list</td>"
+        ],
+        [
+          "Selected participants receive comprehensive financial backing that covers full tuition fees, airfare, settling-in allowances, and monthly living stipends for the entire duration of their degree. The funding structure also incorporates mandatory health insurance premiums and specialized research support grants disbursed directly through the host institution.",
+          "The 2026 NIIED benefit table listed eligible economy airfare, tuition up to KRW 5 million with admission fee covered by the university, and annual degree-period allowance KRW 16,560,000 (equivalent to KRW 1,380,000 monthly), subject to budget. Language-training allowance was KRW 14,400,000 annually where applicable. Published entry airfare exceptions exist and extra travel costs are not generally covered. These are prior-cycle amounts; verify the current written award, insurance, tuition balance and whether research expenses are included in the allowance rather than additional guaranteed grants."
+        ],
+        [
+          "Additional financial incentives are awarded to scholars who achieve advanced language certifications during their mandatory initial training year. This monetary support ensures that researchers can focus entirely on their laboratory projects and advanced coursework without external employment obligations.",
+          "The general degree scheme normally includes a Korean training year, but R&amp;D students in approved fully English-taught programs can proceed directly into their degrees. For example, <a href=\"https://www.koreatech.ac.kr/menu.es?mid=a20301030000\">KOREATECH lists English-track R&amp;D durations</a> of two years for a master's and three for a doctorate without a separate language year. The 2026 proficiency-grant provision excluded R&amp;D applicants in 100% English-taught departments. Check both NIIED and departmental language rules."
+        ],
+        [
+          "Successful applicants must then present these documents to their local Korean consulate to secure the required D-2 student visa prior to departure.",
+          "Selected applicants must use the appropriate university admission documents and follow the responsible Korean consulate’s visa requirements. D-2 degree study status and any preceding language-training requirements should be confirmed with the host university and the <a href=\"https://www.visa.go.kr/\">Korea Visa Portal</a>; an award does not guarantee visa issuance."
+        ],
+        [
+          "Upon arrival in Korea, scholarship recipients complete mandatory university registration, health screenings, and alien registration procedures within the designated legal timeframe.",
+          "Follow the host university's enrollment and applicable health-screening instructions, and register with immigration within 90 days of entry if staying longer than 90 days. Check the current <a href=\"https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?page=2&amp;seq=761428\">official D-2 registration guidance</a>."
+        ],
+        [
+          "The research track primarily targets science, technology, engineering, and mathematics disciplines linked to national strategic technologies.",
+          "R&amp;D is the University Track degree specialization. Eligible departments are in the current NIIED University Information file and the individual university announcement, not any STEM department by default. The separate non-degree Research Program is different."
+        ],
+        [
+          "No, candidates must choose a single application track to prevent duplicate processing by different institutions.",
+          "Do not apply concurrently. R&amp;D is university-only and the 2026 rules allowed one university and department. Applicants unsuccessful at the embassy first round could apply later via University Track if eligible and deadlines allowed; successful and reserve candidates could not."
+        ],
+        [
+          "Not strictly mandatory for initial application, as many technical departments operate in English, though language skills remain beneficial.",
+          "TOPIK was not universally required for initial application in 2026, but university-specific requirements apply. English-taught R&amp;D programs may qualify for language-year exemption; others must satisfy applicable progression rules."
+        ],
+        [
+          "The grant covers full tuition, round-trip airfare, monthly living stipends, medical insurance, and specific research allowances.",
+          "The 2026 benefit table listed tuition support, eligible airfare and degree allowance; actual extra research funding, insurance and airfare exceptions depend on program terms. Check the 2027 notice and written funding offer rather than assuming the previous amounts."
+        ],
+        [
+          "Transcripts must be verified through apostille certification or official consular confirmation from the issuing country.",
+          "Use the current checklist to authenticate the required official degree certificates, transcripts and relevant nationality/family records. Not every application form needs apostille; confirm translations, originals, and the applicable authentication route with the designated university."
+        ]
+      ],
+      "meta_set": {
+        "rank_math_description": "Understand the GKS graduate R&D university-only track, prior-cycle GPA and funding rules, department selection and what to verify for the next intake.",
+        "rank_math_focus_keyword": "GKS graduate R&D scholarship,GKS university track,GKS eligibility,GKS funding"
+      }
+    }
+  ],
+  "note": "Correct GKS R&D vs research program and mark 2027 guide unverified."
+}
