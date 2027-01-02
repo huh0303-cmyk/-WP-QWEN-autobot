@@ -1,0 +1,113 @@
+{
+  "site": "https://koreainsurance365.com",
+  "secret": "KOREAINSURANCE365COM",
+  "patches": [
+    {
+      "id": 5040,
+      "title": "NHIS for foreign residents in Korea: enrollment, costs and benefits",
+      "excerpt": "Learn the current NHIS enrollment rules for workers, D-2 students and regional subscribers, dependent criteria, medical copayments and eligible refunds.",
+      "replace": [
+        [
+          "Foreign residents registered in Korea for six months or longer must maintain mandatory enrollment in the public medical system, securing access to subsidized hospital visits, prescription drugs, and preventive screenings identical to local citizens. This NHIS benefits overview foreign residents details exact statutory entitlements, monthly contribution obligations, and reimbursement procedures governed by public regulations.",
+          "Eligible foreign residents in Korea receive the same scope of statutory National Health Insurance (NHI) benefits as Korean insured residents. For many non-employed residents with qualifying residence status, mandatory enrollment generally begins after six months; workers, D-2 students and other designated groups follow separate eligibility rules. This guide explains enrollment, medical costs, contributions and refunds."
+        ],
+        [
+          "Registration rules depend strictly on your visa category and length of stay in the country. Employment-based arrivals holding E-1 through E-7 visas are automatically enrolled through their workplace on their official arrival date, while students on D-2 visas join the public scheme upon completing a six-month residence period.",
+          "Eligibility depends on residence registration, visa status, actual employment and statutory exceptions. A registered foreign worker at a covered workplace generally acquires employee coverage from the qualifying employment date, not simply arrival. First-time D-2 students generally acquire coverage upon foreigner registration; a qualifying returning D-2 student generally joins on re-entry. D-4 language trainees typically qualify after six months, subject to the exact status. See <a href=\"https://isss.khu.ac.kr/globalcenter/user/bbs/BMSR00040/view.do?boardId=530389&amp;menuNo=7900065\">NHIS student guidance provided through Kyung Hee University</a>."
+        ],
+        [
+          "Dependents residing with primary visa holders can be added to the principal policy by submitting family relation certificates translated into Korean or English. Premium calculations for regional subscribers are derived from household income, property holdings, and vehicle ownership evaluations managed directly by local administrative offices.",
+          "Employee-insured dependents must meet relationship, financial and residence requirements. NHIS may require authenticated family documents and a notarized Korean translation, not merely an English translation. The applicable contribution for regional subscribers generally depends on income and property, with specific foreign-resident minimums and reductions; the separate vehicle-based contribution ended in February 2024. Confirm eligibility with NHIS."
+        ],
+        [
+          "Beneficiaries pay a coinsurance rate ranging from twenty to thirty percent for standard doctor consultations and hospital admissions, while advanced diagnostic technologies such as MRI scans carry specific partial cost-sharing tiers.",
+          "For covered treatment, the ordinary inpatient share is generally 20%, and outpatient shares vary by institution: a clinic is generally 30%, with higher charges at larger hospitals. Special exemptions and conditions apply, and MRI coverage depends on clinical eligibility. Non-covered services are paid separately. See <a href=\"https://www.nhis.or.kr/renewal_popup/poster/20260527_poster_page_1.html\">NHIS outpatient guidance</a>."
+        ],
+        [
+          "Certain elective medical procedures, cosmetic surgeries, and advanced dental implementations remain entirely outside public subsidies, requiring out-of-pocket payments or private commercial protection.",
+          "Cosmetic procedures and services outside statutory coverage may be self-funded; some dental treatments, including qualifying implants and dentures for people aged 65 or older, are covered subject to conditions. Supplemental private insurance may help with eligible costs under its contract, but does not guarantee reimbursement."
+        ],
+        [
+          "Compulsory for residents staying over six months",
+          "Mandatory for qualifying residents; enrollment rules vary by employment and residence status"
+        ],
+        [
+          "Partial subsidy with 20% to 30% patient share",
+          "Patient share varies by provider, covered service and eligibility"
+        ],
+        [
+          "Reimburses remaining out-of-pocket hospital fees",
+          "May reimburse eligible costs, subject to exclusions, deductible and policy limits"
+        ],
+        [
+          "Mostly excluded except basic scaling and fillings",
+          "Cosmetic and some dental services excluded; qualifying dental care may be covered"
+        ],
+        [
+          "Covers specific riders if added to the policy",
+          "Only as provided by the applicable contract or rider"
+        ],
+        [
+          "Tied to salary payroll or household property value",
+          "Employee payroll contributions or regional income/property assessment, with applicable minimums"
+        ],
+        [
+          "Fixed monthly premium determined by age and health",
+          "Premium and renewal conditions depend on the insurance contract"
+        ],
+        [
+          "The table above illustrates the structural differences between statutory public health provisions and voluntary commercial contracts.",
+          "The table compares statutory health insurance with voluntary contracts. Motor insurance is a separate legal and financial matter; no policy guarantees complete protection."
+        ],
+        [
+          "to ensure complete legal and financial security on local roads.",
+          "to meet applicable insurance obligations and obtain the coverage stated in the policy."
+        ],
+        [
+          "Filing for medical expense reimbursements requires presenting your resident registration card or foreigner registration card directly at hospital payment windows, where public deductions are applied instantly.",
+          "For ordinary covered treatment, confirm your active eligibility at the clinic or hospital with accepted identification. NHIS pays its statutory share to the provider and you pay the applicable patient share; this is not a reimbursement claim from the patient."
+        ],
+        [
+          "If you incur high medical expenses exceeding annual statutory maximum thresholds, you can request a partial refund of excess payments directly through regional branch offices.",
+          "The annual patient-cost ceiling applies to eligible covered copayments above an income-based threshold, not all medical spending. Non-covered services, certain dental implant costs and other exclusions do not count. NHIS can notify eligible patients about refunds. Overcharged copayments may be handled separately. See <a href=\"https://www.nhis.or.kr/english/wbheaa02600m01.do\">NHIS insurance benefits</a>."
+        ],
+        [
+          "To process administrative adjustments or update personal address records, submit your passport, valid visa card, and proof of employment or enrollment to customer service representatives.",
+          "Report changes in residence through the relevant immigration or registration authority as required and confirm the updated NHIS account. Supporting documents depend on the transaction."
+        ],
+        [
+          "Direct debit setups for monthly contributions must be linked to a local bank account to prevent missed payments that could impact visa renewals or re-entry clearances.",
+          "Automatic debit is an optional payment method; NHIS provides other payment arrangements. Unpaid contributions may restrict benefit use or affect visa extensions in applicable cases. Contact NHIS English service at 033-811-2000 for current billing and eligibility questions."
+        ],
+        [
+          "Official policy documents were reviewed through the National Health Insurance Service and the Financial Services Commission.",
+          "Official sources checked January 2, 2027: <a href=\"https://www.nhis.or.kr/english/wbheaa02900m01.do\">NHIS foreigner guidance</a>, <a href=\"https://www.nhis.or.kr/static/alim/paper/oldpaper/202403/sub/section4_0.html\">NHIS vehicle-contribution change</a>, and <a href=\"https://www.law.go.kr/LSW/lsLinkProc.do?joNo=010900&amp;lsClsCd=L&amp;lsNm=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11\">NHI Act Article 109</a>."
+        ],
+        [
+          "D-2 visa students are automatically enrolled after completing six months of residence in the country.",
+          "First-time D-2 students generally join on the foreigner registration date; a qualifying returning student generally joins on their re-entry date. The six-month general rule does not apply to D-2 students in this way."
+        ],
+        [
+          "Dependents must reside at the same domestic address in Korea to qualify for inclusion under the principal subscriber.",
+          "Dependents must meet Korean residence and other statutory criteria; living at the same address is not a universal requirement. Most foreign employee dependents are subject to a six-month residence condition with exceptions including spouses and minor children. Ask NHIS about your own family situation."
+        ],
+        [
+          "Annual scaling procedures for adults receive substantial public subsidies, requiring a minor out-of-pocket copayment.",
+          "For insured persons aged 19 or older, standalone full-mouth scaling is covered once per calendar year, with the relevant patient share. Additional procedures may be covered under other clinical criteria. See <a href=\"https://www.nhis.or.kr/static/alim/paper/oldpaper/202404/sub/section1_5.html\">NHIS dental coverage guidance</a>."
+        ],
+        [
+          "Assessments are based on regional household property, income level, and vehicle ownership data evaluated by authorities.",
+          "Regional contributions are generally assessed from income and property, subject to foreign-resident minimums, exemptions and reductions. Vehicle-based contributions ended in February 2024; request your own bill calculation from NHIS."
+        ]
+      ],
+      "tags_remove": [
+        113
+      ],
+      "meta_set": {
+        "rank_math_description": "NHIS for foreign residents in Korea: official eligibility, D-2 student enrollment, regional premiums, copayments, dependents and refund rules.",
+        "rank_math_focus_keyword": "NHIS for foreign residents in Korea,NHIS eligibility,health insurance,medical costs,foreign students"
+      }
+    }
+  ],
+  "note": "Official NHIS evidence for visa distinctions, contributions, coverage and refunds; protect existing URL/media."
+}
