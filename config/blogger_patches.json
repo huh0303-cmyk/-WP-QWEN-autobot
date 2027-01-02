@@ -1,1 +1,97 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "ktrip365",
+      "post_id": "8929124063467571591",
+      "replace": [
+        [
+          "Independent travelers exploring rural agricultural regions can take the KTX high-speed rail from Seoul Station to Jinju Station, followed by an intercity bus to Hadong county. This route connects high-speed transit with regional agricultural valleys and local freshwater dining stops along the Seomjin River, offering first-time visitors a seamless journey from the capital into the southern mountain terrain.",
+          "For Hadong's tea fields, start by comparing a direct intercity bus from Seoul Nambu Terminal with a train to Jinju followed by a regional bus. The Korea Tourism Organization lists Hadong among Seoul Nambu's destinations. Check whether your chosen service stops at Hwagae (화개), nearer the tea valley, or Hadong town (하동), and confirm the actual boarding location before buying a ticket."
+        ],
+        [
+          "Board morning KTX services from Seoul to Jinju Station to maximize daylight hours for rural bus connections.",
+          "If using rail, compare morning KTX services to Jinju on Korail; for the tea valley, first check Seoul Nambu–Hwagae or Hadong buses."
+        ],
+        [
+          "Transfer cleanly at Jinju to local intercity buses heading toward Hadong bus terminal without long delays.",
+          "Do not assume a bus leaves from Jinju railway station. Verify whether your chosen Hadong service departs from Jinju Station, Gaeyang or the intercity terminal, and allow enough time for a city bus or taxi transfer."
+        ],
+        [
+          "Sample authentic local silver carp and freshwater dishes near the banks of the Seomjin River.",
+          "Sample Seomjin River specialties such as freshwater clam soup (jaecheop-guk), when available."
+        ],
+        [
+          "Purchase KTX rail tickets via the official Korail digital platform or directly at Seoul Station ticketing counters well ahead of your planned departure date.",
+          "Option A: search Seoul Nambu (서울남부) to Hadong or Hwagae in the official intercity booking service. Verify stop names, fares and dates. Option B: book the Seoul–Jinju train on Korail and independently verify the onward bus."
+        ],
+        [
+          "Arrive at Jinju Station, exit toward the main concourse, and walk to the adjacent intercity bus stop for the connecting regional route to Hadong.",
+          "If travelling via Jinju, check the exact intercity departure stop on the ticket and use the official Jinju bus information system to plan any local transfer. Jinju Station and the intercity terminal are distinct locations; an adjacent connection is not guaranteed."
+        ],
+        [
+          "Rent a local taxi or board scheduled village buses at Hadong terminal to reach the mountain tea cultivation sites located in Hwagae-myeon.",
+          "From Hwagae, or after changing in Hadong town, arrange a local taxi or confirm the village bus timetable. Visit Hadong Tea Cultural Center at 571-25 Ssanggye-ro (화개면 쌍계로 571-25). The tourism authority lists opening hours as 10:00–18:00 March–October and 10:00–17:00 November–February, with closures on Mondays, January 1 and the dates of Seollal and Chuseok. Tea-leaf picking is seasonal, generally April–June; confirm availability directly."
+        ],
+        [
+          "peak autumn harvest or spring cherry blossom festival periods",
+          "the spring tea season and cherry blossom festival periods"
+        ],
+        [
+          "Stop at historic Hwagae Market to try jaechip-guk, a clear freshwater clam soup flavored with fresh chives, native to the surrounding river basin.",
+          "Visit Hwagae Market at 15 Ssanggye-ro (화개면 쌍계로 15). Shops operate independently; check hours before travelling. Look for jaecheop-guk (재첩국), a regional freshwater clam soup, and local teas."
+        ],
+        [
+          "Another frequent oversight is missing the final afternoon connecting bus from Jinju Station to Hadong, which leaves travelers stranded without evening transit options. Check updated seasonal schedules before setting out from Seoul.",
+          "Check both the last confirmed onward bus and return bus before leaving Seoul; do not assume an afternoon or evening service runs from the railway station. For Jirisan hiking, check Korea National Park Service trail restrictions, reservations and weather; the 26 December 2026 notice warns of ice-related road restrictions around Seongsamjae in the Gurye section. That is not the same as a local Hwagae valley closure."
+        ],
+        [
+          "Confirmed KTX seat reservation departing out of Seoul Station.",
+          "Confirmed Nambu bus ticket or KTX reservation with a separate onward connection."
+        ],
+        [
+          "Intercity bus timetable checked for Jinju to Hadong connections.",
+          "Confirmed exact departure stop, return bus and alternative taxi arrangements."
+        ],
+        [
+          "Urban transit cards work on major city subways, but rural Hadong buses frequently require paper tickets or local cash fares.",
+          "Payment methods can vary by operator and route. Check with the transport provider before relying on a card or cash; intercity reservations may be separate from local bus fares."
+        ],
+        [
+          "The high-speed train to Jinju takes approximately three and a half hours, with local bus transfers adding another hour.",
+          "Korail journey duration depends on the booked service, and total travel time also includes the transfer to the actual onward departure point and waiting time. Compare the dated rail-plus-bus itinerary against the direct Nambu bus."
+        ],
+        [
+          "Signage is primarily bilingual, though destination names are sometimes abbreviated on platform boards.",
+          "English signage is not guaranteed at small terminals. Save the Korean names 하동, 화개 and 진주 and show the destination on your ticket to terminal staff."
+        ],
+        [
+          "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> Verify official regional festival schedules and transport updates.</li>",
+          "<li><a href=\"https://www.korail.com/\" rel=\"noopener\" target=\"_blank\">Korail</a> for date-specific rail schedules; <a href=\"https://txbus.t-money.co.kr/\" rel=\"noopener\" target=\"_blank\">Tmoney intercity bus booking</a> and <a href=\"https://www.bustago.or.kr/\" rel=\"noopener\" target=\"_blank\">Bustago</a> for coach schedules and fares.</li>\n<li><a href=\"https://bis.jinju.go.kr/station/busStation.do\" rel=\"noopener\" target=\"_blank\">Jinju city bus information</a> for local transfers.</li>"
+        ],
+        [
+          "<li><a href=\"https://english.visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">english.visitkorea.or.kr</a> Review introductory transit guides for independent rail journeys.</li>",
+          "<li><a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=247579\" rel=\"noopener\" target=\"_blank\">VisitKorea: Hadong Tea Cultural Center</a> and <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=80298\" rel=\"noopener\" target=\"_blank\">Hwagae Market</a>.</li>\n<li><a href=\"https://www.knps.or.kr/front/portal/visit/visitCourseMain.do?menuNo=7020089&amp;parkId=120100\" rel=\"noopener\" target=\"_blank\">Jirisan National Park current alerts and trails</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Independent travelers exploring rural agricultural regions can take the KTX high-speed rail from Seoul Station to Jinju Station, followed by an intercity bus to Hadong county. This route connects high-speed transit with regional agricultural valleys and local freshwater dining stops along the Seomjin River, offering first-time visitors a seamless journey from the capital into the southern mountain terrain.",
+        "Board morning KTX services from Seoul to Jinju Station to maximize daylight hours for rural bus connections.",
+        "Transfer cleanly at Jinju to local intercity buses heading toward Hadong bus terminal without long delays.",
+        "Sample authentic local silver carp and freshwater dishes near the banks of the Seomjin River.",
+        "Purchase KTX rail tickets via the official Korail digital platform or directly at Seoul Station ticketing counters well ahead of your planned departure date.",
+        "Arrive at Jinju Station, exit toward the main concourse, and walk to the adjacent intercity bus stop for the connecting regional route to Hadong.",
+        "Rent a local taxi or board scheduled village buses at Hadong terminal to reach the mountain tea cultivation sites located in Hwagae-myeon.",
+        "peak autumn harvest or spring cherry blossom festival periods",
+        "Stop at historic Hwagae Market to try jaechip-guk, a clear freshwater clam soup flavored with fresh chives, native to the surrounding river basin.",
+        "Another frequent oversight is missing the final afternoon connecting bus from Jinju Station to Hadong, which leaves travelers stranded without evening transit options. Check updated seasonal schedules before setting out from Seoul.",
+        "Confirmed KTX seat reservation departing out of Seoul Station.",
+        "Intercity bus timetable checked for Jinju to Hadong connections.",
+        "Urban transit cards work on major city subways, but rural Hadong buses frequently require paper tickets or local cash fares.",
+        "The high-speed train to Jinju takes approximately three and a half hours, with local bus transfers adding another hour.",
+        "Signage is primarily bilingual, though destination names are sometimes abbreviated on platform boards.",
+        "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> Verify official regional festival schedules and transport updates.</li>",
+        "<li><a href=\"https://english.visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">english.visitkorea.or.kr</a> Review introductory transit guides for independent rail journeys.</li>"
+      ]
+    }
+  ]
+}
