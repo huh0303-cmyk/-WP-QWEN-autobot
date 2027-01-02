@@ -1,11 +1,117 @@
 {
- "site": "https://krealestate365.com",
- "secret": "KREALESTATE365COM",
- "patches": [
-  {
-   "id": 1521,
-   "title": "How Foreigner Mortgage DSR Limits in Korea Affect Buyers"
-  }
- ],
- "note": "2026-12-20 network QC: odd/mixed-language titles, stale months, placeholder or empty tables, unverified hospital promotion. Posts stay published; backups in run artifact."
+  "site": "https://krealestate365.com",
+  "secret": "KREALESTATE365COM",
+  "patches": [
+    {
+      "id": 1657,
+      "title": "Buying Property in Korea as a Foreigner: Permits, Reporting and Registration",
+      "excerpt": "Check foreign-buyer land transaction permits before signing, distinguish the 30-day sale report from other acquisition reports, and prepare the funding, residency and registration documents required for your property.",
+      "replace": [
+        [
+          "Metropolitan residential acquisitions by non-citizens require strict adherence to national reporting thresholds and local government district classifications.",
+          "<strong>Updated January 2, 2027:</strong> Before paying a deposit or signing a binding home purchase, check whether the property falls in a land transaction permit zone and whether your purchase requires prior approval."
+        ],
+        [
+          "Global buyers must navigate designated land transaction permit zones where property usage and residency intentions face rigorous scrutiny from municipal authorities.",
+          "The <a href=\"https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092323\">Ministry of Land, Infrastructure and Transport's August 20, 2026 notice</a> extended the existing foreign-buyer housing permit areas from August 26, 2026 through August 25, 2027. They cover all 25 Seoul districts, 23 Gyeonggi cities/counties and designated parts of Incheon. The property type, exact parcel and applicable land area threshold matter; consult the local office before signing. <a href=\"https://www.korea.kr/news/policyNewsView.do?newsId=148970419\">The government's region guide</a> lists the covered areas. When the foreign-buyer permit applies, prior approval is required, and the original program requires moving in within four months of approval and living there for two years after acquisition; obtain written confirmation of any applicable exception or updated conditions."
+        ],
+        [
+          "Local municipalities enforce specific reporting windows following the execution of a binding sale agreement to prevent speculative capital accumulation.",
+          "Under <a href=\"https://www.law.go.kr/LSW/lsInfoP.do?lsId=012480\">the Act on Report on Real Estate Transactions</a>, Article 3 generally requires a sale transaction report within 30 days of contract execution; if a licensed broker prepares and delivers the contract, the broker generally files it. Article 8 separately governs specified foreign acquisitions outside Article 3, including a 60-day contract-reporting deadline. Article 9 covers prior permission for certain protected areas, while Article 11 governs designated land transaction permit zones. Confirm with the competent Si/Gun/Gu office whether the permit procedure already satisfies any reporting requirement."
+        ],
+        [
+          "Executing a legally binding purchase agreement demands independent verification of title deeds, building ledgers, and existing encumbrances.",
+          "Before committing to a purchase, verify the land/building title, building register, liens and whether a permit applies. Obtain required permission before entering the binding acquisition contract; a deposit should not be treated as a substitute for permission."
+        ],
+        [
+          "The contract must outline payment schedules, default penalties, and specific conditions related to government approval processes.",
+          "Have a qualified Korean real-estate lawyer or licensed broker review the proposed payment schedule, conditions and deposit-return arrangements before commitment."
+        ],
+        [
+          "Verify title registry and land use status",
+          "Verify title, land use, permit-zone map, parcel and area threshold"
+        ],
+        [
+          "Supreme Court Registry Office",
+          "Registry Office and local Si/Gun/Gu office"
+        ],
+        [
+          "Submit initial deposit and draft agreement",
+          "Obtain any required land transaction permit before binding contract or deposit; then execute the agreement"
+        ],
+        [
+          "Licensed Brokerage Office",
+          "Local Si/Gun/Gu office and licensed broker"
+        ],
+        [
+          "Day of agreement",
+          "Required permit before binding contract"
+        ],
+        [
+          "File acquisition disclosure report",
+          "Determine whether Article 3 transaction reporting or Article 8 acquisition reporting applies"
+        ],
+        [
+          "Within 30 days of contract",
+          "Article 3: generally 30 days; Article 8 foreign acquisition contracts outside Article 3: generally 60 days"
+        ],
+        [
+          "Within 60 days of balance payment",
+          "Generally apply within 60 days after completion of reciprocal obligations (normally balance settlement); see the Real Estate Registration Special Measures Act, Article 2"
+        ],
+        [
+          "Buyers must declare the origin of foreign capital and present tax compliance certificates when moving large sums across international borders.",
+          "The <a href=\"https://www.molit.go.kr/USR/NEWS/dtl.jsp?id=95091684\">February 2026 reporting change</a> expanded foreign-buyer declarations: residence status, domestic address/residence and overseas funding details where applicable; transaction contracts and deposit evidence are also required under the revised process. Confirm separate foreign-exchange reporting and bank documentation based on residency and how funds enter Korea; there is no blanket tax-certificate requirement for every transfer."
+        ],
+        [
+          "Failing to submit required transaction disclosures within the statutory timeframe triggers administrative fines proportionate to the property value.",
+          "Penalties vary by violation. Article 28 distinguishes failure to submit the required Article 3 report (an administrative fine of up to KRW 5 million) from false reporting, which may be assessed against the acquisition value. Purchasing in a permit area without the required approval is a separate legal issue."
+        ],
+        [
+          "Foreigner property purchase disclosure rules require buyers to report specific details including actual residency intentions, funding sources, and joint ownership shares.",
+          "The reporting form requires relevant information such as nationality, residency status, intended purchase use, ownership shares and financial details as applicable. Use the current local reporting instructions rather than assuming identical paperwork for every transaction."
+        ],
+        [
+          "Transactions occurring within designated eco-friendly districts or military installations carry stricter pre-approval prerequisites that supersede standard reporting rules.",
+          "Besides Article 11 designated permit zones, Article 9 requires prior permission for specified protected areas, such as certain defense, cultural heritage and conservation areas. Check the exact legal designation with the local authority."
+        ],
+        [
+          "Declarations indicating whether the acquired unit serves as a primary residence or an investment asset.",
+          "Declare the intended use accurately. Do not assume a nonresident investment purchase can be approved in a foreign-buyer residential permit area; the actual-occupancy requirement must be addressed before commitment."
+        ],
+        [
+          "Disputes arising between foreign owners and tenants or construction contractors are adjudicated through specialized urban arbitration boards.",
+          "The appropriate dispute process depends on the contract and issue. Consult licensed local counsel; eligible housing lease disputes may use designated mediation services, but court or another agreed procedure may be needed."
+        ],
+        [
+          "Professional property management firms offer localized oversight services to assist absentee owners with routine maintenance and tenant communications.",
+          "Property managers may assist with permitted maintenance and tenant communications, but do not replace a buyer's personal occupancy duties under a land transaction permit."
+        ],
+        [
+          "Foreign buyers must submit the acquisition report to the local district office within thirty days of signing the formal purchase contract.",
+          "The ordinary sale report under Article 3 is generally due within 30 days. Other foreign acquisition contracts excluded from Article 3 fall under Article 8 and generally have a 60-day deadline; non-contract acquisitions and continued ownership have different rules. Ask the local office about the precise procedure and applicable permit before signing."
+        ],
+        [
+          "Standard residential purchases do not require prior permission unless the property is located within designated land transaction permit zones, military installations, or ecological preservation areas.",
+          "Yes when the applicable land transaction permit or protected-area rule requires it. As of January 2, 2027 the foreign-buyer housing permit designation covers all Seoul and designated parts of Gyeonggi and Incheon through August 25, 2027. Confirm the particular property type, parcel, area threshold and residency conditions with the local Si/Gun/Gu office before signing."
+        ],
+        [
+          "Non-compliance or delayed reporting results in administrative fines levied by the municipal government based on the total transaction value.",
+          "The penalty depends on the violation: a missing ordinary report can carry an administrative fine of up to KRW 5 million, while false reporting can carry a different value-based penalty under Article 28. Failure to obtain prior permission is separate."
+        ],
+        [
+          "Yes, buyers can execute transactions remotely by appointing a licensed local proxy using a notarized power of attorney.",
+          "A properly authenticated power of attorney may enable representative paperwork where permitted. However, it does not remove the need to obtain prior permission or satisfy the actual-residence requirements for a covered home purchase. Do not commit to an absentee purchase without confirmation of eligibility and the required documentation."
+        ]
+      ],
+      "must_absent": [
+        "Foreign buyers must submit the acquisition report to the local district office within thirty days",
+        "Yes, buyers can execute transactions remotely",
+        "administrative fines proportionate to the property value",
+        "Standard residential purchases do not require prior permission unless"
+      ],
+      "fix_meta": true
+    }
+  ],
+  "note": "Correct exact post1657 using primary law and current 2026 MOLIT extension and reporting guidance; preserve URL, visibility, image, existing tags. No broad deployment."
 }
