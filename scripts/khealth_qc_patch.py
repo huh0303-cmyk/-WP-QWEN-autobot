@@ -155,6 +155,7 @@ def main() -> int:
         post = r.json()
         (OUT / f"backup-{pid}.json").write_text(json.dumps({
             "id": pid, "status": post.get("status"), "slug": post.get("slug"),
+            "link": post.get("link"), "featured_media": post.get("featured_media"),
             "title": post["title"]["raw"], "content": post["content"]["raw"],
             "excerpt": (post.get("excerpt") or {}).get("raw", ""), "tags": post.get("tags"), "meta": post.get("meta"),
         }, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -203,6 +204,35 @@ def main() -> int:
         drop = {int(t) for t in patch.get("tags_remove", [])}
         new_tags = [t for t in old_tags if t not in drop]
         row["tags_removed"] = [t for t in old_tags if t in drop]
+        additions = patch.get("tags_add") or []
+        if additions:
+            # Isolated, exact tag-only correction. Do not create terms or change any
+            # other article fields. Fail closed unless published post and terms match review.
+            allowed = {"id", "expected_title", "expected_old_tags", "tags_add"}
+            valid = (set(patch) <= allowed and isinstance(additions, list)
+                     and 3 <= len(additions) <= 5
+                     and "expected_old_tags" in patch
+                     and sorted(old_tags) == sorted(patch["expected_old_tags"])
+                     and title == patch.get("expected_title")
+                     and not drop)
+            if not valid:
+                row["error"] = "tag-only review guard failed"; report.append(row); failed += 1
+                continue
+            for term in additions:
+                if (not isinstance(term, dict) or set(term) != {"id", "slug"}
+                        or type(term["id"]) is not int or term["id"] <= 0
+                        or not isinstance(term["slug"], str) or term["id"] in new_tags):
+                    valid = False
+                    break
+                tr = _get(s, f"{site}/wp-json/wp/v2/tags/{term['id']}")
+                if tr.status_code != 200 or tr.json().get("id") != term["id"] or tr.json().get("slug") != term["slug"]:
+                    valid = False
+                    break
+                new_tags.append(term["id"])
+            if not valid:
+                row["error"] = "existing tag identity mismatch; not written"; report.append(row); failed += 1
+                continue
+            row["tags_added"] = additions
         for old, new in patch.get("replace", []):
             n = content.count(old)
             row["pairs"].append({"old": old[:60], "count": n})
@@ -263,6 +293,12 @@ def main() -> int:
               and ((back.get("excerpt") or {}).get("raw", "") or "") == excerpt
               and not any(w in back["content"]["raw"] or w in back["title"]["raw"]
                           or w in ((back.get("excerpt") or {}).get("raw", "") or "") for w in must_absent))
+        if additions:
+            ok = (ok and back.get("slug") == post.get("slug")
+                  and back.get("link") == post.get("link")
+                  and back.get("featured_media") == post.get("featured_media")
+                  and back["content"]["raw"] == post["content"]["raw"])
+            row["tag_only_fields_preserved"] = ok
         row["link"] = back.get("link")
         live = _get(requests, back.get("link") or "")
         row["live_http"] = live.status_code
