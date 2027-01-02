@@ -1,0 +1,89 @@
+{
+  "site": "https://ktech365.com",
+  "secret": "KTECH365COM",
+  "patches": [
+    {
+      "id": 6030,
+      "title": "South Korea AI chip export controls: existing law and official guidance",
+      "excerpt": "Understand South Korea’s existing strategic-item export framework, licensing authorities and official classification guidance. No separate new AI-chip blanket rule has been verified.",
+      "replace": [
+        [
+          "South Korea is implementing new regulations regarding the export of advanced artificial intelligence (AI) chips, a critical development for its prominent role in the global semiconductor industry. These measures are designed to balance national security interests with the need to foster technological advancement and maintain its competitive edge in the rapidly evolving AI landscape.",
+          "South Korea already regulates exports of designated strategic goods and technologies under the Foreign Trade Act. As of January 2, 2027, a separate newly enacted AI-chip export regulation has not been verified for this article. The applicable rules depend on the legally designated item, destination, end user and purpose. This overview explains the existing framework, not an announcement of a new blanket restriction."
+        ],
+        [
+          "The focus of these export controls centers on high-performance AI semiconductors, particularly those utilizing advanced architectures and manufacturing processes.",
+          "The Korean strategic-item framework covers listed goods, software and technology. AI chips are not automatically subject to the same export requirements merely because they are described as high-performance."
+        ],
+        [
+          "Key technical specifications often targeted include compute density, memory bandwidth, and specialized processing units optimized for AI workloads. The manufacturing processes themselves, such as sub-7-nanometer fabrication, are also points of consideration due to their complexity and the advanced equipment required.",
+          "There is no verified universal threshold for AI chips in this article. Exporters should refer to the current official classification schedule and obtain expert guidance when the status of a product is uncertain."
+        ],
+        [
+          "Several governmental and academic bodies are instrumental in shaping South Korea",
+          "The responsible trade authorities administer export controls in South Korea"
+        ],
+        [
+          "plays a pivotal role in policy formulation, research and development funding, and international cooperation in the technology sector.",
+          "supports technology policy and research, but the Foreign Trade Act assigns export permission to the Minister of Trade, Industry and Resources or other competent administrative authorities, not generally to MSIT."
+        ],
+        [
+          "Their work often informs the specifications and potential dual-use implications of advanced chip designs.",
+          "Academic research is not evidence that a particular new export rule has been enacted; legal obligations should be traced to the official text."
+        ],
+        [
+          "The directives for these export controls are often informed by global geopolitical considerations and assessments of technological proliferation risks. Reports from international bodies and analyses of the dual-use potential of advanced semiconductors are carefully reviewed.",
+          "The official framework distinguishes licenses for designated strategic items under Article 19-2 of the Foreign Trade Act from situational licensing under Article 19-3. Other restrictions may also apply in individual cases."
+        ],
+        [
+          "Specific technical thresholds, such as the performance metrics of AI accelerators or the types of memory integrated into these chips, are often defined. For instance, controls might be applied to chips exceeding a certain teraflops (trillions of floating-point operations per second) rating, indicative of their AI processing power.",
+          "Do not infer a binding licensing threshold from a generic chip specification or a technology news report. Consult the <a href=\"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000284150\">official Strategic Items Export and Import Notice</a> and the <a href=\"https://www.yestrade.go.kr/usage-guidance/system-introduction\">YESTRADE service</a>."
+        ],
+        [
+          "regularly publishes guidelines and impact assessments related to technological advancements and their strategic implications.",
+          "publishes technology policy material; it is not the definitive legal source for strategic export licensing."
+        ],
+        [
+          "These regulations have significant implications for South Korean semiconductor manufacturers",
+          "Existing export control obligations can have significant implications for South Korean semiconductor manufacturers"
+        ],
+        [
+          "Companies may need to diversify their product offerings or seek specific licenses for sensitive technologies.",
+          "Companies should obtain the relevant official classification and any required permission before shipment. Foreign export regulations, where applicable, need separate review."
+        ],
+        [
+          "official statements and guidelines from the Ministry of Science and ICT are the definitive sources. These documents outline the specific regulations, the rationale behind them, and the procedures for compliance.",
+          "consult the <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032651331\">Foreign Trade Act, Article 19-2</a>, the current strategic-item notice and the <a href=\"https://www.yestrade.go.kr/judgements/expert/apply/guide\">official expert classification guide</a>. The Korean trade authorities are the appropriate source for transaction-specific requirements."
+        ],
+        [
+          "research publications and policy recommendations also offer valuable insights into the technical underpinnings and strategic considerations guiding these governmental decisions.",
+          "research publications may provide background, but do not establish binding export law."
+        ],
+        [
+          "The Ministry of Science and ICT (MSIT) is the primary government body responsible for formulating and implementing policies related to AI chip export controls.",
+          "The Ministry of Trade, Industry and Resources or another competent administrative authority is responsible for export permission under the Foreign Trade Act. MSIT has a different role in technology policy."
+        ],
+        [
+          "Advanced manufacturing processes, such as sub-7-nanometer fabrication, are crucial for producing high-performance AI chips and are often considered in export control measures due to their complexity and the specialized equipment required.",
+          "Manufacturing technology and equipment may be subject to controls in their own right, but fabrication node alone is not an adequate basis for determining an export license requirement."
+        ],
+        [
+          "Technical specifications often include compute density, memory bandwidth, specialized processing units optimized for AI, and performance metrics like teraflops (trillions of floating-point operations per second).",
+          "The applicable criteria are the legally published classification and the relevant transaction facts, not a generic list of technology characteristics. Consult the official schedule and competent authority."
+        ],
+        [
+          "Companies may face complexities in market access, need to verify end-users carefully, and might need to diversify product offerings or seek specific licenses for sensitive technologies.",
+          "Companies may face additional compliance work and licensing requirements. They should confirm applicable rules with the relevant authorities before export rather than assuming permission from a general article."
+        ]
+      ],
+      "tags_remove": [
+        145
+      ],
+      "meta_set": {
+        "rank_math_description": "South Korea’s existing AI chip export control framework: strategic-item law, licensing authorities and official YESTRADE classification guidance.",
+        "rank_math_focus_keyword": "South Korea AI chip export controls,export controls,strategic items,semiconductors"
+      }
+    }
+  ],
+  "note": "Correct unsupported new regulation and regulator attribution; official legal framework, maintain existing article and media."
+}
