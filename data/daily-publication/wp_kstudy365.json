@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-wp_kstudy365-1bfc062d", "claimed_at": "2027-01-02T15:24:45.121208+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_kstudy365-1bfc062d", "claimed_at": "2027-01-02T15:24:45.121208+09:00", "run_id": 53259871063, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
