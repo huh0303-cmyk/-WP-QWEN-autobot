@@ -1,1 +1,226 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "korea365",
+      "post_id": "3835231360672485737",
+      "title": "Certificate of Alien Registration in Korea: How Foreign Residents Obtain Address Proof",
+      "replace": [
+        [
+          "You can obtain an official Certificate of Residence, known as Deungbon or Chobon, directly from any local community service center (Jumin Center) regardless of your district.",
+          "For a registered foreign resident, the appropriate document is generally the Certificate of Alien Registration (외국인등록 사실증명), not the Korean resident register copy or excerpt (Deungbon or Chobon). It can be requested at participating immigration offices, city/county/district offices and local community service centers, or by the person concerned through Government24 online. Confirm whether the requesting organization needs this certificate or another document."
+        ],
+        [
+          "Bring your physical Alien Registration Card (ARC) or Residence Card for identification.",
+          "For an in-person application, prepare your own identity document, such as a foreign resident registration card, and check the office's accepted evidence."
+        ],
+        [
+          "Visits must be made to a local community service center office during standard weekday business hours.",
+          "Government24 lists immediate processing within working hours (up to three hours), and supports online self-service; check the office's operating hours and eligibility."
+        ],
+        [
+          "Specify whether you need a full household register copy or an individual excerpt depending on the requesting institution.",
+          "Request the Certificate of Alien Registration and confirm the scope of address history or registered co-resident information required."
+        ],
+        [
+          "Self-service automated kiosks located outside the center often provide these documents faster and with lower fees.",
+          "The official Government24 channel lists online issuance as free and counter issuance as KRW 2,000 per copy. Do not assume a kiosk issues this particular certificate."
+        ],
+        [
+          "Your Alien Registration Card must reflect your current residential address. If you recently filed a move-in report, verify that the local district office has processed the update in the national registry system. Bring a secondary form of identification just in case, though your ARC remains the primary required document for foreign nationals.",
+          "Confirm that your registered address is accurate, particularly after a recent change-of-address report. The certificate reflects registered information and does not update it by itself. Check accepted identification and additional documentation on the official service page."
+        ],
+        [
+          "Submit your Alien Registration Card and state whether you require a certificate showing all household members or only your personal record.",
+          "Present your identification, request the Certificate of Alien Registration (Form 139), complete the applicable application (Form 138-2), and specify the required information scope."
+        ],
+        [
+          "Pay the required issuance fee, which is typically a small nominal amount per copy.",
+          "Pay KRW 2,000 per copy for counter issuance. Government24 online issuance is free for eligible self-applicants."
+        ],
+        [
+          ">Using self-service automated civil kiosks</a>",
+          ">Applying online through Government24</a>"
+        ],
+        [
+          ">Using self-service automated civil kiosks</h2>",
+          ">Applying online through Government24</h2>"
+        ],
+        [
+          "Many community centers, subway stations, and large supermarkets feature automated civil application kiosks (Muin Minwon Balgigi). These machines often feature English language interfaces and operate outside standard office hours. To use a kiosk, you will scan your fingerprint for identity verification and pay via local debit card or cash. Ensure the machine supports foreign resident ARC scanning before proceeding.",
+          "Use the Government24 Certificate of Alien Registration service and supported identity verification if applying for your own certificate. Online issuance is free; online proxy applications are not offered. If online verification is unavailable, confirm the nearest participating counter through Government24."
+        ],
+        [
+          "Another mistake is requesting the household register (Deungbon) when an institution specifically asked for the individual history excerpt (Chobon), or vice versa.",
+          "Another mistake is confusing a registered foreign resident's Certificate of Alien Registration with Korea's resident register documents. Registered overseas Koreans with a domestic residence report may need the separate Certificate of Domestic Residence Report."
+        ],
+        [
+          "Valid Alien Registration Card with current address",
+          "Accepted identity document and confirmation of registered address"
+        ],
+        [
+          "Small cash or local card for the issuance fee",
+          "KRW 2,000 per copy for counter issuance; confirm accepted payment method"
+        ],
+        [
+          "Online portals generally require local authentication certificates and resident registration numbers that may have specific issuance rules for foreign nationals, making in-person visits or kiosks more reliable.",
+          "Yes. Government24 provides the Certificate of Alien Registration online for self-applicants who complete supported identity verification, with no fee. The online route does not accept representatives."
+        ],
+        [
+          "Proxy applications require a signed power of authorization, original identification of both parties, and additional verification documents.",
+          "For a standard authorized in-person proxy, Government24's guide lists an authorization letter, a copy of the principal's identity document and the proxy's own identity document. Additional evidence can be needed depending on the applicant's legal basis. Verify the official checklist in advance."
+        ],
+        [
+          "Official civil certificates are issued in Korean; you may need to arrange for a certified translation if an overseas entity requests it.",
+          "The official Form 139 includes Korean and English field headings. Confirm the receiving institution's language and authentication requirements; it may require translation or another authentication depending on how the certificate is used."
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Verify national civil petition procedures and online issuance guidelines.</li>",
+          "<li><a href=\"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000027\" rel=\"noopener\" target=\"_blank\">Government24: Certificate of Alien Registration</a> Official application, fees, processing time and offices.</li><li><a href=\"https://foreigner.gov.kr/contents/foreignerContents/?htmlNo=m010202\" rel=\"noopener\" target=\"_blank\">Government24 foreign resident certificates</a> Distinct registration, domestic residence and entry/departure certificates.</li><li><a href=\"https://www.law.go.kr/flDownload.do?flSeq=152659139\" rel=\"noopener\" target=\"_blank\">Official Form 139</a> Korean and English field headings.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Certificate of Residence, known as Deungbon or Chobon",
+        "scan your fingerprint",
+        "Official civil certificates are issued in Korean"
+      ]
+    },
+    {
+      "site_key": "seoul_intl_school_guide",
+      "post_id": "2413753530247738411",
+      "replace": [
+        [
+          "Admissions eligibility conditions regarding foreign passport holder status",
+          "Verify each school's eligibility rules, including nationality or overseas schooling/residence requirements"
+        ],
+        [
+          "Seoul international schools generally operate across three main curriculum frameworks. The following table contrasts these options to help expat households determine the best fit based on fee tiers and academic focus.",
+          "Seoul foreign schools offer several curricular and language options. The following comparison is illustrative rather than a complete list or a ranking; confirm the curriculum offered by each school and grade, current fees and admission eligibility."
+        ],
+        [
+          "<td>Common Core, AP courses</td>\n<div>Varies by institution</div>",
+          "<td>US-oriented curriculum; some schools offer AP courses</td>\n<td>Check school-specific tuition and additional charges</td>"
+        ],
+        [
+          "<td>National Curriculum, IGCSE, A-Levels</td>\n<div>Varies by institution</div>",
+          "<td>English National Curriculum or related frameworks; qualification pathways vary by school</td>\n<td>Check fees and available grades</td>"
+        ],
+        [
+          "<td>Primary Years, Middle Years, Diploma Programme</td>\n<div>Varies by institution</div>",
+          "<td>One or more authorized IB programmes: PYP, MYP or DP</td>\n<td>Check grade-level fee and currency</td>"
+        ],
+        [
+          "<td>Households prioritizing globally portable credentialing</td>\n</tr>",
+          "<td>Households considering an internationally recognized curriculum; check recognition at destination</td>\n</tr><tr><td>National-language school</td><td>French, German, Japanese, Chinese or other school-specific pathway</td><td>Check published fee schedule</td><td>Families maintaining a home-language curriculum</td></tr>"
+        ],
+        [
+          "Securing a seat in a Seoul international school requires strict adherence to document sequences. Admissions teams verify residency status, previous academic transcripts, and standardized test scores where applicable. Common mistakes include submitting uncertified translations or missing strict application windows set by individual academies.",
+          "Admission requirements vary by institution. In addition to the school's admissions rules, Korean foreign schools operate under Article 60-2 of the Elementary and Secondary Education Act and related regulations. Confirm nationality or overseas residence/schooling eligibility, prior records, language assessments, translations and application deadlines directly with the school."
+        ],
+        [
+          "Confirm student eligibility regarding foreign residency requirements.",
+          "Verify the school's nationality, overseas residence or schooling criteria and the child's grade eligibility."
+        ],
+        [
+          "Register for admissions assessments and language proficiency evaluations.",
+          "Confirm whether the school requires interviews or admissions/language assessments; requirements depend on the school and grade."
+        ],
+        [
+          "American tracks offer extensive extracurricular variety, while British and IB programs emphasize specialized external examinations. Families should weigh whether their stay in Seoul is short-term or long-term before selecting a rigid examination-based pathway.",
+          "Compare the actual subjects, teaching language, additional language support, examination routes and transfer documentation. For example, Seoul Foreign School offers English National Curriculum and IB pathways, and publishes school-specific fees; Dwight School Seoul offers IB education, and the Lycée Français de Séoul teaches primarily in French with multilingual options. These are examples, not rankings. Confirm Korean academic recognition separately if a child plans to enter a domestic school or university."
+        ],
+        [
+          "Most foreign schools maintain strict admissions criteria requiring at least one parent to hold a foreign passport or specific residency qualifications.",
+          "Eligibility is not uniform. Korean foreign school law includes children of foreigners and certain Korean returnees or naturalized families meeting statutory and school conditions. Seoul's guide describes foreign-parent or overseas-residence criteria; each school verifies eligibility for the specific applicant."
+        ],
+        [
+          "English is the primary medium of instruction, though Korean language courses are typically offered as part of the foreign language curriculum.",
+          "Teaching language varies. Seoul's official directory lists schools using English, French, German, Japanese and Chinese, among others. For example, the Lycée Français de Séoul's language of instruction is French, and its published admissions guidance specifies French proficiency in some grades. Check Korean and heritage-language support separately."
+        ],
+        [
+          "Fees generally consist of an application fee, an initial capital levy, annual tuition, and incidental charges for transport or uniforms, varying widely by institution.",
+          "Fees vary by school, year, grade, services and currency. Compare annual tuition, one-time registration or application fees and applicable transportation or other charges. Seoul Foreign School publishes a 2026–27 schedule in Korean won and US dollars; the Lycée Français de Séoul publishes separate pathway fees and a first registration charge. Check current schedules for the planned entry year."
+        ],
+        [
+          "<li><a href=\"https://academyinfo.go.kr/\" rel=\"noopener\" target=\"_blank\">Academy Info</a> Review institutional disclosures and educational data.</li>",
+          "<li><a href=\"https://www.isi.go.kr/en\" rel=\"noopener\" target=\"_blank\">International School Information</a> Official foreign-school and educational institution directory.</li><li><a href=\"https://english.seoul.go.kr/service/learning/education-for-foreign-residents/1-foreign-schools/\" rel=\"noopener\" target=\"_blank\">Seoul Metropolitan Government foreign schools</a> Languages, locations and admissions guidance.</li><li><a href=\"https://www.seoulforeign.org/academics/curriculum\" rel=\"noopener\" target=\"_blank\">SFS curriculum</a>, <a href=\"https://www.seoulforeign.org/admissions/apply\" rel=\"noopener\" target=\"_blank\">admissions and academic recognition</a>, <a href=\"https://www.seoulforeign.org/admissions/tuition-and-fees\" rel=\"noopener\" target=\"_blank\">fees</a>.</li><li><a href=\"https://dwight.or.kr/admission/admission-process\" rel=\"noopener\" target=\"_blank\">Dwight admissions</a>.</li><li><a href=\"https://lfseoul.org/en/learning-languages/\" rel=\"noopener\" target=\"_blank\">LFS language pathways</a>, <a href=\"https://lfseoul.org/en/apply/\" rel=\"noopener\" target=\"_blank\">admissions</a>, <a href=\"https://lfseoul.org/en/tuition-and-fees/\" rel=\"noopener\" target=\"_blank\">fees</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "<div>Varies by institution</div>",
+        "English is the primary medium of instruction, though",
+        "Seoul international schools generally operate across three main"
+      ]
+    },
+    {
+      "site_key": "kwellness_lab",
+      "post_id": "2247130017840445883",
+      "replace": [
+        [
+          "저녁 운동은 취침 3시간 전에 마무리하여 심박수와 체온을 안정시킵니다.",
+          "자기 전 1시간에는 격렬한 운동을 피하고 편안한 활동으로 전환하세요. 취침에 영향이 있다면 강도를 낮추거나 더 일찍 끝내되 모든 사람에게 3시간 규칙이 필요한 것은 아닙니다."
+        ],
+        [
+          "유산소 운동과 가벼운 하체 근력 운동을 주 3~4회 병행하여 기초대사량을 지킵니다.",
+          "성인은 WHO 권장 기준으로 주당 중강도 유산소 활동 150~300분(또는 고강도 75~150분)과 주요 근육군 근력 운동 주 2일 이상을 목표로 하되 체력과 건강 상태에 맞추세요."
+        ],
+        [
+          "운동과 수면의 질을 동시에 높이기 위해서는 시간대별로 정확한 순서를 지키는 것이 효과적입니다. 다음의 4단계 실행 순서를 일상에 적용해 보세요.",
+          "아래 순서는 저녁 운동을 시작할 때 참고할 수 있는 예시입니다. 자신의 취침 시간과 운동 경험에 맞게 시간과 강도를 조절하세요."
+        ],
+        [
+          "굳은 근육을 풀고 운동 중 부상을 방지하기 위해 10분간 전신 스트레칭을 진행합니다. 미온수 한 잔을 마셔 탈수를 예방합니다.",
+          "몸을 가볍게 움직여 준비 운동을 하고 필요에 따라 수분을 보충합니다. 관절 통증이 있거나 어지럼증이 생기면 무리하지 마세요."
+        ],
+        [
+          "따뜻한 차를 마시며 하루 동안 쌓인 긴장을 풀고 수면 모드에 들어갑니다.",
+          "카페인이 없는 음료가 필요하면 소량 마시고, 편안한 활동으로 취침을 준비합니다."
+        ],
+        [
+          "늦은 시간의 과도한 인터벌 트레이닝이나 무거운 웨이트 트레이닝은 교감신경을 자극하여 체온과 심박수를 높이고, 결과적으로 깊은 잠에 드는 것을 방해합니다.",
+          "특히 취침 직전 격렬한 운동은 일부 사람에게 잠들기 어렵게 만들 수 있습니다. NIH는 취침 전 1시간을 조용한 시간으로 두고 격렬한 활동을 피하도록 안내합니다."
+        ],
+        [
+          "소화기관이 쉬어야 할 시간에 음식을 소화하느라 위장이 활동하면서 수면의 질이 크게 떨어집니다.",
+          "취침 직전의 과식은 불편함을 유발할 수 있으므로 큰 식사는 자기 몇 시간 전에 마치는 것이 좋습니다."
+        ],
+        [
+          "갈증이 나기 전에 조금씩 자주 마시는 습관이 중요하며, 운동 직후 차가운 탄산음료나 카페인 음료를 마시는 행동은 수면 방해의 주원인이 되므로 주의해야 합니다.",
+          "운동 강도와 환경에 따라 적절히 수분을 보충하세요. 카페인은 수면을 방해할 수 있어 오후와 저녁 섭취를 피하는 것이 좋으며, 수분 제한이 필요한 질환이 있다면 담당 의료진의 지침을 따르세요."
+        ],
+        [
+          "이 과정은 자율신경계 중 부교감신경을 활성화하여 심장박동을 안정시키고 심리적 안정을 찾는 데 도움을 줍니다.",
+          "무리하지 않는 편안한 호흡과 이완은 긴장을 완화하는 데 도움이 될 수 있습니다. 어지럽거나 불편하면 중단하세요."
+        ],
+        [
+          "걱정거리를 노트에 적어두는 행동만으로도 뇌가 인지하는 부담이 줄어들어 숙면에 큰 도움이 됩니다.",
+          "걱정이나 내일 할 일을 적는 방법이 도움이 되는 사람도 있지만, 불면 치료를 대신하지는 않습니다."
+        ],
+        [
+          "취침 3시간 전까지 저녁 운동을 안전하게 마쳤는가?",
+          "취침 직전 격렬한 운동을 피하고 내 수면 반응에 맞게 시간과 강도를 조절했는가?"
+        ],
+        [
+          "A. 무리하게 매일 하기보다는 주 3~4회, 회당 40~50분 정도로 꾸준히 실천하는 것이 피로 누적을 막고 지속 가능성을 높이는 데 더 유리합니다.",
+          "A. 짧게 나누어 운동해도 도움이 됩니다. 주당 권장 활동량을 참고해 가능한 시간에 조금씩 시작하고 적응에 따라 강도와 시간을 늘리세요. 특정 횟수나 시간이 모두에게 최선인 것은 아닙니다."
+        ],
+        [
+          "A. 운동 종료 시각을 취침 시간보다 더 앞당기거나, 운동 강도를 약간 낮추고 샤워 물 온도를 미지근하게 조절하여 체온을 떨어뜨리는 것이 도움이 됩니다.",
+          "A. 종료 시각을 앞당기거나 강도를 낮춰 보세요. 편안한 샤워나 이완 활동도 시도할 수 있습니다. 불면이 지속되면 전문 진료를 권합니다."
+        ],
+        [
+          "A. 침실 환경을 어둡고 서늘하게 유지하고, 잠자리에 누워서 걱정거리를 떠올리기보다는 일어나 가벼운 독서를 하거나 명상 음악을 들으며 긴장을 푸는 것이 좋습니다.",
+          "A. 침실을 어둡고 서늘하게 유지하고, 잠들기 어려울 때 조용한 이완 활동을 시도할 수 있습니다. 반복적으로 잠이 깨거나 낮에 피로가 지속되면 스트레스 외 수면장애나 건강 문제도 확인해야 하므로 의료진과 상담하세요."
+        ],
+        [
+          "<li><a href=\"https://who.int/\" rel=\"noopener\" target=\"_blank\">세계보건기구</a>: 전 세계 성인을 위한 신체활동 권장 지침과 수면 건강 관련 자료를 제공합니다.</li>",
+          "<li><a href=\"https://www.who.int/europe/news-room/fact-sheets/item/physical-activity\" rel=\"noopener\" target=\"_blank\">세계보건기구 신체활동 기준</a>: 성인 활동량과 근력 운동 권장 기준.</li><li><a href=\"https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits\" rel=\"noopener\" target=\"_blank\">미국 국립심장폐혈액연구소 수면 습관 안내</a>: 취침 직전 격렬한 운동, 카페인과 과식 피하기.</li><li><a href=\"https://www.cdc.gov/sleep/about/index.html\" rel=\"noopener\" target=\"_blank\">미국 질병통제예방센터(CDC) 수면 건강</a>: 규칙적인 수면, 운동과 수면 문제 상담 안내.</li>"
+        ]
+      ],
+      "must_absent": [
+        "저녁 운동은 취침 3시간 전에 마무리",
+        "취침 3시간 전까지 저녁 운동",
+        "수면 방해의 주원인이 되므로"
+      ]
+    }
+  ]
+}
