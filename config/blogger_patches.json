@@ -1,1 +1,136 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kworld365",
+      "post_id": "946497019530552694",
+      "title": "Seoul Bike Station QR Passes and Hangang Riverside Commute Routines for Foreign Residents",
+      "replace": [
+        [
+          "Smartphone registration requires local telecommunication numbers for pass purchases.",
+          "International visitors can buy a pass in the Seoul Bike app's foreigner flow using an email address and supported card; a Korean phone-linked bank account is not a universal requirement."
+        ],
+        [
+          "Foreign residents intending to utilize the municipal bicycle network must download the dedicated transit application from official app stores. Account creation requires a resident registration number or a verified domestic phone number linked to a local bank account. Pass choices range from daily twenty-four-hour tickets to periodic thirty-day or one-hundred-eighty-day subscriptions.",
+          "Download the official Seoul Bike (Ttareungi) app. Visitors can select Foreigner, choose a pass, provide an email address and pay by a supported card. After choosing a bicycle, scan its QR code or enter its bike number in the app. Residents can also choose a season pass. A one-day pass lasts 24 hours from the first rental, but each ride has a shorter time limit. Season passes are offered for 7, 30, 180 and 365 days."
+        ],
+        [
+          "Checking return availability via mobile software prior to departure prevents unexpected delays near popular subway interchanges.",
+          "Check the station map and bike availability before leaving, and plan an alternative station in case access or return is unavailable."
+        ],
+        [
+          "Standard rental passes cover continuous journeys up to a designated time limit without extra charges. Exceeding this duration incurs incremental penalty fees billed directly through the registered payment method. Returning a frame and initiating a new session resets the running clock.",
+          "Seoul lists one-day passes at KRW 1,000 for 60-minute rides, KRW 2,000 for 120-minute rides and KRW 3,000 for 180-minute rides. A late return costs KRW 200 per additional five minutes. To keep riding within the pass's validity, return the bike properly before the per-ride limit, verify the return in the app and then rent again."
+        ],
+        [
+          "Local municipal regulations encourage helmet usage during transit along shared pedestrian paths.",
+          "Under Article 50(4) of Korea's Road Traffic Act, bicycle riders must wear appropriate protective headgear when riding on bicycle paths and roads covered by the Road Act."
+        ],
+        [
+          "Foreign tourists without domestic mobile numbers face registration restrictions because account verification relies on local carrier authentication.",
+          "Yes. Use the foreigner purchase option in the official app with an email address and supported payment card. Check the app's latest instructions if a payment fails."
+        ],
+        [
+          "Users can return the equipment to the same dock within a brief grace period without incurring charges and select an alternative unit.",
+          "Stop riding if the bike is unsafe, return it properly at an authorized station when safe, report the defect and confirm the return status. For return or charge problems, contact Seoul Bike operations at 1599-0120. Do not assume every defect automatically qualifies for a fee waiver."
+        ],
+        [
+          "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> can be checked for general transportation overviews across major city districts.</li>",
+          "<li><a href=\"https://english.seoul.go.kr/service/movement/seoul-public-bike/2-about-the-service/\" rel=\"noopener\" target=\"_blank\">Seoul Metropolitan Government: pass prices, time limits and extra fees</a>.</li><li><a href=\"https://english.seoul.go.kr/seoul-bike-instructions-and-chatbot-service-for-international-tourists/\" rel=\"noopener\" target=\"_blank\">Seoul Bike app instructions for international tourists</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> provides administrative guidance regarding municipal public service access.</li>",
+          "<li><a href=\"https://english.seoul.go.kr/service/movement/seoul-public-bike/3-rent-return-bike/\" rel=\"noopener\" target=\"_blank\">Official rental and return instructions</a>.</li><li><a href=\"https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028652767\" rel=\"noopener\" target=\"_blank\">Road Traffic Act, Article 50: protective equipment</a>.</li>"
+        ],
+        [
+          "Hanang Riverside",
+          "Hangang Riverside"
+        ]
+      ],
+      "must_absent": [
+        "Smartphone registration requires local telecommunication numbers for pass purchases.",
+        "Foreign residents intending to utilize the municipal bicycle network must download the dedicated transit application from official app stores. Account creation requires a resident registration number or a verified domestic phone number linked to a local bank account. Pass choices range from daily twenty-four-hour tickets to periodic thirty-day or one-hundred-eighty-day subscriptions.",
+        "Checking return availability via mobile software prior to departure prevents unexpected delays near popular subway interchanges.",
+        "Standard rental passes cover continuous journeys up to a designated time limit without extra charges. Exceeding this duration incurs incremental penalty fees billed directly through the registered payment method. Returning a frame and initiating a new session resets the running clock.",
+        "Local municipal regulations encourage helmet usage during transit along shared pedestrian paths.",
+        "Foreign tourists without domestic mobile numbers face registration restrictions because account verification relies on local carrier authentication.",
+        "Users can return the equipment to the same dock within a brief grace period without incurring charges and select an alternative unit.",
+        "<li><a href=\"https://visitkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">visitkorea.or.kr</a> can be checked for general transportation overviews across major city districts.</li>",
+        "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> provides administrative guidance regarding municipal public service access.</li>",
+        "Hanang Riverside"
+      ]
+    },
+    {
+      "site_key": "ktech365",
+      "post_id": "6858784926476364523",
+      "replace": [
+        [
+          "Service-based architecture replaces point-to-point interfaces with cloud-native network functions.",
+          "The 5G core uses service-based interfaces among control-plane functions while retaining defined reference-point interfaces, including those for radio access and user-plane traffic."
+        ],
+        [
+          "Network slicing allows operators to partition physical infrastructure into dedicated virtual networks.",
+          "Network slicing supports logical networks with service-specific capabilities over shared or separately allocated resources; physical dedication is not inherently required."
+        ],
+        [
+          "Network functions run as containerized microservices managed through orchestration platforms, improving scalability and fault tolerance.",
+          "Operators may implement network functions as containerized microservices or other suitable deployment models. The 3GPP architectural specifications define logical functions and interfaces, not a compulsory container platform."
+        ],
+        [
+          "Instead of rigid point-to-point reference points, the 5G core uses a service-based architecture where network functions expose authorized APIs to communicate.",
+          "In the service-based control plane, functions expose authorized services. The 5G architecture also retains reference-point interfaces such as N2 between radio and AMF, N3 between radio and UPF, and N4 between SMF and UPF. AMF handles access and mobility, SMF manages PDU sessions and UPF forwards user traffic."
+        ],
+        [
+          "Configure radio access network resource blocks to prioritize traffic assigned to individual virtual network identifiers.",
+          "Configure supported slice selection, admission and RAN resource-management policies based on the operator's slice identifiers (S-NSSAI), QoS requirements and deployment capabilities."
+        ],
+        [
+          "Provision end-to-end paths across the standalone core using software-defined networking controllers.",
+          "Select the appropriate core functions and user-plane paths; implement transport and resource policies using the operator's supported orchestration approach."
+        ],
+        [
+          "Operators must manage signaling storms during handovers between standalone and non-standalone coverage zones, while ensuring seamless session continuity without packet drops.",
+          "Operators should test mobility, IMS voice support, fallback, session restoration and signaling load. Uninterrupted session continuity and zero packet loss are engineering objectives, not guaranteed outcomes."
+        ],
+        [
+          "It eliminates LTE dependency, enabling sub-10-millisecond latency and native network slicing capabilities.",
+          "It removes the LTE anchor requirement for SA operation and enables 5G core features such as native slicing. End-to-end latency depends on radio configuration, transport, core topology, edge location, congestion and the application; a specific sub-10-ms result is not guaranteed."
+        ],
+        [
+          "It allows user data to be processed closer to the edge while control signaling is managed centrally.",
+          "It permits the UPF to be deployed closer to traffic destinations when appropriate while session and mobility control can be located separately; an edge deployment is optional."
+        ],
+        [
+          "No, dual-connectivity modes allow older devices to access the network using existing anchor mechanisms.",
+          "SA requires a device and subscription configuration that support SA. Older NSA-only or LTE-only devices may continue to use compatible networks if an operator retains those services; dual connectivity does not automatically make a legacy handset SA-compatible."
+        ],
+        [
+          "Audit existing core infrastructure compatibility with cloud-native container orchestration tools.",
+          "Audit device SA capability, spectrum, core interworking and voice arrangements. For a measurable rollout, record SA registration success, PDU-session establishment success, median and 95th-percentile end-to-end latency, session drop rates and slice-specific throughput before and after change. Specify locations, congestion periods and sample sizes; these are suggested operational KPIs, not claimed measurements for Korean carriers."
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a>: Verify official administrative notices and public ICT sector announcements.</li>",
+          "<li><a href=\"https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3144\" rel=\"noopener\" target=\"_blank\">3GPP TS 23.501: 5G system architecture and network functions</a>.</li><li><a href=\"https://www.3gpp.org/news-events/3gpp-news/nr-verticals\" rel=\"noopener\" target=\"_blank\">3GPP explanation of the migration from LTE-anchored NSA to SA</a>.</li>"
+        ],
+        [
+          "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a>: Review national ICT penetration statistics and household broadband subscription data.</li>",
+          "<li><a href=\"https://www.msit.go.kr/eng/index.do\" rel=\"noopener\" target=\"_blank\">Korea Ministry of Science and ICT</a>: check dated operator announcements and official statistics before quoting Korean rollout metrics.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Service-based architecture replaces point-to-point interfaces with cloud-native network functions.",
+        "Network slicing allows operators to partition physical infrastructure into dedicated virtual networks.",
+        "Network functions run as containerized microservices managed through orchestration platforms, improving scalability and fault tolerance.",
+        "Instead of rigid point-to-point reference points, the 5G core uses a service-based architecture where network functions expose authorized APIs to communicate.",
+        "Configure radio access network resource blocks to prioritize traffic assigned to individual virtual network identifiers.",
+        "Provision end-to-end paths across the standalone core using software-defined networking controllers.",
+        "Operators must manage signaling storms during handovers between standalone and non-standalone coverage zones, while ensuring seamless session continuity without packet drops.",
+        "It eliminates LTE dependency, enabling sub-10-millisecond latency and native network slicing capabilities.",
+        "It allows user data to be processed closer to the edge while control signaling is managed centrally.",
+        "No, dual-connectivity modes allow older devices to access the network using existing anchor mechanisms.",
+        "Audit existing core infrastructure compatibility with cloud-native container orchestration tools.",
+        "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a>: Verify official administrative notices and public ICT sector announcements.</li>",
+        "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a>: Review national ICT penetration statistics and household broadband subscription data.</li>"
+      ]
+    }
+  ]
+}
