@@ -1,1 +1,104 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kinsurance365",
+      "post_id": "592546619257968197",
+      "replace": [
+        [
+          "Public health enrollment is mandatory for qualifying long-term visa holders, while private indemnity fills co-pay gaps.",
+          "National Health Insurance is mandatory when statutory eligibility applies; private medical indemnity may reimburse eligible out-of-pocket costs subject to policy terms."
+        ],
+        [
+          "Mandatory automobile liability requires separate third-party property and bodily injury tiers alongside voluntary coverage.",
+          "Vehicle owners normally need statutory bodily-injury and property-damage liability insurance; additional liability and own-vehicle collision coverage are distinct options."
+        ],
+        [
+          "Travel policies purchased domestically differ significantly in coverage limits from inbound foreigner-specific plans.",
+          "Compare inbound and outbound journey coverage by destination, actual residence, dates, exclusions and benefit limits rather than assuming one policy type is broader."
+        ],
+        [
+          "Mandatory for residents staying over six months",
+          "Eligible employees, dependants and qualifying self-employed residents, with different coverage start rules"
+        ],
+        [
+          "Does not cover 100 percent of non-reimbursed items",
+          "Non-covered services are normally outside NHIS benefits; covered services can still have co-payments"
+        ],
+        [
+          "Reimbursement of out-of-pocket medical co-pays",
+          "Reimbursement of eligible actual medical expenses, subject to deductibles and exclusions"
+        ],
+        [
+          "Legal minimum protection for drivers",
+          "Required third-party bodily injury and property-damage liability protection"
+        ],
+        [
+          "Emergency medical and trip interruption abroad",
+          "Eligible emergency costs during the covered visit to Korea"
+        ],
+        [
+          "Short-term visitors or outbound vacationers",
+          "Short-term visitors to Korea; residents departing Korea need appropriate outbound coverage"
+        ],
+        [
+          "Excludes pre-existing chronic conditions",
+          "Check exclusions for pre-existing conditions and any exceptions in the specific policy"
+        ],
+        [
+          "For foreign residents living long-term, the National Health Insurance service forms the baseline. Private medical insurance acts as a secondary layer to handle patient co-payments for hospital stays and outpatient visits. Understanding how these two systems interact helps policyholders avoid unexpected bills during specialized treatments.",
+          "Eligible foreign employees at covered workplaces are generally insured through employment, not after a universal six-month wait. For eligible regional foreign residents, six months of stay is the ordinary threshold, but visa-specific start dates, dependent eligibility and approved exemptions can differ. Confirm your own status with NHIS. Private indemnity insurance can cover eligible expenses left to the patient, subject to deductibles, caps, exclusions and underwriting. Multiple indemnity policies do not reimburse more than the actual eligible cost; insurers share the compensation. Do not cancel coverage until you check its terms."
+        ],
+        [
+          "Driving a registered car involves mandatory liability coverage set by law to compensate third parties for injuries or property damage. Vehicle owners frequently add voluntary comprehensive riders to cover damage to their own vehicle, collision repair, and legal assistance in case of disputes.",
+          "Vehicle owners generally must maintain both bodily-injury and property-damage liability coverage under Article 5 of the Automobile Accident Compensation Security Act. The statutory minimum property-damage coverage is KRW 20 million per accident. Additional third-party liability and own-vehicle damage coverage may be purchased separately, and driver legal-expense insurance is not necessarily part of collision coverage. Verify insured drivers, coverage dates, exclusions and actual terms."
+        ],
+        [
+          "Travel protection options diverge based on departure points and trip duration. Inbound policies tailored for foreign visitors prioritize emergency medical evacuation and repatriation. Outbound plans purchased for trips departing from local hubs focus on flight delays, lost luggage, and sudden medical emergencies abroad.",
+          "Choose a policy that covers your residence, destination, full journey dates and activities. Inbound travel cover is intended for visitors to Korea, whereas outbound travel cover needs to apply to the resident’s trip abroad. Medical evacuation, repatriation, baggage, delays, cancellation and pre-existing conditions vary by insurer and policy; none is automatically included simply because a plan is marketed as travel insurance."
+        ],
+        [
+          "Medical claims typically require itemized receipts, diagnosis certificates, and pharmacy statements. Vehicle claims involve police reports, accident scene photographs, and repair estimates submitted directly to the designated adjuster.",
+          "Medical claims may require receipts, itemized invoices or medical evidence depending on the service and amount. Vehicle claims may require accident records, photographs or repair information as appropriate. Contact the insurer promptly, confirm the necessary documents and submit through its official claims channel. Korean Commercial Act Article 662 generally provides three years for an insurance benefit claim; don't delay notification until that period expires."
+        ],
+        [
+          "Confirm that your car insurance policy includes both mandatory and voluntary collision limits.",
+          "Confirm that mandatory bodily-injury and property-damage liability coverage is active; separately assess voluntary own-vehicle collision and additional liability coverage."
+        ],
+        [
+          "Gather all original medical receipts and diagnostic papers immediately after treatment for faster claim processing.",
+          "Keep receipts and itemized bills; obtain additional medical records only when needed for a claim."
+        ],
+        [
+          "Most local insurers require active enrollment in the public health system before approving comprehensive private indemnity applications.",
+          "Eligibility depends on the insurer's product terms, residence status and underwriting. Private coverage does not by itself remove a statutory NHIS enrollment obligation. Verify any exemption with NHIS rather than relying on a private policy."
+        ],
+        [
+          "Local vehicle registration and local driver conversion are typically required for long-term vehicle ownership and standard premium rates.",
+          "A qualifying international driving permit or mutually recognized foreign licence may allow driving for up to one year after entering Korea under Road Traffic Act Article 96, within the permit’s own validity and vehicle class. Insurance eligibility and named-driver restrictions are separate. Confirm the insurer’s requirements and obtain a Korean licence where required before the permitted period expires."
+        ],
+        [
+          "Payout durations vary by insurer and claim complexity, often ranging from a few business days to several weeks after complete document submission.",
+          "Check the policy’s payment deadline and request an explanation if a claim is delayed. Article 658 of the Korean Commercial Act requires payment within the agreed period, or, if no period is agreed, determination without delay after notice and payment within ten days after the amount is determined."
+        ],
+        [
+          "<a href=\"https://fss.or.kr/\" rel=\"noopener\" target=\"_blank\">fss.or.kr</a> Verify consumer protection guidelines and dispute resolution procedures.",
+          "<a href=\"https://www.fsc.go.kr/no010101/79180\" rel=\"noopener\" target=\"_blank\">Financial Services Commission: overlapping medical indemnity insurance</a> — reimbursement principle and coverage considerations."
+        ],
+        [
+          "<a href=\"https://nhis.or.kr/\" rel=\"noopener\" target=\"_blank\">nhis.or.kr</a> Check public health insurance eligibility rules and contribution details.",
+          "<a href=\"https://www.nhis.or.kr/english/wbheaa02900m01.do\" rel=\"noopener\" target=\"_blank\">NHIS: guidance for foreigners</a> — employee and regional eligibility, contributions, and exemptions."
+        ],
+        [
+          "<a href=\"https://kidi.or.kr/\" rel=\"noopener\" target=\"_blank\">kidi.or.kr</a> Review general insurance market data and educational resources.",
+          "<a href=\"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289683\" rel=\"noopener\" target=\"_blank\">Automobile Accident Compensation Security Act Enforcement Decree</a>, <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=900037006\" rel=\"noopener\" target=\"_blank\">Road Traffic Act Article 96</a> and <a href=\"https://www.law.go.kr/LSW/lsInfoP.do?efYd=20260723&amp;lsiSeq=272919\" rel=\"noopener\" target=\"_blank\">Commercial Act Articles 658 and 662</a> — actual statutory requirements."
+        ]
+      ],
+      "must_absent": [
+        "Most local insurers require active enrollment",
+        "Mandatory for residents staying over six months",
+        "both mandatory and voluntary collision limits",
+        "Excludes pre-existing chronic conditions"
+      ]
+    }
+  ]
+}
