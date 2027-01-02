@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_korea365-5595e158", "claimed_at": "2027-01-02T13:30:37.933827+09:00", "run_id": 53248480416, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://korea365guide.blogspot.com/2027/01/obtaining-certificate-of-residence-at.html", "published_at": "2027-01-01T20:31:41.056-08:00"}
