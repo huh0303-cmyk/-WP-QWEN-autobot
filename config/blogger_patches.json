@@ -1,1 +1,113 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kvisa365",
+      "post_id": "7109270510326558897",
+      "title": "D-2-8 Visiting Student Visa: Eligibility, Documents and D-2-6 Exchange Differences",
+      "replace": [
+        [
+          "Foreign students participating in short-term academic programs or exchange agreements can apply for the D-2-8 Short-Term Study and Exchange Visa. This status applies directly to individuals enrolled overseas who intend to study in South Korea for a brief, defined period under a formal institutional partnership.",
+          "D-2-8 is the visiting-student category (방문학생). D-2-6 is the separate exchange-student category (교환학생) for students participating in exchange programs between institutions. The Korean Consulate in Yokohama describes D-2-8 as overseas degree students, including those on leave, who undertake self-funded, credit-bearing study in a Korean university's regular program of up to one year. Confirm the specific category and duration with the admitting institution and responsible consulate."
+        ],
+        [
+          "Must hold active enrollment at a recognized overseas higher education institution.",
+          "Evidence of an overseas degree-program enrollment is generally required; some guidance includes students on approved leave."
+        ],
+        [
+          "The host institution in South Korea must maintain a formal student exchange or short-term study agreement with the home university.",
+          "A reciprocal exchange agreement is characteristic of D-2-6, not a universal D-2-8 requirement. D-2-8 requires qualifying admission to a visiting-student program."
+        ],
+        [
+          "The intended study duration generally remains under one academic semester or roughly ninety days to six months depending on the specific program.",
+          "Visiting-study programs may be short or last up to one year under the cited consular guidance; the actual authorized period is determined by the program and immigration decision."
+        ],
+        [
+          "Financial capacity to cover tuition, living expenses, and return travel must be demonstrated.",
+          "Check current proof-of-funds, tuition and sponsorship requirements with the responsible mission; exceptions and acceptable documents vary."
+        ],
+        [
+          "This information is intended for foreign nationals enrolled in degree programs abroad who plan a temporary academic stay in South Korea. Eligible candidates include degree-seeking undergraduates or graduates selected by their home university for an approved exchange or short-term training track. Independent applicants who lack a institutional affiliation do not qualify for this specific subcategory.",
+          "This guide concerns foreign degree-program students who have been admitted to a qualifying visiting-study program in Korea. A visiting student may be self-funded without a reciprocal exchange nomination; a formal exchange under an inter-university agreement normally falls under D-2-6. Short language courses, research or tourism may require a different status."
+        ],
+        [
+          "Applicants must assemble a comprehensive file before visiting an overseas diplomatic mission or filing online through portal systems. Missing documents frequently delay processing times.",
+          "Check the consulate with jurisdiction over the applicant's place of residence and follow its submission method. Not every applicant can file online. A university admission document alone does not guarantee visa issuance."
+        ],
+        [
+          "Valid passport with remaining validity exceeding the planned stay duration.",
+          "Valid passport and copies in the required format; many Korean missions specify at least six months of passport validity."
+        ],
+        [
+          "Certificate of admission issued by the hosting South Korean university.",
+          "Standard Certificate of Admission (표준입학허가서) issued by the Korean university; business-registration documentation if required."
+        ],
+        [
+          "Official enrollment verification and academic transcripts from the home institution.",
+          "Overseas enrollment certificate and any academic records required by the mission. Australian consular guidance distinguishes current enrollment proof for D-2-8 from exchange-program confirmation for D-2-6."
+        ],
+        [
+          "Proof of financial support showing sufficient funds for tuition and living costs during the stay.",
+          "Proof of funds, and any nationality-specific medical or authenticated documents required by the responsible mission."
+        ],
+        [
+          ">How does the institutional partnership requirement function?</a>",
+          ">How do D-2-8 visiting and D-2-6 exchange admissions differ?</a>"
+        ],
+        [
+          ">How does the institutional partnership requirement function?</h2>",
+          ">How do D-2-8 visiting and D-2-6 exchange admissions differ?</h2>"
+        ],
+        [
+          "The core of the D-2-8 status relies on reciprocity and active agreements between universities. The South Korean host institution must be legally authorized to enroll international exchange students. Furthermore, the administrative offices of both universities must coordinate the official invitation paperwork. Students should confirm that their home institution's international office has finalized the exchange nomination before starting individual visa steps.",
+          "For D-2-8, confirm that the Korean university has admitted you as a visiting student to an eligible credit-bearing course and can issue the required standard admission certificate. For D-2-6, obtain exchange-program confirmation or nomination and the other documents required by the mission. Ask both universities whether credits transfer to your home-degree program. For stays exceeding 90 days, Immigration Act Article 31 generally requires foreigner registration within 90 days of entry at the office responsible for your residence."
+        ],
+        [
+          "Employment rules for short-term exchange students are strict. Because the approved stay is temporary and focused strictly on academic exchange, standard part-time work permissions available to regular degree students on standard D-2 visas often do not apply automatically. Holders should consult immigration officials before accepting any form of compensated activity to avoid status violations.",
+          "Employment is not automatically allowed under D-2-8. Official Study in Korea guidance states visiting students may become eligible for part-time permission after six months from the status-change date or entry date for visa holders. They still need to meet applicable conditions, obtain school confirmation and prior immigration permission. Shorter stays may therefore never reach eligibility."
+        ],
+        [
+          "Extensions are generally restricted because the D-2-8 is designed for temporary, short-term participation. If a participant wishes to transition into a full degree program under a standard D-2 visa, they usually must depart South Korea and apply for the new status from their home country, subject to standard immigration screening rules and institutional re-admission.",
+          "Any extension or change to a full-degree status must be individually authorized by immigration before the applicable deadline and before engaging in the new activity. Admission to another program does not automatically authorize staying or changing status. Whether an in-country application is permitted or an overseas visa is needed depends on the circumstances; confirm with HiKorea or 1345 before making travel plans."
+        ],
+        [
+          "Part-time employment is generally prohibited or heavily restricted for short-term exchange participants due to the brief duration of the academic program.",
+          "For D-2-8, the six-month eligibility waiting period and other conditions apply; no work may begin before permission. D-2-6 exchange rules are separate."
+        ],
+        [
+          "Language test scores depend on whether the exchange courses are taught in English or Korean, as specified by the hosting university's admission guidelines.",
+          "Admission language requirements differ by university and course. A TOPIK certificate is not universally required for D-2-8 admission, but separate immigration and part-time-work criteria may apply."
+        ],
+        [
+          "alt=\"University campus student ID - D-2-8 Short-Term Study and Exchange Visa Eligibility and Course Enrollment Protocols\"",
+          "alt=\"University campus student ID - D-2-8 Visiting Student visa and D-2-6 exchange distinction\""
+        ],
+        [
+          "<li><a href=\"https://mofa.go.kr/\" rel=\"noopener\" target=\"_blank\">mofa.go.kr</a> - Locate overseas Korean embassies and consular jurisdiction details.</li>",
+          "<li><a href=\"https://jpn-yokohama.mofa.go.kr/jp-yokohama-ko/brd/m_909/view.do?seq=1344083\" rel=\"noopener\" target=\"_blank\">Korean Consulate in Yokohama: D-2-8 and D-2-6 definitions</a>; <a href=\"https://overseas.mofa.go.kr/au-en/brd/m_3306/view.do?page=1&amp;seq=760563\" rel=\"noopener\" target=\"_blank\">Australian mission document examples</a>, subject to local jurisdiction.</li>\n<li><a href=\"https://test.studyinkorea.go.kr/ko/life/residenceAndStayInfo.do?tab=part-time-job\" rel=\"noopener\" target=\"_blank\">Study in Korea part-time employment eligibility</a> and <a href=\"https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joNo=003100&amp;lsNm=%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95&amp;mode=11\" rel=\"noopener\" target=\"_blank\">Immigration Act Article 31</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "Foreign students participating in short-term academic programs or exchange agreements can apply for the D-2-8 Short-Term Study and Exchange Visa. This status applies directly to individuals enrolled overseas who intend to study in South Korea for a brief, defined period under a formal institutional partnership.",
+        "Must hold active enrollment at a recognized overseas higher education institution.",
+        "The host institution in South Korea must maintain a formal student exchange or short-term study agreement with the home university.",
+        "The intended study duration generally remains under one academic semester or roughly ninety days to six months depending on the specific program.",
+        "Financial capacity to cover tuition, living expenses, and return travel must be demonstrated.",
+        "This information is intended for foreign nationals enrolled in degree programs abroad who plan a temporary academic stay in South Korea. Eligible candidates include degree-seeking undergraduates or graduates selected by their home university for an approved exchange or short-term training track. Independent applicants who lack a institutional affiliation do not qualify for this specific subcategory.",
+        "Applicants must assemble a comprehensive file before visiting an overseas diplomatic mission or filing online through portal systems. Missing documents frequently delay processing times.",
+        "Valid passport with remaining validity exceeding the planned stay duration.",
+        "Certificate of admission issued by the hosting South Korean university.",
+        "Official enrollment verification and academic transcripts from the home institution.",
+        "Proof of financial support showing sufficient funds for tuition and living costs during the stay.",
+        ">How does the institutional partnership requirement function?</a>",
+        ">How does the institutional partnership requirement function?</h2>",
+        "The core of the D-2-8 status relies on reciprocity and active agreements between universities. The South Korean host institution must be legally authorized to enroll international exchange students. Furthermore, the administrative offices of both universities must coordinate the official invitation paperwork. Students should confirm that their home institution's international office has finalized the exchange nomination before starting individual visa steps.",
+        "Employment rules for short-term exchange students are strict. Because the approved stay is temporary and focused strictly on academic exchange, standard part-time work permissions available to regular degree students on standard D-2 visas often do not apply automatically. Holders should consult immigration officials before accepting any form of compensated activity to avoid status violations.",
+        "Extensions are generally restricted because the D-2-8 is designed for temporary, short-term participation. If a participant wishes to transition into a full degree program under a standard D-2 visa, they usually must depart South Korea and apply for the new status from their home country, subject to standard immigration screening rules and institutional re-admission.",
+        "Part-time employment is generally prohibited or heavily restricted for short-term exchange participants due to the brief duration of the academic program.",
+        "Language test scores depend on whether the exchange courses are taught in English or Korean, as specified by the hosting university's admission guidelines.",
+        "alt=\"University campus student ID - D-2-8 Short-Term Study and Exchange Visa Eligibility and Course Enrollment Protocols\"",
+        "<li><a href=\"https://mofa.go.kr/\" rel=\"noopener\" target=\"_blank\">mofa.go.kr</a> - Locate overseas Korean embassies and consular jurisdiction details.</li>"
+      ]
+    }
+  ]
+}
