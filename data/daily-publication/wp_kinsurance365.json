@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://koreainsurance365.com/nhis-benefits-overview-foreign-residents-in-korea/", "published_at": "2027-01-01T06:25:46Z"}
+{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-wp_kinsurance365-4f751901", "claimed_at": "2027-01-02T18:42:47.999616+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
