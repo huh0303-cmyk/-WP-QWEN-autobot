@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_krealestate-3ef373d6", "claimed_at": "2027-01-02T11:39:55.997384+09:00", "run_id": 53237101533, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day":"2027-01-02","status":"PUBLISHED","public_url":"https://krealestate365.com/foreigner-property-purchase-disclosure-rules-for-global-buyers/","published_at":"2027-01-02T00:26:16Z"}
