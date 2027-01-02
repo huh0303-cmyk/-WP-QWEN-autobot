@@ -1,1 +1,1 @@
-{"day": "2027-01-01", "status": "PUBLISHED", "public_url": "https://kfinance365.blogspot.com/2026/12/national-pension-survivor-benefits.html", "published_at": "2026-12-31T22:23:47.780-08:00"}
+{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-blogger_kfinance365-1236919d", "claimed_at": "2027-01-02T19:45:50.273299+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
