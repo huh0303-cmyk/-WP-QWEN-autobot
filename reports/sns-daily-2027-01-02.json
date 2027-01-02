@@ -153,7 +153,7 @@
     }
   ],
   "publication_attempted": true,
-  "published_destination_count": 2,
+  "published_destination_count": 3,
   "total_destination_count": 12,
   "all_scope_completed": false,
   "rendered_cards": [
@@ -197,7 +197,7 @@
     "chinese_sos1": "20:숫자와 시간 복습"
   },
   "validation": "All4 actualcards visually checked: original/Latin/pinyin tones/Hangul pronunciation+meaning/English/visiblelesson/currenthandle readable withoutboxes/overlap. Canonical20 numbers/time review individually matched; JA8 repetitiontopic retainedunposted. Strictformat/render/glyph/width/sharedcache/duplicate/style passed. Times/counts are teachingexamples, not actualclock/booking claims. Originalshopping2 exactslots reviewed; Journalqueueempty.",
-  "next_action": "Keep existingfinal22:50temporary for Chinese20 approved22:50slot/cutoffboundary. Read exactdate/time/receipts/concurrency first; main due only if due/absent/unreserved. If finalarrivesearly wait in under60second segments untilactual22:50; never earlydispatch/extendcutoff/late-or-uncertainretry. If runner/clock prevents verifiedpublic, record missed/uncertain honestly. NeverrepeatEN20/KO20. Delete existingtemporary allterminal/final22:50/cutoff/datechange; daily sns-12 ACTIVE. Preserve reviewed20cache/IDs and Dec31wrongCN19rejection; nineknownholds/earlierTTS-nativeholds unchanged.",
+  "next_action": "All3readyJan2IG20posts public; no further dispatch/repeat/newtemporary. Completedtemporary deleted; daily sns-12 ACTIVE. Preserve receipts and rejectedDec31CN19. Strictcompletionby22:50 not proven: worker selected22:50:56/readback22:51:16; review completiondeadline in normal engineering scope, no timing/code change here. Nineknownholds and earlierTTS/native mappingholds unresolved.",
   "preview_ref": "codex/sns-daily-20270102",
   "preview_reverify_identity": true,
   "preview_prepared_destinations": 3,
@@ -221,30 +221,21 @@
   "preview_conclusion": "ExpectedoverallFAIL eligible12/prepared3/nineknownholds. No publication/reservation/retry; HTTP401causeunproven.",
   "scope_evidence": "Fresh exact3ID/handle readonlymatch; systemusercredentialmetadata unchangedDec12 before acceptedJan1same-IDwrites; technicalwriteproof retained. No tokenrenewal/newwritescope/currentdaypublic claim.",
   "bounded_followup": {
-    "status": "ACTIVE",
+    "status": "DELETED",
     "automation_id": "492d28d9-2120-4c3d-ba10-79b236df8c9b",
-    "remaining_targets": [
-      "2027-01-02:instagram:chinese_sos1:1"
-    ],
+    "remaining_targets": [],
     "checks_kst": [
       "2027-01-02T22:20:00+09:00",
       "2027-01-02T22:50:00+09:00"
     ],
     "verification": "SupportedAPIcreateACTIVE; exactlocalTOML id/status/rule/currentthread and soleJan2temporary verified; daily sns-12 ACTIVE. LastCNslot is22:50cutoffboundary: no earlypublish/extension/late retry. Delete allterminal/final22:50/cutoff/datechange.",
-    "last_checked_at_kst": "2027-01-02T22:25:03.927967+09:00",
-    "first_check_result": "EN20 exactpublic18048611867845346 and KO20 exactpublic18124648103082601 verified by main due53303216900; CN20slot22:50future/absent. Existingtemporary ACTIVE for22:50boundary check, daily sns-12 ACTIVE."
+    "last_checked_at_kst": "2027-01-02T22:54:47.025420+09:00",
+    "first_check_result": "EN20 exactpublic18048611867845346 and KO20 exactpublic18124648103082601 verified by main due53303216900; CN20slot22:50future/absent. Existingtemporary ACTIVE for22:50boundary check, daily sns-12 ACTIVE.",
+    "deleted_at_kst": "2027-01-02T22:54:47.025420+09:00",
+    "termination_reason": "ALL_TARGETS_PUBLIC_AND_FINAL_CHECK_COMPLETE",
+    "final_check_result": "CN20 exactpublic17920891818488040 verified; ENKO retained. One dispatch22:50:13; worker22:50:56/readback22:51:16; no strictdeadline claim. SupportedAPIdeleteStatusdeleted/localTOMLabsent/dailyACTIVE."
   },
-  "remaining_future_ready_slots": [
-    {
-      "slot_id": "2027-01-02:instagram:chinese_sos1:1",
-      "date_kst": "2027-01-02",
-      "account_key": "chinese_sos1",
-      "platform": "instagram",
-      "expected_handle": "chinese_express1",
-      "slot": 1,
-      "time_kst": "22:50"
-    }
-  ],
+  "remaining_future_ready_slots": [],
   "published": [
     {
       "account_key": "english_sos1",
@@ -265,6 +256,16 @@
       "public_url": "https://www.instagram.com/p/Dhseb9dDPoD/",
       "lesson_number": 20,
       "published_at_kst": "2027-01-02T22:23:27.322675+09:00"
+    },
+    {
+      "account_key": "chinese_sos1",
+      "platform": "instagram",
+      "account_id": "17841411010918367",
+      "expected_handle": "chinese_express1",
+      "id": "17920891818488040",
+      "public_url": "https://www.instagram.com/p/DhshnIwDbjr/",
+      "lesson_number": 20,
+      "published_at_kst": "2027-01-02T22:51:16.165623+09:00"
     }
   ],
   "followup_runs": [
@@ -277,6 +278,27 @@
       "skipped_blocked_due_destinations": 9,
       "unexpected_failures": 0,
       "meaning": "English20/Korean20 exactpublic; Chinese20stillfuture22:50. Today2/12, not all12recovery/tokenrenewal."
+    },
+    {
+      "run_id": 53306285764,
+      "operation": "due",
+      "dispatched_by_this_followup": true,
+      "overall_conclusion": "success",
+      "published_destinations": 1,
+      "skipped_blocked_due_destinations": 9,
+      "unexpected_failures": 0,
+      "meaning": "CN20 exactpublic; ENKO20 retained. Today3/12, not all12recovery/tokenrenewal or strictdeadlinecompletion."
     }
-  ]
+  ],
+  "cutoff_observation": {
+    "status": "READBACK_COMPLETED_AFTER_CUTOFF_MINUTE",
+    "workflow_run_id": 53306285764,
+    "dispatch_checked_at_kst": "2027-01-02T22:50:13.915268+09:00",
+    "worker_checked_at_kst": "2027-01-02T22:50:56.794831+09:00",
+    "public_readback_recorded_at_kst": "2027-01-02T22:51:16.165623+09:00",
+    "strict_completion_by_2250_claimed": false,
+    "external_publication_timestamp_available_in_receipt": false,
+    "cause_limit": "Due gate checked worker start minute22:50; API/readback finished22:51:16. Local receipt time is readback completion, not separately preserved Meta publication timestamp. No additional dispatch/retry.",
+    "next_action": "Review hard completion deadline in normal engineering scope; no code/timing changes in this bounded task."
+  }
 }
