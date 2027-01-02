@@ -1,0 +1,122 @@
+{
+  "site": "https://k-trip365.com",
+  "secret": "KTRIP365COM",
+  "patches": [
+    {
+      "id": 6045,
+      "title": "Car-free Korea itinerary: Seoul, Gyeongju and Busan by KTX and bus",
+      "excerpt": "Plan Seoul to Gyeongju and Busan with the current KTX booking window, station name, local bus connections and verified attraction fees.",
+      "replace": [
+        [
+          "Relying on the Korail network for intercity travel and local metropolitan subway lines prevents unexpected delays caused by highway congestion during peak regional holiday periods.",
+          "Rail reduces exposure to road congestion, but holiday seats may sell out and rail services can be disrupted. Book each leg and leave time for local connections."
+        ],
+        [
+          "Exploring remote valleys and mountain trails becomes straightforward when public transit schedules are mapped out in advance.",
+          "Rural buses may run infrequently or stop early. Check the actual route and return service before committing to a trail."
+        ],
+        [
+          "The core transit corridor relies on the Korea Train Express (KTX, a high-speed rail system operated by Korail) running south from Seoul Station to Busan, with intermediate stops near historical heritage zones. Travelers begin at Seoul Station, boarding a morning KTX service toward Gyeongju via Singyeongju Station, which takes approximately two hours. From Singyeongju Station, the local city bus network provides direct connections to the downtown heritage complexes and Tumuli Park.",
+          "Use the <a href=\"https://www.korail.com/global?gubun=1\">official Korail booking portal</a> to choose Seoul to Gyeongju (경주), then Gyeongju to Busan. The KTX station previously called Singyeongju was renamed Gyeongju in December 2023, as shown in the <a href=\"https://www.korail.com/ticket/train/stationGuide/station/view?stationSeq=10281790\">Korail station guide</a>. The station is outside the historic center at 80 Gyeongjuyeok-ro, Geoncheon-eup. Select a service stopping at Gyeongju; not all Seoul–Busan trains do. Check local bus routes 50, 51, 70 or 700 and the desired stop in <a href=\"https://its.gyeongju.go.kr/busLineInfo.do\">Gyeongju's live bus system</a> before boarding."
+        ],
+        [
+          "Continuing the journey southward requires boarding another brief KTX or ITX-Saemaeul (intercity train) segment from Singyeongju to Busan Station.",
+          "Continue on a direct KTX from Gyeongju to Busan Station, checking the actual timetable. Do not assume ITX-Saemaeul serves this direct segment. Leave a buffer for the bus ride back to Gyeongju Station."
+        ],
+        [
+          "<th>Average Duration</th>",
+          "<th>Planning time (not guaranteed)</th>"
+        ],
+        [
+          "<td>Seoul to Singyeongju</td>",
+          "<td>Seoul to Gyeongju (KTX)</td>"
+        ],
+        [
+          "<td>120 minutes</td>",
+          "<td>About 2 hours; confirm chosen train</td>"
+        ],
+        [
+          "<td>Singyeongju to Downtown Gyeongju</td>",
+          "<td>Gyeongju KTX Station to historic center</td>"
+        ],
+        [
+          "<td>City Express Bus</td>",
+          "<td>City bus; check live stop and route</td>"
+        ],
+        [
+          "<td>35 minutes</td>",
+          "<td>Allow 45–60 minutes including wait as a planning buffer</td>"
+        ],
+        [
+          "<td>Singyeongju Station Bus Stop 1</td>",
+          "<td>Gyeongju Station bus forecourt; verify stop ID</td>"
+        ],
+        [
+          "<td>Singyeongju to Busan</td>",
+          "<td>Gyeongju to Busan</td>"
+        ],
+        [
+          "<td>30 minutes</td>",
+          "<td>Check specific KTX service duration</td>"
+        ],
+        [
+          "<td>Singyeongju Station</td>",
+          "<td>Gyeongju Station (경주역)</td>"
+        ],
+        [
+          "<td>45 minutes</td>",
+          "<td>Allow about an hour including transfers and walking</td>"
+        ],
+        [
+          "Cultural Heritage Administration (CHA, a government agency overseeing historic properties). Morning hours between 09:00 and 11:30 offer the clearest weather for outdoor photography at royal palaces and ancient temple grounds.",
+          "Korea Heritage Service and individual site operators. Morning opening times can help avoid some crowds, but weather and visitor volume vary by day."
+        ],
+        [
+          "Board early morning intercity trains to minimize platform congestion and secure unreserved luggage storage space.",
+          "Use the train time booked on your ticket; arrive early, but luggage-rack space is not guaranteed."
+        ],
+        [
+          "What are the current costs and reservation protocols for 2026?",
+          "What are the current costs and booking rules?"
+        ],
+        [
+          "Securing long-distance rail tickets requires booking through the official Korail reservation portal up to thirty days in advance of departure, particularly for weekend time slots during peak autumn foliage months.",
+          "Korail's <a href=\"https://www.korail.com/global?gubun=1+KTX\">current regular-ticket FAQ</a> states that from October 1, 2026 regular tickets open two months before departure, rather than 30 days. Special holiday sales can follow separate schedules; check the notice. Foreign visitors can buy regular tickets without membership using email and password and overseas-issued credit cards. Korail Pass seat reservation rules differ, and it does not cover SRT, local buses or metro. Compare individual fares with the pass before purchase."
+        ],
+        [
+          "Admission fees for major state-run historical sites generally range from 1,000 to 3,000 Korean Won, payable via contactless credit cards or pre-loaded transit cards at automated kiosks.",
+          "In Gyeongju, the <a href=\"https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4838\">city's fee table</a> lists Daereungwon grounds and Cheomseongdae as free, with Cheonmachong tomb and Donggung Palace/Wolji Pond each KRW 3,000 per adult. <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94395\">KTO lists Bulguksa admission as free</a>. Do not assume a transport card pays admission. The <a href=\"https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4726\">city Bus 10 guide</a> suggests a route from the express/intercity terminal via central attractions and Bomun to Bulguksa; check current departures. A practical plan is one day in central Gyeongju and another at Bulguksa before continuing to Busan."
+        ],
+        [
+          "Visitors seeking detailed seasonal forecasts and official regional advisories can consult Visit Korea KTO (https://english.visitkorea.or.kr) for up-to-date regional.",
+          "Check <a href=\"https://www.weather.go.kr/w/index.do\">Korea Meteorological Administration</a> forecasts and operator alerts before regional journeys. Carry a backup route for reduced rural bus frequency."
+        ],
+        [
+          "Yes, international credit cards are accepted on the official Korail online reservation website and at station ticket counters, though booking in advance is strongly recommended during peak autumn travel seasons.",
+          "Korail's international booking FAQ confirms overseas-issued credit cards on its multilingual website. If payment fails, check current payment notices or use a staffed ticket counter. Booking availability varies by route and date."
+        ],
+        [
+          "T-money cards are available at all subway station ticket vending machines, convenience store chains across the country, and airport customer service desks.",
+          "Purchase a supported card at participating convenience stores or available station/airport sellers. Verify the kiosk or shop's supported recharge method; not every station machine sells or recharges every card."
+        ],
+        [
+          "Major metropolitan buses and all subway lines feature automated audio and visual announcements in both Korean and English for upcoming stops.",
+          "English signage and announcements are common on major subway lines, but not universal on city or rural buses. Keep the Korean stop name and route number, and check mobile live arrival information."
+        ],
+        [
+          "While flying is the primary method for reaching Jeju Island due to the water crossing, high-speed rail and ferry combinations are available via southern ports like Wando or Mokpo for travelers preferring maritime transit.",
+          "Take a train to Mokpo, then a separate local bus or taxi to Mokpo Port Passenger Terminal and a ferry to Jeju. Wando requires a mainland bus or other road connection rather than a direct KTX station. The <a href=\"https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=483&amp;vcontsId=140669\">KTO ferry guide</a> lists routes and boarding ID requirements; confirm the operator's actual sailing and weather before booking."
+        ]
+      ],
+      "tags_remove": [
+        3969,
+        3602
+      ],
+      "meta_set": {
+        "rank_math_description": "Plan Seoul to Gyeongju and Busan with the current KTX booking window, station name, local bus connections and verified attraction fees.",
+        "rank_math_focus_keyword": "Korea car free itinerary,Seoul Gyeongju Busan KTX,Gyeongju bus routes,Korail booking"
+      }
+    }
+  ],
+  "note": "Correct specific misleading station name, reservation window and itinerary costs, current primary sources."
+}
