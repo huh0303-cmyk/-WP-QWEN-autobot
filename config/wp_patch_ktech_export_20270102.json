@@ -20,8 +20,8 @@
           "There is no verified universal threshold for AI chips in this article. Exporters should refer to the current official classification schedule and obtain expert guidance when the status of a product is uncertain."
         ],
         [
-          "Several governmental and academic bodies are instrumental in shaping South Korea",
-          "The responsible trade authorities administer export controls in South Korea"
+          "Several governmental and academic bodies are instrumental in shaping South Korea's approach to AI chip export controls.",
+          "The responsible trade authorities administer South Korea’s strategic-item export controls."
         ],
         [
           "plays a pivotal role in policy formulation, research and development funding, and international cooperation in the technology sector.",
@@ -74,10 +74,16 @@
         [
           "Companies may face complexities in market access, need to verify end-users carefully, and might need to diversify product offerings or seek specific licenses for sensitive technologies.",
           "Companies may face additional compliance work and licensing requirements. They should confirm applicable rules with the relevant authorities before export rather than assuming permission from a general article."
+        ],
+        [
+          "The primary goal is to balance national security interests with the need to foster technological advancement and maintain its competitive edge in the global AI semiconductor market, preventing the misuse of advanced technologies.",
+          "The official strategic-item notice aims to support international peace, security and national security. A separate AI-chip-specific blanket regulation has not been verified."
         ]
       ],
       "tags_remove": [
-        145
+        145,
+        443,
+        602
       ],
       "meta_set": {
         "rank_math_description": "South Korea’s existing AI chip export control framework: strategic-item law, licensing authorities and official YESTRADE classification guidance.",
