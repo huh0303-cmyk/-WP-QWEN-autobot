@@ -1,0 +1,31 @@
+name: "JobKorea365 — read-only robots snippet inventory"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobkorea365-robots-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install requests -q
+      - name: Synthetic checks before using credentials
+        run: python scripts/inventory_jobkorea365_robots.py --self-test
+      - name: Inventory exact target without mutations
+        env:
+          JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
+          WP_USER: huh0303@gmail.com
+        run: python scripts/inventory_jobkorea365_robots.py --inventory
