@@ -1,1 +1,91 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kfinance365",
+      "post_id": "829599369314726739",
+      "replace": [
+        [
+          "Survivor pensions require a minimum contribution history or active coverage status from the deceased participant.",
+          "A deceased participant must meet a statutory pension or contribution condition; active coverage alone is not enough."
+        ],
+        [
+          "Claimant priority follows a strict legal hierarchy starting with spouses and children, followed by parents and grandparents.",
+          "Eligible dependants rank in order: spouse, children, parents, grandchildren, then grandparents."
+        ],
+        [
+          "Monthly benefit amounts depend directly on the total contribution duration and the base pension amount of the deceased.",
+          "The monthly calculation uses 40%, 50% or 60% of the basic pension amount, depending on coverage length, plus any qualifying dependent-family pension amount."
+        ],
+        [
+          "mandatory or voluntary contributions to the National Pension Service establish this safety net.",
+          "coverage under the National Pension Service may establish this safety net, subject to nationality, residence status, applicable exemptions and contribution requirements."
+        ],
+        [
+          "Generally, the deceased must have paid into the system for a required duration, or passed away while actively insured, or held a disability pension status of grade two or higher.",
+          "The deceased must have been entitled to an old-age pension or disability pension at grade 2 or higher, have at least 10 years of covered periods, have paid contributions for at least one-third of the applicable coverage period, or have paid for at least three of the five years before death (the last condition excludes people with three or more years of arrears over their applicable coverage period). Restrictions apply to the last two contribution tests when death occurs during coverage by another public pension or, in specified cases, during a period abroad."
+        ],
+        [
+          "Surviving family members must also prove their dependency status relative to the deceased participant at the time of death.",
+          "Surviving family members must meet the dependency and statutory eligibility criteria at death. For less than 10 years of coverage, the rate is 40%; for 10 to under 20 years, 50%; for 20 years or more, 60%, plus any applicable dependent-family pension amount. Where the deceased received an old-age pension, the survivor benefit cannot exceed that pension, and the deferred-pension increment is not included."
+        ],
+        [
+          "Spouse: Legally registered marital partner, regardless of age, though certain age-related criteria or income caps may apply depending on concurrent entitlements.",
+          "Spouse, including a recognized de facto spouse. The first three years are payable; subsequent payment may be suspended until the applicable age (60 for people born in 1969 or later) unless a statutory exception applies, such as qualifying disability, supporting an eligible child or not engaging in income-earning work above the statutory threshold."
+        ],
+        [
+          "Children: Unmarried children under a specific age threshold, or children with registered developmental or physical disabilities meeting statutory severity grades.",
+          "Children: Under age 25, or meeting the applicable severe disability criteria."
+        ],
+        [
+          "Parents: Dependent parents or grandparents aged sixty or older who relied on the deceased for primary sustenance.",
+          "Parents (including the spouse's parents): Eligible age depends on birth year, generally 65 for those born in 1969 or later, or qualifying disability."
+        ],
+        [
+          "Grandchildren: Dependent grandchildren under the statutory age limit or meeting disability criteria.</li>",
+          "Grandchildren: Under age 19, or meeting the applicable severe disability criteria.</li>\n  <li>Grandparents (including the spouse's grandparents): The same age or disability conditions as parents apply.</li>"
+        ],
+        [
+          "Obtain official local and international death certificates with authorized translations and apostilles where required.",
+          "Obtain proof of death and any required certified translations or authentication. Ask NPS which documents apply to the country of issue; there is no universal apostille requirement."
+        ],
+        [
+          "Visit a local National Pension Service branch office to submit the survivor pension claim application form.",
+          "Submit the claim to NPS as soon as possible; eligible past pension payments are generally recoverable for up to five years before the claim. A branch can advise on mail, agent or treaty-country filing where appropriate."
+        ],
+        [
+          "Provide a domestic bank account registered in the surviving claimant's name for direct monthly annuity deposits.",
+          "Provide payment details in the claimant's name. Ask NPS about overseas remittance options and required bank documents if the claimant resides abroad."
+        ],
+        [
+          "Yes, eligible foreign surviving family members can receive survivor pensions abroad, subject to international social security agreements and identity verification procedures.",
+          "Possibly. NPS should determine entitlement under the deceased's exact coverage history, circumstances at death and any applicable social security agreement. A foreign survivor living abroad is not automatically entitled or disqualified by location alone."
+        ],
+        [
+          "The National Pension Service distributes benefits strictly according to the statutory priority order, meaning higher-tier claimants take precedence over lower-tier relatives.",
+          "Only the highest eligible priority receives the pension. Multiple eligible people at the same rank normally share equally. If the survivor also has their own old-age pension, NPS generally offers a choice between their own pension plus 30% of the survivor pension, or the full survivor pension alone."
+        ],
+        [
+          "Public pension survivor annuities are generally treated under national tax rules, but individual tax liability depends on total household income and residency status.",
+          "Under Article 12 of Korea’s Income Tax Act, survivor pensions paid under the National Pension Act are exempt from Korean income tax. Other income or taxation in a foreign country is a separate matter."
+        ],
+        [
+          "<a href=\"https://nps.or.kr/\" rel=\"noopener\" target=\"_blank\">nps.or.kr</a>: Verify survivor pension eligibility criteria, required documentation lists, and branch office locations.",
+          "<a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0072M0.do\" rel=\"noopener\" target=\"_blank\">National Pension Service: survivor pension</a> — eligibility, benefit rates, priority, restrictions, and application guidance."
+        ],
+        [
+          "<a href=\"https://moef.go.kr/\" rel=\"noopener\" target=\"_blank\">moef.go.kr</a>: Review overarching fiscal policies and public social insurance guidelines.",
+          "<a href=\"https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do\" rel=\"noopener\" target=\"_blank\">NPS: overlapping spouse pension benefits</a> and <a href=\"https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1001059798\" rel=\"noopener\" target=\"_blank\">Income Tax Act, Article 12</a> — official tax exemption."
+        ],
+        [
+          "Notify the pension office immediately of any subsequent marriage, employment status changes, or address updates.",
+          "Notify NPS of remarriage (which ends a spouse's survivor entitlement), employment or income changes and address changes."
+        ]
+      ],
+      "must_absent": [
+        "passed away while actively insured",
+        "individual tax liability depends on total household income",
+        "Unmarried children"
+      ]
+    }
+  ]
+}
