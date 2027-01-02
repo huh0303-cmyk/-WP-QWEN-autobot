@@ -59,7 +59,10 @@
       "meta_set": {
         "rank_math_description": "난청과 치매의 관련성, 보청기·청각 재활 연구의 한계, 안전한 듣기와 갑작스러운 청력 손실 시 진료 기준을 확인하세요.",
         "rank_math_focus_keyword": "난청과 치매, 청력 저하, 인지 기능, 보청기, 돌발성 난청"
-      }
+      },
+      "tags_remove": [
+        5155
+      ]
     },
     {
       "id": 19062,
@@ -174,7 +177,10 @@
       "meta_set": {
         "rank_math_description": "주말 보충 수면만으로 고혈압을 예방한다는 근거는 아직 부족합니다. 연구 결과와 규칙적인 수면, 가정혈압 기준, 응급 신호를 확인하세요.",
         "rank_math_focus_keyword": "주말 보충 수면, 혈압 관리, 수면 부족, 가정혈압, 고혈압"
-      }
+      },
+      "tags_remove": [
+        5155
+      ]
     }
   ],
   "note": "Exact medical evidence corrections; existing posts 19070 and 19062 only, preserve URL, status and media. No product or affiliate promotion."
