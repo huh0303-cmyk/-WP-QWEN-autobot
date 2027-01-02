@@ -1,4 +1,4 @@
-# 사이트 건강도 리포트 (2027-01-01 10:55 KST)
+# 사이트 건강도 리포트 (2027-01-02 11:00 KST)
 
 - 점검 57곳 · 정상 36 · 경고 18 · 심각 3
 - 자동수정 모드: ON
@@ -41,13 +41,13 @@
   - 자동수정: {'indexnow_ping': False}
 - **https://studyinkorea365.com** (wordpress): warn:robots_no_sitemap_line, warn:zero_impressions_28d
   - 자동수정: {'indexnow_ping': True}
-- **https://kieca-korea.org** (wordpress): warn:robots_no_sitemap_line
+- **https://kieca-korea.org** (wordpress): warn:robots_no_sitemap_line, warn:stale_4d
   - 자동수정: {'indexnow_ping': False}
 - **https://jobkorea365.com** (wordpress): warn:robots_no_sitemap_line
   - 자동수정: {'indexnow_ping': False}
 - **https://jobinkorea365.com** (wordpress): warn:robots_no_sitemap_line
   - 자동수정: {'indexnow_ping': False}
-- **https://korea365.org** (wordpress): warn:robots_no_sitemap_line, warn:stale_5d
+- **https://korea365.org** (wordpress): warn:robots_no_sitemap_line, warn:stale_6d
   - 자동수정: {'indexnow_ping': False}
 - **https://koreanews365.com** (newsroom): warn:robots_no_sitemap_line, warn:zero_impressions_28d
   - 자동수정: {'indexnow_ping': False}
@@ -59,17 +59,17 @@
 
 ## 최근 28일 검색 클릭 상위
 
-- https://korea365.org: 클릭 11 / 노출 345
-- https://k-trip365.com: 클릭 2 / 노출 6
-- https://koreawedding365.com: 클릭 2 / 노출 462
-- https://koreamedicaltour.com: 클릭 1 / 노출 72
-- https://kieca-korea.org: 클릭 1 / 노출 76
-- https://k-health365.com: 클릭 0 / 노출 8
+- https://korea365.org: 클릭 8 / 노출 288
+- https://k-trip365.com: 클릭 2 / 노출 4
+- https://koreawedding365.com: 클릭 2 / 노출 458
+- https://koreamedicaltour.com: 클릭 1 / 노출 71
+- https://kieca-korea.org: 클릭 1 / 노출 74
+- https://k-health365.com: 클릭 0 / 노출 7
 - https://koreainvest365.com: 클릭 0 / 노출 0
-- https://koreainsurance365.com: 클릭 0 / 노출 249
+- https://koreainsurance365.com: 클릭 0 / 노출 233
 - https://kfinance365.com: 클릭 0 / 노출 13
 - https://koreataxnlaw.com: 클릭 0 / 노출 5
 
 ## 주간 추이 (최근 7일 vs 직전 7일, 전체 사이트 합계)
 
-- 클릭 0 (직전 3) · 노출 502 (직전 530)
+- 클릭 0 (직전 3) · 노출 501 (직전 557)
