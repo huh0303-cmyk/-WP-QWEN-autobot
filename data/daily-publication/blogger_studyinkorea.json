@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "CLAIMED", "attempts": 1, "claim": "daily-2027-01-02-blogger_studyinkorea-62f7e3fa", "claimed_at": "2027-01-02T11:34:30.299061+09:00", "run_id": null, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
+{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-blogger_studyinkorea-62f7e3fa", "claimed_at": "2027-01-02T11:34:30.299061+09:00", "run_id": 53236557695, "child_run_id": null, "child_job_id": null, "workflow": "blogger-single-publish.yml"}
