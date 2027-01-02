@@ -1,0 +1,129 @@
+{
+  "site": "https://kstudy365.com",
+  "secret": "KSTUDY365COM",
+  "patches": [
+    {
+      "id": 2426,
+      "title": "SNU international undergraduate admissions: confirmed dates and eligibility",
+      "excerpt": "Confirmed spring 2027 SNU undergraduate admissions deadlines, international pathways, language documents and the unconfirmed fall 2027 schedule.",
+      "replace": [
+        [
+          "International applicants targeting Seoul National admissions 2027 dates must fall under specific non-citizen classifications: both parents must hold foreign citizenship, or the student must have completed their entire primary and secondary education outside Korea. Dual citizens holding Korean nationality are strictly classified as domestic applicants.",
+          "SNU has two distinct international undergraduate pathways. Type I requires the applicant and both parents to qualify under foreign nationality rules; Type II covers applicants with qualifying overseas education, including overseas Koreans. Korean citizenship does not automatically exclude Type II. The spring 2027 application is closed; fall 2027 deadlines have not been confirmed as of January 2, 2027."
+        ],
+        [
+          "Candidates must possess a recognized high school diploma or equivalent prior to final enrollment.",
+          "For the spring 2027 intake, the specified qualifications must be met by February 28, 2027. GED, homeschooling and cyber-learning qualifications are not generally accepted; consult the official exceptions."
+        ],
+        [
+          "Language proficiency requirements dictate valid scores from TOPIK, TOEFL, or IELTS, with department-specific thresholds that can be cross-referenced via",
+          "SNU accepts several forms of Korean or English proficiency evidence, including TOPIK 3, qualifying Korean university language-program completion at level 4, TOEFL iBT 80 (4.0 on the new scale for tests from January 21, 2026), IELTS Academic 6.0 or TEPS 269. Relevant academic results or documented secondary-school instruction in Korean or English can also qualify. See the <a href=\"https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf\">official SNU guide</a>. General information is available via"
+        ],
+        [
+          "Conditional admissions without required test scores are not granted.",
+          "Test scores are not the only accepted proof; follow the official documentation rules."
+        ],
+        [
+          "The enrollment cycle operates ahead of the domestic schedule, opening about ten months prior to the target semester.",
+          "The table records the already completed spring 2027 cycle in Korea Standard Time. As checked January 2, 2027, SNU's <a href=\"https://admission.snu.ac.kr/international/undergraduate/fall/guide\">fall guide page</a> still showed fall 2026, so no fall 2027 deadlines are verified."
+        ],
+        [
+          "Spring Semester Target",
+          "Spring 2027 (confirmed schedule)"
+        ],
+        [
+          "Autumn Semester Target",
+          "Fall 2027 (not yet confirmed)"
+        ],
+        [
+          "July of the preceding year",
+          "July 6, 2026 10:00 to July 9 17:00"
+        ],
+        [
+          "March of the application year",
+          "Await official notice"
+        ],
+        [
+          "Document Verification Period",
+          "Preliminary decision and original documents"
+        ],
+        [
+          "August of the preceding year",
+          "Oct 16 to Nov 3, 2026 (17:00 deadline)"
+        ],
+        [
+          "April of the application year",
+          "Await official notice"
+        ],
+        [
+          "Interview and Audition Stage",
+          "Selected interviews / practical assessment"
+        ],
+        [
+          "October to November",
+          "Sept 3 and Sept 18, 2026 (as applicable)"
+        ],
+        [
+          "May to June",
+          "Await official notice"
+        ],
+        [
+          "Final Admission Announcement",
+          "Final admission result"
+        ],
+        [
+          "December</td>",
+          "November 20, 2026</td>"
+        ],
+        [
+          "July</td>",
+          "Await official notice</td>"
+        ],
+        [
+          "Adhering to these operational windows prevents disqualification from delayed transmission. Candidates should monitor official notices for minor calendar adjustments.",
+          "Official <a href=\"https://admission.snu.ac.kr/international/notice?bbsidx=172481&amp;md=v\">spring application notice</a> confirms the July deadline, including July 10 at 17:00 for online recommendations. The <a href=\"https://admission.snu.ac.kr/international/notice?bbsidx=179576&amp;md=v\">final decision notice</a> was released November 20, 2026. Admitted students should check their December 2026 to February 2027 enrollment instructions. No current spring application window remains."
+        ],
+        [
+          "Application files require academic transcripts, graduation certificates, personal statements, and study plans translated into Korean or English, with foreign documents undergoing Apostille verification. Financial solvency documents must cover tuition and living expenses for at least one year.",
+          "Applications include the online personal statement, study plan, teacher recommendation, academic, language and identity documents. Required scans are uploaded during application; preliminarily admitted applicants later send specified originals by post, with apostille or consular authentication where required and notarized translations as applicable. Visa financial documentation is a separate stage."
+        ],
+        [
+          "International students are automatically considered for partial tuition waivers based on entrance examination scores. Additional merit-based stipends and research grants are distributed each semester based on cumulative GPAs.",
+          "The spring guide includes first-semester tuition by college. Scholarships have separate eligibility and application procedures; there is no blanket automatic waiver. Check the <a href=\"https://oga.snu.ac.kr/scholarship-finder\">SNU scholarship finder</a>."
+        ],
+        [
+          "Admission outcomes are published securely through the official portal without individual telephonic notifications. Successful applicants must complete mandatory online registration and pay enrollment deposits within the stipulated window. Failure to finalize payments results in offer cancellation, and enrolled students must submit original paper certificates during in-person registration.",
+          "Applicants check results via the official portal. For spring 2027, final decisions were released November 20, 2026. Preliminarily admitted applicants had to post specified originals by November 3, rather than wait for in-person enrollment. The admitted-student guide sets tuition payment and visa deadlines; follow those instructions."
+        ],
+        [
+          "Official guidelines and policy notifications are managed by authorized government bodies. Prospective applicants should consult the Study in Korea NIIED platform for centralized national data.",
+          "SNU's admissions office provides the authoritative deadlines and rules. Check the <a href=\"https://admission.snu.ac.kr/international/undergraduate/spring/guide\">official spring guide</a>, fall guide and admissions notices; Study in Korea provides general national information."
+        ],
+        [
+          "Applications for the spring semester typically open in July of the preceding year, while autumn semester applications open in March of the admission year.",
+          "Spring 2027 applications closed July 9, 2026. The fall 2027 guide was not yet available on the official page when checked January 2, 2027; monitor SNU's notice rather than relying on a previous year's calendar."
+        ],
+        [
+          "No, dual citizens holding Korean nationality are classified as domestic applicants regardless of their overseas residency history.",
+          "Type I requires qualifying foreign nationality of the applicant and both parents. Type II may admit qualifying applicants with Korean citizenship who completed the required schooling overseas; check the precise rules."
+        ],
+        [
+          "The university accepts valid scores from TOPIK for Korean-track programs and recognized English examinations such as TOEFL or IELTS for English-taught tracks.",
+          "The spring 2027 guide accepts listed language tests and other specified academic or school-language evidence. It is not simply a distinction between Korean and English tracks."
+        ],
+        [
+          "Yes, all foreign educational documents must be verified through consular legalization or Apostille certification before submission.",
+          "Specified foreign academic documents generally require apostille or Korean consular verification when submitting originals after preliminary admission. Exceptions apply; follow the precise document list."
+        ]
+      ],
+      "tags_remove": [
+        144
+      ],
+      "meta_set": {
+        "rank_math_description": "SNU international undergraduate admission: confirmed spring 2027 deadlines, eligibility, language evidence and original documents; fall dates not yet announced.",
+        "rank_math_focus_keyword": "SNU international undergraduate admissions,Seoul National University,international students,admissions schedule"
+      }
+    }
+  ],
+  "note": "Correct dated SNU official guidance and avoid inventing fall deadlines; preserve URL and media"
+}
