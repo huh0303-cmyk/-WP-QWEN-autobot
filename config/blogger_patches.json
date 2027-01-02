@@ -1,1 +1,94 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "studyinkorea",
+      "post_id": "3594970436640945401",
+      "replace": [
+        [
+          "Verify that your hourly wage matches or exceeds the current statutory minimum rate set annually by labor authorities.",
+          "The statutory minimum hourly wage for 2027 is KRW 10,700 under Ministry of Employment and Labor Notice 2026-60. Check your wage against that amount."
+        ],
+        [
+          "understanding gross versus net pay prevents wage discrepancies and ensures compliance with labor standards.",
+          "understanding gross versus net pay helps detect wage discrepancies. Before beginning part-time employment, students must also confirm immigration eligibility and obtain required authorization."
+        ],
+        [
+          "Reviewing your monthly pay stub helps international students see exactly how deductions are calculated.",
+          "Review your pay slip. For example, 12 hours worked at the 2027 minimum wage equals KRW 128,400 in gross base wages (12 × 10,700), before deductions or additional legally required payments. This calculation does not establish permission to work that schedule."
+        ],
+        [
+          "Part-time workers who maintain a consistent weekly schedule exceeding fifteen hours may qualify for weekly holiday allowances. This statutory benefit adds an extra day of paid hours to your weekly calculation. Always clarify your weekly shift average with your employer to understand if holiday pay applies to your contract.",
+          "Under Labor Standards Act Articles 18 and 55 and Enforcement Decree Article 30, weekly paid holiday rules generally apply when average scheduled weekly hours over four weeks (or the shorter employment period) are at least 15 hours and the employee completes the scheduled workdays for the week. Part-time holiday pay is calculated proportionately under the applicable rules, not automatically as an extra full eight-hour day. Confirm your specific scheduled hours and eligibility with a labor adviser."
+        ],
+        [
+          "Most discrepancies stem from administrative oversight rather than intentional withholding, and clear documentation resolves them quickly.",
+          "Keep copies of your records and seek official labor advice if the employer does not resolve the discrepancy. Contact labor consultation at 1350."
+        ],
+        [
+          "Any schedule changes must be agreed upon by both you and your employer and updated in writing to protect your visa compliance limits.",
+          "An employer's written agreement does not itself authorize employment under a student status. Eligible D-2 and specified D-4 language-training students need prior immigration part-time employment permission, typically with school confirmation and an employment contract. Eligibility, Korean proficiency, work-hour limits and the six-month waiting condition for eligible language trainees depend on status. Check with your university and immigration before starting work or changing approved conditions."
+        ],
+        [
+          "<li><a href=\"https://gov.kr/\" rel=\"noopener\" target=\"_blank\">gov.kr</a> Official portal for public administrative procedures and civil petitions.</li>",
+          "<li><a href=\"https://www.minimumwage.go.kr/customer/news/view.do?bultnId=4774\" rel=\"noopener\" target=\"_blank\">Minimum Wage Commission: official 2027 wage notice</a>.</li><li><a href=\"https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95\" rel=\"noopener\" target=\"_blank\">Labor Standards Act, Articles 18 and 55</a>.</li><li><a href=\"https://www.law.go.kr/LSW/lsInfoP.do?lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9\" rel=\"noopener\" target=\"_blank\">Labor Standards Act Enforcement Decree, Article 30</a>.</li><li><a href=\"https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf\" rel=\"noopener\" target=\"_blank\">Study in Korea: official student employment guidance</a>.</li>"
+        ]
+      ],
+      "must_absent": [
+        "exceeding fifteen hours",
+        "adds an extra day of paid hours",
+        "Most discrepancies stem from administrative oversight"
+      ]
+    },
+    {
+      "site_key": "medicaltour",
+      "post_id": "3705351901289175489",
+      "replace": [
+        [
+          "Clinical interpreter deployment schedules and visa extension documentation must be coordinated directly with your facility's international patient center before arriving for treatment.",
+          "It is useful to coordinate interpretation and potential extension needs with your facility's international patient center before treatment. The center may provide practical support, but immigration determines whether an extension of authorized stay is available."
+        ],
+        [
+          "Secure certified clinical records in English before departing your home country.",
+          "Ask your treatment facility which medical records, translations or certification it needs before departure."
+        ],
+        [
+          "Professional medical interpretation requires advance notice to match specialized terminology fields with qualified bilingual staff. When booking your initial consultation, request a dedicated coordinator who remains assigned to your case through discharge.",
+          "Advance requests help facilities arrange language support. Ask whether a qualified interpreter and consistent coordinator are available throughout care; service and fees vary."
+        ],
+        [
+          "If post-operative healing requires a longer stay than your initial entry permit allows, your medical institution must issue a formal certificate of projected treatment duration. International patient offices typically help assemble the required documentation, including physician notes and financial solvency proofs, for submission to immigration authorities.",
+          "If recovery may take longer than your authorized stay, contact your international patient office and Korean immigration early. The procedure and evidence depend on current immigration status and individual circumstances. Treatment documents can support an application but do not guarantee approval."
+        ],
+        [
+          "Obtain an official diagnosis certificate and treatment schedule from your attending physician.",
+          "Ask immigration which clinical evidence is required, and request any applicable diagnosis or treatment schedule from your physician."
+        ],
+        [
+          "Request a designated confirmation of medical stay document from the hospital administration office.",
+          "Request any hospital confirmation specifically required for your current immigration status."
+        ],
+        [
+          "Visit the local immigration office or submit digital paperwork alongside your passport and current visa before the expiration deadline.",
+          "Check the correct filing route and deadlines through HiKorea or the Immigration Contact Center (1345) well before expiration; online filing is not available for every situation."
+        ],
+        [
+          "Await official processing notification while maintaining valid legal status throughout the recovery period.",
+          "Confirm your application receipt and instructions with immigration, including the authorized stay and whether further action is necessary while processing. Do not assume filing or a hospital letter alone extends your stay."
+        ],
+        [
+          "A hospital-issued treatment confirmation, physician opinion letter, and valid passport are standard requirements.",
+          "A passport and supporting treatment documents may be requested, but the complete list varies by status and reason for extension. Ask the competent immigration office or 1345 for the current checklist; only immigration can approve an extension."
+        ],
+        [
+          "<li><a href=\"https://medicalkorea.or.kr/\" rel=\"noopener\" target=\"_blank\">medicalkorea.or.kr</a> Verify official support frameworks and registered coordinator resources for foreign patients.</li>",
+          "<li><a href=\"https://www.medicalkorea.or.kr/en/convenient\" rel=\"noopener\" target=\"_blank\">Medical Korea Information Center</a> Facility information, reservation and visa consultations.</li><li><a href=\"https://www.medicalkorea.or.kr/en/mostvisitedmedicalinstitutions\" rel=\"noopener\" target=\"_blank\">Medical Korea hospital directory</a> Check interpretation and administrative support with the specific facility.</li><li><a href=\"https://www.hikorea.go.kr/\" rel=\"noopener\" target=\"_blank\">HiKorea</a> Official immigration information and current status-specific requirements; telephone 1345.</li>"
+        ]
+      ],
+      "must_absent": [
+        "your medical institution must issue",
+        "standard requirements",
+        "while maintaining valid legal status throughout the recovery period"
+      ]
+    }
+  ]
+}
