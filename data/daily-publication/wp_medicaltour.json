@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 1, "claim": "daily-2027-01-02-wp_medicaltour-e83efc09", "claimed_at": "2027-01-02T19:24:01.049697+09:00", "run_id": 53284256180, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://koreamedicaltour.com/south-korea-establishes-official-healing-tourism-zones/", "published_at": "2027-01-02T10:26:20Z"}
