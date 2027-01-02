@@ -1,1 +1,1 @@
-{"day": "2027-01-02", "status": "DISPATCHED", "attempts": 2, "claim": "daily-2027-01-02-wp_studyinkorea-98e8fd9e", "claimed_at": "2027-01-02T15:13:08.362686+09:00", "run_id": 53258674015, "child_run_id": null, "child_job_id": null, "workflow": "daily-network-publish.yml"}
+{"day": "2027-01-02", "status": "PUBLISHED", "public_url": "https://studyinkorea365.com/foreign-student-athletes-juggle-korean-academics-and-sports/", "published_at": "2027-01-02T06:16:04Z"}
