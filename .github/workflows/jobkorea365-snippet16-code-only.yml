@@ -1,0 +1,47 @@
+name: "JobKorea365 — reviewed snippet 16 code-only"
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Dry only by default. Apply requires prior matching dry fingerprint."
+        required: true
+        default: dry
+        type: choice
+        options: [dry, apply]
+      dry_evidence:
+        description: "Exact prior dry fingerprint (required for apply)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobkorea365-robots-inventory
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install requests -q
+      - name: Verify exact intended PHP behavior
+        run: php tests/test_jobkorea365_robots_snippet16.php
+      - name: Run offline guard tests
+        run: python scripts/jobkorea365_snippet16_code_only.py --self-test
+      - name: Exact authenticated dry or approved code-only apply
+        env:
+          JOBKOREA365COM: ${{ secrets.JOBKOREA365COM }}
+          WP_USER: huh0303@gmail.com
+          MODE: ${{ inputs.mode }}
+          DRY_EVIDENCE: ${{ inputs.dry_evidence }}
+        run: python scripts/jobkorea365_snippet16_code_only.py --mode "$MODE" --dry-evidence "$DRY_EVIDENCE"
