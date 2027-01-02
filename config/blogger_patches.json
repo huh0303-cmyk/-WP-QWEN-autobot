@@ -1,1 +1,97 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "kikorea",
+      "post_id": "94369535308647415",
+      "replace": [
+        [
+          "Foreign investors establishing manufacturing or high-technology operations in designated zones access specific statutory lease reductions and municipal tax holiday durations. These incentives are governed by the Foreign Investment Promotion Act and municipal ordinances, providing numerical relief parameters based on project classification and regional location.",
+          "Foreign-invested enterprises may qualify for public land rent relief under Korea's Foreign Investment Promotion Act, but local acquisition and property tax relief follows a separate statute. The version of the Restriction of Special Local Taxation Act effective January 1, 2027 retains a December 31, 2025 application cutoff in Article 78-3. Confirm existing approvals, late-application treatment or another applicable basis before assuming a new investment will receive the older incentives."
+        ],
+        [
+          "Statutory lease fee reductions apply to state-owned or municipality-owned land within designated foreign-invested zones.",
+          "National-property rent reductions are governed by Article 13-2 of the Foreign Investment Promotion Act and Article 19 of its Enforcement Decree; local-government land is subject to separate applicable rules and ordinances."
+        ],
+        [
+          "Municipal tax exemptions cover acquisition tax and property tax liabilities for qualifying business assets.",
+          "Article 78-3 concerns eligible real property directly used for reported foreign-investment business, not all company assets or every foreign-invested company."
+        ],
+        [
+          "Incentive percentages and durations vary according to industrial sector, capital outlay volume, and regional development priorities.",
+          "Eligibility depends on the actual land owner, zone and investment classification, paid-in amount, employment requirements, foreign investment ratio, tax approval date and applicable ordinance."
+        ],
+        [
+          "State and local government properties leased to foreign-invested enterprises qualify for reduced annual rental rates under specific operational criteria. Lease fee reduction percentages depend on whether the facility operates within a Foreign Investment Zone, a Free Economic Zone, or a general industrial complex. Participating authorities calculate rates as a fraction of the standard land valuation, subject to minimum investment thresholds and local council approvals.",
+          "For the public-land lease regime in Article 13, Article 19(1) of its Enforcement Decree specifies a 30% minimum foreign ownership ratio for the prescribed condition; exceptions and subsequent maintenance rules must be checked separately. Article 19(4) generally calculates rent at no less than 1% of the property's value for the covered land, with special rules for certain designated zones. The statute distinguishes state-owned land and local-government land; neither all FIZ tenants nor every foreign-invested business automatically receives a discount."
+        ],
+        [
+          "Manufacturing facilities, advanced technology operations, and specialized research centers typically secure higher lease reduction tiers than standard commercial trading entities. Regional governors determine exact percentage discounts within nationally mandated statutory ceilings, balancing industrial promotion goals with municipal revenue requirements.",
+          "Article 19(6) and (8) set specific state-owned property conditions. For example, a qualifying new manufacturing facility with at least USD 5 million of foreign investment can fall within a 75% reduction category; certain materials, parts and equipment projects qualify for 100% instead. Under the specified USD 2.5 million plus operating-business or facility eligibility route, employment of 70–149 regular workers corresponds to 75%, 150–199 to 90%, and 200 or more to 100%. Certain other designated-zone or national-property categories have a 50% rate. These are conditional statutory tiers, not a discount on every lease. Obtain the approved rate and base rent in writing from the land authority."
+        ],
+        [
+          "Qualifying foreign-invested ventures receive temporary exemptions from local acquisition taxes and property taxes levied by municipal governments. The duration of these tax holidays is structured to encourage capital formation during initial project phases. Local tax offices administer these reductions upon verification of foreign capital registration and facility completion certificates.",
+          "As of January 1, 2027, Article 78-3(1) and (2) retain the December 31, 2025 application cutoff and require a qualifying tax-relief decision under Article 121-2 of the Restriction of Special Taxation Act. For an eligible approved investment, the standard post-commencement relief is 100% of the eligible portion for five years (three years for specified other categories) and 50% for the next two years. The eligible portion is generally the assessed tax multiplied by the prescribed foreign-investment ratio. A municipality may set a longer period up to 15 years or a higher rate within the statute; business acquisitions under paragraph (3) have different 50%/30% tiers and a separate extension limit. Paragraph (5) provides that eligible late approvals apply only to remaining relief periods after approval, with no refund of already-paid tax; it is not a blanket extension of the 2025 cutoff. Obtain specific confirmation before budgeting any relief for a new project."
+        ],
+        [
+          "Submit the foreign investment notification to a designated foreign exchange bank or administrative agency.",
+          "Submit the required foreign investment notification through KOTRA or a designated foreign-exchange bank, following the process for the investment type."
+        ],
+        [
+          "File formal applications for lease reductions and tax exemptions with the relevant local government authority or management office.",
+          "Apply separately for land-rent relief through the competent national-property authority or local government; assess the tax statute, application deadline and approval path under Article 121-2 before applying for tax relief."
+        ],
+        [
+          "Undergo statutory review by the municipal foreign investment review committee.",
+          "For tax relief, Article 121-2(8) provides for the competent central finance authority to determine eligibility in consultation with the relevant authorities. Zone and rent reviews are separate processes."
+        ],
+        [
+          "Execute lease agreements and tax exemption certifications upon official approval.",
+          "Obtain the site contract and written reduction decision; verify any tax-relief decision independently rather than treating registration or a lease as automatic tax approval."
+        ],
+        [
+          "Submit annual operational reports to local authorities to substantiate ongoing eligibility.",
+          "Check the specific contract, zone rules and statutory reporting requirements, and submit employment or operational records when required."
+        ],
+        [
+          "Exemption scopes depend on municipal tax ordinances and whether the enterprise holds direct title to the real property or leases government-owned assets.",
+          "Article 78-3 relief depends on the qualifying property's acquisition and direct business use, the taxpayer, foreign-investment ratio and decision. A tenant should not assume relief from a tax assessed on the property owner, and a lease-rent reduction is separate from acquisition or property tax relief."
+        ],
+        [
+          "Authorities may rescind granted tax exemptions and recover retroactive tax amounts alongside statutory penalties.",
+          "Article 78-3(12) sets recapture triggers, including specified share disposals or ratio reductions, deregistration or closure, failure to meet investment or employment conditions, and certain failures of direct property use. Exceptions exist under paragraph (13). Recaptured tax amounts and any additional charges depend on the actual statutory trigger and rules."
+        ],
+        [
+          "<li><a href=\"https://moef.go.kr/\" rel=\"noopener\" target=\"_blank\">moef.go.kr</a> Review national economic policy announcements and foreign investment statutory frameworks.</li>",
+          "<li><a href=\"https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=900330927\" rel=\"noopener\" target=\"_blank\">Foreign Investment Promotion Act Enforcement Decree, Article 19 (effective December 3, 2026): rent eligibility and rates.</a></li>"
+        ],
+        [
+          "<li><a href=\"https://fss.or.kr/\" rel=\"noopener\" target=\"_blank\">fss.or.kr</a> Access financial supervisory guidelines and capital reporting regulations.</li>",
+          "<li><a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033502899\" rel=\"noopener\" target=\"_blank\">Restriction of Special Local Taxation Act, Article 78-3 (effective January 1, 2027): cutoff, eligible taxes, duration and recapture.</a></li>"
+        ],
+        [
+          "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a> Examine official industrial statistics and regional economic indicators.</li>",
+          "<li><a href=\"https://www.investkorea.org/ik-en/cntnts/i-2561/web.do\" rel=\"noopener\" target=\"_blank\">Invest Korea: complex-type foreign investment zone rent and occupancy conditions.</a></li><li><a href=\"https://www.investkorea.org/ik-en/cntnts/i-351/web.do\" rel=\"noopener\" target=\"_blank\">Invest Korea: FDI notification and incorporation procedure.</a></li>"
+        ]
+      ],
+      "must_absent": [
+        "Foreign investors establishing manufacturing or high-technology operations in designated zones access specific statutory lease reductions and municipal tax holiday durations. These incentives are governed by the Foreign Investment Promotion Act and municipal ordinances, providing numerical relief parameters based on project classification and regional location.",
+        "Statutory lease fee reductions apply to state-owned or municipality-owned land within designated foreign-invested zones.",
+        "Municipal tax exemptions cover acquisition tax and property tax liabilities for qualifying business assets.",
+        "Incentive percentages and durations vary according to industrial sector, capital outlay volume, and regional development priorities.",
+        "State and local government properties leased to foreign-invested enterprises qualify for reduced annual rental rates under specific operational criteria. Lease fee reduction percentages depend on whether the facility operates within a Foreign Investment Zone, a Free Economic Zone, or a general industrial complex. Participating authorities calculate rates as a fraction of the standard land valuation, subject to minimum investment thresholds and local council approvals.",
+        "Manufacturing facilities, advanced technology operations, and specialized research centers typically secure higher lease reduction tiers than standard commercial trading entities. Regional governors determine exact percentage discounts within nationally mandated statutory ceilings, balancing industrial promotion goals with municipal revenue requirements.",
+        "Qualifying foreign-invested ventures receive temporary exemptions from local acquisition taxes and property taxes levied by municipal governments. The duration of these tax holidays is structured to encourage capital formation during initial project phases. Local tax offices administer these reductions upon verification of foreign capital registration and facility completion certificates.",
+        "Submit the foreign investment notification to a designated foreign exchange bank or administrative agency.",
+        "File formal applications for lease reductions and tax exemptions with the relevant local government authority or management office.",
+        "Undergo statutory review by the municipal foreign investment review committee.",
+        "Execute lease agreements and tax exemption certifications upon official approval.",
+        "Submit annual operational reports to local authorities to substantiate ongoing eligibility.",
+        "Exemption scopes depend on municipal tax ordinances and whether the enterprise holds direct title to the real property or leases government-owned assets.",
+        "Authorities may rescind granted tax exemptions and recover retroactive tax amounts alongside statutory penalties.",
+        "<li><a href=\"https://moef.go.kr/\" rel=\"noopener\" target=\"_blank\">moef.go.kr</a> Review national economic policy announcements and foreign investment statutory frameworks.</li>",
+        "<li><a href=\"https://fss.or.kr/\" rel=\"noopener\" target=\"_blank\">fss.or.kr</a> Access financial supervisory guidelines and capital reporting regulations.</li>",
+        "<li><a href=\"https://kostat.go.kr/\" rel=\"noopener\" target=\"_blank\">kostat.go.kr</a> Examine official industrial statistics and regional economic indicators.</li>"
+      ]
+    }
+  ]
+}
