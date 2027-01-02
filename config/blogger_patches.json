@@ -1,1 +1,35 @@
-{"note": "Reviewed in-place Blogger fixes. Posts stay live; backups in run artifact.", "patches": []}
+{
+  "patches": [
+    {
+      "site_key": "jobkorea365",
+      "post_id": "9170998150201536292",
+      "expected_title": "Job Seeker Allowance Registration Steps and Eligibility Verification Protocols",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/12/job-seeker-allowance-registration-steps.html",
+      "labels": [
+        "Employment"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "6558967756040939245",
+      "expected_title": "Selective Working Hour Arrangements and Overtime Calculation Rules Under the Labor Standards Act",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/selective-working-hour-arrangements-and.html",
+      "labels": [
+        "Labor Law"
+      ]
+    },
+    {
+      "site_key": "jobkorea365",
+      "post_id": "1172907680261454912",
+      "expected_title": "Employment Contracts in Korea: Definition and Mandatory Clauses",
+      "expected_labels": [],
+      "expected_url": "https://jobkorea365.blogspot.com/2026/11/standard-labor-contracts-and-mandatory.html",
+      "labels": [
+        "Employment Contracts",
+        "Labor Law"
+      ]
+    }
+  ]
+}
